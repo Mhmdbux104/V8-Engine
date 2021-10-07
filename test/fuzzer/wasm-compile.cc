@@ -104,25 +104,40 @@ bool DataRange::get() {
 }
 
 ValueType GetValueType(DataRange* data, bool liftoff_as_reference,
-                       uint32_t num_types) {
+                       uint32_t num_types, bool include_packed_types = false) {
   constexpr ValueType types[] = {
+      kWasmI8,      kWasmI16,
       kWasmI32,     kWasmI64,
       kWasmF32,     kWasmF64,
       kWasmS128,    kWasmExternRef,
       kWasmFuncRef, kWasmEqRef,
       kWasmAnyRef,  ValueType::Ref(HeapType(HeapType::kData), kNullable)};
+
   constexpr int kLiftoffOnlyTypeCount = 3;  // at the end of {types}.
+  constexpr int kPackedOnlyTypeCount = 2;   // at the begining of {types}.
 
   if (liftoff_as_reference) {
-    uint32_t id = data->get<uint8_t>() % (arraysize(types) + num_types);
+    uint32_t id;
+    if (include_packed_types) {
+      id = data->get<uint8_t>() % (arraysize(types) + num_types);
+    } else {
+      id = kPackedOnlyTypeCount +
+           (data->get<uint8_t>() %
+            (arraysize(types) + num_types - kPackedOnlyTypeCount));
+    }
     if (id >= arraysize(types)) {
       return ValueType::Ref(id - arraysize(types), kNullable);
     }
     return types[id];
   }
-
-  return types[data->get<uint8_t>() %
-               (arraysize(types) - kLiftoffOnlyTypeCount)];
+  if (include_packed_types) {
+    return types[data->get<uint8_t>() %
+                 (arraysize(types) - kLiftoffOnlyTypeCount)];
+  }
+  return types[kPackedOnlyTypeCount +
+               (data->get<uint8_t>() %
+                (arraysize(types) - kPackedOnlyTypeCount -
+                 kLiftoffOnlyTypeCount))];
 }
 
 class WasmGenerator {
@@ -820,7 +835,7 @@ class WasmGenerator {
         StructType* struct_gen = builder_->builder()->GetStructType(index);
         int field_count = struct_gen->field_count();
         for (int i = 0; i < field_count; i++) {
-          Generate(struct_gen->field(i), data);
+          Generate(struct_gen->field(i).Unpacked(), data);
         }
         builder_->EmitWithPrefix(kExprRttCanon);
         builder_->EmitU32V(index);
@@ -835,8 +850,9 @@ class WasmGenerator {
         builder_->EmitWithPrefix(kExprArrayNewDefaultWithRtt);
         builder_->EmitU32V(index);
       } else {
-        Generate(builder_->builder()->GetArrayType(index)->element_type(),
-                 data);
+        Generate(
+            builder_->builder()->GetArrayType(index)->element_type().Unpacked(),
+            data);
         Generate(kWasmI32, data);
         builder_->EmitWithPrefix(kExprRttCanon);
         builder_->EmitU32V(index);
@@ -936,25 +952,50 @@ class WasmGenerator {
     builder_->EmitU32V(table[second_index]);
   }
 
-  template <ValueKind wanted_kind>
-  void array_get(DataRange* data) {
+  bool array_get_helper(ValueType value_type, DataRange* data) {
     WasmModuleBuilder* builder = builder_->builder();
     ZoneVector<uint32_t> array_indices(builder->zone());
+
     for (uint32_t i = num_structs_; i < num_arrays_ + num_structs_; i++) {
       DCHECK(builder->IsArrayType(i));
-      if (builder->GetArrayType(i)->element_type().kind() == wanted_kind) {
+      if (builder->GetArrayType(i)->element_type().Unpacked() == value_type) {
         array_indices.push_back(i);
       }
     }
-    if (array_indices.empty()) {
-      Generate<wanted_kind>(data);
-      return;
+
+    if (!array_indices.empty()) {
+      int index = data->get<uint8_t>() % static_cast<int>(array_indices.size());
+      GenerateOptRef(HeapType(array_indices[index]), data);
+      Generate(kWasmI32, data);
+      if (builder->GetArrayType(array_indices[index])
+              ->element_type()
+              .is_packed()) {
+        builder_->EmitWithPrefix(kExprArrayGetU);
+      } else {
+        builder_->EmitWithPrefix(kExprArrayGet);
+      }
+      builder_->EmitU32V(array_indices[index]);
+      return true;
     }
-    int index = data->get<uint8_t>() % static_cast<int>(array_indices.size());
-    GenerateOptRef(HeapType(array_indices[index]), data);
-    Generate(kWasmI32, data);
-    builder_->EmitWithPrefix(kExprArrayGet);
-    builder_->EmitU32V(array_indices[index]);
+
+    return false;
+  }
+
+  template <ValueKind wanted_kind>
+  void array_get(DataRange* data) {
+    bool got_array_value =
+        array_get_helper(ValueType::Primitive(wanted_kind), data);
+    if (!got_array_value) {
+      Generate<wanted_kind>(data);
+    }
+  }
+
+  void array_get_opt_ref(HeapType type, DataRange* data) {
+    ValueType needed_type = ValueType::Ref(type, kNullable);
+    bool got_array_value = array_get_helper(needed_type, data);
+    if (!got_array_value) {
+      ref_null(type, data);
+    }
   }
 
   void array_len(DataRange* data) {
@@ -986,13 +1027,14 @@ class WasmGenerator {
     int index = data->get<uint8_t>() % static_cast<int>(array_indices.size());
     GenerateOptRef(HeapType(array_indices[index]), data);
     Generate(kWasmI32, data);
-    Generate(builder->GetArrayType(array_indices[index])->element_type(), data);
+    Generate(
+        builder->GetArrayType(array_indices[index])->element_type().Unpacked(),
+        data);
     builder_->EmitWithPrefix(kExprArraySet);
     builder_->EmitU32V(array_indices[index]);
   }
 
-  template <ValueKind wanted_kind>
-  void struct_get(DataRange* data) {
+  bool struct_get_helper(ValueType value_type, DataRange* data) {
     WasmModuleBuilder* builder = builder_->builder();
     ZoneVector<uint32_t> field_index(builder->zone());
     ZoneVector<uint32_t> struct_index(builder->zone());
@@ -1000,21 +1042,44 @@ class WasmGenerator {
       DCHECK(builder->IsStructType(i));
       int field_count = builder->GetStructType(i)->field_count();
       for (int index = 0; index < field_count; index++) {
-        if (builder->GetStructType(i)->field(index).kind() == wanted_kind) {
+        if (builder->GetStructType(i)->field(index) == value_type) {
           field_index.push_back(index);
           struct_index.push_back(i);
         }
       }
     }
-    if (field_index.empty()) {
-      Generate<wanted_kind>(data);
-      return;
+    if (!field_index.empty()) {
+      int index = data->get<uint8_t>() % static_cast<int>(field_index.size());
+      GenerateOptRef(HeapType(struct_index[index]), data);
+      if (builder->GetStructType(struct_index[index])
+              ->field(field_index[index])
+              .is_packed()) {
+        builder_->EmitWithPrefix(kExprStructGetU);
+      } else {
+        builder_->EmitWithPrefix(kExprStructGet);
+      }
+      builder_->EmitU32V(struct_index[index]);
+      builder_->EmitU32V(field_index[index]);
+      return true;
     }
-    int index = data->get<uint8_t>() % static_cast<int>(field_index.size());
-    GenerateOptRef(HeapType(struct_index[index]), data);
-    builder_->EmitWithPrefix(kExprStructGet);
-    builder_->EmitU32V(struct_index[index]);
-    builder_->EmitU32V(field_index[index]);
+    return false;
+  }
+
+  template <ValueKind wanted_kind>
+  void struct_get(DataRange* data) {
+    bool got_struct_value =
+        struct_get_helper(ValueType::Primitive(wanted_kind), data);
+    if (!got_struct_value) {
+      Generate<wanted_kind>(data);
+    }
+  }
+
+  void struct_get_opt_ref(HeapType type, DataRange* data) {
+    ValueType needed_type = ValueType::Ref(type, kNullable);
+    bool got_struct_value = struct_get_helper(needed_type, data);
+    if (!got_struct_value) {
+      ref_null(type, data);
+    }
   }
 
   void struct_set(DataRange* data) {
@@ -1035,7 +1100,7 @@ class WasmGenerator {
       int field_index =
           field_indices[data->get<uint8_t>() % field_indices.size()];
       GenerateOptRef(HeapType(struct_index), data);
-      Generate(struct_type->field(field_index), data);
+      Generate(struct_type->field(field_index).Unpacked(), data);
       builder_->EmitWithPrefix(kExprStructSet);
       builder_->EmitU32V(struct_index);
       builder_->EmitU32V(field_index);
@@ -1967,14 +2032,17 @@ void WasmGenerator::GenerateOptRef(HeapType type, DataRange* data) {
 
   constexpr GenerateFnWithHeap alternatives_with_index[] = {
       &WasmGenerator::new_object, &WasmGenerator::get_local_opt_ref,
+      &WasmGenerator::array_get_opt_ref, &WasmGenerator::struct_get_opt_ref,
       &WasmGenerator::ref_null};
 
   constexpr GenerateFnWithHeap alternatives_func_extern[] = {
       &WasmGenerator::table_get, &WasmGenerator::get_local_opt_ref,
+      &WasmGenerator::array_get_opt_ref, &WasmGenerator::struct_get_opt_ref,
       &WasmGenerator::ref_null};
 
   constexpr GenerateFnWithHeap alternatives_null[] = {
-      &WasmGenerator::ref_null, &WasmGenerator::get_local_opt_ref};
+      &WasmGenerator::array_get_opt_ref, &WasmGenerator::ref_null,
+      &WasmGenerator::get_local_opt_ref, &WasmGenerator::struct_get_opt_ref};
 
   if (liftoff_as_reference_ && type.is_index()) {
     GenerateOneOf(alternatives_with_index, type, data);
@@ -2097,7 +2165,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
         uint8_t num_fields = range.get<uint8_t>() % (kMaxStructFields + 1);
         StructType::Builder struct_builder(zone, num_fields);
         for (int field_index = 0; field_index < num_fields; field_index++) {
-          ValueType type = GetValueType(&range, true, num_types);
+          ValueType type = GetValueType(&range, true, num_types, true);
           bool mutability = range.get<uint8_t>() < 127;
           struct_builder.AddField(type, mutability);
         }
@@ -2106,7 +2174,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       }
 
       for (int array_index = 0; array_index < num_arrays; array_index++) {
-        ValueType type = GetValueType(&range, true, num_types);
+        ValueType type = GetValueType(&range, true, num_types, true);
         ArrayType* array_fuz = zone->New<ArrayType>(type, true);
         builder.AddArrayType(array_fuz);
       }
