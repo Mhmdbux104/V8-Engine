@@ -247,7 +247,6 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
     raw.set_shared_function_infos(roots.empty_weak_fixed_array(),
                                   SKIP_WRITE_BARRIER);
     raw.set_flags(0);
-    raw.set_host_defined_options(roots.empty_fixed_array(), SKIP_WRITE_BARRIER);
   }
 
   if (script_id != Script::kTemporaryScriptId) {
