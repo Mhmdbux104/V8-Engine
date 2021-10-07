@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f325378_2d0eb857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-07T12:24:29Z",
+      "side": 1,
+      "message": "Nice CL! Thanks, Camillo.\nLGTM % minor comments.",
+      "revId": "a663393f766cf67f8f41bdc564cd386c060351e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f18c77_c55b25be",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-07T12:24:29Z",
+      "side": 1,
+      "message": "You should add the guards VERIFY_HEAP",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 56
+      },
+      "revId": "a663393f766cf67f8f41bdc564cd386c060351e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab87554f_b705d550",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-07T12:24:29Z",
+      "side": 1,
+      "message": "Do we need that? Is this fixing a bug?\nMaybe add this to the CL comment.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "a663393f766cf67f8f41bdc564cd386c060351e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
