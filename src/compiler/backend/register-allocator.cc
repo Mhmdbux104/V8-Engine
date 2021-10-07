@@ -4829,7 +4829,8 @@ void LiveRangeConnector::ResolveControlFlow(Zone* local_zone) {
         DCHECK_IMPLIES(
             result.cur_cover_->TopLevel()->IsSpilledOnlyInDeferredBlocks(
                 data()) &&
-                !(pred_op.IsAnyRegister() && cur_op.IsAnyRegister()),
+                !(pred_op.IsAnyRegister() && cur_op.IsAnyRegister()) &&
+                move_loc != -1,
             code()->GetInstructionBlock(move_loc)->IsDeferred());
       }
       iterator.Advance();
@@ -4859,6 +4860,14 @@ int LiveRangeConnector::ResolveControlFlow(const InstructionBlock* block,
                                            const InstructionOperand& cur_op,
                                            const InstructionBlock* pred,
                                            const InstructionOperand& pred_op) {
+  if (code()
+          ->InstructionAt(pred->last_instruction_index())
+          ->IsDeoptimizeCall()) {
+    // The connecting move might invalidate uses of the destination operand in
+    // the deoptimization call. See crbug.com/v8/12218. Omitting the move is
+    // safe since the deopt call exits the current code.
+    return -1;
+  }
   DCHECK(!pred_op.Equals(cur_op));
   int gap_index;
   Instruction::GapPosition position;
