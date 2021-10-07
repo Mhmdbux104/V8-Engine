@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1f8b04_7d3f06ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524627
+      },
+      "writtenOn": "2021-10-07T22:59:42Z",
+      "side": 1,
+      "message": "This is pending upload of src/snapshot/embedded/platform-embedded-file-writer-zos.cc and its .h (as they\u0027re listed in the BUILD.gn update in this CL), which I\u0027ll do in a separate CL for snapshot-related changes - pending approval of https://bugs.chromium.org/p/v8/issues/detail?id\u003d12283.",
+      "revId": "2c7ece9f29b1c26d640bc624b75daca24a7f74a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
