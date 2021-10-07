@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f960480a_e539da82",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-10-07T21:02:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9d4f6c_1cf806b6",
+      "range": {
+        "startLine": 1585,
+        "startChar": 39,
+        "endLine": 1585,
+        "endChar": 60
+      },
+      "revId": "6c13ac014b648611962f730633129d0ff43006b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd71d15c_0f92766e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-06T23:14:59Z",
       "side": 1,
       "message": "Why is this code adding the list if the UCURR_LONG_NAME is *not* equal to the passed-in name?",
+      "range": {
+        "startLine": 1605,
+        "startChar": 53,
+        "endLine": 1605,
+        "endChar": 57
+      },
+      "revId": "6c13ac014b648611962f730633129d0ff43006b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fac996_edd0a8e9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1605,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-10-07T21:02:18Z",
+      "side": 1,
+      "message": "The ucurr_getName will always return something even if we filter out the resources and does not support long name, it will fallback to the code itself. For example, if we pass in \"TWD\" and the system has the long time, it will return \"New Taiwan Dollar\", but if it does not, it will fallback and return \"TWD\". A better way to implement this is to look into the available of the resources itself, but then it need to deal with some resources fallback under the cover inside ucurr_getName.",
+      "parentUuid": "fd71d15c_0f92766e",
       "range": {
         "startLine": 1605,
         "startChar": 53,
