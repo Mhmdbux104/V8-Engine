@@ -359,6 +359,30 @@
       },
       "revId": "b86d137585a74fda402c49c40a5c063d25559186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1805c3d5_9a7fcc10",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-10-07T11:00:52Z",
+      "side": 1,
+      "message": "It seems, for some reason, everything else remaining the same, not reusing this predicate this way introduced a regression when there are \u003c\u003d3 private fields and the optimization is turned on (see https://chromium-review.googlesource.com/c/v8/v8/+/2999030/comments/67a17dc5_3484ffe5 for numbers). My guess is some conditions are altered and incur an overhead (maybe related to the transitions?) when kDefineOwnKeyed is no longer considered IsKeyedStoreICKind(). Will try to dig around a bit to find out exactly why this is happening.",
+      "parentUuid": "662212c0_0e07d314",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 50
+      },
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
