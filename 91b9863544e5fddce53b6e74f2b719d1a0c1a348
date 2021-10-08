@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "327364bc_b52e9131",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-08T10:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48451bc_c3c530cf",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "91b9863544e5fddce53b6e74f2b719d1a0c1a348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eea0280c_d2af666e",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-08T10:15:23Z",
       "side": 1,
       "message": "nit: \"or AllocateRaw\" (just to avoid being misleading in the trace.",
+      "range": {
+        "startLine": 328,
+        "startChar": 22,
+        "endLine": 328,
+        "endChar": 30
+      },
+      "revId": "91b9863544e5fddce53b6e74f2b719d1a0c1a348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378fa6f8_3af3f0ce",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-08T10:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea0280c_d2af666e",
       "range": {
         "startLine": 328,
         "startChar": 22,
