@@ -16,6 +16,184 @@
       "message": "PTAL, this is just the new ThreadState for now.",
       "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca8c138b_6f4d5657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "Few comments around thread state, I think it\u0027s almost there.",
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed314d3_d9c1ed90",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "No need to delete the default one when specifying your own ctor.",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 15
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a857210_e20f0f2e",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "Move to private",
+      "range": {
+        "startLine": 160,
+        "startChar": 23,
+        "endLine": 160,
+        "endChar": 34
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331ffcf7_472b576a",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "Are these unused? If not, why can\u0027t they change `raw_value_`?\n\nIf you just need them as temporaries, I\u0027d just add constexpr getters.",
+      "range": {
+        "startLine": 178,
+        "startChar": 16,
+        "endLine": 178,
+        "endChar": 37
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14ea1d7_0de83f4a",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "Move to private",
+      "range": {
+        "startLine": 203,
+        "startChar": 12,
+        "endLine": 203,
+        "endChar": 15
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77d1b0d_077ed73b",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "You could have\n  static constexpr ThreadState ThreadState::GetParked()",
+      "range": {
+        "startLine": 212,
+        "startChar": 11,
+        "endLine": 212,
+        "endChar": 41
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e376ebec_0e8b152c",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "I would move them into ThreadState to change an existing ThreadState.",
+      "range": {
+        "startLine": 225,
+        "startChar": 14,
+        "endLine": 225,
+        "endChar": 47
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0dbacd_2937a27a",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-08T16:36:21Z",
+      "side": 1,
+      "message": "Will those stay CHECKs in long term?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
