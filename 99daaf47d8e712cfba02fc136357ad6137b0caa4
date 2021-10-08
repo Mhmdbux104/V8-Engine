@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f365aec6_d8f8cf53",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-08T15:05:11Z",
+      "side": 1,
+      "message": "Minor MC is a replacement for our scavenger, you can simply run that test with --minor-mc to test. There are some bots that should run minor MC as well, e.g. v8_linux64_dbg_ng_triggered.",
+      "parentUuid": "43d71e2b_87622da7",
+      "revId": "99daaf47d8e712cfba02fc136357ad6137b0caa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "984e5bee_35dd9ca7",
         "filename": "test/cctest/test-shared-strings.cc",
         "patchSetId": 6
