@@ -483,8 +483,11 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   __ masm()->LeaveFrame(StackFrame::BASELINE);
 
   // Drop receiver + arguments.
-  __ masm()->Add_d(params_size, params_size, 1);  // Include the receiver.
+  if (!kJSArgcIncludesReceiver) {
+    __ masm()->Add_d(params_size, params_size, 1);
+  }
   __ masm()->Alsl_d(sp, params_size, sp, kPointerSizeLog2);
+
   __ masm()->Ret();
 }
 
