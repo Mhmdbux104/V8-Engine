@@ -16,6 +16,24 @@
       "message": "This code is not active in M90. There\u0027s no reason to back merge this CL.",
       "revId": "81536ea52f1c8b4fb5a06c2bd8db5c4569a19899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7119bb2d_f2107f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2021-10-08T10:52:55Z",
+      "side": 1,
+      "message": "Thanks Omer Katz, I\u0027ll abandon this CL",
+      "parentUuid": "26cb319d_017f337d",
+      "revId": "81536ea52f1c8b4fb5a06c2bd8db5c4569a19899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
