@@ -502,6 +502,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     }
     UNREACHABLE();
   }
+
   int ContextHeaderLength() const {
     return HasContextExtensionSlot() ? Context::MIN_CONTEXT_EXTENDED_SLOTS
                                      : Context::MIN_CONTEXT_SLOTS;
