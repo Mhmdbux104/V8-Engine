@@ -490,7 +490,7 @@ def load_objects_from_file(objfilename, checktypes):
                 types[re.sub('\s*=.*', '', entry).lstrip()] = True;
         entries = torque_typestr.split('\\')
         for entry in entries:
-                types[re.sub(r' *V\(|\) *', '', entry)] = True
+                types[re.sub(r' *V\(|\).*', '', entry)] = True
         entries = torque_fulldefstr.split('\\')
         for entry in entries:
                 entry = entry.strip()
