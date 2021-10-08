@@ -68,6 +68,24 @@
       "message": "AFAICT this method is only needed due to some MSVC oddity that instantiates the method despite it being unused.\n\nI\u0027d suggest to add that as a comment here and remove the string() call:\n\n // This method definition is only needed due to an MSVC oddity that\n // instantiates the method despite it being unused. See crbug.com/v8/12266.\n UNREACHABLE();",
       "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27c2417_3d9eb1ab",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2021-10-08T04:12:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748329b8_a12c6263",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
