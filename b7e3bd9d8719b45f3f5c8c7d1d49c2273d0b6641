@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ae727f_a9552c29",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T05:57:40Z",
+      "side": 0,
+      "message": "Wow, this was declared 200 lines above, what a function! We should refactor it at some point.",
+      "range": {
+        "startLine": 551,
+        "startChar": 12,
+        "endLine": 551,
+        "endChar": 26
+      },
+      "revId": "b7e3bd9d8719b45f3f5c8c7d1d49c2273d0b6641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
