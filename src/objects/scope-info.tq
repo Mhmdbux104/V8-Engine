@@ -170,9 +170,8 @@ extern class ScopeInfo extends HeapObject {
 
 // Returns the index of the named local in a ScopeInfo.
 // Assumes that the given name is internalized; uses pointer comparisons.
-@export
-macro IndexOfLocalName(scopeInfo: ScopeInfo, name: Name):
-    intptr labels NotFound {
+macro IndexOfLocalName(
+    scopeInfo: ScopeInfo, name: Name): intptr labels NotFound {
   const count: intptr = Convert<intptr>(scopeInfo.context_local_count);
   for (let i: intptr = 0; i < count; ++i) {
     if (TaggedEqual(name, scopeInfo.context_local_names[i])) {
@@ -180,4 +179,17 @@ macro IndexOfLocalName(scopeInfo: ScopeInfo, name: Name):
     }
   }
   goto NotFound;
+}
+
+@export
+macro LoadContextElementWithName(
+    scopeInfo: ScopeInfo, name: Name, scriptContext: Context):
+    Object labels NotFound {
+  let index: intptr = IndexOfLocalName(scopeInfo, name) otherwise NotFound;
+  if (scopeInfo.flags.has_context_extension_slot) {
+    index += ContextSlot::MIN_CONTEXT_SLOTS + 1;
+  } else {
+    index += ContextSlot::MIN_CONTEXT_SLOTS;
+  }
+  return LoadContextElement(scriptContext, index);
 }

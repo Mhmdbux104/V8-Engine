@@ -558,6 +558,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   // Find the module context (assuming there is one) and return the associated
   // module object.
   SourceTextModule module() const;
+  FixedArray host_defined_options() const;
 
   // Get the context where var declarations will be hoisted to, which
   // may be the context itself.
@@ -653,7 +654,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   class BodyDescriptor;
 
 #ifdef VERIFY_HEAP
-  void VerifyExtensionSlot(HeapObject extension);
+  V8_EXPORT_PRIVATE void VerifyExtensionSlot(HeapObject extension);
 #endif
 
  private:

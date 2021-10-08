@@ -2657,10 +2657,6 @@ void SetScriptFieldsFromDetails(Isolate* isolate, Script script,
       script.source_mapping_url(isolate).IsUndefined(isolate)) {
     script.set_source_mapping_url(*source_map_url);
   }
-  Handle<FixedArray> host_defined_options;
-  if (script_details.host_defined_options.ToHandle(&host_defined_options)) {
-    script.set_host_defined_options(*host_defined_options);
-  }
 }
 
 Handle<Script> NewScript(

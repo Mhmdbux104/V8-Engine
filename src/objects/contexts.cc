@@ -112,11 +112,29 @@ JSReceiver Context::extension_receiver() const {
 }
 
 SourceTextModule Context::module() const {
+  DisallowGarbageCollection no_gc;
   Context current = *this;
   while (!current.IsModuleContext()) {
     current = current.previous();
   }
   return SourceTextModule::cast(current.extension());
+}
+
+FixedArray Context::host_defined_options() const {
+  Context current = *this;
+  DisallowGarbageCollection no_gc;
+  while (true) {
+    if (current.IsModuleContext()) {
+      return SourceTextModule::cast(current.extension()).host_defined_options();
+    } else if (current.IsScriptContext()) {
+      return FixedArray::cast(current.extension());
+    } else if (current.IsNativeContext()) {
+      // TODO(cbruni): decide to go all or nothing on context extension
+      // allocated host-defined options.
+      return ReadOnlyRoots(GetIsolate()).empty_fixed_array();
+    }
+    current = current.previous();
+  }
 }
 
 JSGlobalObject Context::global_object() const {
@@ -443,18 +461,34 @@ int Context::IntrinsicIndexForName(const unsigned char* unsigned_string,
 #undef COMPARE_NAME
 
 #ifdef VERIFY_HEAP
+namespace {
+// TODO(v8:12298): Fix js-context-specialization cctests to set up full
+// native contexts instead of using dummy internalized strings as
+// extensions.
+bool IsContexExtensionTestObject(HeapObject extension) {
+  return extension.IsInternalizedString() &&
+         String::cast(extension).length() == 1;
+}
+}  // namespace
+
 void Context::VerifyExtensionSlot(HeapObject extension) {
   CHECK(scope_info().HasContextExtensionSlot());
+  // Early exit for potentially uninitialized contexfts.
   if (extension.IsUndefined()) return;
-  if (IsModuleContext()) {
-    extension.IsSourceTextModule();
+  if (extension.IsJSContextExtensionObject()) {
+    CHECK((IsBlockContext() && scope_info().is_declaration_scope()) ||
+          IsFunctionContext());
+  } else if (IsModuleContext()) {
+    CHECK(extension.IsSourceTextModule());
   } else if (IsDebugEvaluateContext() || IsWithContext()) {
-    extension.IsJSReceiver();
+    CHECK(extension.IsJSReceiver() ||
+          (IsWithContext() && IsContexExtensionTestObject(extension)));
   } else if (IsNativeContext()) {
-    extension.IsJSGlobalObject();
-  } else if ((IsBlockContext() && scope_info().is_declaration_scope()) ||
-             IsFunctionContext()) {
-    extension.IsJSContextExtensionObject();
+    CHECK(extension.IsJSGlobalObject() ||
+          IsContexExtensionTestObject(extension));
+  } else if (IsScriptContext()) {
+    // Host-defined options can be stored on the context for classic scripts.
+    CHECK(extension.IsFixedArray());
   }
 }
 #endif  // VERIFY_HEAP

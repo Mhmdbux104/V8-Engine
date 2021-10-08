@@ -218,8 +218,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
         FunctionKindBits::encode(function_kind) |
         HasOuterScopeInfoBit::encode(has_outer_scope_info) |
         IsDebugEvaluateScopeBit::encode(scope->is_debug_evaluate_scope()) |
-        ForceContextAllocationBit::encode(
-            scope->ForceContextForLanguageMode()) |
+        ForceContextAllocationBit::encode(scope->ForceContextForLanguageMode() |
+                                          scope->NeedsHostDefinedOptions()) |
         PrivateNameLookupSkipsOuterClassBit::encode(
             scope->private_name_lookup_skips_outer_class()) |
         HasContextExtensionSlotBit::encode(scope->HasContextExtensionSlot()) |
@@ -684,7 +684,7 @@ bool ScopeInfo::is_declaration_scope() const {
 }
 
 int ScopeInfo::ContextLength() const {
-  if (!IsEmpty()) {
+  if (!IsEmpty() || HasContextExtensionSlot()) {
     int context_locals = ContextLocalCount();
     bool function_name_context_slot = FunctionVariableBits::decode(Flags()) ==
                                       VariableAllocationInfo::CONTEXT;
