@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "91b9863544e5fddce53b6e74f2b719d1a0c1a348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f334e6_adc1aab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T10:15:23Z",
+      "side": 1,
+      "message": "LGTM % nits, thanks!",
+      "revId": "91b9863544e5fddce53b6e74f2b719d1a0c1a348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48451bc_c3c530cf",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T10:15:23Z",
+      "side": 1,
+      "message": "nit: Please add a comment explaining what this function performs (okay, the name is pretty descriptive, but still there might be some important details?) and what it returns, similar to the one above.",
+      "range": {
+        "startLine": 120,
+        "startChar": 19,
+        "endLine": 120,
+        "endChar": 43
+      },
+      "revId": "91b9863544e5fddce53b6e74f2b719d1a0c1a348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea0280c_d2af666e",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T10:15:23Z",
+      "side": 1,
+      "message": "nit: \"or AllocateRaw\" (just to avoid being misleading in the trace.",
+      "range": {
+        "startLine": 328,
+        "startChar": 22,
+        "endLine": 328,
+        "endChar": 30
+      },
+      "revId": "91b9863544e5fddce53b6e74f2b719d1a0c1a348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
