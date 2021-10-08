@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e8af80_c58aa2a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-10-08T15:11:11Z",
+      "side": 1,
+      "message": "That lone `|` was added in https://chromium-review.googlesource.com/c/v8/v8/+/892058/ Looks like tebbi@ is no longer around. Do either of you know this code well enough to judge if it was an intentional `|`? In any case, the patch is behavior-preserving as-is.",
+      "revId": "e99e12f2b2bfb4c8a12534fd8b0852741f436eec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
