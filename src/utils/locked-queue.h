@@ -27,6 +27,7 @@ class LockedQueue final {
   inline bool Dequeue(Record* record);
   inline bool IsEmpty() const;
   inline bool Peek(Record* record) const;
+  inline size_t size() const;
 
  private:
   struct Node;
@@ -35,6 +36,7 @@ class LockedQueue final {
   base::Mutex tail_mutex_;
   Node* head_;
   Node* tail_;
+  size_t size_;
 };
 
 }  // namespace internal
