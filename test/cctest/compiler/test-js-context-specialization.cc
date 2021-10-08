@@ -281,8 +281,8 @@ TEST(ReduceJSLoadContext2) {
   Handle<Context> context_object0 = t.factory()->NewNativeContext();
   Handle<Context> context_object1 =
       NewContextForTesting(t.isolate(), context_object0);
-  context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
-  context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
+  context_object0->set_extension(*slot_value0);
+  context_object1->set_extension(*slot_value1);
 
   Node* context0 = t.jsgraph()->Constant(MakeRef(t.broker(), context_object1));
   Node* context1 =
@@ -358,8 +358,8 @@ TEST(ReduceJSLoadContext3) {
   Handle<Context> context_object0 = factory->NewNativeContext();
   Handle<Context> context_object1 =
       NewContextForTesting(isolate, context_object0);
-  context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
-  context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
+  context_object0->set_extension(*slot_value0);
+  context_object1->set_extension(*slot_value1);
 
   ContextSpecializationTester t(Just(OuterContext(context_object1, 0)));
 
@@ -549,8 +549,8 @@ TEST(ReduceJSStoreContext2) {
   Handle<Context> context_object0 = t.factory()->NewNativeContext();
   Handle<Context> context_object1 =
       NewContextForTesting(t.isolate(), context_object0);
-  context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
-  context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
+  context_object0->set_extension(*slot_value0);
+  context_object1->set_extension(*slot_value1);
 
   Node* context0 = t.jsgraph()->Constant(MakeRef(t.broker(), context_object1));
   Node* context1 =
@@ -598,8 +598,8 @@ TEST(ReduceJSStoreContext3) {
   Handle<Context> context_object0 = factory->NewNativeContext();
   Handle<Context> context_object1 =
       NewContextForTesting(isolate, context_object0);
-  context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
-  context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
+  context_object0->set_extension(*slot_value0);
+  context_object1->set_extension(*slot_value1);
 
   ContextSpecializationTester t(Just(OuterContext(context_object1, 0)));
 
