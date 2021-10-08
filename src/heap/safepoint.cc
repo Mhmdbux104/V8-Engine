@@ -7,6 +7,8 @@
 #include <atomic>
 
 #include "src/base/logging.h"
+#include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/handles/local-handles.h"
 #include "src/handles/persistent-handles.h"
@@ -14,6 +16,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/local-heap.h"
+#include "src/heap/parked-scope.h"
 #include "src/logging/counters-scopes.h"
 
 namespace v8 {
@@ -22,21 +25,33 @@ namespace internal {
 IsolateSafepoint::IsolateSafepoint(Heap* heap)
     : heap_(heap), local_heaps_head_(nullptr), active_safepoint_scopes_(0) {}
 
-void IsolateSafepoint::EnterSafepointScope(StopMainThread stop_main_thread) {
+void IsolateSafepoint::EnterSafepointScope(AllowLocalCollection allow_local) {
   // Safepoints need to be initiated on the main thread.
   DCHECK_EQ(ThreadId::Current(), heap_->isolate()->thread_id());
   DCHECK_NULL(LocalHeap::Current());
 
+  LockMutex(heap_->isolate()->main_thread_local_heap(), allow_local);
   if (++active_safepoint_scopes_ > 1) return;
 
   TimedHistogramScope timer(
       heap_->isolate()->counters()->gc_time_to_safepoint());
   TRACE_GC(heap_->tracer(), GCTracer::Scope::TIME_TO_SAFEPOINT);
 
-  local_heaps_mutex_.Lock();
+  barrier_.Arm();
+  StopThreads(StopMainThread::kNo, heap_->isolate()->main_thread_local_heap());
+}
+
+void IsolateSafepoint::EnterSafepointScopeFromExternalThread(
+    Isolate* initiator) {
+  LockMutex(initiator->main_thread_local_heap(), AllowLocalCollection::kNo);
+  CHECK_EQ(active_safepoint_scopes_.exchange(1), 0);
 
   barrier_.Arm();
+  StopThreads(StopMainThread::kYes, initiator->main_thread_local_heap());
+}
 
+void IsolateSafepoint::StopThreads(StopMainThread stop_main_thread,
+                                   LocalHeap* local_heap) {
   int running = 0;
 
   for (LocalHeap* local_heap = local_heaps_head_; local_heap;
@@ -46,36 +61,47 @@ void IsolateSafepoint::EnterSafepointScope(StopMainThread stop_main_thread) {
       continue;
     }
 
-    LocalHeap::ThreadState expected = local_heap->state_relaxed();
+    LocalHeap::ThreadState old_state =
+        local_heap->SetSafepointRequestedSynchronized();
 
-    while (true) {
-      CHECK(expected == LocalHeap::kParked || expected == LocalHeap::kRunning);
-      LocalHeap::ThreadState new_state =
-          expected == LocalHeap::kParked ? LocalHeap::kParkedSafepointRequested
-                                         : LocalHeap::kSafepointRequested;
-
-      if (local_heap->state_.compare_exchange_strong(expected, new_state)) {
-        if (expected == LocalHeap::kRunning) {
-          running++;
-        } else {
-          CHECK_EQ(expected, LocalHeap::kParked);
-        }
-        break;
-      }
-    }
+    if (old_state.IsRunning()) running++;
+    CHECK_IMPLIES(old_state.IsCollectionRequested(),
+                  local_heap->is_main_thread());
+    CHECK(!old_state.IsSafepointRequested());
   }
 
   barrier_.WaitUntilRunningThreadsInSafepoint(running);
 }
 
-void IsolateSafepoint::LeaveSafepointScope(StopMainThread stop_main_thread) {
-  // Safepoints need to be initiated on the main thread.
-  DCHECK_EQ(ThreadId::Current(), heap_->isolate()->thread_id());
-  DCHECK_NULL(LocalHeap::Current());
+void IsolateSafepoint::LockMutex(LocalHeap* local_heap,
+                                 AllowLocalCollection allow_local) {
+  if (!local_heaps_mutex_.TryLock()) {
+    ParkedScope scope(local_heap, allow_local);
+    local_heaps_mutex_.Lock();
+  }
+}
 
+void IsolateSafepoint::LeaveSafepointScopeFromExternalThread() {
+  local_heaps_mutex_.AssertHeld();
+  CHECK_EQ(active_safepoint_scopes_.exchange(0), 1);
+  ResumeThreads(StopMainThread::kYes);
+  barrier_.Disarm();
+  UnlockMutex();
+}
+
+void IsolateSafepoint::LeaveSafepointScope() {
+  local_heaps_mutex_.AssertHeld();
   DCHECK_GT(active_safepoint_scopes_, 0);
-  if (--active_safepoint_scopes_ > 0) return;
 
+  if (--active_safepoint_scopes_ == 0) {
+    ResumeThreads(StopMainThread::kNo);
+    barrier_.Disarm();
+  }
+
+  UnlockMutex();
+}
+
+void IsolateSafepoint::ResumeThreads(StopMainThread stop_main_thread) {
   for (LocalHeap* local_heap = local_heaps_head_; local_heap;
        local_heap = local_heap->next_) {
     if (local_heap->is_main_thread() &&
@@ -83,23 +109,18 @@ void IsolateSafepoint::LeaveSafepointScope(StopMainThread stop_main_thread) {
       continue;
     }
 
-    // We transition both ParkedSafepointRequested and Safepoint states to
-    // Parked. While this is probably intuitive for ParkedSafepointRequested,
-    // this might be surprising for Safepoint though. SafepointSlowPath() will
-    // later unpark that thread again. Going through Parked means that a
-    // background thread doesn't need to be waked up before the main thread can
-    // start the next safepoint.
-
+    // Remove kSafepointRequested flag.
     LocalHeap::ThreadState old_state =
-        local_heap->state_.exchange(LocalHeap::kParked);
-    CHECK(old_state == LocalHeap::kParkedSafepointRequested ||
-          old_state == LocalHeap::kSafepoint);
+        local_heap->ClearSafepointRequestedSynchronized();
+
+    CHECK(old_state.IsParked());
+    CHECK(old_state.IsSafepointRequested());
+    CHECK_IMPLIES(old_state.IsCollectionRequested(),
+                  local_heap->is_main_thread());
   }
-
-  barrier_.Disarm();
-
-  local_heaps_mutex_.Unlock();
 }
+
+void IsolateSafepoint::UnlockMutex() { local_heaps_mutex_.Unlock(); }
 
 void IsolateSafepoint::WaitInSafepoint() { barrier_.WaitInSafepoint(); }
 
@@ -112,6 +133,7 @@ void IsolateSafepoint::Barrier::Arm() {
   DCHECK(!IsArmed());
   armed_ = true;
   stopped_ = 0;
+  cv_armed_.NotifyAll();
 }
 
 void IsolateSafepoint::Barrier::Disarm() {
@@ -158,16 +180,8 @@ void IsolateSafepoint::Barrier::WaitInUnpark() {
   }
 }
 
-SafepointScope::SafepointScope(Heap* heap) : safepoint_(heap->safepoint()) {
-  safepoint_->EnterSafepointScope(IsolateSafepoint::StopMainThread::kNo);
-}
-
-SafepointScope::~SafepointScope() {
-  safepoint_->LeaveSafepointScope(IsolateSafepoint::StopMainThread::kNo);
-}
-
 bool IsolateSafepoint::ContainsLocalHeap(LocalHeap* local_heap) {
-  base::MutexGuard guard(&local_heaps_mutex_);
+  base::RecursiveMutexGuard guard(&local_heaps_mutex_);
   LocalHeap* current = local_heaps_head_;
 
   while (current) {
@@ -179,7 +193,7 @@ bool IsolateSafepoint::ContainsLocalHeap(LocalHeap* local_heap) {
 }
 
 bool IsolateSafepoint::ContainsAnyLocalHeap() {
-  base::MutexGuard guard(&local_heaps_mutex_);
+  base::RecursiveMutexGuard guard(&local_heaps_mutex_);
   return local_heaps_head_ != nullptr;
 }
 
@@ -190,6 +204,13 @@ void IsolateSafepoint::Iterate(RootVisitor* visitor) {
     current->handles()->Iterate(visitor);
   }
 }
+
+SafepointScope::SafepointScope(Heap* heap, AllowLocalCollection allow_local)
+    : safepoint_(heap->safepoint()) {
+  safepoint_->EnterSafepointScope(allow_local);
+}
+
+SafepointScope::~SafepointScope() { safepoint_->LeaveSafepointScope(); }
 
 }  // namespace internal
 }  // namespace v8

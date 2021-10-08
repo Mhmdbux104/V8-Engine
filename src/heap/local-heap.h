@@ -8,6 +8,7 @@
 #include <atomic>
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
@@ -22,6 +23,8 @@ namespace internal {
 class Heap;
 class Safepoint;
 class LocalHandles;
+
+enum class AllowLocalCollection { kYes, kNo };
 
 // LocalHeap is used by the GC to track all threads with heap access in order to
 // stop them before performing a collection. LocalHeaps can be either Parked or
@@ -49,7 +52,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
     // The following condition checks for both kSafepointRequested (background
     // thread) and kCollectionRequested (main thread).
-    if (V8_UNLIKELY(current == kSafepointRequested)) {
+    if (V8_UNLIKELY(current.IsSafepointOrCollectionRequested())) {
       SafepointSlowPath();
     }
   }
@@ -89,6 +92,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 #endif
 
   bool IsParked();
+  bool IsRunning();
 
   Heap* heap() { return heap_; }
   Heap* AsHeap() { return heap(); }
@@ -151,26 +155,97 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void RemoveGCEpilogueCallback(GCEpilogueCallback* callback, void* data);
 
  private:
-  enum ThreadState {
-    // Threads in this state are allowed to access the heap.
-    kRunning,
-    // Thread was parked, which means that the thread is not allowed to access
-    // or manipulate the heap in any way. This is considered to be a safepoint.
-    kParked,
+  using ParkedBit = base::BitField8<bool, 0, 1>;
+  using SafepointRequestedBit = ParkedBit::Next<bool, 1>;
+  using CollectionRequestedBit = SafepointRequestedBit::Next<bool, 1>;
 
-    // SafepointRequested is used for Running threads to force Safepoint() and
-    // Park() into the slow path.
-    kSafepointRequested,
-    // A thread transitions into this state from SafepointRequested when it
-    // enters a safepoint.
-    kSafepoint,
-    // This state is used for Parked background threads and forces Unpark() into
-    // the slow path. It prevents Unpark() to succeed before the safepoint
-    // operation is finished.
-    kParkedSafepointRequested,
+  struct ThreadState final {
+   public:
+    ThreadState() = delete;
+    constexpr explicit ThreadState(uint8_t value) : raw_value_(value) {}
+
+    bool IsRunning() { return !ParkedBit::decode(raw_value_); }
+
+    ThreadState ToRunning() {
+      return ThreadState(raw_value_ & ~ParkedBit::kMask);
+    }
+
+    bool IsParked() { return ParkedBit::decode(raw_value_); }
+
+    ThreadState ToParked() {
+      return ThreadState(ParkedBit::kMask | raw_value_);
+    }
+
+    bool IsSafepointRequested() {
+      return SafepointRequestedBit::decode(raw_value_);
+    }
+
+    ThreadState SetSafepointRequested() {
+      return ThreadState(raw_value_ | SafepointRequestedBit::kMask);
+    }
+
+    ThreadState ClearSafepointRequested() {
+      return ThreadState(raw_value_ & ~SafepointRequestedBit::kMask);
+    }
+
+    bool IsCollectionRequested() {
+      return CollectionRequestedBit::decode(raw_value_);
+    }
+
+    ThreadState SetCollectionRequested() {
+      return ThreadState(raw_value_ | CollectionRequestedBit::kMask);
+    }
+
+    ThreadState ClearCollectionRequested() {
+      return ThreadState(raw_value_ & ~CollectionRequestedBit::kMask);
+    }
+
+    bool IsSafepointOrCollectionRequested() {
+      return raw_value_ &
+             (SafepointRequestedBit::kMask | CollectionRequestedBit::kMask);
+    }
+
+    uint8_t raw() { return raw_value_; }
+
+   private:
+    uint8_t raw_value_;
+
+    friend class LocalHeap;
   };
 
-  ThreadState state_relaxed() { return state_.load(std::memory_order_relaxed); }
+  static constexpr ThreadState Parked() {
+    return ThreadState(ParkedBit::kMask);
+  }
+  static constexpr ThreadState Running() { return ThreadState(0); }
+
+  bool CompareExchangeState(ThreadState& expected, ThreadState updated) {
+    return raw_state_.compare_exchange_strong(expected.raw_value_,
+                                              updated.raw());
+  }
+
+  ThreadState SetParkedSynchronized() {
+    return ThreadState(raw_state_.fetch_or(ParkedBit::kMask));
+  }
+
+  ThreadState SetSafepointRequestedSynchronized() {
+    return ThreadState(raw_state_.fetch_or(SafepointRequestedBit::kMask));
+  }
+
+  ThreadState ClearSafepointRequestedSynchronized() {
+    return ThreadState(raw_state_.fetch_and(~SafepointRequestedBit::kMask));
+  }
+
+  ThreadState SetCollectionRequestedSynchronized() {
+    return ThreadState(raw_state_.fetch_or(CollectionRequestedBit::kMask));
+  }
+
+  ThreadState ClearCollectionRequestedSynchronized() {
+    return ThreadState(raw_state_.fetch_and(~CollectionRequestedBit::kMask));
+  }
+
+  ThreadState state_relaxed() {
+    return ThreadState(raw_state_.load(std::memory_order_relaxed));
+  }
 
   // Slow path of allocation that performs GC and then retries allocation in
   // loop.
@@ -179,26 +254,28 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park() {
+  void Park(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
-    ThreadState expected = kRunning;
-    if (!state_.compare_exchange_strong(expected, kParked)) {
-      ParkSlowPath(expected);
+    uint8_t expected = Running().raw();
+    if (!raw_state_.compare_exchange_weak(expected, Parked().raw())) {
+      ParkSlowPath(allow_local);
     }
   }
 
-  void Unpark() {
+  void Unpark(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
-    ThreadState expected = kParked;
-    if (!state_.compare_exchange_strong(expected, kRunning)) {
-      UnparkSlowPath();
+    uint8_t expected = Parked().raw();
+    if (!raw_state_.compare_exchange_weak(expected, Running().raw())) {
+      UnparkSlowPath(allow_local);
     }
   }
 
-  void ParkSlowPath(ThreadState state);
-  void UnparkSlowPath();
+  void ParkSlowPath(AllowLocalCollection allow_local);
+  void UnparkSlowPath(AllowLocalCollection allow_local);
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
+  void SleepInSafepoint();
+  void SleepInUnpark();
 
   void EnsurePersistentHandles();
 
@@ -207,7 +284,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   Heap* heap_;
   bool is_main_thread_;
 
-  std::atomic<ThreadState> state_;
+  std::atomic<uint8_t> raw_state_;
 
   bool allocation_failed_;
   bool main_thread_parked_;
