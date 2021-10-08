@@ -202,6 +202,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b6fa35e8_aa4855cc",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T20:39:18Z",
+      "side": 1,
+      "message": "I originally misunderstood this comment. An InstanceType-taking version is introduced later in the GC CL, and I\u0027ve switched to using that version at this location in that CL.",
+      "parentUuid": "4d4f240a_51523561",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 62
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ecb1b9e_57a59d23",
         "filename": "src/objects/heap-object.h",
         "patchSetId": 8
