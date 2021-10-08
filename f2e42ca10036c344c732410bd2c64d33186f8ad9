@@ -86,6 +86,24 @@
       "parentUuid": "748329b8_a12c6263",
       "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25974a35_ca06fe50",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2021-10-08T04:14:44Z",
+      "side": 1,
+      "message": "https://github.com/v8/v8/blob/131c0055c9a5e039185d19584b3c95edc3164bee/src/parsing/preparser.h#L1458 \n\nIs this the same reason PreParserIdentifierToAstRawString and GetRawNameFromIdentifier doing the same thing ?",
+      "parentUuid": "c27c2417_3d9eb1ab",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
