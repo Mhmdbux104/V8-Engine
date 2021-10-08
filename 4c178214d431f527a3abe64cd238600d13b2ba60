@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5f622b_b158ee48",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T00:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e959df0_a995d0bf",
+      "range": {
+        "startLine": 1344,
+        "startChar": 1,
+        "endLine": 1350,
+        "endChar": 0
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c76519_15dda0af",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Ran out of time today, will do tomorrow.",
       "parentUuid": "d6c76519_15dda0af",
+      "range": {
+        "startLine": 2101,
+        "startChar": 12,
+        "endLine": 2101,
+        "endChar": 29
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cfce10_5e60161b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T00:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f05b37f5_d931f53a",
       "range": {
         "startLine": 2101,
         "startChar": 12,

@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5bf873_9f9fc69f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T00:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54917351_d6fb4a64",
+      "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be68be7_2da2109f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T00:14:32Z",
+      "side": 1,
+      "message": "Thanks, comment updated.",
+      "parentUuid": "51590939_19c8e8d8",
+      "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21598a31_bb33ee27",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-06T07:41:49Z",
       "side": 1,
       "message": "We could move this into Heap::MarkCompact where we also enable the AlwaysAllocateScope for the client heap. AlwaysAllocateScope updates an atomic counter so might not be super cheap here.",
+      "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a12f2a_7e867a57",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T00:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21598a31_bb33ee27",
       "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
