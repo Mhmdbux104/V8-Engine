@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16caac0a_84775857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-10-08T07:04:20Z",
+      "side": 1,
+      "message": "Nico Hartmann and Shu-yu could you reapprove my reland?",
+      "revId": "f2ebf1fa710d86b197a3aa67d9cf8c6243e64cd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
