@@ -75,6 +75,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3e0a5f_71c0d287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T10:04:50Z",
+      "side": 1,
+      "message": "LGTM % nits and a possible refactoring suggestion. Thanks!",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea1a3c03_a94c0b61",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T10:04:50Z",
+      "side": 1,
+      "message": "Refactoring idea: you could extract this logic in a function that outputs the bitfield and the absolute_value, and then move storing the map, the bitfield, the optional padding (and even the value) to a common function, which can be called once from if_onedigit and from if_zerodigits. You could then reuse the same function in LowerChangeUint64ToBigInt.",
+      "range": {
+        "startLine": 2971,
+        "startChar": 4,
+        "endLine": 2988,
+        "endChar": 49
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27865c00_845c626e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T10:04:50Z",
+      "side": 1,
+      "message": "nit: encode(0) (and in LowerChangeUint64ToBigInt too).",
+      "range": {
+        "startLine": 3005,
+        "startChar": 46,
+        "endLine": 3005,
+        "endChar": 58
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a491d294_04b20553",
