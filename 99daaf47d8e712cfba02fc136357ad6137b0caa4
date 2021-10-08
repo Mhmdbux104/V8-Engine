@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4abc9c53_bf22c9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-08T13:10:03Z",
+      "side": 1,
+      "message": "Very cool work, LGTM!",
+      "revId": "99daaf47d8e712cfba02fc136357ad6137b0caa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21164074_9d98caf3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-08T13:10:03Z",
+      "side": 1,
+      "message": "I guess this comment means that you have tested minor_mc as well, right? I suppose we run tests with minor_mc and so your second test would run with that GC as well.",
+      "revId": "99daaf47d8e712cfba02fc136357ad6137b0caa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984e5bee_35dd9ca7",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-08T13:10:03Z",
+      "side": 1,
+      "message": "Should we remove that out-commented code in this test?",
+      "revId": "99daaf47d8e712cfba02fc136357ad6137b0caa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
