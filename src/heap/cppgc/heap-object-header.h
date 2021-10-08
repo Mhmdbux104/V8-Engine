@@ -31,7 +31,7 @@ namespace internal {
 // +-----------------+------+------------------------------------------+
 // | name            | bits |                                          |
 // +-----------------+------+------------------------------------------+
-// | padding         |   32 | Only present on 64-bit platform.         |
+// | padding         |      | Padding to meet kAllocationGranularity.  |
 // +-----------------+------+------------------------------------------+
 // | GCInfoIndex     |   14 |                                          |
 // | unused          |    1 |                                          |
@@ -140,8 +140,13 @@ class HeapObjectHeader {
   inline void StoreEncoded(uint16_t bits, uint16_t mask);
 
 #if defined(V8_TARGET_ARCH_64_BIT)
-  uint32_t padding_ = 0;
-#endif  // defined(V8_TARGET_ARCH_64_BIT)
+  uint64_t padding1_ = 0;
+  uint32_t padding2_ = 0;
+#elif defined(V8_TARGET_ARCH_32_BIT)
+  uint32_t padding1_ = 0;
+#else
+#error Unsupported bitness.
+#endif
   uint16_t encoded_high_;
   uint16_t encoded_low_;
 };
@@ -164,7 +169,10 @@ const HeapObjectHeader& HeapObjectHeader::FromObject(const void* object) {
 
 HeapObjectHeader::HeapObjectHeader(size_t size, GCInfoIndex gc_info_index) {
 #if defined(V8_TARGET_ARCH_64_BIT)
-  USE(padding_);
+  USE(padding1_);
+  USE(padding2_);
+#elif defined(V8_TARGET_ARCH_32_BIT)
+  USE(padding1_);
 #endif  // defined(V8_TARGET_ARCH_64_BIT)
   DCHECK_LT(gc_info_index, GCInfoTable::kMaxIndex);
   DCHECK_EQ(0u, size & (sizeof(HeapObjectHeader) - 1));

@@ -26,7 +26,11 @@ STATIC_ASSERT(api_constants::kLargeObjectSizeThreshold ==
 // static
 CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
     cppgc::AllocationHandle& handle, size_t size, GCInfoIndex index) {
-  return static_cast<ObjectAllocator&>(handle).AllocateObject(size, index);
+  void* memory =
+      static_cast<ObjectAllocator&>(handle).AllocateObject(size, index);
+  DCHECK_EQ(
+      0u, reinterpret_cast<size_t>(memory) % __STDCPP_DEFAULT_NEW_ALIGNMENT__);
+  return memory;
 }
 
 // Using CPPGC_FORCE_ALWAYS_INLINE to guide LTO for inlining the allocation
@@ -35,8 +39,11 @@ CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
 CPPGC_FORCE_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
     cppgc::AllocationHandle& handle, size_t size, GCInfoIndex index,
     CustomSpaceIndex space_index) {
-  return static_cast<ObjectAllocator&>(handle).AllocateObject(size, index,
-                                                              space_index);
+  void* memory = static_cast<ObjectAllocator&>(handle).AllocateObject(
+      size, index, space_index);
+  DCHECK_EQ(
+      0u, reinterpret_cast<size_t>(memory) % __STDCPP_DEFAULT_NEW_ALIGNMENT__);
+  return memory;
 }
 
 }  // namespace internal

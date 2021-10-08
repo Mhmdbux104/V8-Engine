@@ -32,10 +32,13 @@ enum class AccessMode : uint8_t { kNonAtomic, kAtomic };
 // practice: long double) cannot be used unrestricted in garbage-collected
 // objects.
 #if defined(V8_TARGET_ARCH_64_BIT)
-constexpr size_t kAllocationGranularity = 8;
+constexpr size_t kAllocationGranularity = 16;
 #else   // !V8_TARGET_ARCH_64_BIT
-constexpr size_t kAllocationGranularity = 4;
+constexpr size_t kAllocationGranularity = 8;
 #endif  // !V8_TARGET_ARCH_64_BIT
+static_assert(kAllocationGranularity >= __STDCPP_DEFAULT_NEW_ALIGNMENT__,
+              "Allocation granularity must meet minimum requirement for "
+              "invoking operator new()");
 constexpr size_t kAllocationMask = kAllocationGranularity - 1;
 
 constexpr size_t kPageSizeLog2 = 17;
@@ -50,7 +53,7 @@ constexpr size_t kGuardPageSize = 4096;
 constexpr size_t kLargeObjectSizeThreshold = kPageSize / 2;
 
 constexpr GCInfoIndex kFreeListGCInfoIndex = 0;
-constexpr size_t kFreeListEntrySize = 2 * sizeof(uintptr_t);
+constexpr size_t kFreeListEntrySize = 4 * sizeof(uintptr_t);
 
 constexpr size_t kCagedHeapReservationSize = static_cast<size_t>(4) * kGB;
 constexpr size_t kCagedHeapReservationAlignment = kCagedHeapReservationSize;

@@ -26,6 +26,7 @@ class FreeList::Entry : public HeapObjectHeader {
  public:
   explicit Entry(size_t size) : HeapObjectHeader(size, kFreeListGCInfoIndex) {
     static_assert(sizeof(Entry) == kFreeListEntrySize, "Sizes must match");
+    USE(padding_);
   }
 
   Entry* Next() const { return next_; }
@@ -42,6 +43,7 @@ class FreeList::Entry : public HeapObjectHeader {
 
  private:
   Entry* next_ = nullptr;
+  uintptr_t padding_;
 };
 
 FreeList::FreeList() { Clear(); }

@@ -105,6 +105,9 @@ class MakeGarbageCollectedTraitBase
    * \returns the memory to construct an object of type T on.
    */
   V8_INLINE static void* Allocate(AllocationHandle& handle, size_t size) {
+    static_assert(alignof(T) <= __STDCPP_DEFAULT_NEW_ALIGNMENT__,
+                  "Alignment requirements of T do not fit into "
+                  "__STDCPP_DEFAULT_NEW_ALIGNMENT__.");
     static_assert(
         std::is_base_of<typename T::ParentMostGarbageCollectedType, T>::value,
         "U of GarbageCollected<U> must be a base of T. Check "
