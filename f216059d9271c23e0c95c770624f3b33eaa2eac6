@@ -16,6 +16,29 @@
       "message": "Thanks Leszek!",
       "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "892271e3_84bbccd6",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-08T15:16:59Z",
+      "side": 1,
+      "message": "what\u0027s the purpose of splitting up this and BaselineBatchCompilerJob? Why doesn\u0027t BaselineBatchCompilerJob just read BaselineCompilerTasks directly off a LockedQueue?",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
