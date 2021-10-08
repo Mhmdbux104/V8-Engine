@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43d71e2b_87622da7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-08T14:37:30Z",
+      "side": 1,
+      "message": "Actually I had meant to ask you how to explicitly test that, I didn\u0027t see an obvious way when looking through other cctests. Should I be asserting that flag is on for minor MC or something?",
+      "parentUuid": "21164074_9d98caf3",
+      "revId": "99daaf47d8e712cfba02fc136357ad6137b0caa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "984e5bee_35dd9ca7",
         "filename": "test/cctest/test-shared-strings.cc",
         "patchSetId": 6
