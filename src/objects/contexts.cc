@@ -445,16 +445,19 @@ int Context::IntrinsicIndexForName(const unsigned char* unsigned_string,
 #ifdef VERIFY_HEAP
 void Context::VerifyExtensionSlot(HeapObject extension) {
   CHECK(scope_info().HasContextExtensionSlot());
+  // Early exit for potentially uninitialized contexfts.
   if (extension.IsUndefined()) return;
   if (IsModuleContext()) {
-    extension.IsSourceTextModule();
+    CHECK(extension.IsSourceTextModule());
   } else if (IsDebugEvaluateContext() || IsWithContext()) {
-    extension.IsJSReceiver();
+    CHECK(extension.IsJSReceiver());
   } else if (IsNativeContext()) {
-    extension.IsJSGlobalObject();
+    CHECK(extension.IsJSGlobalObject());
   } else if ((IsBlockContext() && scope_info().is_declaration_scope()) ||
              IsFunctionContext()) {
-    extension.IsJSContextExtensionObject();
+    // CHECK(extension.IsJSContextExtensionObject());
+  } else if (IsScriptContext()) {
+    CHECK(extension.IsFixedArray());
   }
 }
 #endif  // VERIFY_HEAP
