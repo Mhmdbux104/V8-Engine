@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f3555f0_788558c3",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T05:55:31Z",
+      "side": 0,
+      "message": "nit: Did you remove the comment on purpose? Otherwise thanks for naming the conditions!",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 13
+      },
+      "revId": "b7e3bd9d8719b45f3f5c8c7d1d49c2273d0b6641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
