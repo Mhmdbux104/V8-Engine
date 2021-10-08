@@ -16,6 +16,69 @@
       "message": "Hi Zhin, I switched teams already. Please let Maya review this.",
       "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3057a2a_ebdb2bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T09:49:50Z",
+      "side": 1,
+      "message": "LGTM % nits, thanks!",
+      "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854b62bc_6be44415",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T09:49:50Z",
+      "side": 1,
+      "message": "nit: Did you mean `imm_iter` (without the N)?",
+      "range": {
+        "startLine": 1216,
+        "startChar": 31,
+        "endLine": 1216,
+        "endChar": 40
+      },
+      "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50ed45b_5568edfc",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-08T09:49:50Z",
+      "side": 1,
+      "message": "nit: can we move that to the loop header itself (and eventually keep using `i`)?",
+      "range": {
+        "startLine": 1185,
+        "startChar": 2,
+        "endLine": 1185,
+        "endChar": 11
+      },
+      "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
