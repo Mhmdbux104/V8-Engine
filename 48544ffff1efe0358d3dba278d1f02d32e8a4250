@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3738dd1d_4df00c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-10-08T09:37:16Z",
+      "side": 1,
+      "message": "Hi Zhin, I switched teams already. Please let Maya review this.",
+      "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
