@@ -51,6 +51,24 @@
       "parentUuid": "b2d0902b_ee15a08b",
       "revId": "6e2bd704001977a7331661a84b2c053d32e10251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be21113f_1dd429ec",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-10-09T01:13:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259fb9ff_d2e9aa3b",
+      "revId": "6e2bd704001977a7331661a84b2c053d32e10251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
