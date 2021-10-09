@@ -72,6 +72,30 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
 
 namespace {
 
+enum class ArgumentsElementType {
+  kRaw,    // Push arguments as they are.
+  kHandle  // Dereference arguments before pushing.
+};
+
+void Generate_PushArguments(MacroAssembler* masm, Register array, Register argc,
+                            Register scratch, Register scratch2,
+                            ArgumentsElementType element_type) {
+  DCHECK(!AreAliased(array, argc, scratch));
+  Label loop, entry;
+  __ mov(scratch, argc);
+  __ Branch(&entry);
+  __ bind(&loop);
+  __ Lsa(scratch2, array, scratch, kSystemPointerSizeLog2);
+  __ lw(scratch2, MemOperand(scratch2));
+  if (element_type == ArgumentsElementType::kHandle) {
+    __ lw(scratch2, MemOperand(scratch2));
+  }
+  __ push(scratch2);
+  __ bind(&entry);
+  __ Addu(scratch, scratch, Operand(-1));
+  __ Branch(&loop, greater_equal, scratch, Operand(zero_reg));
+}
+
 void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- a0     : number of arguments
@@ -90,12 +114,14 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ SmiTag(a0);
     __ Push(cp, a0);
     __ SmiUntag(a0);
-    // Set up pointer to last argument (skip receiver).
+    // Set up pointer to first argument (skip receiver).
     __ Addu(
         t2, fp,
         Operand(StandardFrameConstants::kCallerSPOffset + kSystemPointerSize));
     // Copy arguments and receiver to the expression stack.
-    __ PushArray(t2, a0, t3, t0);
+    // t2: Pointer to start of arguments.
+    // a0: Number of arguments.
+    Generate_PushArguments(masm, t2, a0, t3, t0, ArgumentsElementType::kRaw);
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
 
@@ -219,7 +245,9 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // InvokeFunction.
 
   // Copy arguments and receiver to the expression stack.
-  __ PushArray(t2, a0, t0, t1);
+  // t2: Pointer to start of argument.
+  // a0: Number of arguments.
+  Generate_PushArguments(masm, t2, a0, t0, t1, ArgumentsElementType::kRaw);
 
   // We need two copies because we may have to return the original one
   // and the calling conventions dictate that the called function pops the
@@ -549,21 +577,10 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     __ addiu(t1, a0, 1);
     Generate_CheckStackOverflow(masm, t1, t0, t2);
 
-    // Copy arguments to the stack in a loop.
+    // Copy arguments to the stack.
     // a0: argc
     // s0: argv, i.e. points to first arg
-    Label loop, entry;
-    __ Lsa(t2, s0, a0, kPointerSizeLog2);
-    __ b(&entry);
-    __ nop();  // Branch delay slot nop.
-    // t2 points past last arg.
-    __ bind(&loop);
-    __ addiu(t2, t2, -kPointerSize);
-    __ lw(t0, MemOperand(t2));  // Read next parameter.
-    __ lw(t0, MemOperand(t0));  // Dereference handle.
-    __ push(t0);                // Push parameter.
-    __ bind(&entry);
-    __ Branch(&loop, ne, s0, Operand(t2));
+    Generate_PushArguments(masm, s0, a0, t2, t0, ArgumentsElementType::kHandle);
 
     // Push the receiver.
     __ Push(a3);
@@ -1993,6 +2010,45 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
           RelocInfo::CODE_TARGET);
 }
 
+namespace {
+
+// Allocate new stack space for |count| arguments and shift all existing
+// arguments already on the stack. |pointer_to_new_space_out| points to the
+// first free slot on the stack to copy additional arguments to and
+// |argc_in_out| is updated to include |count|.
+void Generate_AllocateSpaceAndShiftExistingArguments(
+    MacroAssembler* masm, Register count, Register argc_in_out,
+    Register pointer_to_new_space_out, Register scratch1, Register scratch2,
+    Register scratch3) {
+  DCHECK(!AreAliased(count, argc_in_out, pointer_to_new_space_out, scratch1,
+                     scratch2));
+  Register old_sp = scratch1;
+  Register new_space = scratch2;
+  __ mov(old_sp, sp);
+  __ sll(new_space, count, kPointerSizeLog2);
+  __ Subu(sp, sp, Operand(new_space));
+
+  Register end = scratch2;
+  Register value = scratch3;
+  Register dest = pointer_to_new_space_out;
+  __ mov(dest, sp);
+  __ Lsa(end, old_sp, argc_in_out, kSystemPointerSizeLog2);
+  Label loop, done;
+  __ Branch(&done, gt, old_sp, Operand(end));
+  __ bind(&loop);
+  __ lw(value, MemOperand(old_sp, 0));
+  __ sw(value, MemOperand(dest, 0));
+  __ Addu(old_sp, old_sp, Operand(kSystemPointerSize));
+  __ Addu(dest, dest, Operand(kSystemPointerSize));
+  __ Branch(&loop, le, old_sp, Operand(end));
+  __ bind(&done);
+
+  // Update total number of arguments.
+  __ Addu(argc_in_out, argc_in_out, count);
+}
+
+}  // namespace
+
 // static
 void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
                                                Handle<Code> code) {
@@ -2024,24 +2080,10 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
 
   // Move the arguments already in the stack,
   // including the receiver and the return address.
-  {
-    Label copy;
-    Register src = t3, dest = t4;
-    __ mov(src, sp);
-    __ sll(t1, t0, kSystemPointerSizeLog2);
-    __ Subu(sp, sp, Operand(t1));
-    // Update stack pointer.
-    __ mov(dest, sp);
-    __ Addu(t1, a0, Operand(zero_reg));
-
-    __ bind(&copy);
-    __ Lw(t2, MemOperand(src, 0));
-    __ Sw(t2, MemOperand(dest, 0));
-    __ Subu(t1, t1, Operand(1));
-    __ Addu(src, src, Operand(kSystemPointerSize));
-    __ Addu(dest, dest, Operand(kSystemPointerSize));
-    __ Branch(&copy, ge, t1, Operand(zero_reg));
-  }
+  // t0: Number of arguments to make room for.
+  // a0: Number of arguments already on the stack.
+  // t4: Points to first free slot on the stack after arguments were shifted.
+  Generate_AllocateSpaceAndShiftExistingArguments(masm, t0, a0, t4, t3, t1, t2);
 
   // Push arguments onto the stack (thisArgument is already on the stack).
   {
@@ -2060,7 +2102,6 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     __ Addu(t4, t4, Operand(kSystemPointerSize));
     __ Branch(&loop);
     __ bind(&done);
-    __ Addu(a0, a0, t2);
   }
 
   // Tail-call to the actual Call or Construct builtin.
@@ -2116,31 +2157,17 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
 
     // Move the arguments already in the stack,
     // including the receiver and the return address.
-    {
-      Label copy;
-      Register src = t5, dest = a2;
-      __ mov(src, sp);
-      // Update stack pointer.
-      __ sll(t6, t2, kSystemPointerSizeLog2);
-      __ Subu(sp, sp, Operand(t6));
-      __ mov(dest, sp);
-      __ Addu(t7, a0, Operand(zero_reg));
-
-      __ bind(&copy);
-      __ Lw(t6, MemOperand(src, 0));
-      __ Sw(t6, MemOperand(dest, 0));
-      __ Subu(t7, t7, Operand(1));
-      __ Addu(src, src, Operand(kSystemPointerSize));
-      __ Addu(dest, dest, Operand(kSystemPointerSize));
-      __ Branch(&copy, ge, t7, Operand(zero_reg));
-    }
+    // t2: Number of arguments to make room for.
+    // a0: Number of arguments already on the stack.
+    // a2: Points to first free slot on the stack after arguments were shifted.
+    Generate_AllocateSpaceAndShiftExistingArguments(masm, t2, a0, a2, t5, t6,
+                                                    t7);
 
     // Copy arguments from the caller frame.
     // TODO(victorgomes): Consider using forward order as potentially more cache
     // friendly.
     {
       Label loop;
-      __ Addu(a0, a0, t2);
       __ bind(&loop);
       {
         __ Subu(t2, t2, Operand(1));
