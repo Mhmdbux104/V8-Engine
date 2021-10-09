@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e69982b_4369cac7",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2021-10-09T01:30:08Z",
+      "side": 1,
+      "message": "In my PDFium build, which uses V8, 32-bit MSVC warns:\n\n\\path\\to\\pdfium\\pdfium\\v8\\src/compiler/backend/instruction-codes.h(326): error C2220: the following warning is treated as an error\n\\path\\to\\pdfium\\pdfium\\v8\\src/compiler/backend/instruction-codes.h(326): warning C4065: switch statement contains \u0027default\u0027 but no \u0027case\u0027 labels\n\nIs that expected? Should I try to silence the MSVC warning?",
+      "revId": "e301d71ff52b2b4e50bd8e749d9b8c4e91dffd7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
