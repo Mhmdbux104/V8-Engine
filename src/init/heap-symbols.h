@@ -362,6 +362,7 @@
   V(_, set_string, "set")                                             \
   V(_, SetIterator_string, "Set Iterator")                            \
   V(_, setPrototypeOf_string, "setPrototypeOf")                       \
+  V(_, ShadowRealm_string, "ShadowRealm")                             \
   V(_, SharedArrayBuffer_string, "SharedArrayBuffer")                 \
   V(_, sign_string, "sign")                                           \
   V(_, smallestUnit_string, "smallestUnit")                           \
@@ -408,6 +409,7 @@
   V(_, weeks_string, "weeks")                                         \
   V(_, weekOfYear_string, "weekOfYear")                               \
   V(_, word_string, "word")                                           \
+  V(_, wrapped_function_string, "wrapped function")                   \
   V(_, writable_string, "writable")                                   \
   V(_, yearMonthFromFields_string, "yearMonthFromFields")             \
   V(_, year_string, "year")                                           \
