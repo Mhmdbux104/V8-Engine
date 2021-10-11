@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "7e6b1f0c035e2ec53bd4ec08dc727dceec58f531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1982de_51d652c8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-11T08:15:48Z",
+      "side": 1,
+      "message": "Please make this \"oh.snap\"",
+      "range": {
+        "startLine": 748,
+        "startChar": 51,
+        "endLine": 748,
+        "endChar": 54
+      },
+      "revId": "7e6b1f0c035e2ec53bd4ec08dc727dceec58f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
