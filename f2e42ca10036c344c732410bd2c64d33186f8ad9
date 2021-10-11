@@ -140,6 +140,24 @@
       "parentUuid": "c27c2417_3d9eb1ab",
       "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d12531_23e1c944",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T06:29:12Z",
+      "side": 1,
+      "message": "Is the q why PreParser defines this method? If so, it\u0027s because the PreParser uses the method (and Parser does not).",
+      "parentUuid": "25974a35_ca06fe50",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
