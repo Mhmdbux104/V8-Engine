@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1d0734_298129da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-11T16:32:29Z",
+      "side": 1,
+      "message": "LGTM with comments (based on auditing all occurrences of \"stack_state.end()\").",
+      "revId": "4dd5a0eb8aa66ab95ff12b1d28625f5f2137a511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4d3f83_ef5e6222",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5223,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-11T16:32:29Z",
+      "side": 1,
+      "message": "Isn\u0027t this (along with line 5228) another instance of the problem?\n\nAnd line 5941/5944 in CallRef(...) as well?",
+      "range": {
+        "startLine": 5223,
+        "startChar": 24,
+        "endLine": 5223,
+        "endChar": 41
+      },
+      "revId": "4dd5a0eb8aa66ab95ff12b1d28625f5f2137a511",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
