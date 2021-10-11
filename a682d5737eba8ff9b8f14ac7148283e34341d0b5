@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4c73b4_dcff1d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-11T08:18:55Z",
+      "side": 1,
+      "message": "Hi Jaro,\n\nhere\u0027s the change for:\n\n1. triggering a breakpoint that coincides with an instrumentation breakpoint\n2. sending out an instrumentation breakpoint to all sessions\n3. only sending one\n4. remembering which breakpois are instrumentation breakpoints\n\nPTAL! The stepping test + potential fix will come separately. Let me know if you want to sit together and talk about it :) I can drop by!",
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
