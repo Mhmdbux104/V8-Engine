@@ -1264,8 +1264,9 @@ static void EmitCharClass(RegExpMacroAssembler* macro_assembler,
     macro_assembler->LoadCurrentCharacter(cp_offset, on_failure, check_offset);
   }
 
-  if (cc->is_standard(zone) && macro_assembler->CheckSpecialCharacterClass(
-                                   cc->standard_type(), on_failure)) {
+  if (cc->is_standard(zone) &&
+      macro_assembler->CheckSpecialCharacterClass(
+          static_cast<base::uc16>(cc->standard_type()), on_failure)) {
     return;
   }
 
@@ -3882,8 +3883,9 @@ RegExpNode* RegExpCompiler::PreprocessRegExp(RegExpCompileData* data,
     // Add a .*? at the beginning, outside the body capture, unless
     // this expression is anchored at the beginning or sticky.
     RegExpNode* loop_node = RegExpQuantifier::ToNode(
-        0, RegExpTree::kInfinity, false, zone()->New<RegExpCharacterClass>('*'),
-        this, captured_body, data->contains_anchor);
+        0, RegExpTree::kInfinity, false,
+        zone()->New<RegExpCharacterClass>(StandardCharacterSet::kAll), this,
+        captured_body, data->contains_anchor);
 
     if (data->contains_anchor) {
       // Unroll loop once, to take care of the case that might start
@@ -3891,7 +3893,8 @@ RegExpNode* RegExpCompiler::PreprocessRegExp(RegExpCompileData* data,
       ChoiceNode* first_step_node = zone()->New<ChoiceNode>(2, zone());
       first_step_node->AddAlternative(GuardedAlternative(captured_body));
       first_step_node->AddAlternative(GuardedAlternative(zone()->New<TextNode>(
-          zone()->New<RegExpCharacterClass>('*'), false, loop_node)));
+          zone()->New<RegExpCharacterClass>(StandardCharacterSet::kAll), false,
+          loop_node)));
       node = first_step_node;
     } else {
       node = loop_node;
