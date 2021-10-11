@@ -158,6 +158,24 @@
       "parentUuid": "25974a35_ca06fe50",
       "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28cfa1bd_8383d67e",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2021-10-11T09:18:21Z",
+      "side": 1,
+      "message": "\u003e https://github.com/v8/v8/blob/131c0055c9a5e039185d19584b3c95edc3164bee/src/parsing/preparser.h#L1458 \n\u003e \n\u003e Is this the same reason PreParserIdentifierToAstRawString and GetRawNameFromIdentifier doing the same thing ?\n\nLooks PreParserIdentifierToAstRawString and GetRawNameFromIdentifier did the same thing for PreParser both in preparser.h.\n\n```cpp\n  V8_INLINE const AstRawString* PreParserIdentifierToAstRawString(\n      const PreParserIdentifier\u0026 x) {\n    return x.string_;\n  }\n\n  const AstRawString* GetRawNameFromIdentifier(const PreParserIdentifier\u0026 arg) {\n    return arg.string_;\n  }\n```",
+      "parentUuid": "50d12531_23e1c944",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
