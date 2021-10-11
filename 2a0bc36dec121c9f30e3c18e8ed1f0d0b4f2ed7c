@@ -16,6 +16,24 @@
       "message": "Perhaps not best place to ask, but can V8 build up MSVC build on CI system.\n\nThis has been an issue for too long.",
       "revId": "2a0bc36dec121c9f30e3c18e8ed1f0d0b4f2ed7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42170969_78ba0dd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-11T14:55:39Z",
+      "side": 1,
+      "message": "We don\u0027t, strictly speaking, support MSVC, so keeping that build working is more best effort and community-led; we don\u0027t want to block any of our engineers by making them fix MSVC issues. That said, it\u0027d maybe still be useful to have an FYI bot with MSVC so that we at least see when it\u0027s broken -- I\u0027ll chat to our infra team about it.",
+      "parentUuid": "49f62820_b7e38917",
+      "revId": "2a0bc36dec121c9f30e3c18e8ed1f0d0b4f2ed7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
