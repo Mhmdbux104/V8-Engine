@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6eee47e_2305d36b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-11T13:13:10Z",
+      "side": 1,
+      "message": "Hi Patrick,\nCan you give me a permission to view v8:11112 ?\nI want to know more about this modification.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
