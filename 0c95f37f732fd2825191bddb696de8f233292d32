@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b7642e7_db198736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-11T19:26:40Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "578e423a_cea084be",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-11T19:26:40Z",
+      "side": 1,
+      "message": "I would possibly add malloc and alignment attributes in a follow up.",
+      "range": {
+        "startLine": 113,
+        "startChar": 15,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec9f6bd9_e092063c",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-11T19:26:40Z",
+      "side": 1,
+      "message": "Alignment of large objects could also be split off if we wanted.",
+      "range": {
+        "startLine": 251,
+        "startChar": 26,
+        "endLine": 251,
+        "endChar": 52
+      },
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d086f41_8e704405",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-11T19:26:40Z",
+      "side": 1,
+      "message": "This refactoring into RefillLAB() could be easily split off if you want.",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
