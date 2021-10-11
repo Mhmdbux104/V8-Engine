@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af3be4c_65379486",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T05:34:49Z",
+      "side": 1,
+      "message": "Thanks for the comment, but please also update the commit message.",
+      "parentUuid": "abf7fcec_46144c68",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb52dc93_12939725",
