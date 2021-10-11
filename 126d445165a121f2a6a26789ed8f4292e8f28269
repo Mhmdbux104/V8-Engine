@@ -34,6 +34,24 @@
       "parentUuid": "7cd2d8d8_f55aaea8",
       "revId": "126d445165a121f2a6a26789ed8f4292e8f28269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac1a519_8981b720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333583
+      },
+      "writtenOn": "2021-10-11T09:19:15Z",
+      "side": 1,
+      "message": "@Leszek Looks CI job still not triggered.",
+      "parentUuid": "3e8cfa87_fead6a29",
+      "revId": "126d445165a121f2a6a26789ed8f4292e8f28269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
