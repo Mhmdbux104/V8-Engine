@@ -8,6 +8,7 @@
 #include <atomic>
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
@@ -22,6 +23,8 @@ namespace internal {
 class Heap;
 class Safepoint;
 class LocalHandles;
+
+enum class AllowLocalCollection { kYes, kNo };
 
 // LocalHeap is used by the GC to track all threads with heap access in order to
 // stop them before performing a collection. LocalHeaps can be either Parked or
@@ -246,26 +249,28 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park() {
+  void Park(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     ThreadState expected = ThreadState::Running();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
-      ParkSlowPath();
+      ParkSlowPath(allow_local);
     }
   }
 
-  void Unpark() {
+  void Unpark(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     ThreadState expected = ThreadState::Parked();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Running())) {
-      UnparkSlowPath();
+      UnparkSlowPath(allow_local);
     }
   }
 
-  void ParkSlowPath();
-  void UnparkSlowPath();
+  void ParkSlowPath(AllowLocalCollection allow_local);
+  void UnparkSlowPath(AllowLocalCollection allow_local);
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
+  void SleepInSafepoint();
+  void SleepInUnpark();
 
   void EnsurePersistentHandles();
 
