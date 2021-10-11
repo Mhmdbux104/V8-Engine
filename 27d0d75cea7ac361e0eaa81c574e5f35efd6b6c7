@@ -22,6 +22,30 @@
       },
       "revId": "27d0d75cea7ac361e0eaa81c574e5f35efd6b6c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21bb2670_b482932d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-11T12:45:48Z",
+      "side": 1,
+      "message": "Moved the method to ScopeInfo which is even slightly cleaner imho.",
+      "parentUuid": "041e0fac_f123cdf3",
+      "range": {
+        "startLine": 2782,
+        "startChar": 8,
+        "endLine": 2782,
+        "endChar": 31
+      },
+      "revId": "27d0d75cea7ac361e0eaa81c574e5f35efd6b6c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
