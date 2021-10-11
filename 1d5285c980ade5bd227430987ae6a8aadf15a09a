@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387f73ed_10c2dd1b",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-11T13:38:43Z",
+      "side": 1,
+      "message": "Wanna do the proper dance just in case?\nV8_DEPRECATED_SOON\n\nI\u0027ll regularly gc old APIs",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 17
+      },
+      "revId": "1d5285c980ade5bd227430987ae6a8aadf15a09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
