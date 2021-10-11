@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd2d8d8_f55aaea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T06:20:24Z",
+      "side": 1,
+      "message": "Leszek back to you, I\u0027m not a parsing/ owner.",
+      "revId": "126d445165a121f2a6a26789ed8f4292e8f28269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
