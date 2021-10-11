@@ -16,6 +16,52 @@
       "message": "Hi Jaro,\n\nhere\u0027s the change for:\n\n1. triggering a breakpoint that coincides with an instrumentation breakpoint\n2. sending out an instrumentation breakpoint to all sessions\n3. only sending one\n4. remembering which breakpois are instrumentation breakpoints\n\nPTAL! The stepping test + potential fix will come separately. Let me know if you want to sit together and talk about it :) I can drop by!",
       "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6e3d2f3_2f134388",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-11T11:22:11Z",
+      "side": 1,
+      "message": "This looks like we are mixing up instrumentation breakpoints for sessions. Don\u0027t we want to keep them separate for each session (just like the original did)?\n\nThis might be what we agreed to, but I did not realize we were sending actual ids around (rather than just a generic instrumentation-breakpoint-hit event).",
+      "range": {
+        "startLine": 449,
+        "startChar": 8,
+        "endLine": 449,
+        "endChar": 38
+      },
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35264ec9_6bcda47b",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-11T11:22:11Z",
+      "side": 1,
+      "message": "Again, won\u0027t this send all the regular breakpoints to all sessions rather than just to the session where the breakpoint belongs?",
+      "range": {
+        "startLine": 507,
+        "startChar": 52,
+        "endLine": 507,
+        "endChar": 72
+      },
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
