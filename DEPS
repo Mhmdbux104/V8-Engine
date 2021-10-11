@@ -579,7 +579,7 @@ hooks = [
       # Mac does not have llvm-objdump, download it for cross builds in Fuchsia.
     'name': 'llvm-objdump',
     'pattern': '.',
-    'condition': 'host_os == "mac" and checkout_fuchsia',
+    'condition': '(checkout_mac and host_os != "mac") or checkout_fuchsia',
     'action': ['python', 'tools/clang/scripts/update.py',
                '--package=objdump'],
   },
