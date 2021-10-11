@@ -317,6 +317,9 @@ int RelocInfo::target_address_size() {
 HeapObject RelocInfo::target_object() {
   DCHECK(IsCodeTarget(rmode_) || IsEmbeddedObjectMode(rmode_));
   if (IsCompressedEmbeddedObject(rmode_)) {
+    // When external code space is enabled one must use target_object_no_host()
+    // getter and pass proper cage base value.
+    CHECK(!V8_EXTERNAL_CODE_SPACE_BOOL);
     CHECK(!host_.is_null());
     Object o = static_cast<Object>(DecompressTaggedPointer(
         host_.ptr(), ReadUnalignedValue<Tagged_t>(pc_)));
@@ -332,6 +335,7 @@ HeapObject RelocInfo::target_object_no_host(PtrComprCageBase cage_base) {
     Tagged_t compressed = ReadUnalignedValue<Tagged_t>(pc_);
     DCHECK(!HAS_SMI_TAG(compressed));
     Object obj(DecompressTaggedPointer(cage_base, compressed));
+    DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !obj.IsCode(cage_base));
     return HeapObject::cast(obj);
   }
   DCHECK(IsFullEmbeddedObject(rmode_) || IsDataEmbeddedObject(rmode_));
