@@ -16,6 +16,24 @@
       "message": "Shu, fyi, gcc compile failures due to unused variable https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20gcc/13596/overview",
       "revId": "a57d9aaba93289509451671585d19ef4c1d178fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b582037_d6567ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-11T23:12:46Z",
+      "side": 1,
+      "message": "Thanks for the heads up, fixing coming up.",
+      "parentUuid": "efdb1268_76d6b91c",
+      "revId": "a57d9aaba93289509451671585d19ef4c1d178fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
