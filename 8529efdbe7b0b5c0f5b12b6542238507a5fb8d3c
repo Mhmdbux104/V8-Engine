@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fceceb20_dd980417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-11T23:12:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this is the right fix, but seems harmless.\n\nArguably the bug is that clusterfuzz is running without always passing --testing-d8-test-runner, maybe?",
+      "revId": "8529efdbe7b0b5c0f5b12b6542238507a5fb8d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a2ebb9f_b20ef690",
+        "filename": "test/mjsunit/regress/regress-crbug-1258603.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-11T23:12:03Z",
+      "side": 1,
+      "message": "This flag is to skip a path in the implementation of OptimizeOsr that would assert that %PrepareFunctionForOptimization needs first to be called on the callee.",
+      "range": {
+        "startLine": 5,
+        "startChar": 43,
+        "endLine": 5,
+        "endChar": 70
+      },
+      "revId": "8529efdbe7b0b5c0f5b12b6542238507a5fb8d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
