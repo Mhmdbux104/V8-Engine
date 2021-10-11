@@ -63,6 +63,7 @@ FEATURE_FLAGS = {
   'class-static-block': '--harmony-class-static-blocks',
   'resizable-arraybuffer': '--harmony-rab-gsab',
   'array-find-from-last': '--harmony_array_find_last',
+  'ShadowRealm': '--harmony-shadow-realm',
 }
 
 SKIPPED_FEATURES = set([])

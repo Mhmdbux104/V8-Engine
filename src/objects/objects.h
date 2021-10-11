@@ -59,11 +59,13 @@
 //         - JSFunctionOrBoundFunction
 //           - JSBoundFunction
 //           - JSFunction
+//           - JSWrappedFunction
 //         - JSGeneratorObject
 //         - JSMapIterator
 //         - JSMessageObject
 //         - JSRegExp
 //         - JSSetIterator
+//         - JSShadowRealm
 //         - JSStringIterator
 //         - JSTemporalCalendar
 //         - JSTemporalDuration
