@@ -605,6 +605,7 @@ const Char* String::GetChars(
 Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
                                AllocationType allocation) {
   if (string->IsConsString()) {
+    DCHECK(!string->InSharedHeap());
     Handle<ConsString> cons = Handle<ConsString>::cast(string);
     if (cons->IsFlat()) {
       string = handle(cons->first(), isolate);
@@ -1259,6 +1260,13 @@ SubStringRange::iterator SubStringRange::begin() {
 
 SubStringRange::iterator SubStringRange::end() {
   return SubStringRange::iterator(string_, first_ + length_, no_gc_);
+}
+
+// static
+bool String::IsInPlaceInternalizable(Isolate* isolate, String string) {
+  return !isolate->factory()
+              ->GetInPlaceInternalizedStringMap(string.map())
+              .is_null();
 }
 
 }  // namespace internal

@@ -476,8 +476,7 @@ if (build_with_chromium && v8_current_cpu == "arm64" &&
 }
 
 # Enable the virtual memory cage on 64-bit Chromium builds.
-if (build_with_chromium &&
-    (v8_current_cpu == "arm64" || v8_current_cpu == "x64")) {
+if (build_with_chromium && v8_enable_pointer_compression_shared_cage) {
   # The cage is incompatible with lsan.
   v8_enable_virtual_memory_cage = !is_lsan
 }
@@ -1745,6 +1744,7 @@ torque_files = [
   "src/objects/js-proxy.tq",
   "src/objects/js-regexp-string-iterator.tq",
   "src/objects/js-regexp.tq",
+  "src/objects/js-temporal-objects.tq",
   "src/objects/js-weak-refs.tq",
   "src/objects/literal-objects.tq",
   "src/objects/map.tq",
@@ -3142,6 +3142,8 @@ v8_header_set("v8_internal_headers") {
     "src/objects/js-regexp.h",
     "src/objects/js-segments-inl.h",
     "src/objects/js-segments.h",
+    "src/objects/js-temporal-objects-inl.h",
+    "src/objects/js-temporal-objects.h",
     "src/objects/js-weak-refs-inl.h",
     "src/objects/js-weak-refs.h",
     "src/objects/keys.h",
@@ -3326,6 +3328,8 @@ v8_header_set("v8_internal_headers") {
     "src/snapshot/roots-serializer.h",
     "src/snapshot/serializer-deserializer.h",
     "src/snapshot/serializer.h",
+    "src/snapshot/shared-heap-deserializer.h",
+    "src/snapshot/shared-heap-serializer.h",
     "src/snapshot/snapshot-compression.h",
     "src/snapshot/snapshot-data.h",
     "src/snapshot/snapshot-source-sink.h",
@@ -3993,6 +3997,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/builtins/builtins-sharedarraybuffer.cc",
     "src/builtins/builtins-string.cc",
     "src/builtins/builtins-symbol.cc",
+    "src/builtins/builtins-temporal.cc",
     "src/builtins/builtins-trace.cc",
     "src/builtins/builtins-typed-array.cc",
     "src/builtins/builtins-weak-refs.cc",
@@ -4332,6 +4337,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/snapshot/roots-serializer.cc",
     "src/snapshot/serializer-deserializer.cc",
     "src/snapshot/serializer.cc",
+    "src/snapshot/shared-heap-deserializer.cc",
+    "src/snapshot/shared-heap-serializer.cc",
     "src/snapshot/snapshot-compression.cc",
     "src/snapshot/snapshot-data.cc",
     "src/snapshot/snapshot-source-sink.cc",
