@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1792dd_40ffdd4d",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T12:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32310f76_4a20ef95",
+      "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c4e6d82_a19662cd",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-10-11T12:11:29Z",
       "side": 1,
       "message": "nit: This is pretty inconsistent.\nWe should either add the else branch back or change this \"else if\" to \"if\"",
+      "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebd5ca5_82e9d6b7",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T12:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c4e6d82_a19662cd",
       "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ccda1c8_9cc8edb5",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T12:25:35Z",
+      "side": 1,
+      "message": "They are ;)",
+      "parentUuid": "7f874f50_84664500",
+      "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddd8cf3b_8b448869",
@@ -103,6 +157,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3438f107_5718184d",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T12:25:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddd8cf3b_8b448869",
+      "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7dc264_601dc317",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T12:25:35Z",
+      "side": 1,
+      "message": "It\u0027s there on purpose to visually separate the \u0027real\u0027 comment (above) from the \u0027called from..\u0027 marker.",
+      "parentUuid": "ddd8cf3b_8b448869",
+      "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a27c17a5_5193a118",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-10-11T12:11:29Z",
       "side": 1,
       "message": "nit: I think CanReadUnaligned() can be marked const.",
+      "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271dd80e_0cde2b67",
+        "filename": "src/regexp/regexp-macro-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-11T12:25:35Z",
+      "side": 1,
+      "message": "Done. I didn\u0027t go through all methods exhaustively, especially not the virtual ones.",
+      "parentUuid": "a27c17a5_5193a118",
       "revId": "0e57da3c15b61f8dd3e0541d850ced3c033959f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
