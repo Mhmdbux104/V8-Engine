@@ -22,6 +22,30 @@
       },
       "revId": "b7e3bd9d8719b45f3f5c8c7d1d49c2273d0b6641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85de02e4_54f2df19",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-11T15:25:02Z",
+      "side": 0,
+      "message": "I thought the new code made it clear, so the comment was unnecessary :)",
+      "parentUuid": "9f3555f0_788558c3",
+      "range": {
+        "startLine": 416,
+        "startChar": 0,
+        "endLine": 417,
+        "endChar": 13
+      },
+      "revId": "b7e3bd9d8719b45f3f5c8c7d1d49c2273d0b6641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
