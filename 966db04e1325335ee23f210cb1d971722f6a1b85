@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "966db04e1325335ee23f210cb1d971722f6a1b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f22f237_030e97ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-11T15:36:53Z",
+      "side": 1,
+      "message": "Nice! LGTM. Just a nit and a suggestion!",
+      "revId": "966db04e1325335ee23f210cb1d971722f6a1b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6299bc_695bba19",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-11T15:36:53Z",
+      "side": 1,
+      "message": "suggestion: what about something like?\n\nCHECK(ValidExtensionSlot(...))\n\nand then a function\nbool ValidExtensionSlot(...) {\n... return ...\n}",
+      "range": {
+        "startLine": 456,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 3
+      },
+      "revId": "966db04e1325335ee23f210cb1d971722f6a1b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff10d63_fe35bf2c",
+        "filename": "test/cctest/compiler/test-js-context-specialization.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-11T15:36:53Z",
+      "side": 1,
+      "message": "nit: do we need that?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "966db04e1325335ee23f210cb1d971722f6a1b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
