@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1067ab03_c050bea0",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-11T09:40:27Z",
+      "side": 1,
+      "message": "is it safe to mutate this concurrently? Some of the builtins read this field, they may re-read it (e.g. if a register is clobbered) expecting the value to stay the same.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "892271e3_84bbccd6",
         "filename": "src/baseline/baseline-batch-compiler.cc",
         "patchSetId": 5
@@ -36,6 +59,76 @@
         "startChar": 8,
         "endLine": 143,
         "endChar": 21
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360885b7_106d1674",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-11T09:40:27Z",
+      "side": 1,
+      "message": "Discussed offline, let\u0027s investigate more dynamic pipelining in further work.",
+      "parentUuid": "892271e3_84bbccd6",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4912daba_a8f47c0e",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-11T09:40:27Z",
+      "side": 1,
+      "message": "I believe this should loop until the queue is drained, the scheduler won\u0027t necessarily the Run method `queue.size()` times.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 17
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6ddd77_74ad7169",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-11T09:40:27Z",
+      "side": 1,
+      "message": "this is no longer 1-thread.",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 45
       },
       "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
