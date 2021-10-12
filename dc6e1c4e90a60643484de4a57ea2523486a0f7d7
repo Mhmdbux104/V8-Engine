@@ -52,6 +52,24 @@
       "parentUuid": "d7cac93c_fa2eefb0",
       "revId": "dc6e1c4e90a60643484de4a57ea2523486a0f7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850ff079_57c3b3a2",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-12T15:38:00Z",
+      "side": 1,
+      "message": "See https://chromium-review.googlesource.com/c/v8/v8/+/3218989",
+      "parentUuid": "5e083ee6_e6e6ece7",
+      "revId": "dc6e1c4e90a60643484de4a57ea2523486a0f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
