@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "718dafbd_69926c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "LGTM, really nice optimization, thanks! Only a few nits (not trying to bikeshed on names, just suggestions for what might make it easier for someone after us to read - feel free to ignore some).",
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a24671_ed17f473",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "Is it possible that b1 !\u003d b2, but still b1-\u003eid().ToInt() \u003d\u003d b2-\u003eid().ToInt()?",
+      "range": {
+        "startLine": 1183,
+        "startChar": 6,
+        "endLine": 1183,
+        "endChar": 14
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d158a566_c4569845",
         "filename": "src/compiler/scheduler.cc",
         "patchSetId": 1
@@ -43,6 +83,76 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b5277827_d349a7b3",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "Definitely! I like the metaphor of the bus serving as a cache for the passengers (of course, it\u0027s small and fast, unlike the S-bahn). \u003d)",
+      "parentUuid": "d158a566_c4569845",
+      "range": {
+        "startLine": 1202,
+        "startChar": 5,
+        "endLine": 1202,
+        "endChar": 49
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093e1915_19245c94",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "nit: given that below we compare it with 2 and we increase it an even number of times, I guess this deserves a comment too.",
+      "range": {
+        "startLine": 1222,
+        "startChar": 6,
+        "endLine": 1222,
+        "endChar": 30
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4a266f_7c99a1f9",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "nit: this key1 (and key2) correspond to the id\u0027s of the basic blocks, right? Then maybe names like id1 and id2 might be easier to read.",
+      "range": {
+        "startLine": 1244,
+        "startChar": 8,
+        "endLine": 1244,
+        "endChar": 12
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ec7e53d_2e2f8f94",
         "filename": "src/compiler/scheduler.cc",
         "patchSetId": 1
@@ -59,6 +169,76 @@
         "startChar": 7,
         "endLine": 1271,
         "endChar": 33
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1640b81_b87f42e5",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "Sg that it still belongs to this CL.",
+      "parentUuid": "5ec7e53d_2e2f8f94",
+      "range": {
+        "startLine": 1271,
+        "startChar": 7,
+        "endLine": 1271,
+        "endChar": 33
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00177d7c_79f07d66",
+        "filename": "src/compiler/scheduler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "nit: a typedef for this might be nice, even if it\u0027s simply CommonDominatorCache.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e4fb0c_c65c024c",
+        "filename": "src/compiler/scheduler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-12T12:01:40Z",
+      "side": 1,
+      "message": "nit: a comment about what the function returns would be nice, at least for me it\u0027s not obvious from the name.\n[edit] or maybe a name like \"GetCommonDominatorIfCached\"?",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 37
       },
       "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
