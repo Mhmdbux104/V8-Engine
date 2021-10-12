@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32635178_d79c8e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-10-12T00:36:53Z",
+      "side": 1,
+      "message": "Hi, Toon, Shu. This is the bootstrap of ShadowRealm proposal. May I have your review on this? Thanks!",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
