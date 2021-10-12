@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a86110a9a829cc774c9ebcdfb201294410c11e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b9d80f_5fded082",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-12T08:52:01Z",
+      "side": 1,
+      "message": "What\u0027s it with the postmortem-metadata.py?",
+      "revId": "a86110a9a829cc774c9ebcdfb201294410c11e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
