@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59454fdd_aa9ca0e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-12T08:10:38Z",
+      "side": 1,
+      "message": "Thanks for the review Jaro! I\u0027ve captured our discussions in answered comments / TODO notes in the code. I\u0027ve also added more output in the test output to make sure that we do not report any breakpoints when only hitting an instrumentation breakpoint. PTAL!",
+      "revId": "40b04d90aa0dcb4412ef3a3e50158b5ac0fb1ccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

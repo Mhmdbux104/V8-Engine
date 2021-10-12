@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9fc30d_a5476bfa",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-12T08:10:38Z",
+      "side": 1,
+      "message": "To capture offline discussion: the v8-debugger doesn\u0027t know about the breakpoints in the agents (which breakpoint belongs to which agent). At this point, it only propagates the information of hit breakpoints to the agent, and the agent is responsible for filtering out what info is relevant to them.\n\nThe pause event is sent to all agents, and those that have set the instrumentation breakpoints will receive \u0027instrumentation\u0027 as reason, while the others will receive \u0027other\u0027 as reason (they know that it stopped, but don\u0027t know why).",
+      "parentUuid": "a6e3d2f3_2f134388",
+      "range": {
+        "startLine": 449,
+        "startChar": 8,
+        "endLine": 449,
+        "endChar": 38
+      },
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35264ec9_6bcda47b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-11T11:22:11Z",
       "side": 1,
       "message": "Again, won\u0027t this send all the regular breakpoints to all sessions rather than just to the session where the breakpoint belongs?",
+      "range": {
+        "startLine": 507,
+        "startChar": 52,
+        "endLine": 507,
+        "endChar": 72
+      },
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39337fdd_62ed60f3",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-12T08:10:38Z",
+      "side": 1,
+      "message": "Relates to comment above.",
+      "parentUuid": "35264ec9_6bcda47b",
       "range": {
         "startLine": 507,
         "startChar": 52,
