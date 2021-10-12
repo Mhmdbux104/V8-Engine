@@ -16,6 +16,23 @@
       "message": "ptal, these are working as intended",
       "revId": "769b988a10ca5b683b8f1ab0c73029bd8eeb7d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce20471_94ca986f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T15:55:02Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "769b988a10ca5b683b8f1ab0c73029bd8eeb7d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
