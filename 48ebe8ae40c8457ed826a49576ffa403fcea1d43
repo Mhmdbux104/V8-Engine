@@ -16,6 +16,23 @@
       "message": "Hello, would you please review this proposal?\n\nToon: I\u0027ve included you as an owner of both src/heap and src/wasm, but I\u0027d appreciate any comments on the overall approach as well.\n\nThanks!",
       "revId": "48ebe8ae40c8457ed826a49576ffa403fcea1d43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5736f3a7_c4681093",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-12T15:31:29Z",
+      "side": 1,
+      "message": "LGTM\n\n@Toon: Can you please take a look as well.",
+      "revId": "48ebe8ae40c8457ed826a49576ffa403fcea1d43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
