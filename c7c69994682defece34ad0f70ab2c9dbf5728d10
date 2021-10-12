@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c51ee009_06af0fc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-12T05:17:27Z",
+      "side": 1,
+      "message": "Since I\u0027ll be offline for most of today, +1 with comments. It\u0027d be great to clarify naming or modify `target_host` behavior instead of switching to _no_host.\n\nThanks!",
+      "revId": "c7c69994682defece34ad0f70ab2c9dbf5728d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273d5191_7e25fa41",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-12T05:17:27Z",
+      "side": 1,
+      "message": "General q: would it be possible to modify the `target_object` method instead, to transparently switch to the correct behavior?",
+      "revId": "c7c69994682defece34ad0f70ab2c9dbf5728d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
