@@ -16,6 +16,24 @@
       "message": "I don\u0027t think a scheduled assert break (or exception, or OOM) can necessarily be triggered at the same position as the instrumentation breakpoint. However, I decided to make it clear what other reasons for breaking (that we know of at this point) can be.",
       "revId": "89c774a742513e85099b74a593e849e9ea47f4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81660d3a_bb80639c",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-12T08:45:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "677f1b3f_f3a50dc2",
+      "revId": "89c774a742513e85099b74a593e849e9ea47f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

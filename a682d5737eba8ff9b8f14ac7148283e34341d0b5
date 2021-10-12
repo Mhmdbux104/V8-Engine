@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f3660d_20ed1610",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-12T08:45:08Z",
+      "side": 1,
+      "message": "As discussed offline, this is by design - we already send all regular breakpoints.",
+      "parentUuid": "a6e3d2f3_2f134388",
+      "range": {
+        "startLine": 449,
+        "startChar": 8,
+        "endLine": 449,
+        "endChar": 38
+      },
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35264ec9_6bcda47b",
@@ -101,6 +125,30 @@
       "writtenOn": "2021-10-12T08:10:38Z",
       "side": 1,
       "message": "Relates to comment above.",
+      "parentUuid": "35264ec9_6bcda47b",
+      "range": {
+        "startLine": 507,
+        "startChar": 52,
+        "endLine": 507,
+        "endChar": 72
+      },
+      "revId": "a682d5737eba8ff9b8f14ac7148283e34341d0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901b4dea_c2903b09",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-12T08:45:08Z",
+      "side": 1,
+      "message": "As discussed offline, even the original code sends all the regular breakpoints to all the sessions.",
       "parentUuid": "35264ec9_6bcda47b",
       "range": {
         "startLine": 507,
