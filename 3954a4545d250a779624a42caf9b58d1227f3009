@@ -140,6 +140,30 @@
       },
       "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed29c7e_3a72b28a",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-12T11:06:38Z",
+      "side": 1,
+      "message": "current_state is used in the DCHECKs below as well.",
+      "parentUuid": "e8046791_8366ff64",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
