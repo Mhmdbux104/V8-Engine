@@ -52,6 +52,176 @@
       "parentUuid": "c38a6efb_3f1a5dd1",
       "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00ec169_1735ca03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "Thanks for the port! You are right about the comments in interface-descriptor-arch-inl.h. I missed them. Thanks for pointing it out!\nI have some comments about your changes. Some might be because I don\u0027t know the architectures and misunderstood something. PTAL",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac9e51f_e7532f65",
+        "filename": "src/baseline/loong64/baseline-assembler-loong64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "You can use masm()-\u003eDropArguments() here.\nMakes the code easier to read and makes future changes around argument handling easier.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b0ca6e_96655903",
+        "filename": "src/baseline/mips/baseline-assembler-mips-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "DropArguments() here as well.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1afb97b_99b6cd57",
+        "filename": "src/baseline/mips64/baseline-assembler-mips64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "And also DropArguments() here.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33c375d4_0358f054",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "I don\u0027t know the loong64 ISA, but from the context I would assume the semantics are \"move if argument 3 is zero\"? In that case the instructions here are not correct anymore. JSParameterCount(0) is 1 if the receiver is included.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75130011_9101cde8",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "As mentioned above in Generate_FunctionPrototypeApply: This might be incorrect now.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b956643_0251e505",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "As mentioned above in Generate_FunctionPrototypeApply: This might be incorrect now.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25ed139f_e63c4ddd",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "As mentioned in builtins-loong64, this might be incorrect.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d2a5db_10c94ac0",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "As mentioned in builtins-loong64, this might be incorrect.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e086dd2_58299b3c",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T07:58:35Z",
+      "side": 1,
+      "message": "As mentioned in builtins-loong64, this might be incorrect.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
