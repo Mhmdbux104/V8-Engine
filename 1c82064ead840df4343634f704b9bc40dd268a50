@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83e8f359_8aee1f8a",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T09:24:14Z",
+      "side": 1,
+      "message": "nit: std::max(alignof(T), internal::api_constants::kDefaultAlignment) could possibly work",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab0b7a6_e26609bd",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T09:24:14Z",
+      "side": 1,
+      "message": "nit: maybe\nstatic_assert(api_constants::kMaxSupportedAlignment % kGuaranteedObjectAlignment \u003d\u003d 0)\nto also make sure that one is multiple of the other?",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 55
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0d44b1_f5d5d78a",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T09:24:14Z",
+      "side": 1,
+      "message": "hm, should then |kAllocationGranularity| be |sizeof(HeapObjectHeader)| below, even if their equality is asserted?",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 24
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ffb9de4_8c1e5c65",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T09:24:14Z",
+      "side": 1,
+      "message": "Since Sweeper also uses 8-byte fillers, maybe would make sense to have HeapObjectHeader::CreateFiller()?",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 70
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
