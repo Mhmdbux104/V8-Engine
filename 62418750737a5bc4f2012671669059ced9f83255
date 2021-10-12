@@ -34,6 +34,24 @@
       "parentUuid": "6c1967e6_d144f0ed",
       "revId": "62418750737a5bc4f2012671669059ced9f83255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177abb1e_dee6d8f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T21:18:54Z",
+      "side": 1,
+      "message": "this would need reverting as well https://chromium-review.googlesource.com/c/v8/v8/+/3218984",
+      "parentUuid": "9648d6da_1f345d83",
+      "revId": "62418750737a5bc4f2012671669059ced9f83255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
