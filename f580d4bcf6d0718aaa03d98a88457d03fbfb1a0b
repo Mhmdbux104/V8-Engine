@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f580d4bcf6d0718aaa03d98a88457d03fbfb1a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86765dd4_370679d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-12T15:03:37Z",
+      "side": 1,
+      "message": "Phew, this looks very intrusive, and might cost significant performance (storing and passing around additional std::vectors). Fiddling with stack offsets of existing stack slots looks dangerous, and easy to get wrong.\n\nCan we try to find a solution where we track the \"next spill offset\" or \"used stack size\" (which should be identical) per block, and then we can basically \"allocate\" the stack slots for return values before starting to generate code for the block?",
+      "revId": "f580d4bcf6d0718aaa03d98a88457d03fbfb1a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
