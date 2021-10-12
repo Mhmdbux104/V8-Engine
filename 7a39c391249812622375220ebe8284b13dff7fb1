@@ -16,6 +16,23 @@
       "message": "Fix the single-generation bot breakages. E.g. https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20single%20generation/2294/overview",
       "revId": "7a39c391249812622375220ebe8284b13dff7fb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d433a87d_e810088c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-12T08:27:52Z",
+      "side": 1,
+      "message": "Thanks! LGTM",
+      "revId": "7a39c391249812622375220ebe8284b13dff7fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
