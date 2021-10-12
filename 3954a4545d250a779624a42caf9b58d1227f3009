@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc0e740_81f24197",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-12T09:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71970415_30cf9bb6",
+      "range": {
+        "startLine": 1325,
+        "startChar": 59,
+        "endLine": 1325,
+        "endChar": 60
+      },
+      "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74952a85_dad669e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-12T08:39:51Z",
       "side": 1,
       "message": "I am missing something here. How can `current_state` have IsSafepointRequested when you construct it above (L169) using `ThreadState::Parked()`?",
+      "range": {
+        "startLine": 181,
+        "startChar": 13,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1032d2fc_023fe7a8",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-12T09:01:33Z",
+      "side": 1,
+      "message": "It is updated in CompareExchangeStrong just like compare_exchange_strong would do.",
+      "parentUuid": "74952a85_dad669e4",
       "range": {
         "startLine": 181,
         "startChar": 13,

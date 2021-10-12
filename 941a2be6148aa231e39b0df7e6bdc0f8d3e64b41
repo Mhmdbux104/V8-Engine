@@ -386,6 +386,30 @@
       },
       "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a4088c_44e04af9",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-12T09:01:33Z",
+      "side": 1,
+      "message": "Safepoints aren\u0027t too frequent and there is only a very small number of LocalHeaps. I doubt we could measure this at all. I think the CHECKs are relatively cheap compared to the atomic operation in ClearSafepointRequested(). Should only be bitmasking + cmp instruction of a value that\u0027s already in a register AFAICT, only the CHECK_IMPLIES line might cost an additional load (likely same cache line as next_, which we would check in the loop anyways) but usually IsCollectionRequested() would be false anyways (and should be guaranteed to be false on background threads).\n\nI can change those to DCHECKs if you like but IMHO they are valuable to see that the safepointing protocol holds even in the wild.",
+      "parentUuid": "4de2b571_a9f1c1c5",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 9
+      },
+      "revId": "941a2be6148aa231e39b0df7e6bdc0f8d3e64b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
