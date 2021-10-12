@@ -259,6 +259,30 @@
       },
       "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8c0252_b184dce8",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T13:03:45Z",
+      "side": 1,
+      "message": "Sorry, missed that! :)",
+      "parentUuid": "00f3ad26_a8336c64",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 70
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
