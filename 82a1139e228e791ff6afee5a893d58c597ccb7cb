@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbc431b_00805343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T10:31:17Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d158a566_c4569845",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1202,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T10:31:17Z",
+      "side": 1,
+      "message": "What do you think, code comment of the week? :-)",
+      "range": {
+        "startLine": 1202,
+        "startChar": 5,
+        "endLine": 1202,
+        "endChar": 49
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec7e53d_2e2f8f94",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T10:31:17Z",
+      "side": 1,
+      "message": "The changes in this function are independent from the rest of the CL. This is a static function, so we can\u0027t use {Scheduler::common_dominator_cache_} here. Without this custom caching solution, scheduling the function I was looking at went from 42s to 0.5s; modifying this function yields an additional 0.5s -\u003e 0.2s improvement.",
+      "range": {
+        "startLine": 1271,
+        "startChar": 7,
+        "endLine": 1271,
+        "endChar": 33
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
