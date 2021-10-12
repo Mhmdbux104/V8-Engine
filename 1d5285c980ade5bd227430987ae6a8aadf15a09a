@@ -46,6 +46,30 @@
       },
       "revId": "1d5285c980ade5bd227430987ae6a8aadf15a09a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0f7071_e882099e",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-12T06:47:58Z",
+      "side": 1,
+      "message": "technically yes :P but I think given that no embedder actually ever implemented streaming compilation we should be fine.",
+      "parentUuid": "bd351985_b188dfe8",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 17
+      },
+      "revId": "1d5285c980ade5bd227430987ae6a8aadf15a09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
