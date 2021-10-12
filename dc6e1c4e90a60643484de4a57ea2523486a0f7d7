@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4abf1c_670281a7",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-12T11:06:42Z",
+      "side": 1,
+      "message": "Should we remove this method, and rename SyncValidateResult to SyncValidate?",
+      "revId": "dc6e1c4e90a60643484de4a57ea2523486a0f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
