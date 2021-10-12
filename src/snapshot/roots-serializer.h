@@ -46,7 +46,7 @@ class RootsSerializer : public Serializer {
   // Serializes |object| if not previously seen and returns its cache index.
   int SerializeInObjectCache(Handle<HeapObject> object);
 
- private:
+  // private:
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;
   void Synchronize(VisitorSynchronization::SyncTag tag) override;
