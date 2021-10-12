@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b43698_d856c4b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T18:07:19Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "d8a9ff996ff2656fc2c4eb745900bb4f8583beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a67fe73_e00aa3c1",
+        "filename": "src/heap/cppgc/free-list.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T18:07:19Z",
+      "side": 1,
+      "message": "I changed the return type here to return the bounds directly so that the caller doesn\u0027t have to assume anything and realized that only a single path requires the bounds.\n\nCreating a separate function allowed the compiler (-O3, no PGO, no LTO) to create better code in the main sweeper path (RegularFreeHandler) that creates free list entries.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "d8a9ff996ff2656fc2c4eb745900bb4f8583beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
