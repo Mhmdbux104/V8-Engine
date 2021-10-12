@@ -33,6 +33,24 @@
       "message": "LGTM. As this only skips tests (for a not officially supported platform), I think this can even be merged without explicit approval.",
       "revId": "6fd169d51f3e972d0a524f6c1981e43e2f319df9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82419dc1_ee5495d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-10-12T12:36:55Z",
+      "side": 1,
+      "message": "Thank you.",
+      "parentUuid": "ee18389c_a89d46ff",
+      "revId": "6fd169d51f3e972d0a524f6c1981e43e2f319df9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
