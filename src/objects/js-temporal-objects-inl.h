@@ -91,6 +91,18 @@ BIT_FIELD_ACCESSORS(JSTemporalCalendar, flags, calendar_index,
 
 BOOL_ACCESSORS(JSTemporalTimeZone, flags, is_offset, IsOffsetBit::kShift)
 
+// Special handling of sign
+inline int32_t JSTemporalTimeZone::offset_milliseconds() const {
+  int32_t v = OffsetMillisecondsOrTimeZoneIndexBits::decode(flags());
+  v |= ((int32_t{1} << (OffsetMillisecondsOrTimeZoneIndexBits::kSize - 1) & v)
+            ? (static_cast<uint32_t>(int32_t{-1})
+               << OffsetMillisecondsOrTimeZoneIndexBits::kSize)
+            : 0);
+  CHECK_GE(24 * 60 * 60 * 1000, v);
+  CHECK_LE(-24 * 60 * 60 * 1000, v);
+  return v;
+}
+
 BIT_FIELD_ACCESSORS(JSTemporalTimeZone, flags,
                     offset_milliseconds_or_time_zone_index,
                     JSTemporalTimeZone::OffsetMillisecondsOrTimeZoneIndexBits)
