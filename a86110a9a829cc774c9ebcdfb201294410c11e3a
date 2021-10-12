@@ -33,6 +33,24 @@
       "message": "What\u0027s it with the postmortem-metadata.py?",
       "revId": "a86110a9a829cc774c9ebcdfb201294410c11e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30a7de1_5e6cbe5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-12T09:33:39Z",
+      "side": 1,
+      "message": "ups, I accidentally formatted it (most importantly, I needed to update the regexp to handle comments in the instance type lists)",
+      "parentUuid": "47b9d80f_5fded082",
+      "revId": "a86110a9a829cc774c9ebcdfb201294410c11e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
