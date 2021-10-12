@@ -33,6 +33,24 @@
       "message": "nit: Specifying the underlying type (char) would make sense in this case.",
       "revId": "10b8e98f52a0656933cd98d3c7553fbddffb4837",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff735a2_0436a773",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-12T08:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0ee1e9_4d498951",
+      "revId": "10b8e98f52a0656933cd98d3c7553fbddffb4837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
