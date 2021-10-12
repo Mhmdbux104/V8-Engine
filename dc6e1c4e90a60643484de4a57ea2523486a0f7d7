@@ -16,6 +16,24 @@
       "message": "Should we remove this method, and rename SyncValidateResult to SyncValidate?",
       "revId": "dc6e1c4e90a60643484de4a57ea2523486a0f7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7cac93c_fa2eefb0",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-12T11:46:26Z",
+      "side": 1,
+      "message": "I am reluctant to do so because this method is used by the C API and we should probably not expose ModuleResult there.",
+      "parentUuid": "6f4abf1c_670281a7",
+      "revId": "dc6e1c4e90a60643484de4a57ea2523486a0f7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
