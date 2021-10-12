@@ -68,9 +68,14 @@ struct MemoryChunk {
                                                kFlagsOffset);
   }
 
-  V8_INLINE Heap* GetHeap() {
+  V8_INLINE Heap* GetHeapOrNull() {
     Heap* heap = *reinterpret_cast<Heap**>(reinterpret_cast<Address>(this) +
                                            kHeapOffset);
+    return heap;
+  }
+
+  V8_INLINE Heap* GetHeap() {
+    Heap* heap = GetHeapOrNull();
     DCHECK_NOT_NULL(heap);
     return heap;
   }

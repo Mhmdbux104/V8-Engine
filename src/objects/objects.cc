@@ -1840,6 +1840,15 @@ void Smi::SmiPrint(std::ostream& os) const { os << value(); }
 void HeapObject::HeapObjectShortPrint(std::ostream& os) {
   os << AsHex::Address(this->ptr()) << " ";
 
+  if (V8_EXTERNAL_CODE_SPACE_BOOL && IsCode()) {
+    Code code = Code::cast(*this);
+    os << "<Code " << CodeKindToString(code.kind());
+    if (code.is_builtin()) {
+      os << " " << Builtins::name(code.builtin_id());
+    }
+    os << ">";
+    return;
+  }
   if (IsString()) {
     HeapStringAllocator allocator;
     StringStream accumulator(&allocator);

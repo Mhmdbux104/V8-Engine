@@ -83,17 +83,6 @@ V8_INLINE bool IsFreeSpaceOrFiller(InstanceType instance_type) {
 
 }  // namespace InstanceTypeChecker
 
-// TODO(v8:7786): For instance types that have a single map instance on the
-// roots, and when that map is a embedded in the binary, compare against the map
-// pointer rather than looking up the instance type.
-#define TYPE_CHECKER(type, ...)                                           \
-  DEF_GETTER(HeapObject, Is##type, bool) {                                \
-    return InstanceTypeChecker::Is##type(map(cage_base).instance_type()); \
-  }
-
-INSTANCE_TYPE_CHECKERS(TYPE_CHECKER)
-#undef TYPE_CHECKER
-
 }  // namespace internal
 }  // namespace v8
 

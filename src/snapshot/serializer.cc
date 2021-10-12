@@ -683,32 +683,33 @@ void Serializer::ObjectSerializer::Serialize() {
     PrintF("\n");
   }
 
-  if (object_->IsExternalString()) {
+  PtrComprCageBase cage_base(isolate());
+  if (object_->IsExternalString(cage_base)) {
     SerializeExternalString();
     return;
   } else if (!ReadOnlyHeap::Contains(*object_)) {
     // Only clear padding for strings outside the read-only heap. Read-only heap
     // should have been cleared elsewhere.
-    if (object_->IsSeqOneByteString()) {
+    if (object_->IsSeqOneByteString(cage_base)) {
       // Clear padding bytes at the end. Done here to avoid having to do this
       // at allocation sites in generated code.
       Handle<SeqOneByteString>::cast(object_)->clear_padding();
-    } else if (object_->IsSeqTwoByteString()) {
+    } else if (object_->IsSeqTwoByteString(cage_base)) {
       Handle<SeqTwoByteString>::cast(object_)->clear_padding();
     }
   }
-  if (object_->IsJSTypedArray()) {
+  if (object_->IsJSTypedArray(cage_base)) {
     SerializeJSTypedArray();
     return;
-  } else if (object_->IsJSArrayBuffer()) {
+  } else if (object_->IsJSArrayBuffer(cage_base)) {
     SerializeJSArrayBuffer();
     return;
   }
 
   // We don't expect fillers.
-  DCHECK(!object_->IsFreeSpaceOrFiller());
+  DCHECK(!object_->IsFreeSpaceOrFiller(cage_base));
 
-  if (object_->IsScript()) {
+  if (object_->IsScript(cage_base)) {
     // Clear cached line ends.
     Oddball undefined = ReadOnlyRoots(isolate()).undefined_value();
     Handle<Script>::cast(object_)->set_line_ends(undefined);
@@ -827,11 +828,12 @@ void Serializer::ObjectSerializer::VisitPointers(HeapObject host,
                                                  MaybeObjectSlot start,
                                                  MaybeObjectSlot end) {
   HandleScope scope(isolate());
+  PtrComprCageBase cage_base(isolate());
   DisallowGarbageCollection no_gc;
 
   MaybeObjectSlot current = start;
   while (current < end) {
-    while (current < end && (*current)->IsSmi()) {
+    while (current < end && current.load(cage_base).IsSmi()) {
       ++current;
     }
     if (current < end) {
@@ -839,15 +841,15 @@ void Serializer::ObjectSerializer::VisitPointers(HeapObject host,
     }
     // TODO(ishell): Revisit this change once we stick to 32-bit compressed
     // tagged values.
-    while (current < end && (*current)->IsCleared()) {
+    while (current < end && current.load(cage_base).IsCleared()) {
       sink_->Put(kClearedWeakReference, "ClearedWeakReference");
       bytes_processed_so_far_ += kTaggedSize;
       ++current;
     }
     HeapObject current_contents;
     HeapObjectReferenceType reference_type;
-    while (current < end &&
-           (*current)->GetHeapObject(&current_contents, &reference_type)) {
+    while (current < end && current.load(cage_base).GetHeapObject(
+                                &current_contents, &reference_type)) {
       // Write a weak prefix if we need it. This has to be done before the
       // potential pending object serialization.
       if (reference_type == HeapObjectReferenceType::WEAK) {
@@ -896,8 +898,7 @@ void Serializer::ObjectSerializer::VisitCodePointer(HeapObject host,
   HandleScope scope(isolate());
   DisallowGarbageCollection no_gc;
 
-  // TODO(v8:11880): support external code space.
-  PtrComprCageBase code_cage_base = GetPtrComprCageBase(host);
+  PtrComprCageBase code_cage_base(isolate()->code_cage_base());
   Object contents = slot.load(code_cage_base);
   DCHECK(HAS_STRONG_HEAP_OBJECT_TAG(contents.ptr()));
   DCHECK(contents.IsCode());
@@ -1106,13 +1107,14 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
     __msan_check_mem_is_initialized(
         reinterpret_cast<void*>(object_start + base), bytes_to_output);
 #endif  // MEMORY_SANITIZER
-    if (object_->IsBytecodeArray()) {
+    PtrComprCageBase cage_base(isolate_);
+    if (object_->IsBytecodeArray(cage_base)) {
       // The bytecode age field can be changed by GC concurrently.
       byte field_value = BytecodeArray::kNoAgeBytecodeAge;
       OutputRawWithCustomField(sink_, object_start, base, bytes_to_output,
                                BytecodeArray::kBytecodeAgeOffset,
                                sizeof(field_value), &field_value);
-    } else if (object_->IsDescriptorArray()) {
+    } else if (object_->IsDescriptorArray(cage_base)) {
       // The number of marked descriptors field can be changed by GC
       // concurrently.
       static byte field_value[2] = {0};
@@ -1120,7 +1122,8 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
           sink_, object_start, base, bytes_to_output,
           DescriptorArray::kRawNumberOfMarkedDescriptorsOffset,
           sizeof(field_value), field_value);
-    } else if (V8_EXTERNAL_CODE_SPACE_BOOL && object_->IsCodeDataContainer()) {
+    } else if (V8_EXTERNAL_CODE_SPACE_BOOL &&
+               object_->IsCodeDataContainer(cage_base)) {
       // The CodeEntryPoint field is just a cached value which will be
       // recomputed after deserialization, so write zeros to keep the snapshot
       // deterministic.

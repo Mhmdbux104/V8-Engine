@@ -4063,7 +4063,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
                   slot.address() - CodeDataContainer::kCodeOffset);
               DCHECK(host.IsCodeDataContainer(cage_base));
               return UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(
-                  host, cage_base, code_cage_base, CodeObjectSlot(slot));
+                  host, cage_base, code_cage_base,
+                  CodeObjectSlot(slot.address()));
             },
             SlotSet::FREE_EMPTY_BUCKETS);
         chunk_->ReleaseSlotSet<OLD_TO_CODE>();
