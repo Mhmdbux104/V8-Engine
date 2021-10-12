@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2285f1_eb57e2f5",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T13:16:06Z",
+      "side": 1,
+      "message": "(Resolving)",
+      "parentUuid": "578e423a_cea084be",
+      "range": {
+        "startLine": 113,
+        "startChar": 15,
+        "endLine": 113,
+        "endChar": 23
+      },
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec9f6bd9_e092063c",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85746c3a_cd0f92b8",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T13:16:06Z",
+      "side": 1,
+      "message": "(Resolving)",
+      "parentUuid": "ec9f6bd9_e092063c",
+      "range": {
+        "startLine": 251,
+        "startChar": 26,
+        "endLine": 251,
+        "endChar": 52
+      },
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d086f41_8e704405",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-11T19:26:40Z",
       "side": 1,
       "message": "This refactoring into RefillLAB() could be easily split off if you want.",
+      "range": {
+        "startLine": 173,
+        "startChar": 22,
+        "endLine": 173,
+        "endChar": 50
+      },
+      "revId": "0c95f37f732fd2825191bddb696de8f233292d32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd945e01_ca9a335c",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T13:16:06Z",
+      "side": 1,
+      "message": "(Resolving)",
+      "parentUuid": "8d086f41_8e704405",
       "range": {
         "startLine": 173,
         "startChar": 22,
