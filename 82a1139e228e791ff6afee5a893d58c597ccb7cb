@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cae2cdf6_54996e6a",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T14:25:17Z",
+      "side": 1,
+      "message": "I would be very surprised if block IDs were not unique. See `Schedule::NewBasicBlock()` for the ID generation scheme.",
+      "parentUuid": "f6a24671_ed17f473",
+      "range": {
+        "startLine": 1183,
+        "startChar": 6,
+        "endLine": 1183,
+        "endChar": 14
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d158a566_c4569845",
         "filename": "src/compiler/scheduler.cc",
         "patchSetId": 1
@@ -128,6 +152,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "900eccd9_40d1fd2e",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T14:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "093e1915_19245c94",
+      "range": {
+        "startLine": 1222,
+        "startChar": 6,
+        "endLine": 1222,
+        "endChar": 30
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5746c95a_4bf7e624",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T14:25:17Z",
+      "side": 1,
+      "message": "It turns out I don\u0027t need this line any more since the last round of cleanup I did before originally uploading this CL. (It previously served to avoid unnecessary overwriting of existing cache entries.) Dropped.",
+      "range": {
+        "startLine": 1227,
+        "startChar": 8,
+        "endLine": 1227,
+        "endChar": 66
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d4a266f_7c99a1f9",
@@ -141,6 +212,30 @@
       "writtenOn": "2021-10-12T12:01:40Z",
       "side": 1,
       "message": "nit: this key1 (and key2) correspond to the id\u0027s of the basic blocks, right? Then maybe names like id1 and id2 might be easier to read.",
+      "range": {
+        "startLine": 1244,
+        "startChar": 8,
+        "endLine": 1244,
+        "endChar": 12
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49fab93_c627b08f",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T14:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4a266f_7c99a1f9",
       "range": {
         "startLine": 1244,
         "startChar": 8,
@@ -221,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f458bd6_7648e4b7",
+        "filename": "src/compiler/scheduler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T14:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00177d7c_79f07d66",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 42
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8e4fb0c_c65c024c",
@@ -234,6 +353,30 @@
       "writtenOn": "2021-10-12T12:01:40Z",
       "side": 1,
       "message": "nit: a comment about what the function returns would be nice, at least for me it\u0027s not obvious from the name.\n[edit] or maybe a name like \"GetCommonDominatorIfCached\"?",
+      "range": {
+        "startLine": 114,
+        "startChar": 14,
+        "endLine": 114,
+        "endChar": 37
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f366f8bc_74932062",
+        "filename": "src/compiler/scheduler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-12T14:25:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8e4fb0c_c65c024c",
       "range": {
         "startLine": 114,
         "startChar": 14,
