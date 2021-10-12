@@ -436,10 +436,9 @@ void InitMergeRegion(LiftoffAssembler::CacheState* state,
 }  // namespace
 
 // TODO(clemensb): Don't copy the full parent state (this makes us N^2).
-void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
-                                             uint32_t num_locals,
-                                             uint32_t arity,
-                                             uint32_t stack_depth) {
+void LiftoffAssembler::CacheState::InitMerge(
+    const CacheState& source, uint32_t num_locals, uint32_t arity,
+    uint32_t stack_depth, const std::vector<int>& merge_spill_offsets) {
   // |------locals------|---(in between)----|--(discarded)--|----merge----|
   //  <-- num_locals --> <-- stack_depth -->^stack_base      <-- arity -->
 
@@ -481,6 +480,9 @@ void LiftoffAssembler::CacheState::InitMerge(const CacheState& source,
   InitMergeRegion(this, source_begin + stack_base + discarded,
                   target_begin + stack_base, arity, keep_merge_stack_slots,
                   kConstantsNotAllowed, kNoReuseRegisters, used_regs);
+  for (size_t i = 0; i < merge_spill_offsets.size(); ++i) {
+    target_begin[stack_base + i].set_offset(merge_spill_offsets[i]);
+  }
 
   // Initialize the locals region. Here, stack slots stay stack slots (because
   // they do not move). Try to keep register in registers, but avoid duplicates.
@@ -714,6 +716,20 @@ void LiftoffAssembler::MergeFullStackWith(CacheState& target,
   // TODO(clemensb): Reuse the same StackTransferRecipe object to save some
   // allocations.
   StackTransferRecipe transfers(this);
+#ifdef DEBUG
+  // Check that no destination offset conflicts with a source.
+  for (uint32_t i = 0, e = target.stack_height(); i < e; ++i) {
+    if (target.stack_state[i].is_stack()) {
+      for (size_t j = 0; j < source.stack_height(); ++j) {
+        if (j == i) continue;
+        const VarState& src = source.stack_state[j];
+        const VarState& dst = target.stack_state[i];
+        DCHECK(src.offset() <= dst.offset() - element_size_bytes(dst.kind()) ||
+               src.offset() - element_size_bytes(src.kind()) >= dst.offset());
+      }
+    }
+  }
+#endif
   for (uint32_t i = 0, e = source.stack_height(); i < e; ++i) {
     transfers.TransferStackSlot(target.stack_state[i], source.stack_state[i]);
   }
@@ -742,6 +758,20 @@ void LiftoffAssembler::MergeStackWith(CacheState& target, uint32_t arity,
   uint32_t stack_base = stack_height - arity;
   uint32_t target_stack_base = target_stack_height - arity;
   StackTransferRecipe transfers(this);
+#ifdef DEBUG
+  // Check that no destination offset conflicts with a source.
+  for (uint32_t i = 0; i < target_stack_base + arity; ++i) {
+    if (target.stack_state[i].is_stack()) {
+      for (size_t j = 0; j < cache_state_.stack_height(); ++j) {
+        if (j == i) continue;
+        const VarState& src = cache_state_.stack_state[j];
+        const VarState& dst = target.stack_state[i];
+        DCHECK(src.offset() <= dst.offset() - element_size_bytes(dst.kind()) ||
+               src.offset() - element_size_bytes(src.kind()) >= dst.offset());
+      }
+    }
+  }
+#endif
   for (uint32_t i = 0; i < target_stack_base; ++i) {
     transfers.TransferStackSlot(target.stack_state[i],
                                 cache_state_.stack_state[i]);
