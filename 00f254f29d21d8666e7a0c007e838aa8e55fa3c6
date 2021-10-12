@@ -1,0 +1,249 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be1dde7c_23df27eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "lgtm, thanks for the clarifications!\n\nI sprinkled a few const as it made it easier for me to follow when a state is changed and when it\u0027s merely inspected",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6249f968_3819d170",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "Lets add a comment here around \"CAS failed, so state was Parked with an additional request.\"",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe37b0f_bfbd7653",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const ThreadState",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 15
+      },
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92009959_8f9f0a3c",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "`const bool`\n\n(I would also be okay to avoid the name and just return the call)",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 253,
+        "endChar": 10
+      },
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91492488_cc89e0aa",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b199e83_4ff49fd6",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9ec791_53a24bb9",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86061e59_46333b6b",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1da08a3_b69fad7e",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b947830c_51f4001e",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "Move up static methods to start of the \"public\" section.",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38c822b9_f2b16fd5",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "final",
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8a4e267_ba2e1529",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751936f8_f065ad02",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 13
+      },
+      "revId": "00f254f29d21d8666e7a0c007e838aa8e55fa3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -93,6 +93,53 @@
       },
       "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09a3ffc_029443ed",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "1032d2fc_023fe7a8",
+      "range": {
+        "startLine": 181,
+        "startChar": 13,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8046791_8366ff64",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T09:18:23Z",
+      "side": 1,
+      "message": "Just DCHECK(state_.load_related().IsRunning()?",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "3954a4545d250a779624a42caf9b58d1227f3009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
