@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL again\nMichael, PTAL @ heap",
       "revId": "7a35a15cc0c78db67742f332bbbbf3f051c8d071",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4ada46_9ca13e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-12T13:10:40Z",
+      "side": 1,
+      "message": "Still lgtm, ty",
+      "revId": "7a35a15cc0c78db67742f332bbbbf3f051c8d071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
