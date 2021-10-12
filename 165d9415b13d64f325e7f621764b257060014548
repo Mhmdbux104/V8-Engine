@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fd5523_1f5308ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T21:38:04Z",
+      "side": 1,
+      "message": "Anton, ptal\n\nMichael: This would fix the crasher in case nobody reverts until this is landed :) ",
+      "revId": "165d9415b13d64f325e7f621764b257060014548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
