@@ -211,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0293a5_9055ffbd",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-12T09:33:25Z",
+      "side": 1,
+      "message": "Ah I did miss that. Thanks for clarifying.",
+      "parentUuid": "dd6750e1_02d760e9",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75130011_9101cde8",
