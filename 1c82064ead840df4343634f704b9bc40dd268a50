@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "308e5992_594f9e21",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T11:28:59Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "5e147688_eaf66487",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 157,
+        "endChar": 25
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab0b7a6_e26609bd",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Done, I created `Filler` in free-list.h. LMK if that doesn\u0027t work for you.",
       "parentUuid": "1ffb9de4_8c1e5c65",
+      "range": {
+        "startLine": 174,
+        "startChar": 1,
+        "endLine": 174,
+        "endChar": 70
+      },
+      "revId": "1c82064ead840df4343634f704b9bc40dd268a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f712b27_e9d2c79a",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T11:28:59Z",
+      "side": 1,
+      "message": "Even better. Shall we also replace\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/free-list.cc;l\u003d75;drc\u003de882b8e4a8272f65cb14c608d3d2bc4f0512aa20;bpv\u003d1;bpt\u003d1\nwith Filler::CreateAt?",
+      "parentUuid": "abaafa4d_02e21b8e",
       "range": {
         "startLine": 174,
         "startChar": 1,
