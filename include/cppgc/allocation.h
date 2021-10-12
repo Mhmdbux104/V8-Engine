@@ -18,6 +18,23 @@
 #include "cppgc/type-traits.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
+#if defined(__has_attribute)
+
+// From https://clang.llvm.org/docs/AttributeReference.html#malloc
+//
+// The `malloc` attribute indicates that the function acts like a system memory
+// allocation function, returning a pointer to allocated storage disjoint from
+// the storage for any other object accessible to the caller.
+#if __has_attribute(malloc)
+#define CPPGC_MALLOC_FN __attribute__((malloc))
+#endif  // __has_attribute(malloc)
+
+#endif  // defined(__has_attribute)
+
+#if !defined(CPPGC_MALLOC_FN)
+#define CPPGC_MALLOC_FN
+#endif
+
 namespace cppgc {
 
 /**
@@ -104,15 +121,15 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
   };
 
  private:
-  static void* Allocate(cppgc::AllocationHandle& handle, size_t size,
-                        GCInfoIndex index);
-  static void* Allocate(cppgc::AllocationHandle& handle, size_t size,
-                        AlignVal alignment, GCInfoIndex index);
-  static void* Allocate(cppgc::AllocationHandle& handle, size_t size,
-                        GCInfoIndex index, CustomSpaceIndex space_index);
-  static void* Allocate(cppgc::AllocationHandle& handle, size_t size,
-                        AlignVal alignment, GCInfoIndex index,
-                        CustomSpaceIndex space_index);
+  static void* CPPGC_MALLOC_FN Allocate(cppgc::AllocationHandle&, size_t,
+                                        GCInfoIndex);
+  static void* CPPGC_MALLOC_FN Allocate(cppgc::AllocationHandle&, size_t,
+                                        AlignVal, GCInfoIndex);
+  static void* CPPGC_MALLOC_FN Allocate(cppgc::AllocationHandle&, size_t,
+                                        GCInfoIndex, CustomSpaceIndex);
+  static void* CPPGC_MALLOC_FN Allocate(cppgc::AllocationHandle&, size_t,
+                                        AlignVal, GCInfoIndex,
+                                        CustomSpaceIndex);
 
   friend class HeapObjectHeader;
 };
@@ -285,5 +302,7 @@ V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
 }
 
 }  // namespace cppgc
+
+#undef CPPGC_MALLOC_FN
 
 #endif  // INCLUDE_CPPGC_ALLOCATION_H_
