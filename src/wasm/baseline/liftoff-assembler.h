@@ -148,6 +148,7 @@ class LiftoffAssembler : public TurboAssembler {
     }
 
     int offset() const { return spill_offset_; }
+    void set_offset(int value) { spill_offset_ = value; }
 
     Register gp_reg() const { return reg().gp(); }
     DoubleRegister fp_reg() const { return reg().fp(); }
@@ -428,7 +429,8 @@ class LiftoffAssembler : public TurboAssembler {
 
     // TODO(clemensb): Don't copy the full parent state (this makes us N^2).
     void InitMerge(const CacheState& source, uint32_t num_locals,
-                   uint32_t arity, uint32_t stack_depth);
+                   uint32_t arity, uint32_t stack_depth,
+                   const std::vector<int>& merge_spill_offsets = {});
 
     void Steal(const CacheState& source);
 
@@ -492,7 +494,8 @@ class LiftoffAssembler : public TurboAssembler {
   void PrepareLoopArgs(int num);
 
   int NextSpillOffset(ValueKind kind) {
-    int offset = TopSpillOffset() + SlotSizeForType(kind);
+    int offset = std::max(reserved_spill_offset_, TopSpillOffset()) +
+                 SlotSizeForType(kind);
     if (NeedsAlignment(kind)) {
       offset = RoundUp(offset, SlotSizeForType(kind));
     }
@@ -1533,6 +1536,8 @@ class LiftoffAssembler : public TurboAssembler {
     bailout_detail_ = detail;
   }
 
+  void SetReservedSpillOffset(int val) { reserved_spill_offset_ = val; }
+
  private:
   LiftoffRegister LoadI64HalfIntoRegister(VarState slot, RegPairHalf half);
 
@@ -1551,6 +1556,8 @@ class LiftoffAssembler : public TurboAssembler {
   CacheState cache_state_;
   // The maximum spill offset for slots in the value stack.
   int max_used_spill_offset_ = StaticStackFrameSize();
+  // Reserve stack space below this offset for later use.
+  int reserved_spill_offset_ = 0;
   // The amount of memory needed for register spills in OOL code.
   int ool_spill_space_size_ = 0;
   LiftoffBailoutReason bailout_reason_ = kSuccess;
