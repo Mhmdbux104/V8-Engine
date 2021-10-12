@@ -349,6 +349,8 @@ class LiftoffCompiler {
     std::unique_ptr<TryInfo> try_info;
     // Number of exceptions on the stack below this control.
     int num_exceptions = 0;
+    // Spill offsets for the results of this block.
+    std::vector<int> result_spill_offsets;
 
     MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(Control);
 
@@ -1092,6 +1094,29 @@ class LiftoffCompiler {
     // The Liftoff stack includes implicit exception refs stored for catch
     // blocks, so that they can be rethrown.
     block->num_exceptions = num_exceptions_;
+    // Ensure that spill slots allocated inside the block don't interfere with
+    // slots in the merge region. For loops, the merge values are already on the
+    // stack, so just reserve the current top spill offset. For other blocks,
+    // allocate the spill slots now.
+    if (block->is_loop()) {
+      auto& stack_state = __ cache_state()->stack_state;
+      if (!stack_state.empty()) {
+        __ SetReservedSpillOffset(stack_state.back().offset());
+      }
+    } else {
+      int offset = __ TopSpillOffset();
+      for (uint32_t i = 0; i < block->end_merge.arity; ++i) {
+        auto kind = block->end_merge[i].type.kind();
+        offset += __ SlotSizeForType(kind);
+        if (__ NeedsAlignment(kind)) {
+          offset = RoundUp(offset, __ SlotSizeForType(kind));
+        }
+        block->result_spill_offsets.push_back(offset);
+      }
+      if (block->end_merge.arity > 0) {
+        __ SetReservedSpillOffset(block->result_spill_offsets.back());
+      }
+    }
   }
 
   void Block(FullDecoder* decoder, Control* block) { PushControl(block); }
@@ -1355,9 +1380,9 @@ class LiftoffCompiler {
       // the both arms of this if. Thus init the merge point from the else
       // state, then merge the if state into that.
       DCHECK_EQ(c->start_merge.arity, c->end_merge.arity);
-      c->label_state.InitMerge(c->else_state->state, __ num_locals(),
-                               c->start_merge.arity,
-                               c->stack_depth + c->num_exceptions);
+      c->label_state.InitMerge(
+          c->else_state->state, __ num_locals(), c->start_merge.arity,
+          c->stack_depth + c->num_exceptions, c->result_spill_offsets);
       __ MergeFullStackWith(c->label_state, *__ cache_state());
       __ emit_jump(c->label.get());
       // Merge the else state into the end state.
@@ -1410,6 +1435,10 @@ class LiftoffCompiler {
     }
 
     if (!c->label.get()->is_bound()) __ bind(c->label.get());
+    Control* pred = decoder->control_at(decoder->control_depth() - 2);
+    if (!pred->result_spill_offsets.empty()) {
+      __ SetReservedSpillOffset(pred->result_spill_offsets.back());
+    }
   }
 
   void GenerateCCall(const LiftoffRegister* result_regs,
@@ -2497,7 +2526,8 @@ class LiftoffCompiler {
     if (!target->br_merge()->reached) {
       target->label_state.InitMerge(
           *__ cache_state(), __ num_locals(), target->br_merge()->arity,
-          target->stack_depth + target->num_exceptions);
+          target->stack_depth + target->num_exceptions,
+          target->result_spill_offsets);
     }
     __ MergeStackWith(target->label_state, target->br_merge()->arity,
                       target->is_loop() ? LiftoffAssembler::kBackwardJump
@@ -2605,9 +2635,9 @@ class LiftoffCompiler {
   void Else(FullDecoder* decoder, Control* c) {
     if (c->reachable()) {
       if (!c->end_merge.reached) {
-        c->label_state.InitMerge(*__ cache_state(), __ num_locals(),
-                                 c->end_merge.arity,
-                                 c->stack_depth + c->num_exceptions);
+        c->label_state.InitMerge(
+            *__ cache_state(), __ num_locals(), c->end_merge.arity,
+            c->stack_depth + c->num_exceptions, c->result_spill_offsets);
       }
       __ MergeFullStackWith(c->label_state, *__ cache_state());
       __ emit_jump(c->label.get());
