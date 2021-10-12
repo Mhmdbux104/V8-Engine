@@ -70,6 +70,30 @@
       },
       "revId": "1d5285c980ade5bd227430987ae6a8aadf15a09a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd3064b_e53c0171",
+        "filename": "include/v8-script.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-12T10:23:59Z",
+      "side": 1,
+      "message": "SG",
+      "parentUuid": "7e0f7071_e882099e",
+      "range": {
+        "startLine": 470,
+        "startChar": 4,
+        "endLine": 470,
+        "endChar": 17
+      },
+      "revId": "1d5285c980ade5bd227430987ae6a8aadf15a09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
