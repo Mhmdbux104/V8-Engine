@@ -52,6 +52,24 @@
       "parentUuid": "9648d6da_1f345d83",
       "revId": "62418750737a5bc4f2012671669059ced9f83255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9705156_67fac1cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-12T21:27:26Z",
+      "side": 1,
+      "message": "Indeed, the issue you are seeing is this CL.",
+      "parentUuid": "177abb1e_dee6d8f2",
+      "revId": "62418750737a5bc4f2012671669059ced9f83255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
