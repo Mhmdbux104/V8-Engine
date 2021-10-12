@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536336b1_5b7ae378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-12T14:40:25Z",
+      "side": 1,
+      "message": "Could you rubber-stamp the merge, please?",
+      "revId": "eb00cf8b40cfc49c2f5a700247b5e2b914037a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
