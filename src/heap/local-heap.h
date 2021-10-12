@@ -198,8 +198,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   class AtomicThreadState final {
    public:
-    constexpr explicit AtomicThreadState(ThreadState state)
-        : raw_state_(state.raw()) {}
+    explicit AtomicThreadState(ThreadState state) : raw_state_(state.raw()) {}
 
     bool CompareExchangeStrong(ThreadState& expected, ThreadState updated) {
       return raw_state_.compare_exchange_strong(expected.raw_state_,
