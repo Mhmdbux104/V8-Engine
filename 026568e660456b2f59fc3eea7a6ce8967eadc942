@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9785ac1a_22fc127e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-12T12:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2af7eba_51f4f8de",
+      "revId": "026568e660456b2f59fc3eea7a6ce8967eadc942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ebe0caa1_10d1c6bd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "010a6561_6a3d5400",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-12T12:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f049894c_7e454a08",
+      "revId": "026568e660456b2f59fc3eea7a6ce8967eadc942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "702da414_008ad8da",
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d738350c_a4c81759",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-12T12:23:52Z",
+      "side": 1,
+      "message": "I followed your suggestion and merged both methods to one:\n  RelocInfo::target_object(PtrComprCageBase cage_base)",
+      "parentUuid": "702da414_008ad8da",
+      "revId": "026568e660456b2f59fc3eea7a6ce8967eadc942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8da9e7_09d9ce41",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-10-12T05:17:27Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "026568e660456b2f59fc3eea7a6ce8967eadc942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbcf4914_e81c0fbe",
+        "filename": "src/codegen/x64/assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-12T12:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e8da9e7_09d9ce41",
       "revId": "026568e660456b2f59fc3eea7a6ce8967eadc942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

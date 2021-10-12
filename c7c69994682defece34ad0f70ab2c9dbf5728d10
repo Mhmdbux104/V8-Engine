@@ -33,6 +33,24 @@
       "message": "General q: would it be possible to modify the `target_object` method instead, to transparently switch to the correct behavior?",
       "revId": "c7c69994682defece34ad0f70ab2c9dbf5728d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe97b8c1_88ed0c0a",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-12T12:23:52Z",
+      "side": 1,
+      "message": "Good idea! Done!",
+      "parentUuid": "273d5191_7e25fa41",
+      "revId": "c7c69994682defece34ad0f70ab2c9dbf5728d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
