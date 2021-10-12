@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "852db0a6_030081af",
+        "filename": "src/baseline/loong64/baseline-assembler-loong64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac9e51f_e7532f65",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7b0ca6e_96655903",
@@ -105,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69fa494_16dd7101",
+        "filename": "src/baseline/mips/baseline-assembler-mips-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7b0ca6e_96655903",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1afb97b_99b6cd57",
@@ -118,6 +154,24 @@
       "writtenOn": "2021-10-12T07:58:35Z",
       "side": 1,
       "message": "And also DropArguments() here.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea0d196_4b1ffb85",
+        "filename": "src/baseline/mips64/baseline-assembler-mips64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1afb97b_99b6cd57",
       "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd6750e1_02d760e9",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1908,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Movz really means \"move if argument 3 is zero\", you are right;\nAnd I subtracted JSParameterCount(0) above to correct.",
+      "parentUuid": "33c375d4_0358f054",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75130011_9101cde8",
         "filename": "src/builtins/loong64/builtins-loong64.cc",
         "patchSetId": 5
@@ -152,6 +224,24 @@
       "writtenOn": "2021-10-12T07:58:35Z",
       "side": 1,
       "message": "As mentioned above in Generate_FunctionPrototypeApply: This might be incorrect now.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74895e83_84d1be4d",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2000,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75130011_9101cde8",
       "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b7714f_ae8cfca5",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2061,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b956643_0251e505",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ed139f_e63c4ddd",
@@ -186,6 +294,24 @@
       "writtenOn": "2021-10-12T07:58:35Z",
       "side": 1,
       "message": "As mentioned in builtins-loong64, this might be incorrect.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3dfe33_cfd31a0e",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "25ed139f_e63c4ddd",
       "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e922e97b_7e747d35",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15d2a5db_10c94ac0",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e086dd2_58299b3c",
@@ -220,6 +364,24 @@
       "writtenOn": "2021-10-12T07:58:35Z",
       "side": 1,
       "message": "As mentioned in builtins-loong64, this might be incorrect.",
+      "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2383ce43_e1a2aff9",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6e086dd2_58299b3c",
       "revId": "5b6094d83629830753f83f158f5b21dad61dedba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

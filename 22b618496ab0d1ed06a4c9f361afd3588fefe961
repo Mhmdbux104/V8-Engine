@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b704055_bb9b946f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Thanks for your comments!",
+      "revId": "22b618496ab0d1ed06a4c9f361afd3588fefe961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ae1c20_297b5e1a",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-10-12T09:03:31Z",
+      "side": 1,
+      "message": "Replace mov with sub.",
+      "revId": "22b618496ab0d1ed06a4c9f361afd3588fefe961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
