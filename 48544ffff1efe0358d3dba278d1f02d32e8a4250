@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67adb5a0_455ad5b4",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-12T00:15:33Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "854b62bc_6be44415",
+      "range": {
+        "startLine": 1216,
+        "startChar": 31,
+        "endLine": 1216,
+        "endChar": 40
+      },
+      "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c50ed45b_5568edfc",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-08T09:49:50Z",
       "side": 1,
       "message": "nit: can we move that to the loop header itself (and eventually keep using `i`)?",
+      "range": {
+        "startLine": 1185,
+        "startChar": 2,
+        "endLine": 1185,
+        "endChar": 11
+      },
+      "revId": "48544ffff1efe0358d3dba278d1f02d32e8a4250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cc448a_5c8cc940",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-12T00:15:33Z",
+      "side": 1,
+      "message": "You mean move this `int n` into the loop header right below on line 1186? We can\u0027t do that because `n` is a different type from `it`",
+      "parentUuid": "c50ed45b_5568edfc",
       "range": {
         "startLine": 1185,
         "startChar": 2,
