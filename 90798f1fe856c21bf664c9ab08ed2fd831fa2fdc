@@ -70,6 +70,30 @@
       },
       "revId": "90798f1fe856c21bf664c9ab08ed2fd831fa2fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cf9ddb_65868e80",
+        "filename": "src/codegen/ppc/assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-10-12T14:32:38Z",
+      "side": 1,
+      "message": "Thanks again, I\u0027m also removing the declarations from the header for ppc and s390.",
+      "parentUuid": "155cfd1f_6a4f9287",
+      "range": {
+        "startLine": 1933,
+        "startChar": 16,
+        "endLine": 1933,
+        "endChar": 44
+      },
+      "revId": "90798f1fe856c21bf664c9ab08ed2fd831fa2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
