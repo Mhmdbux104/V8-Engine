@@ -16,6 +16,23 @@
       "message": "Anton, ptal\n\nMichael: This would fix the crasher in case nobody reverts until this is landed :) ",
       "revId": "165d9415b13d64f325e7f621764b257060014548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb339aa3_be25c303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-12T22:46:14Z",
+      "side": 1,
+      "message": "yeah, totally forgot about OSB!",
+      "revId": "165d9415b13d64f325e7f621764b257060014548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
