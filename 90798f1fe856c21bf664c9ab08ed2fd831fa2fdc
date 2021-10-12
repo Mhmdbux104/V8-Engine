@@ -94,6 +94,30 @@
       },
       "revId": "90798f1fe856c21bf664c9ab08ed2fd831fa2fdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a00e3e_ca8a9f1c",
+        "filename": "src/codegen/ppc/assembler-ppc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1933,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-12T14:49:32Z",
+      "side": 1,
+      "message": "I am removing everything here: https://chromium-review.googlesource.com/c/v8/v8/+/3218986",
+      "parentUuid": "c6cf9ddb_65868e80",
+      "range": {
+        "startLine": 1933,
+        "startChar": 16,
+        "endLine": 1933,
+        "endChar": 44
+      },
+      "revId": "90798f1fe856c21bf664c9ab08ed2fd831fa2fdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
