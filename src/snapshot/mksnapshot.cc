@@ -112,11 +112,20 @@ class SnapshotFileWriter {
   }
 
   static FILE* GetFileDescriptorOrDie(const char* filename) {
+#if V8_OS_ZOS
+    // Remove "b" as it results in mixed-mode ('m') unreadable file on z/OS:
+    FILE* fp = v8::base::OS::FOpen(filename, "w");
+#else
     FILE* fp = v8::base::OS::FOpen(filename, "wb");
+#endif
     if (fp == nullptr) {
       i::PrintF("Unable to open file \"%s\" for writing.\n", filename);
       exit(1);
     }
+#if V8_OS_ZOS
+    // Tag file as ASCII (ccsid 819) for z/OS (use API from zoslib):
+    __chgfdccsid(fileno(fp), 819);
+#endif
     return fp;
   }
 
