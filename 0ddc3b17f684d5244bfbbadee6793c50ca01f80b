@@ -16,6 +16,23 @@
       "message": "The regression should be fixed now. Igor, can you take another look? Thanks!\n\nAlso, IIUC if the updates are approved, this should be ready to land?",
       "revId": "0ddc3b17f684d5244bfbbadee6793c50ca01f80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f4178a_d9044084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-12T17:18:05Z",
+      "side": 1,
+      "message": "Let me double check the runtime/IC changes. I\u0027ll also ping the compiler folks in case anything related changed in compiler since this CL got +1s.",
+      "revId": "0ddc3b17f684d5244bfbbadee6793c50ca01f80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
