@@ -590,7 +590,9 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
 
         Comment("indexed string");
         TNode<String> string_holder = CAST(holder);
-        TNode<UintPtrT> index = Unsigned(TryToIntptr(p->name(), miss));
+        TNode<IntPtrT> signed_index = TryToIntptr(p->name(), miss);
+        GotoIf(IntPtrLessThan(signed_index, IntPtrConstant(0)), miss);
+        TNode<UintPtrT> index = Unsigned(signed_index);
         TNode<UintPtrT> length =
             Unsigned(LoadStringLengthAsWord(string_holder));
         GotoIf(UintPtrGreaterThanOrEqual(index, length), &if_oob_string);
