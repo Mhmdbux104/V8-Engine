@@ -90,6 +90,7 @@ class V8_EXPORT_PRIVATE Scheduler {
   ControlEquivalence* equivalence_;      // Control dependence equivalence.
   TickCounter* const tick_counter_;
   const ProfileDataFromFile* profile_data_;
+  ZoneMap<int, ZoneMap<int, BasicBlock*>*> common_dominator_cache_;
 
   Scheduler(Zone* zone, Graph* graph, Schedule* schedule, Flags flags,
             size_t node_count_hint_, TickCounter* tick_counter,
@@ -109,6 +110,9 @@ class V8_EXPORT_PRIVATE Scheduler {
   void DecrementUnscheduledUseCount(Node* node, Node* from);
 
   static void PropagateImmediateDominators(BasicBlock* block);
+
+  BasicBlock* CommonDominatorCacheHit(BasicBlock* b1, BasicBlock* b2);
+  BasicBlock* GetCommonDominator(BasicBlock* b1, BasicBlock* b2);
 
   // Phase 1: Build control-flow graph.
   friend class CFGBuilder;
