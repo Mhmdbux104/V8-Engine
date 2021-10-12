@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa22514a_3c038789",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-12T08:09:30Z",
+      "side": 1,
+      "message": "Discussed offline. We should be more careful when installing the baseline code. At the moment, we do an interruption, but ideally we want to make it in the background thread.",
+      "parentUuid": "1067ab03_c050bea0",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 53,
+        "endChar": 32
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "892271e3_84bbccd6",
@@ -88,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbc30f0_ea7d447e",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-12T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360885b7_106d1674",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4912daba_a8f47c0e",
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a46a1b35_2073a9b2",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-12T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4912daba_a8f47c0e",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 17
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e6ddd77_74ad7169",
@@ -124,6 +196,30 @@
       "writtenOn": "2021-10-11T09:40:27Z",
       "side": 1,
       "message": "this is no longer 1-thread.",
+      "range": {
+        "startLine": 157,
+        "startChar": 13,
+        "endLine": 157,
+        "endChar": 45
+      },
+      "revId": "f216059d9271c23e0c95c770624f3b33eaa2eac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91415486_4738a2a1",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-12T08:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6ddd77_74ad7169",
       "range": {
         "startLine": 157,
         "startChar": 13,
