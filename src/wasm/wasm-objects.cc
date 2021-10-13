@@ -1316,6 +1316,16 @@ Handle<WasmInstanceObject> WasmInstanceObject::New(
       module_object->native_module()->num_liftoff_function_calls_array());
   instance->set_break_on_entry(module_object->script().break_on_entry());
 
+  if (FLAG_experimental_wasm_stack_switching) {
+    // TODO(thibaudm): Share the continuation with other instances in this
+    // isolate.
+    byte* stack_limit =
+        *reinterpret_cast<byte**>(isolate->stack_guard()->address_of_jslimit());
+    auto stack = std::make_unique<wasm::StackMemory>(stack_limit);
+    auto continuation = WasmContinuationObject::New(isolate, std::move(stack));
+    instance->set_active_continuation(*continuation);
+  }
+
   // Insert the new instance into the scripts weak list of instances. This list
   // is used for breakpoints affecting all instances belonging to the script.
   if (module_object->script().type() == Script::TYPE_WASM) {
@@ -1936,7 +1946,8 @@ bool WasmExportedFunction::IsWasmExportedFunction(Object object) {
   JSFunction js_function = JSFunction::cast(object);
   Code code = js_function.code();
   if (CodeKind::JS_TO_WASM_FUNCTION != code.kind() &&
-      code.builtin_id() != Builtin::kGenericJSToWasmWrapper) {
+      code.builtin_id() != Builtin::kGenericJSToWasmWrapper &&
+      code.builtin_id() != Builtin::kWasmReturnPromiseOnSuspend) {
     return false;
   }
   DCHECK(js_function.shared().HasWasmExportedFunctionData());
@@ -1990,9 +2001,11 @@ int WasmExportedFunction::function_index() {
 Handle<WasmExportedFunction> WasmExportedFunction::New(
     Isolate* isolate, Handle<WasmInstanceObject> instance, int func_index,
     int arity, Handle<Code> export_wrapper) {
-  DCHECK(CodeKind::JS_TO_WASM_FUNCTION == export_wrapper->kind() ||
-         (export_wrapper->is_builtin() &&
-          export_wrapper->builtin_id() == Builtin::kGenericJSToWasmWrapper));
+  DCHECK(
+      CodeKind::JS_TO_WASM_FUNCTION == export_wrapper->kind() ||
+      (export_wrapper->is_builtin() &&
+           export_wrapper->builtin_id() == Builtin::kGenericJSToWasmWrapper ||
+       export_wrapper->builtin_id() == Builtin::kWasmReturnPromiseOnSuspend));
   int num_imported_functions = instance->module()->num_imported_functions;
   Handle<Object> ref =
       func_index >= num_imported_functions

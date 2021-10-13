@@ -3640,6 +3640,181 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ jmp(&compile_wrapper_done);
 }
 
+namespace {
+// Helper function for WasmReturnPromiseOnSuspend.
+void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf,
+                    Register stack_limit_address, Register stack_limit_tmp) {
+  __ movq(rsp, MemOperand(jmpbuf, wasm::kJmpBufSpOffset));
+  __ movq(rbp, MemOperand(jmpbuf, wasm::kJmpBufFpOffset));
+  __ movq(stack_limit_tmp, MemOperand(jmpbuf, wasm::kJmpBufStackLimitOffset));
+  __ movq(MemOperand(stack_limit_address, 0), stack_limit_tmp);
+  // TODO(thibaudm): Reload live registers.
+}
+}  // namespace
+
+void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
+  // Set up the stackframe.
+  __ EnterFrame(StackFrame::JS_TO_WASM);
+
+  // Parameters.
+  Register closure = rdi;
+  Register param_count = rax;
+
+  constexpr int kFrameMarkerOffset = -kSystemPointerSize;
+  constexpr int kParamCountOffset = kFrameMarkerOffset - kSystemPointerSize;
+  constexpr int kNumSpillSlots =
+      -(kParamCountOffset - kFrameMarkerOffset) / kSystemPointerSize;
+  __ subq(rsp, Immediate(kNumSpillSlots * kSystemPointerSize));
+
+  __ movq(MemOperand(rbp, kParamCountOffset), param_count);
+
+  // -------------------------------------------
+  // Get the instance and wasm call target.
+  // -------------------------------------------
+  Register sfi = closure;
+  __ LoadAnyTaggedField(
+      sfi,
+      MemOperand(
+          closure,
+          wasm::ObjectAccess::SharedFunctionInfoOffsetInTaggedJSFunction()));
+  Register function_data = sfi;
+  __ LoadAnyTaggedField(
+      function_data,
+      FieldOperand(sfi, SharedFunctionInfo::kFunctionDataOffset));
+  Register wasm_instance = rsi;
+  __ LoadAnyTaggedField(
+      wasm_instance,
+      FieldOperand(function_data, WasmExportedFunctionData::kInstanceOffset));
+  Register function_entry = function_data;
+  __ LoadExternalPointerField(
+      function_entry,
+      FieldOperand(function_data,
+                   WasmExportedFunctionData::kForeignAddressOffset),
+      kForeignForeignAddressTag, r8);
+  sfi = no_reg;
+  function_data = no_reg;
+  closure = no_reg;
+
+  // -------------------------------------------
+  // Allocate a new continuation.
+  // -------------------------------------------
+  Register active_continuation = rbx;
+  __ LoadAnyTaggedField(
+      active_continuation,
+      FieldOperand(wasm_instance,
+                   WasmInstanceObject::kActiveContinuationOffset));
+  __ Push(wasm_instance);
+  __ Push(function_entry);
+  __ Push(active_continuation);
+  __ Move(kContextRegister, Smi::zero());
+  // TODO(thibaudm): Handle GC.
+  __ CallRuntime(Runtime::kWasmAllocateContinuation);
+  __ Pop(function_entry);
+  __ Pop(wasm_instance);
+  STATIC_ASSERT(kReturnRegister0 == rax);
+  Register target_continuation = rax;
+
+  // -------------------------------------------
+  // Save current state in active jmpbuf.
+  // -------------------------------------------
+  active_continuation = rax;
+  Register foreign_jmpbuf = rbx;
+  __ LoadAnyTaggedField(
+      foreign_jmpbuf,
+      FieldOperand(active_continuation, WasmContinuationObject::kJmpbufOffset));
+  Register jmpbuf = rcx;
+  __ LoadExternalPointerField(
+      jmpbuf, FieldOperand(foreign_jmpbuf, Foreign::kForeignAddressOffset),
+      kForeignForeignAddressTag, r8);
+  __ movq(MemOperand(jmpbuf, wasm::kJmpBufSpOffset), rsp);
+  __ movq(MemOperand(jmpbuf, wasm::kJmpBufFpOffset), rbp);
+  Register stack_limit_address = rcx;
+  __ movq(stack_limit_address,
+          FieldOperand(wasm_instance,
+                       WasmInstanceObject::kStackLimitAddressOffset));
+  Register stack_limit = rdx;
+  __ movq(stack_limit, MemOperand(stack_limit_address, 0));
+  __ movq(MemOperand(jmpbuf, wasm::kJmpBufSpOffset), stack_limit);
+  // TODO(thibaudm): Save live registers.
+  jmpbuf = no_reg;
+  stack_limit = no_reg;
+
+  // -------------------------------------------
+  // Load target continuation jmpbuf.
+  // -------------------------------------------
+  foreign_jmpbuf = rbx;
+  stack_limit = rdx;
+  __ LoadAnyTaggedField(
+      foreign_jmpbuf,
+      FieldOperand(target_continuation, WasmContinuationObject::kJmpbufOffset));
+  Register target_jmpbuf = rbx;
+  __ LoadExternalPointerField(
+      target_jmpbuf,
+      FieldOperand(foreign_jmpbuf, Foreign::kForeignAddressOffset),
+      kForeignForeignAddressTag, r8);
+  // Switch stack!
+  LoadJumpBuffer(masm, target_jmpbuf, stack_limit_address, stack_limit);
+  // Set active continuation.
+  __ StoreTaggedField(
+      FieldOperand(wasm_instance,
+                   WasmInstanceObject::kActiveContinuationOffset),
+      target_continuation);
+  target_continuation = no_reg;
+  target_jmpbuf = no_reg;
+  stack_limit = no_reg;
+
+  // -------------------------------------------
+  // Call target wasm function.
+  // -------------------------------------------
+  // TODO(thibaudm): Handle arguments.
+  // TODO(thibaudm): Handle GC.
+  __ Push(wasm_instance);
+  __ Push(stack_limit_address);
+  __ call(function_entry);
+  __ Pop(stack_limit_address);
+  __ Pop(wasm_instance);
+  function_entry = no_reg;
+
+  // -------------------------------------------
+  // Reload parent continuation.
+  // -------------------------------------------
+  jmpbuf = rax;
+  active_continuation = rbx;
+  stack_limit = rdx;
+  __ LoadAnyTaggedField(
+      active_continuation,
+      FieldOperand(wasm_instance,
+                   WasmInstanceObject::kActiveContinuationOffset));
+  Register parent = rdx;
+  __ movq(parent, FieldOperand(active_continuation,
+                               WasmContinuationObject::kParentOffset));
+  __ StoreTaggedField(
+      FieldOperand(wasm_instance,
+                   WasmInstanceObject::kActiveContinuationOffset),
+      parent);
+  // Switch stack!
+  foreign_jmpbuf = rax;
+  __ LoadAnyTaggedField(
+      foreign_jmpbuf,
+      FieldOperand(active_continuation, WasmContinuationObject::kJmpbufOffset));
+  __ LoadExternalPointerField(
+      jmpbuf, FieldOperand(foreign_jmpbuf, Foreign::kForeignAddressOffset),
+      kForeignForeignAddressTag, r8);
+  LoadJumpBuffer(masm, jmpbuf, stack_limit_address, stack_limit);
+  parent = no_reg;
+  active_continuation = no_reg;
+  stack_limit_address = no_reg;
+
+  // -------------------------------------------
+  // Epilogue.
+  // -------------------------------------------
+  __ movq(param_count, MemOperand(rbp, kParamCountOffset));
+  __ LeaveFrame(StackFrame::JS_TO_WASM);
+  __ DropArguments(param_count, r8, TurboAssembler::kCountIsInteger,
+                   TurboAssembler::kCountExcludesReceiver);
+  __ ret(0);
+}
+
 void Builtins::Generate_WasmOnStackReplace(MacroAssembler* masm) {
   MemOperand OSRTargetSlot(rbp, -wasm::kOSRTargetOffset);
   __ movq(kScratchRegister, OSRTargetSlot);

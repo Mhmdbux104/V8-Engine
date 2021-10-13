@@ -16,6 +16,7 @@
 #include "src/runtime/runtime-utils.h"
 #include "src/trap-handler/trap-handler.h"
 #include "src/wasm/module-compiler.h"
+#include "src/wasm/stacks.h"
 #include "src/wasm/value-type.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-constants.h"
@@ -677,6 +678,41 @@ RUNTIME_FUNCTION(Runtime_WasmArrayCopy) {
     }
   }
   return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_WasmAllocateContinuation) {
+  if (!FLAG_experimental_wasm_stack_switching) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(WasmContinuationObject, parent, 0);
+  HandleScope scope(isolate);
+  return *WasmContinuationObject::New(isolate, *parent);
+}
+
+// TODO(thibaudm): Handle this in Suspender.returnPromiseOnSuspend() when
+// the Suspender object is added.
+RUNTIME_FUNCTION(Runtime_WasmReturnPromiseOnSuspend) {
+  if (!FLAG_experimental_wasm_stack_switching) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  SharedFunctionInfo sfi = function->shared();
+  if (!sfi.HasWasmExportedFunctionData()) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+  WasmExportedFunctionData data = sfi.wasm_exported_function_data();
+  HandleScope scope(isolate);
+  int index = data.function_index();
+  Handle<WasmInstanceObject> instance(WasmInstanceObject::cast(data.ref()),
+                                      isolate);
+  auto wrapper =
+      isolate->builtins()->code_handle(Builtin::kWasmReturnPromiseOnSuspend);
+  auto result = Handle<WasmExternalFunction>::cast(WasmExportedFunction::New(
+      isolate, instance, index, static_cast<int>(data.sig()->parameter_count()),
+      wrapper));
+  return *result;
 }
 
 }  // namespace internal
