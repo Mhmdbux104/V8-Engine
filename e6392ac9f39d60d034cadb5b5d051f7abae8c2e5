@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61c1b5d_413fe456",
+        "filename": "src/init/vm-cage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-13T09:45:27Z",
+      "side": 1,
+      "message": "Ack. I reverted this change for now but might submit as a separate CL later.",
+      "parentUuid": "f376e586_71ed4a17",
+      "range": {
+        "startLine": 339,
+        "startChar": 39,
+        "endLine": 339,
+        "endChar": 48
+      },
+      "revId": "e6392ac9f39d60d034cadb5b5d051f7abae8c2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f36b1064_ac716ef9",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-13T09:36:15Z",
       "side": 1,
       "message": "Maybe CHECK_NE?",
+      "revId": "e6392ac9f39d60d034cadb5b5d051f7abae8c2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1308e0_80ee6aa2",
+        "filename": "src/init/vm-cage.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-13T09:45:27Z",
+      "side": 1,
+      "message": "Same as above",
+      "parentUuid": "f36b1064_ac716ef9",
       "revId": "e6392ac9f39d60d034cadb5b5d051f7abae8c2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
