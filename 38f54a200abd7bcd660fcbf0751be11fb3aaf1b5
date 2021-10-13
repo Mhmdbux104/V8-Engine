@@ -16,6 +16,46 @@
       "message": "PTAL. The changes are tested in the next CL where I use these objects to perform basic stack switching.",
       "revId": "38f54a200abd7bcd660fcbf0751be11fb3aaf1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca255f19_d31bbd9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-13T13:19:30Z",
+      "side": 1,
+      "message": "Drive-by review... 😊 ",
+      "revId": "38f54a200abd7bcd660fcbf0751be11fb3aaf1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c295bb27_5916c77f",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 3283,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-13T13:19:30Z",
+      "side": 1,
+      "message": "Please add this to BUILD.bazel as well.",
+      "range": {
+        "startLine": 3283,
+        "startChar": 7,
+        "endLine": 3283,
+        "endChar": 26
+      },
+      "revId": "38f54a200abd7bcd660fcbf0751be11fb3aaf1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
