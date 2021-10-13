@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8637b8df_9a06a3f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T08:16:37Z",
+      "side": 1,
+      "message": "Agreed, the regression I looked at seemed to have the regression in old space and AFAICS the size of shared_heap_object_cache isn\u0027t accounted in system_health.memory_desktop/memory:chrome:all_processes:reported_by_chrome:v8:effective_size_avg.",
+      "parentUuid": "678d701a_88ba7fa4",
+      "revId": "abcb1939dec0c07e1b1bf2ea68eb4a0258cdfa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1286ca44_6801c7d4",
