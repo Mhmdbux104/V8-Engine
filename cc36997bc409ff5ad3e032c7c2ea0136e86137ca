@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "cc36997bc409ff5ad3e032c7c2ea0136e86137ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc50162_a18a7c66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-13T18:10:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cc36997bc409ff5ad3e032c7c2ea0136e86137ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773bcf46_40463f45",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-13T18:10:32Z",
+      "side": 1,
+      "message": "nit: write",
+      "range": {
+        "startLine": 308,
+        "startChar": 17,
+        "endLine": 308,
+        "endChar": 21
+      },
+      "revId": "cc36997bc409ff5ad3e032c7c2ea0136e86137ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f876892_2be64610",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-13T18:10:32Z",
+      "side": 1,
+      "message": "nit: maybe\n key_in_construction ? in_atomic_pause_\n                     : HeapObjectHeader::FromObject(key).IsMarked\u003ckAtomic\u003e();\n\nis slightly more readable.",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 48
+      },
+      "revId": "cc36997bc409ff5ad3e032c7c2ea0136e86137ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
