@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bb8546_3d318ce7",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Does it make sense to use here (and for that field) \"sfi\" instead of \"shared\"? \"shared\" reads quite general.",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c88be92_da135a5e",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "I think the GC could use a variant of that method without a lock, there are no concurrent allocations while the GC is running (GC threads run in parallel but on a separate set of pages).",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724cd9aa_444953c0",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Same as Clear()",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc0efeb_af9e0cc3",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Not sure whether we want to optimize this but I think that in this case we don\u0027t need a mutex. The only caller of this method is the sweeper and as long sweeping for that page is in progress we don\u0027t need a mutex because no allocations are performed on this page.\n\nWe could DCHECK that this page is swept atm. TSAN should also be good at finding a race if there is one.",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b3fca08_898c8dfd",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Same as Clear()",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05814ae9_9f044694",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "This might be the most expensive lock. I am not too familiar with the uses but we might end up calling that for each stack frame when iterating the stack.\n\nThinking about this more: As long as we install code objects on the main thread, we might not need that lock at all, right? We just need to update the CodeObjectRegistry on the main thread as well?",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a0fd74_b989caf2",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Nit: IMHO the ?: operator is a bit overused here and it\u0027s getting hard to read. I think a regular if would be easier to read here.",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57942a56_45601d85",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Nit: I think this is the third time we use that condition, should we add a method for it?",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f905cd7_e19e9545",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "Nit: You could use DCHECK_IMPLIES here.",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c4ed84_34b302f6",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "The first part of the condition should already be true?",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ab64f0_846158a0",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T15:19:09Z",
+      "side": 1,
+      "message": "I guess we can remove those comments?",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
