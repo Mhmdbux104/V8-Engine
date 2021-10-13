@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5320d1a_16d36525",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-13T07:03:31Z",
+      "side": 1,
+      "message": "How do you plan to do that? Do you want to check in a fork? Or pull as a dependency? Note that all dependencies require a googlesource mirror. We can create one if none exists yet.\n\nIdeally, the dependency should be guarded by a gclient flag in the DEPS file and only be pulled when making zos builds. There are some examples in the DEPS file.\n\nAlso, like with the non-existing files below, whatever adds this dependency should either be part of this CL or land before. We shouldn\u0027t check in something that can\u0027t work yet, with gaps to be filled later.",
+      "range": {
+        "startLine": 12,
+        "startChar": 57,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e407065_a8e2f893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-13T07:03:31Z",
+      "side": 1,
+      "message": "Note, the user account needs to be added to AUTHORS. Is this the right account? In case you have others, e.g. a company account, please choose the most appropriate.",
+      "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c3a58fe_364560db",
         "filename": "BUILD.gn",
         "patchSetId": 7
@@ -14,6 +54,24 @@
       "writtenOn": "2021-10-13T05:15:44Z",
       "side": 1,
       "message": "Not sure it makes sense to make these BUILD.gn changes while these files don\u0027t exist, same below.",
+      "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c838142c_d1ed1630",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4989,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-13T07:03:31Z",
+      "side": 1,
+      "message": "+1, either add the changes in this CL or before.",
+      "parentUuid": "9c3a58fe_364560db",
       "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
