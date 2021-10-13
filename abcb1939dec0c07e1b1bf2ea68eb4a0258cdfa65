@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb090f61_897815c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-13T14:27:37Z",
+      "side": 1,
+      "message": "Thanks for the review and the insight, that explains why this CL doesn\u0027t move anything on pinpoint.\n\nHm, back to the drawing board for the actual regression. Not sure what would be allocating more old space objects, the number of objects in the snapshot stayed constant.",
+      "parentUuid": "8637b8df_9a06a3f9",
+      "revId": "abcb1939dec0c07e1b1bf2ea68eb4a0258cdfa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1286ca44_6801c7d4",
