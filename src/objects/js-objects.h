@@ -10,6 +10,7 @@
 #include "src/objects/internal-index.h"
 #include "src/objects/objects.h"
 #include "src/objects/property-array.h"
+#include "src/wasm/stacks.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
