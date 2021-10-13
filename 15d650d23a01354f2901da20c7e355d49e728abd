@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "279cb58c_b92e264b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-13T07:05:40Z",
+      "side": 1,
+      "message": "Yea, it\u0027s not used after the point where we can GC. But made it a handle because why not (the overhead of one extra handle per script is minimal).",
+      "parentUuid": "62984cbc_465f12b2",
+      "range": {
+        "startLine": 2084,
+        "startChar": 0,
+        "endLine": 2084,
+        "endChar": 56
+      },
+      "revId": "15d650d23a01354f2901da20c7e355d49e728abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21dd076b_4c6d2f5f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-12T13:45:09Z",
       "side": 1,
       "message": "nit(and mostly for a separate CL): I guess we could change this to take i:Isolate instead (the existing constructor just converts): \n\n```\nWebSnapshotSerializer::WebSnapshotSerializer(v8::Isolate* isolate)\n    : WebSnapshotSerializerDeserializer(\n          reinterpret_cast\u003cv8::internal::Isolate*\u003e(isolate)),\n```",
+      "range": {
+        "startLine": 2087,
+        "startChar": 0,
+        "endLine": 2087,
+        "endChar": 58
+      },
+      "revId": "15d650d23a01354f2901da20c7e355d49e728abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8543fb_66b6fe3a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2087,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-13T07:05:40Z",
+      "side": 1,
+      "message": "This is on purpose, since this is kinda the API (although it\u0027s not exposed in the actual API yet), so it\u0027s taking v8::Isolate.",
+      "parentUuid": "21dd076b_4c6d2f5f",
       "range": {
         "startLine": 2087,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beba25dc_254cc13d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2858,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-13T07:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65af1940_0544bab1",
+      "range": {
+        "startLine": 2858,
+        "startChar": 0,
+        "endLine": 2858,
+        "endChar": 18
+      },
+      "revId": "15d650d23a01354f2901da20c7e355d49e728abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6aede61_3b990257",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-10-12T13:45:09Z",
       "side": 1,
       "message": "nit: return Compiler:Get...(...);",
+      "range": {
+        "startLine": 2873,
+        "startChar": 0,
+        "endLine": 2873,
+        "endChar": 73
+      },
+      "revId": "15d650d23a01354f2901da20c7e355d49e728abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7479eec_2e046b68",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2873,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-13T07:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6aede61_3b990257",
       "range": {
         "startLine": 2873,
         "startChar": 0,
