@@ -16,6 +16,23 @@
       "message": "Thanks Igor, good advice.",
       "revId": "df92774758215257caed93fe9a1ea0b19fb4263a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926c8146_0f0a6b88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-13T08:32:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "df92774758215257caed93fe9a1ea0b19fb4263a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
