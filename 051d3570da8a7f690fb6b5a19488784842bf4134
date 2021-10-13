@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba36cfc_6b14371f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-13T06:48:12Z",
+      "side": 1,
+      "message": "A general comment, please organize your port CLs s.t. that each one makes sense as a self-contained change. The files added here should be landed together with the related BUILD.gn change.",
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fcd668_e72e96ac",
+        "filename": "src/snapshot/embedded/embedded-file-writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-13T06:48:12Z",
+      "side": 1,
+      "message": "Could these ZOS tweaks be moved into base::OS::FOpen, are are they special to these 2 particular uses?",
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "991307df_49a8ea16",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-zos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-13T06:48:12Z",
+      "side": 1,
+      "message": "nit: V8 uses anonymous namespaces instead of static functions.",
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e14122_8b1cc89f",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-zos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-13T06:48:12Z",
+      "side": 1,
+      "message": "data alignment",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
