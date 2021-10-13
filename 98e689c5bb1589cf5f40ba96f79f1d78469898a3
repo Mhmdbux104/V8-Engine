@@ -50,6 +50,24 @@
       "message": "Thanks for adding the comment, but it is a bit confusing.\nIs this always true? IIUC the boundary is changed to exclusive if this is added at an even position in range_boundaries?",
       "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b474aab7_3b5a3d0b",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-13T15:31:56Z",
+      "side": 1,
+      "message": "Not sure I understood the q - range_boundaries is encoded as a sequence of consecutive ranges, where each element is the start of a segment (and the exclusive end of the last segment). Generate branches jumps to even_label if the current char is in an even segment, odd_label otherwise.\n\nIn CharacterRange, `to` is inclusive - but for purposes of range_boundaries it has to be exclusive.",
+      "parentUuid": "20491ee6_2555bbe0",
+      "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
