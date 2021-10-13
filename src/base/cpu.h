@@ -105,6 +105,7 @@ class V8_BASE_EXPORT CPU final {
     return has_non_stop_time_stamp_counter_;
   }
   bool is_running_in_vm() const { return is_running_in_vm_; }
+  int num_virtual_address_bits() const { return num_virtual_address_bits_; }
 
   // arm features
   bool has_idiva() const { return has_idiva_; }
@@ -165,6 +166,7 @@ class V8_BASE_EXPORT CPU final {
   bool is_fp64_mode_;
   bool has_non_stop_time_stamp_counter_;
   bool is_running_in_vm_;
+  int num_virtual_address_bits_;
   bool has_msa_;
 };
 
