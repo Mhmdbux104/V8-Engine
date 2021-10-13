@@ -16,6 +16,40 @@
       "message": "PTAL, more minor cleanups I came across while reading code.",
       "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11537e40_a422aba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-13T13:16:40Z",
+      "side": 1,
+      "message": "Thanks Jakob!\n\nOne question about a comment (Possible that I didn\u0027t understand the logic correctly).",
+      "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20491ee6_2555bbe0",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-13T13:16:40Z",
+      "side": 1,
+      "message": "Thanks for adding the comment, but it is a bit confusing.\nIs this always true? IIUC the boundary is changed to exclusive if this is added at an even position in range_boundaries?",
+      "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
