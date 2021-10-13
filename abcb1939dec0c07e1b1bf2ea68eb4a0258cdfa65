@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11671f3c_fb47b3eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-13T01:18:49Z",
+      "side": 1,
+      "message": "This is an attempt to address the memory regression seen in https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1258918\n\nLooking at serialization statistics, the V8 heap allocation bytes before/after adding the shared heap snapshot is constant. What\u0027s changed is that there\u0027s a new object cache on the Isolate. My working theory for the regression is that it\u0027s caused by shared_heap_object_cache, which is per-Isolate when FLAG_shared_string_table is false. It looks like objects that were _not_ already in the startup_object_cache are ending up in the shared_heap_object_cache.\n\nTip of tree puts both internalized and in-place-internalizable strings into the shared heap object cache. But only internalized strings need to go in there, since we can\u0027t have duplicates of those. It\u0027s fine to allocate in-place-internalizable strings in the shared heap each time a new Isolate is initialized, it\u0027ll be deduplicated if it\u0027s internalized eventually.\n\nI ran a pinpoint against this CL but it didn\u0027t seem to show any changes, but local measurements does show a reduction in the cache size of 712 bytes per Isolate. It\u0027s still a bit more than the baseline, but the hope here is that maybe we can eventually ship --shared-string-table and get a memory win by sharing these across all workers.\n\n# Baseline (i.e. everything in startup object cache)\nstartup object cache size: 1558 elements * sizeof(Object) \u003d 12464\n\n# With shared heap object cache, without this CL\nshared heap object cache size: 460 elements * sizeof(Object) \u003d 3680\nstartup object cache size: 1204 elements * sizeof(Object) \u003d 9632\ntotal \u003d 13312\n\n# With shared heap object cache, with this CL\nshared heap object cache size: 371 elements * sizeof(Object) \u003d 2968\nstartup object cache size: 1204 elements * sizeof(Object) \u003d 9632\ntotal \u003d 12600",
+      "revId": "abcb1939dec0c07e1b1bf2ea68eb4a0258cdfa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
