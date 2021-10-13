@@ -34,6 +34,24 @@
       "parentUuid": "fe9e3136_1314f62e",
       "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42816367_a01e6a3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-13T11:22:29Z",
+      "side": 1,
+      "message": "I need to check myself. \n\nThe CL fixes bugs with memory with specific alignment constraints. I actually thought we didn\u0027t have such memory yet but it may turn out that on certain Android configurations we already had such issues.\n\nIn that case, the bots would\u0027ve failed there and we would already fix hard-to-catch bugs there as well.",
+      "parentUuid": "cb0dfb94_7cf27dda",
+      "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
