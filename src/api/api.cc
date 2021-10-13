@@ -6096,6 +6096,15 @@ size_t v8::V8::GetVirtualMemoryCageSizeInBytes() {
     return i::GetProcessWideVirtualMemoryCage()->size();
   }
 }
+
+bool v8::V8::IsUsingSecureVirtualMemoryCage() {
+  CHECK(i::GetProcessWideVirtualMemoryCage()->is_initialized());
+  // TODO(saelo) For now, we only treat a fake cage as insecure. Once we use
+  // caged pointers that assume that the cage has a constant size, we'll also
+  // treat cages smaller than the default size as insecure because caged
+  // pointers can then access memory outside of them.
+  return !i::GetProcessWideVirtualMemoryCage()->is_fake();
+}
 #endif
 
 void V8::GetSharedMemoryStatistics(SharedMemoryStatistics* statistics) {

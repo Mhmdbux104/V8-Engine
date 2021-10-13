@@ -227,6 +227,16 @@ class V8_EXPORT V8 {
    * this returns zero.
    */
   static size_t GetVirtualMemoryCageSizeInBytes();
+
+  /**
+   * Returns whether the virtual memory cage is configured securely.
+   *
+   * When V8 cannot create a proper virtual memory cage, it will fall back to
+   * creating a cage that doesn't have the desired security properties but
+   * still allows V8 to run. This API can be used to determine if such an
+   * insecure fallback cage has been created.
+   */
+  static bool IsUsingSecureVirtualMemoryCage();
 #endif
 
   /**
