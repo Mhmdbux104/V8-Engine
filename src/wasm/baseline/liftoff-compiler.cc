@@ -775,7 +775,13 @@ class LiftoffCompiler {
                            pinned);
       __ Spill(liftoff::kFeedbackVectorOffset, tmp, kPointerKind);
     } else {
+#if V8_TARGET_ARCH_ARM64
+      // Arm64 generally can't push a single 8-byte value.
       __ Spill(liftoff::kFeedbackVectorOffset, WasmValue::ForUintPtr(0));
+#else
+      // This instruction (sequence) is smaller on some platforms.
+      __ Push(Smi::FromInt(0));
+#endif
     }
     if (for_debugging_) __ ResetOSRTarget();
 
