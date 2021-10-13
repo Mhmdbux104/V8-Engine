@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3df03ea7_d1a65e7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-13T23:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55c4f307_626f8d2f",
+      "revId": "abcb1939dec0c07e1b1bf2ea68eb4a0258cdfa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "11671f3c_fb47b3eb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -136,6 +154,30 @@
       "writtenOn": "2021-10-13T06:39:49Z",
       "side": 1,
       "message": "nit: without \u0027The\u0027 seems more common, like \u0027SerializeUsingSharedHOC\u0027 above.",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 27
+      },
+      "revId": "abcb1939dec0c07e1b1bf2ea68eb4a0258cdfa65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10118e00_ca3c1c31",
+        "filename": "src/snapshot/shared-heap-serializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-13T23:15:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1286ca44_6801c7d4",
       "range": {
         "startLine": 48,
         "startChar": 24,
