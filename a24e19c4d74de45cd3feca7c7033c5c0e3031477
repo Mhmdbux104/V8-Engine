@@ -33,6 +33,23 @@
       "message": "nicohartmann@ PTAL src/torque/*\nbikineev@ PTAL src/heap/*\n",
       "revId": "a24e19c4d74de45cd3feca7c7033c5c0e3031477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf763017_8f83e560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-13T11:25:59Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "a24e19c4d74de45cd3feca7c7033c5c0e3031477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
