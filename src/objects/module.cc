@@ -373,9 +373,21 @@ Handle<JSModuleNamespace> Module::GetModuleNamespace(Isolate* isolate,
                                 static_cast<int>(names.size()),
                                 "JSModuleNamespace");
   for (const auto& name : names) {
-    JSObject::SetNormalizedProperty(
-        ns, name, Accessors::MakeModuleNamespaceEntryInfo(isolate, name),
-        PropertyDetails(kAccessor, attr, PropertyCellType::kMutable));
+    uint32_t index = 0;
+    if (name->AsArrayIndex(&index)) {
+      Handle<NumberDictionary> dictionary = JSObject::NormalizeElements(ns);
+
+      dictionary = NumberDictionary::Set(
+          isolate, dictionary, index,
+          Accessors::MakeModuleNamespaceEntryInfo(isolate, name), ns,
+          PropertyDetails(kAccessor, attr, PropertyCellType::kMutable));
+      ns->RequireSlowElements(*dictionary);
+      ns->set_elements(*dictionary);
+    } else {
+      JSObject::SetNormalizedProperty(
+          ns, name, Accessors::MakeModuleNamespaceEntryInfo(isolate, name),
+          PropertyDetails(kAccessor, attr, PropertyCellType::kMutable));
+    }
   }
   JSObject::PreventExtensions(ns, kThrowOnError).ToChecked();
 
