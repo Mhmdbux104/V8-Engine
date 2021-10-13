@@ -7,6 +7,7 @@
 #include "include/v8-internal.h"
 #include "src/base/bits.h"
 #include "src/base/bounded-page-allocator.h"
+#include "src/base/cpu.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/flags/flags.h"
@@ -177,27 +178,44 @@ class FakeBoundedPageAllocator : public v8::PageAllocator {
 };
 
 static uintptr_t DetermineAddressSpaceLimit() {
-  // TODO(saelo) should this also take things like rlimits into account?
-#ifdef V8_TARGET_ARCH_64_BIT
-  // TODO(saelo) this should be deteremined based on the CPU model being used
-  // and its number of virtual address bits.
-  uintptr_t virtual_address_bits = 48;
-  // Virtual address space is split 50/50 between userspace and kernel
-  uintptr_t userspace_virtual_address_bits = virtual_address_bits / 2;
-  uintptr_t address_space_limit = 1UL << userspace_virtual_address_bits;
-  return address_space_limit;
-#else
+#ifndef V8_TARGET_ARCH_64_BIT
 #error Unsupported target architecture.
 #endif
+
+#ifdef V8_TARGET_ARCH_X64
+  base::CPU cpu;
+  // Assume 48 virtual address bits by default, which seems to be the most
+  // common configuration.
+  uintptr_t virtual_address_bits = 48;
+  if (cpu.num_virtual_address_bits() != -1) {
+    virtual_address_bits = cpu.num_virtual_address_bits();
+    // 36 virtual address bits seems to be the lowest possible value based on
+    // https://en.wikipedia.org/wiki/X86#Chronology.
+    DCHECK_GE(virtual_address_bits, 36);
+  }
+#else
+  // TODO(saelo) support ARM and possibly other CPUs as well.
+  uintptr_t virtual_address_bits = 48;
+#endif
+  // Assume virtual address space is split 50/50 between userspace and kernel.
+  uintptr_t userspace_virtual_address_bits = virtual_address_bits - 1;
+  uintptr_t address_space_limit = 1ULL << userspace_virtual_address_bits;
+
+  // TODO(saelo) we could try allocating memory in the upper half of the address
+  // space to see if it is really usable.
+  return address_space_limit;
 }
 
 bool V8VirtualMemoryCage::Initialize(PageAllocator* page_allocator) {
-  // TODO(saelo) We need to take the number of virtual address bits of the CPU
+  uintptr_t address_space_limit = DetermineAddressSpaceLimit();
+  // Take the number of virtual address bits of the CPU
   // into account when deteriming the size of the cage. For example, if there
   // are only 39 bits available (some older Intel CPUs), split evenly between
-  // userspace and kernel, then userspace can only address 256GB and so the
-  // maximum cage size should probably be something around 64GB to 128GB.
-  const size_t size = kVirtualMemoryCageSize;
+  // userspace and kernel, then userspace can only address 256GB and so we set
+  // the maximum cage size to 64GB.
+  const size_t max_size = address_space_limit / 4;
+  const size_t size = std::min(kVirtualMemoryCageSize, max_size);
+  DCHECK_GE(size, kVirtualMemoryCageMinimumSize);
 #if defined(V8_OS_WIN)
   if (!IsWindows8Point1OrGreater()) {
     // On Windows pre 8.1, reserving virtual memory is an expensive operation,
