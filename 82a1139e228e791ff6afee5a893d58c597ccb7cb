@@ -84,6 +84,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb9b5838_f99bb270",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-13T07:54:19Z",
+      "side": 1,
+      "message": "Okay, those seem incremental indeed. Thanks for checking!",
+      "parentUuid": "cae2cdf6_54996e6a",
+      "range": {
+        "startLine": 1183,
+        "startChar": 6,
+        "endLine": 1183,
+        "endChar": 14
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d158a566_c4569845",
         "filename": "src/compiler/scheduler.cc",
         "patchSetId": 1
@@ -189,6 +213,30 @@
       "writtenOn": "2021-10-12T14:25:17Z",
       "side": 1,
       "message": "It turns out I don\u0027t need this line any more since the last round of cleanup I did before originally uploading this CL. (It previously served to avoid unnecessary overwriting of existing cache entries.) Dropped.",
+      "range": {
+        "startLine": 1227,
+        "startChar": 8,
+        "endLine": 1227,
+        "endChar": 66
+      },
+      "revId": "82a1139e228e791ff6afee5a893d58c597ccb7cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bacc43_3c478954",
+        "filename": "src/compiler/scheduler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-13T07:54:19Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "5746c95a_4bf7e624",
       "range": {
         "startLine": 1227,
         "startChar": 8,
