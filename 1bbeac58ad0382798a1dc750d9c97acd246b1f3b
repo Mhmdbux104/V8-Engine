@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9e3136_1314f62e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-13T10:19:22Z",
+      "side": 1,
+      "message": "Do you know the reason why the bug only materialized on the windows bot? We block rolling on the linux nvidia gpu bot...",
+      "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
