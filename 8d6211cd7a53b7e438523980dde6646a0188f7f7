@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f0aa17_a4508400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-10-13T08:52:05Z",
+      "side": 1,
+      "message": "Hey Jaro,\n\nHere\u0027s a little cleanup.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "8d6211cd7a53b7e438523980dde6646a0188f7f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
