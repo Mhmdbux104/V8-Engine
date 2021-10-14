@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc18660_91f7e21e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-14T12:49:33Z",
+      "side": 1,
+      "message": "Heading out soon but a quick first look.",
+      "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92632d4b_39a05973",
+        "filename": "src/snapshot/serializer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-14T12:49:33Z",
+      "side": 1,
+      "message": "Why is NotMappedSymbol special? Doesn\u0027t this apply to all equality comparisons against Code objects?",
+      "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
