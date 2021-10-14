@@ -68,6 +68,24 @@
       "parentUuid": "20491ee6_2555bbe0",
       "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653154d8_4d16b129",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-14T07:35:39Z",
+      "side": 1,
+      "message": "The confusing part is when you read \"+1 to to to make it exclusive\".\nYou would expect if you add 1 to \"to\" to make the range inclusive.\nWhat it does is makes the next (odd) range \"from\" exclusive. Is this correct?",
+      "parentUuid": "b474aab7_3b5a3d0b",
+      "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
