@@ -88,6 +88,24 @@
       "parentUuid": "604bebf5_d5c495f2",
       "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a257a0_d0add574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-14T15:11:00Z",
+      "side": 1,
+      "message": "IIUC, the bots are target_cpu \u003d \"x86\" which is 32bit, so yeah the argument is the same: We had paths that already required the fix whereas on 64bit we don\u0027t seem to have any paths that need it right now (but may have in future).",
+      "parentUuid": "f0143d77_eb874b3e",
+      "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
