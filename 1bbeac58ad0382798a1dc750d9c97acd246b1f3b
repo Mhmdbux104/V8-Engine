@@ -52,6 +52,24 @@
       "parentUuid": "cb0dfb94_7cf27dda",
       "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "604bebf5_d5c495f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-14T12:49:34Z",
+      "side": 1,
+      "message": "I found why this was only by Android bots. Turns out that alignment was already an issue on 32bit platforms but 64bit platforms were actually not needed it so far. This meant that the alignment CLs are noops on 64bit but actually fix things on 32bit systems. Since there was a bug in there with the verifier, Android 32bit complained immediately.",
+      "parentUuid": "42816367_a01e6a3b",
+      "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
