@@ -68,6 +68,24 @@
       "parentUuid": "92632d4b_39a05973",
       "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63121956_d5ea6fbf",
+        "filename": "src/snapshot/serializer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-14T14:50:54Z",
+      "side": 1,
+      "message": "Well, the last idea will not fly out of the box since in GC we want to iterate the identity maps as a region of strong verifiable HeapObject references which will not work for HeapObject(1).",
+      "parentUuid": "f72acf45_7adeb22f",
+      "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
