@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "548d3449_30115609",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T06:33:36Z",
+      "side": 1,
+      "message": "should this include be guarded?",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55aee6f2_ab1f8e62",
+        "filename": "src/objects/objects-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T06:33:36Z",
+      "side": 1,
+      "message": "nit: should it be wasm_continuation_object, or WASM_CONTINUATION_TYPE? It seems inconsistent right now.",
+      "range": {
+        "startLine": 157,
+        "startChar": 10,
+        "endLine": 157,
+        "endChar": 27
+      },
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b559b5c_72f19b88",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T06:33:36Z",
+      "side": 1,
+      "message": "I wonder if it were good to put this implementation into a static functions, e.g. StackMemory::NewSinglePageStack or so. When I read the call to this constructor below I was surprised that it was not a trivial constructor but actually allocated memory. This behavior could also surprise us later and introduce bugs.",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ec89c6_0614f219",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T06:33:36Z",
+      "side": 1,
+      "message": "I wonder if we should make this constructor private, and add a static getter that gives you the StackMemory of the libc stack. It should be very clear that we don\u0027t want to have externally-owned StackMemories, because it will introduce a memory management mess.",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12228cff_6f480ca8",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T06:33:36Z",
+      "side": 1,
+      "message": "I wonder if we should make this constructor private, and add a static getter that gives you the StackMemory of the libc stack. It should be very clear that we don\u0027t want to have externally-owned StackMemories, because it will introduce a memory management mess.\n\nUpdate: as far as I can tell you are not using this constructor yet. It may be better to introduce it only when you also introduce the actual use.",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08cbd75_bfc9cefb",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T06:33:36Z",
+      "side": 1,
+      "message": "This one seems like a weird getter, where I\u0027m wondering what you even need it for. Could you add a comment?",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
