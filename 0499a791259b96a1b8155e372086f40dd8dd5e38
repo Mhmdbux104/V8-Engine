@@ -16,6 +16,80 @@
       "message": "PTAL",
       "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2706c20_cefbd225",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-14T23:56:21Z",
+      "side": 1,
+      "message": "lgtm with questions answered",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b962cc2c_29912ff0",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-14T23:56:21Z",
+      "side": 1,
+      "message": "Actually, should a debug evaluate script get the empty host_defined_options, or inherit it from somewhere? Specifically, would dynamic import() work otherwise? If not, should add a TODO to plumb it through when it\u0027s actually saved in the script context.",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f75d3eb_24398564",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-14T23:56:21Z",
+      "side": 1,
+      "message": "Should this be using the simpler SFI::is_script()?",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b240d652_5d6b43f8",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-14T23:56:21Z",
+      "side": 1,
+      "message": "Is this parameter for a future CL? I don\u0027t see where it\u0027s saved in the context.",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
