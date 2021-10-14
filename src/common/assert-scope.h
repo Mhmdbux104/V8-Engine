@@ -22,6 +22,7 @@ class Isolate;
 
 enum PerThreadAssertType {
   SAFEPOINTS_ASSERT,
+  SHARED_COLLECTION_ASSERT,
   HEAP_ALLOCATION_ASSERT,
   HANDLE_ALLOCATION_ASSERT,
   HANDLE_DEREFERENCE_ASSERT,
@@ -214,6 +215,14 @@ using DisallowSafepoints =
 
 // Scope to introduce an exception to DisallowSafepoints.
 using AllowSafepoints = PerThreadAssertScopeDebugOnly<SAFEPOINTS_ASSERT, true>;
+
+// Scope to document where we do not expect a shared collection.
+using DisallowSharedCollection =
+    PerThreadAssertScopeDebugOnly<SHARED_COLLECTION_ASSERT, false>;
+
+// Scope to introduce an exception to DisallowSharedCollection.
+using AllowSharedCollection =
+    PerThreadAssertScopeDebugOnly<SHARED_COLLECTION_ASSERT, true>;
 
 // Scope to document where we do not expect any allocation.
 using DisallowHeapAllocation =
