@@ -14,6 +14,7 @@
 #include "src/base/threaded-list.h"
 #include "src/base/vlq.h"
 #include "src/baseline/baseline-assembler.h"
+#include "src/execution/local-isolate.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-register.h"
@@ -56,8 +57,16 @@ class BaselineCompiler {
                             Handle<BytecodeArray> bytecode);
 
   void GenerateCode();
-  MaybeHandle<Code> Build(Isolate* isolate);
+  MaybeHandle<Code> Build(Isolate* isolate,
+                          LocalIsolate* local_isolate = nullptr);
   static int EstimateInstructionSize(BytecodeArray bytecode);
+
+  void SetLocalIsolate(LocalIsolate* local) {
+    DCHECK(!local->is_main_thread());
+    local_isolate_ = local;
+    stats_ = local->runtime_call_stats();
+    concurrent_ = true;
+  }
 
  private:
   void Prologue();
@@ -167,6 +176,7 @@ class BaselineCompiler {
   interpreter::BytecodeArrayIterator iterator_;
   BytecodeOffsetTableBuilder bytecode_offset_table_builder_;
   Zone zone_;
+  bool concurrent_ = false;
 
   int max_call_args_ = 0;
 

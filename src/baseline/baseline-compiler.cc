@@ -24,6 +24,7 @@
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
+#include "src/heap/local-factory-inl.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-flags.h"
 #include "src/logging/runtime-call-stats-scope.h"
@@ -281,9 +282,15 @@ BaselineCompiler::BaselineCompiler(
 
 #define __ basm_.
 
+#define RCS_BASELINE_SCOPE(rcs)                                         \
+  RCS_SCOPE(stats_,                                                     \
+            concurrent_                                                 \
+                ? RuntimeCallCounterId::kCompileBackgroundBaseline##rcs \
+                : RuntimeCallCounterId::kCompileBaseline##rcs)
+
 void BaselineCompiler::GenerateCode() {
   {
-    RCS_SCOPE(stats_, RuntimeCallCounterId::kCompileBaselinePreVisit);
+    RCS_BASELINE_SCOPE(PreVisit);
     for (; !iterator_.done(); iterator_.Advance()) {
       PreVisitSingleBytecode();
     }
@@ -295,7 +302,7 @@ void BaselineCompiler::GenerateCode() {
   __ CodeEntry();
 
   {
-    RCS_SCOPE(stats_, RuntimeCallCounterId::kCompileBaselineVisit);
+    RCS_BASELINE_SCOPE(Visit);
     Prologue();
     AddPosition();
     for (; !iterator_.done(); iterator_.Advance()) {
@@ -305,18 +312,24 @@ void BaselineCompiler::GenerateCode() {
   }
 }
 
-MaybeHandle<Code> BaselineCompiler::Build(Isolate* isolate) {
+MaybeHandle<Code> BaselineCompiler::Build(Isolate* isolate,
+                                          LocalIsolate* local_isolate) {
   CodeDesc desc;
   __ GetCode(isolate, &desc);
+
+  if (local_isolate == nullptr) {
+    local_isolate = isolate->AsLocalIsolate();
+  }
   // Allocate the bytecode offset table.
   Handle<ByteArray> bytecode_offset_table =
-      bytecode_offset_table_builder_.ToBytecodeOffsetTable(isolate);
+      bytecode_offset_table_builder_.ToBytecodeOffsetTable(local_isolate);
 
-  Factory::CodeBuilder code_builder(isolate, desc, CodeKind::BASELINE);
+  Factory::CodeBuilder code_builder(isolate, desc, CodeKind::BASELINE,
+                                    local_isolate);
   code_builder.set_bytecode_offset_table(bytecode_offset_table);
   if (shared_function_info_->HasInterpreterData()) {
     code_builder.set_interpreter_data(
-        handle(shared_function_info_->interpreter_data(), isolate));
+        handle(shared_function_info_->interpreter_data(), local_isolate));
   } else {
     code_builder.set_interpreter_data(bytecode_);
   }
