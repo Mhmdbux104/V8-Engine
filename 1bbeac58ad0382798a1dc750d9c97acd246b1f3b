@@ -70,6 +70,24 @@
       "parentUuid": "42816367_a01e6a3b",
       "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0143d77_eb874b3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-14T14:19:32Z",
+      "side": 1,
+      "message": "I was only on Windows. But maybe the same argumentation holds?",
+      "parentUuid": "604bebf5_d5c495f2",
+      "revId": "1bbeac58ad0382798a1dc750d9c97acd246b1f3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
