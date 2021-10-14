@@ -11,6 +11,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "include/v8-locker.h"
 #include "src/api/api-inl.h"
 #include "src/base/bits.h"
 #include "src/base/flags.h"
@@ -66,6 +67,7 @@
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/paged-spaces-inl.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
@@ -1917,7 +1919,7 @@ void Heap::StartIncrementalMarking(int gc_flags,
     CppHeap::From(cpp_heap())->FinishSweepingIfRunning();
   }
 
-  SafepointScope safepoint(this);
+  SafepointScopeWithoutLocalGC safepoint(this);
 
 #ifdef DEBUG
   VerifyCountersAfterSweeping();
@@ -2150,7 +2152,12 @@ size_t Heap::PerformGarbageCollection(
 
   TRACE_GC_EPOCH(tracer(), CollectorScopeId(collector), ThreadKind::kMain);
 
-  SafepointScope safepoint_scope(this);
+  base::Optional<SafepointScopeWithoutLocalGC> safepoint_scope;
+
+  {
+    AllowGarbageCollection allow_parking_for_safepoint;
+    safepoint_scope.emplace(this);
+  }
 
   collection_barrier_->StopTimeToCollectionTimer();
 
@@ -2252,22 +2259,30 @@ void Heap::CollectSharedGarbage(GarbageCollectionReason gc_reason) {
 void Heap::PerformSharedGarbageCollection(Isolate* initiator,
                                           GarbageCollectionReason gc_reason) {
   DCHECK(IsShared());
-  base::MutexGuard guard(isolate()->client_isolate_mutex());
+  // Lock client list mutex to prevent clients from attaching and detaching.
+  ParkedMutexGuard guard(initiator->main_thread_local_isolate(),
+                         isolate()->client_isolate_mutex());
+
+  // The shared GC runs on the thread of the client GC starting the GC.
+  v8::Locker locker(reinterpret_cast<v8::Isolate*>(isolate()));
+  v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate()));
 
   const char* collector_reason = nullptr;
   GarbageCollector collector = GarbageCollector::MARK_COMPACTOR;
 
   tracer()->Start(collector, gc_reason, collector_reason);
 
-  isolate()->IterateClientIsolates([initiator](Isolate* client) {
-    DCHECK_NOT_NULL(client->shared_isolate());
+  isolate()->IterateClientIsolates([this, initiator](Isolate* client) {
     Heap* client_heap = client->heap();
 
-    IsolateSafepoint::StopMainThread stop_main_thread =
-        initiator == client ? IsolateSafepoint::StopMainThread::kNo
-                            : IsolateSafepoint::StopMainThread::kYes;
+    if (initiator == client) {
+      client_heap->safepoint()->EnterSafepointScope(AllowLocalCollection::kNo);
+    } else {
+      client_heap->safepoint()->EnterSafepointScopeFromExternalThread(
+          initiator);
+    }
 
-    client_heap->safepoint()->EnterSafepointScope(stop_main_thread);
+    DCHECK_EQ(client->shared_isolate(), isolate());
     DCHECK(client_heap->deserialization_complete());
 
     client_heap->shared_old_allocator_->FreeLinearAllocationArea();
@@ -2277,10 +2292,16 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   PerformGarbageCollection(GarbageCollector::MARK_COMPACTOR);
 
   isolate()->IterateClientIsolates([initiator](Isolate* client) {
-    IsolateSafepoint::StopMainThread stop_main_thread =
-        initiator == client ? IsolateSafepoint::StopMainThread::kNo
-                            : IsolateSafepoint::StopMainThread::kYes;
-    client->heap()->safepoint()->LeaveSafepointScope(stop_main_thread);
+    Heap* client_heap = client->heap();
+
+    HeapState state = client_heap->gc_state();
+    DCHECK(state == NOT_IN_GC || state == TEAR_DOWN);
+
+    if (initiator == client) {
+      client_heap->safepoint()->LeaveSafepointScope();
+    } else {
+      client_heap->safepoint()->LeaveSafepointScopeFromExternalThread();
+    }
   });
 
   tracer()->Stop(collector);
@@ -5490,14 +5511,16 @@ HeapObject Heap::AllocateRawWithRetryOrFailSlowPath(
   isolate()->counters()->gc_last_resort_from_handles()->Increment();
   if (IsSharedAllocationType(allocation)) {
     CollectSharedGarbage(GarbageCollectionReason::kLastResort);
+
+    AlwaysAllocateScope scope(isolate()->shared_isolate()->heap());
+    alloc = AllocateRaw(size, allocation, origin, alignment);
   } else {
     CollectAllAvailableGarbage(GarbageCollectionReason::kLastResort);
-  }
 
-  {
     AlwaysAllocateScope scope(this);
     alloc = AllocateRaw(size, allocation, origin, alignment);
   }
+
   if (alloc.To(&result)) {
     DCHECK(result != ReadOnlyRoots(this).exception());
     return result;
@@ -5886,7 +5909,7 @@ void Heap::StartTearDown() {
   // a good time to run heap verification (if requested), before starting to
   // tear down parts of the Isolate.
   if (FLAG_verify_heap) {
-    SafepointScope scope(this);
+    SafepointScopeWithoutLocalGC scope(this);
     Verify();
   }
 #endif
