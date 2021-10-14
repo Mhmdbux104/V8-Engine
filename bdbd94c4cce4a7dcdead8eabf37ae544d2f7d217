@@ -37,6 +37,236 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7620a9f8_e3432c15",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "this should also be a MaybeHandle, with appropriate checks in Install",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d76faf_419bf00a",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "maybe pass in isolate to make it clear that this is for main-thread only.",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1c6d65a_b93d215f",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "nit: missing \u0027[\u0027",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 13
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d45ad2a9_1264c006",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "consider renaming to isolate_for_local_isolate_, like the one in BackgroundCompileTask, to avoid having anyone try to accidentally use it off the main thread",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42207c68_91ea116b",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "this still isn\u0027t n\u003d1 (if multiple batches \"pile up\"). You need to clamp  incoming_queue_-\u003esize() to 1.",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 37
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422765bd_fa71ebb4",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "nit: \"output\" or \"outgoing\"",
+      "range": {
+        "startLine": 183,
+        "startChar": 60,
+        "endLine": 183,
+        "endChar": 69
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863991ea_27703dd4",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "maybe add a comment that this waits for the job_handle to complete, so that we know the queue pointers are safe.",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 28
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b57bd14_15b94b4d",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "maybe add a TODO here and on CodeBuilder to replace the Isolate+LocalIsolate with just LocalIsolate.",
+      "range": {
+        "startLine": 315,
+        "startChar": 18,
+        "endLine": 316,
+        "endChar": 70
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40aa4bb5_7902a1ec",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "could this be a separate LocalIsolate* constructor instead?",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72866639_423f5374",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "is this still needed? If yes, it\u0027s a bit unclean that this is in Factory and not LocalFactory.",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 44
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a68827a_6fe01340",
         "filename": "src/heap/local-heap-inl.h",
         "patchSetId": 10
@@ -65,6 +295,24 @@
       "writtenOn": "2021-10-14T09:12:20Z",
       "side": 1,
       "message": "Without the lock, I think we should move that method over to Heap to emphasize this is intended to be used on the main thread. We could use that same method in Heap::AllocateRaw as well. Wdyt?",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38f5af1e_bcd0d4b9",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T10:03:46Z",
+      "side": 1,
+      "message": "+1, I was confused by the isolate-\u003eAsLocalIsolate()-\u003eheap()-\u003eRegisterCodeObject call above",
+      "parentUuid": "101ee68b_44dc7b42",
       "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
