@@ -55,6 +55,8 @@
 #include "src/handles/global-handles-inl.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/local-heap.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/ic/stub-cache.h"
 #include "src/init/bootstrapper.h"
@@ -3181,7 +3183,21 @@ void Isolate::Deinit() {
   // This stops cancelable tasks (i.e. concurrent marking tasks).
   // Stop concurrent tasks before destroying resources since they might still
   // use those.
-  cancelable_task_manager()->CancelAndWait();
+  {
+    ParkedScopeWithoutLocalGC parked_scope(main_thread_local_heap());
+    cancelable_task_manager()->CancelAndWait();
+  }
+
+  main_thread_local_isolate_->heap()->FreeLinearAllocationArea();
+
+  if (shared_isolate()) {
+    // After all tasks are stopped, there are no more accesses to the shared
+    // heap and we can detach.
+    heap_.shared_old_allocator_->FreeLinearAllocationArea();
+    heap_.shared_map_allocator_->FreeLinearAllocationArea();
+    DetachFromSharedIsolate();
+    heap_.DeinitSharedSpaces();
+  }
 
   ReleaseSharedPtrs();
 
@@ -3208,13 +3224,6 @@ void Isolate::Deinit() {
   // updated anymore.
   DumpAndResetStats();
 
-  main_thread_local_isolate_->heap()->FreeLinearAllocationArea();
-
-  if (shared_isolate()) {
-    DetachFromSharedIsolate();
-
-    heap_.DeinitSharedSpaces();
-  }
 
   heap_.TearDown();
 
@@ -3688,7 +3697,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   // Create LocalIsolate/LocalHeap for the main thread and set state to Running.
   main_thread_local_isolate_.reset(new LocalIsolate(this, ThreadKind::kMain));
-  main_thread_local_heap()->Unpark();
+  main_thread_local_heap()->Unpark(AllowLocalCollection::kNo);
 
   heap_.InitializeMainThreadLocalHeap(main_thread_local_heap());
 
@@ -5213,10 +5222,13 @@ void Isolate::AppendAsClientIsolate(Isolate* client) {
   client->next_client_isolate_ = client_isolate_head_;
 
   client_isolate_head_ = client;
+  client->shared_isolate_ = this;
 }
 
 void Isolate::RemoveAsClientIsolate(Isolate* client) {
-  base::MutexGuard guard(&client_isolate_mutex_);
+  DCHECK_EQ(client->heap()->gc_state(), Heap::TEAR_DOWN);
+  ParkedMutexGuardWithoutLocalGC guard(client->main_thread_local_heap(),
+                                       &client_isolate_mutex_);
 
   if (client->next_client_isolate_) {
     client->next_client_isolate_->prev_client_isolate_ =
@@ -5230,6 +5242,8 @@ void Isolate::RemoveAsClientIsolate(Isolate* client) {
     DCHECK_EQ(client_isolate_head_, client);
     client_isolate_head_ = client->next_client_isolate_;
   }
+
+  client->shared_isolate_ = nullptr;
 }
 
 }  // namespace internal
