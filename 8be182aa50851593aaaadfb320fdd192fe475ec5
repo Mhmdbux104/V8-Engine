@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ee61d0_d2a87bdb",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-14T08:35:12Z",
+      "side": 1,
+      "message": "IMHO it\u0027s a bit weird that DisallowSharedCollection allows shared allocations. Initially I tried to DisallowSafepoints and DisallowParkUnpark, which isn\u0027t ideal either. Maybe we should renamed DisallowSharedCollection to DisallowSharedCollectionInterrupt or something? Wdyt?",
+      "revId": "8be182aa50851593aaaadfb320fdd192fe475ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
