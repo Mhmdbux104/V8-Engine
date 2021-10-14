@@ -16,6 +16,23 @@
       "message": "lgtm but please consider updating BUILD.bazel too",
       "revId": "b08e9e8d5d7ddc50730a07e5f3f7957c840ce10c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd7d2dfa_6a68f378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-14T17:50:44Z",
+      "side": 1,
+      "message": "Thanks! BUILD.bazel doesn\u0027t currently support the virtual memory cage. I\u0027ll implement that in a separate CL",
+      "revId": "b08e9e8d5d7ddc50730a07e5f3f7957c840ce10c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
