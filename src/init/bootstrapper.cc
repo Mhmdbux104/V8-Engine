@@ -4122,7 +4122,8 @@ bool Genesis::CompileExtension(Isolate* isolate, v8::Extension* extension) {
   // Call function using either the runtime object or the global
   // object as the receiver. Provide no parameters.
   Handle<Object> receiver = isolate->global_object();
-  return !Execution::TryCall(isolate, fun, receiver, 0, nullptr,
+  Handle<Object> host_defined_options = isolate->factory()->empty_fixed_array();
+  return !Execution::TryCall(isolate, fun, receiver, 1, &host_defined_options,
                              Execution::MessageHandling::kKeepPending, nullptr)
               .is_null();
 }

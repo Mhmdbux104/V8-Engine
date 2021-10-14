@@ -6,6 +6,7 @@
 #define V8_EXECUTION_EXECUTION_H_
 
 #include "src/common/globals.h"
+#include "src/handles/maybe-handles.h"
 
 namespace v8 {
 namespace internal {
@@ -30,6 +31,9 @@ class Execution final : public AllStatic {
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object> Call(
       Isolate* isolate, Handle<Object> callable, Handle<Object> receiver,
       int argc, Handle<Object> argv[]);
+  V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object> CallScript(
+      Isolate* isolate, Handle<JSFunction> callable, Handle<Object> receiver,
+      Handle<FixedArray> host_defined_options);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> CallBuiltin(
       Isolate* isolate, Handle<JSFunction> builtin, Handle<Object> receiver,
