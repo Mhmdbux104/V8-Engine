@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc7226c_52b0231e",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Sure. I think TF uses shared, but I don\u0027t have a strong opinion.\nDone.",
+      "parentUuid": "e5bb8546_3d318ce7",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c88be92_da135a5e",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-13T15:19:09Z",
       "side": 1,
       "message": "I think the GC could use a variant of that method without a lock, there are no concurrent allocations while the GC is running (GC threads run in parallel but on a separate set of pages).",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125af3ce_d48e704a",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Can you see a way to do this without a lock? Should we talk about this later?\nSee my comment in GetCodeObjectStartFromInnerAddress.",
+      "parentUuid": "5c88be92_da135a5e",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "282f7a15_331c7e00",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "724cd9aa_444953c0",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fc0efeb_af9e0cc3",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a764087d_1c499609",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Gotcha. I initially put mutex everywhere just for safety.",
+      "parentUuid": "0fc0efeb_af9e0cc3",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b3fca08_898c8dfd",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-10-13T15:19:09Z",
       "side": 1,
       "message": "Same as Clear()",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac4975f2_f45015e6",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b3fca08_898c8dfd",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0251dc37_fc709622",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Ideally we do want to install the code object off-thread. We are not doing so, because we need to change some invariants when reading FunctionData from SFI in the main thread. But I do intent to change that in the future.\n\nI guess we could land this initially without the mutex and then discuss a solution for this later, wdyt?",
+      "parentUuid": "05814ae9_9f044694",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3a0fd74_b989caf2",
         "filename": "src/heap/factory.cc",
         "patchSetId": 9
@@ -116,6 +224,24 @@
       "writtenOn": "2021-10-13T15:19:09Z",
       "side": 1,
       "message": "Nit: IMHO the ?: operator is a bit overused here and it\u0027s getting hard to read. I think a regular if would be easier to read here.",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667d579f_4c3dd2c3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a0fd74_b989caf2",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e3b4dd_8ebf5184",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57942a56_45601d85",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f905cd7_e19e9545",
@@ -150,6 +294,24 @@
       "writtenOn": "2021-10-13T15:19:09Z",
       "side": 1,
       "message": "Nit: You could use DCHECK_IMPLIES here.",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74fd3322_53f84edd",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f905cd7_e19e9545",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ce6883_d7e9642e",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Copying and pasting is always a bad idea! 😊",
+      "parentUuid": "74c4ed84_34b302f6",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86ab64f0_846158a0",
@@ -184,6 +364,24 @@
       "writtenOn": "2021-10-13T15:19:09Z",
       "side": 1,
       "message": "I guess we can remove those comments?",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b9e56b_ab7bb0ef",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T08:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86ab64f0_846158a0",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
