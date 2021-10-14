@@ -928,16 +928,16 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   void movmskps(Register dst, XMMRegister src);
 
-  void vinstr(byte op, XMMRegister dst, XMMRegister src1, XMMRegister src2,
-              SIMDPrefix pp, LeadingOpcode m, VexW w, CpuFeature feature = AVX);
-  void vinstr(byte op, YMMRegister dst, YMMRegister src1, YMMRegister src2,
-              SIMDPrefix pp, LeadingOpcode m, VexW w,
-              CpuFeature feature = AVX2);
-  void vinstr(byte op, XMMRegister dst, XMMRegister src1, Operand src2,
-              SIMDPrefix pp, LeadingOpcode m, VexW w, CpuFeature feature = AVX);
-  void vinstr(byte op, YMMRegister dst, YMMRegister src1, Operand src2,
-              SIMDPrefix pp, LeadingOpcode m, VexW w,
-              CpuFeature feature = AVX2);
+#define VINSTR(Reg1, Reg2, Op, ft)                                  \
+  void vinstr(byte op, Reg1 dst, Reg2 src1, Op src2, SIMDPrefix pp, \
+              LeadingOpcode m, VexW w, CpuFeature feature = ft);
+  VINSTR(XMMRegister, XMMRegister, XMMRegister, AVX)
+  VINSTR(YMMRegister, YMMRegister, YMMRegister, AVX2)
+  VINSTR(YMMRegister, XMMRegister, XMMRegister, AVX2)
+  VINSTR(XMMRegister, XMMRegister, Operand, AVX)
+  VINSTR(YMMRegister, YMMRegister, Operand, AVX2)
+  VINSTR(YMMRegister, XMMRegister, Operand, AVX2)
+#undef VINSTR
 
   // SSE instructions
   void sse_instr(XMMRegister dst, XMMRegister src, byte escape, byte opcode);
@@ -1290,6 +1290,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   void vmovshdup(XMMRegister dst, XMMRegister src);
   void vbroadcastss(XMMRegister dst, Operand src);
   void vbroadcastss(XMMRegister dst, XMMRegister src);
+  void vbroadcastss(YMMRegister dst, Operand src);
+  void vbroadcastss(YMMRegister dst, XMMRegister src);
 
   void fma_instr(byte op, XMMRegister dst, XMMRegister src1, XMMRegister src2,
                  VectorLength l, SIMDPrefix pp, LeadingOpcode m, VexW w);
@@ -1735,11 +1737,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   // AVX2 instructions
 #define AVX2_INSTRUCTION(instr, prefix, escape1, escape2, opcode)           \
-  void instr(XMMRegister dst, XMMRegister src) {                            \
-    vinstr(0x##opcode, dst, xmm0, src, k##prefix, k##escape1##escape2, kW0, \
-           AVX2);                                                           \
-  }                                                                         \
-  void instr(XMMRegister dst, Operand src) {                                \
+  template <typename Reg, typename Op>                                      \
+  void instr(Reg dst, Op src) {                                             \
     vinstr(0x##opcode, dst, xmm0, src, k##prefix, k##escape1##escape2, kW0, \
            AVX2);                                                           \
   }
