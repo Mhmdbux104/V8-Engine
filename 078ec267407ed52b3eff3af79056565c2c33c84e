@@ -33,6 +33,24 @@
       "message": "Nit: if you move this field to the other int fields the struct will stay nicely packed.",
       "revId": "078ec267407ed52b3eff3af79056565c2c33c84e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c2fe1e_cb418798",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-14T09:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20cef7e6_7fbcda26",
+      "revId": "078ec267407ed52b3eff3af79056565c2c33c84e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
