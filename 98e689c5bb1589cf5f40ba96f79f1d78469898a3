@@ -86,6 +86,24 @@
       "parentUuid": "b474aab7_3b5a3d0b",
       "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c84c0cac_a1128ece",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-14T07:45:35Z",
+      "side": 1,
+      "message": "Chatted offline, `[from, to] \u003d\u003d [from, to + 1[`. I agree all these conversions between inclusive and exclusive `to` are confusing and ideally we\u0027d consistently stick with an exclusive end.",
+      "parentUuid": "653154d8_4d16b129",
+      "revId": "98e689c5bb1589cf5f40ba96f79f1d78469898a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
