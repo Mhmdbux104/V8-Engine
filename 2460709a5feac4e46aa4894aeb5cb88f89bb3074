@@ -33,6 +33,24 @@
       "message": "I tried to create template definition for this one, but encountered link error for  \"v8_linux64_shared_compiler_rel\" build. See Patcheset 1.",
       "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19217f14_ab396dcb",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-14T21:48:26Z",
+      "side": 1,
+      "message": "I believe the template definition needs to be moved into the header file, it looks like when compiling test-assembler, the template definition is not visible (since it is in assembler-x64.cc)",
+      "parentUuid": "6f8ca6cf_e866eda0",
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
