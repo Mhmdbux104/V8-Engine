@@ -666,6 +666,18 @@ RUNTIME_FUNCTION(Runtime_DisableOptimizationFinalization) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_WaitForWasmTierUp) {
+  DCHECK_EQ(1, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance_obj, 0);
+
+  wasm::NativeModule* native_module =
+      instance_obj->module_object().native_module();
+  if (!native_module->compilation_state()->top_tier_compilation_finished()) {
+    native_module->compilation_state()->WaitForTopTierFinished();
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_WaitForBackgroundOptimization) {
   DCHECK_EQ(0, args.length());
   if (isolate->concurrent_recompilation_enabled()) {
