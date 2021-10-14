@@ -296,6 +296,11 @@ class Code : public HeapObject {
   // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
   // baseline code.
   DECL_ACCESSORS(bytecode_or_interpreter_data, HeapObject)
+  // [deoptimization_data_or_bytecode_or_interpreter_data]: FixedArray of
+  // deoptimization data which can be interpreted as DeoptimizationData, or
+  // BytecodeArray or InterpreterData for baseline code.
+  DECL_RELAXED_ACCESSORS(deoptimization_data_or_bytecode_or_interpreter_data,
+                         HeapObject)
 
   // [source_position_table]: ByteArray for the source positions table for
   // non-baseline code.
@@ -1008,7 +1013,7 @@ class DeoptimizationData : public FixedArray {
 
   DECL_ELEMENT_ACCESSORS(TranslationByteArray, TranslationArray)
   DECL_ELEMENT_ACCESSORS(InlinedFunctionCount, Smi)
-  DECL_ELEMENT_ACCESSORS(LiteralArray, FixedArray)
+  DECL_ELEMENT_ACCESSORS(LiteralArray, DeoptimizationLiteralArray)
   DECL_ELEMENT_ACCESSORS(OsrBytecodeOffset, Smi)
   DECL_ELEMENT_ACCESSORS(OsrPcOffset, Smi)
   DECL_ELEMENT_ACCESSORS(OptimizationId, Smi)

@@ -242,6 +242,8 @@ CODE_ACCESSORS_CHECKED2(bytecode_or_interpreter_data, HeapObject,
                         kind() == CodeKind::BASELINE,
                         kind() == CodeKind::BASELINE &&
                             !ObjectInYoungGeneration(value))
+RELAXED_ACCESSORS(Code, deoptimization_data_or_bytecode_or_interpreter_data,
+                  HeapObject, kDeoptimizationDataOrInterpreterDataOffset)
 
 CODE_ACCESSORS_CHECKED2(source_position_table, ByteArray, kPositionTableOffset,
                         kind() != CodeKind::BASELINE,
@@ -1127,7 +1129,7 @@ int BytecodeArray::SizeIncludingMetadata() {
 
 DEFINE_DEOPT_ELEMENT_ACCESSORS(TranslationByteArray, TranslationArray)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(InlinedFunctionCount, Smi)
-DEFINE_DEOPT_ELEMENT_ACCESSORS(LiteralArray, FixedArray)
+DEFINE_DEOPT_ELEMENT_ACCESSORS(LiteralArray, DeoptimizationLiteralArray)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OsrBytecodeOffset, Smi)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OsrPcOffset, Smi)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OptimizationId, Smi)
