@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ac4fcc5_a2141bfb",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-14T06:40:16Z",
+      "side": 1,
+      "message": "Drive-by: why is this here at all? Includes in headers should be minimal. Could it be moved to a .cc file?",
+      "parentUuid": "548d3449_30115609",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55aee6f2_ab1f8e62",
         "filename": "src/objects/objects-definitions.h",
         "patchSetId": 2
@@ -105,6 +123,23 @@
       "writtenOn": "2021-10-14T06:33:36Z",
       "side": 1,
       "message": "This one seems like a weird getter, where I\u0027m wondering what you even need it for. Could you add a comment?",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7705023a_24e3bab7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-14T06:40:16Z",
+      "side": 1,
+      "message": "Include in both .h and .cc?",
       "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
