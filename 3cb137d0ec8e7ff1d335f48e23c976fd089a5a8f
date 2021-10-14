@@ -51,6 +51,24 @@
       "message": "If you want to be explicit about coverage, you can also add:\n- src/objects/objects-inl.h\n- src/objects/map-inl.h\n\n(They may be includes transitively already, I am not sure.)",
       "revId": "3cb137d0ec8e7ff1d335f48e23c976fd089a5a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d853d02c_1b2f269c",
+        "filename": "test/unittests/avoid-windows-h-includes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-10-14T21:16:23Z",
+      "side": 1,
+      "message": "I just checked (manually compiled and looked at the /showincludes output) and those two files are transitively included.",
+      "parentUuid": "ea25992d_628f256a",
+      "revId": "3cb137d0ec8e7ff1d335f48e23c976fd089a5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
