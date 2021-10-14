@@ -9,6 +9,7 @@
 
 #include "src/codegen/external-reference-encoder.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
 #include "src/logging/log.h"
@@ -203,6 +204,10 @@ class Serializer : public SerializerDeserializer {
     static const int kMaxRecursionDepth = 32;
     Serializer* serializer_;
   };
+
+  // Compares obj with not_mapped_symbol root. When V8_EXTERNAL_CODE_SPACE is
+  // enabled it compares full pointers.
+  V8_INLINE bool IsNotMappedSymbol(HeapObject obj) const;
 
   void SerializeDeferredObjects();
   void SerializeObject(Handle<HeapObject> o);
