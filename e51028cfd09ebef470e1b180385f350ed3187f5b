@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e51028cfd09ebef470e1b180385f350ed3187f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a760b5b9_24e158a6",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-14T09:04:24Z",
+      "side": 1,
+      "message": "suggestion: constexpr, also below",
+      "revId": "e51028cfd09ebef470e1b180385f350ed3187f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
