@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54baa24c_ce72e3b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "Mostly stylistic nits, lgtm otherwise. Thanks!",
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8321b0e_63cd644b",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "This iterates backwards, which means it treats the queue more like a stack. Is this intentional? Does it matter?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 45
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6eec3e6_b1a6c009",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "why not tasks_.size() and skip the num_tasks accounting?",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890bb537_cf15c218",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "maybe update the LocalIsolate constructor to set runtime_call_stats_ to isolate-\u003ecounters()-\u003eruntime_call_stats() when the thread type is kMain (and just call local_isolate-\u003eruntime_call_stats() here)",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 0
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633bacf9_7a1fb1f3",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "if this is thread-safe, we should probably expose a LocalIsolate::allocator() that does this",
+      "range": {
+        "startLine": 277,
+        "startChar": 12,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053a1835_ede9e728",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "nit: prefer main_thread_local_isolate to be explicit (AsLocalIsolate is more for the templated IsolateT functions)",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 55
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e205e5_6bc26372",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-14T14:08:26Z",
+      "side": 1,
+      "message": "how about just adding a second constructor for the LocalIsolate case (but keeping this one for existing calls)?",
+      "range": {
+        "startLine": 841,
+        "startChar": 26,
+        "endLine": 841,
+        "endChar": 66
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
