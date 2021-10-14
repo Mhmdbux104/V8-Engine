@@ -58,6 +58,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2170a4e1_4cbb8254",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7620a9f8_e3432c15",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d106ef_7cf54b9b",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7620a9f8_e3432c15",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6d76faf_419bf00a",
@@ -71,6 +119,30 @@
       "writtenOn": "2021-10-14T10:03:46Z",
       "side": 1,
       "message": "maybe pass in isolate to make it clear that this is for main-thread only.",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c797f49d_12cd41a8",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d76faf_419bf00a",
       "range": {
         "startLine": 52,
         "startChar": 7,
@@ -104,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ab5072_5bda76c5",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1c6d65a_b93d215f",
+      "range": {
+        "startLine": 68,
+        "startChar": 12,
+        "endLine": 68,
+        "endChar": 13
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d45ad2a9_1264c006",
@@ -117,6 +213,30 @@
       "writtenOn": "2021-10-14T10:03:46Z",
       "side": 1,
       "message": "consider renaming to isolate_for_local_isolate_, like the one in BackgroundCompileTask, to avoid having anyone try to accidentally use it off the main thread",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5123ad7b_09b8b9bb",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d45ad2a9_1264c006",
       "range": {
         "startLine": 77,
         "startChar": 11,
@@ -150,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a86e28d2_36604c5e",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "42207c68_91ea116b",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 37
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "422765bd_fa71ebb4",
@@ -163,6 +307,30 @@
       "writtenOn": "2021-10-14T10:03:46Z",
       "side": 1,
       "message": "nit: \"output\" or \"outgoing\"",
+      "range": {
+        "startLine": 183,
+        "startChar": 60,
+        "endLine": 183,
+        "endChar": 69
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9451fe9_81ef9b20",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Using outgoing... Thanks!",
+      "parentUuid": "422765bd_fa71ebb4",
       "range": {
         "startLine": 183,
         "startChar": 60,
@@ -196,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3754e0a4_024a562c",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863991ea_27703dd4",
+      "range": {
+        "startLine": 197,
+        "startChar": 6,
+        "endLine": 197,
+        "endChar": 28
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b57bd14_15b94b4d",
@@ -209,6 +401,30 @@
       "writtenOn": "2021-10-14T10:03:46Z",
       "side": 1,
       "message": "maybe add a TODO here and on CodeBuilder to replace the Isolate+LocalIsolate with just LocalIsolate.",
+      "range": {
+        "startLine": 315,
+        "startChar": 18,
+        "endLine": 316,
+        "endChar": 70
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14533be8_ba885dde",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b57bd14_15b94b4d",
       "range": {
         "startLine": 315,
         "startChar": 18,
@@ -242,6 +458,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c758e15_0120770a",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40aa4bb5_7902a1ec",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72866639_423f5374",
@@ -265,6 +505,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2d23c4_2789d5a6",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 1013,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Thanks for noticing that, that\u0027s probably remaining of something I was trying.",
+      "parentUuid": "72866639_423f5374",
+      "range": {
+        "startLine": 1012,
+        "startChar": 0,
+        "endLine": 1013,
+        "endChar": 44
+      },
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a68827a_6fe01340",
@@ -278,6 +542,42 @@
       "writtenOn": "2021-10-14T09:12:20Z",
       "side": 1,
       "message": "Nit: Could you please use a regular if here as well? That would make this method more uniform with Heap::AllocateRaw.",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323834d3_6b5d6bd1",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a68827a_6fe01340",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a4dae8_69e8d8d3",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a68827a_6fe01340",
       "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -313,6 +613,42 @@
       "side": 1,
       "message": "+1, I was confused by the isolate-\u003eAsLocalIsolate()-\u003eheap()-\u003eRegisterCodeObject call above",
       "parentUuid": "101ee68b_44dc7b42",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1772d5d5_158b51b1",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f5af1e_bcd0d4b9",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc03e5e6_b400526f",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38f5af1e_bcd0d4b9",
       "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

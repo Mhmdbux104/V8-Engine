@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b72604_149d1d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Thanks Dominik and Leszek!\nHere\u0027s another version... 😊 ",
+      "revId": "8977dab1148eeb21df62d0ec13c9b85bb341bace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

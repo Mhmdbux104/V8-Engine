@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "563501ed_027c35ba",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "6676192c_80b6bc7b",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "724cd9aa_444953c0",
@@ -243,6 +261,24 @@
       "side": 1,
       "message": "I would personally go for the simpler solution for now (no lock and register on main thread only). Unless of course that would be too expensive or so but I don\u0027t hope so...",
       "parentUuid": "0251dc37_fc709622",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64a9297_e88e0357",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-14T12:51:41Z",
+      "side": 1,
+      "message": "Sure. Let\u0027s do that.",
+      "parentUuid": "d1bd556b_4dcb1ba6",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
