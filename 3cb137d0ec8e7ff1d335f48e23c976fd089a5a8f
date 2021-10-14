@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac96a47e_df0bc89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-10-14T18:00:10Z",
+      "side": 1,
+      "message": "As discussed in https://chromium-review.googlesource.com/c/v8/v8/+/3198208. I created a new CL so that I could see them side-by-side and will abandon the other one if this one looks good. PTAL",
+      "revId": "3cb137d0ec8e7ff1d335f48e23c976fd089a5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
