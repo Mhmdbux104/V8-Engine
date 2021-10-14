@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6676192c_80b6bc7b",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-14T09:12:20Z",
+      "side": 1,
+      "message": "There are two users of this method: 1) in mark-compact 2) regular code object allocations. 2) will need a lock. 1) could get away without that lock since this is only run during GC, so no concurrent baseline compilation is happening. In the GC this is safe, since each GC thread has its own set of pages.\n\nBut since we seem to not introduce the mutex atm, we can discuss this later.",
+      "parentUuid": "125af3ce_d48e704a",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "724cd9aa_444953c0",
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "Ideally we do want to install the code object off-thread. We are not doing so, because we need to change some invariants when reading FunctionData from SFI in the main thread. But I do intent to change that in the future.\n\nI guess we could land this initially without the mutex and then discuss a solution for this later, wdyt?",
       "parentUuid": "05814ae9_9f044694",
+      "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1bd556b_4dcb1ba6",
+        "filename": "src/heap/code-object-registry.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-14T09:12:20Z",
+      "side": 1,
+      "message": "I would personally go for the simpler solution for now (no lock and register on main thread only). Unless of course that would be too expensive or so but I don\u0027t hope so...",
+      "parentUuid": "0251dc37_fc709622",
       "revId": "4e63b9aec8645345861cf61e9b3e1df3065fd70e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

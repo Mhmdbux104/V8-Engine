@@ -16,6 +16,40 @@
       "message": "Thanks Dominik! PTAL again. 😊 ",
       "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a68827a_6fe01340",
+        "filename": "src/heap/local-heap-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-14T09:12:20Z",
+      "side": 1,
+      "message": "Nit: Could you please use a regular if here as well? That would make this method more uniform with Heap::AllocateRaw.",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101ee68b_44dc7b42",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-14T09:12:20Z",
+      "side": 1,
+      "message": "Without the lock, I think we should move that method over to Heap to emphasize this is intended to be used on the main thread. We could use that same method in Heap::AllocateRaw as well. Wdyt?",
+      "revId": "bdbd94c4cce4a7dcdead8eabf37ae544d2f7d217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
