@@ -173,6 +173,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e05808a9_f389977a",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T11:45:38Z",
+      "side": 1,
+      "message": "Maybe \"New()\" would then be consistent with WasmInstanceObject::New().",
+      "parentUuid": "1bd09fb8_0cc03e37",
+      "revId": "b307b56605bd9f39424fddd5668688cc40ce01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12228cff_6f480ca8",
         "filename": "src/wasm/stacks.h",
         "patchSetId": 2
