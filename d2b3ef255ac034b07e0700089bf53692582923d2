@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a548d80e_14d8a79b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-14T23:44:50Z",
+      "side": 1,
+      "message": "Any reason this is a CHECK instead of a DCHECK?",
+      "range": {
+        "startLine": 2244,
+        "startChar": 2,
+        "endLine": 2244,
+        "endChar": 7
+      },
+      "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c959a5_48b553c9",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-14T23:44:50Z",
+      "side": 1,
+      "message": "In this CL AllowSharedCollection::IsAllowed() corresponds 1:1 with AllowSafepoints::IsAllowed(), but the plan is to use it in the multi-Isolate safepointing CL, is that right?",
+      "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
