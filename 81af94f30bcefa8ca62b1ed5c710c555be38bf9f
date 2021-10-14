@@ -50,6 +50,24 @@
       "message": "Why is NotMappedSymbol special? Doesn\u0027t this apply to all equality comparisons against Code objects?",
       "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f72acf45_7adeb22f",
+        "filename": "src/snapshot/serializer-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-14T13:36:17Z",
+      "side": 1,
+      "message": "It doesn\u0027t apply to other comparisons because when external code space is enabled we never overlap Code references with non-Code references in the same slot. The reason is that we must know upfront which cage base to apply in order to decompress the value.\nHowever, there\u0027s still a special case in serializer where we use this symbol for marking free entries in IdentityMap. \n\nMaybe we could have used HeapObject(1) reference or some other value pointing to page header which will never overlap with valid Code or non-Code object reference. Such a change might also simplify serializer a bit.",
+      "parentUuid": "92632d4b_39a05973",
+      "revId": "81af94f30bcefa8ca62b1ed5c710c555be38bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
