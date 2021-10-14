@@ -2240,6 +2240,8 @@ size_t Heap::PerformGarbageCollection(
 }
 
 void Heap::CollectSharedGarbage(GarbageCollectionReason gc_reason) {
+  DCHECK(AllowSharedCollection::IsAllowed());
+  CHECK(deserialization_complete());
   DCHECK(!IsShared());
   DCHECK_NOT_NULL(isolate()->shared_isolate());
 
@@ -2266,6 +2268,7 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
                             : IsolateSafepoint::StopMainThread::kYes;
 
     client_heap->safepoint()->EnterSafepointScope(stop_main_thread);
+    DCHECK(client_heap->deserialization_complete());
 
     client_heap->shared_old_allocator_->FreeLinearAllocationArea();
     client_heap->shared_map_allocator_->FreeLinearAllocationArea();
@@ -6005,6 +6008,7 @@ void Heap::TearDown() {
 }
 
 void Heap::InitSharedSpaces() {
+  DCHECK_NOT_NULL(isolate()->shared_isolate());
   shared_old_space_ = isolate()->shared_isolate()->heap()->old_space();
   shared_old_allocator_.reset(
       new ConcurrentAllocator(main_thread_local_heap(), shared_old_space_));

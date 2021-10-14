@@ -45,6 +45,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   // from the main thread.
   void Safepoint() {
     DCHECK(AllowSafepoints::IsAllowed());
+    DCHECK(AllowSharedCollection::IsAllowed());
     ThreadState current = state_.load_relaxed();
 
     if (V8_UNLIKELY(current.IsRunningWithSlowPathFlag())) {
@@ -248,6 +249,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void Park() {
     DCHECK(AllowGarbageCollection::IsAllowed());
+    DCHECK(AllowSharedCollection::IsAllowed());
     ThreadState expected = ThreadState::Running();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
       ParkSlowPath();
@@ -256,6 +258,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void Unpark() {
     DCHECK(AllowGarbageCollection::IsAllowed());
+    DCHECK(AllowSharedCollection::IsAllowed());
     ThreadState expected = ThreadState::Parked();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Running())) {
       UnparkSlowPath();
