@@ -16,6 +16,41 @@
       "message": "As discussed in https://chromium-review.googlesource.com/c/v8/v8/+/3198208. I created a new CL so that I could see them side-by-side and will abandon the other one if this one looks good. PTAL",
       "revId": "3cb137d0ec8e7ff1d335f48e23c976fd089a5a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f2438b_b7adc7a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-14T19:27:23Z",
+      "side": 1,
+      "message": "lgtm, I would prefer this approach",
+      "parentUuid": "ac96a47e_df0bc89e",
+      "revId": "3cb137d0ec8e7ff1d335f48e23c976fd089a5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea25992d_628f256a",
+        "filename": "test/unittests/avoid-windows-h-includes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-14T19:27:23Z",
+      "side": 1,
+      "message": "If you want to be explicit about coverage, you can also add:\n- src/objects/objects-inl.h\n- src/objects/map-inl.h\n\n(They may be includes transitively already, I am not sure.)",
+      "revId": "3cb137d0ec8e7ff1d335f48e23c976fd089a5a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
