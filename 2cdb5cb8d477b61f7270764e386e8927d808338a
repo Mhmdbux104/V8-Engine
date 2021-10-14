@@ -50,6 +50,24 @@
       "message": "How about just\n  while(ch_ \u003d\u003d \u00270\u0027) Next();",
       "revId": "2cdb5cb8d477b61f7270764e386e8927d808338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa34fd8_62175efc",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-14T23:31:38Z",
+      "side": 1,
+      "message": "Agree, thanks!",
+      "parentUuid": "e3817e6a_68294c8f",
+      "revId": "2cdb5cb8d477b61f7270764e386e8927d808338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
