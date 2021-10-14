@@ -16,6 +16,452 @@
       "message": "PTAL",
       "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36ee6b2c_dbf4536c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3657,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Is it okay that this stack frame is a JS_TO_WASM stack frame? Is it compatible with the expectations of the GC?",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f87bc8_300273ce",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Is this kJSFunctionRegister? Constants for calling convention registers are here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/register-x64.h;l\u003d260;drc\u003d7f7c846b9c2d2a8faa731c9182530cc3bf8585ee",
+      "range": {
+        "startLine": 3660,
+        "startChar": 21,
+        "endLine": 3660,
+        "endChar": 24
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de938eaa_e9219923",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3661,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 3661,
+        "startChar": 25,
+        "endLine": 3661,
+        "endChar": 28
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309b2225_31a8e2c3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need a +1? at the moment kNumSpillSlots \u003d\u003d 1, but shouldn\u0027t it be 2?\n\nUpdate: Could you add a comment thta kNumSpillSlots does not contain the frame marker? After reading the code I get it now, but I was confused at first.",
+      "range": {
+        "startLine": 3665,
+        "startChar": 16,
+        "endLine": 3665,
+        "endChar": 31
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ac7bbb_6bbc19a4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3684,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "kWasmInstanceRegister",
+      "range": {
+        "startLine": 3684,
+        "startChar": 27,
+        "endLine": 3684,
+        "endChar": 30
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff55210c_bf5a97b1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3689,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Why do we get the function entry before the call to WasmAllocateContinuation? We only need it afterwards.",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800c18bb_9c4b42a5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3720,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "update: I think there is a mixup between active_continuation and target_continuation. I guess you want to save the current state in the active_continuation and then load the state of the target continuation. But at the moment you first store the state in target_continuation, and then load it again from there.",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc4bd96_f00d9409",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3720,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "nit: target_continuation",
+      "range": {
+        "startLine": 3720,
+        "startChar": 24,
+        "endLine": 3720,
+        "endChar": 27
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df66265_f999be0a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3728,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Is $r8 a scratch register here?",
+      "range": {
+        "startLine": 3728,
+        "startChar": 33,
+        "endLine": 3728,
+        "endChar": 35
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e50ba0_f95f216f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3729,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "You could document here what kind of values you expect on the stack here between rsp and rbp. Could you even just store one of the two values, and calculate the other?",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246682da_c1c5c19d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3737,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "You mean kJmpBufStackLimitOffset here, don\u0027t you?",
+      "range": {
+        "startLine": 3737,
+        "startChar": 35,
+        "endLine": 3737,
+        "endChar": 50
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab91a9f4_7905fc22",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3747,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Didn\u0027t you load that already before? I think it did not get overwritten yet...",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef94de2_aaab3fee",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3769,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Here you would like to do exactly the same as the generic wrapper, would you not? I wonder if we can share code.",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed93bc80_1b864008",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3781,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "this seems to be unused here. Maybe you should define jmpbuf later.",
+      "range": {
+        "startLine": 3781,
+        "startChar": 2,
+        "endLine": 3781,
+        "endChar": 9
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5d5258_c18e5c2a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3783,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "this seems to be unused here.",
+      "range": {
+        "startLine": 3783,
+        "startChar": 2,
+        "endLine": 3783,
+        "endChar": 14
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dde24d0_9bb70810",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "I think you should either crash here, or throw an exception. The return value will be read from interpreter code...",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ab6425_8829a704",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "The HandleScope is needed higher up, before the CONVERT_ARG_HANDLE_CHECKED.",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 689,
+        "endChar": 14
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c187c587_f1dfa723",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "same here, this runtime function should never get called without the flag, and we can just crash here.",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f1f866_85b1f273",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Here you should also only return undefined if the caller is also handling undefined correctly. Can this even happen?",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc11c171_7293c3c7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "The HandleScope is needed higher up, before the CONVERT_ARG_HANDLE_CHECKED.",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad05f12_fae4fb5e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "Is the memory management of the StackMemory really correct? It seems like each stacklet has one owning StackMemory, but it can also be referred to from many other StackMemory. I think it\u0027s not clear though that the owning StackMemory dies last.",
+      "range": {
+        "startLine": 1324,
+        "startChar": 40,
+        "endLine": 1324,
+        "endChar": 51
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5f7c9f_d45e871c",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-14T08:39:32Z",
+      "side": 1,
+      "message": "I wonder if this runtime function should be in runtime-test.cc and not in runtime-wasm.cc. Is the runtime function supposed to be production code?",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 43
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
