@@ -14,6 +14,7 @@
 #include "src/base/threaded-list.h"
 #include "src/base/vlq.h"
 #include "src/baseline/baseline-assembler.h"
+#include "src/execution/local-isolate.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-register.h"
@@ -51,12 +52,21 @@ class BytecodeOffsetTableBuilder {
 
 class BaselineCompiler {
  public:
+  // TODO(victorgomes): We should remove the isolate argument from this
+  // constructor. For that, we need to support LocalIsolate in MacroAssembler.
   explicit BaselineCompiler(Isolate* isolate,
                             Handle<SharedFunctionInfo> shared_function_info,
-                            Handle<BytecodeArray> bytecode);
+                            Handle<BytecodeArray> bytecode,
+                            LocalIsolate* local_isolate = nullptr);
 
   void GenerateCode();
-  MaybeHandle<Code> Build(Isolate* isolate);
+
+  // TODO(victorgomes): We should remove the isolate argument.
+  // For that, we need to support a GetCode function with LocalIsolate
+  // in the MacroAssembler.
+  MaybeHandle<Code> Build(Isolate* isolate,
+                          LocalIsolate* local_isolate = nullptr);
+
   static int EstimateInstructionSize(BytecodeArray bytecode);
 
  private:
@@ -167,6 +177,7 @@ class BaselineCompiler {
   interpreter::BytecodeArrayIterator iterator_;
   BytecodeOffsetTableBuilder bytecode_offset_table_builder_;
   Zone zone_;
+  bool concurrent_ = false;
 
   int max_call_args_ = 0;
 
