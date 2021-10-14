@@ -16,6 +16,40 @@
       "message": "Thanks!",
       "revId": "2cdb5cb8d477b61f7270764e386e8927d808338a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099ba036_8c77454d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-14T14:35:55Z",
+      "side": 1,
+      "message": "Thanks!\nlgtm once the comment is addressed\n",
+      "revId": "2cdb5cb8d477b61f7270764e386e8927d808338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3817e6a_68294c8f",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-14T14:35:55Z",
+      "side": 1,
+      "message": "How about just\n  while(ch_ \u003d\u003d \u00270\u0027) Next();",
+      "revId": "2cdb5cb8d477b61f7270764e386e8927d808338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
