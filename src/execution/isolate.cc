@@ -3212,6 +3212,8 @@ void Isolate::Deinit() {
 
   if (shared_isolate_) {
     DetachFromSharedIsolate();
+
+    heap_.DeinitSharedSpaces();
   }
 
   heap_.TearDown();
@@ -3659,12 +3661,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   date_cache_ = new DateCache();
   heap_profiler_ = new HeapProfiler(heap());
   interpreter_ = new interpreter::Interpreter(this);
-  if (OwnsStringTable()) {
-    string_table_ = std::make_shared<StringTable>(this);
-  } else {
-    DCHECK_NOT_NULL(shared_isolate_);
-    string_table_ = shared_isolate_->string_table_;
-  }
   bigint_processor_ = bigint::Processor::New(new BigIntPlatform(this));
 
   compiler_dispatcher_ = new LazyCompileDispatcher(
@@ -3690,6 +3686,31 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
   heap_.SetUpSpaces();
 
+  // Create LocalIsolate/LocalHeap for the main thread and set state to Running.
+  main_thread_local_isolate_.reset(new LocalIsolate(this, ThreadKind::kMain));
+  main_thread_local_heap()->Unpark();
+
+  heap_.InitializeMainThreadLocalHeap(main_thread_local_heap());
+
+  // Only attach to shared isolate with an existing main thread LocalHeap.
+  if (Isolate* shared_isolate = attach_to_shared_isolate()) {
+    set_attach_to_shared_isolate(nullptr);
+    AttachToSharedIsolate(shared_isolate);
+
+    heap_.InitSharedSpaces();
+  }
+
+  if (OwnsStringTable()) {
+    string_table_ = std::make_shared<StringTable>(this);
+  } else {
+    // Only refer to shared string table after attaching to the shared isolate.
+    DCHECK_NOT_NULL(shared_isolate_);
+    string_table_ = shared_isolate_->string_table_;
+  }
+
+  DisallowSafepoints no_safepoints;
+  DisallowParkUnpark no_park;
+
   if (V8_SHORT_BUILTIN_CALLS_BOOL && FLAG_short_builtin_calls) {
     // Check if the system has more than 4GB of physical memory by comparing the
     // old space size with respective threshold value.
@@ -3713,14 +3734,6 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
           GetShortBuiltinsCallRegion().contains(heap_.code_region());
     }
   }
-
-  // Create LocalIsolate/LocalHeap for the main thread and set state to Running.
-  main_thread_local_isolate_.reset(new LocalIsolate(this, ThreadKind::kMain));
-  main_thread_local_heap()->Unpark();
-
-  heap_.InitializeMainThreadLocalHeap(main_thread_local_heap());
-
-  if (shared_isolate_) heap()->InitSharedSpaces();
 
   isolate_data_.external_reference_table()->Init(this);
 
@@ -3819,6 +3832,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     interpreter_->Initialize();
     heap_.NotifyDeserializationComplete();
   }
+
+  DCHECK(heap_.deserialization_complete());
 
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap) {
@@ -5166,7 +5181,6 @@ Address Isolate::store_to_stack_count_address(const char* function_name) {
 void Isolate::AttachToSharedIsolate(Isolate* shared) {
   DCHECK(shared->is_shared());
   DCHECK_NULL(shared_isolate_);
-  DCHECK(!heap_.HasBeenSetUp());
   shared->AppendAsClientIsolate(this);
   shared_isolate_ = shared;
 }
@@ -5175,7 +5189,6 @@ void Isolate::DetachFromSharedIsolate() {
   DCHECK_NOT_NULL(shared_isolate_);
   shared_isolate_->RemoveAsClientIsolate(this);
   shared_isolate_ = nullptr;
-  heap()->DeinitSharedSpaces();
 }
 
 void Isolate::AppendAsClientIsolate(Isolate* client) {

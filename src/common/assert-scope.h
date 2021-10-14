@@ -22,6 +22,7 @@ class Isolate;
 
 enum PerThreadAssertType {
   SAFEPOINTS_ASSERT,
+  PARK_UNPARK_ASSERT,
   HEAP_ALLOCATION_ASSERT,
   HANDLE_ALLOCATION_ASSERT,
   HANDLE_DEREFERENCE_ASSERT,
@@ -214,6 +215,13 @@ using DisallowSafepoints =
 
 // Scope to introduce an exception to DisallowSafepoints.
 using AllowSafepoints = PerThreadAssertScopeDebugOnly<SAFEPOINTS_ASSERT, true>;
+
+// Scope to document where we do not expect the thread to park or unpark.
+using DisallowParkUnpark =
+    PerThreadAssertScopeDebugOnly<PARK_UNPARK_ASSERT, false>;
+
+// Scope to introduce an exception to DisallowPark.
+using AllowParkUnpark = PerThreadAssertScopeDebugOnly<PARK_UNPARK_ASSERT, true>;
 
 // Scope to document where we do not expect any allocation.
 using DisallowHeapAllocation =

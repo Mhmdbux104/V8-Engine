@@ -1744,6 +1744,14 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   void set_allow_atomics_wait(bool set) { allow_atomics_wait_ = set; }
   bool allow_atomics_wait() { return allow_atomics_wait_; }
 
+  void set_attach_to_shared_isolate(Isolate* shared_isolate) {
+    attach_to_shared_isolate_ = shared_isolate;
+  }
+
+  Isolate* attach_to_shared_isolate() const {
+    return attach_to_shared_isolate_;
+  }
+
   // Register a finalizer to be called at isolate teardown.
   void RegisterManagedPtrDestructor(ManagedPtrDestructor* finalizer);
 
@@ -2256,6 +2264,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Stores the shared isolate for this client isolate. nullptr for shared
   // isolates or when no shared isolate is used.
   Isolate* shared_isolate_ = nullptr;
+
+  Isolate* attach_to_shared_isolate_ = nullptr;
 
   // A shared isolate will use these two fields to track all its client
   // isolates.

@@ -91,6 +91,8 @@ template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, false>;
 template class PerThreadAssertScope<HEAP_ALLOCATION_ASSERT, true>;
 template class PerThreadAssertScope<SAFEPOINTS_ASSERT, false>;
 template class PerThreadAssertScope<SAFEPOINTS_ASSERT, true>;
+template class PerThreadAssertScope<PARK_UNPARK_ASSERT, false>;
+template class PerThreadAssertScope<PARK_UNPARK_ASSERT, true>;
 template class PerThreadAssertScope<HANDLE_ALLOCATION_ASSERT, false>;
 template class PerThreadAssertScope<HANDLE_ALLOCATION_ASSERT, true>;
 template class PerThreadAssertScope<HANDLE_DEREFERENCE_ASSERT, false>;
