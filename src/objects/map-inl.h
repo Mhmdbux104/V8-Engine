@@ -35,6 +35,24 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(Map)
 
+Map Map::cast(Object o) {
+#ifdef ENABLE_SLOW_DCHECKS
+  if (FLAG_enable_slow_asserts) {
+    CHECK(o.IsHeapObject());
+    HeapObject heap_object = HeapObject::unchecked_cast(o);
+    Heap* heap;
+    if (GetHeapFromHeapObject(heap_object, &heap) &&
+        !heap->deserialization_complete()) {
+      // During heap deserialization the meta map root might not be initialized
+      // yet and therefore IsMap() could segfault, so skip this check for now.
+    } else {
+      CHECK(heap_object.IsMap());
+    }
+  }
+#endif  // ENABLE_SLOW_DCHECKS
+  return bit_cast<Map>(o);
+}
+
 ACCESSORS(Map, instance_descriptors, DescriptorArray,
           kInstanceDescriptorsOffset)
 RELAXED_ACCESSORS(Map, instance_descriptors, DescriptorArray,

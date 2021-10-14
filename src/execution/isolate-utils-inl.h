@@ -54,6 +54,30 @@ V8_INLINE Heap* GetHeapFromWritableObject(HeapObject object) {
 #endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE, V8_ENABLE_THIRD_PARTY_HEAP
 }
 
+V8_INLINE bool GetHeapFromHeapObject(HeapObject object, Heap** heap) {
+  // Avoid using the below GetIsolateFromWritableObject because we want to be
+  // able to get the heap, but not the isolate, for off-thread objects.
+
+#if defined V8_ENABLE_THIRD_PARTY_HEAP
+  *heap = Heap::GetIsolateFromWritableObject(object)->heap();
+  return true;
+#elif defined V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
+  Isolate* isolate =
+      Isolate::FromRootAddress(GetIsolateRootAddress(object.ptr()));
+  DCHECK_NOT_NULL(isolate);
+  return isolate->heap();
+#else
+  heap_internals::MemoryChunk* chunk =
+      heap_internals::MemoryChunk::FromHeapObject(object);
+  Heap* maybe_heap = chunk->GetHeapOrNull();
+  if (maybe_heap) {
+    *heap = maybe_heap;
+    return true;
+  }
+  return false;
+#endif  // V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE, V8_ENABLE_THIRD_PARTY_HEAP
+}
+
 V8_INLINE Isolate* GetIsolateFromWritableObject(HeapObject object) {
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
   return Heap::GetIsolateFromWritableObject(object);
