@@ -248,6 +248,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void Park() {
     DCHECK(AllowGarbageCollection::IsAllowed());
+    DCHECK(AllowParkUnpark::IsAllowed());
     ThreadState expected = ThreadState::Running();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
       ParkSlowPath();
@@ -256,6 +257,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void Unpark() {
     DCHECK(AllowGarbageCollection::IsAllowed());
+    DCHECK(AllowParkUnpark::IsAllowed());
     ThreadState expected = ThreadState::Parked();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Running())) {
       UnparkSlowPath();
