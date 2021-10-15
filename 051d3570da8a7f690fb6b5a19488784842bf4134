@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a9f7d7_35dc19f9",
+        "filename": "src/snapshot/embedded/embedded-file-writer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-15T20:18:48Z",
+      "side": 1,
+      "message": "Thanks Jakob for your review.\n\nI\u0027ve now implemented OS::FOpen() in base/platform/platform-zos.cc (which I\u0027ll upload later along with platform-posix.cc and a few others from base/ and utils/), and removed those workarounds from mksnapshot.cc and embedded-file-writer.h.",
+      "parentUuid": "15fcd668_e72e96ac",
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "991307df_49a8ea16",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddf8724_bbe47a42",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-zos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-15T20:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "991307df_49a8ea16",
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5e14122_8b1cc89f",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-10-13T06:48:12Z",
       "side": 1,
       "message": "data alignment",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "051d3570da8a7f690fb6b5a19488784842bf4134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fd5c42_4298ea9f",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-zos.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-15T20:18:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5e14122_8b1cc89f",
       "range": {
         "startLine": 84,
         "startChar": 8,
