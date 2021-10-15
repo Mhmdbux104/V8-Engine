@@ -522,6 +522,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebab194d_7fba3512",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3747,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-15T15:47:38Z",
+      "side": 1,
+      "message": "Actually I removed this, this is just a scratch register.",
+      "parentUuid": "68a34909_c93c1d88",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef94de2_aaab3fee",
