@@ -16,6 +16,24 @@
       "message": "This is still a problem.\nWith setters installed in `CloneObject`, we would execute them in `SetKeyedProperty` (it walks the prototype chain).\nI think we should replace `SetKeyedProperty` with `StoreDataInPropertyLiteral`.",
       "revId": "1d946494a45fe1fda97df434e20a5607f550ecfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a035c741_b87f164c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-15T14:01:53Z",
+      "side": 1,
+      "message": "I initially thought this was the case but I\u0027m pretty sure CloneObject cannot install setters, it copies data properties only. [1] is the spec and [2] is one of our implementations.\n\n[1] https://tc39.es/ecma262/#sec-copydataproperties\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ic/ic.cc;l\u003d3083?q\u003dCloneObjectIC_Miss\u0026ss\u003dchromium\n\nThat said your suggestion sounds like a good one for clarity anyway. I suppose we can also add a test to test that setters are never cloned.",
+      "parentUuid": "1610a9f2_54aeedf2",
+      "revId": "1d946494a45fe1fda97df434e20a5607f550ecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
