@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "c5c2073e0efdc821c58958193f1e7258f28b0c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1119c6ba_ba451782",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-15T10:54:02Z",
+      "side": 1,
+      "message": "I think it would be good to clarify if it\u0027s import or export wrappers. In the tracing view there are ways to select events where you don\u0027t see the nesting. It would be good if the event is still understandable in that case.",
+      "range": {
+        "startLine": 3760,
+        "startChar": 27,
+        "endLine": 3760,
+        "endChar": 42
+      },
+      "revId": "c5c2073e0efdc821c58958193f1e7258f28b0c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e93a640d_d439a5aa",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-15T10:54:02Z",
+      "side": 1,
+      "message": "Should this be \"v8.wasm.detailed\"?",
+      "revId": "c5c2073e0efdc821c58958193f1e7258f28b0c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bd6af45_63318d2f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-15T10:54:02Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "c5c2073e0efdc821c58958193f1e7258f28b0c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
