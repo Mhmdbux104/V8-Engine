@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2afb3be_b0ec54a8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3695,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-15T11:36:05Z",
+      "side": 1,
+      "message": "In the current setup InitSharedSpaces() can\u0027t be moved up into SetUpSpace() because of the dependencies in my reply above.\n\nI think it would work with a few changes: We would need to pass the shared isolate as argument to SetUpSpace() and use that to set up the shared spaces instead of using shared_isolate() (we can\u0027t use that method because we aren\u0027t attached to the shared isolate yet).\n\nHowever, then we would\u0027ve already created ConcurrentAllocators for the shared spaces without being attached to the shared isolate. Then we need to be careful not to use these allocators in the future before AttachToSharedIsolate(). If this invariant would be broken, a shared GC could overwrite our allocations. That\u0027s why I would prefer to initialize the shared heap allocators only after AttachToSharedIsolate().",
+      "parentUuid": "097eee03_997fa899",
+      "range": {
+        "startLine": 3695,
+        "startChar": 8,
+        "endLine": 3695,
+        "endChar": 24
+      },
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88b107bb_39f7972e",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 9
