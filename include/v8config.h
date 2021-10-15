@@ -556,7 +556,8 @@ V8 shared library set USING_V8_SHARED.
 // The virtual memory cage is available (i.e. defined) when pointer compression
 // is enabled, but it is only used when V8_VIRTUAL_MEMORY_CAGE is enabled as
 // well. This allows better test coverage of the cage.
-#if defined(V8_COMPRESS_POINTERS)
+#if defined(V8_COMPRESS_POINTERS) && \
+    defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)
 #define V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE
 #endif
 
