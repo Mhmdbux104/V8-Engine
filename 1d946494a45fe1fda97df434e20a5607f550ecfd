@@ -34,6 +34,24 @@
       "parentUuid": "1610a9f2_54aeedf2",
       "revId": "1d946494a45fe1fda97df434e20a5607f550ecfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e94a276_b91d0982",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3063,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-10-15T14:51:51Z",
+      "side": 1,
+      "message": "Ah sorry I got the \"setters installed\" bit wrong.\nWhats really happening: In the non-spread case, we use the boilerplate description to initialize the object. So all properties are found directly on the object when the values are set.\nIn the spread case, assuming a property is added after the spread, which was not present in the cloned object, SetKeyedStore walks the prototype chain. And if a setter was set on the *prototype*, we execute it.\nI hope that makes sense?",
+      "parentUuid": "a035c741_b87f164c",
+      "revId": "1d946494a45fe1fda97df434e20a5607f550ecfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
