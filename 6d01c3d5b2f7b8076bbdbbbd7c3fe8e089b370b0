@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e05bb9_325316b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "Few suggestions, I think the restructuring makes a lot of sense and ideally we have better \"stages\" for init/deinit",
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dded4254_f0bf1e75",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "Could we still renamed this to e.g. \"experimental_shared_isolate\"? \"",
+      "range": {
+        "startLine": 8472,
+        "startChar": 15,
+        "endLine": 8472,
+        "endChar": 52
+      },
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49218141_1c6bed78",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3695,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "Would it be possible to merge this one into SetUpSpaces?",
+      "range": {
+        "startLine": 3695,
+        "startChar": 8,
+        "endLine": 3695,
+        "endChar": 24
+      },
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88b107bb_39f7972e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3831,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "Why this DCHECK? We have the call right before?",
+      "range": {
+        "startLine": 3831,
+        "startChar": 15,
+        "endLine": 3831,
+        "endChar": 39
+      },
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542beede_47ebae59",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5186,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "// DEBUG",
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aaa937c_6bc3f930",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "// DEBUG",
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16215676_90692f46",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2276,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "// DEBUG",
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

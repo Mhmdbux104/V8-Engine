@@ -81,6 +81,24 @@
       "parentUuid": "20c959a5_48b553c9",
       "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c68337a2_f956d7d6",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-15T09:10:08Z",
+      "side": 1,
+      "message": "+1 to disallowing also Park() and Unpark() (whatever the scope is called exactly)",
+      "parentUuid": "9f88f74f_0d12a8d6",
+      "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
