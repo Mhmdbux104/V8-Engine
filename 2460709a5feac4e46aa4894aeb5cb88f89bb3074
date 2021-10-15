@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5052d522_61015471",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-15T18:15:17Z",
+      "side": 1,
+      "message": "I think we can stick with the macros in assembler-x64.cc, added some comments, ptal, thanks!",
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6f8ca6cf_e866eda0",
         "filename": "src/codegen/x64/assembler-x64.cc",
         "patchSetId": 2
@@ -67,6 +84,70 @@
       "side": 1,
       "message": "Yes, seems by default V8 will set \"-fvisibility\u003dhidden\" in //build/config/gcc:symbol_visibility_hidden.\n\nI tried to move the template definition to \"assembler-x64.h\", and it will encounter other depedences:\n- \u0027vinstr\u0027 needs to create \u0027EnsureSpace\u0027 which is defined after \u0027Assembler\u0027,\n- \u0027EnsureSpace\u0027 is constructed from \u0027Assembler*\u0027 and need to be defined after \u0027Assembler\u0027.\n- If I put \u0027Assembler::vinstr\u0027 out-of-line after \u0027EnsureSpace\u0027, it still requires definition of \u0027emit_vex_prefix\u0027 which is defined in \"assembler-x64-inl.h\"\n- Including \"assember-x64-inl.h\" into \"assembler-x64.h\" will cause too many errors.\nConsidering there, maybe it\u0027s still better to keep \u0027vinstr\u0027 definition within \"assembler-x64.cc\"?",
       "parentUuid": "19217f14_ab396dcb",
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e9e420_0078ad2e",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-15T18:15:17Z",
+      "side": 1,
+      "message": "Yea, it does look like too much work. The current macro looks fine. Thanks for trying it out!",
+      "parentUuid": "7ec1e165_717eb4b8",
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3103edf_756a9cf2",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-15T18:15:17Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to be used at all now, will this be used later?\nSame for below on line 3662:\n\"VINSTR(YMMRegister, XMMRegister, Operand, L256)\"",
+      "range": {
+        "startLine": 3659,
+        "startChar": 0,
+        "endLine": 3659,
+        "endChar": 51
+      },
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d429902_d43fc835",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-15T18:15:17Z",
+      "side": 1,
+      "message": "how about vpbroadcastd and vpbraodcastw, and also with ymm,xmm operands?",
+      "range": {
+        "startLine": 1342,
+        "startChar": 34,
+        "endLine": 1342,
+        "endChar": 46
+      },
       "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
