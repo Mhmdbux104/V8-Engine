@@ -16,6 +16,23 @@
       "message": "I renamed bigint-int64-lowered.js test to bigint-uint64-lowered.js as this is testing the asUintN implementation, so this is the old test. I added a new bigint-int64-lowered.js with tests regarding asIntN.",
       "revId": "f998e95cb91193c25ac623acb23b8c4d8d4249ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72854cb7_907ee545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "Nice refactoring! Still LGTM, thanks!",
+      "revId": "f998e95cb91193c25ac623acb23b8c4d8d4249ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

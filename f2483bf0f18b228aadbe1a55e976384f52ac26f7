@@ -259,6 +259,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3121783_d7c7a7f1",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "Maybe asIntegerN would be slightly more descriptive, but I\u0027m fine with the current name too.",
+      "parentUuid": "bfe84b55_01e2d187",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fe3738e_bc8e9bbb",
         "filename": "src/compiler/operation-typer.cc",
         "patchSetId": 8
@@ -312,6 +336,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c5593b1_cd03a0ac",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "+1, I think so as well.",
+      "parentUuid": "a5d33634_f11abf75",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6169ea89_761baefc",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 8
@@ -347,6 +389,30 @@
       "side": 1,
       "message": "That doesn\u0027t actually hold there. There are cases where the output_type is Type::BigInt() and the right thing to do here is use the signed semantics (unless I missed something).",
       "parentUuid": "6169ea89_761baefc",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80919bf6_3c361135",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "Ah, okay. Didn\u0027t realise that, maybe a comment with the expected values for output_type would be useful then.",
+      "parentUuid": "2b674d18_a044a666",
       "range": {
         "startLine": 170,
         "startChar": 11,
@@ -421,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5e6e94_09a804ab",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a5f20170_a4c59754",
+      "range": {
+        "startLine": 2880,
+        "startChar": 8,
+        "endLine": 2880,
+        "endChar": 25
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eac85aa_b333f1a3",
@@ -470,6 +560,24 @@
       "side": 1,
       "message": "Oh right, because we do the shift, the and is not required. The idea here is to populate the top 64-N bits with the sign bit using left and right shift. I did add a comment.",
       "parentUuid": "f15019f1_cb10b25d",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe20b2f_b61a860b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f217bb8_f140e1a0",
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -546,6 +654,30 @@
       "side": 1,
       "message": "It is the part of UnsignedBigInt64 that does not fit into UnsignedBigInt32, so [2^63, 2^64-1]. The naming sticks to the existing scheme (e.g. OtherUnsigned32).",
       "parentUuid": "4f2c6e65_296aba3f",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc75e83_bd83b3f9",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-15T12:33:48Z",
+      "side": 1,
+      "message": "Okay, I see, didn\u0027t know about the naming scheme.",
+      "parentUuid": "d55daeb4_5686c585",
       "range": {
         "startLine": 128,
         "startChar": 4,
