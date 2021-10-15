@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "018bb0c2_047aaf04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-15T15:41:35Z",
+      "side": 1,
+      "message": "Thanks! Lgtm but you\u0027ll still need OWNER approval",
+      "revId": "70f5fd9ba5492cf1c5d6df2f75dba0aabd00611f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
