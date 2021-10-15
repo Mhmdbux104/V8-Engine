@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da80e00a_b3558e12",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8472,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-15T11:13:32Z",
+      "side": 1,
+      "message": "I think so, Shu will know. Should we change that field, we should probably change it in a separate CL.",
+      "parentUuid": "dded4254_f0bf1e75",
+      "range": {
+        "startLine": 8472,
+        "startChar": 15,
+        "endLine": 8472,
+        "endChar": 52
+      },
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49218141_1c6bed78",
