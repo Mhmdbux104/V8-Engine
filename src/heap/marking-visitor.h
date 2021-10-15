@@ -134,6 +134,8 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   V8_INLINE int VisitSharedFunctionInfo(Map map, SharedFunctionInfo object);
   V8_INLINE int VisitTransitionArray(Map map, TransitionArray object);
   V8_INLINE int VisitWeakCell(Map map, WeakCell object);
+  V8_INLINE int VisitDeoptimizationLiteralArray(
+      Map map, DeoptimizationLiteralArray object);
 
   // ObjectVisitor overrides.
   void VisitMapPointer(HeapObject host) final {

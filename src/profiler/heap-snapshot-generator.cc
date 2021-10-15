@@ -867,6 +867,9 @@ void V8HeapExplorer::ExtractReferences(HeapEntry* entry, HeapObject obj) {
     if (snapshot_->capture_numeric_value()) {
       ExtractNumberReference(entry, obj);
     }
+  } else if (obj.IsDeoptimizationLiteralArray()) {
+    ExtractDeoptimizationLiteralArrayReferences(
+        entry, DeoptimizationLiteralArray::cast(obj));
   }
 }
 
@@ -1393,6 +1396,30 @@ void V8HeapExplorer::ExtractDescriptorArrayReferences(HeapEntry* entry,
   }
 }
 
+void V8HeapExplorer::ExtractDeoptimizationLiteralArrayReferences(
+    HeapEntry* entry, DeoptimizationLiteralArray literals) {
+  HeapObject code_or_undefined = literals.code();
+  SetInternalReference(entry, "code", code_or_undefined,
+                       DeoptimizationLiteralArray::kCodeOffset);
+
+  if (code_or_undefined.IsCode()) {
+    Code code = Code::cast(code_or_undefined);
+    for (int i = 0; i < literals.length(); ++i) {
+      Object literal = literals.objects(i);
+      if (literal.IsHeapObject()) {
+        HeapObject heap_literal = HeapObject::cast(literal);
+        int offset =
+            DeoptimizationLiteralArray::kObjectsOffset + i * kTaggedSize;
+        if (code.IsWeakObject(heap_literal)) {
+          SetWeakReference(entry, i, heap_literal, offset);
+        } else {
+          SetInternalReference(entry, i, heap_literal, offset);
+        }
+      }
+    }
+  }
+}
+
 template <typename T>
 void V8HeapExplorer::ExtractWeakArrayReferences(int header_size,
                                                 HeapEntry* entry, T array) {
@@ -1594,6 +1621,29 @@ class RootsReferencesExtractor : public RootVisitor {
       explorer_->SetGcSubrootReference(root, description, visiting_weak_roots_,
                                        p.load(cage_base));
     }
+  }
+
+  void VisitRunningCode(FullObjectSlot p) override {
+    // Must match behavior in
+    // MarkCompactCollector::RootMarkingVisitor::VisitRunningCode, which treats
+    // deoptimization literals in running code as stack roots.
+    Code code = Code::cast(*p);
+    if (code.kind() != CodeKind::BASELINE) {
+      DeoptimizationData deopt_data =
+          DeoptimizationData::cast(code.deoptimization_data());
+      if (deopt_data.length() > 0) {
+        DeoptimizationLiteralArray literals = deopt_data.LiteralArray();
+        int literals_length = literals.length();
+        for (int i = 0; i < literals_length; ++i) {
+          Object literal = literals.objects(i);
+          VisitRootPointer(Root::kStackRoots, nullptr,
+                           FullObjectSlot(&literal));
+        }
+      }
+    }
+
+    // Finally visit the Code itself.
+    VisitRootPointer(Root::kStackRoots, nullptr, p);
   }
 
  private:
