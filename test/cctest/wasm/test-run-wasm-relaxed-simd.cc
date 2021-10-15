@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/base/overflowing-math.h"
+#include "src/base/safe_conversions.h"
 #include "src/common/globals.h"
 #include "src/wasm/compilation-environment.h"
 #include "test/cctest/cctest.h"
@@ -331,6 +332,58 @@ WASM_RELAXED_SIMD_TEST(I64x2RelaxedLaneSelect) {
   constexpr uint64_t expected[kElems] = {2, 1};
   RelaxedLaneSelectTest<uint64_t, kElems>(execution_tier, v1, v2, s, expected,
                                           kExprI64x2RelaxedLaneSelect);
+}
+
+WASM_RELAXED_SIMD_TEST(I32x4RelaxedTruncF64x2ZeroU) {
+  WasmRunner<uint32_t, double> r(execution_tier);
+  uint32_t* g0 = r.builder().AddGlobal<uint32_t>(kWasmS128);
+  // Build fn to splat test value, perform conversions, and write the results.
+  byte value = 0;
+  BUILD(r,
+        WASM_GLOBAL_SET(
+            0, WASM_SIMD_UNOP(kExprI32x4RelaxedTruncF64x2UZero,
+                              WASM_SIMD_F64x2_SPLAT(WASM_LOCAL_GET(value)))),
+        WASM_ONE);
+
+  FOR_FLOAT64_INPUTS(x) {
+    // TODO(zhin): check if IsValueInRangeForNumericType can handle negatives.
+    if (std::isnan(x) || (x < 0.0) ||
+        !base::IsValueInRangeForNumericType<uint32_t>(x)) {
+      continue;
+    }
+    if (!PlatformCanRepresent(x)) continue;
+    r.Call(x);
+    uint32_t expected = base::checked_cast<uint32_t>(x);
+    for (int i = 0; i < 2; i++) {
+      CHECK_EQ(expected, LANE(g0, i));
+    }
+  }
+}
+
+WASM_RELAXED_SIMD_TEST(I32x4RelaxedTruncF32x4U) {
+  WasmRunner<uint32_t, float> r(execution_tier);
+  uint32_t* g0 = r.builder().AddGlobal<uint32_t>(kWasmS128);
+  // Build fn to splat test value, perform conversions, and write the results.
+  byte value = 0;
+  BUILD(r,
+        WASM_GLOBAL_SET(
+            0, WASM_SIMD_UNOP(kExprI32x4RelaxedTruncF32x4U,
+                              WASM_SIMD_F32x4_SPLAT(WASM_LOCAL_GET(value)))),
+        WASM_ONE);
+
+  FOR_FLOAT32_INPUTS(x) {
+    // TODO(zhin): check if IsValueInRangeForNumericType can handle negatives.
+    if (std::isnan(x) || (x < 0.0f) ||
+        !base::IsValueInRangeForNumericType<uint32_t>(x)) {
+      continue;
+    }
+    if (!PlatformCanRepresent(x)) continue;
+    r.Call(x);
+    uint32_t expected = base::checked_cast<uint32_t>(x);
+    for (int i = 0; i < 4; i++) {
+      CHECK_EQ(expected, LANE(g0, i));
+    }
+  }
 }
 #endif  // V8_TARGET_ARCH_X64
 

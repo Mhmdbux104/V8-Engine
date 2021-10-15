@@ -2660,6 +2660,7 @@ class WasmInterpreterInternals {
                      static_cast<float>(a))
         CONVERT_CASE(F32x4UConvertI32x4, int4, i32x4, float4, 4, 0, uint32_t,
                      static_cast<float>(a))
+        CONVERT_CASE(I32x4RelaxedTruncF32x4U, float4, f32x4, int4, 4, 0, float, base::saturated_cast<uint32_t>(a))
         CONVERT_CASE(I32x4SConvertF32x4, float4, f32x4, int4, 4, 0, double,
                      std::isnan(a) ? 0
                                    : a<kMinInt ? kMinInt : a> kMaxInt
@@ -2695,6 +2696,8 @@ class WasmInterpreterInternals {
                      static_cast<double>(a))
         CONVERT_CASE(F64x2ConvertLowI32x4U, int4, i32x4, float2, 2, 0, uint32_t,
                      static_cast<double>(a))
+        CONVERT_CASE(I32x4RelaxedTruncF64x2UZero, float2, f64x2, int4, 2, 0,
+                     double, base::saturated_cast<uint32_t>(a))
         CONVERT_CASE(I32x4TruncSatF64x2SZero, float2, f64x2, int4, 2, 0, double,
                      base::saturated_cast<int32_t>(a))
         CONVERT_CASE(I32x4TruncSatF64x2UZero, float2, f64x2, int4, 2, 0, double,

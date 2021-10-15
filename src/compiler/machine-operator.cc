@@ -601,7 +601,11 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(I8x16RelaxedLaneSelect, Operator::kNoProperties, 3, 0, 1)              \
   V(I16x8RelaxedLaneSelect, Operator::kNoProperties, 3, 0, 1)              \
   V(I32x4RelaxedLaneSelect, Operator::kNoProperties, 3, 0, 1)              \
-  V(I64x2RelaxedLaneSelect, Operator::kNoProperties, 3, 0, 1)
+  V(I64x2RelaxedLaneSelect, Operator::kNoProperties, 3, 0, 1)              \
+  V(I32x4RelaxedTruncF32x4S, Operator::kNoProperties, 1, 0, 1)             \
+  V(I32x4RelaxedTruncF32x4U, Operator::kNoProperties, 1, 0, 1)             \
+  V(I32x4RelaxedTruncF64x2SZero, Operator::kNoProperties, 1, 0, 1)         \
+  V(I32x4RelaxedTruncF64x2UZero, Operator::kNoProperties, 1, 0, 1)
 
 // The format is:
 // V(Name, properties, value_input_count, control_input_count, output_count)

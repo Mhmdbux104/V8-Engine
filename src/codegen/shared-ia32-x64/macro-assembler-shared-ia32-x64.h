@@ -242,6 +242,7 @@ class V8_EXPORT_PRIVATE SharedTurboAssembler : public TurboAssemblerBase {
   AVX_OP(Cvtps2pd, cvtps2pd)
   AVX_OP(Cvtsd2ss, cvtsd2ss)
   AVX_OP(Cvtss2sd, cvtss2sd)
+  AVX_OP(Cvttpd2dq, cvttpd2dq)
   AVX_OP(Cvttps2dq, cvttps2dq)
   AVX_OP(Cvttsd2si, cvttsd2si)
   AVX_OP(Cvttss2si, cvttss2si)
@@ -726,6 +727,58 @@ class V8_EXPORT_PRIVATE SharedTurboAssemblerBase : public SharedTurboAssembler {
                 ExternalReference::address_of_wasm_double_2_power_52(), tmp));
       shufps(dst, scratch, 0x88);
     }
+  }
+
+  void I32x4TruncF64x2UZero(XMMRegister dst, XMMRegister src, Register tmp,
+                            XMMRegister scratch) {
+    ASM_CODE_COMMENT(this);
+    if (dst != src && !CpuFeatures::IsSupported(AVX)) {
+      movaps(dst, src);
+      src = dst;
+    }
+    // Same as I32x4TruncSatF64x2UZero but without the saturation.
+    Roundpd(dst, src, kRoundToZero);
+    // Add to special double where significant bits == uint32.
+    Addpd(dst, dst,
+           ExternalReferenceAsOperand(
+               ExternalReference::address_of_wasm_double_2_power_52(), tmp));
+    // Extract low 32 bits of each double's significand, zero top lanes.
+    // dst = [dst[0], dst[2], 0, 0]
+    Shufps(dst, dst, scratch, 0x88);
+  }
+
+  void I32x4TruncF32x4U(XMMRegister dst, XMMRegister src, Register scratch,
+                        XMMRegister tmp) {
+    ASM_CODE_COMMENT(this);
+    Operand op = ExternalReferenceAsOperand(
+        ExternalReference::address_of_wasm_int32_overflow_as_float(), scratch);
+    // Lanes below INT32_MAX stay in dst, the rest go into tmp.
+    // bignum < int32max (false)
+    // 0
+    if (CpuFeatures::IsSupported(AVX)) {
+      CpuFeatureScope avx_scope(this, AVX);
+      vcmpltps(tmp, src, op);
+    } else {
+      movaps(tmp, src);
+      cmpltps(tmp, op);
+    }
+    // tmp = 1 when < int32_max (conversion is ok)
+    Pand(tmp, src);
+    // tmp = src with all the valid conversions
+    if (dst != src) {
+      Movaps(dst, src);
+    }
+    Pxor(dst, tmp);
+    // valid conversions are zeroed, dst contains invalid conversions
+    // Convert lanes that are in range.
+    Cvttps2dq(tmp, tmp);
+    // All integers from INT32_MAX to UINT32_MAX are represented as
+    // floats with bit representation between 0x4f000000 and 0x4f800000.
+    // So to get the bits of the int
+    // 4294967295 is UINT32_MAX,which is 0x4f800000.
+    // TODO figure this out.
+    Pslld(dst, byte{7});
+    Paddd(dst, tmp);
   }
 
   void I32x4ExtAddPairwiseI16x8S(XMMRegister dst, XMMRegister src,

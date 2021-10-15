@@ -55,6 +55,7 @@ class ValueHelper {
 
   static constexpr float float32_array[] = {
       -std::numeric_limits<float>::infinity(),
+      2147483904.0f,
       -2.70497e+38f,
       -1.4698e+37f,
       -1.22813e+35f,
