@@ -3734,6 +3734,7 @@ class CompileJSToWasmWrapperJob final : public JobTask {
 
 void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
                              Handle<FixedArray>* export_wrappers_out) {
+  TRACE_EVENT0("v8.wasm", "wasm.CompileJsToWasmWrappers");
   *export_wrappers_out = isolate->factory()->NewFixedArray(
       MaxNumExportWrappers(module), AllocationType::kOld);
 
@@ -3754,6 +3755,8 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
     }
   }
 
+  TRACE_EVENT1("v8.wasm", "CompileWrappers", "num_wrappers",
+               compilation_units.size());
   auto job =
       std::make_unique<CompileJSToWasmWrapperJob>(&queue, &compilation_units);
   if (FLAG_wasm_num_compilation_tasks > 0) {
