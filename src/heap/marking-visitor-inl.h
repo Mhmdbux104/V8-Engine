@@ -132,6 +132,58 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCodeTarget(
   concrete_visitor()->RecordRelocSlot(host, rinfo, target);
 }
 
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitDeoptimizationLiteralArray(Map map,
+                                    DeoptimizationLiteralArray literals) {
+  if (!concrete_visitor()->ShouldVisit(literals)) return 0;
+
+  // Start by marking strong pointers in the object header.
+  this->VisitMapPointer(literals);
+  int size = DeoptimizationLiteralArray::BodyDescriptor::SizeOf(map, literals);
+  DeoptimizationLiteralArray::BodyDescriptor::IterateBody(map, literals, size,
+                                                          this);
+
+  HeapObject code_or_undefined = literals.code();
+  if (code_or_undefined.IsCode()) {
+    Code code = Code::cast(code_or_undefined);
+    // Iterate the array, treating each slot as strong or weak according to
+    // Code::IsWeakObject. Non-atomic loads are okay because the literals array
+    // is never changed after setup.
+    int literals_length = literals.length();
+    for (int i = 0; i < literals_length; ++i) {
+      ObjectSlot untyped_slot(literals.address() +
+                              DeoptimizationLiteralArray::kObjectsOffset +
+                              i * kTaggedSize);
+      Object maybe_smi = untyped_slot.load(heap_->isolate());
+      if (!maybe_smi.IsHeapObject()) continue;
+      HeapObject object = HeapObject::cast(maybe_smi);
+      HeapObjectSlot slot(untyped_slot);
+      if (concrete_visitor()->marking_state()->IsBlackOrGrey(object)) {
+        // The target is already marked, but we must record the slot so that
+        // relocation works.
+        concrete_visitor()->RecordSlot(literals, slot, object);
+      } else if (code.IsWeakObject(object)) {
+        // Once marking is complete, MarkDependentCodeForDeoptimization will
+        // either call RecordSlot or clear this slot as appropriate.
+        weak_objects_->weak_objects_in_deopt_literals.Push(task_id_,
+                                                           {literals, slot});
+      } else {
+        ProcessStrongHeapObject(literals, slot, object);
+      }
+    }
+  } else {
+    DCHECK(code_or_undefined.IsUndefined());
+    // Since this DeoptimizationLiteralArray doesn't have a pointer to the
+    // corresponding Code (which might not even exist yet), we can't possibly
+    // deoptimize the Code correctly if any slots get cleared. Therefore, we
+    // must just mark everything strongly.
+    DeoptimizationLiteralArray::BodyDescriptor::IteratePointers(
+        literals, DeoptimizationLiteralArray::kObjectsOffset, size, this);
+  }
+  return size;
+}
+
 // ===========================================================================
 // Object participating in bytecode flushing =================================
 // ===========================================================================

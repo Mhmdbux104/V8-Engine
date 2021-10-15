@@ -55,6 +55,8 @@ class TransitionArray;
      Optimize this by adding a different storage for old space. */           \
   F(HeapObjectAndSlot, weak_references, WeakReferences)                      \
   F(HeapObjectAndCode, weak_objects_in_code, WeakObjectsInCode)              \
+  F(HeapObjectAndSlot, weak_objects_in_deopt_literals,                       \
+    WeakObjectsInDeoptLiterals)                                              \
   F(JSWeakRef, js_weak_refs, JSWeakRefs)                                     \
   F(WeakCell, weak_cells, WeakCells)                                         \
   F(SharedFunctionInfo, code_flushing_candidates, CodeFlushingCandidates)    \

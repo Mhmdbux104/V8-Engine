@@ -157,6 +157,17 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       raw_code.set_bytecode_offset_table(*position_table_);
     } else {
       raw_code.set_deoptimization_data(*deoptimization_data_);
+
+      // The deoptimization literals array also requires a back-reference to the
+      // owning Code.
+      if (deoptimization_data_->length() > 0) {
+        DeoptimizationLiteralArray literals =
+            deoptimization_data_->LiteralArray();
+        if (literals.length() > 0) {
+          literals.set_code(raw_code);
+        }
+      }
+
       raw_code.set_source_position_table(*position_table_);
     }
     raw_code.set_handler_table_offset(

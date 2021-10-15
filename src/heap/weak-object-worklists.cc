@@ -120,6 +120,32 @@ void WeakObjects::UpdateWeakObjectsInCode(
       });
 }
 
+#ifdef DEBUG
+
+namespace {
+
+bool DeoptLiteralsContainYoungObjects(
+    WeakObjects::WeakObjectWorklist<HeapObjectAndSlot>& worklist) {
+  bool result = false;
+  worklist.Iterate([&result](HeapObjectAndSlot candidate) {
+    if (Heap::InYoungGeneration(candidate.first)) {
+      result = true;
+    }
+  });
+  return result;
+}
+
+}  // namespace
+
+#endif
+
+void WeakObjects::UpdateWeakObjectsInDeoptLiterals(
+    WeakObjectWorklist<HeapObjectAndSlot>& weak_objects_in_deopt_literals) {
+  // DeoptimizationLiteralArray is only allocated in old space, so there is no
+  // need to forward the slot address.
+  DCHECK(!DeoptLiteralsContainYoungObjects(weak_objects_in_deopt_literals));
+}
+
 // static
 void WeakObjects::UpdateJSWeakRefs(
     WeakObjectWorklist<JSWeakRef>& js_weak_refs) {
