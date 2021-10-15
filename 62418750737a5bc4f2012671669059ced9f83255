@@ -70,6 +70,23 @@
       "parentUuid": "177abb1e_dee6d8f2",
       "revId": "62418750737a5bc4f2012671669059ced9f83255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f471ccb_e53c4ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-15T15:40:54Z",
+      "side": 1,
+      "message": "I think this might have broken our gcc bot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20gcc/13607/overview",
+      "revId": "62418750737a5bc4f2012671669059ced9f83255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
