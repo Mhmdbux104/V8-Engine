@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8ec168_61a85cd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-10-15T19:23:08Z",
+      "side": 1,
+      "message": "(Non-owner) LGTM modulo nits!",
+      "revId": "642d66289da9188ab7256a0e058d4a89a8a29a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62ab44a_eda5ead0",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-10-15T19:23:08Z",
+      "side": 1,
+      "message": "I think a better name for this might be `cpu_profiler_metadata_size()`, as:\n\n- We\u0027re technically not storing any actual code, unlike `bytecode_and_metadata_size()`.\n- It makes it clearer that this is metadata for the CPU profiler, and not the heap profiler.",
+      "revId": "642d66289da9188ab7256a0e058d4a89a8a29a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4564148e_fee09cb3",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-10-15T19:23:08Z",
+      "side": 1,
+      "message": "Can we make this have a different name to indicate that it\u0027s returning the memory usage for all profilers on the isolate?",
+      "revId": "642d66289da9188ab7256a0e058d4a89a8a29a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
