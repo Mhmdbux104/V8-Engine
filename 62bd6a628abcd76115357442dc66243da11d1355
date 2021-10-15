@@ -34,6 +34,24 @@
       "parentUuid": "ab3fc8ae_f4238bec",
       "revId": "62bd6a628abcd76115357442dc66243da11d1355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a52d2d_252a608b",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-10-15T16:06:23Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "cd0380c0_e4ab7b54",
+      "revId": "62bd6a628abcd76115357442dc66243da11d1355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
