@@ -100,6 +100,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71b84d8_7a3532c6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-15T13:36:41Z",
+      "side": 1,
+      "message": "Ack. With the new category \"v8.wasm.turbofan\" the trace is actually not so overloaded anymore, even when \"v8.wasm.detailed\" is enabled. Google Earth does not even use 10% of the buffer with v8.wasm.detailed for me.",
+      "parentUuid": "568bf5cd_a5831b85",
+      "revId": "c5c2073e0efdc821c58958193f1e7258f28b0c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f17df6e_04512b0c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3760,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-15T13:36:41Z",
+      "side": 1,
+      "message": "I often just select groups of events, and then look at the summary at the bottom.",
+      "parentUuid": "4d9a953d_b3b2b726",
+      "range": {
+        "startLine": 3760,
+        "startChar": 27,
+        "endLine": 3760,
+        "endChar": 42
+      },
+      "revId": "c5c2073e0efdc821c58958193f1e7258f28b0c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bd6af45_63318d2f",
