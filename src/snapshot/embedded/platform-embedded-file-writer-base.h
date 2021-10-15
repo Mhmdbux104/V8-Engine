@@ -33,6 +33,7 @@ enum class EmbeddedTargetOs {
   kMac,
   kWin,
   kStarboard,
+  kZOS,
   kGeneric,  // Everything not covered above falls in here.
 };
 
