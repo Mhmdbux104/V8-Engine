@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae0d3e36_33f15206",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-15T05:52:55Z",
+      "side": 1,
+      "message": "This CHECK seemed important enough to make it CHECK. We have a similar check in Heap::CollectGarbage (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d1676-1683;drc\u003ded72593f177516f8a62d5c0ca19dc1f21259e71c;bpv\u003d1;bpt\u003d1?q\u003dHeap::CollectGarbage%20heap.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc).",
+      "parentUuid": "a548d80e_14d8a79b",
+      "range": {
+        "startLine": 2244,
+        "startChar": 2,
+        "endLine": 2244,
+        "endChar": 7
+      },
+      "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20c959a5_48b553c9",
         "filename": "src/heap/local-heap.h",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-14T23:44:50Z",
       "side": 1,
       "message": "In this CL AllowSharedCollection::IsAllowed() corresponds 1:1 with AllowSafepoints::IsAllowed(), but the plan is to use it in the multi-Isolate safepointing CL, is that right?",
+      "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f88f74f_0d12a8d6",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-15T05:52:55Z",
+      "side": 1,
+      "message": "Ah this is an excellent point. At the moment DisallowSafepoints only disallows invocations of Safepoint() but Park() and Unpark() are still allowed.\n\nI think we can change DisallowSafepoints to disable all of these methods (Park, Unpark and Safepoint). Which would make sense IMHO because a parked thread is considered to be a safepoint. Then we wouldn\u0027t need that new assert scope and could just use DisallowSafepoints during deserialization.",
+      "parentUuid": "20c959a5_48b553c9",
       "revId": "d2b3ef255ac034b07e0700089bf53692582923d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
