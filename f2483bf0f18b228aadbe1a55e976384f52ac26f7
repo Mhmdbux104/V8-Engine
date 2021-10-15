@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fcf93c2f_0aead79a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "The entire optimization is happening only on 64 bit architectures.",
+      "parentUuid": "fcb43512_b06df274",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d95f7fe5_f205d5bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 8
@@ -117,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d870e90_a4d8ea75",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2988,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "Did some major refactoring here, please take another look. I used a few shifts to get rid of a branch.",
+      "parentUuid": "ea1a3c03_a94c0b61",
+      "range": {
+        "startLine": 2971,
+        "startChar": 4,
+        "endLine": 2988,
+        "endChar": 49
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27865c00_845c626e",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 8
@@ -128,6 +176,30 @@
       "writtenOn": "2021-10-08T10:04:50Z",
       "side": 1,
       "message": "nit: encode(0) (and in LowerChangeUint64ToBigInt too).",
+      "range": {
+        "startLine": 3005,
+        "startChar": 46,
+        "endLine": 3005,
+        "endChar": 58
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc7876b_3e3351c8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3005,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27865c00_845c626e",
       "range": {
         "startLine": 3005,
         "startChar": 46,
@@ -151,6 +223,30 @@
       "writtenOn": "2021-10-05T16:49:13Z",
       "side": 1,
       "message": "nit: Also not sure what \"AsN\" means - is it the common part of IntN/UintN? Then could it be something like \"AsNBits\"?\n[edit] I see that the \"AsN\" is used for the simplified operator as well, so maybe just add a comment there what the N stands for.",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe84b55_01e2d187",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "So there are asIntN and asUintN operators (according to the BigInt methods) and I needed a name for logic that handles both. I couldn\u0027t come up with anything better than just asN, but if you know something else I\u0027m happy to consider that (e.g. asIntOrUintN, asIntegerN?).",
+      "parentUuid": "a491d294_04b20553",
       "range": {
         "startLine": 219,
         "startChar": 24,
@@ -198,6 +294,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5d33634_f11abf75",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "I don\u0027t think we have access to the node (resp. operator) here, but just the Type, so there is no way to verify that.",
+      "parentUuid": "a575571b_24b3908b",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6169ea89_761baefc",
         "filename": "src/compiler/representation-change.cc",
         "patchSetId": 8
@@ -209,6 +323,30 @@
       "writtenOn": "2021-10-05T16:49:13Z",
       "side": 1,
       "message": "Please add a check that output_type.Is(Type::SignedBigInt64()).",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b674d18_a044a666",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "That doesn\u0027t actually hold there. There are cases where the output_type is Type::BigInt() and the right thing to do here is use the signed semantics (unless I missed something).",
+      "parentUuid": "6169ea89_761baefc",
       "range": {
         "startLine": 170,
         "startChar": 11,
@@ -261,6 +399,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5f20170_a4c59754",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "I merged the two cases, but I\u0027d rather keep the lowering inline here, because this is the common way in SL and I think it would not make code cleaner.",
+      "parentUuid": "010c0d65_c49409e3",
+      "range": {
+        "startLine": 2880,
+        "startChar": 8,
+        "endLine": 2880,
+        "endChar": 25
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eac85aa_b333f1a3",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 8
@@ -296,6 +458,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f217bb8_f140e1a0",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "Oh right, because we do the shift, the and is not required. The idea here is to populate the top 64-N bits with the sign bit using left and right shift. I did add a comment.",
+      "parentUuid": "f15019f1_cb10b25d",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f8b0da4_93a2f02f",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 8
@@ -307,6 +487,24 @@
       "writtenOn": "2021-10-04T08:03:18Z",
       "side": 1,
       "message": "This shares a lot of code with the new case. Maybe merge them somehow.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1432315_176185c4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8b0da4_93a2f02f",
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -336,6 +534,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d55daeb4_5686c585",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "It is the part of UnsignedBigInt64 that does not fit into UnsignedBigInt32, so [2^63, 2^64-1]. The naming sticks to the existing scheme (e.g. OtherUnsigned32).",
+      "parentUuid": "4f2c6e65_296aba3f",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 9
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cfc842f_eb91014f",
         "filename": "test/mjsunit/compiler/bigint-asintn.js",
         "patchSetId": 8
@@ -347,6 +569,24 @@
       "writtenOn": "2021-10-04T08:03:18Z",
       "side": 1,
       "message": "Please add more tests, especially for something like N\u003d64, 65...\n\nE.g. like here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/compiler/bigint-int64-lowered.js?q\u003dBigInt.asUintN\u0026ss\u003dchromium\u0026start\u003d1",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e17b401_04e60643",
+        "filename": "test/mjsunit/compiler/bigint-asintn.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cfc842f_eb91014f",
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -364,6 +604,30 @@
       "writtenOn": "2021-10-01T14:38:00Z",
       "side": 1,
       "message": "nit: I guess this should be asIntN here and in the next comment?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdead57_91869683",
+        "filename": "test/mjsunit/compiler/bigint-asintn.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-15T12:17:00Z",
+      "side": 1,
+      "message": "Good catch. Thanks!",
+      "parentUuid": "d5438658_cb324841",
       "range": {
         "startLine": 20,
         "startChar": 10,
