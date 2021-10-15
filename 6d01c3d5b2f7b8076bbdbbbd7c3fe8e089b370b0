@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d0297d_f53ca15e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8472,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-15T13:57:18Z",
+      "side": 1,
+      "message": "I\u0027m like 99% sure this can be renamed to whatever we want. Can also certainly be done in a follow up.",
+      "parentUuid": "da80e00a_b3558e12",
+      "range": {
+        "startLine": 8472,
+        "startChar": 15,
+        "endLine": 8472,
+        "endChar": 52
+      },
+      "revId": "6d01c3d5b2f7b8076bbdbbbd7c3fe8e089b370b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49218141_1c6bed78",
