@@ -16,6 +16,23 @@
       "message": "Hey Simon,\n\nHere\u0027s a quickfix for the week-end :-)\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "e127d1992f924aeb5f3ca790f8e173a50baae1df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c314de_3f1243c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-10-15T12:24:06Z",
+      "side": 1,
+      "message": "very nice!",
+      "revId": "e127d1992f924aeb5f3ca790f8e173a50baae1df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
