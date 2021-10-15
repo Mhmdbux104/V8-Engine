@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ec74d7_07347053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-15T15:34:39Z",
+      "side": 1,
+      "message": "Thanks for the thorough review! I made two more important changes in addition to addressing your comments:\n- Added a direct \"jmpbuf\" pointer in the continuation in addition to the Managed\u003cJumpBuffer\u003e. This is because the Managed class itself has a double indirection with a C++ shared_ptr, which makes it very tricky to access the actual pointer from assembly (having a direct Foreign pointer also makes it more efficient).\n- Added missing write barriers for tagged stores.",
+      "revId": "848997f5b6a97d65483dedbff5988b1e520d09a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
