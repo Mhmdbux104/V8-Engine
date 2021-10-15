@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46813153_ada02f2a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3023,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-15T01:35:15Z",
+      "side": 0,
+      "message": "Looks like the diff rendering is a little better than last time!",
+      "range": {
+        "startLine": 3023,
+        "startChar": 2,
+        "endLine": 3023,
+        "endChar": 29
+      },
+      "revId": "40d6e7de852bded04459e770b36939899872dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
