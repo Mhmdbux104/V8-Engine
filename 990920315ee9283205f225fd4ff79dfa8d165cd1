@@ -16,6 +16,24 @@
       "message": "Oh, thanks! I think the issue is that vm-cage.cc incorrectly uses V8_COMPRESS_POINTERS_IN_SHARED_CAGE while it should really use V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/vm-cage.cc;l\u003d25 (in the comment for the #endif, it is correct: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/vm-cage.cc;l\u003d410)\n\nI think if that is fixed, then it probably works without the changes in v8config.h",
       "revId": "990920315ee9283205f225fd4ff79dfa8d165cd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44838183_92f422f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-10-15T15:27:57Z",
+      "side": 1,
+      "message": "Thanks for reviewing, I have made the change to use V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE instead.",
+      "parentUuid": "eb78dec1_f7202c23",
+      "revId": "990920315ee9283205f225fd4ff79dfa8d165cd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
