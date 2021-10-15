@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a849975_0cd216d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "Nice work! LGTM with minor comments.",
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b65b7e_fb3e197b",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "As discussed offline: it might well be that this rule makes sense, but we should measure to make sure.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d37816f_0d313d88",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "nit: missing \\n",
+      "range": {
+        "startLine": 118,
+        "startChar": 23,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4959b5e_55bf929e",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "When/why can this happen, and why is `return` more appropriate than `continue` in that case?",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 12
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d467e92_8790fea1",
+        "filename": "src/compiler/wasm-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "While I think this name isn\u0027t technically incorrect, I do find it confusing. How about `PriorityOrdering`?",
+      "range": {
+        "startLine": 73,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc721f5_77cfc7d0",
+        "filename": "src/compiler/wasm-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "I don\u0027t understand this condition (and the next). Shouldn\u0027t direct calls get higher priority than speculated call_ref calls? Is this because we don\u0027t have usable call_count information for the former?",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 7
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbe34de_56ca94d2",
+        "filename": "src/compiler/wasm-inlining.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "Yeah, I guess we\u0027ll have to count actual calls if we want to make meaningful decisions based on them.",
+      "range": {
+        "startLine": 102,
+        "startChar": 22,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffbb0d0_30f8701b",
+        "filename": "test/mjsunit/wasm/speculative-inlining.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "Good enough for now, but medium-term we\u0027ll need a more robust mechanism to do this. Something like a %RuntimeFunction that triggers synchronous optimized compilation.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adeee4b3_e0b92f5a",
+        "filename": "test/mjsunit/wasm/speculative-inlining.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-15T13:16:03Z",
+      "side": 1,
+      "message": "In what regard do they need fixing?",
+      "range": {
+        "startLine": 74,
+        "startChar": 20,
+        "endLine": 74,
+        "endChar": 44
+      },
+      "revId": "6307fb9d367c2d3485c1715c75162b351c7c1c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
