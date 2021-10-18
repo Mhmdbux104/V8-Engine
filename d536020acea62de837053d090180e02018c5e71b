@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7209955_274cc0be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-10-18T22:08:27Z",
+      "side": 1,
+      "message": "Good point, thanks. Updated.",
+      "parentUuid": "b3c1899f_00c587f6",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f5d0d7c9_ae83198e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 12
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda34685_05268e87",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-10-18T22:08:27Z",
+      "side": 1,
+      "message": "Great point, thank you.",
+      "parentUuid": "83120abb_03a6c55d",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0729477_03db3a85",
@@ -88,6 +130,24 @@
       "writtenOn": "2021-10-18T07:40:34Z",
       "side": 1,
       "message": "suggestion: The zeroing could nicely be done in a DeoptimizationLiteralArray::New method (which Factory::NewDeoptimizationLiteralArray calls).\n\nBTW are we sure the memory isn\u0027t already zeroed?",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4e4124_9cee83ae",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-10-18T22:08:27Z",
+      "side": 1,
+      "message": "I\u0027m happy to move this setup logic wherever you prefer, but I\u0027m also interested in understanding the reason behind it so I don\u0027t make the same mistake again. I\u0027m quite confused about the separation of responsibilities between Factory::NewFoo and Foo::New. Is there a general rule for what logic should go where? I looked around for similar examples and found cases with calls in both directions. Sometimes Foo::New depends on Factory::NewFoo, like this:\n\n  Handle\u003cArrayList\u003e ArrayList::New(Isolate* isolate, int size) {\n    return isolate-\u003efactory()-\u003eNewArrayList(size);\n  }\n\nand sometimes Factory::NewFoo depends on Foo::New, like this:\n\n  Handle\u003cNameDictionary\u003e Factory::NewNameDictionary(int at_least_space_for) {\n    return NameDictionary::New(isolate(), at_least_space_for);\n  }\n\n\u003e are we sure the memory isn\u0027t already zeroed?\n\nIn a debug build, the memory at this point is the zap value BEADBEEF.",
+      "parentUuid": "a0729477_03db3a85",
       "revId": "d536020acea62de837053d090180e02018c5e71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
