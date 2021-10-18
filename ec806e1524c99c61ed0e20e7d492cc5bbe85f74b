@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59f308f3_1dbaf588",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-10-18T13:48:52Z",
+      "side": 1,
+      "message": "But it\u0027s reacheable. Or should I also add \u0027return true\u0027 to other branches from the if above?",
+      "parentUuid": "e5fdd722_18aab8f6",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0b9990e_c9c13424",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
