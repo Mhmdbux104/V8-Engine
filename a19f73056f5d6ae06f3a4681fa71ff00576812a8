@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36a741b_e0adf097",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-18T15:13:41Z",
+      "side": 1,
+      "message": "PTALA. Patchset 2..8 contain the new changes (only changes in src/heap/local-heap.(h|cc)).",
+      "revId": "a19f73056f5d6ae06f3a4681fa71ff00576812a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
