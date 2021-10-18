@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f801a1d_221fdef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-18T12:31:25Z",
+      "side": 1,
+      "message": "lgtm\n",
+      "revId": "7f2da9b165022912c0fea9df22fbcb43631e24a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f807e540_c355f210",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-10-18T12:20:06Z",
       "side": 1,
       "message": "While it would have been nice to assert I am not sure we need it at all as we have per-type static_assert in the allocation trait.\n\nwdyt?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 13
+      },
+      "revId": "7f2da9b165022912c0fea9df22fbcb43631e24a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2463e3_2127221c",
+        "filename": "src/heap/cppgc/allocation.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-10-18T12:31:25Z",
+      "side": 1,
+      "message": "The per-type assert seems to be enough, so maybe this one is indeed too strict.",
+      "parentUuid": "f807e540_c355f210",
       "range": {
         "startLine": 27,
         "startChar": 0,
