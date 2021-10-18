@@ -189,6 +189,13 @@ if (!build_with_chromium && is_clang) {
   v8_remove_configs += [ "//build/config/clang:find_bad_constructs" ]
 }
 
+# TODO(mvstanton): Remove this later.
+# Actually not necessary, since cet_shadow_stack config is conditionally
+# expressed.
+if (!is_win || target_cpu != "x64" || !enable_cet_shadow_stack) {
+ v8_remove_configs += [ "//build/config/compiler:cet_shadow_stack" ]
+}
+
 # All templates should be kept in sync.
 template("v8_source_set") {
   if (defined(invoker.split_count) && invoker.split_count > 1 &&
