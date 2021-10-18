@@ -447,6 +447,24 @@ def in_console(console_id, *builders):
 
     return in_category
 
+def pairify(func, **kwargs):
+    name = kwargs.pop("name", None)
+    properties = kwargs.pop("properties", None)
+
+    to_notify = kwargs.pop("to_notify", None)
+    if to_notify:
+        v8_notifier(
+            name = "notification for %s" % name,
+            notify_emails = to_notify,
+            notified_by = [name + ' - builder', name],
+        )
+
+    if name.startswith('V8 '):
+        return [
+            func(name = name + ' - builder', properties = properties, **kwargs),
+            func(name = name, parent_builder = name + " - builder", properties = properties, bucket = "ci")
+        ]
+
 FAILED_STEPS_EXCLUDE = [
     "bot_update",
     "isolate tests",

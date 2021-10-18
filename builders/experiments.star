@@ -2,7 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "in_console", "v8_builder", "v8_notifier")
+load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "in_console", "v8_builder", "v8_notifier", "pairify")
 
 RECLIENT = struct(
     DEFAULT = {
@@ -73,7 +73,8 @@ in_category = in_console("experiments")
 
 in_category(
     "Features",
-    experiment_builder_pair(
+    pairify(
+        func = experiment_builder,
         name = "V8 Linux64 - cppgc-non-default - debug",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
