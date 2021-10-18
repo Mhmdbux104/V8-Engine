@@ -63,6 +63,10 @@ class StackFrameInfo
   Object GetScriptSource() const;
   Object GetScriptSourceMappingURL() const;
 
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+  Handle<String> GetScriptHash() const;
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
+
   static Handle<PrimitiveHeapObject> GetEvalOrigin(Handle<StackFrameInfo> info);
   static Handle<Object> GetFunctionName(Handle<StackFrameInfo> info);
   static Handle<Object> GetMethodName(Handle<StackFrameInfo> info);
