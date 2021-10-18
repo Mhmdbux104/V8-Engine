@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c85270_19a9fbd5",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-18T13:26:44Z",
+      "side": 1,
+      "message": "I think it should be the one from the script we run the code in (as you pointed out, dynamic import should keep on working)\n- added a TODO\n- used the host-defined options from the function\u0027s script",
+      "parentUuid": "b962cc2c_29912ff0",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f75d3eb_24398564",
@@ -99,6 +117,30 @@
       "writtenOn": "2021-10-14T23:56:21Z",
       "side": 1,
       "message": "Should this be using the simpler SFI::is_script()?",
+      "range": {
+        "startLine": 57,
+        "startChar": 32,
+        "endLine": 57,
+        "endChar": 54
+      },
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7956e30a_2feb0ccc",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-18T13:26:44Z",
+      "side": 1,
+      "message": "ah yes, this was left-over code from a slightly different approach.",
+      "parentUuid": "9f75d3eb_24398564",
       "range": {
         "startLine": 57,
         "startChar": 32,
@@ -126,6 +168,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd043369_c1919a13",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-18T13:26:44Z",
+      "side": 1,
+      "message": "Will be used in a future CL, added a comment.",
+      "parentUuid": "b240d652_5d6b43f8",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e16bcf_f1e53f68",
@@ -139,6 +199,24 @@
       "writtenOn": "2021-10-18T06:29:47Z",
       "side": 1,
       "message": "Perhaps a comment \"Use CallScript to call scripts.\"",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5932ac1e_7f65e9e4",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-18T13:26:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87e16bcf_f1e53f68",
       "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +238,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a731970_aed057ce",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-18T13:26:44Z",
+      "side": 1,
+      "message": "I was lazy... let\u0027s do the same :P",
+      "parentUuid": "4f2bd2f1_4c81c308",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2196cb88_7fd62c3c",
@@ -173,6 +269,24 @@
       "writtenOn": "2021-10-18T06:29:47Z",
       "side": 1,
       "message": "What\u0027s the difference to Call above? When should each variant be used? Please add a comment.\n\nFor CallScript: do callsites have the Script object? Could we pass that instead of JSFunction for clarity?",
+      "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98df86c7_0bf8af7d",
+        "filename": "src/execution/execution.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-18T13:26:44Z",
+      "side": 1,
+      "message": "DONE: added comments\n\nTL;DR: No, callers only know about the JSFunction directly :/ \n\nNot so TL;DR:\nActually this is one of our slightly confusing APIs (internally and externally). We distinguish subtly between Script and Function though they are all JSFunctions internally (context + code). \n\nAnd the thing we call i::Script is actually just a source-code holder :P.",
+      "parentUuid": "2196cb88_7fd62c3c",
       "revId": "0499a791259b96a1b8155e372086f40dd8dd5e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
