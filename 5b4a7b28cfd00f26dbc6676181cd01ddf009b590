@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4485d58c_540c610a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-18T15:43:48Z",
+      "side": 1,
+      "message": "Re creating a googlesource mirror for //third_party/zoslib, thank you, however we are still making changes to it as we move out zos-specific code from our V8 port, to reduce cluttering V8. Please see also https://chromium-review.googlesource.com/c/v8/v8/+/3194879/comments/8e407065_a8e2f893.",
+      "parentUuid": "d5320d1a_16d36525",
+      "range": {
+        "startLine": 12,
+        "startChar": 57,
+        "endLine": 12,
+        "endChar": 66
+      },
+      "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8e407065_a8e2f893",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-13T07:03:31Z",
       "side": 1,
       "message": "Note, the user account needs to be added to AUTHORS. Is this the right account? In case you have others, e.g. a company account, please choose the most appropriate.",
+      "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "350775ff_5c88efed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-18T15:43:48Z",
+      "side": 1,
+      "message": "I had mistakenly uploaded this CL using my gmail id, instead of my ibm id (baghdadi@ca.ibm.com); I will abandon this CL, and upload it with my ibm id when all its deps have been uploaded and landed.",
+      "parentUuid": "8e407065_a8e2f893",
       "revId": "5b4a7b28cfd00f26dbc6676181cd01ddf009b590",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
