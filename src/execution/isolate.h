@@ -1744,6 +1744,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   bool IsMemorySavingsModeActive() { return memory_savings_mode_active_; }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  bool IsHashIncludedInStackTrace();
+#endif
+
   PRINTF_FORMAT(2, 3) void PrintWithTimestamp(const char* format, ...);
 
   void set_allow_atomics_wait(bool set) { allow_atomics_wait_ = set; }
