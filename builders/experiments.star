@@ -35,6 +35,15 @@ def experiment_builder(**kwargs):
         **kwargs
     )
 
+def pairify(func, **kwargs):
+    name = kwargs.pop("name", None)
+    if name.startswith('V8 '):
+        kwargs["name"] = name + ' - builder'
+        return [
+            func(**kwargs),
+            func(name = name, parent_builder = name + " - builder", bucket = "ci")
+        ]
+
 def experiment_builder_pair(name, **kwargs):
     properties = kwargs.pop("properties", None)
     dimensions = kwargs.pop("dimensions", None)
@@ -73,7 +82,8 @@ in_category = in_console("experiments")
 
 in_category(
     "Features",
-    experiment_builder_pair(
+    pairify(
+        func = experiment_builder,
         name = "V8 Linux64 - cppgc-non-default - debug",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
