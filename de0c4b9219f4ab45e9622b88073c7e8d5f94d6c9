@@ -51,6 +51,63 @@
       "message": "PTAL at src/execution",
       "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391c10ac_a117a87c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T06:36:08Z",
+      "side": 1,
+      "message": "const? also for is_shared",
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da646c1_5397440c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T06:36:08Z",
+      "side": 1,
+      "message": "Please replace this with an explanation of what \u0027attaching to a shared isolate\u0027 means (no need to duplicate method names as comments).",
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b39860_9c5a0194",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T06:36:08Z",
+      "side": 1,
+      "message": "? So it\u0027s also true if *not* attached to a shared isolate?",
+      "range": {
+        "startLine": 2273,
+        "startChar": 21,
+        "endLine": 2274,
+        "endChar": 15
+      },
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
