@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5fdd722_18aab8f6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-18T13:29:20Z",
+      "side": 1,
+      "message": "Let\u0027s replace this with \"UNREACHABLE()\". Then we can also remove the one above since it will fall through to this one.",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0b9990e_c9c13424",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-18T13:29:20Z",
+      "side": 1,
+      "message": "nit: extra new line.",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02477515_0b371372",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
@@ -31,6 +65,41 @@
       "writtenOn": "2021-10-18T12:48:09Z",
       "side": 1,
       "message": "I think this would be simpler using a set of array indices, and then choosing and removing random elements from it. I don\u0027t have a strong opinion though.\nIn any case, can you please write a few lines to explain this algorithm?",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2214e3_17d7ff08",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-18T13:29:20Z",
+      "side": 1,
+      "message": "I think a set would be overkill for the sizes we are dealing with here. Maybe let\u0027s keep it this way but add some static assert that \"N\" is below some reasonable value?",
+      "parentUuid": "02477515_0b371372",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92efe10_94f5911d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-18T13:29:20Z",
+      "side": 1,
+      "message": "I would prefer that we pick just one byte before the loop, and then iterate the alternatives in order until one works. This would still give the same chance to each alternative to be picked, but saves bytes for other choices that are more likely to increase code coverage when mutated by the fuzzer.\nIn fact you could re-use the value picked at the beginning of this function.",
       "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
