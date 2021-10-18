@@ -50,6 +50,24 @@
       "message": "do we want to add an extra guard somewhere that one implies the other (so that we have an obvious crash location for the M1 + --concurrent-sparkplug case)?",
       "revId": "c091a5ffbbdcfcf3581ff664c35a878b9315689e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe11efa_73a10036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T14:14:22Z",
+      "side": 1,
+      "message": "Sounds good, added the flag as readonly in case of M1.",
+      "parentUuid": "303b2002_362458c8",
+      "revId": "c091a5ffbbdcfcf3581ff664c35a878b9315689e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
