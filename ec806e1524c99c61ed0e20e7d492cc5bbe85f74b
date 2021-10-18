@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceda73b4_24f1763d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 888,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-18T14:10:08Z",
+      "side": 1,
+      "message": "My bad, please ignore...",
+      "parentUuid": "59f308f3_1dbaf588",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b9990e_c9c13424",
