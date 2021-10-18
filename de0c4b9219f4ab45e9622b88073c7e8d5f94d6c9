@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ceada7_6e648a70",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-18T07:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391c10ac_a117a87c",
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6da646c1_5397440c",
@@ -87,6 +105,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f9d472_ecb96938",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-18T07:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da646c1_5397440c",
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac979669_a7d6ba94",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-18T07:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da646c1_5397440c",
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43b39860_9c5a0194",
@@ -100,6 +154,30 @@
       "writtenOn": "2021-10-18T06:36:08Z",
       "side": 1,
       "message": "? So it\u0027s also true if *not* attached to a shared isolate?",
+      "range": {
+        "startLine": 2273,
+        "startChar": 21,
+        "endLine": 2274,
+        "endChar": 15
+      },
+      "revId": "de0c4b9219f4ab45e9622b88073c7e8d5f94d6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a835ff21_95304160",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-18T07:16:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43b39860_9c5a0194",
       "range": {
         "startLine": 2273,
         "startChar": 21,
