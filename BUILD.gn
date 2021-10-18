@@ -357,7 +357,12 @@ declare_args() {
       v8_current_cpu == "x86" || v8_current_cpu == "x64" ||
       v8_current_cpu == "arm" || v8_current_cpu == "arm64" ||
       v8_current_cpu == "mips64el" || v8_current_cpu == "mipsel" ||
-      v8_current_cpu == "loong64"  || v8_current_cpu == "riscv64"
+      v8_current_cpu == "loong64" || v8_current_cpu == "riscv64"
+
+  # When enabled, allows V8 isolates to enable including a hash of source
+  # code in error stack traces if the `Error.stackTraceSourceHash` property
+  # is set to `true` by the script environment.
+  v8_support_hash_in_stack_trace = false
 }
 
 # Derived defaults.
@@ -972,6 +977,9 @@ config("features") {
   }
   if (v8_include_receiver_in_argc) {
     defines += [ "V8_INCLUDE_RECEIVER_IN_ARGC" ]
+  }
+  if (v8_support_hash_in_stack_trace) {
+    defines += [ "V8_SUPPORT_HASH_IN_STACK_TRACE" ]
   }
 }
 
@@ -3397,6 +3405,13 @@ v8_header_set("v8_internal_headers") {
     "src/zone/zone.h",
   ]
 
+  if (v8_support_hash_in_stack_trace) {
+    sources += [
+      "src/utils/hex-format.h",
+      "src/utils/sha-256.h",
+    ]
+  }
+
   if (v8_use_perfetto) {
     sources -= [ "//base/trace_event/common/trace_event_common.h" ]
   }
@@ -4384,6 +4399,13 @@ v8_source_set("v8_base_without_compiler") {
     "src/zone/zone-segment.cc",
     "src/zone/zone.cc",
   ]
+
+  if (v8_support_hash_in_stack_trace) {
+    sources += [
+      "src/utils/hex-format.cc",
+      "src/utils/sha-256.cc",
+    ]
+  }
 
   if (v8_enable_webassembly) {
     sources += [

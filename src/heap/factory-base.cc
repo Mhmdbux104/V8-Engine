@@ -254,6 +254,9 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     raw.set_script_or_modules(*list);
 #endif
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+    raw.set_source_hash(roots.undefined_value(), SKIP_WRITE_BARRIER);
+#endif
   }
 
   if (script_id != Script::kTemporaryScriptId) {

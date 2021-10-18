@@ -64,4 +64,8 @@ extern class Script extends Struct {
   // Used to make sure we are backwards compatible with node to gaurantee
   // the same lifetime for ScriptOrModule as the Script they originated.
   @if(V8_SCRIPTORMODULE_LEGACY_LIFETIME) script_or_modules: ArrayList;
+
+  // [source_hash]: Calculated at most once per file if the source text is
+  // available.
+  @if(V8_SUPPORT_HASH_IN_STACK_TRACE) source_hash: String|Undefined;
 }
