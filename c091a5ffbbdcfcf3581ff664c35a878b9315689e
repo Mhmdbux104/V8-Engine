@@ -16,6 +16,23 @@
       "message": "PTAL! Added MUST_WRITE_PROTECT_CODE_MEMORY guard in flag definition.",
       "revId": "c091a5ffbbdcfcf3581ff664c35a878b9315689e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aeaeeb1_7120a436",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-18T14:03:36Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "c091a5ffbbdcfcf3581ff664c35a878b9315689e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
