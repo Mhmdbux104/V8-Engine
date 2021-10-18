@@ -45,6 +45,30 @@
       },
       "revId": "ffa0e27e019001b03e72a60ae17b1f0b4cfa19c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4d0998_23a4159f",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-18T14:24:54Z",
+      "side": 0,
+      "message": "Done, respecified as non tree closers",
+      "parentUuid": "91ee4ba8_17cbaaab",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "ffa0e27e019001b03e72a60ae17b1f0b4cfa19c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
