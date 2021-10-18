@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4b3ebd88e67dce30d64750a7032d27ad2ac6e791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078e5ca8_97005cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-18T10:10:56Z",
+      "side": 1,
+      "message": "lgtm, but needs to land after infra/config CL",
+      "revId": "4b3ebd88e67dce30d64750a7032d27ad2ac6e791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
