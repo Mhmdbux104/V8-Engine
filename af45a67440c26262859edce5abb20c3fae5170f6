@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc3a6a2_d9cb65ce",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Thanks for catching this. It *was* intentional (to maintain FIFO order), but the code has changed and now it does not really make sense.",
+      "parentUuid": "d8321b0e_63cd644b",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 45
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6eec3e6_b1a6c009",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-14T14:08:26Z",
       "side": 1,
       "message": "why not tasks_.size() and skip the num_tasks accounting?",
+      "range": {
+        "startLine": 111,
+        "startChar": 13,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "586f3002_04e5dc96",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6eec3e6_b1a6c009",
       "range": {
         "startLine": 111,
         "startChar": 13,
@@ -87,6 +135,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b9a472_55d79006",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890bb537_cf15c218",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 0
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f158f7_7e32bb62",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890bb537_cf15c218",
+      "range": {
+        "startLine": 267,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 0
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "633bacf9_7a1fb1f3",
@@ -100,6 +196,30 @@
       "writtenOn": "2021-10-14T14:08:26Z",
       "side": 1,
       "message": "if this is thread-safe, we should probably expose a LocalIsolate::allocator() that does this",
+      "range": {
+        "startLine": 277,
+        "startChar": 12,
+        "endLine": 277,
+        "endChar": 68
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9669d2_bbe22d5b",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "633bacf9_7a1fb1f3",
       "range": {
         "startLine": 277,
         "startChar": 12,
@@ -133,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3519c6_aa17dbc9",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053a1835_ede9e728",
+      "range": {
+        "startLine": 63,
+        "startChar": 41,
+        "endLine": 63,
+        "endChar": 55
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e205e5_6bc26372",
@@ -146,6 +290,30 @@
       "writtenOn": "2021-10-14T14:08:26Z",
       "side": 1,
       "message": "how about just adding a second constructor for the LocalIsolate case (but keeping this one for existing calls)?",
+      "range": {
+        "startLine": 841,
+        "startChar": 26,
+        "endLine": 841,
+        "endChar": 66
+      },
+      "revId": "af45a67440c26262859edce5abb20c3fae5170f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "642b2f45_edb0569d",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T10:56:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e205e5_6bc26372",
       "range": {
         "startLine": 841,
         "startChar": 26,
