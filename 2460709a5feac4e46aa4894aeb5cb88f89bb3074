@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "068d4190_34173a01",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3647,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2021-10-18T15:21:09Z",
+      "side": 1,
+      "message": "I found some references in \"objects/string.h\" and \"base/export-templates.h\". Defining template in cpp file will work with macros EXPORT_TEMPLATE_DECLARE/DEFINE.",
+      "parentUuid": "64e9e420_0078ad2e",
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3103edf_756a9cf2",
@@ -129,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658edfbc_f8d06b76",
+        "filename": "src/codegen/x64/assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2021-10-18T15:21:09Z",
+      "side": 1,
+      "message": "These two will be used for assemblying vpbroadcastb/w/d(ymm, xmm/Operand) when calls vinstr using 3 operands in line 1741 of \"assembly-x64.h\":\nvinstr(0x##opcode, dst, xmm0, src, k##prefix, k##escape1##escape2, kW0, \\\n           AVX2)\nThe \u0027src\u0027 can be XMM or Operand, but not YMM. And \u0027xmm0\u0027 will be omitted.",
+      "parentUuid": "e3103edf_756a9cf2",
+      "range": {
+        "startLine": 3659,
+        "startChar": 0,
+        "endLine": 3659,
+        "endChar": 51
+      },
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d429902_d43fc835",
@@ -142,6 +184,30 @@
       "writtenOn": "2021-10-15T18:15:17Z",
       "side": 1,
       "message": "how about vpbroadcastd and vpbraodcastw, and also with ymm,xmm operands?",
+      "range": {
+        "startLine": 1342,
+        "startChar": 34,
+        "endLine": 1342,
+        "endChar": 46
+      },
+      "revId": "2460709a5feac4e46aa4894aeb5cb88f89bb3074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e10f4a_184c8631",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1342,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2021-10-18T15:21:09Z",
+      "side": 1,
+      "message": "Sure, I added some more and covers the ymm,xmm operands. I think we may not need to add all of them as they share the same macro and template?",
+      "parentUuid": "8d429902_d43fc835",
       "range": {
         "startLine": 1342,
         "startChar": 34,
