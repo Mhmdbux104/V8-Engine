@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf730ad_34746c11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T16:47:03Z",
+      "side": 1,
+      "message": "Thanks Milad!",
+      "revId": "657c8b1f0c0fe2bd47c9743a95bbb3d7f854031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df6b9d5_ba190549",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-18T16:47:03Z",
+      "side": 1,
+      "message": "This should either be DEFINE_BOOL_READONLY or\nmaybe we should move the concurrent_sparkplug logic out of ENABLE_SPARKPLUG, and write:\n\n#if !ENABLE_SPARKPLUG || (defined(V8_OS_MACOSX) \u0026\u0026 defined(V8_HOST_ARCH_ARM64))\nDEFINE_BOOL_READONLY(concurrent_sparkplug, false,\n                     \"compile Sparkplug code in a background thread\")\n#else\nDEFINE_BOOL(concurrent_sparkplug, false,\n            \"compile Sparkplug code in a background thread\")\n#endif",
+      "range": {
+        "startLine": 712,
+        "startChar": 0,
+        "endLine": 713,
+        "endChar": 60
+      },
+      "revId": "657c8b1f0c0fe2bd47c9743a95bbb3d7f854031a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
