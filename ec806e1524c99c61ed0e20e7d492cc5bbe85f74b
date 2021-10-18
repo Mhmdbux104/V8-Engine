@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd588c4_ab24ffd8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 937,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-10-18T13:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b9990e_c9c13424",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02477515_0b371372",
@@ -136,6 +154,24 @@
       "writtenOn": "2021-10-18T13:29:20Z",
       "side": 1,
       "message": "I would prefer that we pick just one byte before the loop, and then iterate the alternatives in order until one works. This would still give the same chance to each alternative to be picked, but saves bytes for other choices that are more likely to increase code coverage when mutated by the fuzzer.\nIn fact you could re-use the value picked at the beginning of this function.",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb0e07e_a85a3ca7",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-10-18T13:53:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92efe10_94f5911d",
       "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
