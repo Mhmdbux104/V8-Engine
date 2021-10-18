@@ -188,6 +188,17 @@ Object StackFrameInfo::GetScriptSourceMappingURL() const {
   return ReadOnlyRoots(GetIsolate()).null_value();
 }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+Handle<String> StackFrameInfo::GetScriptHash() const {
+  if (auto script = GetScript()) {
+    if (script->HasValidSource()) {
+      return script->GetScriptHash();
+    }
+  }
+  return GetIsolate()->factory()->empty_string();
+}
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
+
 namespace {
 
 MaybeHandle<String> FormatEvalOrigin(Isolate* isolate, Handle<Script> script) {
@@ -586,6 +597,15 @@ void AppendFileLocation(Isolate* isolate, Handle<StackFrameInfo> frame,
 
   if (IsNonEmptyString(script_name_or_source_url)) {
     builder->AppendString(Handle<String>::cast(script_name_or_source_url));
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+    if (isolate->IsHashIncludedInStackTrace()) {
+      Handle<String> script_hash = frame->GetScriptHash();
+      if (IsNonEmptyString(script_hash)) {
+        builder->AppendCharacter(':');
+        builder->AppendString(script_hash);
+      }
+    }
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
   } else {
     // Source code does not originate from a file and is not native, but we
     // can still get the source position inside the source string, e.g. in
