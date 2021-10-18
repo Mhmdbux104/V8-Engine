@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3c1899f_00c587f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T07:40:34Z",
+      "side": 1,
+      "message": "nit: I\u0027d clarify only some are treated as weak.",
+      "range": {
+        "startLine": 9,
+        "startChar": 15,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f5d0d7c9_ae83198e",
@@ -14,6 +37,57 @@
       "writtenOn": "2021-10-15T21:58:08Z",
       "side": 1,
       "message": "Hello, would you please take a look? This CL includes the back-reference from the DeoptimizationLiteralArray to the corresponding Code, as discussed in comments on the design doc.\n\nThanks!",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d04a77_e5b94073",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T07:40:34Z",
+      "side": 1,
+      "message": "Just a few minor comments on DLA, I understand discussion is still in progress on the doc.",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83120abb_03a6c55d",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T07:40:34Z",
+      "side": 1,
+      "message": "Please define proper `set/get` functions in C++. Torque shouldn\u0027t force these non-optimal names onto the C++ world.",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0729477_03db3a85",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-18T07:40:34Z",
+      "side": 1,
+      "message": "suggestion: The zeroing could nicely be done in a DeoptimizationLiteralArray::New method (which Factory::NewDeoptimizationLiteralArray calls).\n\nBTW are we sure the memory isn\u0027t already zeroed?",
       "revId": "d536020acea62de837053d090180e02018c5e71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
