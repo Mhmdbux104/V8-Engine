@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9c62e8_7a20fb08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-18T12:48:09Z",
+      "side": 1,
+      "message": "Nice, thanks! Just a couple of minor comments.",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02477515_0b371372",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-18T12:48:09Z",
+      "side": 1,
+      "message": "I think this would be simpler using a set of array indices, and then choosing and removing random elements from it. I don\u0027t have a strong opinion though.\nIn any case, can you please write a few lines to explain this algorithm?",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3621a50_e399d7ab",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-18T12:48:09Z",
+      "side": 1,
+      "message": "nit: These lines would look better as\n  DCHECK(nullability);\n  ref_null(type, data);",
+      "revId": "ec806e1524c99c61ed0e20e7d492cc5bbe85f74b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
