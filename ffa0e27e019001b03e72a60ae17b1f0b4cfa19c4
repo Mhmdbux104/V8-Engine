@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95003e9_bf4c6733",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-18T10:04:57Z",
+      "side": 0,
+      "message": "It\u0027s probably right to drop this on the testers... Just saw that the example CL auto-creates this, which I should probably remove.",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 58
+      },
+      "revId": "ffa0e27e019001b03e72a60ae17b1f0b4cfa19c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91ee4ba8_17cbaaab",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-18T10:04:57Z",
+      "side": 0,
+      "message": "Previously both testers were no tree-closers. This still needs to hold for the two new testers as well.\n\nBy not re-specifying this, you make the new testers tree-closers.",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 27
+      },
+      "revId": "ffa0e27e019001b03e72a60ae17b1f0b4cfa19c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
