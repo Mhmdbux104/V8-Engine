@@ -34,6 +34,24 @@
       "parentUuid": "2ed0deea_764cfa48",
       "revId": "fab66a187bd9e40a4cbab792b1e8e73b4bf86a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbec28e3_af48257c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-18T16:01:51Z",
+      "side": 1,
+      "message": "Please see https://chromium-review.googlesource.com/c/v8/v8/+/3194879/comments/8e407065_a8e2f893. I\u0027ll organize the CLs by topic or kind of change, as you suggested earlier - starting with V8 src/ as this one, and upload BUILD.gn when all its deps are in, including //third_party/zoslib with its DEPS update. Will that be OK?",
+      "parentUuid": "b8c47975_c9b71a68",
+      "revId": "fab66a187bd9e40a4cbab792b1e8e73b4bf86a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
