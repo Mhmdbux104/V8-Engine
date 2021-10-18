@@ -85,15 +85,83 @@ V8_INLINE constexpr bool IsFreeSpaceOrFiller(InstanceType instance_type) {
 
 }  // namespace InstanceTypeChecker
 
+// INSTANCE_TYPE_CHECKERS macro defines some "types" that do not have
+// respective C++ classes (see TypedArrayConstructor, FixedArrayExact) or
+// the respective C++ couterpart is actually a template (see HashTable).
+// So in order to keep the implementation of UniqueMapChecker<> simple, we
+// declare a parallel set of "types" that will be used as template arguments
+// for UniqueMapChecker<> type traits.
+namespace InstanceTypeTraits {
+
+#define DECL_TYPE(type, ...) class type;
+INSTANCE_TYPE_CHECKERS(DECL_TYPE)
+TORQUE_INSTANCE_CHECKERS_MULTIPLE_FULLY_DEFINED(DECL_TYPE)
+TORQUE_INSTANCE_CHECKERS_MULTIPLE_ONLY_DECLARED(DECL_TYPE)
+HEAP_OBJECT_TYPE_LIST(DECL_TYPE)
+#undef DECL_TYPE
+
+template <typename T>
+struct UniqueMapChecker {
+  static const bool kHasUniqueMap = false;
+
+  static inline bool HasMap(Object map, ReadOnlyRoots roots) {
+    UNREACHABLE();
+    return false;
+  }
+};
+
+#define DEF_HAS_UNIQUE_MAP(V, rootIndexName, rootAccessorName, class_name) \
+  template <>                                                              \
+  struct UniqueMapChecker<InstanceTypeTraits::class_name> {                \
+    static const bool kHasUniqueMap = true;                                \
+                                                                           \
+    static inline bool HasMap(Object map, ReadOnlyRoots roots) {           \
+      return map == Object(roots.at(RootIndex::k##rootIndexName));         \
+    }                                                                      \
+  };
+
+UNIQUE_LEAF_INSTANCE_TYPE_MAP_LIST_GENERATOR(DEF_HAS_UNIQUE_MAP, _)
+#undef DEF_HAS_UNIQUE_MAP
+
+}  // namespace InstanceTypeTraits
+
+#define TYPE_CHECKER(type, ...)                                           \
+  bool HeapObject::Is##type() const {                                     \
+    PtrComprCageBase cage_base = GetPtrComprCageBase(*this);              \
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {                                    \
+      Map map_object = map(cage_base);                                    \
+      ReadOnlyRoots roots = GetReadOnlyRoots();                           \
+      bool is_code = map_object == Object(roots.at(RootIndex::kCodeMap)); \
+      if (std::is_same<InstanceTypeTraits::type,                          \
+                       InstanceTypeTraits::Code>::value) {                \
+        return is_code;                                                   \
+      }                                                                   \
+      /* The method is not IsCode(), but the map is the CodeMap, so */    \
+      /* return false. */                                                 \
+      if (is_code) {                                                      \
+        return false;                                                     \
+      }                                                                   \
+      /* Fallthrough to checking map instance type. */                    \
+    }                                                                     \
+    return HeapObject::Is##type(cage_base);                               \
+  }                                                                       \
+  bool HeapObject::Is##type(PtrComprCageBase cage_base) const {           \
+    Map map_object = map(cage_base);                                      \
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {                                    \
+      using UniqueMapChecker =                                            \
+          InstanceTypeTraits::UniqueMapChecker<InstanceTypeTraits::type>; \
+      if (UniqueMapChecker::kHasUniqueMap) {                              \
+        return UniqueMapChecker::HasMap(map_object, GetReadOnlyRoots());  \
+      }                                                                   \
+    }                                                                     \
+    return InstanceTypeChecker::Is##type(map_object.instance_type());     \
+  }
+
 // TODO(v8:7786): For instance types that have a single map instance on the
 // roots, and when that map is a embedded in the binary, compare against the map
 // pointer rather than looking up the instance type.
-#define TYPE_CHECKER(type, ...)                                           \
-  DEF_GETTER(HeapObject, Is##type, bool) {                                \
-    return InstanceTypeChecker::Is##type(map(cage_base).instance_type()); \
-  }
-
 INSTANCE_TYPE_CHECKERS(TYPE_CHECKER)
+
 #undef TYPE_CHECKER
 
 }  // namespace internal
