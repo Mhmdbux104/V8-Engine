@@ -342,6 +342,7 @@ void Scope::SetDefaults() {
   is_debug_evaluate_scope_ = false;
 
   inner_scope_calls_eval_ = false;
+  inner_scope_calls_dynamic_import_ = false;
   force_context_allocation_for_parameters_ = false;
 
   is_declaration_scope_ = false;
@@ -788,6 +789,9 @@ Scope* Scope::FinalizeBlockScope() {
   }
 
   if (inner_scope_calls_eval_) outer_scope()->inner_scope_calls_eval_ = true;
+  if (inner_scope_calls_dynamic_import_) {
+    outer_scope()->inner_scope_calls_dynamic_import_ = true;
+  }
 
   // No need to propagate sloppy_eval_can_extend_vars_, since if it was relevant
   // to this scope we would have had to bail out at the top.
@@ -1283,7 +1287,19 @@ void DeclarationScope::DeserializeReceiver(AstValueFactory* ast_value_factory) {
 bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   // Module variables must be allocated before variable resolution
   // to ensure that UpdateNeedsHoleCheck() can detect import variables.
-  if (is_module_scope()) AsModuleScope()->AllocateModuleVariables();
+  if (is_module_scope()) {
+    AsModuleScope()->AllocateModuleVariables();
+  } else if (is_script_scope()) {
+    if (NeedsHostDefinedOptions()) {
+      DCHECK(NeedsContext());
+      if (num_heap_slots_ == 0) {
+        num_heap_slots_ = ContextHeaderLength();
+      } else {
+        num_heap_slots_++;
+        DCHECK_GE(num_heap_slots_, ContextHeaderLength());
+      }
+    }
+  }
 
   PrivateNameScopeIterator private_name_scope_iter(this);
   if (!private_name_scope_iter.Done() &&
@@ -1377,7 +1393,9 @@ int Scope::ContextChainLengthUntilOutermostSloppyEval() const {
 DeclarationScope* Scope::GetDeclarationScope() {
   Scope* scope = this;
   while (!scope->is_declaration_scope()) {
-    scope = scope->outer_scope();
+    Scope* outer = scope->outer_scope();
+    DCHECK_NE(scope, outer);
+    scope = outer;
   }
   return scope->AsDeclarationScope();
 }
@@ -2503,6 +2521,7 @@ void Scope::AllocateVariablesRecursively() {
     // scope.
     bool must_have_context =
         scope->is_with_scope() || scope->is_module_scope() ||
+        scope->NeedsHostDefinedOptions() ||
 #if V8_ENABLE_WEBASSEMBLY
         scope->IsAsmModule() ||
 #endif  // V8_ENABLE_WEBASSEMBLY

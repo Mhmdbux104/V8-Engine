@@ -112,11 +112,29 @@ JSReceiver Context::extension_receiver() const {
 }
 
 SourceTextModule Context::module() const {
+  DisallowGarbageCollection no_gc;
   Context current = *this;
   while (!current.IsModuleContext()) {
     current = current.previous();
   }
   return SourceTextModule::cast(current.extension());
+}
+
+FixedArray Context::host_defined_options() const {
+  Context current = *this;
+  DisallowGarbageCollection no_gc;
+  while (true) {
+    if (current.IsModuleContext()) {
+      return SourceTextModule::cast(current.extension()).host_defined_options();
+    } else if (current.IsScriptContext()) {
+      return FixedArray::cast(current.extension());
+    } else if (current.IsNativeContext()) {
+      // TODO(cbruni): decide to go all or nothing on context extension
+      // allocated host-defined options.
+      return ReadOnlyRoots(GetIsolate()).empty_fixed_array();
+    }
+    current = current.previous();
+  }
 }
 
 JSGlobalObject Context::global_object() const {
