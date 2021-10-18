@@ -22,6 +22,30 @@
       },
       "revId": "b5c2dc0c54ee73274fb582ab99ec41e8893e5516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d55a74c_22bfa6f9",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-18T09:00:52Z",
+      "side": 1,
+      "message": "Done, might change all of them in another CL if needed",
+      "parentUuid": "affdd4e0_073ed81a",
+      "range": {
+        "startLine": 185,
+        "startChar": 42,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "b5c2dc0c54ee73274fb582ab99ec41e8893e5516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
