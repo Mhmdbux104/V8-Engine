@@ -36,6 +36,7 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(BytecodeArray)
 OBJECT_CONSTRUCTORS_IMPL(AbstractCode, HeapObject)
 OBJECT_CONSTRUCTORS_IMPL(DependentCode, WeakFixedArray)
 OBJECT_CONSTRUCTORS_IMPL(CodeDataContainer, HeapObject)
+TQ_OBJECT_CONSTRUCTORS_IMPL(DeoptimizationLiteralArray)
 
 NEVER_READ_ONLY_SPACE_IMPL(AbstractCode)
 
@@ -1127,7 +1128,7 @@ int BytecodeArray::SizeIncludingMetadata() {
 
 DEFINE_DEOPT_ELEMENT_ACCESSORS(TranslationByteArray, TranslationArray)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(InlinedFunctionCount, Smi)
-DEFINE_DEOPT_ELEMENT_ACCESSORS(LiteralArray, FixedArray)
+DEFINE_DEOPT_ELEMENT_ACCESSORS(LiteralArray, DeoptimizationLiteralArray)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OsrBytecodeOffset, Smi)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OsrPcOffset, Smi)
 DEFINE_DEOPT_ELEMENT_ACCESSORS(OptimizationId, Smi)
@@ -1153,6 +1154,19 @@ void DeoptimizationData::SetBytecodeOffset(int i, BytecodeOffset value) {
 
 int DeoptimizationData::DeoptCount() {
   return (length() - kFirstDeoptEntryIndex) / kDeoptEntrySize;
+}
+
+Object DeoptimizationLiteralArray::get(int i) const { return literals(i); }
+Object DeoptimizationLiteralArray::get(PtrComprCageBase cage_base,
+                                       int i) const {
+  return literals(cage_base, i);
+}
+void DeoptimizationLiteralArray::set(int i, Object value,
+                                     WriteBarrierMode mode) {
+  set_literals(i, value, mode);
+}
+ObjectSlot DeoptimizationLiteralArray::RawFieldOfElementAt(int index) {
+  return RawField(OffsetOfElementAt(index));
 }
 
 }  // namespace internal

@@ -1008,7 +1008,7 @@ class DeoptimizationData : public FixedArray {
 
   DECL_ELEMENT_ACCESSORS(TranslationByteArray, TranslationArray)
   DECL_ELEMENT_ACCESSORS(InlinedFunctionCount, Smi)
-  DECL_ELEMENT_ACCESSORS(LiteralArray, FixedArray)
+  DECL_ELEMENT_ACCESSORS(LiteralArray, DeoptimizationLiteralArray)
   DECL_ELEMENT_ACCESSORS(OsrBytecodeOffset, Smi)
   DECL_ELEMENT_ACCESSORS(OsrPcOffset, Smi)
   DECL_ELEMENT_ACCESSORS(OptimizationId, Smi)
@@ -1067,6 +1067,44 @@ class DeoptimizationData : public FixedArray {
   static int LengthFor(int entry_count) { return IndexForEntry(entry_count); }
 
   OBJECT_CONSTRUCTORS(DeoptimizationData, FixedArray);
+};
+
+// This class stores a list of objects to be used during deoptimization. Rules:
+// 1. There is a canonical empty DeoptimizationLiteralArray. Any instance with
+//    length zero must be that canonical empty array.
+// 2. Aside from the empty DeoptimizationLiteralArray, each
+//    DeoptimizationLiteralArray can be owned by only a single Code object.
+// 3. DeoptimizationLiteralArray instances are never in new space.
+// 4. If a DeoptimizationLiteralArray is owned by a Code, and if that Code is
+//    not currently running, then Code::IsWeakObject may be used to determine
+//    which literals to treat as weak references. To oversimplify IsWeakObject,
+//    things found in feedback vectors and which might retain large object
+//    graphs, such as JSObjects and Contexts, are generally weak.
+// 5. If any weak reference from a DeoptimizationLiteralArray is cleared, then
+//    the corresponding Code is marked for lazy deoptimization. This implies
+//    that any pointers to literals used by the lazy deopt at the function entry
+//    point must be strong.
+// 6. Once the 'code' field is set to a Code instance, none of the fields in
+//    this object will ever change again, except by the GC clearing them.
+class DeoptimizationLiteralArray
+    : public TorqueGeneratedDeoptimizationLiteralArray<
+          DeoptimizationLiteralArray, HeapObject> {
+ public:
+  // Accessors for the literals.
+  inline Object get(int i) const;
+  inline Object get(PtrComprCageBase cage_base, int i) const;
+  inline void set(int i, Object value,
+                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  static constexpr int OffsetOfElementAt(int index) {
+    STATIC_ASSERT(kLiteralsOffset == SizeFor(0));
+    return SizeFor(index);
+  }
+  inline ObjectSlot RawFieldOfElementAt(int index);
+
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(DeoptimizationLiteralArray)
 };
 
 }  // namespace internal

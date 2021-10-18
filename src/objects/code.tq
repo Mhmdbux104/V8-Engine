@@ -27,3 +27,18 @@ extern class BytecodeArray extends FixedArrayBase {
 }
 
 extern class CodeDataContainer extends HeapObject;
+
+@export
+@customCppClass
+class DeoptimizationLiteralArray extends HeapObject {
+  const length: Smi;
+
+  // Back-reference to the owning Code, so that we know which Code to deoptimize
+  // if any of the literals get garbage-collected. A DeoptimizationLiteralArray
+  // is created before the corresponding Code, so this value is undefined until
+  // the Code exists.
+  code: Code|Undefined;
+
+  // 'weak' means the generated BodyDescriptor uses IterateCustomWeakPointers.
+  weak literals[length]: Object;
+}
