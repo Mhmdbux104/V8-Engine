@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4fc500e892e9207bb2a89b2a083c47f926c51a5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cac955b_cf33c034",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-18T06:57:28Z",
+      "side": 1,
+      "message": "lgtm.\n\nShall we add Jaro back to COMMON_OWNERS as well?",
+      "revId": "4fc500e892e9207bb2a89b2a083c47f926c51a5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
