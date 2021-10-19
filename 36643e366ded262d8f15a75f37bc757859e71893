@@ -16,6 +16,24 @@
       "message": "suggestion: here and all others, \u0027inner_scope\u0027",
       "revId": "36643e366ded262d8f15a75f37bc757859e71893",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1887d9c2_e7355551",
+        "filename": "test/cctest/test-weakmaps.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-19T20:00:08Z",
+      "side": 1,
+      "message": "Changed, thanks!",
+      "parentUuid": "83baa4d9_039966cf",
+      "revId": "36643e366ded262d8f15a75f37bc757859e71893",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
