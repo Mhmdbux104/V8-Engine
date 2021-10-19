@@ -70,6 +70,24 @@
       "parentUuid": "fbec28e3_af48257c",
       "revId": "fab66a187bd9e40a4cbab792b1e8e73b4bf86a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69e4cc1_11719492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-19T15:21:13Z",
+      "side": 1,
+      "message": "To confirm my understanding: I upload each CL, with content as you suggested earlier (grouped by topic or kind of change, and be manageable for the reviewer), and only when all CLs have been uploaded, reviewed and approved, and that together they enable a successful build on z/OS, then all will be landed at that time. Correct? (The only other interpretation I can think of (wrt \u0027land fully working CLs\u0027) is to upload the entire port in a single CL.)",
+      "parentUuid": "675c0a93_5502147f",
+      "revId": "fab66a187bd9e40a4cbab792b1e8e73b4bf86a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
