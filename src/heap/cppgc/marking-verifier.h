@@ -9,6 +9,7 @@
 
 #include "src/base/optional.h"
 #include "src/heap/base/stack.h"
+#include "src/heap/cppgc/caged-heap.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
@@ -19,14 +20,25 @@ namespace internal {
 
 class VerificationState {
  public:
+  using FilterCallback = bool(HeapObjectHeader&);
+
+  VerificationState(const HeapBase&, Heap::Config::CollectionType);
+
   void VerifyMarked(const void*) const;
-  void SetCurrentParent(const HeapObjectHeader* header) { parent_ = header; }
+  bool TrySetCurrentParent(const HeapObjectHeader* header);
 
   // No parent means parent was on stack.
   bool IsParentOnStack() const { return !parent_; }
 
  private:
+  using FilterFunction =
+      bool (VerificationState::*)(const HeapObjectHeader&) const;
+
+  bool IsInYoungGeneration(const HeapObjectHeader&) const;
+
   const HeapObjectHeader* parent_ = nullptr;
+  const HeapBase& heap_;
+  v8::base::Optional<FilterFunction> filter_;
 };
 
 class V8_EXPORT_PRIVATE MarkingVerifierBase
@@ -44,8 +56,8 @@ class V8_EXPORT_PRIVATE MarkingVerifierBase
   void Run(Heap::Config::StackState, uintptr_t, v8::base::Optional<size_t>);
 
  protected:
-  MarkingVerifierBase(HeapBase&, VerificationState&,
-                      std::unique_ptr<cppgc::Visitor>);
+  MarkingVerifierBase(HeapBase&, Heap::Config::CollectionType,
+                      VerificationState&, std::unique_ptr<cppgc::Visitor>);
 
  private:
   void VisitInConstructionConservatively(HeapObjectHeader&,
@@ -62,11 +74,12 @@ class V8_EXPORT_PRIVATE MarkingVerifierBase
   std::unordered_set<const HeapObjectHeader*>* in_construction_objects_ =
       &in_construction_objects_heap_;
   size_t found_marked_bytes_ = 0;
+  Heap::Config::CollectionType collection_type_;
 };
 
 class V8_EXPORT_PRIVATE MarkingVerifier final : public MarkingVerifierBase {
  public:
-  explicit MarkingVerifier(HeapBase&);
+  MarkingVerifier(HeapBase&, Heap::Config::CollectionType);
   ~MarkingVerifier() final = default;
 
  private:

@@ -108,6 +108,14 @@ size_t HeapBase::ExecutePreFinalizers() {
   return prefinalizer_handler_->ExtractBytesAllocatedInPrefinalizers();
 }
 
+#if defined(CPPGC_YOUNG_GENERATION)
+void HeapBase::ResetRememberedSet() {
+  // Assumes that all spaces have their LABs reset.
+  caged_heap().local_data().age_table.Reset(&caged_heap().allocator());
+  remembered_slots().clear();
+}
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+
 void HeapBase::Terminate() {
   DCHECK(!IsMarking());
   CHECK(!in_disallow_gc_scope());
