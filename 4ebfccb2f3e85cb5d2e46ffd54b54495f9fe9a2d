@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9453e6fd_288adf4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-19T23:09:50Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to repro the flake locally. But the logs [1] show it\u0027s failing in assertOptimized when passed --stress-flush-bytecode, and --no-stress-flush-bytecode is how we\u0027ve fixed flakes like this in the past.\n\n[1] https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8832938409222821393/+/u/Check_-_d8__flakes_/call-with-arraylike-or-spread-3",
+      "revId": "4ebfccb2f3e85cb5d2e46ffd54b54495f9fe9a2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
