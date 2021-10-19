@@ -16,6 +16,23 @@
       "message": "Hey Kim,\n\nHere\u0027s a fix for the class name inference of subclasses.\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "6dfcff55e841239e32e5d1f48a6b01acdc313035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc4351e_7e1b3d5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-19T11:25:05Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6dfcff55e841239e32e5d1f48a6b01acdc313035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
