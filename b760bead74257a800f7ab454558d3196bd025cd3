@@ -16,6 +16,91 @@
       "message": "PTAL",
       "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254ce5ac_ff2e5a60",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-19T16:17:19Z",
+      "side": 1,
+      "message": "Presumably this is just true for the first one?",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33183a2b_9409eb50",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-19T16:17:19Z",
+      "side": 1,
+      "message": "I don\u0027t immediately see why this was moved out of IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs, since for both calls to IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs you now call AllocateScopeInfos pretty close by. I might be missing something though.",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc65c13d_dc7dd88a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-19T16:17:19Z",
+      "side": 1,
+      "message": "Are we certain that the source is either a streamed source or an external string and can\u0027t move?",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b867d2f0_210b5846",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-19T16:17:19Z",
+      "side": 1,
+      "message": "I guess we could technically lock the SFI at this point, e.g., by CAS the code field to something else than CompileLazy?",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e100d8d9_3c09855a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-19T16:17:19Z",
+      "side": 1,
+      "message": "Mh, is this good enough? I guess we could get the wrong feedback metadata on the other side?\n\nWouldn\u0027t it be better to set the feedback metadata first? Presumably there\u0027s either no feedback metadata or all feedback metadata otherwise looks the same?",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
