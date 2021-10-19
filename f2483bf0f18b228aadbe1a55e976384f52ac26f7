@@ -305,6 +305,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1301e4fc_fa42bf4c",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-19T13:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3121783_d7c7a7f1",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe3738e_bc8e9bbb",
@@ -372,6 +396,24 @@
       "side": 1,
       "message": "+1, I think so as well.",
       "parentUuid": "a5d33634_f11abf75",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe81b6f_ff903ab4",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-19T13:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c5593b1_cd03a0ac",
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -447,6 +489,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a8f530_8cdab938",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-19T13:56:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80919bf6_3c361135",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "201db50a_e8f869dc",
@@ -460,6 +526,24 @@
       "writtenOn": "2021-10-04T08:03:18Z",
       "side": 1,
       "message": "Please figure this out.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a90a0bb_8e66bba7",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-19T13:56:43Z",
+      "side": 1,
+      "message": "Did verify this. The handling should be fine here, since SignedBigInt64 to UnsignedBigInt64 conversion (and vice versa) is just a reinterpretation of the bitpattern. Removed the comment.",
+      "parentUuid": "201db50a_e8f869dc",
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
