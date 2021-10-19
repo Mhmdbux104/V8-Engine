@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b519f0_84e569a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-19T08:39:57Z",
+      "side": 1,
+      "message": "Semi-related question: I guess it\u0027s hard to make this safer by not providing auto-computed getters/setters at all for the interesting parts?",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d30d8556_3e1c1335",
@@ -14,6 +37,69 @@
       "writtenOn": "2021-10-19T06:51:33Z",
       "side": 1,
       "message": "Camillo, PTAL @ profiler",
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa68a50_a64c5956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-19T08:39:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82317d3a_cb702de7",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-19T08:39:57Z",
+      "side": 1,
+      "message": "I can see why this is here but it\u0027s actually not really related to write barriers :/\n\nMaybe we should create a heap/shallow-memory-chunk.h to move such helpers there. Doesn\u0027t need to be in this CL though.",
+      "range": {
+        "startLine": 210,
+        "startChar": 12,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184c2652_f226ab42",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-19T08:39:57Z",
+      "side": 1,
+      "message": "full?",
+      "range": {
+        "startLine": 748,
+        "startChar": 45,
+        "endLine": 748,
+        "endChar": 48
+      },
       "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
