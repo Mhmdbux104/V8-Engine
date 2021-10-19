@@ -2726,6 +2726,16 @@ bool Isolate::IsBuiltinTableHandleLocation(Address* handle_location) {
   return true;
 }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+bool Isolate::IsHashIncludedInStackTrace() {
+  Handle<JSObject> error = error_function();
+
+  Handle<String> key = factory()->stackTraceSourceHash_string();
+  Handle<Object> hash_setting = JSReceiver::GetDataProperty(error, key);
+  return hash_setting->IsBoolean() && hash_setting->IsTrue();
+}
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
+
 void Isolate::RegisterManagedPtrDestructor(ManagedPtrDestructor* destructor) {
   base::MutexGuard lock(&managed_ptr_destructors_mutex_);
   DCHECK_NULL(destructor->prev_);
