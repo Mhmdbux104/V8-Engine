@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e370e3ac_19aead85",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-19T09:27:12Z",
+      "side": 1,
+      "message": "It\u0027s doable and I think we should eventually switch at least some of the use cases to cage-friendly versions for performance reasons.\nAt the same time there might be use cases where passing around explicit cage base might be less efficient (for example, when we deal with objects in new space).\nI think if we manage to reach the point where we can have just\n  DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,\n                 !IsCodeObject(*this));\nin parameterless versions of map() and map_word() that should already be good enough.\n\nBTW, heads-up: be prepared for cagification of the GC code.",
+      "parentUuid": "92b519f0_84e569a1",
+      "range": {
+        "startLine": 10,
+        "startChar": 43,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d30d8556_3e1c1335",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59de6938_0358e878",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-19T09:27:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82317d3a_cb702de7",
+      "range": {
+        "startLine": 210,
+        "startChar": 12,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184c2652_f226ab42",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-10-19T08:39:57Z",
       "side": 1,
       "message": "full?",
+      "range": {
+        "startLine": 748,
+        "startChar": 45,
+        "endLine": 748,
+        "endChar": 48
+      },
+      "revId": "31152d0a85eff583b291ad8818fdce8c1eb56dc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5005f536_8c0b1c10",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-19T09:27:12Z",
+      "side": 1,
+      "message": "I replaced it with \"cage friendly\" term.",
+      "parentUuid": "184c2652_f226ab42",
       "range": {
         "startLine": 748,
         "startChar": 45,
