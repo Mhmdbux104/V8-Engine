@@ -50,6 +50,23 @@
       "message": "Hi ftang,\n\nHow do you think of this change? Any suggestions are welcome. Thank you!",
       "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d394a0_894be29e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-10-19T13:24:56Z",
+      "side": 1,
+      "message": "1. What is the behavior of other browser such as Mozilla and JSC? We should not introduce behavior different from them if possible. Doing so will introduce more problem of web compatability.\n2. According to step 4-c-ii-2 of https://tc39.es/ecma262/#sec-date in exactly the same manner as for the parse method (21.4.3.2). so please add test to ensure for those values the new Date(str) and Date.parse ( str ) return the same value.",
+      "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
