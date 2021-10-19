@@ -34,6 +34,24 @@
       "parentUuid": "a18bae2b_2ded647c",
       "revId": "820a8452c847d189af0398f6694d06e06b438ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a8a823_659322f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-19T21:42:59Z",
+      "side": 1,
+      "message": "Could you please double-check why didn\u0027t it work for you? I tried your CL on Windows 10 and VirtualQuery does work for me with the sandbox.\nIn component build mode the area around embedded builtins is quite fragmented and it\u0027s hard to find a free region which is big enough for code space.",
+      "parentUuid": "8cf65fb7_d7f1f76d",
+      "revId": "820a8452c847d189af0398f6694d06e06b438ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
