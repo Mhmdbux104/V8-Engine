@@ -1659,6 +1659,18 @@ Reduction JSTypedLowering::ReduceJSCallForwardVarargs(Node* node) {
 
   // Check if {target} is a JSFunction.
   if (target_type.Is(Type::Function())) {
+    {
+      // When the target is constant, check that it is not a class constructor.
+      // Class constructors are callable, but [[Call]] will raise an exception.
+      // See ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList ).
+      HeapObjectMatcher m(target);
+      if (m.HasResolvedValue() && m.Ref(broker()).IsJSFunction()) {
+        JSFunctionRef function = m.Ref(broker()).AsJSFunction();
+        if (IsClassConstructor(function.shared().kind())) {
+          return NoChange();
+        }
+      }
+    }
     // Compute flags for the call.
     CallDescriptor::Flags flags = CallDescriptor::kNeedsFrameState;
     // Patch {node} to an indirect call via CallFunctionForwardVarargs.
