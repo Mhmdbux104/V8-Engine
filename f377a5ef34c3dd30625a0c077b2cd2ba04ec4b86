@@ -67,6 +67,23 @@
       "message": "1. What is the behavior of other browser such as Mozilla and JSC? We should not introduce behavior different from them if possible. Doing so will introduce more problem of web compatability.\n2. According to step 4-c-ii-2 of https://tc39.es/ecma262/#sec-date in exactly the same manner as for the parse method (21.4.3.2). so please add test to ensure for those values the new Date(str) and Date.parse ( str ) return the same value.",
       "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df18efe_5d3fb29f",
+        "filename": "test/mjsunit/regress/regress-4640.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-10-19T13:28:54Z",
+      "side": 1,
+      "message": "These are not regression case bug 4640. Please add a new test file test/mjsunit/regress/regress-12256.js for these. Also, please add test of the same string for Date.parse() and make sure the return result is exactlay as new Date(string) for these cases . Please remove the comment of \"previously outputs\"",
+      "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
