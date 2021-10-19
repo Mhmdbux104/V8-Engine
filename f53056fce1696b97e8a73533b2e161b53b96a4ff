@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd00edb1_0f38a1d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-10-19T07:59:07Z",
+      "side": 1,
+      "message": "PTAL, I only copied the cases from ClassFields.json into JSTests3.json, not sure if we also need to remove the ones in ClassFields.json (I am guessing we still need them so that we know it\u0027s working when they start to show up in the report?)",
+      "revId": "f53056fce1696b97e8a73533b2e161b53b96a4ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
