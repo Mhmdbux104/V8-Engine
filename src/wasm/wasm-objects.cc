@@ -1877,6 +1877,14 @@ Handle<WasmContinuationObject> WasmContinuationObject::New(
   return New(isolate, std::move(stack), parent);
 }
 
+// static
+Handle<WasmSuspenderObject> WasmSuspenderObject::New(Isolate* isolate) {
+  Handle<JSFunction> suspender_cons(
+      isolate->native_context()->wasm_suspender_constructor(), isolate);
+  return Handle<WasmSuspenderObject>::cast(
+      isolate->factory()->NewJSObject(suspender_cons, AllocationType::kOld));
+}
+
 #ifdef DEBUG
 
 namespace {
