@@ -282,7 +282,6 @@ TYPED_ARRAYS(TYPED_ARRAY_IS_TYPE_FUNCTION_DECL)
   V(_, FunctionTemplateInfoMap, function_template_info_map,                    \
     FunctionTemplateInfo)                                                      \
   V(_, MegaDomHandlerMap, mega_dom_handler_map, MegaDomHandler)                \
-  V(_, MetaMap, meta_map, Map)                                                 \
   V(_, PreparseDataMap, preparse_data_map, PreparseData)                       \
   V(_, PropertyArrayMap, property_array_map, PropertyArray)                    \
   V(_, PrototypeInfoMap, prototype_info_map, PrototypeInfo)                    \
@@ -300,10 +299,20 @@ TYPED_ARRAYS(TYPED_ARRAY_IS_TYPE_FUNCTION_DECL)
 
 // This list must contain only maps that are shared by all objects of their
 // instance type.
-#define UNIQUE_INSTANCE_TYPE_MAP_LIST_GENERATOR(V, _)           \
-  UNIQUE_LEAF_INSTANCE_TYPE_MAP_LIST_GENERATOR(V, _)            \
-  V(_, HeapNumberMap, heap_number_map, HeapNumber)              \
-  V(_, WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArray) \
+#define UNIQUE_INSTANCE_TYPE_MAP_LIST_GENERATOR(V, _)                          \
+  UNIQUE_LEAF_INSTANCE_TYPE_MAP_LIST_GENERATOR(V, _)                           \
+  /* The MetaMap case does belong to the above                           */    \
+  /* UNIQUE_LEAF_INSTANCE_TYPE_MAP_LIST_GENERATOR list but in order to   */    \
+  /* simplify implementation of Map::cast() when V8_EXTERNAL_CODE_SPACE  */    \
+  /* is enabled we "route" HeapObject::IsMap() to instance type check.   */    \
+  /* The reason is that it must work when the meta_map root entry is not */    \
+  /* deserialized and thus comparing heap object's map against will not  */    \
+  /* work. */                                                                  \
+  /* TODO(v8:7786): Once we have constexpr values of the immortal immovable */ \
+  /* objects, the MetaMap entry can be moved back to the above list.        */ \
+  V(_, MetaMap, meta_map, Map)                                                 \
+  V(_, HeapNumberMap, heap_number_map, HeapNumber)                             \
+  V(_, WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArray)                \
   TORQUE_DEFINED_MAP_CSA_LIST_GENERATOR(V, _)
 
 }  // namespace internal
