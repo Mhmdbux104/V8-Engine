@@ -574,6 +574,44 @@ void RegExpMacroAssemblerARM64::CheckCharacterNotInRange(
   CompareAndBranchOrBacktrack(w10, to - from, hi, on_not_in_range);
 }
 
+void RegExpMacroAssemblerX64::CallIsCharacterInRangeArray(
+    const ZoneList<CharacterRange>* ranges) {
+  PushCallerSavedRegisters();
+
+  static const int kNumArguments = 3;
+  __ PrepareCallCFunction(kNumArguments);
+
+  __ Move(arg_reg_1, RegExpMacroAssemblerX64::current_character());
+  __ Move(arg_reg_2, GetOrAddRangeArray(ranges));
+  __ LoadAddress(arg_reg_3, ExternalReference::isolate_address(isolate()));
+
+  {
+    // We have a frame (set up in GetCode), but the assembler doesn't know.
+    FrameScope scope(&masm_, StackFrame::MANUAL);
+    __ CallCFunction(ExternalReference::re_is_character_in_range_array(),
+                     kNumArguments);
+  }
+
+  PopCallerSavedRegisters();
+  __ Move(code_object_pointer(), masm_.CodeObject());
+}
+
+bool RegExpMacroAssemblerX64::CheckCharacterInRangeArray(
+    const ZoneList<CharacterRange>* ranges, Label* on_in_range) {
+  CallIsCharacterInRangeArray(ranges);
+  __ testb(rax, rax);
+  BranchOrBacktrack(not_zero, on_in_range);
+  return true;
+}
+
+bool RegExpMacroAssemblerX64::CheckCharacterNotInRangeArray(
+    const ZoneList<CharacterRange>* ranges, Label* on_not_in_range) {
+  CallIsCharacterInRangeArray(ranges);
+  __ testb(rax, rax);
+  BranchOrBacktrack(zero, on_not_in_range);
+  return true;
+}
+
 void RegExpMacroAssemblerARM64::CheckBitInTable(
     Handle<ByteArray> table,
     Label* on_bit_set) {
