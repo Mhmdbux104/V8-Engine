@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4be85eb_7d5b5edf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "You could pass the instance to the runtime function here, instead of the active_continuation. the continuation can then be loaded from the instance. You could even already store the target_continuation in the instance, and get rid of the write barrier below (if I understand the write barrier code correctly). By passing the instance instead of the active_continuation we could avoid the load of active_continuation above.\n\nI wonder if we could even save the state of the active_continuation already before the runtime call. Then it would not be a problem if we already store the target_continuation in the instance in the runtime function.",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043455ff_da12d431",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "Is it intentional that you use the kStackLimitAddressOffset here and not kRealStackLimitAddressOffset? In wonder what would happen if an interrupt gets registered concurrently. Would we miss the interrupt? Could it be necessary to check for interrupts whenever we switch the stack?",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f0fa75_dbc83922",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3768,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "Don\u0027t you have to initialize the slot_address?",
+      "range": {
+        "startLine": 3768,
+        "startChar": 11,
+        "endLine": 3768,
+        "endChar": 24
+      },
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b92d6c_f880557b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3769,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "Why is this the same? Why don\u0027t you just use \"function_data\" instead of \"object\"?",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6fbc36b_82c81c76",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure if you switch names here. What you load here was called the target_continuation above, or not? And parent below was called active_continuation before, not?",
+      "range": {
+        "startLine": 3812,
+        "startChar": 6,
+        "endLine": 3812,
+        "endChar": 25
+      },
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678201ff_90744412",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3831,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "I think in the write barrier code you should not use \"object\" and \"slot_address\". I think it would be better to just initialize the these registers to the right values.",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

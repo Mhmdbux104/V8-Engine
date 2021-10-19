@@ -102,6 +102,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c25a472_3019793e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "What I meant was not that you use kJSFunctionRegister here. I meant that you write something like\nRegister closure \u003d kJSFunctionRegister;",
+      "parentUuid": "eb2aa18f_f120bc1b",
+      "range": {
+        "startLine": 3660,
+        "startChar": 21,
+        "endLine": 3660,
+        "endChar": 24
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de938eaa_e9219923",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 1
@@ -395,6 +419,30 @@
       "side": 1,
       "message": "Yes, I can add something like:\n  Register scratch \u003d r8;\n  \nif you think it increases readability, I didn\u0027t want to be unnecessarily verbose.",
       "parentUuid": "7df66265_f999be0a",
+      "range": {
+        "startLine": 3728,
+        "startChar": 33,
+        "endLine": 3728,
+        "endChar": 35
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07599af_2c687696",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3728,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "It\u0027s okay, as you like.",
+      "parentUuid": "64b78a30_27159578",
       "range": {
         "startLine": 3728,
         "startChar": 33,
@@ -706,6 +754,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "deb70622_5baf8b65",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "I think this is not done yet. I still see the \"return undefined\".",
+      "parentUuid": "f9f9916e_3d225206",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3ab6425_8829a704",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 1
@@ -893,6 +959,30 @@
       "side": 1,
       "message": "Sorry for the confusion, there should be a 1:1 relationship between continuations and stacks, so memory management is straightforward. This is an exception for the libc stack view.\nBut you are right that currently this is not the case, and this is what I meant with the TODO above. I rephrased it to try to be more precise.",
       "parentUuid": "fad05f12_fae4fb5e",
+      "range": {
+        "startLine": 1324,
+        "startChar": 40,
+        "endLine": 1324,
+        "endChar": 51
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d84c54ff_cac5f2ae",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T13:43:44Z",
+      "side": 1,
+      "message": "Can you take care of this issue soonish? I think this is a big issue, so we should take care of it quickly.",
+      "parentUuid": "61624bf9_9ea192d0",
       "range": {
         "startLine": 1324,
         "startChar": 40,
