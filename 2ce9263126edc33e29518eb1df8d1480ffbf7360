@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76d8ea42_d10b1423",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T14:11:59Z",
+      "side": 0,
+      "message": "I guess this line was deleted by accident.",
+      "revId": "2ce9263126edc33e29518eb1df8d1480ffbf7360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

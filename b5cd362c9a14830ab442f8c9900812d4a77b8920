@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f80918f_717152a3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T14:11:59Z",
+      "side": 1,
+      "message": "You may want to set the correct prototype here, see WebAssemblyTable https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-js.cc;l\u003d1185;drc\u003dc5312996f5b93f00503d5353d2f8834a3c7de366.",
+      "revId": "b5cd362c9a14830ab442f8c9900812d4a77b8920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff88d845_d7fa6376",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T14:11:59Z",
+      "side": 1,
+      "message": "Don\u0027t you get a verification error here when you don\u0027t initialize all fields?",
+      "revId": "b5cd362c9a14830ab442f8c9900812d4a77b8920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a30c682_c94c5573",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-19T14:11:59Z",
+      "side": 1,
+      "message": "Can you add a comment on why we allocate this object in old space directly?",
+      "range": {
+        "startLine": 1885,
+        "startChar": 54,
+        "endLine": 1885,
+        "endChar": 74
+      },
+      "revId": "b5cd362c9a14830ab442f8c9900812d4a77b8920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
