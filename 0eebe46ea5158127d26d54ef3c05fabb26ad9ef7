@@ -33,6 +33,23 @@
       "message": "Dominik, PTAL as heap owner.",
       "revId": "0eebe46ea5158127d26d54ef3c05fabb26ad9ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c89437_d2f881d5",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-19T18:21:51Z",
+      "side": 1,
+      "message": "Could these if and the next be merged? CodeKindIsOptimizedJSFunction seems to be true both for Turbofan and Turboprops.",
+      "revId": "0eebe46ea5158127d26d54ef3c05fabb26ad9ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
