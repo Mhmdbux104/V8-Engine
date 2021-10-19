@@ -150,6 +150,24 @@
       "parentUuid": "a0729477_03db3a85",
       "revId": "d536020acea62de837053d090180e02018c5e71b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1956f6cd_242d6f65",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-19T05:22:48Z",
+      "side": 1,
+      "message": "\u003e In a debug build, the memory at this point is the zap value BEADBEEF.\n\nAck, thanks.\n\nRe Foo::New vs Factory::NewFoo, I don\u0027t think we have an established pattern. I made the suggestion because defining get/set methods already require a C++ class definition, and having custom ctor logic (memset) close to other class method (rather than in Factory) is the way I\u0027d personally go.\n\nSo.. judgement call. +1 for either way, with a slight non-blocking pref for Foo::New.",
+      "parentUuid": "4b4e4124_9cee83ae",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
