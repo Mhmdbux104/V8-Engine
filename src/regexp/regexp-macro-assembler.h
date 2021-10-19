@@ -95,6 +95,11 @@ class RegExpMacroAssembler {
   virtual void CheckCharacterNotInRange(base::uc16 from,
                                         base::uc16 to,  // Both inclusive.
                                         Label* on_not_in_range) = 0;
+  // Returns true if the check was emitted, false otherwise.
+  virtual bool CheckCharacterInRangeArray(
+      const ZoneList<CharacterRange>* ranges, Label* on_in_range) = 0;
+  virtual bool CheckCharacterNotInRangeArray(
+      const ZoneList<CharacterRange>* ranges, Label* on_not_in_range) = 0;
 
   // The current character (modulus the kTableSize) is looked up in the byte
   // array, and if the found byte is non-zero, we jump to the on_bit_set label.
@@ -196,6 +201,12 @@ class RegExpMacroAssembler {
                                            size_t byte_length,
                                            Isolate* isolate);
 
+  // See the comment on CheckCharacterInRangeArray above for the format of
+  // `ranges`.
+  //
+  // Called from generated code.
+  static bool IsCharacterInRangeArray(uint32_t current_char,
+                                      Address raw_byte_array, Isolate* isolate);
 
   // Controls the generation of large inlined constants in the code.
   void set_slow_safe(bool ssc) { slow_safe_compiler_ = ssc; }
