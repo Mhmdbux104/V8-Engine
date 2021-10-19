@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/marking-verifier.h"
 
+#include "include/cppgc/internal/caged-heap-local-data.h"
 #include "src/base/logging.h"
 #include "src/heap/cppgc/gc-info-table.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -14,12 +15,60 @@
 namespace cppgc {
 namespace internal {
 
+VerificationState::VerificationState(
+    const HeapBase& heap, Heap::Config::CollectionType collection_type)
+    : heap_(heap) {
+#if defined(CPPGC_YOUNG_GENERATION)
+  if (collection_type == Heap::Config::CollectionType::kMinor) {
+    filter_.emplace(&VerificationState::IsInYoungGeneration);
+  }
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+}
+
+#if defined(CPPGC_YOUNG_GENERATION)
+bool VerificationState::IsInYoungGeneration(
+    const HeapObjectHeader& header) const {
+  const uintptr_t offset =
+      heap_.caged_heap().OffsetFromAddress(header.ObjectStart());
+  return heap_.caged_heap().local_data().age_table[offset] ==
+         AgeTable::Age::kYoung;
+}
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+
+bool VerificationState::TrySetCurrentParent(const HeapObjectHeader* header) {
+  if (header && filter_ && !((this->*filter_.value())(*header))) return false;
+
+  parent_ = header;
+  return true;
+}
+
+void VerificationState::VerifyMarked(const void* base_object_payload) const {
+  const HeapObjectHeader& child_header =
+      HeapObjectHeader::FromObject(base_object_payload);
+
+  if (filter_ && !((this->*filter_.value())(child_header))) return;
+
+  if (!child_header.IsMarked()) {
+    FATAL(
+        "MarkingVerifier: Encountered unmarked object.\n"
+        "#\n"
+        "# Hint:\n"
+        "#   %s (%p)\n"
+        "#     \\-> %s (%p)",
+        parent_ ? parent_->GetName().value : "Stack",
+        parent_ ? parent_->ObjectStart() : nullptr,
+        child_header.GetName().value, child_header.ObjectStart());
+  }
+}
+
 MarkingVerifierBase::MarkingVerifierBase(
-    HeapBase& heap, VerificationState& verification_state,
+    HeapBase& heap, Heap::Config::CollectionType collection_type,
+    VerificationState& verification_state,
     std::unique_ptr<cppgc::Visitor> visitor)
     : ConservativeTracingVisitor(heap, *heap.page_backend(), *visitor.get()),
       verification_state_(verification_state),
-      visitor_(std::move(visitor)) {}
+      visitor_(std::move(visitor)),
+      collection_type_(collection_type) {}
 
 void MarkingVerifierBase::Run(
     Heap::Config::StackState stack_state, uintptr_t stack_end,
@@ -40,23 +89,6 @@ void MarkingVerifierBase::Run(
   }
   if (expected_marked_bytes) {
     CHECK_EQ(expected_marked_bytes.value(), found_marked_bytes_);
-  }
-}
-
-void VerificationState::VerifyMarked(const void* base_object_payload) const {
-  const HeapObjectHeader& child_header =
-      HeapObjectHeader::FromObject(base_object_payload);
-
-  if (!child_header.IsMarked()) {
-    FATAL(
-        "MarkingVerifier: Encountered unmarked object.\n"
-        "#\n"
-        "# Hint:\n"
-        "#   %s (%p)\n"
-        "#     \\-> %s (%p)",
-        parent_ ? parent_->GetName().value : "Stack",
-        parent_ ? parent_->ObjectStart() : nullptr,
-        child_header.GetName().value, child_header.ObjectStart());
   }
 }
 
@@ -93,7 +125,9 @@ bool MarkingVerifierBase::VisitHeapObjectHeader(HeapObjectHeader& header) {
 
   DCHECK(!header.IsFree());
 
-  verification_state_.SetCurrentParent(&header);
+  if (!verification_state_.TrySetCurrentParent(&header)) {
+    return true;
+  }
 
   if (!header.IsInConstruction()) {
     header.Trace(visitor_.get());
@@ -104,7 +138,7 @@ bool MarkingVerifierBase::VisitHeapObjectHeader(HeapObjectHeader& header) {
 
   found_marked_bytes_ += ObjectView(header).Size() + sizeof(HeapObjectHeader);
 
-  verification_state_.SetCurrentParent(nullptr);
+  CHECK(verification_state_.TrySetCurrentParent(nullptr));
 
   return true;
 }
@@ -146,9 +180,11 @@ class VerificationVisitor final : public cppgc::Visitor {
 
 }  // namespace
 
-MarkingVerifier::MarkingVerifier(HeapBase& heap_base)
-    : MarkingVerifierBase(heap_base, state_,
-                          std::make_unique<VerificationVisitor>(state_)) {}
+MarkingVerifier::MarkingVerifier(HeapBase& heap_base,
+                                 Heap::Config::CollectionType collection_type)
+    : MarkingVerifierBase(heap_base, collection_type, state_,
+                          std::make_unique<VerificationVisitor>(state_)),
+      state_(heap_base, collection_type) {}
 
 }  // namespace internal
 }  // namespace cppgc
