@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "857dd3b3_5300f844",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-19T12:34:26Z",
+      "side": 1,
+      "message": "Jakob: PTAL.\nNico: Please approve pipeline.cc.",
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
