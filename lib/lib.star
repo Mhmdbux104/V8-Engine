@@ -414,12 +414,21 @@ def in_branch_console(console_name, *builder_sets):
     def in_category(category_name, *builder_sets):
         for builder_set in builder_sets:
             for builder in builder_set:
-                branch_name = builder.split("/")[0]
-                luci.console_view_entry(
-                    console_view = branch_by_name(branch_name).console_id_by_name(console_name),
-                    builder = builder,
-                    category = category_name,
-                )
+                if type(builder) == 'list':
+                    for sub_builder in builder:
+                        branch_name = sub_builder.split("/")[0]
+                        luci.console_view_entry(
+                            console_view = branch_by_name(branch_name).console_id_by_name(console_name),
+                            builder = sub_builder,
+                            category = category_name,
+                        )
+                else:
+                    branch_name = builder.split("/")[0]
+                    luci.console_view_entry(
+                        console_view = branch_by_name(branch_name).console_id_by_name(console_name),
+                        builder = builder,
+                        category = category_name,
+                    )
 
     return in_category
 
@@ -446,6 +455,40 @@ def in_console(console_id, *builders):
                 )
 
     return in_category
+
+def pairify(func, **kwargs):
+    if kwargs['name'].startswith('V8 '):
+        to_notify = kwargs.pop("to_notify", None)
+        if to_notify:
+            v8_notifier(
+                name = "notification for %s" % kwargs['name'],
+                notify_emails = to_notify,
+                notified_by = [kwargs['name'] + ' - builder', kwargs['name']],
+            )
+
+        builder_kwargs = dict(kwargs)
+        builder_kwargs['name'] += ' - builder'
+
+        tester_kwargs = {
+            'name': kwargs['name'],
+            'parent_builder': kwargs['name'] + " - builder",
+        }
+
+        tester_included_args = [
+            'bucket',
+            'properties',
+            'experiments',
+            'close_tree'
+        ]
+
+        for key in kwargs:
+            if key in tester_included_args:
+                tester_kwargs[key] = kwargs[key]
+
+        return [
+            func(**builder_kwargs),
+            func(**tester_kwargs)
+        ]
 
 FAILED_STEPS_EXCLUDE = [
     "bot_update",
