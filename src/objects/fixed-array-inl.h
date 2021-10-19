@@ -609,6 +609,16 @@ void ByteArray::set_uint32_relaxed(int index, uint32_t value) {
   RELAXED_WRITE_UINT32_FIELD(*this, kHeaderSize + index * kUInt32Size, value);
 }
 
+uint16_t ByteArray::get_uint16(int index) const {
+  DCHECK(index >= 0 && index < this->length() / kUInt16Size);
+  return ReadField<uint16_t>(kHeaderSize + index * kUInt16Size);
+}
+
+void ByteArray::set_uint16(int index, uint16_t value) {
+  DCHECK(index >= 0 && index < this->length() / kUInt16Size);
+  WriteField<uint16_t>(kHeaderSize + index * kUInt16Size, value);
+}
+
 void ByteArray::clear_padding() {
   int data_size = length() + kHeaderSize;
   memset(reinterpret_cast<void*>(address() + data_size), 0, Size() - data_size);
