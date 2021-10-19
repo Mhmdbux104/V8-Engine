@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ec5cdf_0fd9e666",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-19T20:10:28Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de2d31a_a50bb5f6",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-10-19T14:16:47Z",
       "side": 1,
       "message": "Is my understanding correct: We skip this optimization unless there is only a single use of the AllocateRaw value which is a StoreToObject?",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c1f208_932d65ce",
+        "filename": "src/compiler/wasm-escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-19T20:10:28Z",
+      "side": 1,
+      "message": "IIUC, Edge::index() gives the *input index* of the use, so: we skip the optimization unless the AllocateRaw is only used by (any number of) StoreToObject nodes, and only as the receiving object of these stores.",
+      "parentUuid": "7de2d31a_a50bb5f6",
       "range": {
         "startLine": 30,
         "startChar": 6,
