@@ -88,6 +88,24 @@
       "parentUuid": "675c0a93_5502147f",
       "revId": "fab66a187bd9e40a4cbab792b1e8e73b4bf86a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7592f38_e8b7818a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523802
+      },
+      "writtenOn": "2021-10-19T16:49:18Z",
+      "side": 1,
+      "message": "What I\u0027ve been trying to do so far, is to upload each CL with content that doesn\u0027t break other platforms when it lands (as this CL). I initially made a mistake when I uploaded BUILD.gn before its 2 platform-zos.* deps; now I\u0027ve aboandoned that CL as mentioned earlier. The reason for this approach is to avoid having to keep applying all our port after every pull, sometimes manually.",
+      "parentUuid": "c69e4cc1_11719492",
+      "revId": "fab66a187bd9e40a4cbab792b1e8e73b4bf86a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
