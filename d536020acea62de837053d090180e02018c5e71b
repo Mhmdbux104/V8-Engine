@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83991567_5c9e2c37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-19T08:08:33Z",
+      "side": 1,
+      "message": "(I am also waiting for the discussion around weakness in the doc to resolve.)",
+      "parentUuid": "b0d04a77_e5b94073",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83120abb_03a6c55d",
