@@ -168,6 +168,30 @@
       },
       "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eebed63e_0216fd8e",
+        "filename": "src/compiler/wasm-escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-20T10:50:58Z",
+      "side": 1,
+      "message": "Oh, that is a good point, but it might actually be the case that the iterator may be invalidated (or at least miss an element) even if you increment it before. Depends on the container and the implementation of ReplaceWithValue. Can you please take another look at that and verify? Thanks",
+      "parentUuid": "e5f6d3a5_76454d02",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
