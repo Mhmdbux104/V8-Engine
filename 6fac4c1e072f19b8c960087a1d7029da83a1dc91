@@ -50,6 +50,24 @@
       "message": "nit: inline this into the only use",
       "revId": "6fac4c1e072f19b8c960087a1d7029da83a1dc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeeecc71_71a93e5a",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T14:58:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7a0436f_2e9fffcf",
+      "revId": "6fac4c1e072f19b8c960087a1d7029da83a1dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
