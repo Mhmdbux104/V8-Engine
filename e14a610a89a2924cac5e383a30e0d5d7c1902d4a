@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d713ea42_55d0432c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-20T11:46:26Z",
+      "side": 1,
+      "message": "PTAL! last_index_ should be the size of the array. I was not using the function Enqueue before, so the bug creeped in when I added it. 😞",
+      "revId": "e14a610a89a2924cac5e383a30e0d5d7c1902d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
