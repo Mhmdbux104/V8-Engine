@@ -192,6 +192,30 @@
       },
       "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "427b250b_82f34409",
+        "filename": "src/compiler/wasm-escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-20T12:12:43Z",
+      "side": 1,
+      "message": "I decided to precompute the set of edges, just to be sure.",
+      "parentUuid": "eebed63e_0216fd8e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
