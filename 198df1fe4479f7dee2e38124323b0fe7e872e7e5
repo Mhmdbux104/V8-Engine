@@ -50,6 +50,24 @@
       "message": "IIRC some tests in test/built-ins/RegExp/named-groups/* and test/language/literals/regexp/named-groups/* were changed when the spec change landed, so we might want to double-check test262.status and update it accordingly.",
       "revId": "198df1fe4479f7dee2e38124323b0fe7e872e7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96ee366_4cfa3914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-10-20T13:34:42Z",
+      "side": 1,
+      "message": "\u003e Back to WIP until I have a chance to look at failures.\n\nI think the failure might be because you fixed this: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/test262/test262.status;l\u003d76-77;drc\u003ddbf3ab5f20df9db04fbf8e2c847cae764b12aaa4",
+      "parentUuid": "125d15a0_dbaec614",
+      "revId": "198df1fe4479f7dee2e38124323b0fe7e872e7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
