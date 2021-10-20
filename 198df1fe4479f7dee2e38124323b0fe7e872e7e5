@@ -33,6 +33,23 @@
       "message": "Back to WIP until I have a chance to look at failures.",
       "revId": "198df1fe4479f7dee2e38124323b0fe7e872e7e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb8beb3_d4f5b952",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-10-20T13:33:53Z",
+      "side": 1,
+      "message": "IIRC some tests in test/built-ins/RegExp/named-groups/* and test/language/literals/regexp/named-groups/* were changed when the spec change landed, so we might want to double-check test262.status and update it accordingly.",
+      "revId": "198df1fe4479f7dee2e38124323b0fe7e872e7e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
