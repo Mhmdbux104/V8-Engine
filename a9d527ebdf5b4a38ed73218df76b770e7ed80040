@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae7c4fe_f1a54534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-20T21:04:32Z",
+      "side": 1,
+      "message": "I have excluded the mentioned builders from the new naming convention as a workaround.",
+      "parentUuid": "6cab3159_7135eb17",
+      "revId": "a9d527ebdf5b4a38ed73218df76b770e7ed80040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd520aaf_941484b9",
