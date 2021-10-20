@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2b1529_55336c27",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Why is this needed? The same happens for CODE_TYPE below.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764b90bb_96e37b30",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Why are they never compressed? Please add that to the comment.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e881b6f5_98642c57",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Yes please - let\u0027s do this soon. It\u0027ll simplify a lot if Code objects are only ever referenced by CDCs.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20fccfaa_8500937c",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Can this go wrong if the upper 32 bits of a full pointer are 0? Happens only 1/2^32 times but still.",
+      "range": {
+        "startLine": 1120,
+        "startChar": 35,
+        "endLine": 1120,
+        "endChar": 54
+      },
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e903f69_fdffd18d",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Please add a comment why this differs from cage_base.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46c5480_f8ed9363",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "It\u0027s not in IsolateData because we don\u0027t need to access from generated code?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b26b8c_adf73439",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "counterpart",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff3e56f_33b76218",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "What are the invariants for this method? cage_base must always equal the \u0027normal\u0027 cage_base and not code_cage_base?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edfc389_62ab3dc6",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Remind me, why is this needed?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fd53d3_5b82ddf3",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Please extend this comment a bit - I think I get the point but still some confusion.\n\n\u003e we \"route\" HeapObject::IsMap() to instance type check\n\n\"route\" how? If that\u0027s the effect of one of the macro lists, a comment there would be good.\n\n\u003e comparing heap object\u0027s map against \n\nagainst what?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9cce8e8_36864fc9",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Same q here as in objects-printer.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23168ef_d9d8971f",
+        "filename": "test/cctest/test-ptr-compr-cage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T07:18:45Z",
+      "side": 1,
+      "message": "Just i_isolate-\u003eGetPtrComprCodeCageForTesting? It checks for ext code space internally.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
