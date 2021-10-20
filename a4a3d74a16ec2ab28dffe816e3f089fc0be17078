@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bb8bb9_c29b66bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-20T07:44:49Z",
+      "side": 1,
+      "message": "And also, there are still some more differences between other browsers and v8. For example,\n\n  new Date(\u002720\u0027)\n\nis interpreted as year \u00270020 AD\u0027 in JSC, but v8 thinks it is invalid. (I prefer the JSC result, personally). Please also see https://bugs.chromium.org/p/v8/issues/detail?id\u003d12146",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
