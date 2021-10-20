@@ -414,12 +414,21 @@ def in_branch_console(console_name, *builder_sets):
     def in_category(category_name, *builder_sets):
         for builder_set in builder_sets:
             for builder in builder_set:
-                branch_name = builder.split("/")[0]
-                luci.console_view_entry(
-                    console_view = branch_by_name(branch_name).console_id_by_name(console_name),
-                    builder = builder,
-                    category = category_name,
-                )
+                if type(builder) == 'list':
+                    for sub_builder in builder:
+                        branch_name = sub_builder.split("/")[0]
+                        luci.console_view_entry(
+                            console_view = branch_by_name(branch_name).console_id_by_name(console_name),
+                            builder = sub_builder,
+                            category = category_name,
+                        )
+                else:
+                    branch_name = builder.split("/")[0]
+                    luci.console_view_entry(
+                        console_view = branch_by_name(branch_name).console_id_by_name(console_name),
+                        builder = builder,
+                        category = category_name,
+                    )
 
     return in_category
 
@@ -446,6 +455,122 @@ def in_console(console_id, *builders):
                 )
 
     return in_category
+
+def ci_pair_factory(func):
+    def pair_func(**kwargs):
+        naming_convention_excluded = [
+            'V8 Linux64 - arm64 - sim - heap sandbox - debug',
+            'V8 Linux64 - cppgc-non-default - debug',
+            'V8 Linux64 - dict tracking - debug',
+            'V8 Linux64 - external code space - debug',
+            'V8 Linux64 - heap sandbox - debug'
+        ]
+        builder_name = kwargs['name']
+        if builder_name.endswith(' debug') and builder_name not in naming_convention_excluded:
+            builder_name += ' builder'
+        else:
+            builder_name += ' - builder'
+        
+        to_notify = kwargs.pop("to_notify", None)
+        if to_notify:
+            v8_notifier(
+                name = "notification for %s" % kwargs['name'],
+                notify_emails = to_notify,
+                notified_by = [builder_name, kwargs['name']],
+            )
+
+        builder_kwargs = dict(kwargs)
+        builder_kwargs['name'] = builder_name
+
+        tester_kwargs = {
+            'name': kwargs['name'],
+            'parent_builder': builder_name,
+        }
+
+        tester_included_args = [
+            'bucket',
+            'properties',
+            'experiments',
+            'close_tree'
+        ]
+
+        for key in kwargs:
+            if key in tester_included_args:
+                tester_kwargs[key] = kwargs[key]
+
+        return [
+            func(**builder_kwargs),
+            func(**tester_kwargs)
+        ]
+
+    return pair_func
+
+def cq_pair_factory(func):
+    def pair_func(**kwargs):
+        name = kwargs.pop("name", None)
+        cq_properties = kwargs.pop("cq_properties", None)
+        cq_branch_properties = kwargs.pop("cq_branch_properties", None)
+        triggered_timeout = kwargs.pop("triggered_timeout", None)
+
+        # All unspecified branch trybots are per default optional.
+        if (cq_properties != CQ.NONE and cq_branch_properties == CQ.NONE):
+            cq_branch_properties = CQ.OPTIONAL
+
+        # Copy properties as they are modified below.
+        cq_tg = dict(cq_properties)
+        cq_td = dict(cq_properties)
+        cq_exp = dict(cq_properties)
+        cq_branch_tg = dict(cq_branch_properties)
+        cq_branch_td = dict(cq_branch_properties)
+        cq_branch_exp = dict(cq_branch_properties)
+
+        # Triggered builders don't support experiments. Therefore we create
+        # a separate experimental builder below. The trigger pair will remain
+        # as opt-in trybots.
+        for prop in (cq_tg, cq_td, cq_branch_tg, cq_branch_td):
+            if "experiment_percentage" in prop:
+                prop.pop("experiment_percentage")
+                prop["includable_only"] = "true"
+
+        trigger_kwargs = {
+            'defaults': defaults_try,
+            'name': name + "_ng",
+            'bucket': "try",
+            'in_list': "tryserver",
+            'cq_properties': cq_tg,
+            'cq_branch_properties': cq_branch_tg,
+        }
+        trigger_kwargs.update(kwargs)
+        trigger_kwargs.setdefault("properties", {})["triggers"] = [
+            "%s_ng_triggered" % name,
+        ]
+
+        triggered_kwargs = {
+            'defaults': defaults_triggered,
+            'name': name + "_ng_triggered",
+            'bucket': "try.triggered",
+            'execution_timeout': triggered_timeout,
+            'in_list': "tryserver",
+            'cq_properties': cq_td,
+            'cq_branch_properties': cq_branch_td,
+        }
+
+        experimental_kwargs = {
+            'name': name + "_exp",
+            'bucket': "try",
+            'cq_properties': cq_exp,
+            'cq_branch_properties': cq_branch_exp,
+            'in_list': "tryserver",
+        }
+        trigger_kwargs.update(kwargs)
+
+        func(**trigger_kwargs)
+        func(**triggered_kwargs)
+
+        if "experiment_percentage" in cq_properties:
+            func(defaults_try, **experimental_kwargs)
+
+    return pair_func
 
 FAILED_STEPS_EXCLUDE = [
     "bot_update",
