@@ -8,6 +8,7 @@
 #include <atomic>
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
@@ -34,6 +35,8 @@ class LocalHandles;
 //            some time or for blocking operations like locking a mutex.
 class V8_EXPORT_PRIVATE LocalHeap {
  public:
+  enum class AllowLocalCollection { kYes, kNo };
+
   using GCEpilogueCallback = void(void* data);
 
   explicit LocalHeap(
@@ -254,26 +257,28 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park() {
+  void Park(AllowLocalCollection allow_local) {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState expected = ThreadState::Running();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
-      ParkSlowPath();
+      ParkSlowPath(allow_local);
     }
   }
 
-  void Unpark() {
+  void Unpark(AllowLocalCollection allow_local) {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState expected = ThreadState::Parked();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Running())) {
-      UnparkSlowPath();
+      UnparkSlowPath(allow_local);
     }
   }
 
-  void ParkSlowPath();
-  void UnparkSlowPath();
+  void ParkSlowPath(AllowLocalCollection allow_local);
+  void UnparkSlowPath(AllowLocalCollection allow_local);
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
+  void SleepInSafepoint();
+  void SleepInUnpark();
 
   void EnsurePersistentHandles();
 
@@ -308,6 +313,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
   friend class Heap;
   friend class Isolate;
   friend class ParkedScope;
+  friend class ParkedScopeWithoutLocalGC;
   friend class UnparkedScope;
 };
 

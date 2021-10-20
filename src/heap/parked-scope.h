@@ -19,10 +19,27 @@ class V8_NODISCARD ParkedScope {
   explicit ParkedScope(LocalIsolate* local_isolate)
       : ParkedScope(local_isolate->heap()) {}
   explicit ParkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
-    local_heap_->Park();
+    local_heap_->Park(LocalHeap::AllowLocalCollection::kYes);
   }
 
-  ~ParkedScope() { local_heap_->Unpark(); }
+  ~ParkedScope() { local_heap_->Unpark(LocalHeap::AllowLocalCollection::kYes); }
+
+ private:
+  LocalHeap* const local_heap_;
+};
+
+// Same as ParkedScope but doesn't allow a client-local GC when
+// parking/unparking the thread. This is intended for heap internal use only.
+class ParkedScopeWithoutLocalGC {
+ public:
+  explicit ParkedScopeWithoutLocalGC(LocalHeap* local_heap)
+      : local_heap_(local_heap) {
+    local_heap_->Park(LocalHeap::AllowLocalCollection::kNo);
+  }
+
+  ~ParkedScopeWithoutLocalGC() {
+    local_heap_->Unpark(LocalHeap::AllowLocalCollection::kNo);
+  }
 
  private:
   LocalHeap* const local_heap_;
@@ -35,15 +52,16 @@ class V8_NODISCARD UnparkedScope {
   explicit UnparkedScope(LocalIsolate* local_isolate)
       : UnparkedScope(local_isolate->heap()) {}
   explicit UnparkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
-    local_heap_->Unpark();
+    local_heap_->Unpark(LocalHeap::AllowLocalCollection::kYes);
   }
 
-  ~UnparkedScope() { local_heap_->Park(); }
+  ~UnparkedScope() { local_heap_->Park(LocalHeap::AllowLocalCollection::kYes); }
 
  private:
   LocalHeap* const local_heap_;
 };
 
+// Scope that automatically parks the thread while blocking on the given mutex.
 class V8_NODISCARD ParkedMutexGuard {
  public:
   explicit ParkedMutexGuard(LocalIsolate* local_isolate, base::Mutex* mutex)
@@ -61,6 +79,31 @@ class V8_NODISCARD ParkedMutexGuard {
   ParkedMutexGuard& operator=(const ParkedMutexGuard&) = delete;
 
   ~ParkedMutexGuard() { mutex_->Unlock(); }
+
+ private:
+  base::Mutex* mutex_;
+};
+
+// Same as ParkedMutexGuard but doesn't allow a client-local GC when
+// parking/unparking the thread. This is intended for heap internal use only.
+class V8_NODISCARD ParkedMutexGuardWithoutLocalGC {
+ public:
+  explicit ParkedMutexGuardWithoutLocalGC(LocalHeap* local_heap,
+                                          base::Mutex* mutex)
+      : mutex_(mutex) {
+    DCHECK(AllowGarbageCollection::IsAllowed());
+    if (!mutex_->TryLock()) {
+      ParkedScopeWithoutLocalGC scope(local_heap);
+      mutex_->Lock();
+    }
+  }
+
+  ParkedMutexGuardWithoutLocalGC(const ParkedMutexGuardWithoutLocalGC&) =
+      delete;
+  ParkedMutexGuardWithoutLocalGC& operator=(
+      const ParkedMutexGuardWithoutLocalGC&) = delete;
+
+  ~ParkedMutexGuardWithoutLocalGC() { mutex_->Unlock(); }
 
  private:
   base::Mutex* mutex_;

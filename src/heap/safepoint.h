@@ -7,6 +7,7 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/local-heap.h"
 #include "src/objects/visitors.h"
@@ -18,16 +19,16 @@ class Heap;
 class LocalHeap;
 class RootVisitor;
 
-// Used to bring all threads with heap access to a safepoint such that e.g. a
-// garbage collection can be performed.
+// Used to bring all threads with heap access in an isolate to a safepoint such
+// that e.g. a garbage collection can be performed.
 class IsolateSafepoint final {
  public:
   explicit IsolateSafepoint(Heap* heap);
 
-  // Wait until unpark operation is safe again
+  // Wait until unpark operation is safe again.
   void WaitInUnpark();
 
-  // Enter the safepoint from a running thread
+  // Enter the safepoint from a running thread.
   void WaitInSafepoint();
 
   // Running thread reached a safepoint by parking itself.
@@ -76,14 +77,23 @@ class IsolateSafepoint final {
 
   enum class StopMainThread { kYes, kNo };
 
-  void EnterSafepointScope(StopMainThread stop_main_thread);
-  void LeaveSafepointScope(StopMainThread stop_main_thread);
+  void EnterSafepointScopeFromExternalThread(Isolate* initiator);
+  void EnterSafepointScope(LocalHeap::AllowLocalCollection allow_local);
+  void LeaveSafepointScope();
+  void LeaveSafepointScopeFromExternalThread();
+
+  void LockMutex(LocalHeap* local_heap,
+                 LocalHeap::AllowLocalCollection allow_local);
+  void UnlockMutex();
+
+  void StopThreads(StopMainThread stop_main_thread, LocalHeap* local_heap);
+  void ResumeThreads(StopMainThread stop_main_thread);
 
   template <typename Callback>
   void AddLocalHeap(LocalHeap* local_heap, Callback callback) {
     // Safepoint holds this lock in order to stop threads from starting or
     // stopping.
-    base::MutexGuard guard(&local_heaps_mutex_);
+    base::RecursiveMutexGuard guard(&local_heaps_mutex_);
 
     // Additional code protected from safepoint
     callback();
@@ -97,7 +107,7 @@ class IsolateSafepoint final {
 
   template <typename Callback>
   void RemoveLocalHeap(LocalHeap* local_heap, Callback callback) {
-    base::MutexGuard guard(&local_heaps_mutex_);
+    base::RecursiveMutexGuard guard(&local_heaps_mutex_);
 
     // Additional code protected from safepoint
     callback();
@@ -113,15 +123,17 @@ class IsolateSafepoint final {
   Barrier barrier_;
   Heap* heap_;
 
-  base::Mutex local_heaps_mutex_;
+  base::RecursiveMutex local_heaps_mutex_;
   LocalHeap* local_heaps_head_;
 
-  int active_safepoint_scopes_;
+  std::atomic<int> active_safepoint_scopes_;
 
   friend class Heap;
+  friend class GlobalSafepoint;
   friend class LocalHeap;
   friend class PersistentHandles;
   friend class SafepointScope;
+  friend class SafepointScopeWithoutLocalGC;
 };
 
 class V8_NODISCARD SafepointScope {
@@ -131,6 +143,56 @@ class V8_NODISCARD SafepointScope {
 
  private:
   IsolateSafepoint* safepoint_;
+};
+
+class V8_NODISCARD SafepointScopeWithoutLocalGC {
+ public:
+  V8_EXPORT_PRIVATE explicit SafepointScopeWithoutLocalGC(Heap* heap);
+  V8_EXPORT_PRIVATE ~SafepointScopeWithoutLocalGC();
+
+ private:
+  IsolateSafepoint* safepoint_;
+};
+
+class GlobalSafepoint final {
+ public:
+  explicit GlobalSafepoint(Isolate* isolate);
+
+  void AppendClient(Isolate* client);
+  void RemoveClient(Isolate* client);
+
+  template <typename Callback>
+  void IterateClientIsolates(Callback callback) {
+    for (Isolate* current = clients_head_; current;
+         current = current->next_client_isolate_) {
+      callback(current);
+    }
+  }
+
+  void AssertNoClients();
+
+ private:
+  void EnterGlobalSafepointScope(Isolate* initiator);
+  void LeaveGlobalSafepointScope(Isolate* initiator);
+
+  Isolate* const isolate_;
+  base::Mutex clients_mutex_;
+  Isolate* clients_head_ = nullptr;
+
+  friend class GlobalSafepointScope;
+};
+
+class V8_NODISCARD GlobalSafepointScope {
+ public:
+  V8_EXPORT_PRIVATE explicit GlobalSafepointScope(Isolate* initiator);
+  V8_EXPORT_PRIVATE ~GlobalSafepointScope();
+
+ private:
+  void EnterSafepointScope();
+  void LeaveSafepointScope();
+
+  Isolate* const initiator_;
+  Isolate* const shared_isolate_;
 };
 
 }  // namespace internal
