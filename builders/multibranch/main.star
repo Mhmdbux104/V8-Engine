@@ -2,29 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
-load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "greedy_batching_of_1", "in_branch_console", "multibranch_builder", "v8_builder")
+load("//lib/lib.star", "GCLIENT_VARS", "GOMA", "greedy_batching_of_1", "in_branch_console", "multibranch_builder", "v8_builder", "pairify")
 
 def main_multibranch_builder(**kwargs):
     props = kwargs.pop("properties", {})
     props["builder_group"] = "client.v8"
     kwargs["properties"] = props
     return multibranch_builder(**kwargs)
-
-def main_multibranch_builder_pair(name, dimensions, builder_group = "client.v8", use_goma = GOMA.DEFAULT):
-    return (
-        main_multibranch_builder(
-            name = name + " - builder",
-            dimensions = dimensions,
-            properties = {"builder_group": builder_group},
-            use_goma = use_goma,
-        ) +
-        main_multibranch_builder(
-            name = name,
-            parent_builder = name + " - builder",
-            dimensions = {"host_class": "multibot"},
-            properties = {"builder_group": builder_group},
-        )
-    )
 
 in_category = in_branch_console("main")
 
@@ -303,7 +287,8 @@ in_category(
         name = "V8 Linux64 TSAN - isolates",
         parent_builder = "V8 Linux64 TSAN - builder",
     ),
-    main_multibranch_builder_pair(
+    pairify(
+        main_multibranch_builder,
         name = "V8 Linux64 TSAN - no-concurrent-marking",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     ),
