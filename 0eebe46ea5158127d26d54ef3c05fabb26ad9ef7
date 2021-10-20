@@ -50,6 +50,24 @@
       "message": "Could these if and the next be merged? CodeKindIsOptimizedJSFunction seems to be true both for Turbofan and Turboprops.",
       "revId": "0eebe46ea5158127d26d54ef3c05fabb26ad9ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e169b6d7_7d6667ee",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1024,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-10-20T09:56:54Z",
+      "side": 1,
+      "message": "I think we can merge. I was initially confused if kind could be INTERPRETED_FUNCTION. But I guess it cannot.\nDone.",
+      "parentUuid": "e7c89437_d2f881d5",
+      "revId": "0eebe46ea5158127d26d54ef3c05fabb26ad9ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
