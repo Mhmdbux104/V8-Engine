@@ -591,7 +591,7 @@ void LiftoffAssembler::Store(Register dst_addr, Register offset_reg,
     pinned.set(dst_op.rm());
     LiftoffRegister tmp = GetUnusedRegister(src.reg_class(), pinned);
     // Save original value.
-    Move(tmp, src, type.value_type());
+    Move(tmp, src, type.value_type().kind());
 
     src = tmp;
     pinned.set(tmp);
