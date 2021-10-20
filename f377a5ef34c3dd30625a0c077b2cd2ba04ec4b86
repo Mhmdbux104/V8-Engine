@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "393de946_a8cf7a76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-20T07:09:12Z",
+      "side": 1,
+      "message": "Thank you ftang!\n\n1. For dates with leading zeros, I did some tests. JSC works as expected, just like what this patchset does. Mozilla Firefox is stricter. It treats all dates with leading zeros as \u0027Invalid Date\u0027.\n\n2. Actually both Date constructor and Date.parse call {ParseDateTimeString} to parse string argument (see BUILTIN(DateConstructor) and BUILTIN(DateParse) macros in src/builtins/builtins-date.cc). {ParseDateTimeString} calls {ReadUnsignedNumeral}, which is changed in this patchset, to parse tokens. So Date constructor and Date.parse are implemented to return the same value. I added necessary test cases in the new submit.",
+      "parentUuid": "42d394a0_894be29e",
+      "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df18efe_5d3fb29f",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-10-19T13:28:54Z",
       "side": 1,
       "message": "These are not regression case bug 4640. Please add a new test file test/mjsunit/regress/regress-12256.js for these. Also, please add test of the same string for Date.parse() and make sure the return result is exactlay as new Date(string) for these cases . Please remove the comment of \"previously outputs\"",
+      "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2be970_7cff06ce",
+        "filename": "test/mjsunit/regress/regress-4640.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-20T07:09:12Z",
+      "side": 1,
+      "message": "Sorry for not fully understanding the usage of regress-\u003cn\u003e.js files before. Proper test case file added in the new submit.",
+      "parentUuid": "6df18efe_5d3fb29f",
       "revId": "f377a5ef34c3dd30625a0c077b2cd2ba04ec4b86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
