@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261a1225_0b94db7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-10-20T04:33:25Z",
+      "side": 1,
+      "message": "Did this when I was looking into the StoreHandler of DefineOwnIC, PTAL, thanks!",
+      "revId": "a9f345bf67340e78cbee4b1424a4ba212c429ae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
