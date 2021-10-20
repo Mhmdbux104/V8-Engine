@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "414a75c4_c337f1cc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-20T11:33:08Z",
+      "side": 1,
+      "message": "yeah good point, I should probably move this to a DCHECK and use a \"bool is_first\"",
+      "parentUuid": "254ce5ac_ff2e5a60",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33183a2b_9409eb50",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-10-19T16:17:19Z",
       "side": 1,
       "message": "I don\u0027t immediately see why this was moved out of IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs, since for both calls to IterativelyExecuteAndFinalizeUnoptimizedCompilationJobs you now call AllocateScopeInfos pretty close by. I might be missing something though.",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1391081_dfe6c41b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-20T11:33:08Z",
+      "side": 1,
+      "message": "you\u0027re right, it was a leftover from an intermediate stage",
+      "parentUuid": "33183a2b_9409eb50",
       "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c6ccea9_b6a577ff",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-20T11:33:08Z",
+      "side": 1,
+      "message": "yeah, sources that aren\u0027t safe here are not cloneable so they don\u0027t get spun off.",
+      "parentUuid": "cc65c13d_dc7dd88a",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b867d2f0_210b5846",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c992847_93590bf7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-20T11:33:08Z",
+      "side": 1,
+      "message": "I was thinking about something like this, also for Victor\u0027s work, but it has the same issue that we need to ensure that invariants on the main thread are preserved (in particular, in various helpers that first read function_data, then make assumptions about the reset of the SFI based on its value). We\u0027d need to come up with some sort of protocol for accessing function_data and dependent fields.\n\nNote that in this particular implementation, we don\u0027t have the SharedFunctionInfo yet since we span off the task during parse, not during compile (we register the SharedFunctionInfo with the compiler dispatcher later and pass it into FinalizeFunction). This is a piece of complexity that I\u0027ll likely remove, but it\u0027s worth mentioning here.",
+      "parentUuid": "b867d2f0_210b5846",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e100d8d9_3c09855a",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-10-19T16:17:19Z",
       "side": 1,
       "message": "Mh, is this good enough? I guess we could get the wrong feedback metadata on the other side?\n\nWouldn\u0027t it be better to set the feedback metadata first? Presumably there\u0027s either no feedback metadata or all feedback metadata otherwise looks the same?",
+      "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add78f55_f3eafe71",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-20T11:33:08Z",
+      "side": 1,
+      "message": "That\u0027s fine, this particular finalization is (confusingly) on the main thread. The naming isn\u0027t ideal, the per-function \"unoptimized compile job finalization\" is off-thread but the overall compilation task finalization is main thread (both here and for scripts) which does some final fix-ups. We should probably get rid of the former \"finalization\", moving it into \"execute\", to go back to considering \"finalization\" being \"the bit that happens on the main thread\".",
+      "parentUuid": "e100d8d9_3c09855a",
       "revId": "b760bead74257a800f7ab454558d3196bd025cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
