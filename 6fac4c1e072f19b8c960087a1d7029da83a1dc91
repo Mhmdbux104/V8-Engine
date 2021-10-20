@@ -16,6 +16,40 @@
       "message": "src/torque lgtm",
       "revId": "6fac4c1e072f19b8c960087a1d7029da83a1dc91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74044f3c_e87948a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T14:51:34Z",
+      "side": 1,
+      "message": "Thanks, lgtm.",
+      "revId": "6fac4c1e072f19b8c960087a1d7029da83a1dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7a0436f_2e9fffcf",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T14:51:34Z",
+      "side": 1,
+      "message": "nit: inline this into the only use",
+      "revId": "6fac4c1e072f19b8c960087a1d7029da83a1dc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
