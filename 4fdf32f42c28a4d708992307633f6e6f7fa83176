@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2da82bc_a65db160",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4580,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-10-20T15:06:24Z",
+      "side": 1,
+      "message": "TODO: before this jump, we need to drop 1 word from the shadow stack.",
+      "range": {
+        "startLine": 4580,
+        "startChar": 5,
+        "endLine": 4580,
+        "endChar": 8
+      },
+      "revId": "4fdf32f42c28a4d708992307633f6e6f7fa83176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
