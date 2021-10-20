@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c597b135_2dc6ed2a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4928,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T12:32:44Z",
+      "side": 1,
+      "message": "n.target()",
+      "revId": "3b0f04f804096bcd4661e86e5726b6114f3d03f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abbdd76c_a125b365",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4948,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T12:32:44Z",
+      "side": 1,
+      "message": "n.target()",
+      "revId": "3b0f04f804096bcd4661e86e5726b6114f3d03f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe380ee_75ea1756",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T12:32:44Z",
+      "side": 1,
+      "message": "safe",
+      "revId": "3b0f04f804096bcd4661e86e5726b6114f3d03f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8559f96_c5d196c4",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-20T12:32:44Z",
+      "side": 1,
+      "message": "safe",
+      "revId": "3b0f04f804096bcd4661e86e5726b6114f3d03f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
