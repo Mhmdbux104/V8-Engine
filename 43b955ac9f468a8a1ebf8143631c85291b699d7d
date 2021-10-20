@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1248b72_0b444e38",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Initially, I added this IsCode() branch in order to make it safe to call map() even for Code objects. But since it\u0027s now safe to call map() for any object, I can remove this workaround.",
+      "parentUuid": "df2b1529_55336c27",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "764b90bb_96e37b30",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-20T07:18:45Z",
       "side": 1,
       "message": "Why are they never compressed? Please add that to the comment.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f99e57_2f1df878",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764b90bb_96e37b30",
       "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "495a6bce_7e741c81",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1120,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "No, because we can\u0027t reserve pages at address 0 which is used for SegFaulting.",
+      "parentUuid": "20fccfaa_8500937c",
+      "range": {
+        "startLine": 1120,
+        "startChar": 35,
+        "endLine": 1120,
+        "endChar": 54
+      },
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e903f69_fdffd18d",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7f6c43_36944f67",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e903f69_fdffd18d",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46c5480_f8ed9363",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-10-20T07:18:45Z",
       "side": 1,
       "message": "It\u0027s not in IsolateData because we don\u0027t need to access from generated code?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c0fa48_2a9c941c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2122,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Exactly. We use code entry point value stored in CDC when we generate calls/jumps.",
+      "parentUuid": "f46c5480_f8ed9363",
       "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13943928_a36f3392",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28b26b8c_adf73439",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 32
+      },
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff3e56f_33b76218",
@@ -145,6 +265,24 @@
       "writtenOn": "2021-10-20T07:18:45Z",
       "side": 1,
       "message": "What are the invariants for this method? cage_base must always equal the \u0027normal\u0027 cage_base and not code_cage_base?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ac4ad4_60aa815a",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "I cleaned this up and added a comment.",
+      "parentUuid": "4ff3e56f_33b76218",
       "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "842f979d_caaeb279",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "I cleaned this up and added a comment.",
+      "parentUuid": "8edfc389_62ab3dc6",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35fd53d3_5b82ddf3",
@@ -179,6 +335,24 @@
       "writtenOn": "2021-10-20T07:18:45Z",
       "side": 1,
       "message": "Please extend this comment a bit - I think I get the point but still some confusion.\n\n\u003e we \"route\" HeapObject::IsMap() to instance type check\n\n\"route\" how? If that\u0027s the effect of one of the macro lists, a comment there would be good.\n\n\u003e comparing heap object\u0027s map against \n\nagainst what?",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9299d7_4ff03372",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "I simplified and robustified implementations of IsXxx(), so these changes are no longer necessary.",
+      "parentUuid": "35fd53d3_5b82ddf3",
       "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +374,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c7b769_bf3cd7c4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1843,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Initially, I added this IsCode() branch in order to make it safe to call map() even for Code objects. But since it\u0027s now safe to call map() for any object, I can remove this workaround.",
+      "parentUuid": "e9cce8e8_36864fc9",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23168ef_d9d8971f",
@@ -213,6 +405,24 @@
       "writtenOn": "2021-10-20T07:18:45Z",
       "side": 1,
       "message": "Just i_isolate-\u003eGetPtrComprCodeCageForTesting? It checks for ext code space internally.",
+      "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c22a388_8dd897f5",
+        "filename": "test/cctest/test-ptr-compr-cage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-20T13:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23168ef_d9d8971f",
       "revId": "43b955ac9f468a8a1ebf8143631c85291b699d7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
