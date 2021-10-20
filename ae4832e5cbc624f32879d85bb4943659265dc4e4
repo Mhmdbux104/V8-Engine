@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b88b30e_683d65fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-10-20T14:06:08Z",
+      "side": 1,
+      "message": "That deprecation warning is fixed upstream. Why do you need the flag to disable it?\n\nAlso, did `roll-dep src/third_party/google_benchmark/src` not work?",
+      "revId": "ae4832e5cbc624f32879d85bb4943659265dc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
