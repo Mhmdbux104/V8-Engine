@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db3dd7c_6b926cd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-10-20T17:11:55Z",
+      "side": 1,
+      "message": "Hey, shu. This is an alternative for https://chromium-review.googlesource.com/c/v8/v8/+/3119372. Since the support of https://github.com/tc39/ecma262/pull/2154 has already been landed with https://chromium-review.googlesource.com/c/v8/v8/+/2482335, shall we land the fix before the PR been merged into the spec?",
+      "revId": "3791b2467e3557a202ade274c05bcb30ce89b680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
