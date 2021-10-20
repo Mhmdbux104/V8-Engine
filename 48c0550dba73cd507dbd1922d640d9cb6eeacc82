@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0e32a1_6c03ea45",
+        "filename": "src/compiler/wasm-escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-20T10:24:26Z",
+      "side": 1,
+      "message": "Correct.",
+      "parentUuid": "86c1f208_932d65ce",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5440f37f_70fa9779",
@@ -112,6 +136,30 @@
       "writtenOn": "2021-10-19T14:16:47Z",
       "side": 1,
       "message": "Is there a reason you did not use a for loop here?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "48c0550dba73cd507dbd1922d640d9cb6eeacc82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f6d3a5_76454d02",
+        "filename": "src/compiler/wasm-escape-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-20T10:24:26Z",
+      "side": 1,
+      "message": "AFAIK removing a use can invalidate a use_edges() iterator pointing to that use, so I want to advance the iterator before calling ReplaceWithValue.",
+      "parentUuid": "5440f37f_70fa9779",
       "range": {
         "startLine": 37,
         "startChar": 0,
