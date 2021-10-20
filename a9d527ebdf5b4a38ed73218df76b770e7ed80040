@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cab3159_7135eb17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-20T14:22:06Z",
+      "side": 1,
+      "message": "Done, however please note that the naming convention for debug builders will not be applied on future pairs that use this abstraction.",
+      "parentUuid": "2ab9eda3_9794907f",
+      "revId": "a9d527ebdf5b4a38ed73218df76b770e7ed80040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd520aaf_941484b9",
@@ -100,6 +118,30 @@
       "writtenOn": "2021-10-20T13:04:22Z",
       "side": 1,
       "message": "I\u0027m a bit concerned if this is an improvement over the old code - by putting separate concerns into one method. Ideally code improvements should lead to fewer if-statements, not more.\n\nThis basically puts two large and separate things into one function and separates them by a hidden condition (naming of the bots).\n\nBefore, the separation was not hidden, but much more obvious (and hence easier to understand IMO).\n\nIn general I see it not a desired pattern if a function is built like:\ndef foo(A, ...):\n if A:\n   ... lots of code\n else:\n   ... lots of other code\n   \nIn this case\n\ndef fooA(...)\ndef fooB(...)\n\nis better IMO.\n\nI suggest you start with making a pairing abstraction for CI builders only and keep trybots orthogonal for now?",
+      "range": {
+        "startLine": 500,
+        "startChar": 8,
+        "endLine": 500,
+        "endChar": 46
+      },
+      "revId": "a9d527ebdf5b4a38ed73218df76b770e7ed80040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce5a0ea_80df96fe",
+        "filename": "lib/lib.star",
+        "patchSetId": 15
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-20T14:22:06Z",
+      "side": 1,
+      "message": "Done, we just separated them into two functions like the example you gave.",
+      "parentUuid": "4876eea0_b2adf2a6",
       "range": {
         "startLine": 500,
         "startChar": 8,
