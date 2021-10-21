@@ -33,6 +33,24 @@
       "message": "Feel free to also add it to numfuzz if it makes sense:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/testproc/fuzzer.py;l\u003d13?q\u003dtestproc%2Ffu\n\nDo you need a clusterfuzz trial for all other fuzzers?",
       "revId": "a2e4bcdf1aefbdb6defa162a27b963040b81062d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ad9c5d_70cab6f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-21T12:42:10Z",
+      "side": 1,
+      "message": "Ah, good idea, done.\nI think a CF trial is not needed. I\u0027ll stage the flag behind --future, and then ship in a week or two if it looks stable.",
+      "parentUuid": "94064a87_27f5a07d",
+      "revId": "a2e4bcdf1aefbdb6defa162a27b963040b81062d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
