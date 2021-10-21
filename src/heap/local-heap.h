@@ -8,6 +8,7 @@
 #include <atomic>
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
@@ -158,6 +159,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void SetUpMainThreadForTesting();
 
  private:
+  enum class AllowLocalGC { kYes, kNo };
+
   using ParkedBit = base::BitField8<bool, 0, 1>;
   using SafepointRequestedBit = ParkedBit::Next<bool, 1>;
   using CollectionRequestedBit = SafepointRequestedBit::Next<bool, 1>;
@@ -254,26 +257,28 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park() {
+  void Park(AllowLocalGC allow_local) {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState expected = ThreadState::Running();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Parked())) {
-      ParkSlowPath();
+      ParkSlowPath(allow_local);
     }
   }
 
-  void Unpark() {
+  void Unpark(AllowLocalGC allow_local) {
     DCHECK(AllowSafepoints::IsAllowed());
     ThreadState expected = ThreadState::Parked();
     if (!state_.CompareExchangeWeak(expected, ThreadState::Running())) {
-      UnparkSlowPath();
+      UnparkSlowPath(allow_local);
     }
   }
 
-  void ParkSlowPath();
-  void UnparkSlowPath();
+  void ParkSlowPath(AllowLocalGC allow_local);
+  void UnparkSlowPath(AllowLocalGC allow_local);
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
+  void SleepInSafepoint();
+  void SleepInUnpark();
 
   void EnsurePersistentHandles();
 
@@ -304,10 +309,14 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;
+  friend class GlobalSafepoint;
   friend class IsolateSafepoint;
   friend class Heap;
   friend class Isolate;
   friend class ParkedScope;
+  friend class ParkedScopeWithoutLocalGC;
+  friend class SafepointScope;
+  friend class SafepointScopeWithoutLocalGC;
   friend class UnparkedScope;
 };
 
