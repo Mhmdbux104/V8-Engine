@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bd497a_70488346",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "I have some comments.",
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993b316f_cb48a669",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "Why not \u0027try_builder_pair\u0027? All builders in this project are v8 builders, but these in particular are try builders.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753559a4_68d8a3b2",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "this looks like a constant that would need to be defined outside this function",
+      "range": {
+        "startLine": 461,
+        "startChar": 8,
+        "endLine": 461,
+        "endChar": 34
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc8aeb2_fbd1f7ba",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "rename and reuse on lines 477 and 479",
+      "range": {
+        "startLine": 468,
+        "startChar": 8,
+        "endLine": 468,
+        "endChar": 20
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f009069_0dfb0ab5",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "extract in a new function to avoid exceeding 80 chars per line; you can then write a simple `builder_name +\u003d (\u0027 -\u0027 if condition else \u0027\u0027) + \u0027builder\u0027`",
+      "range": {
+        "startLine": 469,
+        "startChar": 11,
+        "endLine": 469,
+        "endChar": 93
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7604c445_24e40c81",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "is this not covered by lines 497..499?",
+      "range": {
+        "startLine": 486,
+        "startChar": 13,
+        "endLine": 486,
+        "endChar": 17
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b328fff4_d9a36625",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "you can use comprehension to build this dict and then update it with the property from line 487",
+      "range": {
+        "startLine": 499,
+        "startChar": 16,
+        "endLine": 499,
+        "endChar": 29
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9cb9fb_8fda1a44",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T09:55:13Z",
+      "side": 1,
+      "message": "I am not sold on this change. It seems to me we are just moving this function from the original location without any obvious benefits. Will there be any other places where you will be using this function? Do you hope to consolidate the 2 factories? I would like to look at the consolidated change if that is the intention, rather than this \u0027move only\u0027 change.",
+      "range": {
+        "startLine": 508,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
