@@ -366,6 +366,14 @@ bool VirtualMemoryCage::InitReservation(
                               reinterpret_cast<void*>(hint));
     if (!reservation.IsReserved()) return false;
 
+    printf("=========================\n");
+    printf("Reservation: hint: %#zx\n", hint);
+    printf("Reservation: address: %#zx, size: %#zx\n", reservation.address(),
+           reservation.size());
+    printf("========================= {\n");
+    base::OS::GetFreeMemoryRangesWithin(0, static_cast<Address>(-1), 1, 1);
+    printf("} =========================\n");
+
     reservation_ = std::move(reservation);
     base_ = reservation_.address() + params.base_bias_size;
     CHECK_EQ(reservation_.size(), params.reservation_size);
