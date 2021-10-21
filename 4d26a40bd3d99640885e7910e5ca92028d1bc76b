@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f3e45e_fcdf3579",
+        "filename": "lib/lib.star",
+        "patchSetId": 22
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T14:43:13Z",
+      "side": 1,
+      "message": "nit (feel free to ignore): some refactoring would be nice here",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 17
+      },
+      "revId": "4d26a40bd3d99640885e7910e5ca92028d1bc76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4ddcc3_98fb3c3b",
+        "filename": "lib/lib.star",
+        "patchSetId": 22
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-10-21T14:43:13Z",
+      "side": 1,
+      "message": "use test_name here and remove line 475\nalso you can remove the a whitespace char from the parentheses and add it to the next term",
+      "range": {
+        "startLine": 477,
+        "startChar": 44,
+        "endLine": 477,
+        "endChar": 56
+      },
+      "revId": "4d26a40bd3d99640885e7910e5ca92028d1bc76b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
