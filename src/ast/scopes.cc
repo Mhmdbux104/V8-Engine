@@ -231,7 +231,6 @@ Scope::Scope(Zone* zone, ScopeType scope_type,
   already_resolved_ = true;
 #endif
   set_language_mode(scope_info->language_mode());
-  DCHECK_EQ(ContextHeaderLength(), num_heap_slots_);
   private_name_lookup_skips_outer_class_ =
       scope_info->PrivateNameLookupSkipsOuterClass();
   // We don't really need to use the preparsed scope data; this is just to
@@ -260,11 +259,13 @@ DeclarationScope::DeclarationScope(Zone* zone, ScopeType scope_type,
     : Scope(zone, scope_type, ast_value_factory, scope_info),
       function_kind_(scope_info->function_kind()),
       params_(0, zone) {
-  DCHECK_NE(scope_type, SCRIPT_SCOPE);
   SetDefaults();
+  DCHECK_NE(scope_type, SCRIPT_SCOPE);
   if (scope_info->SloppyEvalCanExtendVars()) {
     DCHECK(!is_eval_scope());
     sloppy_eval_can_extend_vars_ = true;
+    has_context_extension_slot_ = HasContextExtensionSlot();
+    num_heap_slots_ = ContextHeaderLength();
   }
 }
 
@@ -342,7 +343,10 @@ void Scope::SetDefaults() {
   is_debug_evaluate_scope_ = false;
 
   inner_scope_calls_eval_ = false;
+  inner_scope_calls_dynamic_import_ = false;
   force_context_allocation_for_parameters_ = false;
+
+  has_context_extension_slot_ = HasContextExtensionSlot();
 
   is_declaration_scope_ = false;
 
@@ -788,6 +792,9 @@ Scope* Scope::FinalizeBlockScope() {
   }
 
   if (inner_scope_calls_eval_) outer_scope()->inner_scope_calls_eval_ = true;
+  if (inner_scope_calls_dynamic_import_) {
+    outer_scope()->set_inner_scope_calls_dynamic_import();
+  }
 
   // No need to propagate sloppy_eval_can_extend_vars_, since if it was relevant
   // to this scope we would have had to bail out at the top.
@@ -1283,7 +1290,9 @@ void DeclarationScope::DeserializeReceiver(AstValueFactory* ast_value_factory) {
 bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   // Module variables must be allocated before variable resolution
   // to ensure that UpdateNeedsHoleCheck() can detect import variables.
-  if (is_module_scope()) AsModuleScope()->AllocateModuleVariables();
+  if (is_module_scope()) {
+    AsModuleScope()->AllocateModuleVariables();
+  }
 
   PrivateNameScopeIterator private_name_scope_iter(this);
   if (!private_name_scope_iter.Done() &&
@@ -1377,7 +1386,9 @@ int Scope::ContextChainLengthUntilOutermostSloppyEval() const {
 DeclarationScope* Scope::GetDeclarationScope() {
   Scope* scope = this;
   while (!scope->is_declaration_scope()) {
-    scope = scope->outer_scope();
+    Scope* outer = scope->outer_scope();
+    DCHECK_NE(scope, outer);
+    scope = outer;
   }
   return scope->AsDeclarationScope();
 }
@@ -2503,6 +2514,7 @@ void Scope::AllocateVariablesRecursively() {
     // scope.
     bool must_have_context =
         scope->is_with_scope() || scope->is_module_scope() ||
+        scope->NeedsHostDefinedOptions() ||
 #if V8_ENABLE_WEBASSEMBLY
         scope->IsAsmModule() ||
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -2514,12 +2526,17 @@ void Scope::AllocateVariablesRecursively() {
 
     // If we didn't allocate any locals in the local context, then we only
     // need the minimal number of slots if we must have a context.
-    if (scope->num_heap_slots_ == scope->ContextHeaderLength() &&
-        !must_have_context) {
+    if (!must_have_context &&
+        scope->num_heap_slots() == scope->ContextHeaderLength()) {
       scope->num_heap_slots_ = 0;
     }
-
-    // Allocation done.
+    DCHECK_EQ(scope->has_context_extension_slot_,
+              scope->HasContextExtensionSlot());
+    DCHECK_IMPLIES(scope->has_context_extension_slot_, must_have_context);
+    DCHECK_IMPLIES(
+        scope->has_context_extension_slot_,
+        scope->num_heap_slots() >= Context::MIN_CONTEXT_EXTENDED_SLOTS);
+    DCHECK_IMPLIES(must_have_context, scope->num_heap_slots() > 0);
     DCHECK(scope->num_heap_slots_ == 0 ||
            scope->num_heap_slots_ >= scope->ContextHeaderLength());
     return Iteration::kDescend;
