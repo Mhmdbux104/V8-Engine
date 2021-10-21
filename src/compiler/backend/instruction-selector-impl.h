@@ -340,8 +340,9 @@ class OperandGenerator {
       case IrOpcode::kRelocatableInt64Constant:
         return Constant(OpParameter<RelocatablePtrConstantInfo>(node->op()));
       case IrOpcode::kFloat64Constant:
-      case IrOpcode::kNumberConstant:
         return Constant(OpParameter<double>(node->op()));
+      case IrOpcode::kNumberConstant:
+        UNREACHABLE();
       case IrOpcode::kExternalConstant:
         return Constant(OpParameter<ExternalReference>(node->op()));
       case IrOpcode::kComment: {
