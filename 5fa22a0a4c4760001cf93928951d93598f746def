@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec1a9925_f42d5f24",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-21T16:41:29Z",
+      "side": 1,
+      "message": "Wouldn\u0027t BPA anyways ignore the hint if it\u0027s not part of the cage?",
+      "range": {
+        "startLine": 286,
+        "startChar": 40,
+        "endLine": 286,
+        "endChar": 60
+      },
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5514e03f_ee6d2c1c",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 1
@@ -101,6 +124,24 @@
       "side": 1,
       "message": "It should help keeping address space layout deterministic when --predictable is enabled.",
       "parentUuid": "5514e03f_ee6d2c1c",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b58ee30_f908463c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-21T16:41:29Z",
+      "side": 1,
+      "message": "We also need it to work around a MacOS bug that iirc would bleed PDEs :/",
+      "parentUuid": "9e208505_1f10d322",
       "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
