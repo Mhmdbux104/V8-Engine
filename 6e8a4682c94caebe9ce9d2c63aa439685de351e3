@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "6e8a4682c94caebe9ce9d2c63aa439685de351e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b790c007_e7f99c07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-21T09:25:43Z",
+      "side": 1,
+      "message": "LGTM, but please make sure the test follows the usual structure for TF-related tests. --always-opt is used mostly as a stress mode and shouldn\u0027t normally be required by such tests.\n\nCC\u0027ing Jakob, who authored the linked CL.",
+      "revId": "6e8a4682c94caebe9ce9d2c63aa439685de351e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5697a5b4_721cf78a",
+        "filename": "test/mjsunit/regress/regress-crbug-1262007.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-21T09:25:43Z",
+      "side": 1,
+      "message": "I believe you actually want --opt here, as --always-opt implies a specific order of early optimizations, and often reaches the optimization phase before stable feedback is gathered.\n\nThen you might want to structure the body of the test like:\n\n    %PrepareFunctionForOptimization(foo);\n    assertThrows(foo, ...);    // Still in the interpreter.\n    %OptimizeFunctionOnNextCall(foo);\n    assertThrows(foo, ...);    // Already optimized.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "6e8a4682c94caebe9ce9d2c63aa439685de351e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
