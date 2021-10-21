@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d6db42_2c8b45b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-10-21T15:31:01Z",
+      "side": 1,
+      "message": "Hi, I think this is the flake that came up before in https://chromium-review.googlesource.com/c/v8/v8/+/2795831/comments/64dcb0d6_b88e44df, it seems the timing of the GC makes the assertOptimized() here a bit flaky (I can see that right after the function gets optimized, a GC kicks in by \"allocation failure GC in old space forced by flags\", and the code is then marked for deoptimization (this flake goes away if I just do assertTrue((%GetOptimizationStatus(test) \u0026 (1 \u003c\u003c 4)) \u003d\u003d\u003d 1 \u003c\u003c 4) instead, I suppose this way the GC is stressed less?) . I am not sure this is the expected behavior, but the assertOptimized() here isn\u0027t particularly important for the things it tries to test, so the proposed fix here is to just remove it to make the test more deterministic in stressed runs.",
+      "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
