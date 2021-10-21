@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a24131_29c8852d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-10-21T14:51:29Z",
+      "side": 1,
+      "message": "Hi Shu, it seems the benchmark results were not printed correctly for the regular expressions in the config to match. I\u0027ve refactored the benchmarks a bit, taking examples from other benchmarks in JSTests3 (see the CL description for an overview) to make sure that the results are matched properly. Can you take a look again? Thanks!",
+      "revId": "d5a7e7a1fb97040efda4b63c7719b8e01956e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
