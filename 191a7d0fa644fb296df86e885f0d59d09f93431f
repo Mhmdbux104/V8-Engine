@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59872554_d9910500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-21T21:16:41Z",
+      "side": 1,
+      "message": "I will pivot the change around the suggestion of using Error.prepareStackTrace, and see how we feel about that.",
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e1cef9b_cdf456f9",
@@ -65,6 +82,30 @@
       "writtenOn": "2021-10-21T06:28:48Z",
       "side": 1,
       "message": "Is there any reason this is limited to data property? We use GetProperty for Error.prepareStackTrace.\n\nThis is why I think implementing this outside of the ECMA262 spec is problematic.\n\nAnother issue here: creating Error.stack has been expensive already. With this, we now require two calls to GetProperty (in addition to Error.prepareStackTrace). I wonder whether we could optimize this somehow, e.g. through a protector cell, or by implementing prepareStackTrace and stackTraceSourceHash as accessors (which sets a flag when the setter is called, cheaper to access).",
+      "range": {
+        "startLine": 2734,
+        "startChar": 44,
+        "endLine": 2734,
+        "endChar": 59
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54766e0f_e860d875",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-21T21:16:41Z",
+      "side": 1,
+      "message": "If I implement this in terms of Error.prepareStackTrace, I believe that handles both of your concerns, right? I\u0027ll revisit that.",
+      "parentUuid": "5e1cef9b_cdf456f9",
       "range": {
         "startLine": 2734,
         "startChar": 44,
@@ -100,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83f786f6_3f3be793",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4997,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-21T21:16:41Z",
+      "side": 1,
+      "message": "Tooling will likely need to guard against the edge case regardless, because a hash string of just \"0\" would not be a valid SHA-256 hash value anyway. Returning an empty string (a \"falsy value\") feels more JavaScript-ish than returning a sentinel value with an actual value (the string \u00270\u0027 is truthy in JS, after all).\n\nShould we pivot and expose the script hash via the StackFrame object, which seems likely given the feedback on the doc, I would want a falsy, empty string to be yielded from the structured StackFrame object.",
+      "parentUuid": "41d0980c_73416dcf",
+      "range": {
+        "startLine": 4997,
+        "startChar": 31,
+        "endLine": 4997,
+        "endChar": 43
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57993f69_774f7ed4",
         "filename": "src/objects/objects.cc",
         "patchSetId": 2
@@ -123,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04fda453_04acdb47",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5002,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-21T21:16:41Z",
+      "side": 1,
+      "message": "I\u0027ll revisit -- I was under the impression that this yielded the UTF-8 encoding, which should not include a 0x00 byte even for multibyte characters.",
+      "parentUuid": "57993f69_774f7ed4",
+      "range": {
+        "startLine": 5002,
+        "startChar": 49,
+        "endLine": 5002,
+        "endChar": 58
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49d6db2d_d7e9797d",
         "filename": "src/objects/stack-frame-info.cc",
         "patchSetId": 2
@@ -134,6 +223,30 @@
       "writtenOn": "2021-10-21T06:28:48Z",
       "side": 1,
       "message": "Can this actually happen?",
+      "range": {
+        "startLine": 198,
+        "startChar": 34,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b9821e_7857d92e",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-21T21:16:41Z",
+      "side": 1,
+      "message": "I believe we followed the guard pattern that we saw elsewhere (if ... GetScript(), if script-\u003eHasValidSource()) to handle WASM cases, where the source appears not to be preserved.",
+      "parentUuid": "49d6db2d_d7e9797d",
       "range": {
         "startLine": 198,
         "startChar": 34,
@@ -180,6 +293,30 @@
       "writtenOn": "2021-10-21T06:28:48Z",
       "side": 1,
       "message": "maybe we should just call sprintf with %x?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88584a8f_87fcdeb9",
+        "filename": "src/utils/hex-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-21T21:16:41Z",
+      "side": 1,
+      "message": "Yeah.... This is what happens when I take a few years off writing native code. 😂",
+      "parentUuid": "c28dcd08_e8487c66",
       "range": {
         "startLine": 23,
         "startChar": 5,
