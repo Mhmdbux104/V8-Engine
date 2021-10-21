@@ -366,6 +366,9 @@ bool VirtualMemoryCage::InitReservation(
                               reinterpret_cast<void*>(hint));
     if (!reservation.IsReserved()) return false;
 
+    printf("=========================\n");
+    printf("Reservation: hint: %#zx\n", hint);
+
     reservation_ = std::move(reservation);
     base_ = reservation_.address() + params.base_bias_size;
     CHECK_EQ(reservation_.size(), params.reservation_size);
@@ -377,6 +380,10 @@ bool VirtualMemoryCage::InitReservation(
         RoundDown(params.requested_start_hint,
                   RoundUp(params.base_alignment, allocate_page_size)) -
         RoundUp(params.base_bias_size, allocate_page_size);
+
+    printf("=========================\n");
+    printf("Reservation: hint: %#zx\n", hint);
+
     const int kMaxAttempts = 4;
     for (int attempt = 0; attempt < kMaxAttempts; ++attempt) {
       // Reserve a region of twice the size so that there is an aligned address
@@ -434,6 +441,13 @@ bool VirtualMemoryCage::InitReservation(
       }
     }
   }
+  printf("=========================\n");
+  printf("Reservation: address: %#zx, size: %#zx\n", reservation_.address(),
+         reservation_.size());
+  printf("========================= {\n");
+  base::OS::GetFreeMemoryRangesWithin(0, static_cast<Address>(-1), 1, 1);
+  printf("} =========================\n");
+
   CHECK_NE(base_, kNullAddress);
   CHECK(IsAligned(base_, params.base_alignment));
 
