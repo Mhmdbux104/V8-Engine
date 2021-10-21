@@ -79,6 +79,24 @@
       "message": "The call to RequireSlowElements should only be done if there are standard attributes (details.attributes() !\u003d NONE) or if value.IsAccessorPair().\n\nI\u0027m not exactly sure on when else it\u0027s needed. marja@ could you double check me on this?",
       "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a19225_b0a25249",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-21T22:49:37Z",
+      "side": 1,
+      "message": "Typo above: should only be done if there are **non**-standard attributes.",
+      "parentUuid": "8092a8a9_5560d68a",
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
