@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539d5b68_2d3079d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-10-21T15:35:32Z",
+      "side": 1,
+      "message": "I think the change makes sense, reducing the register pressure by always folding scaling into the addessing mode even if this means duplicating it. Thank you!",
+      "revId": "de45861a506c7743bbbefddcf0ebb57adf9966ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a8460c_ec5c08a1",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-10-21T15:35:32Z",
+      "side": 1,
+      "message": "I doubt this works. Since left is a subtraction and a use of left_left, OwnedByAddressingOperand(left_left) should never return true as it doesn\u0027t handle kInt32Sub or kInt64Sub.",
+      "range": {
+        "startLine": 610,
+        "startChar": 14,
+        "endLine": 610,
+        "endChar": 49
+      },
+      "revId": "de45861a506c7743bbbefddcf0ebb57adf9966ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
