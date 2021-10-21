@@ -22,6 +22,30 @@
       },
       "revId": "b8211abb754b96f4d01163ee6c1f9e2dae8f99d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5020532f_78436bda",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-21T14:02:33Z",
+      "side": 0,
+      "message": "Ack, I think it gets fixed in fix_args",
+      "parentUuid": "1a9c6daf_fce790b7",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "b8211abb754b96f4d01163ee6c1f9e2dae8f99d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
