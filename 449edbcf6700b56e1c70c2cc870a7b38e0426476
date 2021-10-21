@@ -22,6 +22,30 @@
       },
       "revId": "449edbcf6700b56e1c70c2cc870a7b38e0426476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "827acbbb_6efb4c62",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-21T17:52:52Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "bfef55b1_1576b3d0",
+      "range": {
+        "startLine": 1312,
+        "startChar": 7,
+        "endLine": 1312,
+        "endChar": 33
+      },
+      "revId": "449edbcf6700b56e1c70c2cc870a7b38e0426476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
