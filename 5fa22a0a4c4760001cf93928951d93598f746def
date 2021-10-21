@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0e4126_3111cb69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-21T12:52:19Z",
+      "side": 1,
+      "message": "I guess one broader question is whether we need the heap layout to be predictable at all. Is there a particular reason for that? If we do want to randomize it though, we\u0027d probably need to change the implementation of BoundedPageAllocator::RandomMmapAddr to something similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/security/vm-cage.cc;l\u003d69;drc\u003dc6388cd94f77fb0312a08354a84c343627a41056 and then change MemoryAllocator::AllocateBasicChunk to use that instead of v8::internal::GetRandomMmapAddr().",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1fc3401_fef9d479",
