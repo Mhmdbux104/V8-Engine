@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d59b57_c30f3b5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-21T13:23:54Z",
+      "side": 1,
+      "message": "lgtm for now\nI think deterministic addresses is the must only for read-only space.",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1fc3401_fef9d479",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63f7a9bf_4ff1720e",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-21T13:23:54Z",
+      "side": 1,
+      "message": "Not yet, but soon the code space will be allocated outside of the main cage.",
+      "parentUuid": "e1fc3401_fef9d479",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5514e03f_ee6d2c1c",
         "filename": "src/heap/memory-allocator.cc",
         "patchSetId": 1
@@ -48,6 +83,24 @@
       "writtenOn": "2021-10-21T12:07:28Z",
       "side": 1,
       "message": "Do we need this hint at all or can we just always use nullptr?",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e208505_1f10d322",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-21T13:23:54Z",
+      "side": 1,
+      "message": "It should help keeping address space layout deterministic when --predictable is enabled.",
+      "parentUuid": "5514e03f_ee6d2c1c",
       "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
