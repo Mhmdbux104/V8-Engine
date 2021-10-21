@@ -52,6 +52,23 @@
       "parentUuid": "a9f6c96d_75a622e2",
       "revId": "ae4832e5cbc624f32879d85bb4943659265dc4e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34486358_26345a93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-10-21T13:10:33Z",
+      "side": 1,
+      "message": "Looks like https://github.com/google/benchmark/pull/1256 is in now -- could we roll that in and remove the flag again?",
+      "revId": "ae4832e5cbc624f32879d85bb4943659265dc4e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
