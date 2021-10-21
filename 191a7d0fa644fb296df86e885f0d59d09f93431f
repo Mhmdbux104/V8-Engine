@@ -33,6 +33,161 @@
       "message": "+Yang\n\nThis feature is currently set to NOT be included by default, but has to be opted into via a build flag. I would like to be able to land this change so that I can stage subsequent changes to DevTools to make it aware of this feature later.",
       "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa42f665_c9a47a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "I left a bunch of comments.\n\nI\u0027d like to have a higher-level discussion on the design doc though, in parallel 😊parallel :)\n\nhttps://docs.google.com/document/d/13hNeeLC2Ve_FVieNndZUUUP15x2O4ltvjnGWwOsMlrU/edit",
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1cef9b_cdf456f9",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "Is there any reason this is limited to data property? We use GetProperty for Error.prepareStackTrace.\n\nThis is why I think implementing this outside of the ECMA262 spec is problematic.\n\nAnother issue here: creating Error.stack has been expensive already. With this, we now require two calls to GetProperty (in addition to Error.prepareStackTrace). I wonder whether we could optimize this somehow, e.g. through a protector cell, or by implementing prepareStackTrace and stackTraceSourceHash as accessors (which sets a flag when the setter is called, cheaper to access).",
+      "range": {
+        "startLine": 2734,
+        "startChar": 44,
+        "endLine": 2734,
+        "endChar": 59
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d0980c_73416dcf",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4997,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "Is that a good idea? Or should we have 0 as hash?\n\nTooling that depend on this otherwise need to guard against this edge case.",
+      "range": {
+        "startLine": 4997,
+        "startChar": 31,
+        "endLine": 4997,
+        "endChar": 43
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57993f69_774f7ed4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5002,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "What happens with two-byte strings? (Strings containing non-ASCII code points)\n\nI\u0027m generally not a fan of converting V8 strings to C strings in order to read it. Maybe we can use FlatStringReader here, and compute the hash (string) on the fly?",
+      "range": {
+        "startLine": 5002,
+        "startChar": 49,
+        "endLine": 5002,
+        "endChar": 58
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d6db2d_d7e9797d",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "Can this actually happen?",
+      "range": {
+        "startLine": 198,
+        "startChar": 34,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56def482_e0b9673f",
+        "filename": "src/utils/hex-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "might be faster and less code to just index into a char array.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28dcd08_e8487c66",
+        "filename": "src/utils/hex-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-10-21T06:28:48Z",
+      "side": 1,
+      "message": "maybe we should just call sprintf with %x?",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
