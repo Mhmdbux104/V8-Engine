@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fc3401_fef9d479",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-21T12:07:28Z",
+      "side": 1,
+      "message": "Are there any spaces that are not placed inside the pointer compression cage (code space?)",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5514e03f_ee6d2c1c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-21T12:07:28Z",
+      "side": 1,
+      "message": "Do we need this hint at all or can we just always use nullptr?",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
