@@ -14,7 +14,7 @@ assertEquals("Mon, 31 Dec 0001 23:52:58 GMT",
     dateOK.toUTCString(), "dateOK.toUTCString()");
 assertEquals("Sat, 30 Dec 0000 23:52:58 GMT",
     dateKO.toUTCString(), "dateKO.toUTCString()");
-assertEquals("शक -77 पौष 10, सोमवार",
+assertEquals("शक सोमवार, 10 पौष -77",
     dateDisplay.format(dateOK), "dateDisplay.format(dateOK)");
-assertEquals("शक -78 पौष 9, शनिवार",
+assertEquals("शक शनिवार, 9 पौष -78",
     dateDisplay.format(dateKO), "dateDisplay.format(dateKO)");
