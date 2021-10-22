@@ -188,6 +188,17 @@ Object StackFrameInfo::GetScriptSourceMappingURL() const {
   return ReadOnlyRoots(GetIsolate()).null_value();
 }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+Handle<String> StackFrameInfo::GetScriptHash() const {
+  if (auto script = GetScript()) {
+    if (script->HasValidSource()) {
+      return script->GetScriptHash();
+    }
+  }
+  return GetIsolate()->factory()->empty_string();
+}
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
+
 namespace {
 
 MaybeHandle<String> FormatEvalOrigin(Isolate* isolate, Handle<Script> script) {

@@ -131,6 +131,11 @@
 #include "src/wasm/wasm-objects.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+#include "src/utils/hex-format.h"
+#include "src/utils/sha-256.h"
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
+
 namespace v8 {
 namespace internal {
 
@@ -4974,6 +4979,40 @@ Object Script::GetNameOrSourceURL() {
   if (!source_url().IsUndefined()) return source_url();
   return name();
 }
+
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+Handle<String> Script::GetScriptHash() {
+  auto isolate = GetIsolate();
+
+  Object maybe_source_hash = source_hash();
+  if (maybe_source_hash.IsString()) {
+    Handle<String> precomputed(String::cast(maybe_source_hash), isolate);
+    if (precomputed->length() > 0) {
+      return precomputed;
+    }
+  }
+
+  Handle<Object> src(source(), isolate);
+  if (!src->IsString()) {
+    return isolate->factory()->empty_string();
+  }
+
+  Handle<String> src_text = Handle<String>::cast(src);
+  char formatted_hash[kSizeOfFormattedSha256Digest];
+  std::unique_ptr<char[]> string_val = src_text->ToCString();
+  size_t len = strlen(string_val.get());
+  uint8_t hash[kSizeOfSha256Digest];
+  SHA256_hash(string_val.get(), len, hash);
+  FormatBytesToHex(formatted_hash, kSizeOfFormattedSha256Digest, hash,
+                   kSizeOfSha256Digest);
+  formatted_hash[kSizeOfSha256Digest * 2] = '\0';
+
+  Handle<String> result =
+      isolate->factory()->NewStringFromAsciiChecked(formatted_hash);
+  set_source_hash(*result);
+  return result;
+}
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
 
 template <typename IsolateT>
 MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(

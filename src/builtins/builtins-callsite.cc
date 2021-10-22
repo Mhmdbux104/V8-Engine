@@ -116,6 +116,19 @@ BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
   return frame->GetScriptNameOrSourceURL();
 }
 
+BUILTIN(CallSitePrototypeGetScriptHash) {
+  HandleScope scope(isolate);
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  CHECK_CALLSITE(frame, "getScriptHash");
+  Handle<String> hash = frame->GetScriptHash();
+  return Object::cast(*hash);
+#else
+  // Should not be callable because this function is not added to the
+  // prototype when the macro is not defined
+  CHECK(false);
+#endif  // V8_SUPPORT_HASH_IN_STACK_TRACE
+}
+
 BUILTIN(CallSitePrototypeGetThis) {
   HandleScope scope(isolate);
   CHECK_CALLSITE(frame, "getThis");

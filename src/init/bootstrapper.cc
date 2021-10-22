@@ -4344,6 +4344,9 @@ void Genesis::InitializeCallSiteBuiltins() {
       {"getMethodName", Builtin::kCallSitePrototypeGetMethodName},
       {"getPosition", Builtin::kCallSitePrototypeGetPosition},
       {"getPromiseIndex", Builtin::kCallSitePrototypeGetPromiseIndex},
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+      {"getScriptHash", Builtin::kCallSitePrototypeGetScriptHash},
+#endif
       {"getScriptNameOrSourceURL",
        Builtin::kCallSitePrototypeGetScriptNameOrSourceURL},
       {"getThis", Builtin::kCallSitePrototypeGetThis},

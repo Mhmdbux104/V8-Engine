@@ -454,6 +454,7 @@ namespace internal {
   CPP(CallSitePrototypeGetPosition)                                            \
   CPP(CallSitePrototypeGetPromiseIndex)                                        \
   CPP(CallSitePrototypeGetScriptNameOrSourceURL)                               \
+  CPP(CallSitePrototypeGetScriptHash)                                          \
   CPP(CallSitePrototypeGetThis)                                                \
   CPP(CallSitePrototypeGetTypeName)                                            \
   CPP(CallSitePrototypeIsAsync)                                                \
