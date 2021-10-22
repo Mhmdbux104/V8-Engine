@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e73aca7_30e87d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-22T19:14:12Z",
+      "side": 1,
+      "message": "I will be working on the explainer updates now that I\u0027ve pushed the change to accommodate Error.prepareStackTrace.\n\nThere is one comment still pending -- you mentioned about multibyte scripts. I\u0027m still working to make sure everything is validated, but I have added, for instance, emoji to sample files and validated that it works as expected. This might be an artifact of using UTF-8. (When I worked on Chakra, we normalized all incoming source code to UTF-8 to work with internally, because of the handy characteristic that UTF-8 only presents a null terminator in the same place a conventional C string would present a null terminator; I carried that expectation over to V8, although you would know better than I if that expectation is accurate).",
+      "revId": "b27943b03cc8d4a912e764cf5e8b9e4cc4239eed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

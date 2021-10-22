@@ -163,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d257c68_b59a77dc",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4997,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-22T19:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83f786f6_3f3be793",
+      "range": {
+        "startLine": 4997,
+        "startChar": 31,
+        "endLine": 4997,
+        "endChar": 43
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57993f69_774f7ed4",
@@ -257,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3fab6c_4fe00ba1",
+        "filename": "src/objects/stack-frame-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-22T19:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b9821e_7857d92e",
+      "range": {
+        "startLine": 198,
+        "startChar": 34,
+        "endLine": 198,
+        "endChar": 46
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56def482_e0b9673f",
@@ -270,6 +318,30 @@
       "writtenOn": "2021-10-21T06:28:48Z",
       "side": 1,
       "message": "might be faster and less code to just index into a char array.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7915ecbc_dbe76dcf",
+        "filename": "src/utils/hex-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-22T19:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56def482_e0b9673f",
       "range": {
         "startLine": 14,
         "startChar": 0,
@@ -317,6 +389,30 @@
       "side": 1,
       "message": "Yeah.... This is what happens when I take a few years off writing native code. 😂",
       "parentUuid": "c28dcd08_e8487c66",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "191a7d0fa644fb296df86e885f0d59d09f93431f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b663f901_302ae92e",
+        "filename": "src/utils/hex-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2021-10-22T19:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88584a8f_87fcdeb9",
       "range": {
         "startLine": 23,
         "startChar": 5,
