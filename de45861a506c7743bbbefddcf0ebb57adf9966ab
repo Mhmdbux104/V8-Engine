@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "39e7c651_9d57ce68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-10-22T05:03:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab331cf_3220fcd8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 60
+      },
+      "revId": "de45861a506c7743bbbefddcf0ebb57adf9966ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "539d5b68_2d3079d6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-21T15:35:32Z",
       "side": 1,
       "message": "I doubt this works. Since left is a subtraction and a use of left_left, OwnedByAddressingOperand(left_left) should never return true as it doesn\u0027t handle kInt32Sub or kInt64Sub.",
+      "range": {
+        "startLine": 610,
+        "startChar": 14,
+        "endLine": 610,
+        "endChar": 49
+      },
+      "revId": "de45861a506c7743bbbefddcf0ebb57adf9966ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68153185_8d2ef455",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-10-22T05:03:17Z",
+      "side": 1,
+      "message": "Yes, I agree. I made a change in PatchSet 5 to allow OwnedByAddressingOperand() to handle Int32Sub/Int64Sub. Given that Int32Sub/Int64Sub does not have memory operands as input or output (correct me if I\u0027m wrong), it has to be part of the memory operand in a Load or Store. In this case the subtrahend has to be a constant because register/immediate - register is not allowed in addressing use.\n\nFor current OwnedByAddressingOperand(), I think it is a insufficient check when from-\u003eopcode() is Add or Sub. Because the Add or Sub need also to be owned by Load and Store. But I think there is no harm by just loosing this condition. Because making a complex addressing \"more complex\" (like B-D+B -\u003e S-D+B) would not increase the latency (but maybe a longer live range in RA?).",
+      "parentUuid": "07a8460c_ec5c08a1",
       "range": {
         "startLine": 610,
         "startChar": 14,
