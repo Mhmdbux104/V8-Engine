@@ -606,7 +606,8 @@ struct BaseWithIndexAndDisplacementMatcher {
         Node* left_left = left_matcher.left().node();
         Node* left_right = left_matcher.right().node();
         if (left_matcher.right().HasResolvedValue()) {
-          if (left_matcher.HasIndexInput() && left_left->OwnedBy(left)) {
+          if (left_matcher.HasIndexInput() &&
+              OwnedByAddressingOperand(left_left)) {
             // ((S - D) + B)
             index = left_matcher.IndexInput();
             scale = left_matcher.scale();
@@ -631,7 +632,8 @@ struct BaseWithIndexAndDisplacementMatcher {
           AddMatcher left_matcher(left);
           Node* left_left = left_matcher.left().node();
           Node* left_right = left_matcher.right().node();
-          if (left_matcher.HasIndexInput() && left_left->OwnedBy(left)) {
+          if (left_matcher.HasIndexInput() &&
+              OwnedByAddressingOperand(left_left)) {
             if (left_matcher.right().HasResolvedValue()) {
               // ((S + D) + B)
               index = left_matcher.IndexInput();
@@ -748,6 +750,16 @@ struct BaseWithIndexAndDisplacementMatcher {
         case IrOpcode::kInt32Add:
         case IrOpcode::kInt64Add:
           // Skip addressing uses.
+          break;
+        case IrOpcode::kInt32Sub:
+          // If the subtrahend is not a constant, it is not an addressing use.
+          if (from->InputAt(1)->opcode() != IrOpcode::kInt32Constant)
+            return false;
+          break;
+        case IrOpcode::kInt64Sub:
+          // If the subtrahend is not a constant, it is not an addressing use.
+          if (from->InputAt(1)->opcode() != IrOpcode::kInt64Constant)
+            return false;
           break;
         case IrOpcode::kStore:
         case IrOpcode::kProtectedStore:
