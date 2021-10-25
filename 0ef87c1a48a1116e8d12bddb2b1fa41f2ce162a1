@@ -34,6 +34,24 @@
       "parentUuid": "d2d6db42_2c8b45b2",
       "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77261ec0_e4ff58cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-10-25T14:06:39Z",
+      "side": 1,
+      "message": "My guess is it\u0027s the combination of --gc-stress + assertOptimized() that is causing the problem, though for some reason, in this particular test, the timing issue only starts to show in a arm64 simulator build running on x64. Maybe adding an option to assertOptimized() that detects the --gc-stress and using it in this test to make assertOptimized() a no-op in stress runs would be enough?",
+      "parentUuid": "2a94a866_1d239be3",
+      "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
