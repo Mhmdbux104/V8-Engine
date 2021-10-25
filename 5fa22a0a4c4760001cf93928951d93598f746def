@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "effc17ed_83765e10",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-25T09:10:02Z",
+      "side": 1,
+      "message": "Cool, so then let\u0027s keep in mind that we might need to change this in the future to only pass nullptr hint for spaces inside the ptr compression region.",
+      "parentUuid": "63f7a9bf_4ff1720e",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec1a9925_f42d5f24",
@@ -83,6 +101,30 @@
       "writtenOn": "2021-10-21T16:41:29Z",
       "side": 1,
       "message": "Wouldn\u0027t BPA anyways ignore the hint if it\u0027s not part of the cage?",
+      "range": {
+        "startLine": 286,
+        "startChar": 40,
+        "endLine": 286,
+        "endChar": 60
+      },
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb73f43_e3346523",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-25T09:10:02Z",
+      "side": 1,
+      "message": "Yes, the issue is that if the hint happens to be inside the cage, it does respect it, and so the mkgrokdump test is now flaky: it passes most of the time (hint outside the cage) but fails sometimes (hint inside the cage)",
+      "parentUuid": "ec1a9925_f42d5f24",
       "range": {
         "startLine": 286,
         "startChar": 40,
@@ -142,6 +184,24 @@
       "side": 1,
       "message": "We also need it to work around a MacOS bug that iirc would bleed PDEs :/",
       "parentUuid": "9e208505_1f10d322",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847bf58e_6a11960b",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-10-25T09:10:02Z",
+      "side": 1,
+      "message": "Right, I guess PA would take care of that with a nullptr hint as well, but we can just leave it like this then I\u0027d say.",
+      "parentUuid": "5b58ee30_f908463c",
       "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
