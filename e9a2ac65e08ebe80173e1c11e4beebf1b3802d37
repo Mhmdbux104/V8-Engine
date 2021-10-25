@@ -199,6 +199,24 @@
       "parentUuid": "dab049cb_8785ce6d",
       "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "445faaee_64e0afbc",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-25T18:01:21Z",
+      "side": 1,
+      "message": "Thanks for getting to the bottom of it, marja@!",
+      "parentUuid": "aa64da1f_6e937140",
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
