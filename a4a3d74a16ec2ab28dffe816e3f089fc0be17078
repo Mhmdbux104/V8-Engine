@@ -33,6 +33,23 @@
       "message": "Hi Adam \u0026 Hannes,\n\nWould you please take a look at this change and give your advice? Thank you!",
       "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8883eb74_42a447aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-10-25T23:05:14Z",
+      "side": 1,
+      "message": "My read of the spec is that this leading-zeros behavior is implementation defined (see https://tc39.es/ecma262/#sec-date.parse), so it does seem like changing this is spec-conformant. And I agree that it seems to be better to have consistent behavior, not depending on the number of zeros.\n\nAdding syg@ as a better reviewer, who\u0027s both V8\u0027s lead for JS standards and an ECMAScript spec co-editor.",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
