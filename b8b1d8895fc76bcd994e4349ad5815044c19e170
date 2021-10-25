@@ -67,6 +67,23 @@
       "message": "LGTM, sorry I missed that one",
       "revId": "b8b1d8895fc76bcd994e4349ad5815044c19e170",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2be93b_03fdf1ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-25T11:53:26Z",
+      "side": 1,
+      "message": "Thanks! Landing now.",
+      "revId": "b8b1d8895fc76bcd994e4349ad5815044c19e170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
