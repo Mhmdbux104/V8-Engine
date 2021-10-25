@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_LINKAGE_H_
 #define V8_COMPILER_LINKAGE_H_
 
+#include "include/v8-fast-api-calls.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/flags.h"
 #include "src/codegen/interface-descriptors.h"
@@ -183,6 +184,41 @@ class LinkageLocation {
 };
 
 using LocationSignature = Signature<LinkageLocation>;
+
+class CallDescriptor;
+
+// This structure represents whether the parameters for a given function
+// should be read from general purpose or FP registers. parameter_count =
+// 255 represents "invalid" signature, a placeholder for non-existing
+// elements in the mapping.
+struct EncodedCSignature {
+ public:
+  EncodedCSignature() = default;
+  EncodedCSignature(uint32_t bitfield, int parameter_count)
+      : bitfield_(bitfield), parameter_count_(parameter_count) {}
+  explicit EncodedCSignature(const compiler::CallDescriptor* desc);
+  explicit EncodedCSignature(const CFunctionInfo* signature);
+
+  bool IsFloat(int index) const;
+  bool IsReturnFloat() const { return IsFloat(kReturnIndex); }
+  void SetFloat(int index);
+  bool IsValid() const { return parameter_count_ < kInvalidParamCount; }
+
+  int ParameterCount() const { return parameter_count_; }
+  int FPParameterCount() const;
+
+  static const EncodedCSignature& Invalid() {
+    static EncodedCSignature kInvalid = {0, kInvalidParamCount};
+    return kInvalid;
+  }
+
+ private:
+  uint32_t bitfield_ = 0;  // Bit i is set if floating point, unset if not.
+
+  static const int kReturnIndex = 31;
+  static const int kInvalidParamCount = kReturnIndex + 1;
+  int parameter_count_ = kInvalidParamCount;
+};
 
 // Describes a call to various parts of the compiler. Every call has the notion
 // of a "target", which is the first input to the call.
