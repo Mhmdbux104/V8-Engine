@@ -124,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb6abc7_54fda468",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3660,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "Yes, that\u0027s how I understood it. What I meant is that doing so hides the register name, which makes it harder to check its usage below. But I am also fine with applying your suggestion + a comment with the register name.",
+      "parentUuid": "7c25a472_3019793e",
+      "range": {
+        "startLine": 3660,
+        "startChar": 21,
+        "endLine": 3660,
+        "endChar": 24
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de938eaa_e9219923",
@@ -770,6 +794,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e70b85_c4967759",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "Sorry, I must have reverted it accidentally, fixed.",
+      "parentUuid": "deb70622_5baf8b65",
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3ab6425_8829a704",
@@ -983,6 +1025,30 @@
       "side": 1,
       "message": "Can you take care of this issue soonish? I think this is a big issue, so we should take care of it quickly.",
       "parentUuid": "61624bf9_9ea192d0",
+      "range": {
+        "startLine": 1324,
+        "startChar": 40,
+        "endLine": 1324,
+        "endChar": 51
+      },
+      "revId": "45d2c73f66c98d962074694f9cd27b01ab68892f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "254afc36_80d71940",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1324,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "Ack. I will work on this next.",
+      "parentUuid": "d84c54ff_cac5f2ae",
       "range": {
         "startLine": 1324,
         "startChar": 40,

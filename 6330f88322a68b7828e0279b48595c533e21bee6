@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8293c4f_e45d5c0b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "Done.\nI don\u0027t see any loads that we save though, since we still have to load the active continuation in the runtime function. Or do you just mean that this simplifies the builtin a bit? (which I agree is a valid argument).\nIt does introduce one more reload of stack_limit_address since it is now clobbered by the runtime call, but the builtin is not finalized yet anyway so I\u0027ll revisit when we start doing measurements.",
+      "parentUuid": "a4be85eb_7d5b5edf",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043455ff_da12d431",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-19T13:43:44Z",
       "side": 1,
       "message": "Is it intentional that you use the kStackLimitAddressOffset here and not kRealStackLimitAddressOffset? In wonder what would happen if an interrupt gets registered concurrently. Would we miss the interrupt? Could it be necessary to check for interrupts whenever we switch the stack?",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d00ba4_12b42088",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "I added this part so that I could test the rest of the builtin without running into a stack overflow, but this is very incomplete and I plan to address this soon.\n\nI will update both limits in a runtime call, under a lock to avoid races with interrupt request, and keep the interrupt limit if an interrupt was requested.",
+      "parentUuid": "043455ff_da12d431",
       "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64207fe7_92500ef3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3768,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "No, this is essentially a temp register, it\u0027s computed inside RecordWriteField based on the object and offset arguments.",
+      "parentUuid": "71f0fa75_dbc83922",
+      "range": {
+        "startLine": 3768,
+        "startChar": 11,
+        "endLine": 3768,
+        "endChar": 24
+      },
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40b92d6c_f880557b",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-10-19T13:43:44Z",
       "side": 1,
       "message": "Why is this the same? Why don\u0027t you just use \"function_data\" instead of \"object\"?",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee0ce9c_34b97c6d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3769,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "(this moved to the runtime function now, so this is just fyi)\nThey just happen to be the same, which means function_data is about to be clobbered by the write barrier. I move function_data to a temporary register below to avoid that, and this DCHECK checks that this is needed.",
+      "parentUuid": "40b92d6c_f880557b",
       "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0b8f09_4742d417",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "I think your understanding is correct: \"active_continuation\" is different here and at the beginning of the builtin, because we switched to the target in the meantime. And the current continuation\u0027s parent is the former \"active_continuation\" (which points to the libc stack in the test).",
+      "parentUuid": "f6fbc36b_82c81c76",
+      "range": {
+        "startLine": 3812,
+        "startChar": 6,
+        "endLine": 3812,
+        "endChar": 25
+      },
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "678201ff_90744412",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-10-19T13:43:44Z",
       "side": 1,
       "message": "I think in the write barrier code you should not use \"object\" and \"slot_address\". I think it would be better to just initialize the these registers to the right values.",
+      "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3751f4be_9d06801f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3831,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "If you mean to just do\n  __ RecordWriteField(wasm_instance, ...)\n  \nthis is not supported, the write barrier assumes a fixed register, see this DCHECK: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;drc\u003da881300a814f28169f4f8dc8f2c390f744d5f892;l\u003d473)\n\nand the wasm instance happens to be in the wrong register, so the move in the previous instruction is necessary AFAICT.",
+      "parentUuid": "678201ff_90744412",
       "revId": "6330f88322a68b7828e0279b48595c533e21bee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

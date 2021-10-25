@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c028347_68898ccc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3667,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c4d78c8_0569a819",
+      "range": {
+        "startLine": 3667,
+        "startChar": 15,
+        "endLine": 3667,
+        "endChar": 23
+      },
+      "revId": "21c09c369b09efb0d4ef7b72114cb4340205f3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84b1245f_1d233440",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-19T13:43:44Z",
       "side": 1,
       "message": "This is awesome, I like it a lot!",
+      "revId": "21c09c369b09efb0d4ef7b72114cb4340205f3a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd415b4_e81bf02c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3693,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:17:35Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "84b1245f_1d233440",
       "revId": "21c09c369b09efb0d4ef7b72114cb4340205f3a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
