@@ -1757,7 +1757,9 @@ void TestCodeSerializerOnePlusOneImpl(bool verify_builtins_count = true) {
           .Build();
   Handle<JSObject> global(isolate->context().global_object(), isolate);
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
   CHECK_EQ(2, Handle<Smi>::cast(copy_result)->value());
 
   if (verify_builtins_count) CHECK_EQ(builtins_count, CountBuiltins());
@@ -1795,17 +1797,7 @@ TEST(CodeSerializerPromotedToCompilationCache) {
   Handle<String> src = isolate->factory()->NewStringFromAsciiChecked(source);
   AlignedCachedData* cache = nullptr;
 
-  Handle<FixedArray> default_host_defined_options =
-      isolate->factory()->NewFixedArray(2);
-  default_host_defined_options->set(0, Smi::FromInt(0));
-  const char* default_host_defined_option_1_string = "custom string";
-  Handle<String> default_host_defined_option_1 =
-      isolate->factory()->NewStringFromAsciiChecked(
-          default_host_defined_option_1_string);
-  default_host_defined_options->set(1, *default_host_defined_option_1);
-
   ScriptDetails default_script_details(src);
-  default_script_details.host_defined_options = default_host_defined_options;
   CompileScriptAndProduceCache(isolate, src, default_script_details, &cache,
                                v8::ScriptCompiler::kNoCompileOptions);
 
@@ -1816,8 +1808,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
 
   {
     ScriptDetails script_details(src);
-    script_details.host_defined_options =
-        default_script_details.host_defined_options;
     MaybeHandle<SharedFunctionInfo> shared =
         isolate->compilation_cache()->LookupScript(src, script_details,
                                                    LanguageMode::kSloppy);
@@ -1827,14 +1817,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
   {
     // Lookup with strictly equal host_defined_options should succeed:
     ScriptDetails script_details(src);
-    Handle<FixedArray> host_defined_options =
-        isolate->factory()->NewFixedArray(2);
-    host_defined_options->set(0, default_host_defined_options->get(0));
-    Handle<String> host_defined_option_1 =
-        isolate->factory()->NewStringFromAsciiChecked(
-            default_host_defined_option_1_string);
-    host_defined_options->set(1, *host_defined_option_1);
-    script_details.host_defined_options = host_defined_options;
     MaybeHandle<SharedFunctionInfo> shared =
         isolate->compilation_cache()->LookupScript(src, script_details,
                                                    LanguageMode::kSloppy);
@@ -1845,8 +1827,6 @@ TEST(CodeSerializerPromotedToCompilationCache) {
     // Lookup with different string with same contents should succeed:
     ScriptDetails script_details(
         isolate->factory()->NewStringFromAsciiChecked(source));
-    script_details.host_defined_options =
-        default_script_details.host_defined_options;
     MaybeHandle<SharedFunctionInfo> shared =
         isolate->compilation_cache()->LookupScript(src, script_details,
                                                    LanguageMode::kSloppy);
@@ -1854,7 +1834,7 @@ TEST(CodeSerializerPromotedToCompilationCache) {
   }
 
   {
-    // Lookup with different string should fail:
+    // Lookup with different name string should fail:
     ScriptDetails script_details(
         isolate->factory()->NewStringFromAsciiChecked("other"));
     MaybeHandle<SharedFunctionInfo> shared =
@@ -1904,13 +1884,12 @@ TEST(CodeSerializerPromotedToCompilationCache) {
   }
 
   {
-    // Lookup with different host_defined_options should fail:
+    // Lookup with different host_defined_options has no impact:
     ScriptDetails script_details(src);
-    script_details.host_defined_options = isolate->factory()->NewFixedArray(5);
     MaybeHandle<SharedFunctionInfo> shared =
         isolate->compilation_cache()->LookupScript(src, script_details,
                                                    LanguageMode::kSloppy);
-    CHECK(shared.is_null());
+    CHECK_EQ(*shared.ToHandleChecked(), *copy);
   }
 
   delete cache;
@@ -1945,7 +1924,9 @@ TEST(CodeSerializerInternalizedString) {
       Factory::JSFunctionBuilder{isolate, orig, isolate->native_context()}
           .Build();
   Handle<Object> orig_result =
-      Execution::Call(isolate, orig_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, orig_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
   CHECK(orig_result->IsInternalizedString());
 
   int builtins_count = CountBuiltins();
@@ -1964,7 +1945,9 @@ TEST(CodeSerializerInternalizedString) {
           .Build();
   CHECK_NE(*orig_fun, *copy_fun);
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
   CHECK(orig_result.is_identical_to(copy_result));
   Handle<String> expected =
       isolate->factory()->NewStringFromAsciiChecked("string1");
@@ -2017,7 +2000,9 @@ TEST(CodeSerializerLargeCodeObject) {
           .Build();
 
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
 
   int result_int;
   CHECK(copy_result->ToInt32(&result_int));
@@ -2097,7 +2082,9 @@ TEST(CodeSerializerLargeCodeObjectWithIncrementalMarking) {
           .Build();
 
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
 
   int result_int;
   CHECK(copy_result->ToInt32(&result_int));
@@ -2147,7 +2134,9 @@ TEST(CodeSerializerLargeStrings) {
           .Build();
 
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
 
   CHECK_EQ(6 * 1999999, Handle<String>::cast(copy_result)->length());
   Handle<Object> property = JSReceiver::GetDataProperty(
@@ -2220,7 +2209,8 @@ TEST(CodeSerializerThreeBigStrings) {
       Factory::JSFunctionBuilder{isolate, copy, isolate->native_context()}
           .Build();
 
-  USE(Execution::Call(isolate, copy_fun, global, 0, nullptr));
+  USE(Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array()));
 
   v8::Maybe<int32_t> result =
       CompileRun("(a + b).length")
@@ -2340,7 +2330,9 @@ TEST(CodeSerializerExternalString) {
           .Build();
 
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
 
   CHECK_EQ(15.0, copy_result->Number());
 
@@ -2404,7 +2396,9 @@ TEST(CodeSerializerLargeExternalString) {
           .Build();
 
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
 
   CHECK_EQ(42.0, copy_result->Number());
 
@@ -2458,7 +2452,9 @@ TEST(CodeSerializerExternalScriptName) {
           .Build();
 
   Handle<Object> copy_result =
-      Execution::Call(isolate, copy_fun, global, 0, nullptr).ToHandleChecked();
+      Execution::CallScript(isolate, copy_fun, global,
+                            isolate->factory()->empty_fixed_array())
+          .ToHandleChecked();
 
   CHECK_EQ(10.0, copy_result->Number());
 

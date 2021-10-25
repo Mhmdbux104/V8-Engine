@@ -51,6 +51,12 @@ struct InvokeParams {
                                             MicrotaskQueue* microtask_queue,
                                             MaybeHandle<Object>* exception_out);
 
+  bool IsScript() const {
+    if (!target->IsJSFunction()) return false;
+    Handle<JSFunction> function = Handle<JSFunction>::cast(target);
+    return function->shared().is_script();
+  }
+
   Handle<Object> target;
   Handle<Object> receiver;
   int argc;
@@ -75,6 +81,7 @@ InvokeParams InvokeParams::SetUpForNew(Isolate* isolate,
   InvokeParams params;
   params.target = constructor;
   params.receiver = isolate->factory()->undefined_value();
+  DCHECK(!params.IsScript());
   params.argc = argc;
   params.argv = argv;
   params.new_target = new_target;
@@ -84,6 +91,7 @@ InvokeParams InvokeParams::SetUpForNew(Isolate* isolate,
   params.is_construct = true;
   params.execution_target = Execution::Target::kCallable;
   params.reschedule_terminate = true;
+  DCHECK(!params.IsScript());
   return params;
 }
 
@@ -95,6 +103,9 @@ InvokeParams InvokeParams::SetUpForCall(Isolate* isolate,
   InvokeParams params;
   params.target = callable;
   params.receiver = NormalizeReceiver(isolate, receiver);
+  // Check for host-defined options argument for scripts.
+  DCHECK_IMPLIES(params.IsScript(), argc == 1);
+  DCHECK_IMPLIES(params.IsScript(), argv[0]->IsFixedArray());
   params.argc = argc;
   params.argv = argv;
   params.new_target = isolate->factory()->undefined_value();
@@ -115,6 +126,9 @@ InvokeParams InvokeParams::SetUpForTryCall(
   InvokeParams params;
   params.target = callable;
   params.receiver = NormalizeReceiver(isolate, receiver);
+  // Check for host-defined options argument for scripts.
+  DCHECK_IMPLIES(params.IsScript(), argc == 1);
+  DCHECK_IMPLIES(params.IsScript(), argv[0]->IsFixedArray());
   params.argc = argc;
   params.argv = argv;
   params.new_target = isolate->factory()->undefined_value();
@@ -163,7 +177,8 @@ Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
 }
 
 MaybeHandle<Context> NewScriptContext(Isolate* isolate,
-                                      Handle<JSFunction> function) {
+                                      Handle<JSFunction> function,
+                                      Handle<FixedArray> host_defined_options) {
   // Creating a script context is a side effect, so abort if that's not
   // allowed.
   if (isolate->debug_execution_mode() == DebugInfo::kSideEffects) {
@@ -235,8 +250,8 @@ MaybeHandle<Context> NewScriptContext(Isolate* isolate,
     }
   }
 
-  Handle<Context> result =
-      isolate->factory()->NewScriptContext(native_context, scope_info);
+  Handle<Context> result = isolate->factory()->NewScriptContext(
+      native_context, scope_info, host_defined_options);
 
   result->Initialize(isolate);
 
@@ -303,11 +318,24 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
       }
       return value;
     }
-
+#ifdef DEBUG
+    if (function->shared().is_script()) {
+      DCHECK(params.IsScript());
+      DCHECK(params.receiver->IsJSGlobalProxy());
+      DCHECK_EQ(params.argc, 1);
+      DCHECK(params.argv[0]->IsFixedArray());
+    } else {
+      DCHECK(!params.IsScript());
+    }
+#endif
     // Set up a ScriptContext when running scripts that need it.
     if (function->shared().needs_script_context()) {
+      DCHECK_EQ(params.argc, 1);
       Handle<Context> context;
-      if (!NewScriptContext(isolate, function).ToHandle(&context)) {
+      Handle<FixedArray> host_defined_options =
+          Handle<FixedArray>::cast(params.argv[0]);
+      if (!NewScriptContext(isolate, function, host_defined_options)
+               .ToHandle(&context)) {
         if (params.message_handling == Execution::MessageHandling::kReport) {
           isolate->ReportPendingMessages();
         }
@@ -424,6 +452,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
 
 MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
                                        const InvokeParams& params) {
+  // DCHECK(!params.IsScript());
   bool is_termination = false;
   MaybeHandle<Object> maybe_result;
   if (params.exception_out != nullptr) {
@@ -475,8 +504,22 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
 MaybeHandle<Object> Execution::Call(Isolate* isolate, Handle<Object> callable,
                                     Handle<Object> receiver, int argc,
                                     Handle<Object> argv[]) {
+  // Use Execution::CallScript instead for scripts:
+  DCHECK_IMPLIES(callable->IsJSFunction(),
+                 !JSFunction::cast(*callable).shared().is_script());
   return Invoke(isolate, InvokeParams::SetUpForCall(isolate, callable, receiver,
                                                     argc, argv));
+}
+
+// static
+MaybeHandle<Object> Execution::CallScript(
+    Isolate* isolate, Handle<JSFunction> script_function,
+    Handle<Object> receiver, Handle<FixedArray> host_defined_options) {
+  DCHECK(script_function->shared().is_script());
+  DCHECK(receiver->IsJSGlobalProxy() || receiver->IsJSGlobalObject());
+  Handle<Object> argument = host_defined_options;
+  return Invoke(isolate, InvokeParams::SetUpForCall(isolate, script_function,
+                                                    receiver, 1, &argument));
 }
 
 MaybeHandle<Object> Execution::CallBuiltin(Isolate* isolate,
@@ -504,10 +547,28 @@ MaybeHandle<Object> Execution::New(Isolate* isolate, Handle<Object> constructor,
 }
 
 // static
+MaybeHandle<Object> Execution::TryCallScript(
+    Isolate* isolate, Handle<JSFunction> script_function,
+    Handle<Object> receiver, Handle<FixedArray> host_defined_options,
+    MessageHandling message_handling, MaybeHandle<Object>* exception_out,
+    bool reschedule_terminate) {
+  DCHECK(script_function->shared().is_script());
+  DCHECK(receiver->IsJSGlobalProxy() || receiver->IsJSGlobalObject());
+  Handle<Object> argument = host_defined_options;
+  return InvokeWithTryCatch(
+      isolate, InvokeParams::SetUpForTryCall(
+                   isolate, script_function, receiver, 1, &argument,
+                   message_handling, exception_out, reschedule_terminate));
+}
+
+// static
 MaybeHandle<Object> Execution::TryCall(
     Isolate* isolate, Handle<Object> callable, Handle<Object> receiver,
     int argc, Handle<Object> argv[], MessageHandling message_handling,
     MaybeHandle<Object>* exception_out, bool reschedule_terminate) {
+  // Use Execution::TryCallScript instead for scripts:
+  DCHECK_IMPLIES(callable->IsJSFunction(),
+                 !JSFunction::cast(*callable).shared().is_script());
   return InvokeWithTryCatch(
       isolate, InvokeParams::SetUpForTryCall(
                    isolate, callable, receiver, argc, argv, message_handling,

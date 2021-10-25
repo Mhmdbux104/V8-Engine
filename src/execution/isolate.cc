@@ -4353,6 +4353,7 @@ MaybeHandle<JSPromise> NewRejectedPromise(Isolate* isolate,
 
 MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
     Handle<Script> referrer, Handle<Object> specifier,
+    Handle<FixedArray> host_defined_options,
     MaybeHandle<Object> maybe_import_assertions_argument) {
   v8::Local<v8::Context> api_context =
       v8::Utils::ToLocal(Handle<Context>::cast(native_context()));
@@ -4384,7 +4385,7 @@ MaybeHandle<JSPromise> Isolate::RunHostImportModuleDynamicallyCallback(
   auto script_or_module = i::Handle<i::ScriptOrModule>::cast(
       this->factory()->NewStruct(i::SCRIPT_OR_MODULE_TYPE));
   script_or_module->set_resource_name(referrer->name());
-  script_or_module->set_host_defined_options(referrer->host_defined_options());
+  script_or_module->set_host_defined_options(*host_defined_options);
   ASSIGN_RETURN_ON_SCHEDULED_EXCEPTION_VALUE(
       this, promise,
       host_import_module_dynamically_with_import_assertions_callback_(
