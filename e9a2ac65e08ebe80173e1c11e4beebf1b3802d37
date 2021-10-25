@@ -97,6 +97,24 @@
       "parentUuid": "8092a8a9_5560d68a",
       "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab9552a_4004618f",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-25T11:54:57Z",
+      "side": 1,
+      "message": "I\u0027m actually not sure either!\n\nThere\u0027s this comment:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/dictionary.h;l\u003d337;drc\u003d81c6f843fdfd8ef660d733289a7a32abe68e247a;bpv\u003d1;bpt\u003d1\n\nBut then again, RequireSlowElements is also called here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/elements.cc;l\u003d2690;drc\u003d81c6f843fdfd8ef660d733289a7a32abe68e247a;bpv\u003d1;bpt\u003d1\n\nwhich doesn\u0027t match any of those conditions.\n\n-\u003e My guess is that it\u0027s not needed here.",
+      "parentUuid": "24a19225_b0a25249",
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
