@@ -52,6 +52,24 @@
       "parentUuid": "2a94a866_1d239be3",
       "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674929ae_0bd71187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-25T15:48:49Z",
+      "side": 1,
+      "message": "Maybe we could add a flag that prevents optimized code from being collected by the GC?",
+      "parentUuid": "77261ec0_e4ff58cd",
+      "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
