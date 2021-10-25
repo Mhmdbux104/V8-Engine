@@ -1438,7 +1438,7 @@ TEST(FunctionApplySample) {
   v8::Local<v8::Function> function = GetFunction(env.local(), "start");
 
   ProfilerHelper helper(env.local());
-  int32_t duration_ms = 100;
+  int32_t duration_ms = 150;
   v8::Local<v8::Value> args[] = {
       v8::Integer::New(env->GetIsolate(), duration_ms)};
   v8::CpuProfile* profile = helper.Run(function, args, arraysize(args), 1000);
@@ -1919,7 +1919,7 @@ TEST(Inlining2) {
   CompileRun(inlining_test_source2);
   v8::Local<v8::Function> function = GetFunction(env.local(), "start");
 
-  v8::Local<v8::Value> args[] = {v8::Integer::New(env->GetIsolate(), 20)};
+  v8::Local<v8::Value> args[] = {v8::Integer::New(env->GetIsolate(), 40)};
   static const unsigned min_samples = 4000;
   static const unsigned min_ext_samples = 0;
   v8::CpuProfile* profile =
@@ -2014,7 +2014,7 @@ TEST(CrossScriptInliningCallerLineNumbers) {
 
   v8::Local<v8::Function> function = GetFunction(env.local(), "start");
 
-  v8::Local<v8::Value> args[] = {v8::Integer::New(env->GetIsolate(), 10)};
+  v8::Local<v8::Value> args[] = {v8::Integer::New(env->GetIsolate(), 50)};
   static const unsigned min_samples = 1000;
   static const unsigned min_ext_samples = 0;
   v8::CpuProfile* profile =
