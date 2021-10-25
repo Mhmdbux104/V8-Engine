@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f9adef_412a1116",
+        "filename": "include/v8-statistics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-10-25T16:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d62ab44a_eda5ead0",
+      "revId": "642d66289da9188ab7256a0e058d4a89a8a29a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4564148e_fee09cb3",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-10-15T19:23:08Z",
       "side": 1,
       "message": "Can we make this have a different name to indicate that it\u0027s returning the memory usage for all profilers on the isolate?",
+      "revId": "642d66289da9188ab7256a0e058d4a89a8a29a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba56a73_faaeeec1",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-10-25T16:59:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4564148e_fee09cb3",
       "revId": "642d66289da9188ab7256a0e058d4a89a8a29a0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
