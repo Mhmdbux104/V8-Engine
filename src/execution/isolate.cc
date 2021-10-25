@@ -364,10 +364,13 @@ uint32_t Isolate::CurrentEmbeddedBlobDataSize() {
 }
 
 base::AddressRegion Isolate::GetShortBuiltinsCallRegion() {
-  DCHECK(V8_ENABLE_NEAR_CODE_RANGE_BOOL);
   DCHECK_LT(CurrentEmbeddedBlobCodeSize(), kShortBuiltinCallsBoundary);
   Address embedded_blob_code_start =
       reinterpret_cast<Address>(CurrentEmbeddedBlobCode());
+  if (embedded_blob_code_start == kNullAddress) {
+    // Return empty region if there's no embedded blob.
+    return base::AddressRegion(kNullAddress, 0);
+  }
   Address embedded_blob_code_end =
       embedded_blob_code_start + CurrentEmbeddedBlobCodeSize();
   Address region_start =
@@ -3730,6 +3733,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       is_short_builtin_calls_enabled_ =
           GetShortBuiltinsCallRegion().contains(heap_.code_region());
     }
+    CHECK_IMPLIES(CurrentEmbeddedBlobCode(), is_short_builtin_calls_enabled_);
   }
 #if V8_EXTERNAL_CODE_SPACE
   if (heap_.code_range()) {
