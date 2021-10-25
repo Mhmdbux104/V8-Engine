@@ -86,6 +86,11 @@ void CodeRangeAddressHint::NotifyFreedCodeRange(Address code_range_start,
 
 CodeRange::~CodeRange() { Free(); }
 
+// static
+size_t CodeRange::GetWritableReservedAreaSize() {
+  return kReservedCodeRangePages * MemoryAllocator::GetCommitPageSize();
+}
+
 bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
                                 size_t requested) {
   DCHECK_NE(requested, 0);
@@ -93,20 +98,25 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     page_allocator = GetPlatformPageAllocator();
   }
 
+  PrintF("=== CodeRange::InitReservation ===\n");
   if (requested <= kMinimumCodeRangeSize) {
     requested = kMinimumCodeRangeSize;
   }
-  const size_t reserved_area =
-      kReservedCodeRangePages * MemoryAllocator::GetCommitPageSize();
+  const size_t reserved_area = GetWritableReservedAreaSize();
+
+  PrintF("=== reserved_area: %#zx\n", reserved_area);
+  PrintF("=== requested: %#zx\n", requested);
   if (requested < (kMaximalCodeRangeSize - reserved_area)) {
     requested += RoundUp(reserved_area, MemoryChunk::kPageSize);
     // Fullfilling both reserved pages requirement and huge code area
     // alignments is not supported (requires re-implementation).
     DCHECK_LE(kMinExpectedOSPageSize, page_allocator->AllocatePageSize());
   }
+  PrintF("=== requested: %#zx\n", requested);
   DCHECK_IMPLIES(kPlatformRequiresCodeRange,
                  requested <= kMaximalCodeRangeSize);
 
+  const size_t kAllocatePageSize = page_allocator->AllocatePageSize();
   VirtualMemoryCage::ReservationParams params;
   params.page_allocator = page_allocator;
   params.reservation_size = requested;
@@ -117,10 +127,10 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
       V8_EXTERNAL_CODE_SPACE_BOOL
           ? base::bits::RoundUpToPowerOfTwo(requested)
           : VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
-  params.base_bias_size = reserved_area;
+  params.base_bias_size = RoundUp(reserved_area, kAllocatePageSize);
   params.page_size = MemoryChunk::kPageSize;
-  params.requested_start_hint = GetCodeRangeAddressHint()->GetAddressHint(
-      requested, page_allocator->AllocatePageSize());
+  params.requested_start_hint =
+      GetCodeRangeAddressHint()->GetAddressHint(requested, kAllocatePageSize);
 
   if (!VirtualMemoryCage::InitReservation(params)) return false;
 
