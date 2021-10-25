@@ -19,6 +19,7 @@
 #include "src/init/v8.h"
 #include "src/security/vm-cage.h"
 #include "src/utils/memcopy.h"
+#include "src/utils/utils.h"
 
 #if V8_LIBC_BIONIC
 #include <malloc.h>
@@ -342,6 +343,15 @@ bool VirtualMemoryCage::InitReservation(
   DCHECK(!reservation_.IsReserved());
 
   const size_t allocate_page_size = params.page_allocator->AllocatePageSize();
+  PrintF("=== VirtualMemoryCage::InitReservation ===\n");
+  PrintF("=== allocate_page_size: %#zx\n", allocate_page_size);
+  PrintF("=== params.reservation_size: %#zx\n", params.reservation_size);
+  PrintF("=== params.base_alignment: %#zx\n", params.base_alignment);
+  PrintF("=== params.base_bias_size: %#zx\n", params.base_bias_size);
+  PrintF("=== params.page_size: %#zx\n", params.page_size);
+  PrintF("=== params.requested_start_hint: %#zx\n",
+         params.requested_start_hint);
+
   CHECK(IsAligned(params.reservation_size, allocate_page_size));
   CHECK(params.base_alignment == ReservationParams::kAnyBaseAlignment ||
         (IsAligned(params.base_alignment, allocate_page_size) &&

@@ -33,7 +33,10 @@ STATIC_ASSERT_ENUM(PageAllocator::kNoAccessWillJitLater,
 
 PageAllocator::PageAllocator()
     : allocate_page_size_(base::OS::AllocatePageSize()),
-      commit_page_size_(base::OS::CommitPageSize()) {}
+      commit_page_size_(base::OS::CommitPageSize()) {
+  printf("== base::OS::AllocatePageSize(): %#zx\n", allocate_page_size_);
+  printf("== base::OS::CommitPageSize(): %#zx\n", commit_page_size_);
+}
 
 void PageAllocator::SetRandomMmapSeed(int64_t seed) {
   base::OS::SetRandomMmapSeed(seed);
