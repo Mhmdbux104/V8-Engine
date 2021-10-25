@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73a1918_cc4745fb",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-25T15:22:11Z",
+      "side": 1,
+      "message": "I think you need to lock this one and the call from the main thread [1] with some Isolate-global mutex.\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d5810;drc\u003d5539ecff898c79b0771340051d62bf81649e448d;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 343,
+        "startChar": 23,
+        "endLine": 343,
+        "endChar": 41
+      },
+      "revId": "f43e1c3a2ac7f1b20540538ce98fcac2de54cabc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
