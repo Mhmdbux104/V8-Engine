@@ -93,17 +93,21 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
     page_allocator = GetPlatformPageAllocator();
   }
 
+  PrintF("=== CodeRange::InitReservation ===\n");
   if (requested <= kMinimumCodeRangeSize) {
     requested = kMinimumCodeRangeSize;
   }
   const size_t reserved_area =
       kReservedCodeRangePages * MemoryAllocator::GetCommitPageSize();
+  PrintF("=== reserved_area: %#zx\n", reserved_area);
+  PrintF("=== requested: %#zx\n", requested);
   if (requested < (kMaximalCodeRangeSize - reserved_area)) {
     requested += RoundUp(reserved_area, MemoryChunk::kPageSize);
     // Fullfilling both reserved pages requirement and huge code area
     // alignments is not supported (requires re-implementation).
     DCHECK_LE(kMinExpectedOSPageSize, page_allocator->AllocatePageSize());
   }
+  PrintF("=== requested: %#zx\n", requested);
   DCHECK_IMPLIES(kPlatformRequiresCodeRange,
                  requested <= kMaximalCodeRangeSize);
 
