@@ -16,6 +16,24 @@
       "message": "I guess this line was deleted by accident.",
       "revId": "2ce9263126edc33e29518eb1df8d1480ffbf7360",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdbd45b1_8db0f2a3",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:21:00Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "76d8ea42_d10b1423",
+      "revId": "2ce9263126edc33e29518eb1df8d1480ffbf7360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c08d9db_b55a31fd",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f80918f_717152a3",
+      "revId": "b5cd362c9a14830ab442f8c9900812d4a77b8920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff88d845_d7fa6376",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd8c44b_acd4d2c1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:21:00Z",
+      "side": 1,
+      "message": "Indeed, I didn\u0027t run it with --verify-heap. The field is not used yet, so I initialize it to undefined for now.",
+      "parentUuid": "ff88d845_d7fa6376",
+      "revId": "b5cd362c9a14830ab442f8c9900812d4a77b8920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a30c682_c94c5573",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-10-19T14:11:59Z",
       "side": 1,
       "message": "Can you add a comment on why we allocate this object in old space directly?",
+      "range": {
+        "startLine": 1885,
+        "startChar": 54,
+        "endLine": 1885,
+        "endChar": 74
+      },
+      "revId": "b5cd362c9a14830ab442f8c9900812d4a77b8920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3aabd9e_a4d59ba1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-25T10:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a30c682_c94c5573",
       "range": {
         "startLine": 1885,
         "startChar": 54,
