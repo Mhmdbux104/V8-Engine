@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac691ff_2cafb6b5",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2578,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-10-25T16:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ced7aa0_d65385c9",
+      "range": {
+        "startLine": 2577,
+        "startChar": 0,
+        "endLine": 2578,
+        "endChar": 40
+      },
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f58719_1194b289",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-21T22:49:15Z",
       "side": 1,
       "message": "Handle\u003cNumberDictionary\u003e dictionary(NumberDictionary::cast(object-\u003eelements()), isolate);",
+      "range": {
+        "startLine": 2580,
+        "startChar": 1,
+        "endLine": 2580,
+        "endChar": 37
+      },
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e7041f_bd7bce1b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2580,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-10-25T16:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f58719_1194b289",
       "range": {
         "startLine": 2580,
         "startChar": 1,
@@ -131,6 +179,24 @@
       "side": 1,
       "message": "Asked around, ishell@ told me it\u0027s never required to call RequireSlowElements, but it\u0027s an optimization: never try to make the elements fast in cases where we know already that it would fail.\n\nI don\u0027t think we\u0027re here in a case where it would surely fail, so omitting it seems like the right thing.",
       "parentUuid": "1ab9552a_4004618f",
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa64da1f_6e937140",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-10-25T16:24:30Z",
+      "side": 1,
+      "message": "Thanks for sharing the context! I was impressed by setting accessor pairs in lookup.cc https://chromium.googlesource.com/v8/v8.git/+/466dd2d77f6dd56a9174d7389e788cb7367d818d/src/objects/lookup.cc#811 and thinking it is better to have in the condition. I\u0027ve updated the patch with this `RequireSlowElements` removed.",
+      "parentUuid": "dab049cb_8785ce6d",
       "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
