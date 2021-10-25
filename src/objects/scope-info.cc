@@ -941,9 +941,11 @@ int ScopeInfo::ParametersStartIndex() const {
 }
 
 int ScopeInfo::FunctionContextSlotIndex(String name) const {
-  DCHECK(name.IsInternalizedString());
-  if (FunctionVariableBits::decode(Flags()) ==
-          VariableAllocationInfo::CONTEXT &&
+  VariableAllocationInfo variableAllocation =
+      FunctionVariableBits::decode(Flags());
+  DCHECK(variableAllocation == VariableAllocationInfo::UNUSED ||
+         name.IsInternalizedString());
+  if (variableAllocation == VariableAllocationInfo::CONTEXT &&
       FunctionName() == name) {
     return function_variable_info_context_or_stack_slot_index();
   }
