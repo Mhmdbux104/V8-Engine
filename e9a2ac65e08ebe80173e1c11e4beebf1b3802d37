@@ -115,6 +115,24 @@
       "parentUuid": "24a19225_b0a25249",
       "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab049cb_8785ce6d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2584,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-25T12:16:13Z",
+      "side": 1,
+      "message": "Asked around, ishell@ told me it\u0027s never required to call RequireSlowElements, but it\u0027s an optimization: never try to make the elements fast in cases where we know already that it would fail.\n\nI don\u0027t think we\u0027re here in a case where it would surely fail, so omitting it seems like the right thing.",
+      "parentUuid": "1ab9552a_4004618f",
+      "revId": "e9a2ac65e08ebe80173e1c11e4beebf1b3802d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
