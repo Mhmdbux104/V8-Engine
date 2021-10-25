@@ -38,17 +38,24 @@ Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size,
   Address result = 0;
   auto it = recently_freed_.find(code_range_size);
   // No recently freed region has been found, try to provide a hint for placing
-  // a code region
+  // a code region.
   if (it == recently_freed_.end() || it->second.empty()) {
     if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
       base::AddressRegion region = Isolate::GetShortBuiltinsCallRegion();
-      DCHECK_LT(region.begin(), region.end());
-      auto memory_ranges = base::OS::GetFreeMemoryRangesWithin(
-          region.begin(), region.end(), code_range_size, alignment);
-      if (!memory_ranges.empty()) {
-        result = memory_ranges.front().start;
-        CHECK(IsAligned(result, alignment));
-        return result;
+      if (!region.is_empty()) {
+        DCHECK_LT(region.begin(), region.end());
+        printf("----------------------------\n");
+        printf("Isolate::GetShortBuiltinsCallRegion: [%#zx, %#zx)\n",
+               region.begin(), region.end());
+        printf("----------------------------\n");
+
+        auto memory_ranges = base::OS::GetFreeMemoryRangesWithin(
+            region.begin(), region.end(), code_range_size, alignment);
+        if (!memory_ranges.empty()) {
+          result = memory_ranges.front().start;
+          CHECK(IsAligned(result, alignment));
+          return result;
+        }
       }
     }
     return RoundUp(FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint),
