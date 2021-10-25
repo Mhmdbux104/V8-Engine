@@ -16,6 +16,23 @@
       "message": "Hi Camillo, PTAL.",
       "revId": "3ba7377fa9e7a058e0bc669f58008d4015ea9fb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090e20f3_a8a3e63d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-25T12:56:28Z",
+      "side": 1,
+      "message": "@Camillo friendly ping.",
+      "revId": "3ba7377fa9e7a058e0bc669f58008d4015ea9fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
