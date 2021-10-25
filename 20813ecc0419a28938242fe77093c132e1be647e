@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e0d676_d5cb0327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-25T09:55:56Z",
+      "side": 1,
+      "message": "Hi Camillo,\n\nI\u0027m gating the content of the DHECK here to fix bug crbug.com/1255105. In case this shouldn\u0027t happen to begin with, let me know and we could open a new bug. PTAL!",
+      "revId": "20813ecc0419a28938242fe77093c132e1be647e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
