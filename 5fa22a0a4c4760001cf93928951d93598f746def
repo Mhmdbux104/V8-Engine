@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "161199bc_6b7925b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-25T09:38:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1fc3401_fef9d479",
@@ -135,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df917f0_7114108e",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-25T09:38:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9fb73f43_e3346523",
+      "range": {
+        "startLine": 286,
+        "startChar": 40,
+        "endLine": 286,
+        "endChar": 60
+      },
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5514e03f_ee6d2c1c",
@@ -202,6 +243,24 @@
       "side": 1,
       "message": "Right, I guess PA would take care of that with a nullptr hint as well, but we can just leave it like this then I\u0027d say.",
       "parentUuid": "5b58ee30_f908463c",
+      "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad449978_56026814",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-25T09:38:43Z",
+      "side": 1,
+      "message": "Unfortunately, we need to fix this on our side as well for Node.\n\nMaybe a better place would be the default platform but I\u0027d suggest leaving it here for now.",
+      "parentUuid": "847bf58e_6a11960b",
       "revId": "5fa22a0a4c4760001cf93928951d93598f746def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
