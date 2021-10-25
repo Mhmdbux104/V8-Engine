@@ -110,6 +110,30 @@
       },
       "revId": "de45861a506c7743bbbefddcf0ebb57adf9966ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c90fc24_2716cccc",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-10-25T10:56:04Z",
+      "side": 1,
+      "message": "I think that\u0027s a reasonable solution. But perhaps add a warning comment in front of OwnedByAddressingOperand that this is just an imperfect heuristic? (It might already be, I\u0027m just worried that someone might think one day this computes anything definite.)",
+      "parentUuid": "68153185_8d2ef455",
+      "range": {
+        "startLine": 610,
+        "startChar": 14,
+        "endLine": 610,
+        "endChar": 49
+      },
+      "revId": "de45861a506c7743bbbefddcf0ebb57adf9966ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
