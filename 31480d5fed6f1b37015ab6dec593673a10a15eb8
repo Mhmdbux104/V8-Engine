@@ -39,6 +39,30 @@
       },
       "revId": "31480d5fed6f1b37015ab6dec593673a10a15eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d5a1b9_924a268b",
+        "filename": "lib/lib.star",
+        "patchSetId": 24
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-26T13:47:23Z",
+      "side": 1,
+      "message": "Tried to reduce nesting by always processing a list, is this better?",
+      "parentUuid": "20b72f29_d26fdc29",
+      "range": {
+        "startLine": 425,
+        "startChar": 16,
+        "endLine": 425,
+        "endChar": 43
+      },
+      "revId": "31480d5fed6f1b37015ab6dec593673a10a15eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
