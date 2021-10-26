@@ -5049,6 +5049,7 @@ void Isolate::AddCodeMemoryChunk(MemoryChunk* chunk) {
 
   MemoryRange new_range{new_page_start, new_page_size};
 
+  base::MutexGuard guard(&code_memory_mutex_);
   AddCodeMemoryRange(new_range);
 #endif  // !defined(V8_TARGET_ARCH_ARM)
 }

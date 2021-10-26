@@ -2088,6 +2088,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   base::Mutex rail_mutex_;
   double load_start_time_ms_ = 0;
 
+  base::Mutex code_memory_mutex_;
+
 #ifdef V8_INTL_SUPPORT
   std::string default_locale_;
 
