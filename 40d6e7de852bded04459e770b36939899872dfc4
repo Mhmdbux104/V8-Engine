@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b184f060_a490df49",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4383,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-26T13:26:33Z",
+      "side": 0,
+      "message": "Do you plan to eventually remove this method? Otherwise I would leave the tests as additional coverage (or call the newly added \nsize_t CpuProfiler::GetEstimatedMemoryUsage() method).",
+      "range": {
+        "startLine": 4383,
+        "startChar": 0,
+        "endLine": 4383,
+        "endChar": 56
+      },
+      "revId": "40d6e7de852bded04459e770b36939899872dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
