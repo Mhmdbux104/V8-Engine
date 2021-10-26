@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec98654_4fa9fde8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T13:16:28Z",
+      "side": 1,
+      "message": "I like how this is used on the non-lib star files. I didn\u0027t look deeper into the implementation though, just one readability comment.",
+      "revId": "31480d5fed6f1b37015ab6dec593673a10a15eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b72f29_d26fdc29",
+        "filename": "lib/lib.star",
+        "patchSetId": 24
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T13:16:28Z",
+      "side": 1,
+      "message": "This code could benefit from less nesting. E.g. extract or simplify something?",
+      "range": {
+        "startLine": 425,
+        "startChar": 16,
+        "endLine": 425,
+        "endChar": 43
+      },
+      "revId": "31480d5fed6f1b37015ab6dec593673a10a15eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
