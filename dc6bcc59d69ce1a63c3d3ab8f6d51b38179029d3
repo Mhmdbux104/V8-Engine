@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdd553a_00ba1f60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T16:38:26Z",
+      "side": 1,
+      "message": "This part is not true, please remove from description.\n\nLet\u0027s figure out in a follow up if the abstraction already supports this.",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "dc6bcc59d69ce1a63c3d3ab8f6d51b38179029d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
