@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42563b2c_937bc529",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-26T14:44:47Z",
+      "side": 1,
+      "message": "LGTM, from high-level p-o-v if Liviu\u0027s comments were also addressed.",
+      "revId": "862910b6f7fa82b8f2b5cfd297e58a8f1ec84017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
