@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda7684f_aebac3e4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3659,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-26T09:35:27Z",
+      "side": 1,
+      "message": "I like this better. If you want you can add a static assert that kJSFunctionRegister is rdi, but that\u0027s up to you.",
+      "revId": "72048b8785bdfa63f365741047bc2a46052a2cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
