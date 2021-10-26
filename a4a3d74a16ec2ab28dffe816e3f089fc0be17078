@@ -85,6 +85,24 @@
       "message": "Hi Ray,\n\nThis CL has non-zero backwards compat risk for Chrome. Date.parse is quite the mess. Date.parse doesn\u0027t have cross-browser compatibility today, and AIUI sites switch on Date.parse behavior depending on e.g. user agent strings. (When I ran your test against Safari and Firefox, both implementations return NaN for all the input strings.)\n\nMy general feeling here is that Date.parse is a lost cause and we should just leave it alone. The interoperable future all browsers have agreed to is to focus on Temporal. Even though this is a small localized change and seems fine -- what\u0027s the motivation for changing this behavior? Is there a concrete case that broke?",
       "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99284c2e_027eabc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-26T12:32:59Z",
+      "side": 1,
+      "message": "Hi Shu-yu,\n\nIt is the trailing \u0027Z\u0027 in string {s0} which causes the NaN problem. YYYY-mm-ddZ only works on V8. It is not a valid date format on both Safari and Firefox.\n\nV8 parses date string YYYY-mm-dd without trailing \u0027Z\u0027 to local timezone, but if a date string has one or more leading zeros, it will be parsed to UTC timezone.\n\nI don\u0027t think it is an expected behavior. My read of source code is that, if leading \u00270\u0027 is neither an {AsciiSign} nor a {FixLengthNumber(4)}, and we do not append a \u0027Z\u0027 in the end, variable {tz} will miss its initialization. That explains why \u002702021-10-22\u0027 is in UTC timezone while \u00272021-10-22\u0027 is in local timezone. So I appended a trailing \u0027Z\u0027 to make test cases not fail unexpectedly on different machines in different timezones.\n\nIt would be another bug. I\u0027d like to fix it later.\n\nThis CL is inspired by v8:bug:12256. It\u0027s not a big problem perhaps, just a little itchy to me. I\u0027d be happy if it could be fixed. :)\n\nTemporal is awesome, I love it.",
+      "parentUuid": "dda92c6c_c1d33dd5",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
