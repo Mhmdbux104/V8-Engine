@@ -369,6 +369,30 @@
       },
       "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3bea97_c125da7e",
+        "filename": "lib/lib.star",
+        "patchSetId": 21
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-26T13:07:51Z",
+      "side": 1,
+      "message": "Done, reverted cq abstraction",
+      "parentUuid": "5c9ea730_cde201ad",
+      "range": {
+        "startLine": 508,
+        "startChar": 4,
+        "endLine": 508,
+        "endChar": 19
+      },
+      "revId": "b6c7e3e979e952f071b0d22bb7c0d9fc2f24cb75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
