@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49456a75_7883ee5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-26T09:47:04Z",
+      "side": 1,
+      "message": "PTAL. The red bots were fixed by the previous CL (https://crrev.com/c/3245114).",
+      "revId": "0a92919532ca824f03b024e1326b4566137c76fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
