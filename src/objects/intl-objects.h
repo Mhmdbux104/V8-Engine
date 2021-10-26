@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_OBJECTS_INTL_OBJECTS_H_
+#define V8_OBJECTS_INTL_OBJECTS_H_
+
 #ifndef V8_INTL_SUPPORT
 #error Internationalization is expected to be enabled.
 #endif  // V8_INTL_SUPPORT
-
-#ifndef V8_OBJECTS_INTL_OBJECTS_H_
-#define V8_OBJECTS_INTL_OBJECTS_H_
 
 #include <map>
 #include <memory>
@@ -28,6 +28,7 @@ class BreakIterator;
 class Collator;
 class FormattedValue;
 class StringEnumeration;
+class TimeZone;
 class UnicodeString;
 }  // namespace U_ICU_NAMESPACE
 
@@ -289,6 +290,26 @@ class Intl {
   static std::set<std::string> SanctionedSimpleUnits();
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> AvailableCalendars(
+      Isolate* isolate);
+
+  V8_WARN_UNUSED_RESULT static bool IsValidTimeZoneName(
+      const icu::TimeZone& tz);
+  V8_WARN_UNUSED_RESULT static bool IsValidTimeZoneName(Isolate* isolate,
+                                                        const std::string& id);
+
+  // Function to support Temporal
+  V8_WARN_UNUSED_RESULT static std::string TimeZoneIdFromIndex(int32_t index);
+
+  V8_WARN_UNUSED_RESULT static Maybe<bool> GetTimeZoneIndex(
+      Isolate* isolate, const std::string& identifier, int32_t* index);
+
+  V8_WARN_UNUSED_RESULT static Maybe<int64_t> GetTimeZoneOffsetMilliseconds(
+      Isolate* isolate, const std::string& id, int64_t millisecond);
+
+  V8_WARN_UNUSED_RESULT static std::string CanonicalizeTimeZoneName(
+      Isolate* isolate, const std::string& identifier);
+
+  V8_WARN_UNUSED_RESULT static MaybeHandle<String> DefaultTimeZone(
       Isolate* isolate);
 };
 
