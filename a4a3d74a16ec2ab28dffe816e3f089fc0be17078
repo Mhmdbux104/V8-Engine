@@ -103,6 +103,41 @@
       "parentUuid": "dda92c6c_c1d33dd5",
       "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b93d2_c673b13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-26T14:28:37Z",
+      "side": 1,
+      "message": "Ah, thanks for the explanation of the test case.\n\nFor years with leading 0s, in this case I think the compat risk is small enough it\u0027s fine to scratch this itch.\n\nStill I\u0027d like to reiterate that it\u0027s safer to leave Date.parse alone, so future changes will also be judged against this metric of likelihood of breaking legacy pages with super weird behavior. In other words, sufficiently big behavior changes, even if a good idea on paper, are likely to be rejected.",
+      "parentUuid": "99284c2e_027eabc3",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7aeeb51_6fe3c0c6",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-26T14:28:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t this changes the behavior of all numeric literals in the input string to skip leading 0s, not just the year? That\u0027s more compat risk than I was initially thinking. Do other browsers skip leading 0s for all numeric literals in the Date.parse input?",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
