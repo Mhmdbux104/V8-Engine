@@ -16,6 +16,24 @@
       "message": "Hi Jakob,\n\nThis is a continuation of my efforts from a couple of months ago to add float support to C calls on arm64. It consists of two parts - hardware and simulator support. The hardware part of this work is already implemented in https://chromium-review.googlesource.com/c/v8/v8/+/3182232. Regarding the simulator work we see here, we chatted with Georg that this solutions is starting to get complicated. \n\nCould you take a look and provide your input on the following questions:\n\n1) Do you think this work is going in a good direction and do you think I should finish and land it mostly as-is?\n2) If we decide to use libffi instead, will the code in V8 look more elegant and could you provide some estimate on the complexity of adding it as a dependency and using it to perform general purpose calls? Do you think I could integrate it in 1-2 days or will it take more than a week?\n\nIf the libffi effort is much more than the few hours I need to polish this CL, then I\u0027d suggest using what we already have implemented, WDYT? In this case, are you up for doing a review afterwards? Thanks in advance!",
       "revId": "63c50fba48b8adcd4e90764a83c1835c58f68bbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed3a7fa2_b633c06f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "\u003e 1) Do you think this work is going in a good direction and do you think I should finish and land it mostly as-is?\n\nSG, or do you see a better alternative? Any remaining issues with the current approach?\n\nI did a quick pass and left a few minor comments, please ping me when ready for a full review.",
+      "parentUuid": "bcf2a75d_ac653634",
+      "revId": "63c50fba48b8adcd4e90764a83c1835c58f68bbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

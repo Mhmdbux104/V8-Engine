@@ -1,0 +1,265 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2326f5c_998d79f8",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "It looks like this struct must have size 64 (typed as int64 by e-c-l), if so please static assert that with a comment.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1966c29d_046a079a",
+        "filename": "src/DEPS",
+        "patchSetId": 36
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Please avoid this by moving the EncodedCSignature to src/execution (it\u0027s used by the simulator after all).",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55881c8f_004b7af9",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 5485,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "nit: In your cleanup pass, please remove these leftover changes.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6414773c_dacf1f93",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Let\u0027s use https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/bits.h;l\u003d29;drc\u003d5539ecff898c79b0771340051d62bf81649e448d instead (and remove the include). Maybe:\n\n return CountPopulation(bitfield_ \u0026 ~(1 \u003c\u003c kReturnIndex))",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c8982d_4ba56c43",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Seems worth a comment.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d95cd17_65ee761d",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Got a constant for this? If it\u0027s the one below, the value is 32 - let\u0027s just reference kInvalidParamCount in the comment.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aeea68_055278fe",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "nit: here and below, please remove the extra ()",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64964b1c_6edc9533",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Please split these changes for 20 max args into a separate CL.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2077bb_caf5bea0",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "`external` what? Please rename to target_address or callee_address or something. Also why not type `Address`?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "764d61c3_f9254230",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "A static assert on the size of MixedType would be good here. Also can we make it `const int64_t*`? Same for double.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc55e2b6_5f524f8e",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Why not a static array of size 20 \u003d\u003d kMaxCParameters?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c421ae79_3da617a6",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Can we add 0 to GEN_MAX_PARAM_COUNT?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25b6bae0_48145b43",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "It never returns false?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6f23ca_3cefd9d6",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "TODO arg10..19?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "846ffef4_13732d0c",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-26T13:09:31Z",
+      "side": 1,
+      "message": "Suggest adding to this condition instead.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
