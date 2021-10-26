@@ -16,6 +16,23 @@
       "message": "LGTM, will formally +1 when I get the committer status for this repo.",
       "revId": "5c07f6cfb3f35b8e000762a884693e772bc4869b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b0ca3c_4a32c8ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357438
+      },
+      "writtenOn": "2021-10-26T12:56:40Z",
+      "side": 1,
+      "message": "LGTM, will formally +1 when I get the committer status for this repo.",
+      "revId": "5c07f6cfb3f35b8e000762a884693e772bc4869b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
