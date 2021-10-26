@@ -54,6 +54,7 @@ export class CodeLogEntry extends LogEntry {
     this._kind = kind;
     this._kindName = kindName;
     this._entry = entry;
+    this._feedbackVector = undefined;
     entry.logEntry = this;
   }
 
@@ -94,6 +95,17 @@ export class CodeLogEntry extends LogEntry {
     return entries.map(each => each.logEntry);
   }
 
+  get feedbackVector() {
+    return this._feedbackVector;
+  }
+
+  setFeedbackVector(fbv) {
+    if (this._feedbackVector) {
+      throw new Error('Double setting FeedbackVector');
+    }
+    this._feedbackVector = fbv;
+  }
+
   toString() {
     return `Code(${this.type})`;
   }
@@ -107,7 +119,60 @@ export class CodeLogEntry extends LogEntry {
   static get propertyNames() {
     return [
       'functionName', 'sourcePosition', 'kindName', 'size', 'type', 'kind',
-      'script', 'source', 'code', 'variants'
+      'script', 'source', 'code', 'feedbackVector', 'variants'
+    ];
+  }
+}
+
+export class FeedbackVectorEntry extends LogEntry {
+  constructor(
+      timestamp, codeEntry, address, length, optimization_marker,
+      optimization_tier, invocation_count, profiler_ticks, string) {
+    super('FeedbackVector', timestamp);
+    this._length = length this._code = codeEntry;
+    this._string = string;
+    this._optimization_marker = optimization_marker;
+    this._optimization_tier = optimization_tier;
+    this._invocation_count = invocation_count;
+    this._profiler_ticks = profiler_ticks;
+  }
+
+  toString() {
+    return `FeedbackVector(l=${this.length})`
+  }
+
+  get length() {
+    return this._length;
+  }
+
+  get code() {
+    return this._code;
+  }
+
+  get string() {
+    return this._string;
+  }
+
+  get optimization_marker() {
+    return this._optimization_marker;
+  }
+
+  get optimization_tier() {
+    return this._optimization_tier;
+  }
+
+  get invocation_count() {
+    return this._invocation_count;
+  }
+
+  get profiler_ticks() {
+    return this._profiler_ticks;
+  }
+
+  static get propertyNames() {
+    return [
+      'length', 'length', 'code', 'optimization_marker', 'optimization_tier',
+      'invocation_count', 'profiler_ticks', 'string'
     ];
   }
 }
