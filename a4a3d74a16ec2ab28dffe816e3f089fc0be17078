@@ -50,6 +50,24 @@
       "message": "My read of the spec is that this leading-zeros behavior is implementation defined (see https://tc39.es/ecma262/#sec-date.parse), so it does seem like changing this is spec-conformant. And I agree that it seems to be better to have consistent behavior, not depending on the number of zeros.\n\nAdding syg@ as a better reviewer, who\u0027s both V8\u0027s lead for JS standards and an ECMAScript spec co-editor.",
       "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f78e3b_b18f3ce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-26T02:28:04Z",
+      "side": 1,
+      "message": "Thank you Adam!\n\nYes. It was just this spec which told me that strings like \u002700000002021-10-26\u0027 could be parsed implementation-specifically. But I would still call parsing \u00270000002021\u0027 to year \u00270202\u0027 and \u002700000002021\u0027 to be invalid a bug. It is just because v8 only reads first up to 9 digits no matter what they are, and considers only three or more digits a valid year, apparently not a designed behavior.\n\nBoth JSC (skipping leading zeros) and Mozilla (strictest) behaviors are good to me. But for lowering the impact to huge plenty of existing javascript code, I like it to just skip leading zeros.",
+      "parentUuid": "8883eb74_42a447aa",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
