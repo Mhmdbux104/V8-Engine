@@ -16,6 +16,46 @@
       "message": "Thanks Michael!!",
       "revId": "4b3995c23f4c81d4d408bcf563c467fe5dce33be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6bed0d_98eb8e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-26T11:05:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4b3995c23f4c81d4d408bcf563c467fe5dce33be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9160fa_aec17b40",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-26T11:05:52Z",
+      "side": 1,
+      "message": "nit: I\u0027d add that the mutex only guards adding pages and not the retrieval which is still signal safe.",
+      "range": {
+        "startLine": 2315,
+        "startChar": 14,
+        "endLine": 2315,
+        "endChar": 38
+      },
+      "revId": "4b3995c23f4c81d4d408bcf563c467fe5dce33be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
