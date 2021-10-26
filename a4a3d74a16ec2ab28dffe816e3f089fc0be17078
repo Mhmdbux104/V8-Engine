@@ -68,6 +68,23 @@
       "parentUuid": "8883eb74_42a447aa",
       "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda92c6c_c1d33dd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-26T09:16:05Z",
+      "side": 1,
+      "message": "Hi Ray,\n\nThis CL has non-zero backwards compat risk for Chrome. Date.parse is quite the mess. Date.parse doesn\u0027t have cross-browser compatibility today, and AIUI sites switch on Date.parse behavior depending on e.g. user agent strings. (When I ran your test against Safari and Firefox, both implementations return NaN for all the input strings.)\n\nMy general feeling here is that Date.parse is a lost cause and we should just leave it alone. The interoperable future all browsers have agreed to is to focus on Temporal. Even though this is a small localized change and seems fine -- what\u0027s the motivation for changing this behavior? Is there a concrete case that broke?",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
