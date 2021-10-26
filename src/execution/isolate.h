@@ -2312,6 +2312,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // A signal-safe vector of heap pages containing code. Used with the
   // v8::Unwinder API.
+  base::Mutex code_memory_pages_mutex_;
   std::atomic<std::vector<MemoryRange>*> code_pages_{nullptr};
   std::vector<MemoryRange> code_pages_buffer1_;
   std::vector<MemoryRange> code_pages_buffer2_;
