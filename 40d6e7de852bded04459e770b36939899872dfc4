@@ -46,6 +46,30 @@
       },
       "revId": "40d6e7de852bded04459e770b36939899872dfc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a075ff2b_b1e39e79",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4383,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-27T08:59:57Z",
+      "side": 0,
+      "message": "Can you call both?\n\n  CHECK_EQ(profiler.GetAllProfilersMemorySize(isolate), 0);\n  CHECK_GT(profiler.GetEstimatedMemoryUsage(), 0);",
+      "parentUuid": "3468879a_bf1e77bf",
+      "range": {
+        "startLine": 4383,
+        "startChar": 0,
+        "endLine": 4383,
+        "endChar": 56
+      },
+      "revId": "40d6e7de852bded04459e770b36939899872dfc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
