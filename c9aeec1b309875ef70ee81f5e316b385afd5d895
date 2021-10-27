@@ -63,6 +63,30 @@
       },
       "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e213d24_74bb7ae8",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T14:05:26Z",
+      "side": 1,
+      "message": "Good point. If we do not move it then the bitfield does not really make any difference, and this should just be `bool parsing_while_debugging_;`",
+      "parentUuid": "22f36c74_6b03f184",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 36
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
