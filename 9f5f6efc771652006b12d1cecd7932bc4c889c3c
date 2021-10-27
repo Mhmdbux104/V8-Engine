@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65419f3a_1e49b5fa",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T12:56:21Z",
+      "side": 1,
+      "message": "Let me know if the wording here is correct or can be improved. I wasn\u0027t really sure what information I should include here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a04e31_56dd1708",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T12:56:21Z",
+      "side": 1,
+      "message": "Needed a separate boolean here, as the `info()` object that would otherwise have the required information only lives in `parser`. Therefore, I can\u0027t use `info()-\u003eparsing_while_debugging()` in `ExpectSemicolon` and instead have to introduce a separate boolean constructor argument to store that information.",
+      "range": {
+        "startLine": 251,
+        "startChar": 13,
+        "endLine": 251,
+        "endChar": 41
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ed1806_6078d278",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T12:56:21Z",
+      "side": 1,
+      "message": "I assumed that we should check this first, before we check for `top_level_await`, as we don\u0027t support top-level await anyways in `DebugEvaluate`, right?",
+      "range": {
+        "startLine": 926,
+        "startChar": 10,
+        "endLine": 926,
+        "endChar": 34
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
