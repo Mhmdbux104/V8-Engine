@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a5cc26_71524988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-27T10:41:23Z",
+      "side": 1,
+      "message": "Michael, PTAL @ heap",
+      "revId": "c32d322178e1107023ef4ab29222460ce340b67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b39a362_2fdafb85",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-10-27T06:11:16Z",
       "side": 1,
       "message": "Can these be const?",
+      "revId": "c32d322178e1107023ef4ab29222460ce340b67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a46106d_e4d89d4b",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-27T10:41:23Z",
+      "side": 1,
+      "message": "They can be const, since they don\u0027t modify the Builtins object.\nHowever, the contents of the slot can be changed. Given that set_code() is not marked as const I think it\u0027ll be a bit less confusing to not add const here too.",
+      "parentUuid": "7b39a362_2fdafb85",
       "revId": "c32d322178e1107023ef4ab29222460ce340b67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
