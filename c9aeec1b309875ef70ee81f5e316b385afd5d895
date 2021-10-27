@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec68b88a_542d33de",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:55:24Z",
+      "side": 1,
+      "message": "Nit: Move the field to the end of the class so that it can be packed with the other bitfields.",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 36
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
