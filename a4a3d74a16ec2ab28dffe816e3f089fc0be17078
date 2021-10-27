@@ -156,6 +156,24 @@
       "parentUuid": "c7aeeb51_6fe3c0c6",
       "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6309ea6_800e2307",
+        "filename": "src/date/dateparser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-27T05:32:21Z",
+      "side": 1,
+      "message": "Besides, hour/minute/second would not be impacted, since they should follow the same rule as year/month/day.\n\nMillisecond parsing doesn\u0027t call { ReadUnsignedNumeral }. It has its own parsing procedure.",
+      "parentUuid": "38bbafe0_3863c0bd",
+      "revId": "a4a3d74a16ec2ab28dffe816e3f089fc0be17078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
