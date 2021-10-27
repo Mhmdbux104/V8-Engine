@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "78f63ae7_cb1c199b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-27T11:53:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbdd553a_00ba1f60",
+      "range": {
+        "startLine": 7,
+        "startChar": 36,
+        "endLine": 7,
+        "endChar": 72
+      },
+      "revId": "dc6bcc59d69ce1a63c3d3ab8f6d51b38179029d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1d4867d4_73600d0e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2021-10-26T16:39:10Z",
       "side": 1,
       "message": "lgtm if comment addressed.\n\nNote also that this is a reland right? It\u0027s common to add a description to what has improved since the revert, so that it doesn\u0027t get reverted again.",
+      "revId": "dc6bcc59d69ce1a63c3d3ab8f6d51b38179029d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c6538f_d21a8ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-27T11:53:32Z",
+      "side": 1,
+      "message": "done, more detail added.",
+      "parentUuid": "1d4867d4_73600d0e",
       "revId": "dc6bcc59d69ce1a63c3d3ab8f6d51b38179029d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
