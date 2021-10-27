@@ -1398,7 +1398,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (frame_access_state()->has_frame()) {
         __ movq(i.OutputRegister(), Operand(rbp, 0));
       } else {
-        __ movq(i.OutputRegister(), rbp);
+        if (i.OutputRegister() != rbp) {
+          __ movq(i.OutputRegister(), rbp);
+        }
       }
       break;
     case kArchStackPointerGreaterThan: {

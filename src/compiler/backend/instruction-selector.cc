@@ -2376,7 +2376,11 @@ void InstructionSelector::VisitLoadFramePointer(Node* node) {
 
 void InstructionSelector::VisitLoadParentFramePointer(Node* node) {
   OperandGenerator g(this);
-  Emit(kArchParentFramePointer, g.DefineAsRegister(node));
+  if (has_frame()) {
+    Emit(kArchParentFramePointer, g.DefineAsRegister(node));
+  } else {
+    Emit(kArchParentFramePointer, g.DefineAsFixed(node, rbp));
+  }
 }
 
 void InstructionSelector::VisitFloat64Acos(Node* node) {
