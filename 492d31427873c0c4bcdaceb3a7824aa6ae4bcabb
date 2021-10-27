@@ -33,6 +33,69 @@
       "message": "What\u0027s the use case of exposing this? I don\u0027t think we are all that rigorous around setting the right VMState.",
       "revId": "492d31427873c0c4bcdaceb3a7824aa6ae4bcabb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daec75a7_fa31744b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-27T16:18:47Z",
+      "side": 1,
+      "message": "some minor first comments, will have to go into more detail tomorrow.",
+      "revId": "492d31427873c0c4bcdaceb3a7824aa6ae4bcabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0dc41a_80308600",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-27T16:18:47Z",
+      "side": 1,
+      "message": "Could you forward declare StateTag / EmbedderStateTag",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "492d31427873c0c4bcdaceb3a7824aa6ae4bcabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cc56e4_18f6bbbe",
+        "filename": "src/execution/thread-local-top.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-27T16:18:47Z",
+      "side": 1,
+      "message": "here we can easily forward declare EmbedderState",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "492d31427873c0c4bcdaceb3a7824aa6ae4bcabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
