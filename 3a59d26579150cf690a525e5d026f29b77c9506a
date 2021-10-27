@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842d43e6_5d18c3a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-27T21:32:38Z",
+      "side": 1,
+      "message": "Manos: PTAL.\n\nAndreas: FYI.\n\nFWIW, switching from traditional stack checks to budget-based interrupt checks appears to provide a small speedup for long-running Liftoff loops!",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
