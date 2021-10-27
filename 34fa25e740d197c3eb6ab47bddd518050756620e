@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48da5c08_454d73a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-10-27T20:32:01Z",
+      "side": 1,
+      "message": "PTAL again, it\u0027s a tiny change compared to the original CL, just compare with Patchset 1.",
+      "revId": "34fa25e740d197c3eb6ab47bddd518050756620e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
