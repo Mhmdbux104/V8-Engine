@@ -93,7 +93,7 @@ GCTracer::Scope::~Scope() {
     tracer_->AddScopeSample(scope_, duration_ms);
     if (scope_ == ScopeId::MC_INCREMENTAL ||
         scope_ == ScopeId::MC_INCREMENTAL_START ||
-        scope_ == MC_INCREMENTAL_FINALIZE) {
+        scope_ == ScopeId::MC_INCREMENTAL_FINALIZE) {
       auto* long_task_stats =
           tracer_->heap_->isolate()->GetCurrentLongTaskStats();
       long_task_stats->gc_full_incremental_wall_clock_duration_us +=
@@ -410,6 +410,11 @@ void GCTracer::Stop(GarbageCollector collector) {
   FetchBackgroundGeneralCounters();
 
   heap_->UpdateTotalGCTime(duration);
+
+  if (current_.type == Event::SCAVENGER ||
+      current_.type == Event::MINOR_MARK_COMPACTOR) {
+    ReportYoungCycleToRecorder();
+  }
 
   if ((current_.type == Event::SCAVENGER ||
        current_.type == Event::MINOR_MARK_COMPACTOR) &&
@@ -1442,6 +1447,24 @@ void GCTracer::ReportIncrementalMarkingStepToRecorder() {
     FlushBatchedIncrementalEvents(incremental_mark_batched_events_,
                                   heap_->isolate());
   }
+}
+
+void GCTracer::ReportYoungCycleToRecorder() {
+  const std::shared_ptr<metrics::Recorder>& recorder =
+      heap_->isolate()->metrics_recorder();
+  DCHECK_NOT_NULL(recorder);
+  if (!recorder->HasEmbedderRecorder()) return;
+  v8::metrics::GarbageCollectionYoungCycle event;
+  // TODO(nikolaos): Total vs main thread time. The former is obviously wrong.
+  event.total_wall_clock_duration_in_us = 42017;
+  event.main_thread_wall_clock_duration_in_us =
+      static_cast<int64_t>(current_.scopes[Scope::SCAVENGER] *
+                           base::Time::kMicrosecondsPerMillisecond);
+  // TODO(nikolaos): Populate these three too, they are obviously wrong.
+  event.collection_rate_in_percent = 0.17;
+  event.efficiency_in_bytes_per_us = 0.42;
+  event.main_thread_efficiency_in_bytes_per_us = 0.37;
+  recorder->AddMainThreadEvent(event, GetContextId(heap_->isolate()));
 }
 
 }  // namespace internal
