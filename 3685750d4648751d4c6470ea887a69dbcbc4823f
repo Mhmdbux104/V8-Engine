@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc27c7c5_7639b08b",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-10-27T22:32:46Z",
+      "side": 1,
+      "message": "Neat! And thanks for thorough comments.",
+      "revId": "3685750d4648751d4c6470ea887a69dbcbc4823f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
