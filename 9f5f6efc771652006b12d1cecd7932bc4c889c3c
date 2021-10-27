@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c902fe8d_1c0d8003",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:28:43Z",
+      "side": 1,
+      "message": "Non-actionable note: Historically, v8 was leaning towards enums for such cases because that makes the call sites more readable. Not sure what is the stance now.",
+      "range": {
+        "startLine": 2152,
+        "startChar": 48,
+        "endLine": 2152,
+        "endChar": 76
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "65419f3a_1e49b5fa",
@@ -19,6 +42,53 @@
         "startChar": 0,
         "endLine": 43,
         "endChar": 39
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3042940_8ec43043",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:28:43Z",
+      "side": 1,
+      "message": "Right, I think this also applies when you are not on a breakpoint (e.g., when you pause from the UI, or if you step from a breakpoint).\n\nMaybe it should say \"while paused in the debugger\".",
+      "parentUuid": "65419f3a_1e49b5fa",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cefad72_2478de73",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:28:43Z",
+      "side": 1,
+      "message": "Other setters in this file name the parameter as `value`. Let us stick to that convention, please.",
+      "range": {
+        "startLine": 260,
+        "startChar": 40,
+        "endLine": 260,
+        "endChar": 63
       },
       "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -89,6 +159,76 @@
         "startChar": 10,
         "endLine": 926,
         "endChar": 34
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c82a99e5_0b568086",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:28:43Z",
+      "side": 1,
+      "message": "Right, I am actually wondering if something this style would not read better:\n\n```\nif (parsing_while_debugging_) {\n  ReportMessageAt(scanner()-\u003elocation(),\n      MessageTemplate::kAwaitNotInDebugEvaluate);\n} else if (flags().allow_harmony_top_level_await()) {\n  ReportMessageAt(scanner()-\u003elocation(),\n      MessageTemplate::kAwaitNotInAsyncContext);\n} else {\n  ReportMessageAt(scanner()-\u003elocation(),\n      MessageTemplate::kAwaitNotInAsyncFunction);\n}",
+      "parentUuid": "57ed1806_6078d278",
+      "range": {
+        "startLine": 926,
+        "startChar": 10,
+        "endLine": 926,
+        "endChar": 34
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14732c00_166f4b2d",
+        "filename": "test/inspector/debugger/evaluate-with-await-on-breakpoint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:28:43Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225f83f6_465b2e65",
+        "filename": "test/inspector/debugger/evaluate-with-await-on-breakpoint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-10-27T13:28:43Z",
+      "side": 1,
+      "message": "How about using something that actually might succeed, e.g. `await Promise.resolve(0)`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 51
       },
       "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
