@@ -934,10 +934,12 @@ class PreParser : public ParserBase<PreParser> {
             AstValueFactory* ast_value_factory,
             PendingCompilationErrorHandler* pending_error_handler,
             RuntimeCallStats* runtime_call_stats, Logger* logger,
-            UnoptimizedCompileFlags flags, bool parsing_on_main_thread = true)
+            UnoptimizedCompileFlags flags, bool parsing_on_main_thread = true,
+            bool parsing_while_debugging = false)
       : ParserBase<PreParser>(zone, scanner, stack_limit, ast_value_factory,
                               pending_error_handler, runtime_call_stats, logger,
-                              flags, parsing_on_main_thread),
+                              flags, parsing_on_main_thread,
+                              parsing_while_debugging),
         use_counts_(nullptr),
         preparse_data_builder_(nullptr),
         preparse_data_builder_buffer_() {

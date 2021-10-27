@@ -247,7 +247,8 @@ class ParserBase {
              AstValueFactory* ast_value_factory,
              PendingCompilationErrorHandler* pending_error_handler,
              RuntimeCallStats* runtime_call_stats, Logger* logger,
-             UnoptimizedCompileFlags flags, bool parsing_on_main_thread)
+             UnoptimizedCompileFlags flags, bool parsing_on_main_thread,
+             bool parsing_while_debugging)
       : scope_(nullptr),
         original_scope_(nullptr),
         function_state_(nullptr),
@@ -257,6 +258,7 @@ class ParserBase {
         runtime_call_stats_(runtime_call_stats),
         logger_(logger),
         parsing_on_main_thread_(parsing_on_main_thread),
+        parsing_while_debugging_(parsing_while_debugging),
         stack_limit_(stack_limit),
         pending_error_handler_(pending_error_handler),
         zone_(zone),
@@ -920,10 +922,13 @@ class ParserBase {
     }
 
     if (scanner()->current_token() == Token::AWAIT && !is_async_function()) {
-      ReportMessageAt(scanner()->location(),
-                      flags().allow_harmony_top_level_await()
-                          ? MessageTemplate::kAwaitNotInAsyncContext
-                          : MessageTemplate::kAwaitNotInAsyncFunction);
+      MessageTemplate error_message =
+          parsing_while_debugging_
+              ? MessageTemplate::kAwaitNotInDebugEvaluate
+              : flags().allow_harmony_top_level_await()
+                    ? MessageTemplate::kAwaitNotInAsyncContext
+                    : MessageTemplate::kAwaitNotInAsyncFunction;
+      ReportMessageAt(scanner()->location(), error_message);
       return;
     }
 
@@ -1560,6 +1565,7 @@ class ParserBase {
   RuntimeCallStats* runtime_call_stats_;
   internal::Logger* logger_;
   bool parsing_on_main_thread_;
+  bool parsing_while_debugging_;
   uintptr_t stack_limit_;
   PendingCompilationErrorHandler* pending_error_handler_;
 
