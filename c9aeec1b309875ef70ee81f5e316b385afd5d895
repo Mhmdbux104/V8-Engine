@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff39f4fe_ee0277a7",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-27T14:05:45Z",
+      "side": 1,
+      "message": "could you make this an enum (similar to REPLMode)?",
+      "range": {
+        "startLine": 2152,
+        "startChar": 47,
+        "endLine": 2152,
+        "endChar": 76
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec68b88a_542d33de",
         "filename": "src/parsing/parse-info.h",
         "patchSetId": 3
@@ -84,6 +107,29 @@
         "startChar": 2,
         "endLine": 348,
         "endChar": 36
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44cee79b_d465194e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-27T14:05:45Z",
+      "side": 1,
+      "message": "can you move this into UnoptimizedCompileFlags?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 41
       },
       "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
