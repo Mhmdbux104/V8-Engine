@@ -16,6 +16,75 @@
       "message": "This is just a conversation starter.",
       "revId": "dbb6b8309a686d630adb1cbd961bf21e9ef7d4c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a2a29d_c95cffcc",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-27T16:07:53Z",
+      "side": 1,
+      "message": "Can we call this for MINOR_MARK_COMPACTOR as well?\nSince both are atomic and both are young generation, it makes sense to me treat them the same.",
+      "range": {
+        "startLine": 415,
+        "startChar": 4,
+        "endLine": 415,
+        "endChar": 30
+      },
+      "revId": "dbb6b8309a686d630adb1cbd961bf21e9ef7d4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05df7280_36e05857",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-27T16:07:53Z",
+      "side": 1,
+      "message": "Let\u0027s leave these as uninitialized (they will get a default -1 value) and update the TODOs accordingly. These hardcoded values will make it harder to figure out issues if we forget to populate one of these values with real values.",
+      "range": {
+        "startLine": 1458,
+        "startChar": 42,
+        "endLine": 1458,
+        "endChar": 47
+      },
+      "revId": "dbb6b8309a686d630adb1cbd961bf21e9ef7d4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bfbc3b7_6e6bd0ed",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-27T16:07:53Z",
+      "side": 1,
+      "message": "nit: Please update the comment in gc-tracer.h line 189 to mention that values are in ms.",
+      "range": {
+        "startLine": 1460,
+        "startChar": 42,
+        "endLine": 1460,
+        "endChar": 43
+      },
+      "revId": "dbb6b8309a686d630adb1cbd961bf21e9ef7d4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
