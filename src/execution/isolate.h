@@ -14,6 +14,7 @@
 #include <vector>
 
 #include "include/v8-context.h"
+#include "include/v8-embedder-state.h"
 #include "include/v8-internal.h"
 #include "include/v8-isolate.h"
 #include "include/v8-metrics.h"
@@ -1274,6 +1275,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   THREAD_LOCAL_TOP_ACCESSOR(ExternalCallbackScope*, external_callback_scope)
 
   THREAD_LOCAL_TOP_ACCESSOR(StateTag, current_vm_state)
+  THREAD_LOCAL_TOP_ACCESSOR(EmbedderState*, current_embedder_state)
 
   void SetData(uint32_t slot, void* data) {
     DCHECK_LT(slot, Internals::kNumIsolateDataSlots);
