@@ -421,6 +421,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void ReportFullCycleToRecorder();
   void ReportIncrementalMarkingStepToRecorder();
+  void ReportYoungCycleToRecorder();
 
   // Pointer to the heap that owns this tracer.
   Heap* heap_;
