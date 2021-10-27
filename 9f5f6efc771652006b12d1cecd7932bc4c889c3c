@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74cedc14_42faab0d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T13:39:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c902fe8d_1c0d8003",
+      "range": {
+        "startLine": 2152,
+        "startChar": 48,
+        "endLine": 2152,
+        "endChar": 76
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "65419f3a_1e49b5fa",
         "filename": "src/common/message-template.h",
         "patchSetId": 1
@@ -84,6 +108,30 @@
       "writtenOn": "2021-10-27T13:28:43Z",
       "side": 1,
       "message": "Other setters in this file name the parameter as `value`. Let us stick to that convention, please.",
+      "range": {
+        "startLine": 260,
+        "startChar": 40,
+        "endLine": 260,
+        "endChar": 63
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc18deed_859ddd58",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T13:39:02Z",
+      "side": 1,
+      "message": "Interesting. By coincidence I looked at `set_script_scope` which doesn\u0027t do that. I changed it to `value` now.",
+      "parentUuid": "7cefad72_2478de73",
       "range": {
         "startLine": 260,
         "startChar": 40,
@@ -190,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07d64182_47126a0c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T13:39:02Z",
+      "side": 1,
+      "message": "I copied that over. Sadly, it still fails on https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8832215696997582993/+/u/Check/await-non-async and I don\u0027t understand why. I would have assumed that all booleans are initialized to `false` and that particular test doesn\u0027t go through `DebugEvaluate`, so it shouldn\u0027t have triggered this codepath?",
+      "parentUuid": "c82a99e5_0b568086",
+      "range": {
+        "startLine": 926,
+        "startChar": 10,
+        "endLine": 926,
+        "endChar": 34
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14732c00_166f4b2d",
         "filename": "test/inspector/debugger/evaluate-with-await-on-breakpoint.js",
         "patchSetId": 1
@@ -201,6 +273,30 @@
       "writtenOn": "2021-10-27T13:28:43Z",
       "side": 1,
       "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245b6143_fe441900",
+        "filename": "test/inspector/debugger/evaluate-with-await-on-breakpoint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T13:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14732c00_166f4b2d",
       "range": {
         "startLine": 1,
         "startChar": 12,
@@ -224,6 +320,30 @@
       "writtenOn": "2021-10-27T13:28:43Z",
       "side": 1,
       "message": "How about using something that actually might succeed, e.g. `await Promise.resolve(0)`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "9f5f6efc771652006b12d1cecd7932bc4c889c3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d2c248_5dba3e1c",
+        "filename": "test/inspector/debugger/evaluate-with-await-on-breakpoint.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T13:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225f83f6_465b2e65",
       "range": {
         "startLine": 21,
         "startChar": 17,
