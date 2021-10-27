@@ -422,6 +422,8 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
     reservation->SetPermissions(chunk->area_end(), page_size,
                                 PageAllocator::kNoAccess);
+    base::OS::AddOrUpdateCETRegion(reinterpret_cast<void*>(chunk->area_start()),
+                                   chunk->area_size());
   }
   // On e.g. Windows, a reservation may be larger than a page and releasing
   // partially starting at |start_free| will also release the potentially

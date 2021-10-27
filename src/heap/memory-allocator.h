@@ -316,12 +316,16 @@ class MemoryAllocator {
     DCHECK(chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE));
     DCHECK_EQ(executable_memory_.find(chunk), executable_memory_.end());
     executable_memory_.insert(chunk);
+    base::OS::AddOrUpdateCETRegion(reinterpret_cast<void*>(chunk->area_start()),
+                                   chunk->area_size());
   }
 
   void UnregisterExecutableMemoryChunk(MemoryChunk* chunk) {
     base::MutexGuard guard(&executable_memory_mutex_);
     DCHECK_NE(executable_memory_.find(chunk), executable_memory_.end());
     executable_memory_.erase(chunk);
+    base::OS::RemoveCETRegion(reinterpret_cast<void*>(chunk->area_start()),
+                              chunk->area_size());
     chunk->heap()->UnregisterUnprotectedMemoryChunk(chunk);
   }
 

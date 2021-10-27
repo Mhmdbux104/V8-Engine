@@ -153,6 +153,8 @@ class V8_BASE_EXPORT OS {
   static char DirectorySeparator();
   static bool isDirectorySeparator(const char ch);
 
+  static bool IsHardwareEnforcedShadowStacksEnabled();
+
   // Opens a temporary file, the file is auto removed on close.
   static FILE* OpenTemporaryFile();
 
@@ -275,6 +277,9 @@ class V8_BASE_EXPORT OS {
   static void AdjustSchedulingParams();
 
   [[noreturn]] static void ExitProcess(int exit_code);
+
+  static void AddOrUpdateCETRegion(void* address, size_t size);
+  static void RemoveCETRegion(void* address, size_t size);
 
  private:
   // These classes use the private memory management API below.

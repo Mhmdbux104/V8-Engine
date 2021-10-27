@@ -669,6 +669,10 @@ void OS::ExitProcess(int exit_code) {
   _exit(exit_code);
 }
 
+void OS::AddOrUpdateCETRegion(void* address, size_t size) {}
+
+void OS::RemoveCETRegion(void* address, size_t size) {}
+
 // ----------------------------------------------------------------------------
 // POSIX date/time support.
 //
@@ -732,6 +736,7 @@ bool OS::isDirectorySeparator(const char ch) {
   return ch == DirectorySeparator();
 }
 
+bool OS::IsHardwareEnforcedShadowStacksEnabled() { return false; }
 
 FILE* OS::OpenTemporaryFile() {
   return tmpfile();
