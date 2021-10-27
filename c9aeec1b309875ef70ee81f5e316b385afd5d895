@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4686e437_0f79c1dc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff39f4fe_ee0277a7",
+      "range": {
+        "startLine": 2152,
+        "startChar": 47,
+        "endLine": 2152,
+        "endChar": 76
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec68b88a_542d33de",
@@ -112,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d5d3831_fb13c1db",
+        "filename": "src/parsing/parse-info.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e213d24_74bb7ae8",
+      "range": {
+        "startLine": 348,
+        "startChar": 2,
+        "endLine": 348,
+        "endChar": 36
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44cee79b_d465194e",
@@ -125,6 +173,30 @@
       "writtenOn": "2021-10-27T14:05:45Z",
       "side": 1,
       "message": "can you move this into UnoptimizedCompileFlags?",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 41
+      },
+      "revId": "c9aeec1b309875ef70ee81f5e316b385afd5d895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e4f293_8f6a856d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-10-27T14:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44cee79b_d465194e",
       "range": {
         "startLine": 251,
         "startChar": 0,
