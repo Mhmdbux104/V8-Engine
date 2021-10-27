@@ -364,10 +364,13 @@ uint32_t Isolate::CurrentEmbeddedBlobDataSize() {
 }
 
 base::AddressRegion Isolate::GetShortBuiltinsCallRegion() {
-  DCHECK(V8_ENABLE_NEAR_CODE_RANGE_BOOL);
   DCHECK_LT(CurrentEmbeddedBlobCodeSize(), kShortBuiltinCallsBoundary);
   Address embedded_blob_code_start =
       reinterpret_cast<Address>(CurrentEmbeddedBlobCode());
+  if (embedded_blob_code_start == kNullAddress) {
+    // Return empty region if there's no embedded blob.
+    return base::AddressRegion(kNullAddress, 0);
+  }
   Address embedded_blob_code_end =
       embedded_blob_code_start + CurrentEmbeddedBlobCodeSize();
   Address region_start =
@@ -5002,6 +5005,7 @@ bool Overlapping(const MemoryRange& a, const MemoryRange& b) {
 #endif  // DEBUG
 
 void Isolate::AddCodeMemoryRange(MemoryRange range) {
+  base::MutexGuard guard(&code_pages_mutex_);
   std::vector<MemoryRange>* old_code_pages = GetCodePages();
   DCHECK_NOT_NULL(old_code_pages);
 #ifdef DEBUG

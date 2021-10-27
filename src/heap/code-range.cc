@@ -35,16 +35,19 @@ Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size,
                                              size_t alignment) {
   base::MutexGuard guard(&mutex_);
 
+  // Try to allocate code range in the preferred region where we can use
+  // short instructions for calling/jumping to embedded builtins.
+  base::AddressRegion preferred_region = Isolate::GetShortBuiltinsCallRegion();
+
   Address result = 0;
   auto it = recently_freed_.find(code_range_size);
   // No recently freed region has been found, try to provide a hint for placing
-  // a code region
+  // a code region.
   if (it == recently_freed_.end() || it->second.empty()) {
-    if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
-      base::AddressRegion region = Isolate::GetShortBuiltinsCallRegion();
-      DCHECK_LT(region.begin(), region.end());
+    if (V8_ENABLE_NEAR_CODE_RANGE_BOOL && !preferred_region.is_empty()) {
       auto memory_ranges = base::OS::GetFreeMemoryRangesWithin(
-          region.begin(), region.end(), code_range_size, alignment);
+          preferred_region.begin(), preferred_region.end(), code_range_size,
+          alignment);
       if (!memory_ranges.empty()) {
         result = memory_ranges.front().start;
         CHECK(IsAligned(result, alignment));
@@ -56,13 +59,12 @@ Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size,
   }
 
   // Try to reuse near code range first.
-  if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
-    base::AddressRegion region = Isolate::GetShortBuiltinsCallRegion();
+  if (V8_ENABLE_NEAR_CODE_RANGE_BOOL && !preferred_region.is_empty()) {
     auto freed_regions_for_size = it->second;
     for (auto it_freed = freed_regions_for_size.rbegin();
          it_freed != freed_regions_for_size.rend(); ++it_freed) {
       Address code_range_start = *it_freed;
-      if (region.contains(code_range_start, code_range_size)) {
+      if (preferred_region.contains(code_range_start, code_range_size)) {
         CHECK(IsAligned(code_range_start, alignment));
         freed_regions_for_size.erase((it_freed + 1).base());
         return code_range_start;
@@ -84,6 +86,11 @@ void CodeRangeAddressHint::NotifyFreedCodeRange(Address code_range_start,
 
 CodeRange::~CodeRange() { Free(); }
 
+// static
+size_t CodeRange::GetWritableReservedAreaSize() {
+  return kReservedCodeRangePages * MemoryAllocator::GetCommitPageSize();
+}
+
 bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
                                 size_t requested) {
   DCHECK_NE(requested, 0);
@@ -94,8 +101,7 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   if (requested <= kMinimumCodeRangeSize) {
     requested = kMinimumCodeRangeSize;
   }
-  const size_t reserved_area =
-      kReservedCodeRangePages * MemoryAllocator::GetCommitPageSize();
+  const size_t reserved_area = GetWritableReservedAreaSize();
   if (requested < (kMaximalCodeRangeSize - reserved_area)) {
     requested += RoundUp(reserved_area, MemoryChunk::kPageSize);
     // Fullfilling both reserved pages requirement and huge code area
@@ -111,14 +117,15 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   // base_alignment should be kAnyBaseAlignment when V8_ENABLE_NEAR_CODE_RANGE
   // is enabled so that InitReservation would not break the alignment in
   // GetAddressHint().
+  const size_t allocate_page_size = page_allocator->AllocatePageSize();
   params.base_alignment =
       V8_EXTERNAL_CODE_SPACE_BOOL
           ? base::bits::RoundUpToPowerOfTwo(requested)
           : VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
-  params.base_bias_size = reserved_area;
+  params.base_bias_size = RoundUp(reserved_area, allocate_page_size);
   params.page_size = MemoryChunk::kPageSize;
-  params.requested_start_hint = GetCodeRangeAddressHint()->GetAddressHint(
-      requested, page_allocator->AllocatePageSize());
+  params.requested_start_hint =
+      GetCodeRangeAddressHint()->GetAddressHint(requested, allocate_page_size);
 
   if (!VirtualMemoryCage::InitReservation(params)) return false;
 
