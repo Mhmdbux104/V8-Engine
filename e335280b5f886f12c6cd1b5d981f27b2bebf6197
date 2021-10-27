@@ -81,6 +81,24 @@
       "parentUuid": "83d33c70_172a687c",
       "revId": "e335280b5f886f12c6cd1b5d981f27b2bebf6197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc8b3285_bce0e7d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T11:53:28Z",
+      "side": 1,
+      "message": "With \"the other\" I mean the CL that splits these builders here on the infra/config side.",
+      "parentUuid": "bc12f2dc_c2a2d1a6",
+      "revId": "e335280b5f886f12c6cd1b5d981f27b2bebf6197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
