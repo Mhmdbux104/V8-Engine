@@ -16,6 +16,29 @@
       "message": "PTAL.",
       "revId": "2c583f9226e46d755e758e4400f0282c7b687707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a19a325_bc90ce60",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-27T13:03:40Z",
+      "side": 1,
+      "message": "Even though it\u0027s not really needed here I think it would still be better to wrap table0 in a table. Right now it seems very clear that no GC can happen here, but we don\u0027t know what may happen in a refactoring. This code here does not seem to get executed so often, so I think the extra handle should be fine.",
+      "range": {
+        "startLine": 1301,
+        "startChar": 4,
+        "endLine": 1301,
+        "endChar": 9
+      },
+      "revId": "2c583f9226e46d755e758e4400f0282c7b687707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
