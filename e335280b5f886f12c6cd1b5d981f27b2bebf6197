@@ -99,6 +99,24 @@
       "parentUuid": "bc12f2dc_c2a2d1a6",
       "revId": "e335280b5f886f12c6cd1b5d981f27b2bebf6197",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a7f411_585b4ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-27T11:57:32Z",
+      "side": 1,
+      "message": "I stopped CQ+2.. Maybe you didn\u0027t understand what I wrote above. I mean:\nPlease do not land this CL before verifying that the builders still work after the other CL (the splitting one) has landed.\n\nIf this CL even lands before the other, it will break the bots. It is a mere clean-up that should come strictly later. AFter the split CL is in effect, which also take 10~ min + some time for some build to appear.",
+      "parentUuid": "fc8b3285_bce0e7d9",
+      "revId": "e335280b5f886f12c6cd1b5d981f27b2bebf6197",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
