@@ -16,6 +16,40 @@
       "message": "Jakob, PTAL",
       "revId": "c32d322178e1107023ef4ab29222460ce340b67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26931fde_7bc12aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-27T06:11:16Z",
+      "side": 1,
+      "message": "Thanks, lgtm.",
+      "revId": "c32d322178e1107023ef4ab29222460ce340b67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b39a362_2fdafb85",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-27T06:11:16Z",
+      "side": 1,
+      "message": "Can these be const?",
+      "revId": "c32d322178e1107023ef4ab29222460ce340b67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
