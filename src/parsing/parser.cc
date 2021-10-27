@@ -420,10 +420,11 @@ Expression* Parser::NewV8RuntimeFunctionForFuzzing(
 }
 
 Parser::Parser(ParseInfo* info)
-    : ParserBase<Parser>(
-          info->zone(), &scanner_, info->stack_limit(),
-          info->GetOrCreateAstValueFactory(), info->pending_error_handler(),
-          info->runtime_call_stats(), info->logger(), info->flags(), true),
+    : ParserBase<Parser>(info->zone(), &scanner_, info->stack_limit(),
+                         info->GetOrCreateAstValueFactory(),
+                         info->pending_error_handler(),
+                         info->runtime_call_stats(), info->logger(),
+                         info->flags(), true, info->parsing_while_debugging()),
       info_(info),
       scanner_(info->character_stream(), flags()),
       preparser_zone_(info->zone()->allocator(), "pre-parser-zone"),

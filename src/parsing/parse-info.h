@@ -256,6 +256,11 @@ class V8_EXPORT_PRIVATE ParseInfo {
   bool allow_eval_cache() const { return allow_eval_cache_; }
   void set_allow_eval_cache(bool value) { allow_eval_cache_ = value; }
 
+  bool parsing_while_debugging() const { return parsing_while_debugging_; }
+  void set_parsing_while_debugging(bool value) {
+    parsing_while_debugging_ = value;
+  }
+
 #if V8_ENABLE_WEBASSEMBLY
   bool contains_asm_module() const { return contains_asm_module_; }
   void set_contains_asm_module(bool value) { contains_asm_module_ = value; }
@@ -340,6 +345,7 @@ class V8_EXPORT_PRIVATE ParseInfo {
   uintptr_t stack_limit_;
   int parameters_end_pos_;
   int max_function_literal_id_;
+  bool parsing_while_debugging_ : 1;
 
   //----------- Inputs+Outputs of parsing and scope analysis -----------------
   std::unique_ptr<Utf16CharacterStream> character_stream_;
