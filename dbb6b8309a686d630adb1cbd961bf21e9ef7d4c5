@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc562feb_4ef39e96",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1458,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-28T09:40:33Z",
+      "side": 1,
+      "message": "If it turns out that the other values are harder to get/implement (I\u0027m not sure all are currently reported) we can just leave them uninitialized in this CL and add them in followup CLs. If the code for the other values get complicated, it might be easier to review that way. I leave the decision up to you.",
+      "parentUuid": "d159e85f_2933f156",
+      "range": {
+        "startLine": 1458,
+        "startChar": 42,
+        "endLine": 1458,
+        "endChar": 47
+      },
+      "revId": "dbb6b8309a686d630adb1cbd961bf21e9ef7d4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bfbc3b7_6e6bd0ed",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 1
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "Ack. I added this also in a few more places that I deemed appropriate. But, as these are many, it would probably be better to add a general comment, that all times are in milliseconds unless otherwise stated.",
       "parentUuid": "7bfbc3b7_6e6bd0ed",
+      "range": {
+        "startLine": 1460,
+        "startChar": 42,
+        "endLine": 1460,
+        "endChar": 43
+      },
+      "revId": "dbb6b8309a686d630adb1cbd961bf21e9ef7d4c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368ef649_602a13a5",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-28T09:40:33Z",
+      "side": 1,
+      "message": "We generally use the same units for all values in an array. I don\u0027t think you need the \"unless otherwise stated\" part since having multiple units is likely to cause issues in the future.",
+      "parentUuid": "c954e6d5_b26ea770",
       "range": {
         "startLine": 1460,
         "startChar": 42,
