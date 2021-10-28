@@ -16,6 +16,24 @@
       "message": "Thanks for the explanations, Ray. I think there\u0027s no real harm in fixing this corner -- all other things being equal, it\u0027s a strict improvement to skip leading 0s.\n\nLet\u0027s keep an eye out for possible breakages though, the likelihood of which, while very small, is still not zero.",
       "revId": "753df9d1d09d5a7744e32a1f3b500515d10bab2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2b6dee_0a0f1a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-10-28T01:57:48Z",
+      "side": 1,
+      "message": "No problem. Thank you!",
+      "parentUuid": "27d9739c_719848dd",
+      "revId": "753df9d1d09d5a7744e32a1f3b500515d10bab2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
