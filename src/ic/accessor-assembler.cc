@@ -1235,6 +1235,10 @@ void AccessorAssembler::HandleStoreICHandlerCase(
       if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) {
         GotoIf(IsPropertyDetailsConst(details), &if_constant);
       }
+      if (p->IsDefineOwn()) {
+        // Take slow path to throw if a private name already exists.
+        GotoIf(IsPrivateSymbol(CAST(p->name())), &if_slow);
+      }
 
       StoreValueByKeyIndex<PropertyDictionary>(
           properties, var_name_index.value(), p->value());
@@ -1347,7 +1351,9 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     {
       TNode<Map> map = CAST(map_or_property_cell);
       HandleStoreICTransitionMapHandlerCase(p, map, miss,
-                                            kCheckPrototypeValidity);
+                                            p->IsAnyStoreOwn()
+                                                ? kDontCheckPrototypeValidity
+                                                : kCheckPrototypeValidity);
       Return(p->value());
     }
   }
@@ -1771,6 +1777,10 @@ void AccessorAssembler::HandleStoreICProtoHandler(
       if (ic_mode == ICMode::kGlobalIC) {
         TailCallRuntime(Runtime::kStoreGlobalIC_Slow, p->context(), p->value(),
                         p->slot(), p->vector(), p->receiver(), p->name());
+      } else if (p->IsAnyStoreOwn()) {
+        // DefineOwnIC and StoreOwnIC shouldn't be using slow proto handlers.
+        CSA_DCHECK(this, Int32FalseConstant());
+        Unreachable();
       } else {
         TailCallRuntime(Runtime::kKeyedStoreIC_Slow, p->context(), p->value(),
                         p->receiver(), p->name());
