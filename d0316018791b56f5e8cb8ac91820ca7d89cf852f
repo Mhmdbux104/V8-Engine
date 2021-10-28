@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a439a7e4_2f1cf98a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-28T07:39:50Z",
+      "side": 1,
+      "message": "PTAL, not sure how much ugliness we really want to allow :P (but hey, I cleaned up other stuff)",
+      "revId": "d0316018791b56f5e8cb8ac91820ca7d89cf852f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
