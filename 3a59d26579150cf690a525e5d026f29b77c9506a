@@ -16,6 +16,80 @@
       "message": "Manos: PTAL.\n\nAndreas: FYI.\n\nFWIW, switching from traditional stack checks to budget-based interrupt checks appears to provide a small speedup for long-running Liftoff loops!",
       "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92eaa47_834c3f55",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-28T11:47:47Z",
+      "side": 1,
+      "message": "This implication is encoded in the code, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d954;drc\u003dbce4410837db6e62211b91ab05edc5fa0eef3ead. I guess it does not hurt to add it here as well, but there is also no benefit.",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94712e56_81e19f66",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-28T11:47:47Z",
+      "side": 1,
+      "message": "can you add the unit here?",
+      "range": {
+        "startLine": 992,
+        "startChar": 42,
+        "endLine": 992,
+        "endChar": 68
+      },
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6352dca_77ad13b8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-28T11:47:47Z",
+      "side": 1,
+      "message": "What about the cached memory start address?",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98179434_a31c9da2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-28T11:47:47Z",
+      "side": 1,
+      "message": "Should we make this a constexpr? This loop does not get executed often for one function, but there may be a lot of functions.",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
