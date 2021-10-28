@@ -3653,7 +3653,7 @@ void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf,
 
 void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // Set up the stackframe.
-  __ EnterFrame(StackFrame::JS_TO_WASM);
+  __ EnterFrame(StackFrame::RETURN_PROMISE_ON_SUSPEND);
 
   // Parameters.
   Register closure = kJSFunctionRegister;                  // rdi
@@ -3836,7 +3836,7 @@ void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // Epilogue.
   // -------------------------------------------
   __ movq(param_count, MemOperand(rbp, kParamCountOffset));
-  __ LeaveFrame(StackFrame::JS_TO_WASM);
+  __ LeaveFrame(StackFrame::RETURN_PROMISE_ON_SUSPEND);
   __ DropArguments(param_count, r8, TurboAssembler::kCountIsInteger,
                    TurboAssembler::kCountExcludesReceiver);
   __ ret(0);
