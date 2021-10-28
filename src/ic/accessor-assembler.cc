@@ -1235,6 +1235,10 @@ void AccessorAssembler::HandleStoreICHandlerCase(
       if (V8_DICT_PROPERTY_CONST_TRACKING_BOOL) {
         GotoIf(IsPropertyDetailsConst(details), &if_constant);
       }
+      if (p->IsDefineOwn()) {
+        // Take slow path to throw if a private name already exists
+        GotoIf(IsPrivateSymbol(CAST(p->name())), &if_slow);
+      }
 
       StoreValueByKeyIndex<PropertyDictionary>(
           properties, var_name_index.value(), p->value());
@@ -1347,7 +1351,9 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     {
       TNode<Map> map = CAST(map_or_property_cell);
       HandleStoreICTransitionMapHandlerCase(p, map, miss,
-                                            kCheckPrototypeValidity);
+                                            p->IsAnyStoreOwn()
+                                                ? kDontCheckPrototypeValidity
+                                                : kCheckPrototypeValidity);
       Return(p->value());
     }
   }
@@ -1679,6 +1685,13 @@ void AccessorAssembler::HandleStoreICProtoHandler(
     const StoreICParameters* p, TNode<StoreHandler> handler, Label* miss,
     ICMode ic_mode, ElementSupport support_elements) {
   Comment("HandleStoreICProtoHandler");
+  if (p->IsAnyStoreOwn()) {
+    // Any of the store own ICs shouldn't be depending on the prototype chain
+    // state, and thus these handlers shouldn't be created at all.
+    CSA_DCHECK(this, Int32FalseConstant());
+    Unreachable();
+    return;
+  }
 
   OnCodeHandler on_code_handler;
   if (support_elements == kSupportElements) {
