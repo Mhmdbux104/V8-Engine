@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e27341d_c559ad93",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-10-29T17:56:17Z",
+      "side": 1,
+      "message": "According to Michael\u0027s comment in the UMA document, this should be \"marked_bytes / allocated_bytes_before_sweeping\". Similarly to Oilpan (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/stats-collector.cc;drc\u003dc497cafe09858c478aa9daa3061e345f0683e61d;l\u003d206), I\u0027m interpreting this as \"bytes after / bytes before\". If that\u0027s right, however, the name \"collection rate\" is indeed misleading here, it should be \"survival rate\" indeed. If we started with 100 bytes and we ended up with 20, I expect the collection rate to be 80%, not 20%.\n\nA different comment: by \"_in_percent\" I expected this to be * 100. Is that so? If yes, it needs to change in Oilpan too.",
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab975cb_e2f9fc5d",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-10-29T17:56:17Z",
+      "side": 1,
+      "message": "Again, according to Michael\u0027s comment in the UMA document, these should be respectively \"freed_bytes / V8.GC.Cycle.Full\" and \"freed_bytes / V8.GC.Cycle.MainThread.Full\". I copied Oilpan again. I\u0027m wondering about the units, though, this is bytes per microsecond that we have here (and in Oilpan).",
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
