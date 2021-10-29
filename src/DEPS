@@ -10,6 +10,8 @@ include_rules = [
   "-src/bigint",
   "+src/bigint/bigint.h",
   "-src/compiler",
+  "+src/compiler/heap-refs.h",
+  "+src/compiler/linkage.h",
   "+src/compiler/pipeline.h",
   "+src/compiler/code-assembler.h",
   "+src/compiler/wasm-compiler.h",
