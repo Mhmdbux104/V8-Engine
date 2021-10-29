@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5500f6_3ca8932d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2021-10-29T16:38:38Z",
+      "side": 1,
+      "message": "I believe that an AVX instruction can be used without a check for AVX being available.",
+      "revId": "64758c63de952552d4b54eb68e32c02d33a728c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c1a4b1_a253d867",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2021-10-29T16:38:38Z",
+      "side": 1,
+      "message": "I believe that vmovups requires AVX which is not checked for here so this can lead to a crash.",
+      "revId": "64758c63de952552d4b54eb68e32c02d33a728c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
