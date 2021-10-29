@@ -125,12 +125,18 @@ TEST_F(UnifiedHeapTest, WriteBarrierCppToV8Reference) {
     api_object->SetAlignedPointerInInternalField(1, kMagicAddress);
     wrappable->SetWrapper(v8_isolate(), api_object);
     JSHeapConsistency::WriteBarrierParams params;
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     auto barrier_type = JSHeapConsistency::GetWriteBarrierType(
         wrappable->wrapper(), params,
         [this]() -> cppgc::HeapHandle& { return cpp_heap().GetHeapHandle(); });
+#pragma GCC diagnostic pop
     EXPECT_EQ(JSHeapConsistency::WriteBarrierType::kMarking, barrier_type);
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
     JSHeapConsistency::DijkstraMarkingBarrier(
         params, cpp_heap().GetHeapHandle(), wrappable->wrapper());
+#pragma GCC diagnostic pop
   }
   CollectGarbageWithoutEmbedderStack(cppgc::Heap::SweepingType::kAtomic);
   EXPECT_EQ(0u, Wrappable::destructor_callcount);
