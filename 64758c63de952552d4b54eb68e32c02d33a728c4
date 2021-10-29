@@ -51,6 +51,24 @@
       "parentUuid": "88c1a4b1_a253d867",
       "revId": "64758c63de952552d4b54eb68e32c02d33a728c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc98a1d_54ea4390",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2021-10-29T17:46:53Z",
+      "side": 1,
+      "message": "Okay, just thought I would report it as I managed to hit the DCHECK with what I think is just a normal native build.",
+      "parentUuid": "a183af02_f58ac2c1",
+      "revId": "64758c63de952552d4b54eb68e32c02d33a728c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
