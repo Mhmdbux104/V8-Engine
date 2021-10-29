@@ -88,6 +88,24 @@
       "parentUuid": "674929ae_0bd71187",
       "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c019ec_e79b7e38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-29T15:28:42Z",
+      "side": 1,
+      "message": "Oh that won\u0027t work, you\u0027d have to actually treat object references in code as strong (and not populate weak_objects_in_code). See VisitEmbeddedPointer in MarkingVisitorBase",
+      "parentUuid": "ce92d476_dd992e52",
+      "revId": "0ef87c1a48a1116e8d12bddb2b1fa41f2ce162a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
