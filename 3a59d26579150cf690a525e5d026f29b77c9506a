@@ -170,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a976fe26_ecd16213",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-29T12:39:15Z",
+      "side": 1,
+      "message": "At first I thought this could be a micro optimization, i.e. avoid that the instance gets spilled twice. It could, however, also be that it tries to avoid to spill a tagged value to avoid an entry in the safepoint map. Maybe both. I think I added the handling for the memory start. It could be that I forgot to add the handling  in line 686. The code in line 704/ line 748 seems useless. Either both the instance and the mem_start should be in regs_to_save, or neither should be.",
+      "parentUuid": "f9a322d9_fb20af7b",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98179434_a31c9da2",
