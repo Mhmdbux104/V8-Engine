@@ -16,6 +16,23 @@
       "message": "I\u0027m resurrecting this CL, PTAL anew.",
       "revId": "b8f96519da59184bea598b82eee96c9d4b25e5d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7203bab2_39c21d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2021-10-29T12:32:32Z",
+      "side": 1,
+      "message": "Nice, LGTM!",
+      "revId": "b8f96519da59184bea598b82eee96c9d4b25e5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
