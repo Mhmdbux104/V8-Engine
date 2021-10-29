@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48e7b11_1db7066e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-10-29T12:20:11Z",
+      "side": 1,
+      "message": "Dominik spotted this a few days ago. This fix makes sure that the main thread\u0027s idle time, waiting for the parallel tasks to join, will be counted in SCAVENGER_SCAVENGE_PARALLEL.",
+      "revId": "db84199c99efce59d94cc465bfecc9d5f00d1f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
