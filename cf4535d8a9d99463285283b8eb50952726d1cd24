@@ -16,6 +16,23 @@
       "message": "ptal :) will land this in a few days after the recent changes had some baking time on Canary",
       "revId": "cf4535d8a9d99463285283b8eb50952726d1cd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3aecf15_18613c94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-29T17:04:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cf4535d8a9d99463285283b8eb50952726d1cd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
