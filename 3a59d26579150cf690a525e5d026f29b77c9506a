@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08f97ae_87e610b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T09:27:51Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "763dd747_297fea29",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92eaa47_834c3f55",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-10-28T11:47:47Z",
       "side": 1,
       "message": "This implication is encoded in the code, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d954;drc\u003dbce4410837db6e62211b91ab05edc5fa0eef3ead. I guess it does not hurt to add it here as well, but there is also no benefit.",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea639222_bea9a864",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T09:27:51Z",
+      "side": 1,
+      "message": "Ack. Looks like that logic was only introduced three weeks ago; I still remember having had to pass --nowasm-tier-up manually before. I\u0027ll drop the implication as it\u0027s useless and runs the risk of causing confusion in the future (when someone drops it and nothing changes).",
+      "parentUuid": "e92eaa47_834c3f55",
       "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9581923b_851de840",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T09:27:51Z",
+      "side": 1,
+      "message": "Done. (It\u0027s kinda meant to be an abstract value though.)",
+      "parentUuid": "94712e56_81e19f66",
+      "range": {
+        "startLine": 992,
+        "startChar": 42,
+        "endLine": 992,
+        "endChar": 68
+      },
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6352dca_77ad13b8",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a322d9_fb20af7b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T09:27:51Z",
+      "side": 1,
+      "message": "That\u0027s not handled specially. I\u0027m not sure why the special handling (see line 1049) was introduced originally. This is modeled after StackCheck() above (see line 686).",
+      "parentUuid": "a6352dca_77ad13b8",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98179434_a31c9da2",
@@ -105,6 +183,47 @@
       "writtenOn": "2021-10-28T11:47:47Z",
       "side": 1,
       "message": "Should we make this a constexpr? This loop does not get executed often for one function, but there may be a lot of functions.",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6432c3_65bfd3c2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T09:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98179434_a31c9da2",
+      "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91893a46_91c5f103",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T09:27:51Z",
+      "side": 1,
+      "message": "This is the special handling of the cached instance mentioned above.",
+      "range": {
+        "startLine": 1049,
+        "startChar": 8,
+        "endLine": 1049,
+        "endChar": 55
+      },
       "revId": "3a59d26579150cf690a525e5d026f29b77c9506a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
