@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939c1e52_c7b251c6",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-29T10:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f99f06_5df6cf31",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aab5fc30_9463afb3",
@@ -294,6 +318,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a85f42_240b2936",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-29T10:11:11Z",
+      "side": 1,
+      "message": "At the moment AbortAll isn\u0027t called concurrently with Enqueue, but that could happen in the future. For now though, this should be safe, Enqueue should never be called after AbortAll.",
+      "parentUuid": "2621ad96_924e79b5",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 108,
+        "endChar": 13
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a603c680_07fa3968",
@@ -307,6 +355,30 @@
       "writtenOn": "2020-11-27T18:49:01Z",
       "side": 1,
       "message": "Cancel() above ensures all workers return. At this point, it should be safe to simply do\nDCHECK(running_background_jobs_.empty());\npending_background_jobs_.clear()\n\nI got confused reading WaitForJobIfRunningOnBackground at first as I thought it was waiting for the (canceled) job to make progress.",
+      "range": {
+        "startLine": 229,
+        "startChar": 4,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "08b59fd99eafcbb88234b608e2c11152062c5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bb55e9_1b04784d",
+        "filename": "src/compiler-dispatcher/compiler-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-29T10:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a603c680_07fa3968",
       "range": {
         "startLine": 229,
         "startChar": 4,

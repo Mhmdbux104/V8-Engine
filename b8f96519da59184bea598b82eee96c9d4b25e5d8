@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "383057b1_e05be6c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-29T10:11:11Z",
+      "side": 1,
+      "message": "I\u0027m resurrecting this CL, PTAL anew.",
+      "revId": "b8f96519da59184bea598b82eee96c9d4b25e5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
