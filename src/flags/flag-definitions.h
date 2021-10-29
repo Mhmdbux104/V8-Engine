@@ -365,8 +365,8 @@ DEFINE_BOOL_READONLY(
     "allocate all objects from young generation to old generation")
 
 // Prevent inline allocation into new space
-DEFINE_NEG_IMPLICATION(single_generation, inline_new)
-DEFINE_NEG_IMPLICATION(single_generation, turbo_allocation_folding)
+/* DEFINE_NEG_IMPLICATION(single_generation, inline_new) */
+/* DEFINE_NEG_IMPLICATION(single_generation, turbo_allocation_folding) */
 
 #ifdef V8_ENABLE_FUTURE
 #define FUTURE_BOOL true
