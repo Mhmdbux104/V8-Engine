@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4c3af0_c4e3e5a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-10-29T08:23:21Z",
+      "side": 1,
+      "message": "Hi Yang,\n\nhere is the updated reland CL on the progress_counter_. The difference is an additional guard (see patchset 1 vs patchset 2) that is required, since both progress_counter_ and progress_total_ may not be set and triggered msan failures.\n\nPTAL!",
+      "revId": "48e900b4c7bb057f0baca559ee029ca22e2af2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
