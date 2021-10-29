@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9960d4b3_41e7bb26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-29T18:19:22Z",
+      "side": 1,
+      "message": "Thanks, LGTM. Can you include the regression test from https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1264462#c1? ",
+      "revId": "ad5eab018a011af75f76f00c844da502453575eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
