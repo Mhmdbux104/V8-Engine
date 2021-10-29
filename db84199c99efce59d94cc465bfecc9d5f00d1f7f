@@ -16,6 +16,46 @@
       "message": "Dominik spotted this a few days ago. This fix makes sure that the main thread\u0027s idle time, waiting for the parallel tasks to join, will be counted in SCAVENGER_SCAVENGE_PARALLEL.",
       "revId": "db84199c99efce59d94cc465bfecc9d5f00d1f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0d5609_1fe54e47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-29T12:33:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "db84199c99efce59d94cc465bfecc9d5f00d1f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d989d6_26e16d9e",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-29T12:33:50Z",
+      "side": 1,
+      "message": "nit: This is already covered by GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL *in ScavengerCollector::CollectGarbage*.\n(adding a reference to where it\u0027s traced)",
+      "range": {
+        "startLine": 198,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 6
+      },
+      "revId": "db84199c99efce59d94cc465bfecc9d5f00d1f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
