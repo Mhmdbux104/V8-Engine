@@ -33,6 +33,24 @@
       "message": "I believe that vmovups requires AVX which is not checked for here so this can lead to a crash.",
       "revId": "64758c63de952552d4b54eb68e32c02d33a728c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a183af02_f58ac2c1",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-29T17:39:58Z",
+      "side": 1,
+      "message": "Oh yea, I think we might be missing something here https://source.chromium.org/chromium/chromium/src/+/eaaaed9735f4cc94d9aa9ff2e0c17a90b1f76701:v8/src/codegen/ia32/assembler-ia32.cc;l\u003d327-329\n\nFMA3 requires AVX, so we should never hit this crash in practice. I can fix this later on when I implement QFMA for ia32, but if it\u0027s blocking anything I can work on this first. Thanks for the report!",
+      "parentUuid": "88c1a4b1_a253d867",
+      "revId": "64758c63de952552d4b54eb68e32c02d33a728c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
