@@ -104,47 +104,43 @@ bool DataRange::get() {
 }
 
 ValueType GetValueType(DataRange* data, bool liftoff_as_reference,
-                       uint32_t num_types, bool include_packed_types = false) {
-  constexpr ValueType types[] = {
-      kWasmI8,
-      kWasmI16,
-      kWasmI32,
-      kWasmI64,
-      kWasmF32,
-      kWasmF64,
-      kWasmS128,
-      kWasmExternRef,
-      kWasmFuncRef,
-      kWasmEqRef,
-      ValueType::Ref(HeapType(HeapType::kI31), kNullable),
-      kWasmAnyRef,
-      ValueType::Ref(HeapType(HeapType::kData), kNullable)};
+                       uint32_t num_types = 0, bool nullable = true,
+                       bool include_packed_types = false,
+                       bool include_generics = true) {
+  std::vector<ValueType> types{
+      kWasmI32, kWasmI64, kWasmF32, kWasmF64, kWasmS128, kWasmFuncRef,
+  };
 
-  constexpr int kLiftoffOnlyTypeCount = 4;  // at the end of {types}.
-  constexpr int kPackedOnlyTypeCount = 2;   // at the begining of {types}.
-
-  if (liftoff_as_reference) {
-    uint32_t id;
-    if (include_packed_types) {
-      id = data->get<uint8_t>() % (arraysize(types) + num_types);
-    } else {
-      id = kPackedOnlyTypeCount +
-           (data->get<uint8_t>() %
-            (arraysize(types) + num_types - kPackedOnlyTypeCount));
-    }
-    if (id >= arraysize(types)) {
-      return ValueType::Ref(id - arraysize(types), kNullable);
-    }
-    return types[id];
-  }
   if (include_packed_types) {
-    return types[data->get<uint8_t>() %
-                 (arraysize(types) - kLiftoffOnlyTypeCount)];
+    types.insert(types.end(), {kWasmI8, kWasmI16});
   }
-  return types[kPackedOnlyTypeCount +
-               (data->get<uint8_t>() %
-                (arraysize(types) - kPackedOnlyTypeCount -
-                 kLiftoffOnlyTypeCount))];
+
+  if (!liftoff_as_reference) {
+    return types[data->get<uint8_t>() % types.size()];
+  }
+
+  if (nullable) {
+    types.insert(types.end(),
+                 {ValueType::Ref(HeapType(HeapType::kI31), kNullable),
+                  ValueType::Ref(HeapType(HeapType::kExtern), kNullable)});
+  }
+
+  if (include_generics) {
+    types.insert(types.end(), {kWasmDataRef, kWasmAnyRef, kWasmEqRef});
+  }
+
+  uint32_t id = data->get<uint8_t>() % (types.size() + num_types);
+  if (id >= types.size()) {
+    return ValueType::Ref(id - (uint32_t)types.size(),
+                          nullable ? kNullable : kNonNullable);
+  }
+
+  if (types[id].is_reference()) {
+    return ValueType::Ref(types[id].heap_type(),
+                          nullable ? kNullable : kNonNullable);
+  }
+
+  return types[id];
 }
 
 class WasmGenerator {
@@ -818,11 +814,11 @@ class WasmGenerator {
     builder_->EmitWithI32V(kExprRefNull, type.code());
   }
 
-  bool get_local_ref(HeapType type, DataRange* data) {
+  bool get_local_ref(HeapType type, DataRange* data, bool nullable) {
     Var local = GetRandomLocal(data);
     // TODO(manoskouk): Ideally we would check for subtyping here over type
     // equality, but we don't have a module.
-    if (local.is_valid() && local.type.is_object_reference() &&
+    if (nullable && local.is_valid() && local.type.is_object_reference() &&
         type == local.type.heap_type()) {
       builder_->EmitWithU32V(kExprLocalGet, local.index);
       return true;
@@ -831,19 +827,27 @@ class WasmGenerator {
     return false;
   }
 
-  bool new_object(HeapType type, DataRange* data) {
+  bool new_object(HeapType type, DataRange* data, bool nullable) {
     DCHECK(liftoff_as_reference_ && type.is_index());
-    bool new_default = data->get<bool>();
+
     uint32_t index = type.ref_index();
+    bool new_default = data->get<bool>();
+
     if (builder_->builder()->IsStructType(index)) {
-      if (new_default) {
+      StructType* struct_gen = builder_->builder()->GetStructType(index);
+      int field_count = struct_gen->field_count();
+      bool can_be_defaultable = false;
+
+      for (int i = 0; i < field_count && can_be_defaultable; i++) {
+        can_be_defaultable &= struct_gen->field(i).is_defaultable();
+      }
+
+      if (new_default && can_be_defaultable) {
         builder_->EmitWithPrefix(kExprRttCanon);
         builder_->EmitU32V(index);
         builder_->EmitWithPrefix(kExprStructNewDefaultWithRtt);
         builder_->EmitU32V(index);
       } else {
-        StructType* struct_gen = builder_->builder()->GetStructType(index);
-        int field_count = struct_gen->field_count();
         for (int i = 0; i < field_count; i++) {
           Generate(struct_gen->field(i).Unpacked(), data);
         }
@@ -853,7 +857,11 @@ class WasmGenerator {
         builder_->EmitU32V(index);
       }
     } else if (builder_->builder()->IsArrayType(index)) {
-      if (new_default) {
+      bool can_be_defaultable = builder_->builder()
+                                    ->GetArrayType(index)
+                                    ->element_type()
+                                    .is_defaultable();
+      if (new_default && can_be_defaultable) {
         Generate(kWasmI32, data);
         builder_->EmitWithPrefix(kExprRttCanon);
         builder_->EmitU32V(index);
@@ -912,8 +920,9 @@ class WasmGenerator {
     builder_->EmitU32V(index);
   }
 
-  bool table_get(HeapType type, DataRange* data) {
-    ValueType needed_type = ValueType::Ref(type, kNullable);
+  bool table_get(HeapType type, DataRange* data, bool nullable) {
+    ValueType needed_type =
+        ValueType::Ref(type, nullable ? kNullable : kNonNullable);
     int table_count = builder_->builder()->NumTables();
     ZoneVector<uint32_t> table(builder_->builder()->zone());
     for (int i = 0; i < table_count; i++) {
@@ -966,7 +975,8 @@ class WasmGenerator {
     builder_->EmitU32V(table[second_index]);
   }
 
-  bool array_get_helper(ValueType value_type, DataRange* data) {
+  bool array_get_helper(ValueType value_type, DataRange* data,
+                        bool nullable = true) {
     WasmModuleBuilder* builder = builder_->builder();
     ZoneVector<uint32_t> array_indices(builder->zone());
 
@@ -979,7 +989,7 @@ class WasmGenerator {
 
     if (!array_indices.empty()) {
       int index = data->get<uint8_t>() % static_cast<int>(array_indices.size());
-      GenerateRef(HeapType(array_indices[index]), data);
+      GenerateRef(HeapType(array_indices[index]), data, nullable);
       Generate(kWasmI32, data);
       if (builder->GetArrayType(array_indices[index])
               ->element_type()
@@ -1005,9 +1015,10 @@ class WasmGenerator {
       Generate<wanted_kind>(data);
     }
   }
-  bool array_get_ref(HeapType type, DataRange* data) {
-    ValueType needed_type = ValueType::Ref(type, kNullable);
-    return array_get_helper(needed_type, data);
+  bool array_get_ref(HeapType type, DataRange* data, bool nullable) {
+    ValueType needed_type =
+        ValueType::Ref(type, nullable ? kNullable : kNonNullable);
+    return array_get_helper(needed_type, data, nullable);
   }
 
   void i31_get(DataRange* data) {
@@ -1060,7 +1071,8 @@ class WasmGenerator {
     builder_->EmitU32V(array_indices[index]);
   }
 
-  bool struct_get_helper(ValueType value_type, DataRange* data) {
+  bool struct_get_helper(ValueType value_type, DataRange* data,
+                         bool nullable = true) {
     WasmModuleBuilder* builder = builder_->builder();
     ZoneVector<uint32_t> field_index(builder->zone());
     ZoneVector<uint32_t> struct_index(builder->zone());
@@ -1076,7 +1088,7 @@ class WasmGenerator {
     }
     if (!field_index.empty()) {
       int index = data->get<uint8_t>() % static_cast<int>(field_index.size());
-      GenerateRef(HeapType(struct_index[index]), data);
+      GenerateRef(HeapType(struct_index[index]), data, nullable);
       if (builder->GetStructType(struct_index[index])
               ->field(field_index[index])
               .is_packed()) {
@@ -1101,9 +1113,10 @@ class WasmGenerator {
     }
   }
 
-  bool struct_get_ref(HeapType type, DataRange* data) {
-    ValueType needed_type = ValueType::Ref(type, kNullable);
-    return struct_get_helper(needed_type, data);
+  bool struct_get_ref(HeapType type, DataRange* data, bool nullable) {
+    ValueType needed_type =
+        ValueType::Ref(type, nullable ? kNullable : kNonNullable);
+    return struct_get_helper(needed_type, data, nullable);
   }
 
   void struct_set(DataRange* data) {
@@ -1148,7 +1161,8 @@ class WasmGenerator {
   }
 
   using GenerateFn = void (WasmGenerator::*const)(DataRange*);
-  using GenerateFnWithHeap = bool (WasmGenerator::*const)(HeapType, DataRange*);
+  using GenerateFnWithHeap = bool (WasmGenerator::*const)(HeapType, DataRange*,
+                                                          bool);
 
   template <size_t N>
   void GenerateOneOf(GenerateFn (&alternatives)[N], DataRange* data) {
@@ -1161,7 +1175,7 @@ class WasmGenerator {
   }
 
   template <size_t N>
-  void GenerateOneOf(GenerateFnWithHeap (&alternatives)[N], HeapType type,
+  bool GenerateOneOf(GenerateFnWithHeap (&alternatives)[N], HeapType type,
                      DataRange* data, bool nullability = true) {
     static_assert(N < std::numeric_limits<uint8_t>::max(),
                   "Too many alternatives. Use a bigger type if needed.");
@@ -1170,23 +1184,27 @@ class WasmGenerator {
 
     if (nullability && index == N) {
       ref_null(type, data);
-      return;
+      return true;
     }
 
     for (int i = index; i < static_cast<int>(N); i++) {
-      if ((this->*alternatives[i])(type, data)) {
-        return;
+      if ((this->*alternatives[i])(type, data, nullability)) {
+        return true;
       }
     }
 
     for (int i = 0; i < index; i++) {
-      if ((this->*alternatives[i])(type, data)) {
-        return;
+      if ((this->*alternatives[i])(type, data, nullability)) {
+        return true;
       }
     }
 
-    DCHECK(nullability);
-    ref_null(type, data);
+    if (nullability) {
+      ref_null(type, data);
+      return true;
+    }
+
+    return false;
   }
 
   struct GeneratorRecursionScope {
@@ -1219,7 +1237,6 @@ class WasmGenerator {
     for (size_t i = 0; i < sig->return_count(); ++i) {
       blocks_.back().push_back(sig->GetReturn(i));
     }
-
     constexpr uint32_t kMaxLocals = 32;
     locals_.resize(data->get<uint8_t>() % kMaxLocals);
     for (ValueType& local : locals_) {
@@ -1243,7 +1260,7 @@ class WasmGenerator {
     Generate<T2, Ts...>(data);
   }
 
-  void GenerateRef(HeapType type, DataRange* data);
+  void GenerateRef(HeapType type, DataRange* data, bool nullability = true);
 
   std::vector<ValueType> GenerateTypes(DataRange* data);
   void Generate(base::Vector<const ValueType> types, DataRange* data);
@@ -2014,17 +2031,22 @@ void WasmGenerator::Generate(ValueType type, DataRange* data) {
     case kS128:
       return Generate<kS128>(data);
     case kOptRef:
-      return GenerateRef(type.heap_type(), data);
+      return GenerateRef(type.heap_type(), data, true);
+    case kRef:
+      return GenerateRef(type.heap_type(), data, false);
     default:
       UNREACHABLE();
   }
 }
 
-void WasmGenerator::GenerateRef(HeapType type, DataRange* data) {
+void WasmGenerator::GenerateRef(HeapType type, DataRange* data,
+                                bool nullability) {
   GeneratorRecursionScope rec_scope(this);
   if (recursion_limit_reached() || data->size() == 0) {
-    ref_null(type, data);
-    return;
+    if (nullability) {
+      ref_null(type, data);
+      return;
+    }
   }
 
   constexpr GenerateFnWithHeap alternatives_indexed_type[] = {
@@ -2052,27 +2074,32 @@ void WasmGenerator::GenerateRef(HeapType type, DataRange* data) {
       // otherwise 0, and for falling back to anyref 2 or 0.
       const uint8_t num_data_types = num_structs_ + num_arrays_;
       const uint8_t num_function_types = functions_.size();
-      constexpr uint8_t emit_externref = 1;
-      const uint8_t emit_i31ref = liftoff_as_reference_ ? 2 : 0;
+      const uint8_t emit_externref = nullability ? 1 : 0;
+      const uint8_t emit_i31ref = nullability && liftoff_as_reference_ ? 2 : 0;
       const uint8_t fallback_to_anyref = liftoff_as_reference_ ? 2 : 0;
       uint8_t random = data->get<uint8_t>() %
                        (num_data_types + num_function_types + emit_externref +
                         emit_i31ref + fallback_to_anyref);
+      if (random >=
+          num_data_types + num_function_types + emit_externref + emit_i31ref) {
+        DCHECK(liftoff_as_reference_);
+        if (GenerateOneOf(alternatives_other, type, data, nullability)) {
+          return;
+        }
+        random = data->get<uint8_t>() % (num_data_types + num_function_types +
+                                         emit_externref + emit_i31ref);
+      }
       if (random < num_data_types) {
         DCHECK(liftoff_as_reference_);
-        GenerateRef(HeapType(HeapType::kData), data);
+        GenerateRef(HeapType(HeapType::kData), data, nullability);
       } else if (random < num_data_types + num_function_types) {
-        GenerateRef(HeapType(HeapType::kFunc), data);
+        GenerateRef(HeapType(HeapType::kFunc), data, nullability);
       } else if (random <
                  num_data_types + num_function_types + emit_externref) {
-        GenerateRef(HeapType(HeapType::kExtern), data);
-      } else if (random < num_data_types + num_function_types + emit_externref +
-                              emit_i31ref) {
-        DCHECK(liftoff_as_reference_);
-        GenerateRef(HeapType(HeapType::kI31), data);
+        GenerateRef(HeapType(HeapType::kExtern), data, nullability);
       } else {
         DCHECK(liftoff_as_reference_);
-        GenerateOneOf(alternatives_other, type, data);
+        GenerateRef(HeapType(HeapType::kI31), data, nullability);
       }
       return;
     }
@@ -2081,64 +2108,71 @@ void WasmGenerator::GenerateRef(HeapType type, DataRange* data) {
       constexpr uint8_t fallback_to_dataref = 2;
       uint8_t random = data->get<uint8_t>() %
                        (num_arrays_ + num_structs_ + fallback_to_dataref);
-      if (random < num_arrays_ + num_structs_) {
-        GenerateRef(HeapType(random), data);
-      } else {
-        GenerateOneOf(alternatives_other, type, data);
+      if (random >= num_arrays_ + num_structs_ &&
+          GenerateOneOf(alternatives_other, type, data, nullability)) {
+        return;
       }
+      GenerateRef(HeapType(random), data, nullability);
       return;
     }
     case HeapType::kEq: {
       DCHECK(liftoff_as_reference_);
       const uint8_t num_types = num_arrays_ + num_structs_;
-      constexpr uint8_t emit_i31ref = 2;
+      const uint8_t emit_i31ref = nullability ? 2 : 0;
       constexpr uint8_t fallback_to_eqref = 1;
       uint8_t random =
           data->get<uint8_t>() % (num_types + emit_i31ref + fallback_to_eqref);
+      if (random >= num_types + emit_i31ref) {
+        if (GenerateOneOf(alternatives_other, type, data, nullability)) {
+          return;
+        }
+        random = data->get<uint8_t>() % (num_types + emit_i31ref);
+      }
       if (random < num_types) {
-        GenerateRef(HeapType(random), data);
-      } else if (random < num_types + emit_i31ref) {
-        GenerateRef(HeapType(HeapType::kI31), data);
+        GenerateRef(HeapType(random), data, nullability);
       } else {
-        GenerateOneOf(alternatives_other, type, data);
+        GenerateRef(HeapType(HeapType::kI31), data, nullability);
       }
       return;
     }
     case HeapType::kExtern: {
-      GenerateOneOf(alternatives_func_extern, type, data);
+      DCHECK(nullability);
+      GenerateOneOf(alternatives_func_extern, type, data, nullability);
       return;
     }
     case HeapType::kFunc: {
       uint32_t random = data->get<uint32_t>() % (functions_.size() + 1);
-      if (random < functions_.size()) {
-        if (liftoff_as_reference_) {
-          // Only reduce to indexed type with liftoff as reference.
-          uint32_t signature_index = functions_[random];
-          DCHECK(builder_->builder()->IsSignature(signature_index));
-          GenerateRef(HeapType(signature_index), data);
-        } else {
-          // If interpreter is used as reference, generate a ref.func directly.
-          builder_->EmitWithU32V(kExprRefFunc, random);
-        }
+      if (random >= functions_.size() &&
+          GenerateOneOf(alternatives_func_extern, type, data, nullability)) {
+        return;
+      }
+      if (liftoff_as_reference_) {
+        // Only reduce to indexed type with liftoff as reference.
+        uint32_t signature_index = functions_[random];
+        DCHECK(builder_->builder()->IsSignature(signature_index));
+        GenerateRef(HeapType(signature_index), data, nullability);
       } else {
-        GenerateOneOf(alternatives_func_extern, type, data);
+        // If interpreter is used as reference, generate a ref.func directly.
+        builder_->EmitWithU32V(kExprRefFunc, random);
       }
       return;
     }
     case HeapType::kI31: {
       DCHECK(liftoff_as_reference_);
-      if (data->get<bool>()) {
-        Generate(kWasmI32, data);
-        builder_->EmitWithPrefix(kExprI31New);
-      } else {
-        GenerateOneOf(alternatives_other, type, data);
+      if (data->get<bool>() &&
+          GenerateOneOf(alternatives_other, type, data, nullability)) {
+        return;
       }
+
+      Generate(kWasmI32, data);
+      builder_->EmitWithPrefix(kExprI31New);
+
       return;
     }
     default:
       // Indexed type.
       DCHECK(liftoff_as_reference_);
-      GenerateOneOf(alternatives_indexed_type, type, data);
+      GenerateOneOf(alternatives_indexed_type, type, data, nullability);
       return;
   }
   UNREACHABLE();
@@ -2222,6 +2256,65 @@ FunctionSig* GenerateSig(Zone* zone, DataRange* data, SigKind sig_kind,
   return builder.Build();
 }
 
+WasmInitExpr GenerateInitExpr(WasmModuleBuilder* builder, ValueType type,
+                              uint32_t types) {
+  if (type.is_defaultable()) {
+    switch (type.kind()) {
+      case kOptRef:
+        return WasmInitExpr::RefNullConst(type.heap_type().representation());
+      case kI8:
+      case kI16:
+      case kI32:
+        return WasmInitExpr((int32_t)0);
+      case kI64:
+        return WasmInitExpr((int64_t)0);
+      case kF32:
+        return WasmInitExpr(static_cast<float>(0));
+      case kF64:
+        return WasmInitExpr(static_cast<double>(0));
+      case kS128: {
+        uint8_t s128_const[kSimd128Size] = {0};
+        return WasmInitExpr(s128_const);
+      }
+      default:
+        return WasmInitExpr();
+    }
+  } else {
+    HeapType::Representation representation = type.heap_type().representation();
+
+    int index = 0;
+    if (type.has_index()) {
+      index = type.ref_index();
+    }
+
+    if (representation == HeapType::kFunc) {
+      return WasmInitExpr::RefFuncConst(index);
+    }
+    if (representation == HeapType::kData || representation == HeapType::kAny ||
+        representation == HeapType::kEq || builder->IsStructType(index)) {
+      std::vector<WasmInitExpr> elements;
+      int field_count = builder->GetStructType(index)->field_count();
+      for (int field_index = 0; field_index < field_count; field_index++) {
+        elements.push_back(GenerateInitExpr(
+            builder, builder->GetStructType(index)->field(field_index), types));
+      }
+      return WasmInitExpr::StructNew(index, std::move(elements));
+    }
+    if (builder->IsArrayType(index)) {
+      std::vector<WasmInitExpr> elements;
+      elements.push_back(GenerateInitExpr(
+          builder, builder->GetArrayType(index)->element_type(), types));
+      elements.push_back(WasmInitExpr::RttCanon(index));
+      return WasmInitExpr::ArrayInit(index, std::move(elements));
+    }
+    if (builder->IsSignature(index)) {
+      // Transform from module level index to function specific index.
+      index -= types;
+      return WasmInitExpr::RefFuncConst(index);
+    }
+    return WasmInitExpr();
+  }
+}
 }  // namespace
 
 class WasmCompileFuzzer : public WasmExecutionFuzzer {
@@ -2247,28 +2340,38 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     uint16_t num_types = num_functions;
 
     if (liftoff_as_reference) {
-      num_structs = range.get<uint8_t>() % (kMaxStructs + 1);
+      num_structs = 1 + range.get<uint8_t>() % kMaxStructs;
       num_arrays = range.get<uint8_t>() % (kMaxArrays + 1);
-
       num_types += num_structs + num_arrays;
+
+      uint16_t generated_types = 0;
 
       for (int struct_index = 0; struct_index < num_structs; struct_index++) {
         uint8_t num_fields = range.get<uint8_t>() % (kMaxStructFields + 1);
         StructType::Builder struct_builder(zone, num_fields);
         for (int field_index = 0; field_index < num_fields; field_index++) {
-          ValueType type = GetValueType(&range, true, num_types, true);
-          bool mutability = range.get<bool>();
+          bool nullable = range.get<bool>();
+
+          ValueType type =
+              GetValueType(&range, true, nullable ? num_types : generated_types,
+                           nullable, true, struct_index != 0);
+
+          bool mutability = range.get<uint8_t>() < 127;
           struct_builder.AddField(type, mutability);
         }
         StructType* struct_fuz = struct_builder.Build();
         builder.AddStructType(struct_fuz);
+        generated_types++;
       }
 
       for (int array_index = 0; array_index < num_arrays; array_index++) {
-        ValueType type = GetValueType(&range, true, num_types, true);
-        bool mutability = range.get<bool>();
-        ArrayType* array_fuz = zone->New<ArrayType>(type, mutability);
+        bool nullable = range.get<bool>();
+        ValueType type =
+            GetValueType(&range, true, nullable ? num_types : generated_types,
+                         nullable, true);
+        ArrayType* array_fuz = zone->New<ArrayType>(type, true);
         builder.AddArrayType(array_fuz);
+        generated_types++;
       }
     }
 
@@ -2294,21 +2397,27 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       builder.AddException(sig);
     }
 
-    for (int i = 0; i < num_globals; ++i) {
-      ValueType type = GetValueType(&range, liftoff_as_reference, num_types);
-      // 1/8 of globals are immutable.
-      const bool mutability = (range.get<uint8_t>() % 8) != 0;
-      builder.AddGlobal(type, mutability, WasmInitExpr());
-      globals.push_back(type);
-      if (mutability) mutable_globals.push_back(static_cast<uint8_t>(i));
-    }
-
     // Generate function declarations before tables. This will be needed once we
     // have typed-function tables.
     std::vector<WasmFunctionBuilder*> functions;
     for (int i = 0; i < num_functions; ++i) {
       FunctionSig* sig = builder.GetSignature(function_signatures[i]);
       functions.push_back(builder.AddFunction(sig));
+    }
+
+    for (int i = 0; i < num_globals; ++i) {
+      bool nullable = range.get<bool>();
+      ValueType type = GetValueType(&range, liftoff_as_reference, num_types,
+                                    nullable, false);
+      // 1/8 of globals are immutable.
+      const bool mutability = (range.get<uint8_t>() % 8) != 0;
+
+      builder.AddGlobal(
+          type, mutability,
+          GenerateInitExpr(&builder, type,
+                           static_cast<uint32_t>(num_structs + num_arrays)));
+      globals.push_back(type);
+      if (mutability) mutable_globals.push_back(static_cast<uint8_t>(i));
     }
 
     // Generate tables before function bodies, so they are available for table
