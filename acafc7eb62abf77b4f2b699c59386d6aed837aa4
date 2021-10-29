@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a4fa57_dc35fb6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-29T13:44:05Z",
+      "side": 1,
+      "message": "This drops interrupt checks from tight loops, meaning we can\u0027t easily kill them anymore. Why is this ok? Perhaps we can simply more sparsely check? E.g., every 10k elements or so, using a double loop or whatever.",
+      "revId": "acafc7eb62abf77b4f2b699c59386d6aed837aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
