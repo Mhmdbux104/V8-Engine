@@ -76,7 +76,7 @@ Handle<Code> BuildPlaceholder(Isolate* isolate, int32_t builtin_index) {
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
-                          .set_self_reference(masm.CodeObject())
+                          .set_self_reference(masm.CodeObject().ToHandle())
                           .set_builtin_index(builtin_index)
                           .Build();
   return scope.CloseAndEscape(code);
@@ -117,7 +117,7 @@ Code BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
                handler_table_offset);
 
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
-                          .set_self_reference(masm.CodeObject())
+                          .set_self_reference(masm.CodeObject().ToHandle())
                           .set_builtin_index(builtin_index)
                           .Build();
 #if defined(V8_OS_WIN64)
@@ -143,7 +143,7 @@ Code BuildAdaptor(Isolate* isolate, int32_t builtin_index,
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
-                          .set_self_reference(masm.CodeObject())
+                          .set_self_reference(masm.CodeObject().ToHandle())
                           .set_builtin_index(builtin_index)
                           .Build();
   return *code;

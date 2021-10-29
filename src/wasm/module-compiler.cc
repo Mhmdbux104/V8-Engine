@@ -1607,7 +1607,8 @@ AsyncCompileJob::AsyncCompileJob(
   native_context_ =
       isolate->global_handles()->Create(context->native_context());
   DCHECK(native_context_->IsNativeContext());
-  context_id_ = isolate->GetOrRegisterRecorderContextId(native_context_);
+  context_id_ =
+      isolate->GetOrRegisterRecorderContextId(native_context_.ToHandle());
 }
 
 void AsyncCompileJob::Start() {
@@ -2245,7 +2246,7 @@ class AsyncCompileJob::CompileFinished : public CompileStep {
 
 void AsyncCompileJob::FinishModule() {
   TRACE_COMPILE("(4) Finish module...\n");
-  AsyncCompileSucceeded(module_object_);
+  AsyncCompileSucceeded(module_object_.ToHandle());
   isolate_->wasm_engine()->RemoveCompileJob(this);
 }
 

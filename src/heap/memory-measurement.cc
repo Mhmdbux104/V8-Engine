@@ -106,8 +106,8 @@ class V8_EXPORT_PRIVATE MeasureMemoryDelegate
 
  private:
   Isolate* isolate_;
-  Handle<JSPromise> promise_;
-  Handle<NativeContext> context_;
+  IndirectHandle<JSPromise> promise_;
+  IndirectHandle<NativeContext> context_;
   v8::MeasureMemoryMode mode_;
 };
 
@@ -136,7 +136,7 @@ void MeasureMemoryDelegate::MeasurementComplete(
         context_sizes_in_bytes,
     size_t shared_size) {
   v8::Local<v8::Context> v8_context =
-      Utils::Convert<HeapObject, v8::Context>(context_);
+      Utils::Convert<HeapObject, v8::Context>(context_.ToHandle());
   v8::Context::Scope scope(v8_context);
   size_t total_size = 0;
   size_t current_size = 0;
@@ -162,7 +162,7 @@ void MeasureMemoryDelegate::MeasurementComplete(
   }
 
   Handle<JSObject> result = result_builder.Build();
-  JSPromise::Resolve(promise_, result).ToHandleChecked();
+  JSPromise::Resolve(promise_.ToHandle(), result).ToHandleChecked();
 }
 
 MemoryMeasurement::MemoryMeasurement(Isolate* isolate)
@@ -182,7 +182,7 @@ bool MemoryMeasurement::EnqueueRequest(
   for (int i = 0; i < length; ++i) {
     weak_contexts->Set(i, HeapObjectReference::Weak(*contexts[i]));
   }
-  Handle<WeakFixedArray> global_weak_contexts =
+  IndirectHandle<WeakFixedArray> global_weak_contexts =
       isolate_->global_handles()->Create(*weak_contexts);
   Request request = {std::move(delegate),
                      global_weak_contexts,
@@ -201,7 +201,7 @@ std::vector<Address> MemoryMeasurement::StartProcessing() {
   DCHECK(processing_.empty());
   processing_ = std::move(received_);
   for (const auto& request : processing_) {
-    Handle<WeakFixedArray> contexts = request.contexts;
+    IndirectHandle<WeakFixedArray> contexts = request.contexts;
     for (int i = 0; i < contexts->length(); i++) {
       HeapObject context;
       if (contexts->Get(i).GetHeapObject(&context)) {

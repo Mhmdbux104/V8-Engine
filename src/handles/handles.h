@@ -34,6 +34,7 @@ class SmallOrderedHashSet;
 class SmallOrderedNameDictionary;
 class WasmExportedFunctionData;
 
+constexpr Address kTaggedNullAddress = 0x1;
 // ----------------------------------------------------------------------------
 // Base class for Handle instantiations.  Don't use directly.
 class HandleBase {
@@ -45,14 +46,18 @@ class HandleBase {
 
   // Check if this handle refers to the exact same object as the other handle.
   V8_INLINE bool is_identical_to(const HandleBase that) const {
-    SLOW_DCHECK((this->location_ == nullptr || this->IsDereferenceAllowed()) &&
-                (that.location_ == nullptr || that.IsDereferenceAllowed()));
+    SLOW_DCHECK(
+        (this->address() == kTaggedNullAddress ||
+         this->IsDereferenceAllowed()) &&
+        (that.address() == kTaggedNullAddress || that.IsDereferenceAllowed()));
     if (this->location_ == that.location_) return true;
-    if (this->location_ == nullptr || that.location_ == nullptr) return false;
+    if (this->address() == kTaggedNullAddress ||
+        that.address() == kTaggedNullAddress)
+      return false;
     return *this->location_ == *that.location_;
   }
 
-  V8_INLINE bool is_null() const { return location_ == nullptr; }
+  V8_INLINE bool is_null() const { return address() == kTaggedNullAddress; }
 
   // Returns the raw address where this handle is stored. This should only be
   // used for hashing handles; do not ever try to dereference it.
@@ -60,7 +65,8 @@ class HandleBase {
 
   // Returns the address to where the raw pointer is stored.
   V8_INLINE Address* location() const {
-    SLOW_DCHECK(location_ == nullptr || IsDereferenceAllowed());
+    SLOW_DCHECK(reinterpret_cast<Address>(location_) == kTaggedNullAddress ||
+                IsDereferenceAllowed());
     return location_;
   }
 
@@ -108,13 +114,23 @@ class Handle final : public HandleBase {
     T object_;
   };
 
-  V8_INLINE explicit Handle() : HandleBase(nullptr) {
+  V8_INLINE explicit Handle()
+      : HandleBase(reinterpret_cast<Address*>(kTaggedNullAddress)) {
     // Skip static type check in order to allow Handle<XXX>::null() as default
     // parameter values in non-inl header files without requiring full
     // definition of type XXX.
   }
 
-  V8_INLINE explicit Handle(Address* location) : HandleBase(location) {
+  V8_INLINE explicit Handle(Address* location)
+      : HandleBase(reinterpret_cast<Address*>(*location)) {
+    // This static type check also fails for forward class declarations.
+    static_assert(std::is_convertible<T*, Object*>::value,
+                  "static type violation");
+    // TODO(jkummerow): Runtime type check here as a SLOW_DCHECK?
+  }
+
+  V8_INLINE explicit Handle(Address location)
+      : HandleBase(bit_cast<Address*>(location)) {
     // This static type check also fails for forward class declarations.
     static_assert(std::is_convertible<T*, Object*>::value,
                   "static type violation");
@@ -141,7 +157,7 @@ class Handle final : public HandleBase {
     // unchecked_cast because we rather trust Handle<T> to contain a T than
     // include all the respective -inl.h headers for SLOW_DCHECKs.
     SLOW_DCHECK(IsDereferenceAllowed());
-    return T::unchecked_cast(Object(*location()));
+    return T::unchecked_cast(Object(address()));
   }
 
   template <typename S>
@@ -342,6 +358,158 @@ struct HandleScopeData final {
     canonical_scope = nullptr;
   }
 };
+
+class IndirectHandleBase {
+ public:
+  V8_INLINE explicit IndirectHandleBase(Address* location)
+      : location_(location) {}
+  V8_INLINE explicit IndirectHandleBase(Address object, Isolate* isolate);
+  V8_INLINE explicit IndirectHandleBase(Address object, LocalIsolate* isolate);
+  V8_INLINE explicit IndirectHandleBase(Address object, LocalHeap* local_heap);
+
+  // Check if this handle refers to the exact same object as the other handle.
+  V8_INLINE bool is_identical_to(const IndirectHandleBase that) const {
+    SLOW_DCHECK((this->location_ == nullptr || this->IsDereferenceAllowed()) &&
+                (that.location_ == nullptr || that.IsDereferenceAllowed()));
+    if (this->location_ == that.location_) return true;
+    if (this->location_ == nullptr || that.location_ == nullptr) return false;
+    return *this->location_ == *that.location_;
+  }
+
+  V8_INLINE bool is_null() const { return location_ == nullptr; }
+
+  // Returns the raw address where this handle is stored. This should only be
+  // used for hashing handles; do not ever try to dereference it.
+  V8_INLINE Address address() const { return bit_cast<Address>(location_); }
+
+  // Returns the address to where the raw pointer is stored.
+  V8_INLINE Address* location() const {
+    SLOW_DCHECK(location_ == nullptr || IsDereferenceAllowed());
+    return location_;
+  }
+
+ protected:
+#ifdef DEBUG
+  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const;
+#else
+  V8_INLINE
+  bool V8_EXPORT_PRIVATE IsDereferenceAllowed() const { return true; }
+#endif  // DEBUG
+
+  // This uses type Address* as opposed to a pointer type to a typed
+  // wrapper class, because it doesn't point to instances of such a
+  // wrapper class. Design overview: https://goo.gl/Ph4CGz
+  Address* location_;
+};
+
+// ----------------------------------------------------------------------------
+// A Handle provides a reference to an object that survives relocation by
+// the garbage collector.
+//
+// Handles are only valid within a HandleScope. When a handle is created
+// for an object a cell is allocated in the current HandleScope.
+//
+// Also note that Handles do not provide default equality comparison or hashing
+// operators on purpose. Such operators would be misleading, because intended
+// semantics is ambiguous between Handle location and object identity. Instead
+// use either {is_identical_to} or {location} explicitly.
+template <typename T>
+class IndirectHandle final : public IndirectHandleBase {
+ public:
+  // {ObjectRef} is returned by {Handle::operator->}. It should never be stored
+  // anywhere or used in any other code; no one should ever have to spell out
+  // {ObjectRef} in code. Its only purpose is to be dereferenced immediately by
+  // "operator-> chaining". Returning the address of the field is valid because
+  // this objects lifetime only ends at the end of the full statement.
+  class ObjectRef {
+   public:
+    T* operator->() { return &object_; }
+
+   private:
+    friend class IndirectHandle<T>;
+    explicit ObjectRef(T object) : object_(object) {}
+
+    T object_;
+  };
+
+  V8_INLINE explicit IndirectHandle() : IndirectHandleBase(nullptr) {
+    // Skip static type check in order to allow Handle<XXX>::null() as default
+    // parameter values in non-inl header files without requiring full
+    // definition of type XXX.
+  }
+
+  V8_INLINE explicit IndirectHandle(Address* location)
+      : IndirectHandleBase(location) {
+    // This static type check also fails for forward class declarations.
+    static_assert(std::is_convertible<T*, Object*>::value,
+                  "static type violation");
+    // TODO(jkummerow): Runtime type check here as a SLOW_DCHECK?
+  }
+
+  V8_INLINE IndirectHandle(T object, Isolate* isolate);
+  V8_INLINE IndirectHandle(T object, LocalIsolate* isolate);
+  V8_INLINE IndirectHandle(T object, LocalHeap* local_heap);
+
+  // Allocate a new handle for the object, do not canonicalize.
+  V8_INLINE static IndirectHandle<T> New(T object, Isolate* isolate);
+
+  // Constructor for handling automatic up casting.
+  // Ex. Handle<JSFunction> can be passed when Handle<Object> is expected.
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  // NOLINTNEXTLINE
+  V8_INLINE IndirectHandle(IndirectHandle<S> handle)
+      : IndirectHandleBase(handle) {}
+
+  V8_INLINE ObjectRef operator->() const { return ObjectRef{**this}; }
+
+  V8_INLINE T operator*() const {
+    // unchecked_cast because we rather trust Handle<T> to contain a T than
+    // include all the respective -inl.h headers for SLOW_DCHECKs.
+    SLOW_DCHECK(IsDereferenceAllowed());
+    return T::unchecked_cast(Object(*location()));
+  }
+
+  template <typename S>
+  inline static const IndirectHandle<T> cast(IndirectHandle<S> that);
+
+  // Consider declaring values that contain empty handles as
+  // MaybeHandle to force validation before being used as handles.
+  static const IndirectHandle<T> null() { return IndirectHandle<T>(); }
+
+  // Location equality.
+  bool equals(IndirectHandle<T> other) const {
+    return address() == other.address();
+  }
+
+  // Provide function object for location equality comparison.
+  struct equal_to {
+    V8_INLINE bool operator()(IndirectHandle<T> lhs,
+                              IndirectHandle<T> rhs) const {
+      return lhs.equals(rhs);
+    }
+  };
+
+  V8_INLINE Handle<T> ToHandle() const { return Handle<T>(location()); }
+
+  // Provide function object for location hashing.
+  struct hash {
+    V8_INLINE size_t operator()(IndirectHandle<T> const& handle) const {
+      return base::hash<Address>()(handle.address());
+    }
+  };
+
+ private:
+  // Handles of different classes are allowed to access each other's location_.
+  template <typename>
+  friend class IndirectHandle;
+  // MaybeHandle is allowed to access location_.
+  template <typename>
+  friend class MaybeIndirectHandle;
+};
+
+template <typename T>
+inline std::ostream& operator<<(std::ostream& os, IndirectHandle<T> handle);
 
 }  // namespace internal
 }  // namespace v8
