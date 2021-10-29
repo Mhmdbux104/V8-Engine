@@ -77,13 +77,15 @@ class V8_EXPORT V8 {
   static void SetDcheckErrorHandler(DcheckErrorCallback that);
 
   /**
-   * Sets V8 flags from a string.
+   * Sets V8 flags from a string. These functions have no effect after V8 is
+   * initialized.
    */
   static void SetFlagsFromString(const char* str);
   static void SetFlagsFromString(const char* str, size_t length);
 
   /**
-   * Sets V8 flags from the command line.
+   * Sets V8 flags from the command line. This function has no effect after V8
+   * is initialized.
    */
   static void SetFlagsFromCommandLine(int* argc, char** argv,
                                       bool remove_flags);

@@ -50,6 +50,7 @@ v8::Platform* V8::platform_ = nullptr;
 
 bool V8::Initialize() {
   InitializeOncePerProcess();
+  FlagList::LockFlags();
   return true;
 }
 
