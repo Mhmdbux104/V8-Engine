@@ -16,6 +16,23 @@
       "message": "Andreas, thanks a lot for your review! I\u0027ve addressed your comments. Would you mind becoming primary reviewer since Manos is out today?\n\nFWIW, I also did a local test run with the --new-wasm-dynamic-tiering flag enabled by default. It produced a bunch of failures due to incompatible flags (some tests set --wasm-tier-up manually) and test expectations that require updates (e.g. safepoint maps change; and we\u0027ll need a solution for disabling automatic tier-up for tests that expect to remain in Liftoff), but I didn\u0027t see any issues that looked serious.",
       "revId": "780f5668ed28af39e5d725887df7c3b87b1070a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64859c3_0cb840ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-29T14:18:35Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.\n\nWe can investigate (and possibly clean up) the register handling separately.",
+      "revId": "780f5668ed28af39e5d725887df7c3b87b1070a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
