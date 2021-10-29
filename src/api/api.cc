@@ -667,7 +667,7 @@ size_t SnapshotCreator::AddContext(Local<Context> context,
 }
 
 size_t SnapshotCreator::AddData(i::Address object) {
-  DCHECK_NE(object, i::kNullAddress);
+  DCHECK_NE(object, i::kTaggedNullAddress);
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
   DCHECK(!data->created_);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(data->isolate_);
@@ -687,7 +687,7 @@ size_t SnapshotCreator::AddData(i::Address object) {
 }
 
 size_t SnapshotCreator::AddData(Local<Context> context, i::Address object) {
-  DCHECK_NE(object, i::kNullAddress);
+  DCHECK_NE(object, i::kTaggedNullAddress);
   DCHECK(!SnapshotCreatorData::cast(data_)->created_);
   i::Handle<i::Context> ctx = Utils::OpenHandle(*context);
   i::Isolate* isolate = ctx->GetIsolate();
@@ -964,16 +964,16 @@ void ResourceConstraints::set_max_semi_space_size_in_kb(size_t limit_in_kb) {
 
 i::Address* V8::GlobalizeReference(i::Isolate* isolate, i::Address* obj) {
   LOG_API(isolate, Persistent, New);
-  i::Handle<i::Object> result = isolate->global_handles()->Create(*obj);
+  i::IndirectHandle<i::Object> result = isolate->global_handles()->Create(reinterpret_cast<i::Address>(obj));
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*obj).ObjectVerify(isolate);
+    i::Object(reinterpret_cast<i::Address>(obj)).ObjectVerify(isolate);
   }
 #endif  // VERIFY_HEAP
   return result.location();
 }
 
-i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
+i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address obj,
                                          internal::Address* slot,
                                          bool has_destructor) {
   LOG_API(isolate, TracedGlobal, New);
@@ -981,11 +981,11 @@ i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
   Utils::ApiCheck((slot != nullptr), "v8::GlobalizeTracedReference",
                   "the address slot must be not null");
 #endif
-  i::Handle<i::Object> result =
-      isolate->global_handles()->CreateTraced(*obj, slot, has_destructor);
+  i::IndirectHandle<i::Object> result =
+      isolate->global_handles()->CreateTraced(obj, slot, has_destructor);
 #ifdef VERIFY_HEAP
   if (i::FLAG_verify_heap) {
-    i::Object(*obj).ObjectVerify(isolate);
+    i::Object(obj).ObjectVerify(isolate);
   }
 #endif  // VERIFY_HEAP
   return result.location();
@@ -1000,7 +1000,7 @@ i::Address* i::JSMemberBase::New(v8::Isolate* isolate, i::Address* object_slot,
   Utils::ApiCheck((object_slot != nullptr), "i::JSMemberBase::New",
                   "the object must be not null");
 #endif
-  i::Handle<i::Object> result = i_isolate->global_handles()->CreateTraced(
+  i::IndirectHandle<i::Object> result = i_isolate->global_handles()->CreateTraced(
       *object_slot, reinterpret_cast<i::Address*>(this_slot),
       false /* no destructor */);
 #ifdef VERIFY_HEAP
@@ -1028,7 +1028,7 @@ void i::JSMemberBase::Move(i::Address** from_slot, i::Address** to_slot) {
 }
 
 i::Address* V8::CopyGlobalReference(i::Address* from) {
-  i::Handle<i::Object> result = i::GlobalHandles::CopyGlobal(from);
+  i::IndirectHandle<i::Object> result = i::GlobalHandles::CopyGlobal(from);
   return result.location();
 }
 
@@ -4945,7 +4945,11 @@ MaybeLocal<v8::Value> Function::Call(Local<Context> context,
                   "Function to be called is a null pointer");
   i::Handle<i::Object> recv_obj = Utils::OpenHandle(*recv);
   STATIC_ASSERT(sizeof(v8::Local<v8::Value>) == sizeof(i::Handle<i::Object>));
-  i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv);
+  /* i::Handle<i::Object>* args = reinterpret_cast<i::Handle<i::Object>*>(argv); */
+  auto args = new i::Handle<i::Object>[argc];
+  for (int i = 0; i < argc; ++i) {
+      args[i] = Utils::OpenHandle(*argv[i]);
+  }
   Local<Value> result;
   has_pending_exception = !ToLocal<Value>(
       i::Execution::Call(isolate, self, recv_obj, argc, args), &result);
@@ -5544,7 +5548,7 @@ Local<Value> Symbol::Description() const {
     // Handle(Address*) constructor with the address of the description
     // field in the Symbol object without needing an isolate.
     DCHECK(!COMPRESS_POINTERS_BOOL);
-    i::Handle<i::HeapObject> ro_description(reinterpret_cast<i::Address*>(
+    i::Handle<i::HeapObject> ro_description(reinterpret_cast<i::Address>(
         sym->GetFieldAddress(i::Symbol::kDescriptionOffset)));
     return Utils::ToLocal(ro_description);
   }
@@ -6184,7 +6188,7 @@ i::Address* GetSerializedDataFromFixedArray(i::Isolate* isolate,
       return i::Handle<i::Object>(object, isolate).location();
     }
   }
-  return nullptr;
+  return reinterpret_cast<i::Address*>(i::kTaggedNullAddress);
 }
 }  // anonymous namespace
 

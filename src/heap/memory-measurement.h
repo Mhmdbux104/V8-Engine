@@ -39,7 +39,7 @@ class MemoryMeasurement {
   static const int kGCTaskDelayInSeconds = 10;
   struct Request {
     std::unique_ptr<v8::MeasureMemoryDelegate> delegate;
-    Handle<WeakFixedArray> contexts;
+    IndirectHandle<WeakFixedArray> contexts;
     std::vector<size_t> sizes;
     size_t shared;
     base::ElapsedTimer timer;

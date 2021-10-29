@@ -19,7 +19,7 @@ TurboAssemblerBase::TurboAssemblerBase(Isolate* isolate,
                                        std::unique_ptr<AssemblerBuffer> buffer)
     : Assembler(options, std::move(buffer)), isolate_(isolate) {
   if (create_code_object == CodeObjectRequired::kYes) {
-    code_object_ = Handle<HeapObject>::New(
+    code_object_ = IndirectHandle<HeapObject>::New(
         ReadOnlyRoots(isolate).self_reference_marker(), isolate);
   }
 }
@@ -40,7 +40,7 @@ void TurboAssemblerBase::IndirectLoadConstant(Register destination,
     // Similar to roots, builtins may be loaded from the builtins table.
     LoadRootRelative(destination,
                      RootRegisterOffsetForBuiltinIndex(builtin_index));
-  } else if (object.is_identical_to(code_object_) &&
+  } else if (object.is_identical_to(code_object_.ToHandle()) &&
              Builtins::IsBuiltinId(maybe_builtin_index_)) {
     // The self-reference loaded through Codevalue() may also be a builtin
     // and thus viable for a fast load.

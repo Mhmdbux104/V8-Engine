@@ -107,7 +107,7 @@ void CompilerDispatcher::RegisterSharedFunctionInfo(
   }
 
   // Make a global handle to the function.
-  Handle<SharedFunctionInfo> function_handle = Handle<SharedFunctionInfo>::cast(
+  IndirectHandle<SharedFunctionInfo> function_handle = IndirectHandle<SharedFunctionInfo>::cast(
       isolate_->global_handles()->Create(function));
 
   // Register mapping.
@@ -339,7 +339,7 @@ void CompilerDispatcher::DoIdleWork(double deadline_in_seconds) {
     Job* job = it->second.get();
     if (!job->aborted) {
       Compiler::FinalizeBackgroundCompileTask(
-          job->task.get(), job->function.ToHandleChecked(), isolate_,
+          job->task.get(), job->function.ToHandleChecked().ToHandle(), isolate_,
           Compiler::CLEAR_EXCEPTION);
     }
     RemoveJob(it);
@@ -370,7 +370,7 @@ CompilerDispatcher::JobMap::const_iterator CompilerDispatcher::RemoveJob(
   DCHECK_EQ(pending_background_jobs_.find(job), pending_background_jobs_.end());
 
   // Delete SFI associated with job if its been registered.
-  Handle<SharedFunctionInfo> function;
+  IndirectHandle<SharedFunctionInfo> function;
   if (job->function.ToHandle(&function)) {
     GlobalHandles::Destroy(function.location());
   }

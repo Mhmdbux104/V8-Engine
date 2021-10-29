@@ -2402,7 +2402,7 @@ bool Isolate::OptionalRescheduleException(bool clear_exception) {
 void Isolate::PushPromise(Handle<JSObject> promise) {
   ThreadLocalTop* tltop = thread_local_top();
   PromiseOnStack* prev = tltop->promise_on_stack_;
-  Handle<JSObject> global_promise = global_handles()->Create(*promise);
+  IndirectHandle<JSObject> global_promise = global_handles()->Create(*promise);
   tltop->promise_on_stack_ = new PromiseOnStack(global_promise, prev);
 }
 
@@ -2410,7 +2410,7 @@ void Isolate::PopPromise() {
   ThreadLocalTop* tltop = thread_local_top();
   if (tltop->promise_on_stack_ == nullptr) return;
   PromiseOnStack* prev = tltop->promise_on_stack_->prev();
-  Handle<Object> global_promise = tltop->promise_on_stack_->promise();
+  IndirectHandle<Object> global_promise = tltop->promise_on_stack_->promise();
   delete tltop->promise_on_stack_;
   tltop->promise_on_stack_ = prev;
   global_handles()->Destroy(global_promise.location());
@@ -2529,7 +2529,7 @@ Handle<Object> Isolate::GetPromiseOnStackOnThrow() {
         return retval;
       case HandlerTable::PROMISE:
         return promise_on_stack
-                   ? Handle<Object>::cast(promise_on_stack->promise())
+                   ? Handle<Object>::cast(promise_on_stack->promise().ToHandle())
                    : undefined;
       case HandlerTable::UNCAUGHT_ASYNC_AWAIT:
       case HandlerTable::ASYNC_AWAIT: {
@@ -2539,7 +2539,7 @@ Handle<Object> Isolate::GetPromiseOnStackOnThrow() {
         // order to handle the synchronous async/await catch prediction case:
         // assume that async function calls are awaited.
         if (!promise_on_stack) return retval;
-        retval = promise_on_stack->promise();
+        retval = promise_on_stack->promise().ToHandle();
         if (retval->IsJSPromise()) {
           if (PromiseHasUserDefinedRejectHandler(
                   Handle<JSPromise>::cast(retval))) {

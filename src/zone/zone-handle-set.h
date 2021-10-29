@@ -17,8 +17,8 @@ class ZoneHandleSet final {
  public:
   ZoneHandleSet() : data_(kEmptyTag) {}
   explicit ZoneHandleSet(Handle<T> handle)
-      : data_(handle.address() | kSingletonTag) {
-    DCHECK(IsAligned(handle.address(), kPointerAlignment));
+      : data_((handle.address() - kHeapObjectTag) | kSingletonTag) {
+    DCHECK(IsAligned(handle.address() - kHeapObjectTag, kPointerAlignment));
   }
 
   bool is_empty() const { return data_ == kEmptyTag; }
@@ -33,7 +33,7 @@ class ZoneHandleSet final {
     DCHECK_NE(kEmptyTag, data_ & kTagMask);
     if ((data_ & kTagMask) == kSingletonTag) {
       DCHECK_EQ(0u, i);
-      return Handle<T>(singleton());
+      return Handle<T>(reinterpret_cast<Address>(singleton() +kHeapObjectTag));
     }
     return Handle<T>(list()->at(static_cast<int>(i)));
   }
@@ -41,7 +41,7 @@ class ZoneHandleSet final {
   Handle<T> operator[](size_t i) const { return at(i); }
 
   void insert(Handle<T> handle, Zone* zone) {
-    Address* const value = reinterpret_cast<Address*>(handle.address());
+    Address* const value = reinterpret_cast<Address*>(handle.address() - kHeapObjectTag);
     DCHECK(IsAligned(reinterpret_cast<Address>(value), kPointerAlignment));
     if ((data_ & kTagMask) == kEmptyTag) {
       data_ = reinterpret_cast<Address>(value) | kSingletonTag;
@@ -105,7 +105,7 @@ class ZoneHandleSet final {
 
   bool contains(Handle<T> other) const {
     if (data_ == kEmptyTag) return false;
-    Address* other_address = reinterpret_cast<Address*>(other.address());
+    Address* other_address = reinterpret_cast<Address*>(other.address() - kHeapObjectTag);
     if ((data_ & kTagMask) == kSingletonTag) {
       return singleton() == other_address;
     }

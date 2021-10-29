@@ -46,22 +46,22 @@ class MaybeHandle final {
 
   V8_INLINE MaybeHandle(T object, Isolate* isolate);
 
-  V8_INLINE void Assert() const { DCHECK_NOT_NULL(location_); }
-  V8_INLINE void Check() const { CHECK_NOT_NULL(location_); }
+  V8_INLINE void Assert() const { DCHECK_NOT_TAGGED_NULL(location_); }
+  V8_INLINE void Check() const { CHECK_NOT_TAGGED_NULL(location_); }
 
   V8_INLINE Handle<T> ToHandleChecked() const {
     Check();
-    return Handle<T>(location_);
+    return Handle<T>(reinterpret_cast<Address>(location_));
   }
 
   // Convert to a Handle with a type that can be upcasted to.
   template <typename S>
   V8_WARN_UNUSED_RESULT V8_INLINE bool ToHandle(Handle<S>* out) const {
-    if (location_ == nullptr) {
+    if (location_ == reinterpret_cast<Address*>(kTaggedNullAddress)) {
       *out = Handle<T>::null();
       return false;
     } else {
-      *out = Handle<T>(location_);
+      *out = Handle<T>(reinterpret_cast<Address>(location_));
       return true;
     }
   }
@@ -72,10 +72,10 @@ class MaybeHandle final {
     return reinterpret_cast<Address>(location_);
   }
 
-  bool is_null() const { return location_ == nullptr; }
+  bool is_null() const { return location_ == reinterpret_cast<Address*>(kTaggedNullAddress); }
 
  protected:
-  Address* location_ = nullptr;
+  Address* location_ = reinterpret_cast<Address*>(kTaggedNullAddress);
 
   // MaybeHandles of different classes are allowed to access each
   // other's location_.
@@ -121,6 +121,75 @@ class MaybeObjectHandle {
   HeapObjectReferenceType reference_type_;
   MaybeHandle<Object> handle_;
 };
+
+template <typename T>
+class MaybeIndirectHandle final {
+ public:
+  V8_INLINE MaybeIndirectHandle() = default;
+
+  V8_INLINE MaybeIndirectHandle(NullMaybeHandleType) {}
+
+  // Constructor for handling automatic up casting from Handle.
+  // Ex. Handle<JSArray> can be passed when MaybeHandle<Object> is expected.
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE MaybeIndirectHandle(IndirectHandle<S> handle) : location_(handle.location_) {}
+
+  // Constructor for handling automatic up casting.
+  // Ex. MaybeHandle<JSArray> can be passed when Handle<Object> is expected.
+  template <typename S, typename = typename std::enable_if<
+                            std::is_convertible<S*, T*>::value>::type>
+  V8_INLINE MaybeIndirectHandle(MaybeIndirectHandle<S> maybe_handle)
+      : location_(maybe_handle.location_) {}
+
+  V8_INLINE MaybeIndirectHandle(T object, Isolate* isolate);
+
+  V8_INLINE void Assert() const { DCHECK_NOT_NULL(location_); }
+  V8_INLINE void Check() const { CHECK_NOT_NULL(location_); }
+
+  V8_INLINE IndirectHandle<T> ToHandleChecked() const {
+    Check();
+    return IndirectHandle<T>(location_);
+  }
+
+  V8_INLINE MaybeHandle<T> ToMaybeHandle() const {
+    if (location_ == nullptr) {
+      return MaybeHandle<T>();
+    } else {
+    return MaybeHandle<T>(Handle<T>(*location_));
+  }
+  }
+
+  // Convert to a Handle with a type that can be upcasted to.
+  template <typename S>
+  V8_WARN_UNUSED_RESULT V8_INLINE bool ToHandle(IndirectHandle<S>* out) const {
+    if (location_ == nullptr) {
+      *out = IndirectHandle<T>::null();
+      return false;
+    } else {
+      *out = IndirectHandle<T>(location_);
+      return true;
+    }
+  }
+
+  // Returns the raw address where this handle is stored. This should only be
+  // used for hashing handles; do not ever try to dereference it.
+  V8_INLINE Address address() const {
+    return reinterpret_cast<Address>(location_);
+  }
+
+  bool is_null() const { return location_ == nullptr; }
+
+ protected:
+  Address* location_ = nullptr;
+
+  // MaybeHandles of different classes are allowed to access each
+  // other's location_.
+  template <typename>
+  friend class MaybeIndirectHandle;
+};
+
+
 
 }  // namespace internal
 }  // namespace v8

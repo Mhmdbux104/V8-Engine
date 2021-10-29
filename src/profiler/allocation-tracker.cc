@@ -293,8 +293,8 @@ AllocationTracker::UnresolvedLocation::~UnresolvedLocation() {
 void AllocationTracker::UnresolvedLocation::Resolve() {
   if (script_.is_null()) return;
   HandleScope scope(script_->GetIsolate());
-  info_->line = Script::GetLineNumber(script_, start_position_);
-  info_->column = Script::GetColumnNumber(script_, start_position_);
+  info_->line = Script::GetLineNumber(script_.ToHandle(), start_position_);
+  info_->column = Script::GetColumnNumber(script_.ToHandle(), start_position_);
 }
 
 void AllocationTracker::UnresolvedLocation::HandleWeakScript(
@@ -302,7 +302,7 @@ void AllocationTracker::UnresolvedLocation::HandleWeakScript(
   UnresolvedLocation* loc =
       reinterpret_cast<UnresolvedLocation*>(data.GetParameter());
   GlobalHandles::Destroy(loc->script_.location());
-  loc->script_ = Handle<Script>::null();
+  loc->script_ = IndirectHandle<Script>::null();
 }
 
 
