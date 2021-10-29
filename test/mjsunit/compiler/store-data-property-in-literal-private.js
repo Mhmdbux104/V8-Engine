@@ -57,4 +57,3 @@ test();
 test();
 %OptimizeFunctionOnNextCall(test);
 test();
-assertOptimized(test);
