@@ -8,13 +8,15 @@
 #include "src/base/ieee754.h"
 #include "src/codegen/cpu-features.h"
 #include "src/common/globals.h"
+#include "src/compiler/heap-refs.h"
 #include "src/date/date.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/execution/encoded-signature.h"
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/execution/microtask-queue.h"
-#include "src/execution/simulator-base.h"
+#include "src/execution/simulator.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
 #include "src/ic/stub-cache.h"
@@ -174,7 +176,18 @@ static ExternalReference::Type BuiltinCallTypeForResultSize(int result_size) {
 
 // static
 ExternalReference ExternalReference::Create(
-    ApiFunction* fun, Type type = ExternalReference::BUILTIN_CALL) {
+    ApiFunction* fun, Type type, const compiler::FunctionTemplateInfoRef* fti) {
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  if (fti) {
+    for (unsigned i = 0; i < fti->c_functions().size(); ++i) {
+      EncodedCSignature sig(fti->c_signatures()[i]);
+      fti->isolate()
+          ->CurrentPerIsolateThreadData()
+          ->simulator()
+          ->AddSignatureForTarget(fti->c_functions()[i], sig);
+    }
+  }
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
   return ExternalReference(Redirect(fun->address(), type));
 }
 

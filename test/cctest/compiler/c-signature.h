@@ -5,6 +5,10 @@
 #ifndef V8_COMPILER_C_SIGNATURE_H_
 #define V8_COMPILER_C_SIGNATURE_H_
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+#include "include/v8-fast-api-calls.h"
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
 #include "src/codegen/machine-type.h"
 
 namespace v8 {
@@ -42,6 +46,12 @@ inline constexpr MachineType MachineTypeForC() {
 FOREACH_CTYPE_MACHINE_TYPE_MAPPING(DECLARE_TEMPLATE_SPECIALIZATION)
 #undef DECLARE_TEMPLATE_SPECIALIZATION
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+template <>
+inline MachineType constexpr MachineTypeForC<v8::MixedType>() {
+  return MachineType::Int64();
+}
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
 // Helper for building machine signatures from C types.
 class CSignature : public MachineSignature {
  protected:

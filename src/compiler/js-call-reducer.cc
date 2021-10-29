@@ -956,7 +956,8 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
                                        CallDescriptor::kNeedsFrameState);
     ApiFunction api_function(call_handler_info.callback());
     ExternalReference function_reference = ExternalReference::Create(
-        &api_function, ExternalReference::DIRECT_API_CALL);
+        &api_function, ExternalReference::DIRECT_API_CALL,
+        &function_template_info_);
 
     Node* continuation_frame_state =
         CreateGenericLazyDeoptContinuationFrameState(
