@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "12f3eb42_22e829d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-29T18:21:44Z",
+      "side": 1,
+      "message": "There is a typo (\"the they\").",
+      "revId": "ad5eab018a011af75f76f00c844da502453575eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9960d4b3_41e7bb26",
