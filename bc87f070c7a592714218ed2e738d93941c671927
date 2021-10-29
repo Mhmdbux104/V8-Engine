@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fc2e6c2_6dbe6e12",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Okay, moved it to ER::Create. Not sure what would be appropriate simulator method to move it to, as the simulator is not involved at this point in compilation. If you mean that I could refactor the loop out to a simulator method, that sounds good.",
+      "parentUuid": "7f8af747_9e9fa572",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4a42de3_cb5bc730",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 31

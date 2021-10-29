@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5feb5d4c_77bf9a8f",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2326f5c_998d79f8",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1966c29d_046a079a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "Please avoid this by moving the EncodedCSignature to src/execution (it\u0027s used by the simulator after all).",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60596710_fe8631f8",
+        "filename": "src/DEPS",
+        "patchSetId": 36
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Good point, moved it to its own file. Still, I can\u0027t avoid the dependency on src/compiler/heap-refs.h in the src/codegen/external-reference.cc and on linkage.h in the new .cc file - not sure how I could solve this, except with this change in DEPS.",
+      "parentUuid": "1966c29d_046a079a",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a872819_4257337c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 5485,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55881c8f_004b7af9",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6414773c_dacf1f93",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "Let\u0027s use https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/bits.h;l\u003d29;drc\u003d5539ecff898c79b0771340051d62bf81649e448d instead (and remove the include). Maybe:\n\n return CountPopulation(bitfield_ \u0026 ~(1 \u003c\u003c kReturnIndex))",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cf9add_beebe2cc",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Cool, didn\u0027t know about that, thanks!",
+      "parentUuid": "6414773c_dacf1f93",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c9591e_57401d78",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c8982d_4ba56c43",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d95cd17_65ee761d",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b7a1b9_602d0ca5",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Good point, I changed the value and forgot to update the comment.",
+      "parentUuid": "7d95cd17_65ee761d",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59aeea68_055278fe",
@@ -116,6 +224,30 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "nit: here and below, please remove the extra ()",
+      "range": {
+        "startLine": 51,
+        "startChar": 51,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad647f37_ad403a3c",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59aeea68_055278fe",
       "range": {
         "startLine": 51,
         "startChar": 51,
@@ -145,6 +277,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99108692_a1a005fd",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Okay, I\u0027ll make it a dependency of this one, as it\u0027s necessary to enable one of the d8 tests.",
+      "parentUuid": "64964b1c_6edc9533",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef2077bb_caf5bea0",
         "filename": "src/execution/arm64/simulator-arm64.cc",
         "patchSetId": 36
@@ -156,6 +306,24 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "`external` what? Please rename to target_address or callee_address or something. Also why not type `Address`?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15827766_9bb5dc6d",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef2077bb_caf5bea0",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b650b5c_89758a62",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "764d61c3_f9254230",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc55e2b6_5f524f8e",
@@ -190,6 +376,24 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "Why not a static array of size 20 \u003d\u003d kMaxCParameters?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49b0af7_43daf07e",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "bc55e2b6_5f524f8e",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +417,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63e24033_ddf74a03",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "The CALL_TARGET_VARARG macro defines an \"else if\" anyway, so I don\u0027t think this would make it much more readable. If you could suggest a conditional macro that could differentiate between the \"if\" and \"else if\" cases in a readable way, I\u0027m open to suggestions.",
+      "parentUuid": "c421ae79_3da617a6",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25b6bae0_48145b43",
         "filename": "src/execution/arm64/simulator-arm64.cc",
         "patchSetId": 36
@@ -224,6 +446,24 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "It never returns false?",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7636c301_07ab996a",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Good point, I anticipated some error reporting, but there\u0027s none actually.",
+      "parentUuid": "25b6bae0_48145b43",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -245,6 +485,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa14c57_8bf0a49c",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f6f23ca_3cefd9d6",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "846ffef4_13732d0c",
@@ -258,6 +516,24 @@
       "writtenOn": "2021-10-26T13:09:31Z",
       "side": 1,
       "message": "Suggest adding to this condition instead.",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545d2656_6e70badf",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 36
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-29T13:51:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "846ffef4_13732d0c",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
