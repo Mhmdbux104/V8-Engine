@@ -1161,11 +1161,6 @@ void TurboAssembler::li(Register dst, ExternalReference value, LiFlags mode) {
   li(dst, Operand(value), mode);
 }
 
-void TurboAssembler::li(Register dst, const StringConstantBase* string,
-                        LiFlags mode) {
-  li(dst, Operand::EmbeddedStringConstant(string), mode);
-}
-
 static inline int InstrCountForLiLower32Bit(int64_t value) {
   if (is_int12(static_cast<int32_t>(value)) ||
       is_uint12(static_cast<int32_t>(value)) || !(value & kImm12Mask)) {

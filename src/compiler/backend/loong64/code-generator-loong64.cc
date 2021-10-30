@@ -2469,7 +2469,8 @@ void CodeGenerator::AssembleMove(InstructionOperand* source,
           __ li(dst, src.ToExternalReference());
           break;
         case Constant::kDelayedStringConstant:
-          __ li(dst, src.ToDelayedStringConstant());
+          __ li(dst,
+                Operand::EmbeddedStringConstant(src.ToDelayedStringConstant()));
           break;
         case Constant::kHeapObject: {
           Handle<HeapObject> src_object = src.ToHeapObject();
