@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "033fd7b1_e4e1f9d7",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c21a56e_8d53c6dc",
+      "range": {
+        "startLine": 109,
+        "startChar": 29,
+        "endLine": 111,
+        "endChar": 57
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae956dbf_883a73c4",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "The order of values in Nullability might change and break your code. Please use \n  nullable \u003d\u003d kNonNullable",
+      "range": {
+        "startLine": 832,
+        "startChar": 8,
+        "endLine": 832,
+        "endChar": 16
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf576986_b60c1ab5",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae956dbf_883a73c4",
       "range": {
         "startLine": 832,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e78dd0b8_07fe6c13",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3529cb49_af1c13fe",
+      "range": {
+        "startLine": 936,
+        "startChar": 29,
+        "endLine": 936,
+        "endChar": 64
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e9d887_5f324969",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "You don\u0027t need this parameter, it is already included in value_type.",
+      "range": {
+        "startLine": 990,
+        "startChar": 24,
+        "endLine": 990,
+        "endChar": 56
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd860d3c_633a2032",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e9d887_5f324969",
       "range": {
         "startLine": 990,
         "startChar": 24,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68673bce_0d078c3d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d26fcc13_59d48b9f",
+      "range": {
+        "startLine": 1003,
+        "startChar": 56,
+        "endLine": 1003,
+        "endChar": 64
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a78c205_03da14ce",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 1085,
+        "startChar": 0,
+        "endLine": 1085,
+        "endChar": 57
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5569e5_640b3dbc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1085,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a78c205_03da14ce",
       "range": {
         "startLine": 1085,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03b7d67_346f7527",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1101,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "335c97fc_6aacf5ba",
+      "range": {
+        "startLine": 1101,
+        "startChar": 55,
+        "endLine": 1101,
+        "endChar": 63
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3edcb5f8_963ef075",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "Not sure why we need the default parameter here. I think it would be cleaner to include it explicitly in call sites.",
+      "range": {
+        "startLine": 1188,
+        "startChar": 64,
+        "endLine": 1188,
+        "endChar": 73
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed7c300_bb412272",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edcb5f8_963ef075",
       "range": {
         "startLine": 1188,
         "startChar": 64,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c56e002_3da6b977",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1211,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e8902fe_3b31535e",
+      "range": {
+        "startLine": 1211,
+        "startChar": 8,
+        "endLine": 1211,
+        "endChar": 19
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbac0c77_a3afb66c",
@@ -238,6 +454,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 2057,
+        "startChar": 8,
+        "endLine": 2057,
+        "endChar": 19
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62721a93_553236bd",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbac0c77_a3afb66c",
       "range": {
         "startLine": 2057,
         "startChar": 8,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e88b58f_82d9876a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2088,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "920a32e8_ab108cf0",
+      "range": {
+        "startLine": 2088,
+        "startChar": 37,
+        "endLine": 2088,
+        "endChar": 48
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf86703f_3b3f45a3",
@@ -284,6 +548,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "This is also UNREACHABLE()",
+      "range": {
+        "startLine": 2346,
+        "startChar": 6,
+        "endLine": 2346,
+        "endChar": 27
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f929939_060f9bf0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf86703f_3b3f45a3",
       "range": {
         "startLine": 2346,
         "startChar": 6,
@@ -311,6 +599,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f854c025_a78c41b2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2373,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82d8568a_f7bbabce",
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a297b6c8_0aad9b42",
@@ -324,6 +630,24 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "I think this should be true.",
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7eeabd_cbd4aeab",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2384,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a297b6c8_0aad9b42",
       "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +675,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c92cb7_e6ffddc8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdeba5f3_4fefb408",
+      "range": {
+        "startLine": 2386,
+        "startChar": 45,
+        "endLine": 2386,
+        "endChar": 72
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac3b24e3_844db509",
@@ -364,6 +712,30 @@
       "writtenOn": "2021-11-01T16:50:18Z",
       "side": 1,
       "message": "The implicit parameters seem wrong here, they should be true, true, true.",
+      "range": {
+        "startLine": 2395,
+        "startChar": 12,
+        "endLine": 2395,
+        "endChar": 30
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be3fa49_2312a813",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac3b24e3_844db509",
       "range": {
         "startLine": 2395,
         "startChar": 12,
@@ -411,6 +783,30 @@
       "side": 1,
       "message": "They can be nullable, but this parameter is for not allowing non-nullable.",
       "parentUuid": "6fdeecee_bb599f61",
+      "range": {
+        "startLine": 2433,
+        "startChar": 64,
+        "endLine": 2433,
+        "endChar": 69
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a507c9_ae926f47",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T20:51:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82ae47b9_1bd9d51c",
       "range": {
         "startLine": 2433,
         "startChar": 64,
