@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e703fe_6069d716",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-01T19:45:40Z",
+      "side": 1,
+      "message": "Good idea! I tried it but it seems we are expecting this machinery to work for internal private symbols which are not private fields. There are a bunch of old tests in test/mjsunit/harmony/private.js that fail such a dcheck.\n\nLet me add just a \n  DCHECK(!descriptors-\u003eGetKey(descriptor).IsPrivateName());\nfor now and leave the rest as is.",
+      "parentUuid": "1e80134b_a645cfb1",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 49
+      },
+      "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de06575b_df1c5dc4",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-11-01T17:36:57Z",
       "side": 1,
       "message": "My personal preference here is no else after return, but I see that this style is prevalent in this file, so up to you.",
+      "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661fef22_f3ef5e87",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-01T19:45:40Z",
+      "side": 1,
+      "message": "Ack. I think I\u0027ll leave it like this to be uniform with the surrounding code.",
+      "parentUuid": "de06575b_df1c5dc4",
       "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
