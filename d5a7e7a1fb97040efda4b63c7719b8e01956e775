@@ -16,6 +16,23 @@
       "message": "Hi Shu, it seems the benchmark results were not printed correctly for the regular expressions in the config to match. I\u0027ve refactored the benchmarks a bit, taking examples from other benchmarks in JSTests3 (see the CL description for an overview) to make sure that the results are matched properly. Can you take a look again? Thanks!",
       "revId": "d5a7e7a1fb97040efda4b63c7719b8e01956e775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e15d31c_40dad90f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-01T13:37:38Z",
+      "side": 1,
+      "message": "Ping, this needs a re-review this it has changed quite a bit to make the score detection work.",
+      "revId": "d5a7e7a1fb97040efda4b63c7719b8e01956e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
