@@ -178,6 +178,8 @@ DISABLE_ASAN void TickSample::Init(Isolate* v8_isolate,
   frames_count = static_cast<unsigned>(info.frames_count);
   has_external_callback = info.external_callback_entry != nullptr;
   context = info.context;
+  embedder_context = info.embedder_context;
+  embedder_state = info.embedder_state;
   if (has_external_callback) {
     external_callback_entry = info.external_callback_entry;
   } else if (frames_count) {
@@ -210,6 +212,13 @@ bool TickSample::GetStackSample(Isolate* v8_isolate, RegisterState* regs,
   sample_info->frames_count = 0;
   sample_info->vm_state = isolate->current_vm_state();
   sample_info->external_callback_entry = nullptr;
+  sample_info->embedder_state = EmbedderStateTag::EMPTY;
+
+  if (isolate->current_embedder_state() != nullptr) {
+    sample_info->embedder_context =
+        isolate->current_embedder_state()->GetRawEmbedderContext();
+    sample_info->embedder_state = isolate->current_embedder_state()->GetState();
+  }
   sample_info->context = nullptr;
   if (sample_info->vm_state == GC) return true;
 
