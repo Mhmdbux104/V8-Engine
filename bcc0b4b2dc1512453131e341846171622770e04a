@@ -1,0 +1,818 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7998b327_5d8f7b58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Great work! I have quite a few comments, but this is expected for a big and complex change.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2f108d_ff4db165",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "This function will require some restructuring.\nWe shouldn\u0027t have to decide beforehand if the type is nullable or not. This function should generate both. I think you should instead pass two uint32_t parameters, num_nullable_types and num_non_nullable_types to constrain the number of types in either case.\nIf non-nullable types have to be disallowed in some cases, you might need an additional parameter, maybe allow_non_nullable.",
+      "range": {
+        "startLine": 107,
+        "startChar": 23,
+        "endLine": 107,
+        "endChar": 67
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25207d5f_caaf140f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "This type is always nullable, so it should not be emitted as non-nullable. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/value-type.h;drc\u003d81c19070c729b79b78474a32d7c0e1a7e93b0897;l\u003d584. Of course this function\u0027s structure will change and this comment might be irrelevant.",
+      "range": {
+        "startLine": 111,
+        "startChar": 57,
+        "endLine": 111,
+        "endChar": 69
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c40015_a3add367",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "nit: You can use the shorthand here.",
+      "range": {
+        "startLine": 125,
+        "startChar": 17,
+        "endLine": 125,
+        "endChar": 72
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1b0203_4f114360",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "The first type here is non-nullable, and the other two are nullable.",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328969c9_e9e432b1",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please pass a Nullability around instead of a boolean value.",
+      "range": {
+        "startLine": 817,
+        "startChar": 53,
+        "endLine": 817,
+        "endChar": 66
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9775841a_4e09e10c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Is this because we cannot have non-nullable locals? If so, please add a comment explaining so. Since this might change, also add something like \n  TODO(7748): Remove this condition if non-nullable locals are allowed.",
+      "range": {
+        "startLine": 821,
+        "startChar": 8,
+        "endLine": 821,
+        "endChar": 16
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b60230e7_a1b5b856",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same as before.",
+      "range": {
+        "startLine": 830,
+        "startChar": 50,
+        "endLine": 830,
+        "endChar": 63
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff07aec_cb7d1556",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 923,
+        "startChar": 49,
+        "endLine": 923,
+        "endChar": 62
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e3ce9e_53b805eb",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 979,
+        "startChar": 24,
+        "endLine": 979,
+        "endChar": 44
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "374fc73e_35d473e4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1018,
+        "startChar": 53,
+        "endLine": 1018,
+        "endChar": 66
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bacf1b0c_921051a4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1075,
+        "startChar": 25,
+        "endLine": 1075,
+        "endChar": 45
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd6b806_85fbdc00",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1116,
+        "startChar": 0,
+        "endLine": 1116,
+        "endChar": 67
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b83918_ca9a0b7c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1165,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please change this to nullability.",
+      "range": {
+        "startLine": 1165,
+        "startChar": 58,
+        "endLine": 1165,
+        "endChar": 62
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64ffc1d_2b2cebcc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please also change this to Nullability.",
+      "range": {
+        "startLine": 1179,
+        "startChar": 38,
+        "endLine": 1179,
+        "endChar": 61
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9b01a6_4fa4b508",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1263,
+        "startChar": 51,
+        "endLine": 1263,
+        "endChar": 74
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765757b7_b524d9dc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2078,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "We should be generating i31ref in either case.",
+      "range": {
+        "startLine": 2078,
+        "startChar": 34,
+        "endLine": 2078,
+        "endChar": 45
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd734fb_da401a02",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please add a comment explaining why we have to compute this first and why we mutate \u0027random\u0027.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422673a0_d6346643",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a343d0f_bc2a6c2c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Should we be mutating \u0027random\u0027 here?",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54326caa_ee84c70a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "We should be generating i31ref in either case.",
+      "range": {
+        "startLine": 2121,
+        "startChar": 34,
+        "endLine": 2121,
+        "endChar": 53
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74efbc03_d91b245b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2125,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919dcb6f_7963c876",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please add a comment here too.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995b5dd1_9f4887cf",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Should we be mutating \u0027random\u0027 here?",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61f9181_041f4ac8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2162,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please add a comment here too.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdea929e_644628e9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Nit: This should be called num_struct_and_array_types or similar.",
+      "range": {
+        "startLine": 2260,
+        "startChar": 39,
+        "endLine": 2260,
+        "endChar": 44
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2be9df7_a6d8514d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2261,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "You do not need this \"if\". kRef is just another case of type.kind().",
+      "range": {
+        "startLine": 2261,
+        "startChar": 1,
+        "endLine": 2261,
+        "endChar": 30
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb4cd21_f2618430",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2268,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please do not use C-style casts. You can use int32_t{0}.",
+      "range": {
+        "startLine": 2268,
+        "startChar": 28,
+        "endLine": 2268,
+        "endChar": 38
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b00470_38337aea",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 2270,
+        "startChar": 28,
+        "endLine": 2270,
+        "endChar": 38
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa0a9cf_3e56d54b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "You can use 0.0f.",
+      "range": {
+        "startLine": 2272,
+        "startChar": 28,
+        "endLine": 2272,
+        "endChar": 49
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba7454d_84be64bf",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2274,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "You can use 0.0",
+      "range": {
+        "startLine": 2274,
+        "startChar": 28,
+        "endLine": 2274,
+        "endChar": 50
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7603dd_6f53f94e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2293,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Please add a comment explaining that we materialize all these types with a struct.",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7179e34c_ed4801dd",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "It is not clear that you have a struct in index 0 in case of an abstract type. Please add\n  DCHECK(builder-\u003eIsStructType(index));",
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ee0ace_31fde1b3",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2315,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "This should never happen, right? If so, replace this with\n  UNREACHABLE();",
+      "range": {
+        "startLine": 2315,
+        "startChar": 4,
+        "endLine": 2315,
+        "endChar": 26
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e948dac5_8e0a1e0c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2347,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Nit: you don\u0027t need this variable. See below.",
+      "range": {
+        "startLine": 2347,
+        "startChar": 5,
+        "endLine": 2347,
+        "endChar": 35
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fbdedd_9577fb31",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "nit: This is just struct_index.",
+      "range": {
+        "startLine": 2356,
+        "startChar": 64,
+        "endLine": 2356,
+        "endChar": 79
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdc3343_22679c83",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2359,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "This line does not need to change.",
+      "range": {
+        "startLine": 2359,
+        "startChar": 10,
+        "endLine": 2359,
+        "endChar": 55
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc7d198_e9b14300",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2370,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-01T03:38:46Z",
+      "side": 1,
+      "message": "Nit: This is just num_structs + array_index.",
+      "range": {
+        "startLine": 2370,
+        "startChar": 0,
+        "endLine": 2370,
+        "endChar": 77
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
