@@ -395,6 +395,30 @@
       },
       "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ae47b9_1bd9d51c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2433,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-01T16:56:31Z",
+      "side": 1,
+      "message": "They can be nullable, but this parameter is for not allowing non-nullable.",
+      "parentUuid": "6fdeecee_bb599f61",
+      "range": {
+        "startLine": 2433,
+        "startChar": 64,
+        "endLine": 2433,
+        "endChar": 69
+      },
+      "revId": "3f7da82b21fdcf02ff0ba2be7b7a68fa40c35fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
