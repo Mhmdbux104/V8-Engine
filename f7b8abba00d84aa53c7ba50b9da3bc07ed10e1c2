@@ -16,6 +16,80 @@
       "message": "Shu, PTAL",
       "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b876ed11_d5e6295b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-01T17:36:57Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e80134b_a645cfb1",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-01T17:36:57Z",
+      "side": 1,
+      "message": "Since StoreOwnTransition is split out from StoreTransition now, StoreTransition can\u0027t get descriptors for private names anymore, right? Can this same check in StoreHandler::StoreOwnTransition be DCHECK(!descriptors-\u003eGetKey(descriptor).IsPrivate()) now?",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 49
+      },
+      "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de06575b_df1c5dc4",
+        "filename": "src/ic/handler-configuration.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-01T17:36:57Z",
+      "side": 1,
+      "message": "My personal preference here is no else after return, but I see that this style is prevalent in this file, so up to you.",
+      "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2891d4_de6eebdd",
+        "filename": "test/mjsunit/regress/regress-crbug-1259950.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-01T17:36:57Z",
+      "side": 1,
+      "message": "Thanks for catching and testing the global object case.",
+      "revId": "f7b8abba00d84aa53c7ba50b9da3bc07ed10e1c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
