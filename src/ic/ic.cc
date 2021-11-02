@@ -1767,8 +1767,11 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
       Handle<String> name_string(
           String::cast(Symbol::cast(*name).description()), isolate());
       if (exists) {
-        return TypeError(MessageTemplate::kInvalidPrivateFieldReinitialization,
-                         object, name_string);
+        MessageTemplate message =
+            name->IsPrivateBrand()
+                ? MessageTemplate::kInvalidPrivateBrandReinitialization
+                : MessageTemplate::kInvalidPrivateFieldReinitialization;
+        return TypeError(message, object, name_string);
       } else {
         return TypeError(MessageTemplate::kInvalidPrivateMemberWrite, object,
                          name_string);

@@ -568,11 +568,10 @@ MaybeHandle<Object> Runtime::DefineObjectOwnProperty(
   if (it.IsFound() && key->IsSymbol() && Symbol::cast(*key).is_private_name()) {
     Handle<Object> name_string(Symbol::cast(*key).description(), isolate);
     DCHECK(name_string->IsString());
-    THROW_NEW_ERROR(
-        isolate,
-        NewTypeError(MessageTemplate::kInvalidPrivateFieldReinitialization,
-                     name_string),
-        Object);
+    auto message = Name::cast(*key).IsPrivateBrand()
+                       ? MessageTemplate::kInvalidPrivateBrandReinitialization
+                       : MessageTemplate::kInvalidPrivateFieldReinitialization;
+    THROW_NEW_ERROR(isolate, NewTypeError(message, name_string), Object);
   }
 
   MAYBE_RETURN_NULL(
