@@ -278,6 +278,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102f75cb_d5b001c2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T14:43:31Z",
+      "side": 1,
+      "message": "Right, thanks! Maybe add a small comment here? It seems that we both got confused by that.",
+      "parentUuid": "d721ff86_13f2179b",
+      "range": {
+        "startLine": 129,
+        "startChar": 31,
+        "endLine": 129,
+        "endChar": 68
+      },
+      "revId": "bcc0b4b2dc1512453131e341846171622770e04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328969c9_e9e432b1",
