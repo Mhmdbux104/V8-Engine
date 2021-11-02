@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396de6ba_254a7979",
+        "filename": "include/v8-unwinder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-02T11:22:49Z",
+      "side": 1,
+      "message": "we might save a word by putting the tags next to each other",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 56
+      },
+      "revId": "09746a7fc25f8966eb0b019b9d280a55d01e6c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116a504d_3945c045",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-02T11:22:49Z",
+      "side": 1,
+      "message": "nit: let\u0027s use a temp var as well here",
+      "range": {
+        "startLine": 234,
+        "startChar": 39,
+        "endLine": 234,
+        "endChar": 53
+      },
+      "revId": "09746a7fc25f8966eb0b019b9d280a55d01e6c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7d6a94_21043afb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-02T11:22:49Z",
+      "side": 1,
+      "message": "nit: use temp var",
+      "range": {
+        "startLine": 1006,
+        "startChar": 8,
+        "endLine": 1006,
+        "endChar": 33
+      },
+      "revId": "09746a7fc25f8966eb0b019b9d280a55d01e6c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0b5af3_61f0ea14",
+        "filename": "src/profiler/tick-sample.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-02T11:22:49Z",
+      "side": 1,
+      "message": "nit: let\u0027s create a temp-var for this",
+      "range": {
+        "startLine": 217,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 39
+      },
+      "revId": "09746a7fc25f8966eb0b019b9d280a55d01e6c74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
