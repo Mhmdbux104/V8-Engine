@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "4d6b9735bb471aa14de603bfbc8246707608f080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716496b9_6f32fac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-02T13:57:31Z",
+      "side": 1,
+      "message": "Thanks for fixing this.",
+      "revId": "4d6b9735bb471aa14de603bfbc8246707608f080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fc131b_b6318715",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-02T13:57:31Z",
+      "side": 1,
+      "message": "Please do the same here.",
+      "revId": "4d6b9735bb471aa14de603bfbc8246707608f080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
