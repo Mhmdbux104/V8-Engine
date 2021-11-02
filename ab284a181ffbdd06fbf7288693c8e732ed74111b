@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0710f8ee_03d71fd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-02T11:46:29Z",
+      "side": 1,
+      "message": "Well, this CL is not strictly related to the linked bug, but added the same as for the dependent change.",
+      "parentUuid": "74ddc4d3_9a5598c9",
+      "revId": "ab284a181ffbdd06fbf7288693c8e732ed74111b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "13a03c9a_1d8d70c3",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-02T11:04:25Z",
       "side": 1,
       "message": "Could you please add a test for both arm and arm64? Something simple is fine, just as long as it passes 20 args and verifies values. LGTM once done.",
+      "revId": "ab284a181ffbdd06fbf7288693c8e732ed74111b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf77e900_c397d286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-02T11:46:29Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll reuse an existing integer-only test from test-run-calls-to-external-references and just enable it on all archs.",
+      "parentUuid": "139ab51a_67390b66",
       "revId": "ab284a181ffbdd06fbf7288693c8e732ed74111b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
