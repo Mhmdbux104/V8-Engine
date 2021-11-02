@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9505e711_df450c5f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac1a5e4_3bf3c7fe",
+      "revId": "e43b95269e0149c7e169bf5fc08e44723dcb968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4cf31bb_30cdae8c",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-02T14:17:38Z",
       "side": 1,
       "message": "nit: Here and below the new lines seem superfluous.",
+      "revId": "e43b95269e0149c7e169bf5fc08e44723dcb968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c52bbe_8993968f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2319,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4cf31bb_30cdae8c",
       "revId": "e43b95269e0149c7e169bf5fc08e44723dcb968b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
