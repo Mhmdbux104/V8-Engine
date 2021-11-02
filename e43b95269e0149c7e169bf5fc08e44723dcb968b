@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac1a5e4_3bf3c7fe",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T14:17:38Z",
+      "side": 1,
+      "message": "nit: please put the comment before the \"template\" keyword since the latter is part of the function declaration.",
+      "revId": "e43b95269e0149c7e169bf5fc08e44723dcb968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4cf31bb_30cdae8c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2319,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T14:17:38Z",
+      "side": 1,
+      "message": "nit: Here and below the new lines seem superfluous.",
+      "revId": "e43b95269e0149c7e169bf5fc08e44723dcb968b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

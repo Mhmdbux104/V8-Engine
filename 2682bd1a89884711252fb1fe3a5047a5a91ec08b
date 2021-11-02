@@ -392,6 +392,24 @@
       "parentUuid": "13ed22e5_82520206",
       "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d72861_745ffd1b",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T14:17:38Z",
+      "side": 1,
+      "message": "Sorry I meant removing the case completely, otherwise we still produce invalid code. Or maybe better, you can keep the cases but crash with \"UNIMPLEMENTED()\" inside.",
+      "parentUuid": "8bfe4b99_dc2da935",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
