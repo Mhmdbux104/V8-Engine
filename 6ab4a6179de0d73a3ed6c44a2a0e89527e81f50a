@@ -33,6 +33,24 @@
       "message": "Is there a way to trigger a test on the CL with a specific setting? This needs the configuration described in https://bugs.chromium.org/p/v8/issues/detail?id\u003d12332#c7 to reproduce.",
       "revId": "6ab4a6179de0d73a3ed6c44a2a0e89527e81f50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fbad317_3bfca665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-02T09:06:36Z",
+      "side": 1,
+      "message": "Sadly we don\u0027t have a machinery yet to try repro a flake based on. CL. We can retrigger the repro command after it landed, or you can try the stress runner locally,.",
+      "parentUuid": "8c587509_b6ed4d23",
+      "revId": "6ab4a6179de0d73a3ed6c44a2a0e89527e81f50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
