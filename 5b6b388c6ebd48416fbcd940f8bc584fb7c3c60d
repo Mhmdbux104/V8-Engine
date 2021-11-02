@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "025752fa_1747a58f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-11-02T13:46:09Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "5b6b388c6ebd48416fbcd940f8bc584fb7c3c60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e04769b_4b3f78b0",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-11-02T13:46:09Z",
+      "side": 1,
+      "message": "Nice bit of drive-by cleanup!",
+      "revId": "5b6b388c6ebd48416fbcd940f8bc584fb7c3c60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
