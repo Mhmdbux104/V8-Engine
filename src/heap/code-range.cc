@@ -94,7 +94,7 @@ size_t CodeRange::GetWritableReservedAreaSize() {
 bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
                                 size_t requested) {
   DCHECK_NE(requested, 0);
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+  if (V8_EXTERNAL_CODE_SPACE_BOOL && V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
     page_allocator = GetPlatformPageAllocator();
   }
 
