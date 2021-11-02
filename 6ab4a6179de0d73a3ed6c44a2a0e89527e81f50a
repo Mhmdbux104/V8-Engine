@@ -16,6 +16,23 @@
       "message": "Changed to use --no-stress-flush-code --no-flush-bytecode instead, PTAL, thanks",
       "revId": "6ab4a6179de0d73a3ed6c44a2a0e89527e81f50a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c587509_b6ed4d23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T03:03:25Z",
+      "side": 1,
+      "message": "Is there a way to trigger a test on the CL with a specific setting? This needs the configuration described in https://bugs.chromium.org/p/v8/issues/detail?id\u003d12332#c7 to reproduce.",
+      "revId": "6ab4a6179de0d73a3ed6c44a2a0e89527e81f50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
