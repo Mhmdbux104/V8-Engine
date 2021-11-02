@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffba0e5c_8c0cdbb2",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3171,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T17:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ab66ddb_8d5f23ff",
+      "range": {
+        "startLine": 3171,
+        "startChar": 2,
+        "endLine": 3171,
+        "endChar": 32
+      },
+      "revId": "e683b417a146fe834bd3596dcf20baadcff25543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c110422b_2ed7e9f4",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-02T10:43:35Z",
       "side": 1,
       "message": "haven\u0027t we already disabled this with DisableAlwaysOpt above?",
+      "range": {
+        "startLine": 3174,
+        "startChar": 0,
+        "endLine": 3176,
+        "endChar": 40
+      },
+      "revId": "e683b417a146fe834bd3596dcf20baadcff25543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e31518_bb9f1505",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T17:34:48Z",
+      "side": 1,
+      "message": "Oops, my mistake when copying DisableAlwaysOpt() from another existing test. Removed.",
+      "parentUuid": "c110422b_2ed7e9f4",
       "range": {
         "startLine": 3174,
         "startChar": 0,
