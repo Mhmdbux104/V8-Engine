@@ -137,10 +137,35 @@ macro TestTurbofanBitsetType(value: Object, bitset: TurbofanTypeBits): bool {
     case (JSArray): {
       return bitset.array;
     }
-    case (BigInt): {
-      // TODO (tebbi): Distinguish different BigInt types.
-      return bitset.unsigned_big_int_63 | bitset.other_unsigned_big_int_64 |
-          bitset.negative_big_int_63 | bitset.other_big_int;
+    case (bi: BigInt): {
+      dcheck(!bitset.other_big_int || bitset.other_unsigned_big_int_64);
+      dcheck(!bitset.other_big_int || bitset.negative_big_int_63);
+      dcheck(!bitset.other_unsigned_big_int_64 || bitset.unsigned_big_int_63);
+      dcheck(!bitset.negative_big_int_63 || bitset.unsigned_big_int_63);
+
+      // On 32 bit architectures, [Un]signedBigInt64 types are not used, yet.
+      if (!Is64()) {
+        return bitset.other_big_int;
+      }
+
+      const length = bigint::ReadBigIntLength(bi);
+      if (length > 1) {
+        return bitset.other_big_int;
+      } else if (length == 0) {
+        return bitset.unsigned_big_int_63;
+      }
+      dcheck(length == 1);
+      const sign = bigint::ReadBigIntSign(bi);
+      const digit = bigint::LoadBigIntDigit(bi, 0);
+      if (sign == bigint::kPositiveSign) {
+        return bitset.other_unsigned_big_int_64 ||
+            (digit <= Convert<uintptr>(Convert<float64>(0x7FFFFFFFFFFFFFFF)) &&
+             bitset.unsigned_big_int_63);
+      } else {
+        return bitset.other_big_int ||
+            (digit <= Convert<uintptr>(Convert<float64>(0x8000000000000000)) &&
+             bitset.negative_big_int_63);
+      }
     }
     case (Callable): {
       return bitset.other_callable;
