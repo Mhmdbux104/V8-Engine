@@ -181,6 +181,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39a5a3de_50bc4212",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T13:25:30Z",
+      "side": 1,
+      "message": "GenerateInitExpr for kAny, kData and kEq by default generates struct 0.  \nIt is important that struct 0 will not have in its fields a generic type, because it will produce a recursive infinite loop.",
+      "parentUuid": "efe92ea9_cab4671c",
+      "range": {
+        "startLine": 2383,
+        "startChar": 45,
+        "endLine": 2383,
+        "endChar": 61
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13ed22e5_82520206",
         "filename": "test/fuzzer/wasm-fuzzer-common.cc",
         "patchSetId": 8
