@@ -205,6 +205,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcdf7857_de749817",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T13:53:20Z",
+      "side": 1,
+      "message": "I see, thanks for clarifying! Can you please add a comment to explain that?",
+      "parentUuid": "39a5a3de_50bc4212",
+      "range": {
+        "startLine": 2383,
+        "startChar": 45,
+        "endLine": 2383,
+        "endChar": 61
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13ed22e5_82520206",
         "filename": "test/fuzzer/wasm-fuzzer-common.cc",
         "patchSetId": 8
