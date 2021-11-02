@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5a676d_28a2a37f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-02T14:39:34Z",
+      "side": 1,
+      "message": "Please use a static_cast.",
+      "range": {
+        "startLine": 144,
+        "startChar": 31,
+        "endLine": 144,
+        "endChar": 41
+      },
+      "revId": "88ee1e4325b1bb82549a9b05e350f47549a7c025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
