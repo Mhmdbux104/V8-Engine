@@ -112,17 +112,17 @@ MAKE_TO_LOCAL(ScriptOrModuleToLocal, Script, ScriptOrModule)
 
 // Implementations of OpenHandle
 
-#define MAKE_OPEN_HANDLE(From, To)                                    \
-  v8::internal::Handle<v8::internal::To> Utils::OpenHandle(           \
-      const v8::From* that, bool allow_empty_handle) {                \
-    DCHECK(allow_empty_handle || that != nullptr);                    \
-    DCHECK(that == nullptr ||                                         \
-           v8::internal::Object(                                      \
-               *reinterpret_cast<const v8::internal::Address*>(that)) \
-               .Is##To());                                            \
-    return v8::internal::Handle<v8::internal::To>(                    \
-        reinterpret_cast<v8::internal::Address*>(                     \
-            const_cast<v8::From*>(that)));                            \
+/* v8::internal::Isolate* isolate =
+ * v8::internal::IsolateFromNeverReadOnlySpaceObject(address); \ */
+
+#define MAKE_OPEN_HANDLE(From, To)                                             \
+  v8::internal::Handle<v8::internal::To> Utils::OpenHandle(                    \
+      const v8::From* that, bool allow_empty_handle) {                         \
+    DCHECK(allow_empty_handle ||                                               \
+           reinterpret_cast<v8::internal::Address>(that) !=                    \
+               v8::internal::kTaggedNullAddress);                              \
+    return v8::internal::Handle<v8::internal::To>(                             \
+        reinterpret_cast<v8::internal::Address>(const_cast<v8::From*>(that))); \
   }
 
 OPEN_HANDLE_LIST(MAKE_OPEN_HANDLE)

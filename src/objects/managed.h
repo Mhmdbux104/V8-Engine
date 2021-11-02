@@ -100,7 +100,8 @@ class Managed : public Foreign {
         Destructor);
     Handle<Managed<CppType>> handle = Handle<Managed<CppType>>::cast(
         isolate->factory()->NewForeign(reinterpret_cast<Address>(destructor)));
-    Handle<Object> global_handle = isolate->global_handles()->Create(*handle);
+    IndirectHandle<Object> global_handle =
+        isolate->global_handles()->Create(*handle);
     destructor->global_handle_location_ = global_handle.location();
     GlobalHandles::MakeWeak(destructor->global_handle_location_, destructor,
                             &ManagedObjectFinalizer,

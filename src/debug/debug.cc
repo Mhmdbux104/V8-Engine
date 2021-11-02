@@ -799,8 +799,9 @@ void Debug::RecordWasmScriptWithBreakpoints(Handle<Script> script) {
       }
     }
   }
-  Handle<WeakArrayList> new_list = WeakArrayList::Append(
-      isolate_, wasm_scripts_with_breakpoints_, MaybeObjectHandle{script});
+  Handle<WeakArrayList> new_list =
+      WeakArrayList::Append(isolate_, wasm_scripts_with_breakpoints_.ToHandle(),
+                            MaybeObjectHandle{script});
   if (*new_list != *wasm_scripts_with_breakpoints_) {
     isolate_->global_handles()->Destroy(
         wasm_scripts_with_breakpoints_.location());
@@ -829,7 +830,7 @@ void Debug::ClearAllBreakPoints() {
             isolate_);
       }
     }
-    wasm_scripts_with_breakpoints_ = Handle<WeakArrayList>{};
+    wasm_scripts_with_breakpoints_ = IndirectHandle<WeakArrayList>{};
   }
 }
 

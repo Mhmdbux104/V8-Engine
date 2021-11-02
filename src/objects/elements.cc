@@ -2120,10 +2120,10 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     if (len > JSArray::kMaxCopyElements && dst_index == 0 &&
         isolate->heap()->CanMoveObjectStart(*dst_elms)) {
       // Update all the copies of this backing_store handle.
-      *dst_elms.location() =
+      dst_elms = Handle<BackingStore>(
           BackingStore::cast(
-              isolate->heap()->LeftTrimFixedArray(*dst_elms, src_index))
-              .ptr();
+              isolate->heap()->LeftTrimFixedArray(*dst_elms, src_index)),
+          isolate);
       receiver->set_elements(*dst_elms);
       // Adjust the hole offset as the array has been shrunk.
       hole_end -= src_index;

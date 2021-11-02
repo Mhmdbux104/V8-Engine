@@ -901,7 +901,7 @@ void WasmEngine::DeleteCompileJobsOnContext(Handle<Context> context) {
     base::MutexGuard guard(&mutex_);
     for (auto it = async_compile_jobs_.begin();
          it != async_compile_jobs_.end();) {
-      if (!it->first->context().is_identical_to(context)) {
+      if (!it->first->context().ToHandle().is_identical_to(context)) {
         ++it;
         continue;
       }

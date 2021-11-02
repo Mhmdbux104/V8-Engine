@@ -17,26 +17,26 @@ namespace internal {
 class LocalHeap;
 
 HandleBase::HandleBase(Address object, Isolate* isolate)
-    : location_(HandleScope::GetHandle(isolate, object)) {}
+    : location_(reinterpret_cast<Address*>(object)) {}
 
 HandleBase::HandleBase(Address object, LocalIsolate* isolate)
-    : location_(LocalHandleScope::GetHandle(isolate->heap(), object)) {}
+    : location_(reinterpret_cast<Address*>(object)) {}
 
 HandleBase::HandleBase(Address object, LocalHeap* local_heap)
-    : location_(LocalHandleScope::GetHandle(local_heap, object)) {}
+    : location_(reinterpret_cast<Address*>(object)) {}
 
 // Allocate a new handle for the object, do not canonicalize.
 
 template <typename T>
 Handle<T> Handle<T>::New(T object, Isolate* isolate) {
-  return Handle(HandleScope::CreateHandle(isolate, object.ptr()));
+  return Handle(reinterpret_cast<Address>(object.ptr()));
 }
 
 template <typename T>
 template <typename S>
 const Handle<T> Handle<T>::cast(Handle<S> that) {
-  T::cast(*FullObjectSlot(that.location()));
-  return Handle<T>(that.location_);
+  T::cast(*that);
+  return Handle<T>(that.address());
 }
 
 template <typename T>
@@ -68,6 +68,61 @@ V8_INLINE Handle<T> handle(T object, LocalHeap* local_heap) {
 
 template <typename T>
 inline std::ostream& operator<<(std::ostream& os, Handle<T> handle) {
+  return os << Brief(*handle);
+}
+
+// Allocate a new handle for the object, do not canonicalize.
+
+IndirectHandleBase::IndirectHandleBase(Address object, Isolate* isolate)
+    : location_(HandleScope::GetHandle(isolate, object)) {}
+
+IndirectHandleBase::IndirectHandleBase(Address object, LocalIsolate* isolate)
+    : location_(LocalHandleScope::GetHandle(isolate->heap(), object)) {}
+
+IndirectHandleBase::IndirectHandleBase(Address object, LocalHeap* local_heap)
+    : location_(LocalHandleScope::GetHandle(local_heap, object)) {}
+
+template <typename T>
+IndirectHandle<T> IndirectHandle<T>::New(T object, Isolate* isolate) {
+  return IndirectHandle(HandleScope::CreateHandle(isolate, object.ptr()));
+}
+
+template <typename T>
+template <typename S>
+const IndirectHandle<T> IndirectHandle<T>::cast(IndirectHandle<S> that) {
+  T::cast(*FullObjectSlot(that.location()));
+  return IndirectHandle<T>(that.location_);
+}
+
+template <typename T>
+IndirectHandle<T>::IndirectHandle(T object, Isolate* isolate)
+    : IndirectHandleBase(object.ptr(), isolate) {}
+
+template <typename T>
+IndirectHandle<T>::IndirectHandle(T object, LocalIsolate* isolate)
+    : IndirectHandleBase(object.ptr(), isolate) {}
+
+template <typename T>
+IndirectHandle<T>::IndirectHandle(T object, LocalHeap* local_heap)
+    : IndirectHandleBase(object.ptr(), local_heap) {}
+
+template <typename T>
+V8_INLINE IndirectHandle<T> Indirecthandle(T object, Isolate* isolate) {
+  return IndirectHandle<T>(object, isolate);
+}
+
+template <typename T>
+V8_INLINE IndirectHandle<T> indirect_handle(T object, LocalIsolate* isolate) {
+  return IndirectHandle<T>(object, isolate);
+}
+
+template <typename T>
+V8_INLINE IndirectHandle<T> indirect_handle(T object, LocalHeap* local_heap) {
+  return IndirectHandle<T>(object, local_heap);
+}
+
+template <typename T>
+inline std::ostream& operator<<(std::ostream& os, IndirectHandle<T> handle) {
   return os << Brief(*handle);
 }
 

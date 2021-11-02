@@ -550,7 +550,7 @@ class V8_EXPORT_PRIVATE Debug {
   ThreadLocal thread_local_;
 
   // This is a global handle, lazily initialized.
-  Handle<WeakArrayList> wasm_scripts_with_breakpoints_;
+  IndirectHandle<WeakArrayList> wasm_scripts_with_breakpoints_;
 
   Isolate* isolate_;
 

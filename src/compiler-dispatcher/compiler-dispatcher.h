@@ -130,7 +130,7 @@ class V8_EXPORT_PRIVATE CompilerDispatcher {
     }
 
     std::unique_ptr<BackgroundCompileTask> task;
-    MaybeHandle<SharedFunctionInfo> function;
+    MaybeIndirectHandle<SharedFunctionInfo> function;
     bool has_run;
     bool aborted;
   };

@@ -51,7 +51,7 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
 
   static void MoveGlobal(Address** from, Address** to);
 
-  static Handle<Object> CopyGlobal(Address* location);
+  static IndirectHandle<Object> CopyGlobal(Address* location);
 
   static void Destroy(Address* location);
 
@@ -93,22 +93,23 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   ~GlobalHandles();
 
   // Creates a new global handle that is alive until Destroy is called.
-  Handle<Object> Create(Object value);
-  Handle<Object> Create(Address value);
+  IndirectHandle<Object> Create(Object value);
+  IndirectHandle<Object> Create(Address value);
 
   template <typename T>
-  Handle<T> Create(T value) {
+  IndirectHandle<T> Create(T value) {
     static_assert(std::is_base_of<Object, T>::value, "static type violation");
     // The compiler should only pick this method if T is not Object.
     static_assert(!std::is_same<Object, T>::value, "compiler error");
-    return Handle<T>::cast(Create(Object(value)));
+    return IndirectHandle<T>::cast(Create(Object(value)));
   }
 
-  Handle<Object> CreateTraced(Object value, Address* slot, bool has_destructor,
-                              bool is_on_stack);
-  Handle<Object> CreateTraced(Object value, Address* slot, bool has_destructor);
-  Handle<Object> CreateTraced(Address value, Address* slot,
-                              bool has_destructor);
+  IndirectHandle<Object> CreateTraced(Object value, Address* slot,
+                                      bool has_destructor, bool is_on_stack);
+  IndirectHandle<Object> CreateTraced(Object value, Address* slot,
+                                      bool has_destructor);
+  IndirectHandle<Object> CreateTraced(Address value, Address* slot,
+                                      bool has_destructor);
 
   void RecordStats(HeapStats* stats);
 
@@ -290,8 +291,8 @@ class EternalHandles final {
   V8_EXPORT_PRIVATE void Create(Isolate* isolate, Object object, int* index);
 
   // Grab the handle for an existing EternalHandle.
-  inline Handle<Object> Get(int index) {
-    return Handle<Object>(GetLocation(index));
+  inline IndirectHandle<Object> Get(int index) {
+    return IndirectHandle<Object>(GetLocation(index));
   }
 
   // Iterates over all handles.

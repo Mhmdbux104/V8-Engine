@@ -1923,13 +1923,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
 class PromiseOnStack {
  public:
-  PromiseOnStack(Handle<JSObject> promise, PromiseOnStack* prev)
+  PromiseOnStack(IndirectHandle<JSObject> promise, PromiseOnStack* prev)
       : promise_(promise), prev_(prev) {}
-  Handle<JSObject> promise() { return promise_; }
+  IndirectHandle<JSObject> promise() { return promise_; }
   PromiseOnStack* prev() { return prev_; }
 
  private:
-  Handle<JSObject> promise_;
+  IndirectHandle<JSObject> promise_;
   PromiseOnStack* prev_;
 };
 
