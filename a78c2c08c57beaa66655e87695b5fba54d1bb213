@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "a78c2c08c57beaa66655e87695b5fba54d1bb213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "972b789f_88f522ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T21:46:28Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "a78c2c08c57beaa66655e87695b5fba54d1bb213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7a25657_d868fd87",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T21:46:28Z",
+      "side": 1,
+      "message": "kMaxFunctions?",
+      "range": {
+        "startLine": 595,
+        "startChar": 22,
+        "endLine": 595,
+        "endChar": 23
+      },
+      "revId": "a78c2c08c57beaa66655e87695b5fba54d1bb213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aebc1f69_5eae662c",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T21:46:28Z",
+      "side": 1,
+      "message": "Huh, this comment and the \"ifdef\" below should be gone now... I\u0027ll remove it.",
+      "revId": "a78c2c08c57beaa66655e87695b5fba54d1bb213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
