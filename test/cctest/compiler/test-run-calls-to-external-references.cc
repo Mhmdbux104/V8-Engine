@@ -379,8 +379,6 @@ TEST(RunCallFloat64Pow) {
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-#ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
-
 template <typename T>
 MachineType MachineTypeForCType() {
   UNREACHABLE();
@@ -431,6 +429,64 @@ MachineType MachineTypeForCType<float>() {
     int64_t c = m.Call(SIGNATURE(CALL_ARGS));                             \
     CHECK_EQ(c, 42);                                                      \
   }
+
+#define SIGNATURE_ONLY_INT(V) \
+  V(int32_t, 0, 0)            \
+  V(int32_t, 1, 1)            \
+  V(int32_t, 2, 2)            \
+  V(int32_t, 3, 3)            \
+  V(int32_t, 4, 4)            \
+  V(int32_t, 5, 5)            \
+  V(int32_t, 6, 6)            \
+  V(int32_t, 7, 7)            \
+  V(int32_t, 8, 8)            \
+  V##_END(int32_t, 9, 9)
+
+int64_t func_only_int(int32_t arg0, int32_t arg1, int32_t arg2, int32_t arg3,
+                      int32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7,
+                      int32_t arg8, int32_t arg9) {
+  CHECK(SIGNATURE_ONLY_INT(COMPARE_ARG_I));
+  return 42;
+}
+
+SIGNATURE_TEST(RunCallWithSignatureOnlyInt, SIGNATURE_ONLY_INT, func_only_int)
+
+#define SIGNATURE_ONLY_INT_20(V) \
+  V(int32_t, 0, 0)               \
+  V(int32_t, 1, 1)               \
+  V(int32_t, 2, 2)               \
+  V(int32_t, 3, 3)               \
+  V(int32_t, 4, 4)               \
+  V(int32_t, 5, 5)               \
+  V(int32_t, 6, 6)               \
+  V(int32_t, 7, 7)               \
+  V(int32_t, 8, 8)               \
+  V(int32_t, 9, 9)               \
+  V(int32_t, 10, 10)             \
+  V(int32_t, 11, 11)             \
+  V(int32_t, 12, 12)             \
+  V(int32_t, 13, 13)             \
+  V(int32_t, 14, 14)             \
+  V(int32_t, 15, 15)             \
+  V(int32_t, 16, 16)             \
+  V(int32_t, 17, 17)             \
+  V(int32_t, 18, 18)             \
+  V##_END(int32_t, 19, 19)
+
+int64_t func_only_int_20(int32_t arg0, int32_t arg1, int32_t arg2, int32_t arg3,
+                         int32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7,
+                         int32_t arg8, int32_t arg9, int32_t arg10,
+                         int32_t arg11, int32_t arg12, int32_t arg13,
+                         int32_t arg14, int32_t arg15, int32_t arg16,
+                         int32_t arg17, int32_t arg18, int32_t arg19) {
+  CHECK(SIGNATURE_ONLY_INT_20(COMPARE_ARG_I));
+  return 42;
+}
+
+SIGNATURE_TEST(RunCallWithSignatureOnlyInt20, SIGNATURE_ONLY_INT_20,
+               func_only_int_20)
+
+#ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 
 #define MIXED_SIGNATURE_SIMPLE(V) \
   V(int32_t, 0, 0)                \
@@ -631,62 +687,6 @@ int64_t func_only_double_20(double arg0, double arg1, double arg2, double arg3,
 
 SIGNATURE_TEST(RunCallWithSignatureOnlyDouble20, SIGNATURE_ONLY_DOUBLE_20,
                func_only_double_20)
-
-#define SIGNATURE_ONLY_INT(V) \
-  V(int32_t, 0, 0)            \
-  V(int32_t, 1, 1)            \
-  V(int32_t, 2, 2)            \
-  V(int32_t, 3, 3)            \
-  V(int32_t, 4, 4)            \
-  V(int32_t, 5, 5)            \
-  V(int32_t, 6, 6)            \
-  V(int32_t, 7, 7)            \
-  V(int32_t, 8, 8)            \
-  V##_END(int32_t, 9, 9)
-
-int64_t func_only_int(int32_t arg0, int32_t arg1, int32_t arg2, int32_t arg3,
-                      int32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7,
-                      int32_t arg8, int32_t arg9) {
-  CHECK(SIGNATURE_ONLY_INT(COMPARE_ARG_I));
-  return 42;
-}
-
-SIGNATURE_TEST(RunCallWithSignatureOnlyInt, SIGNATURE_ONLY_INT, func_only_int)
-
-#define SIGNATURE_ONLY_INT_20(V) \
-  V(int32_t, 0, 0)               \
-  V(int32_t, 1, 1)               \
-  V(int32_t, 2, 2)               \
-  V(int32_t, 3, 3)               \
-  V(int32_t, 4, 4)               \
-  V(int32_t, 5, 5)               \
-  V(int32_t, 6, 6)               \
-  V(int32_t, 7, 7)               \
-  V(int32_t, 8, 8)               \
-  V(int32_t, 9, 9)               \
-  V(int32_t, 10, 10)             \
-  V(int32_t, 11, 11)             \
-  V(int32_t, 12, 12)             \
-  V(int32_t, 13, 13)             \
-  V(int32_t, 14, 14)             \
-  V(int32_t, 15, 15)             \
-  V(int32_t, 16, 16)             \
-  V(int32_t, 17, 17)             \
-  V(int32_t, 18, 18)             \
-  V##_END(int32_t, 19, 19)
-
-int64_t func_only_int_20(int32_t arg0, int32_t arg1, int32_t arg2, int32_t arg3,
-                         int32_t arg4, int32_t arg5, int32_t arg6, int32_t arg7,
-                         int32_t arg8, int32_t arg9, int32_t arg10,
-                         int32_t arg11, int32_t arg12, int32_t arg13,
-                         int32_t arg14, int32_t arg15, int32_t arg16,
-                         int32_t arg17, int32_t arg18, int32_t arg19) {
-  CHECK(SIGNATURE_ONLY_INT_20(COMPARE_ARG_I));
-  return 42;
-}
-
-SIGNATURE_TEST(RunCallWithSignatureOnlyInt20, SIGNATURE_ONLY_INT_20,
-               func_only_int_20)
 
 #define MIXED_SIGNATURE_SIMPLE_FLOAT(V) \
   V(int32_t, 0, 0)                      \
