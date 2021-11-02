@@ -50,6 +50,24 @@
       "message": "Please do the same here.",
       "revId": "4d6b9735bb471aa14de603bfbc8246707608f080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1498a839_4c0e7306",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 869,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T14:02:10Z",
+      "side": 1,
+      "message": "Of course, thanks! Done.",
+      "parentUuid": "e3fc131b_b6318715",
+      "revId": "4d6b9735bb471aa14de603bfbc8246707608f080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
