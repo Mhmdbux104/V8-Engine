@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f3f6f2_5b7f42db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-02T10:36:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e27341d_c559ad93",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "090241d0_cc6ee564",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1468,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-02T10:36:56Z",
+      "side": 1,
+      "message": "Yes, the naming is confusing but let\u0027s leave it as is for now. I think we should fix it for both Oilpan and V8 in a separate CL later.\n\nAs for the value, Oilpan multiplies by 100 when it reports on the Blink side. We can change that as well later in a separate CL.",
+      "parentUuid": "5e27341d_c559ad93",
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cab975cb_e2f9fc5d",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-10-29T17:56:17Z",
       "side": 1,
       "message": "Again, according to Michael\u0027s comment in the UMA document, these should be respectively \"freed_bytes / V8.GC.Cycle.Full\" and \"freed_bytes / V8.GC.Cycle.MainThread.Full\". I copied Oilpan again. I\u0027m wondering about the units, though, this is bytes per microsecond that we have here (and in Oilpan).",
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b44665_e52117c5",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1474,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-02T10:36:56Z",
+      "side": 1,
+      "message": "This units conversion also happens on the Blink side for Oilpan.\nIf I remember correctly, ideally we would want to report bytes per us in UMA but there are technical limitations in regards to the values that prevented it so we had to change the units.\nWe should still report bytes per us here.\n(We do however need to fix the units for collection rate in the histograms.xml file)",
+      "parentUuid": "cab975cb_e2f9fc5d",
       "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
