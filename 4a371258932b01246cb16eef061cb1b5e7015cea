@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfdefc2_4aee2a9e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T16:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8013fd77_6d750275",
+      "revId": "4a371258932b01246cb16eef061cb1b5e7015cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3636e56_780cc954",
@@ -82,6 +100,30 @@
       "writtenOn": "2021-11-02T15:08:41Z",
       "side": 1,
       "message": "... and then\n  private_symbol-\u003eis_private_name()",
+      "range": {
+        "startLine": 1766,
+        "startChar": 8,
+        "endLine": 1766,
+        "endChar": 29
+      },
+      "revId": "4a371258932b01246cb16eef061cb1b5e7015cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7966acd_15d3c011",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T16:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3636e56_780cc954",
       "range": {
         "startLine": 1766,
         "startChar": 8,
@@ -115,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ae1d10_f3e6832a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T16:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a2bc77_afa670ad",
+      "range": {
+        "startLine": 1768,
+        "startChar": 23,
+        "endLine": 1768,
+        "endChar": 56
+      },
+      "revId": "4a371258932b01246cb16eef061cb1b5e7015cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "354374c7_c359c9c5",
@@ -128,6 +194,30 @@
       "writtenOn": "2021-11-02T15:08:41Z",
       "side": 1,
       "message": "... and\n  private_symbol-\u003eis_private_brand()",
+      "range": {
+        "startLine": 1771,
+        "startChar": 12,
+        "endLine": 1771,
+        "endChar": 34
+      },
+      "revId": "4a371258932b01246cb16eef061cb1b5e7015cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94fd3de7_1e5c5c55",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T16:42:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "354374c7_c359c9c5",
       "range": {
         "startLine": 1771,
         "startChar": 12,
@@ -161,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a43823_d833068a",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T16:42:07Z",
+      "side": 1,
+      "message": "key is an Object handle here so I kept it as is.",
+      "parentUuid": "e4968244_9f262919",
+      "range": {
+        "startLine": 568,
+        "startChar": 22,
+        "endLine": 568,
+        "endChar": 77
+      },
+      "revId": "4a371258932b01246cb16eef061cb1b5e7015cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95035ae6_124f2652",
@@ -174,6 +288,30 @@
       "writtenOn": "2021-11-02T15:08:41Z",
       "side": 1,
       "message": "This way it\u0027ll be simpler\n  Symbol::cast(*key).is_private_brand()",
+      "range": {
+        "startLine": 572,
+        "startChar": 8,
+        "endLine": 572,
+        "endChar": 41
+      },
+      "revId": "4a371258932b01246cb16eef061cb1b5e7015cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5bcbb0_240b61ec",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T16:42:07Z",
+      "side": 1,
+      "message": "I casted this to a Handle\u003cSymbol\u003e here too, since both description and the is_private_brand fields are used here.",
+      "parentUuid": "95035ae6_124f2652",
       "range": {
         "startLine": 572,
         "startChar": 8,
