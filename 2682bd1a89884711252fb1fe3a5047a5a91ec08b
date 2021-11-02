@@ -34,6 +34,166 @@
       "parentUuid": "0d1f0c8d_f559da76",
       "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc3e1e6_d83fed7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "Nice! This is getting quite complex so I left a few comments about improving readability and comments, but the logic looks solid.",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9335a450_90c5f74c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "It\u0027s not clear what the booleans mean here, how about adding three enums so that we can do this:\n\n  return GetValueTypeHelper(..., kAllowNonNullables, kExcludePackedTypes, kIncludeGenerics);\n  \nThis is more readable but also type checks that we don\u0027t mix them up.",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaa2402_616f576d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "This only works because \"true\" is always encoded as \"1\", which is not so obvious since any non-zero value converts to \"true\". I would prefer to use the boolean and:\n\n  can_be_defaultable \u003d can_be_defaultable \u0026\u0026 ...",
+      "range": {
+        "startLine": 853,
+        "startChar": 27,
+        "endLine": 853,
+        "endChar": 28
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee138bc3_bc456545",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "I think this comment deserves to be a bit more precise:\n- \"compute this\": the comment is followed by a blank line so it\u0027s not clear what \"this\" refers to,\n- \"it fails\" -\u003e GenerateOneOf fails\n- \"use the rest of the methods\" -\u003e fall back on an alternative that is guaranteed to generate a value of the wanted type\n- \"which method to use first\" -\u003e which alternative to fall back to in case GenerateOneOf failed\nSomething along these lines.",
+      "range": {
+        "startLine": 2091,
+        "startChar": 0,
+        "endLine": 2095,
+        "endChar": 0
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54db711_319300d9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "Can you DCHECK(type.has_index()) here?",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751de1b6_6182c37c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "signature index",
+      "range": {
+        "startLine": 2336,
+        "startChar": 26,
+        "endLine": 2336,
+        "endChar": 44
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efe92ea9_cab4671c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "Why are generics disallowed for struct 0?",
+      "range": {
+        "startLine": 2383,
+        "startChar": 45,
+        "endLine": 2383,
+        "endChar": 61
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ed22e5_82520206",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "This seems incomplete, can we remove it until we emit the correct code?",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

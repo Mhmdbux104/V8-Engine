@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c79e93_7a272021",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "Please add a comment to explain what the return value means.",
+      "revId": "bcb5a7873890f227c0ea4290d301129df6898702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a1b15d_dbc681c4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "Can you comment here that it\u0027s OK to not return here for the reasons we discussed? I.e. that the non-nullable types are not recursive by construction, so the depth is limited already.",
+      "revId": "bcb5a7873890f227c0ea4290d301129df6898702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbcb407_c8804f66",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2395,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-02T12:44:29Z",
+      "side": 1,
+      "message": "For readability it is better to keep declaration, definition and use sites close together, please move this just before the globals loop.\nAlso is there a reason why the globals loop moved?",
+      "range": {
+        "startLine": 2391,
+        "startChar": 0,
+        "endLine": 2395,
+        "endChar": 41
+      },
+      "revId": "bcb5a7873890f227c0ea4290d301129df6898702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
