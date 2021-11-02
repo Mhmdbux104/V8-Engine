@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f14b04_89bf4cb1",
+        "filename": "test/js-perf-test/JSTests3.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T03:26:51Z",
+      "side": 1,
+      "message": "run.js uses the first argument to locate the file it needs to run, this seems to be the convention in the microbenchmarks for reusing run.js in a suite.",
+      "parentUuid": "0e80e795_6903f122",
+      "range": {
+        "startLine": 21,
+        "startChar": 26,
+        "endLine": 21,
+        "endChar": 42
+      },
+      "revId": "d5a7e7a1fb97040efda4b63c7719b8e01956e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8595085f_6bca6959",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-11-01T21:27:41Z",
       "side": 1,
       "message": "This is probably clearer as \"initialize-instance\", WDYT?",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "d5a7e7a1fb97040efda4b63c7719b8e01956e775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "912590a7_d8ddc778",
+        "filename": "test/js-perf-test/JSTests3.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-02T03:26:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8595085f_6bca6959",
       "range": {
         "startLine": 49,
         "startChar": 27,
