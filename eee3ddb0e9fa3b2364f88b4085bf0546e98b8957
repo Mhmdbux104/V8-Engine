@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0a0da23_9112fe8e",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-02T09:39:40Z",
+      "side": 1,
+      "message": "This adds roughly 2% overhead for serialising arrays.\n\nGiven that this is memory bound only on packed arrays I\u0027m almost inclined to drop this in favour of speed.",
+      "range": {
+        "startLine": 671,
+        "startChar": 0,
+        "endLine": 675,
+        "endChar": 11
+      },
+      "revId": "eee3ddb0e9fa3b2364f88b4085bf0546e98b8957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
