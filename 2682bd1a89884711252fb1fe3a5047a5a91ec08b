@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0aa4b7_707499d8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9335a450_90c5f74c",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfaa2402_616f576d",
@@ -83,6 +101,30 @@
       "writtenOn": "2021-11-02T12:44:29Z",
       "side": 1,
       "message": "This only works because \"true\" is always encoded as \"1\", which is not so obvious since any non-zero value converts to \"true\". I would prefer to use the boolean and:\n\n  can_be_defaultable \u003d can_be_defaultable \u0026\u0026 ...",
+      "range": {
+        "startLine": 853,
+        "startChar": 27,
+        "endLine": 853,
+        "endChar": 28
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd32fd8_d1145da1",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfaa2402_616f576d",
       "range": {
         "startLine": 853,
         "startChar": 27,
@@ -116,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049f7021_16221d64",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2095,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee138bc3_bc456545",
+      "range": {
+        "startLine": 2091,
+        "startChar": 0,
+        "endLine": 2095,
+        "endChar": 0
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54db711_319300d9",
@@ -133,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7552e2_522deea5",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54db711_319300d9",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751de1b6_6182c37c",
@@ -146,6 +230,30 @@
       "writtenOn": "2021-11-02T12:44:29Z",
       "side": 1,
       "message": "signature index",
+      "range": {
+        "startLine": 2336,
+        "startChar": 26,
+        "endLine": 2336,
+        "endChar": 44
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32826d26_423966a8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2336,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751de1b6_6182c37c",
       "range": {
         "startLine": 2336,
         "startChar": 26,
@@ -227,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d08405a3_5eb68b1c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2383,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a5a3de_50bc4212",
+      "range": {
+        "startLine": 2383,
+        "startChar": 45,
+        "endLine": 2383,
+        "endChar": 61
+      },
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ed22e5_82520206",
@@ -240,6 +372,24 @@
       "writtenOn": "2021-11-02T12:44:29Z",
       "side": 1,
       "message": "This seems incomplete, can we remove it until we emit the correct code?",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfe4b99_dc2da935",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T14:05:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13ed22e5_82520206",
       "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
