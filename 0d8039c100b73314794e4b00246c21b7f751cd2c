@@ -16,6 +16,189 @@
       "message": "PTAL",
       "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa8290d_a0a26cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "First round of comments",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d0f526_c3f554a3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "Freeing of LABs should be encpapsulated into Heap somehow.\n\nWould it make sense to `CancelAndWait()` before `StartTearDown` and move those in there?",
+      "range": {
+        "startLine": 3202,
+        "startChar": 2,
+        "endLine": 3205,
+        "endChar": 3
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2272c5_d01af4b1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "Why is that necessary?",
+      "range": {
+        "startLine": 3208,
+        "startChar": 4,
+        "endLine": 3208,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a16715a_49ff1d03",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "nit: Returns whether a GC was requested or a request was already in progress.",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec60ca8c_53e25e38",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "nit: Can be called without a request being in progress (?)",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0192253_846ba22d",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "nit: Returns whether a GC was performed.",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44511df1_d92315c1",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "Why does that not work? This could be separated out?",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f15489_a7ff986a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "We won\u0027t go a GC here (because of SafepointScopeWithoutLocalGC)?",
+      "range": {
+        "startLine": 2158,
+        "startChar": 4,
+        "endLine": 2158,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656c5521_33ffeced",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-02T10:42:32Z",
+      "side": 1,
+      "message": "Could this be a separate change with unit tests?",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
