@@ -16,6 +16,24 @@
       "message": "Awesome! LGTM, but since this is a complex change, let\u0027s wait for Thibaud\u0027s review.",
       "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381479eb_068ae16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-11-02T11:46:46Z",
+      "side": 1,
+      "message": "Thank you! Sure.",
+      "parentUuid": "0d1f0c8d_f559da76",
+      "revId": "2682bd1a89884711252fb1fe3a5047a5a91ec08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
