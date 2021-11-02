@@ -16,6 +16,211 @@
       "message": "Hi, Toon, Shu. This is the bootstrap of ShadowRealm proposal. May I have your review on this? Thanks!",
       "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a19a51_cd9936cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "Sorry for the very late review, legendecas.\n\nThe main thing here is that a design doc is warranted for the API interface for how hosts should hook into creation of the ShadowRealm globals, as well as how those globals delegate answers up to their creator realm.\n\nCould you please write up a Google doc, and then we can get the relevant V8 and blink engineers to review?",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e0cd11_ab52f0a8",
+        "filename": "src/builtins/accessors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "Neither length nor name are specified in the spec draft AFAICT. I\u0027ve filed https://github.com/tc39/proposal-shadowrealm/issues/338",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32eb472_99935364",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "Could you copy/paste the spec steps into these builtins please?",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cebb50_cd933cae",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "This part isn\u0027t right, though not all details are known yet pending HTML integration:\n\n- The host needs a way to hook in the extensions and the object template. This probably requires API changes.\n- The shadow realm needs to know its parent realm to get at the settings object for web API. Where are you storing this info?\n- I\u0027m not sure if a JSGlobalProxy is necessary here, since we don\u0027t need the identity-preserving semantics of being able to swap out its guts. However, we probably do want to be able to leverage the existing security checks for access globals.\n\nI think the next step here is to write up a design doc for what kind of global object ShadowRealm globals should be, what API extensions are needed, and how blink should hook into it, so we can get reviews across different teams.",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f348d18_be15d67b",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "These seem like they could be USE_TORQUE_VERIFIER",
+      "range": {
+        "startLine": 1129,
+        "startChar": 0,
+        "endLine": 1135,
+        "endChar": 1
+      },
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b381ad2b_808400ad",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4413,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "Nit: missing space between o and n :)",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5057b41d_dfa0c5bc",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4430,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "This should be wrapped instead of bound.",
+      "range": {
+        "startLine": 4430,
+        "startChar": 21,
+        "endLine": 4430,
+        "endChar": 26
+      },
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a61faff_c589d5e1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "This should be wrapped instead of bound.",
+      "range": {
+        "startLine": 4437,
+        "startChar": 47,
+        "endLine": 4437,
+        "endChar": 52
+      },
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b10ad855_5b7e250b",
+        "filename": "src/init/heap-symbols.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93fccef_0f400408",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "Is this needed by anything?",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea5fff2_4f93ae65",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-02T00:27:19Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right. Intuitively I would expect the name to be target.name, not a static \"wrapped function\" string. \n\nI also don\u0027t see the \"name\" instance variable specified in the spec draft. I\u0027ve filed https://github.com/tc39/proposal-shadowrealm/issues/338",
+      "revId": "8ce121a17376d891379c6b7c95b4271bd0a9ed40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
