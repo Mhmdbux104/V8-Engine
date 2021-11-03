@@ -23,8 +23,19 @@ class Processor;
 namespace internal {
 
 class Isolate;
+class LocalIsolate;
 class LocalLogger;
 class RuntimeCallStats;
+
+class LocalIsolateFactory {
+ public:
+  inline explicit LocalIsolateFactory(Isolate* isolate);
+  inline explicit LocalIsolateFactory(LocalIsolate* isolate);
+
+ private:
+  friend class LocalIsolate;
+  Isolate* isolate_;
+};
 
 // HiddenLocalFactory parallels Isolate's HiddenFactory
 class V8_EXPORT_PRIVATE HiddenLocalFactory : private LocalFactory {
@@ -44,6 +55,10 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
   using HandleScopeType = LocalHandleScope;
 
   explicit LocalIsolate(Isolate* isolate, ThreadKind kind,
+                        RuntimeCallStats* runtime_call_stats = nullptr);
+
+  explicit LocalIsolate(LocalIsolateFactory local_isolate_factory,
+                        ThreadKind kind,
                         RuntimeCallStats* runtime_call_stats = nullptr);
   ~LocalIsolate();
 
@@ -125,6 +140,7 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
 
  private:
   friend class v8::internal::LocalFactory;
+  friend class LocalIsolateFactory;
 
   void InitializeBigIntProcessor();
 
@@ -158,6 +174,11 @@ class V8_NODISCARD SharedMutexGuardIfOffThread<LocalIsolate, kIsShared> final {
  private:
   base::Optional<base::SharedMutexGuard<kIsShared>> mutex_guard_;
 };
+
+LocalIsolateFactory::LocalIsolateFactory(Isolate* isolate)
+    : isolate_(isolate) {}
+LocalIsolateFactory::LocalIsolateFactory(LocalIsolate* local_isolate)
+    : isolate_(local_isolate->isolate_) {}
 
 }  // namespace internal
 }  // namespace v8
