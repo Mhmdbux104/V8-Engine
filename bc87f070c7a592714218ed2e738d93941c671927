@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3f1e94_e53ff808",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-03T14:41:37Z",
+      "side": 1,
+      "message": "Done - moved the loop to the simulator.",
+      "parentUuid": "e7a045ed_2b66daa2",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4a42de3_cb5bc730",

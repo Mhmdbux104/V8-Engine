@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ddf0df_90fad750",
+        "filename": "src/DEPS",
+        "patchSetId": 36
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-03T14:41:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc7cce8_a82921b1",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55881c8f_004b7af9",
@@ -465,6 +483,24 @@
       "side": 1,
       "message": "You could structure as\n\n#define FOO \\\n if (..) { .. } else\n \nand use as\n\n GEN_MAX_PARAM_COUNT(FOO) \n /* else */ {\n  UNREACHABLE();\n }\n \nAs you like, optional.",
       "parentUuid": "63e24033_ddf74a03",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ea4854_58b5f816",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-03T14:41:37Z",
+      "side": 1,
+      "message": "Cool idea, thanks! Done.",
+      "parentUuid": "10151e91_83a577d6",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
