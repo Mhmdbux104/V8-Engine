@@ -10,4 +10,7 @@ import('modules-skip-10.mjs').catch(e => error2 = e);
 %PerformMicrotaskCheckpoint();
 
 assertEquals(error1, error2);
+%DebugPrint(error1);
+console.log(error1.toString());
+console.log(error1.stack);
 assertInstanceof(error1, SyntaxError);
