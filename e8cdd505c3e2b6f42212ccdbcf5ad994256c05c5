@@ -46,6 +46,30 @@
       },
       "revId": "e8cdd505c3e2b6f42212ccdbcf5ad994256c05c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c6f2ec5_fd25188c",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T19:00:46Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "ff1c88de_d5cb33a8",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "e8cdd505c3e2b6f42212ccdbcf5ad994256c05c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
