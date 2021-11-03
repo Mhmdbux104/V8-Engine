@@ -16,6 +16,24 @@
       "message": "I thought the style guide says that we should have newlines between function declarations, but I cannot find it in the style guide. Personally I like them, for me they make the code more readable.",
       "revId": "06f90e01a1edf39e3b51807cdf68261d6f38bf70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361f4fdf_bc258748",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-03T16:55:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8e3b5015_2c9608e6",
+      "revId": "06f90e01a1edf39e3b51807cdf68261d6f38bf70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
