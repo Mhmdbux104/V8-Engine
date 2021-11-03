@@ -50,6 +50,24 @@
       "message": "You need to change this back to use \n\n```\nobject-\u003eGet(context, v8Name).ToLocal(\u0026value)\n```\n\nas before.",
       "revId": "e34b324119dcd1ea8be7f3cde11bc47ca33d9475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6723ac2_05ec9060",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-11-03T16:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98a894c8_66bfad52",
+      "revId": "e34b324119dcd1ea8be7f3cde11bc47ca33d9475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
