@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1ada7d8_e8651c76",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Yes it is possible. I moved it into StartTearDown.",
+      "parentUuid": "b9d0f526_c3f554a3",
+      "range": {
+        "startLine": 3202,
+        "startChar": 2,
+        "endLine": 3205,
+        "endChar": 3
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de2272c5_d01af4b1",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 33
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-02T10:42:32Z",
       "side": 1,
       "message": "Why is that necessary?",
+      "range": {
+        "startLine": 3208,
+        "startChar": 4,
+        "endLine": 3208,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d576c1_37a40f67",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Did you mean 1) freeing the LABs or 2) the AllowGarbageCollection?\n\n1) We need to give up the LAB before we detach. Otherwise we write into the heap after we are detached and are not part of the snapshot protocol anymore. \n\n2) A shared GC might\u0027ve already locked that clients_mutex_ and that main thread needs to park itself in order to allow the shared GC to run here.",
+      "parentUuid": "de2272c5_d01af4b1",
       "range": {
         "startLine": 3208,
         "startChar": 4,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a320e921_ff2f9324",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a16715a_49ff1d03",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec60ca8c_53e25e38",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-11-02T10:42:32Z",
       "side": 1,
       "message": "nit: Can be called without a request being in progress (?)",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa8c54a_255cdc61",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec60ca8c_53e25e38",
       "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +241,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "87c91c43_20a13b12",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Good point, I will move this into a separate method. We need to change this because we need to get to the Heap instance of the shared isolate instead of the client isolate for allocations in the shared spaces.",
+      "parentUuid": "44511df1_d92315c1",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78f15489_a7ff986a",
         "filename": "src/heap/heap.cc",
         "patchSetId": 33
@@ -168,6 +276,30 @@
       "writtenOn": "2021-11-02T10:42:32Z",
       "side": 1,
       "message": "We won\u0027t go a GC here (because of SafepointScopeWithoutLocalGC)?",
+      "range": {
+        "startLine": 2158,
+        "startChar": 4,
+        "endLine": 2158,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4facb936_4511b731",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "We might invoke Park() when a shared GC already owns that lock and that forces us to use AllowGarbageCollection (we might run a shared GC here).",
+      "parentUuid": "78f15489_a7ff986a",
       "range": {
         "startLine": 2158,
         "startChar": 4,
@@ -226,6 +358,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe2fe2fa_aef075ae",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Sgtm",
+      "parentUuid": "d412130e_902c2f63",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7149a5ca_9b9f706a",
         "filename": "src/heap/safepoint.h",
         "patchSetId": 33
@@ -237,6 +393,30 @@
       "writtenOn": "2021-11-02T10:50:11Z",
       "side": 1,
       "message": "Here and below: Only used by LocalHeap, so it can be private? Or the interface should be public and LocalHeap not a friend.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2efa51_1e832c85",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7149a5ca_9b9f706a",
       "range": {
         "startLine": 29,
         "startChar": 7,
@@ -260,6 +440,30 @@
       "writtenOn": "2021-11-02T10:50:11Z",
       "side": 1,
       "message": "I realize the terminology is around Isolate but I wonder if (not in this CL) this should be changed to Heaps. Everything we do is specialized around whether the Heap is shared or not, no?",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c1c7ad_fe8d74e5",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T13:40:13Z",
+      "side": 1,
+      "message": "Are you thinking about renaming this class to SharedSafepoint? Or Heaps?",
+      "parentUuid": "e2e8eccc_fead61b0",
       "range": {
         "startLine": 162,
         "startChar": 6,
