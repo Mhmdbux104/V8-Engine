@@ -15,7 +15,7 @@ main_multibranch_builder_pair = ci_pair_factory(main_multibranch_builder)
 
 in_category(
     "Linux",
-    main_multibranch_builder(
+    main_multibranch_builder_pair(
         name = "V8 Linux - builder",
         triggering_policy = greedy_batching_of_1,
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
@@ -27,10 +27,6 @@ in_category(
         name = "V8 Linux - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         use_goma = GOMA.DEFAULT,
-    ),
-    main_multibranch_builder(
-        name = "V8 Linux",
-        parent_builder = "V8 Linux - builder",
     ),
     main_multibranch_builder(
         name = "V8 Linux - debug",
