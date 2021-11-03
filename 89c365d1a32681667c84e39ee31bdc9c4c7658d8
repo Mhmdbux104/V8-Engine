@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbfffdc3_f1f0a52d",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 2302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "How about creating a GlobalSafepoint::Client struct for this list.",
+      "range": {
+        "startLine": 2299,
+        "startChar": 0,
+        "endLine": 2302,
+        "endChar": 42
+      },
+      "revId": "89c365d1a32681667c84e39ee31bdc9c4c7658d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0094739_f7d379b0",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 35
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "Can we have a getter `owning_heap()` for `space_-\u003eheap()` and use that throughout the allocator everywhere.\n\n(Can be a follow up.)",
+      "range": {
+        "startLine": 153,
+        "startChar": 4,
+        "endLine": 153,
+        "endChar": 18
+      },
+      "revId": "89c365d1a32681667c84e39ee31bdc9c4c7658d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59556849_8f89ad73",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 35
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "I wondere if the introduction of GlobalSafepoint can be a separate preparation CL that allows to make this one smaller.",
+      "range": {
+        "startLine": 162,
+        "startChar": 22,
+        "endLine": 162,
+        "endChar": 27
+      },
+      "revId": "89c365d1a32681667c84e39ee31bdc9c4c7658d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

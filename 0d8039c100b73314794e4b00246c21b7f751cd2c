@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60115859_03a4573e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1ada7d8_e8651c76",
+      "range": {
+        "startLine": 3202,
+        "startChar": 2,
+        "endLine": 3205,
+        "endChar": 3
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de2272c5_d01af4b1",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Did you mean 1) freeing the LABs or 2) the AllowGarbageCollection?\n\n1) We need to give up the LAB before we detach. Otherwise we write into the heap after we are detached and are not part of the snapshot protocol anymore. \n\n2) A shared GC might\u0027ve already locked that clients_mutex_ and that main thread needs to park itself in order to allow the shared GC to run here.",
       "parentUuid": "de2272c5_d01af4b1",
+      "range": {
+        "startLine": 3208,
+        "startChar": 4,
+        "endLine": 3208,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df49a0c_1822d172",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "I think I am confused by `AllowGarbageCollection` and what it means here. Isn\u0027t it allowing a shared GC here? Maybe we should have AllowGarbageCollection and AllowSharedGarbageCollection to signal the difference?",
+      "parentUuid": "64d576c1_37a40f67",
       "range": {
         "startLine": 3208,
         "startChar": 4,
@@ -305,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99229e5_e1d92d99",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87c91c43_20a13b12",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f15489_a7ff986a",
@@ -422,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d11fa9_6ffd6228",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fe2fe2fa_aef075ae",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7149a5ca_9b9f706a",
@@ -506,6 +602,30 @@
       "side": 1,
       "message": "Are you thinking about renaming this class to SharedSafepoint? Or Heaps?",
       "parentUuid": "e2e8eccc_fead61b0",
+      "range": {
+        "startLine": 162,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 21
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41312f04_cfcaa72e",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T15:01:19Z",
+      "side": 1,
+      "message": "I was thinking of Heaps but I am open to suggestions :)\n\nThis is not urgent though.",
+      "parentUuid": "d6c1c7ad_fe8d74e5",
       "range": {
         "startLine": 162,
         "startChar": 6,
