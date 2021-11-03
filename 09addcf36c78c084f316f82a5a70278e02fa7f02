@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef14249_d23d5db0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-03T16:58:21Z",
+      "side": 1,
+      "message": "I do not know much about SharedStringAccessGuardIfNeeded, but the rest LGTM. Just few nits.",
+      "revId": "09addcf36c78c084f316f82a5a70278e02fa7f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff375b5_72d0f222",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-03T16:58:21Z",
+      "side": 1,
+      "message": "Why not just one persistent_handles_? You\u0027re not really outputting the persistent handles right? But only tying its lifetime to the BackgroundCompileTask.",
+      "range": {
+        "startLine": 552,
+        "startChar": 37,
+        "endLine": 552,
+        "endChar": 63
+      },
+      "revId": "09addcf36c78c084f316f82a5a70278e02fa7f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a53fa40_b85024eb",
+        "filename": "src/compiler-dispatcher/lazy-compile-dispatcher.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-03T16:58:21Z",
+      "side": 1,
+      "message": "+1. This is much better than booleans!!",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 6
+      },
+      "revId": "09addcf36c78c084f316f82a5a70278e02fa7f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e163dd_7d5fa5f6",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-03T16:58:21Z",
+      "side": 0,
+      "message": "Why is this removed? Is this not true anymore?",
+      "range": {
+        "startLine": 2111,
+        "startChar": 1,
+        "endLine": 2111,
+        "endChar": 37
+      },
+      "revId": "6a3dc05f049de2cb78062aebf32eeaad7bdc419c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
