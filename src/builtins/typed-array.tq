@@ -180,16 +180,15 @@ extern macro TypedArrayBuiltinsAssembler::SetJSTypedArrayOnHeapDataPtr(
     JSTypedArray, ByteArray, uintptr): void;
 extern macro TypedArrayBuiltinsAssembler::SetJSTypedArrayOffHeapDataPtr(
     JSTypedArray, RawPtr, uintptr): void;
-extern macro IsJSTypedArrayDetachedOrOutOfBounds(JSTypedArray):
-    never labels Detached, NotDetached;
+extern macro IsJSArrayBufferViewDetachedOrOutOfBounds(JSArrayBufferView):
+    never labels DetachedOrOutOfBounds, NotDetachedNorOutOfBounds;
 
 // AttachedJSTypedArray guards that the array's buffer is not detached.
 transient type AttachedJSTypedArray extends JSTypedArray;
-
 macro EnsureAttached(array: JSTypedArray): AttachedJSTypedArray
     labels Detached {
   try {
-    IsJSTypedArrayDetachedOrOutOfBounds(array) otherwise Detached, NotDetached;
+    IsJSArrayBufferViewDetachedOrOutOfBounds(array) otherwise Detached, NotDetached;
   } label NotDetached {
     return %RawDownCast<AttachedJSTypedArray>(array);
   }
