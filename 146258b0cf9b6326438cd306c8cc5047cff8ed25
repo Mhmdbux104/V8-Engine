@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06bc707_a14cef20",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-03T14:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8f718a_1b3fd020",
+      "range": {
+        "startLine": 745,
+        "startChar": 8,
+        "endLine": 745,
+        "endChar": 22
+      },
+      "revId": "146258b0cf9b6326438cd306c8cc5047cff8ed25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d31f9af_f00474ca",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-03T14:03:24Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 748,
+        "startChar": 20,
+        "endLine": 748,
+        "endChar": 34
+      },
+      "revId": "146258b0cf9b6326438cd306c8cc5047cff8ed25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2051ee8b_5518d549",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-03T14:40:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d31f9af_f00474ca",
       "range": {
         "startLine": 748,
         "startChar": 20,
