@@ -216,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feff9cd9_0e48ca5d",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T14:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0192253_846ba22d",
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44511df1_d92315c1",
@@ -253,6 +271,30 @@
       "side": 1,
       "message": "Good point, I will move this into a separate method. We need to change this because we need to get to the Heap instance of the shared isolate instead of the client isolate for allocations in the shared spaces.",
       "parentUuid": "44511df1_d92315c1",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 12
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f71d7b_67a31db1",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T14:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c91c43_20a13b12",
       "range": {
         "startLine": 127,
         "startChar": 6,
