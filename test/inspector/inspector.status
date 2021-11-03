@@ -98,14 +98,14 @@
 
 ##############################################################################
 ['arch == ppc or arch == ppc64', {
-  # Liftoff needs to be enabled before running these tests.
-  'debugger/wasm-*': [SKIP],
+  # Need simd support on Liftoff
+  'debugger/wasm-scope-info': [SKIP],
+  'debugger/wasm-inspect-many-registers': [SKIP],
 }],  # 'arch == ppc or arch == ppc64'
 
 ##############################################################################
 ['arch == s390 or arch == s390x', {
-  # Liftoff needs to be enabled before running these tests.
-  'debugger/wasm-*': [SKIP],
+  'debugger/wasm-inspect-many-registers': [SKIP],
 }],  # 'arch == s390 or arch == s390x'
 
 ##############################################################################
