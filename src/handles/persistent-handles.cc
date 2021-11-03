@@ -21,6 +21,9 @@ PersistentHandles::PersistentHandles(Isolate* isolate)
   isolate->persistent_handles_list()->Add(this);
 }
 
+PersistentHandles::PersistentHandles(LocalIsolate* isolate)
+    : PersistentHandles(isolate->GetMainThreadIsolateUnsafe()) {}
+
 PersistentHandles::~PersistentHandles() {
   isolate_->persistent_handles_list()->Remove(this);
 

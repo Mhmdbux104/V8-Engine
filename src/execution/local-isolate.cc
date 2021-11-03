@@ -29,6 +29,11 @@ LocalIsolate::LocalIsolate(Isolate* isolate, ThreadKind kind,
                               ? isolate->counters()->runtime_call_stats()
                               : runtime_call_stats) {}
 
+LocalIsolate::LocalIsolate(LocalIsolateFactory local_isolate_factory,
+                           ThreadKind kind,
+                           RuntimeCallStats* runtime_call_stats)
+    : LocalIsolate(local_isolate_factory.isolate_, kind, runtime_call_stats) {}
+
 LocalIsolate::~LocalIsolate() {
   if (bigint_processor_) bigint_processor_->Destroy();
 }
