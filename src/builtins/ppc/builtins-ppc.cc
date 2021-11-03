@@ -1490,15 +1490,17 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
     __ bind(&okay);
   }
 
-  // Dispatch to the target bytecode.
-  UseScratchRegisterScope temps(masm);
-  Register scratch = temps.Acquire();
-  __ lbzx(ip, MemOperand(kInterpreterBytecodeArrayRegister,
-                         kInterpreterBytecodeOffsetRegister));
-  __ ShiftLeftU64(scratch, scratch, Operand(kSystemPointerSizeLog2));
-  __ LoadU64(kJavaScriptCallCodeStartRegister,
-             MemOperand(kInterpreterDispatchTableRegister, scratch));
-  __ Jump(kJavaScriptCallCodeStartRegister);
+  {
+    // Dispatch to the target bytecode.
+    UseScratchRegisterScope temps(masm);
+    Register scratch = temps.Acquire();
+    __ lbzx(ip, MemOperand(kInterpreterBytecodeArrayRegister,
+                           kInterpreterBytecodeOffsetRegister));
+    __ ShiftLeftU64(scratch, scratch, Operand(kSystemPointerSizeLog2));
+    __ LoadU64(kJavaScriptCallCodeStartRegister,
+               MemOperand(kInterpreterDispatchTableRegister, scratch));
+    __ Jump(kJavaScriptCallCodeStartRegister);
+  }
 }
 
 void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
