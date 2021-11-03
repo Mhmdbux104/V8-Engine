@@ -5,8 +5,6 @@
 #ifndef INCLUDE_CPPGC_GARBAGE_COLLECTED_H_
 #define INCLUDE_CPPGC_GARBAGE_COLLECTED_H_
 
-#include <type_traits>
-
 #include "cppgc/internal/api-constants.h"
 #include "cppgc/platform.h"
 #include "cppgc/trace-trait.h"
@@ -16,27 +14,21 @@ namespace cppgc {
 
 class Visitor;
 
-namespace internal {
-
-class GarbageCollectedBase {
- public:
-  // Must use MakeGarbageCollected.
-  void* operator new(size_t) = delete;
-  void* operator new[](size_t) = delete;
-  // The garbage collector is taking care of reclaiming the object. Also,
-  // virtual destructor requires an unambiguous, accessible 'operator delete'.
-  void operator delete(void*) {
 #ifdef V8_ENABLE_CHECKS
-    internal::Abort();
-#endif  // V8_ENABLE_CHECKS
-  }
-  void operator delete[](void*) = delete;
+#define CPPGC_ABORT_IF_ENABLED() internal::Abort()
+#else
+#define CPPGC_ABORT_IF_ENABLED() static_assert(true, "")
+#endif
 
- protected:
-  GarbageCollectedBase() = default;
-};
-
-}  // namespace internal
+#define CPPGC_DISABLE_NEW_FOR_GCED()                                           \
+  /* Must use MakeGarbageCollected. */                                         \
+  void* operator new(size_t) = delete;                                         \
+  void* operator new[](size_t) = delete;                                       \
+  /* The garbage collector is taking care of reclaiming the object. Also,      \
+   * virtual destructor requires an unambiguous, accessible 'operator delete'. \
+   */                                                                          \
+  void operator delete(void*) { CPPGC_ABORT_IF_ENABLED(); }                    \
+  void operator delete[](void*) = delete
 
 /**
  * Base class for managed objects. Only descendent types of `GarbageCollected`
@@ -74,10 +66,12 @@ class GarbageCollectedBase {
  * \endcode
  */
 template <typename T>
-class GarbageCollected : public internal::GarbageCollectedBase {
+class GarbageCollected {
  public:
   using IsGarbageCollectedTypeMarker = void;
   using ParentMostGarbageCollectedType = T;
+
+  CPPGC_DISABLE_NEW_FOR_GCED();
 
  protected:
   GarbageCollected() = default;
@@ -101,9 +95,11 @@ class GarbageCollected : public internal::GarbageCollectedBase {
  * };
  * \endcode
  */
-class GarbageCollectedMixin : public internal::GarbageCollectedBase {
+class GarbageCollectedMixin {
  public:
   using IsGarbageCollectedMixinTypeMarker = void;
+
+  CPPGC_DISABLE_NEW_FOR_GCED();
 
   /**
    * This Trace method must be overriden by objects inheriting from
@@ -111,6 +107,9 @@ class GarbageCollectedMixin : public internal::GarbageCollectedBase {
    */
   virtual void Trace(cppgc::Visitor*) const {}
 };
+
+#undef CPPGC_DISABLE_NEW_FOR_GCED
+#undef CPPGC_ABORT_IF_ENABLED
 
 }  // namespace cppgc
 
