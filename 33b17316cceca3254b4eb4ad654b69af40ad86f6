@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e5e965_d58d355c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-03T15:34:32Z",
+      "side": 1,
+      "message": "Ptal. Looks like there are no tracing traits that rely on GarbageCollectedBase (only on typedef markers).",
+      "revId": "33b17316cceca3254b4eb4ad654b69af40ad86f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
