@@ -36,7 +36,7 @@ in_category(
         name = "V8 Linux - debug",
         parent_builder = "V8 Linux - debug builder",
     ),
-    main_multibranch_builder(
+    main_multibranch_builder_pair(
         name = "V8 Linux - full debug",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         use_goma = GOMA.DEFAULT,
