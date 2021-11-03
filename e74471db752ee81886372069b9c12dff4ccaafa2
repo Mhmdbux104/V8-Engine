@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e274f40_220aca36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2021-11-03T10:47:17Z",
+      "side": 1,
+      "message": "Hi Georg,\n\nThis CL fix a wrong safepoint record of `CallCFunction` on mips and loongarch64 platform by additionally record the pc at the end of the function.\nBut I\u0027m not familiar with the safepoint mechanism of V8, I wonder that how the positions of safepoints are selected? I thought they are some call instructions\u0027s return address before.\n\nAnd PTAL, thanks!",
+      "revId": "e74471db752ee81886372069b9c12dff4ccaafa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
