@@ -976,6 +976,10 @@ MaybeLocal<Module> ResolveModuleCallback(Local<Context> context,
 
 }  // anonymous namespace
 
+// For testing.
+const int kHostDefinedOptionsLength = 2;
+const uint32_t kHostDefinedOptionsMagicConstant = 0xF1F2F3F0;
+
 MaybeLocal<Module> Shell::FetchModuleTree(Local<Module> referrer,
                                           Local<Context> context,
                                           const std::string& file_name,
@@ -1005,9 +1009,17 @@ MaybeLocal<Module> Shell::FetchModuleTree(Local<Module> referrer,
         v8::String::NewFromUtf8(isolate, msg.c_str()).ToLocalChecked());
     return MaybeLocal<Module>();
   }
-  ScriptOrigin origin(
-      isolate, String::NewFromUtf8(isolate, file_name.c_str()).ToLocalChecked(),
-      0, 0, false, -1, Local<Value>(), false, false, true);
+
+  Local<String> resource_name =
+      String::NewFromUtf8(isolate, file_name.c_str()).ToLocalChecked();
+  Local<PrimitiveArray> options =
+      PrimitiveArray::New(isolate, kHostDefinedOptionsLength);
+  options->Set(isolate, 0,
+               v8::Uint32::New(isolate, kHostDefinedOptionsMagicConstant));
+  options->Set(isolate, 1, resource_name);
+
+  ScriptOrigin origin(isolate, resource_name, 0, 0, false, -1, Local<Value>(),
+                      false, false, true, options);
 
   Local<Module> module;
   if (module_type == ModuleType::kJavaScript) {
@@ -1184,6 +1196,20 @@ void Shell::ModuleResolutionFailureCallback(
   resolver->Reject(realm, info[0]).ToChecked();
 }
 
+namespace {
+bool IsValidHostDefinedOptions(Local<Context> context,
+                               Local<PrimitiveArray> options,
+                               Local<ScriptOrModule> script_or_module) {
+  Isolate* isolate = context->GetIsolate();
+  if (options->Length() != kHostDefinedOptionsLength) return false;
+  uint32_t magic = 0;
+  if (!options->Get(isolate, 0)->Uint32Value(context).To(&magic)) return false;
+  if (magic != kHostDefinedOptionsMagicConstant) return false;
+  return options->Get(isolate, 0)
+      .As<String>()
+      ->StrictEquals(script_or_module->GetResourceName());
+}
+}  // namespace
 MaybeLocal<Promise> Shell::HostImportModuleDynamically(
     Local<Context> context, Local<ScriptOrModule> script_or_module,
     Local<String> specifier, Local<FixedArray> import_assertions) {
@@ -1192,16 +1218,24 @@ MaybeLocal<Promise> Shell::HostImportModuleDynamically(
   MaybeLocal<Promise::Resolver> maybe_resolver =
       Promise::Resolver::New(context);
   Local<Promise::Resolver> resolver;
-  if (maybe_resolver.ToLocal(&resolver)) {
+  if (!maybe_resolver.ToLocal(&resolver)) return MaybeLocal<Promise>();
+
+  Local<PrimitiveArray> host_defined_options =
+      script_or_module->GetHostDefinedOptions();
+  if (!IsValidHostDefinedOptions(context, host_defined_options,
+                                 script_or_module)) {
+    resolver
+        ->Reject(context, v8::Exception::TypeError(String::NewFromUtf8Literal(
+                              isolate, "Invalid host defined options")))
+        .ToChecked();
+  } else {
     DynamicImportData* data = new DynamicImportData(
         isolate, script_or_module->GetResourceName().As<String>(), specifier,
         import_assertions, resolver);
     PerIsolateData::Get(isolate)->AddDynamicImportData(data);
     isolate->EnqueueMicrotask(Shell::DoHostImportModuleDynamically, data);
-    return resolver->GetPromise();
   }
-
-  return MaybeLocal<Promise>();
+  return resolver->GetPromise();
 }
 
 void Shell::HostInitializeImportMetaObject(Local<Context> context,
