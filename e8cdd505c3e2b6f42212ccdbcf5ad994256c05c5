@@ -22,6 +22,30 @@
       },
       "revId": "e8cdd505c3e2b6f42212ccdbcf5ad994256c05c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff1c88de_d5cb33a8",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-03T18:08:51Z",
+      "side": 0,
+      "message": "Good point. There should be no problem for the plugin, since this function is only used to disambiguate between GarbageCollected and GarbageCollectedBase when getting the left most base. I\u0027ll remove the logic in the plugin later.",
+      "parentUuid": "2a9bb084_68ef0fe9",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "e8cdd505c3e2b6f42212ccdbcf5ad994256c05c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
