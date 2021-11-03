@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a9bb084_68ef0fe9",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T17:46:19Z",
+      "side": 0,
+      "message": "Looks like the plugin already uses this:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/clang/blink_gc_plugin/Config.h;l\u003d162?q\u003dGarbageCollectedBase\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "e8cdd505c3e2b6f42212ccdbcf5ad994256c05c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

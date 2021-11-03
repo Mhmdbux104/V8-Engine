@@ -16,6 +16,29 @@
       "message": "Ptal. Looks like there are no tracing traits that rely on GarbageCollectedBase (only on typedef markers).",
       "revId": "33b17316cceca3254b4eb4ad654b69af40ad86f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ab3523_9a449ca9",
+        "filename": "include/cppgc/garbage-collected.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T17:46:19Z",
+      "side": 1,
+      "message": "I never got this part to work because of ambiguity of the delete operators. I\u0027d just drop it.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "33b17316cceca3254b4eb4ad654b69af40ad86f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
