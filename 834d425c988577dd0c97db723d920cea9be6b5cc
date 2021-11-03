@@ -34,6 +34,92 @@
       "parentUuid": "c75c5ca6_a42487c5",
       "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90dccf1_bd63f48e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-03T09:31:07Z",
+      "side": 1,
+      "message": "The commit message has enough context afaict, we can still discuss offline if you feel I haven\u0027t understood well though.",
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "966423d4_d0170533",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-03T09:31:07Z",
+      "side": 1,
+      "message": "If this is generally useful, maybe we should move it to base/utils. Otherwise, I think an explicit ForceUnicodeScope is mildly cleaner.",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 4
+      },
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "395208e2_6668d508",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-03T09:31:07Z",
+      "side": 1,
+      "message": "Does this break any state invariants? Could ParseCaptureGroupName rewind by one instead?",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 24
+      },
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e3cae9c_13ded363",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-03T09:31:07Z",
+      "side": 1,
+      "message": "worth commenting (here or in the Advance before the return) that we go back into the state of being at the next relevant char (one past \u0027\u003e\u0027) by the end of this function.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 32,
+        "endLine": 1142,
+        "endChar": 21
+      },
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
