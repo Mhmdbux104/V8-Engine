@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e9df9f03ed1fe5b147a8df347c5fbbbe894cc8be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4f35607_69c39286",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-03T22:59:59Z",
+      "side": 1,
+      "message": "lgtm with bool-\u003eenum comment.",
+      "revId": "e9df9f03ed1fe5b147a8df347c5fbbbe894cc8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d8bef8_28335d9a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-03T22:59:59Z",
+      "side": 1,
+      "message": "How about `enum ModuleOrScript { kIsScript, kIsModule }` for clarity?",
+      "range": {
+        "startLine": 653,
+        "startChar": 32,
+        "endLine": 653,
+        "endChar": 46
+      },
+      "revId": "e9df9f03ed1fe5b147a8df347c5fbbbe894cc8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
