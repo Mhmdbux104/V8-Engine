@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad886ee_d1fba8f3",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T12:14:23Z",
+      "side": 1,
+      "message": "Ack - it is a reusable pattern but maybe not common enough to expect in base. Changed to ForceUnicodeScope.",
+      "parentUuid": "966423d4_d0170533",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 4
+      },
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395208e2_6668d508",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4927c6_02db224a",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T12:14:23Z",
+      "side": 1,
+      "message": "Done. Initially I didn\u0027t have the rewind mechanism implemented; now that it\u0027s here, it\u0027s much nicer to move special logic inside the function.",
+      "parentUuid": "395208e2_6668d508",
+      "range": {
+        "startLine": 960,
+        "startChar": 0,
+        "endLine": 961,
+        "endChar": 24
+      },
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e3cae9c_13ded363",
@@ -112,6 +160,30 @@
       "writtenOn": "2021-11-03T09:31:07Z",
       "side": 1,
       "message": "worth commenting (here or in the Advance before the return) that we go back into the state of being at the next relevant char (one past \u0027\u003e\u0027) by the end of this function.",
+      "range": {
+        "startLine": 1141,
+        "startChar": 32,
+        "endLine": 1142,
+        "endChar": 21
+      },
+      "revId": "834d425c988577dd0c97db723d920cea9be6b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2abd3e78_7ba0468d",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T12:14:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3cae9c_13ded363",
       "range": {
         "startLine": 1141,
         "startChar": 32,
