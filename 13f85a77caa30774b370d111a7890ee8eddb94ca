@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cbc7cce8_a82921b1",
+        "filename": "src/DEPS",
+        "patchSetId": 36
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "For the former by passing the needed args instead of the ref, for the latter by creating the EncodedCSignature in CallDescriptor (I commented bout those separately).",
+      "parentUuid": "60596710_fe8631f8",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55881c8f_004b7af9",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 36
@@ -429,6 +447,24 @@
       "side": 1,
       "message": "The CALL_TARGET_VARARG macro defines an \"else if\" anyway, so I don\u0027t think this would make it much more readable. If you could suggest a conditional macro that could differentiate between the \"if\" and \"else if\" cases in a readable way, I\u0027m open to suggestions.",
       "parentUuid": "c421ae79_3da617a6",
+      "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10151e91_83a577d6",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 36
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "You could structure as\n\n#define FOO \\\n if (..) { .. } else\n \nand use as\n\n GEN_MAX_PARAM_COUNT(FOO) \n /* else */ {\n  UNREACHABLE();\n }\n \nAs you like, optional.",
+      "parentUuid": "63e24033_ddf74a03",
       "revId": "13f85a77caa30774b370d111a7890ee8eddb94ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

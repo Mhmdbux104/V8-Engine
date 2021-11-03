@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a045ed_2b66daa2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "As you like. The loop does sound slightly more appropriate in the sim.",
+      "parentUuid": "7fc2e6c2_6dbe6e12",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4a42de3_cb5bc730",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 31

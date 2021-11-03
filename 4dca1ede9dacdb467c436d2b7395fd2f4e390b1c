@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b7811e_81989e88",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "nit: I\u0027d vote for kAny as being clearer for contents and purpose.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4c26c0_2bd39d98",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Also here, suggest \u0027AnyCType\u0027 or so.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5bdf898_68e66b1c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "If you append \u0027ForTesting\u0027 to the name I think our tools check it\u0027s used only in test/.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9dbee7_c5cf7882",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "I don\u0027t understand the second line.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d85f60_a823678b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "q: why is the alignas needed? Doesn\u0027t the data_ptr member already set this alignment requirement?",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747da502_7fbbc62a",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Please pass the needed args (c_functions, ...) instead of the ref and remove the heap-refs.h include. Maybe:\n\n Create(Isolate*, ApiFunction*, Type, const Address* c_functions, \n   const CFunctionInfo* const* c_signatures, int num_functions);",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a13132c_4c1fa624",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "This is called from the compiler thread - doesn\u0027t look like the function is thread-safe though (specifically the store into target_to_signature_table_).",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4322a57f_7b263dcd",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Please add a dedicated Create method for fast API calls (separate from the current Create). That way we can remove the default arg, the \u0027if (fti \u003d\u003d nullptr)` logic, and add a meaningful comment.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9575b9fd_8d655ce7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 4987,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "suggestion: add a separate case for kMixedType and static-assert the size of the struct there.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8411403_18564736",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Back then, why did we decide to use this duplicate-but-synced define? I\u0027d rather define it in one place like src/common/globals.h. If that\u0027s not possible, let\u0027s at least add the sync comment to src/compiler/globals.h too.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab79c5fa_1a01d892",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "nit: I think we usually undef macros at the end of the file, even in .cc files. Also elsewhere.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f550654_01596fff",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "I wonder if it isn\u0027t easier to simply spell out the expansions below and remove all the macros. Defining them seems just as long..\n\nIf not, suggest \u0027REPEAT\u0027 and some more descriptive name than \u0027a\u0027.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658c6dcd_d86de617",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "nit: move this next to the only use and undef right after, this is the common pattern.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99fe243e_d0212f65",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Please undef after use.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca5f0b7_d76d578c",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Please move next to the only use and undef after.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cdcd82_7b282626",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Please briefly describe the calling convention in words.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8485e63c_dbbce2c8",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Please add a big note that they\u0027re called from another thread (and make them thread-safe).",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa3b6daa_f9f26107",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 1448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Suggestion: pass by const EncodedCSignature\u0026 here and elsewhere.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38784890_877b5176",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 2462,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "A comment please explaining what a \u0027MixedTypesBuiltin\u0027 is. Personally I find the \u0027builtin\u0027 name pretty confusing given this doesn\u0027t actually call a builtin.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c356e00_95a3d13a",
+        "filename": "src/execution/encoded-signature.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Given the class name, shouldn\u0027t these files be called encoded-c-signature?",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bd24bd_c0843323",
+        "filename": "src/execution/encoded-signature.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Suggestion: inline these in the header for more optimization potential.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018e921f_1b23abc0",
+        "filename": "src/execution/encoded-signature.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Suggestion: avoid the compiler/ include by defining CallDescriptor::ToEncodedCSignature.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a19f0f_df373815",
+        "filename": "src/execution/simulator-base.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "static",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ba1b171_ab8e88fd",
+        "filename": "src/execution/simulator.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "These comments should be extended to also describe the new case we\u0027re avoiding.",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9ada91_dfaf1b94",
+        "filename": "test/cctest/compiler/c-signature.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-03T07:42:47Z",
+      "side": 1,
+      "message": "Should we create a new named define for this to avoid repeating it in multiple spots?",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
