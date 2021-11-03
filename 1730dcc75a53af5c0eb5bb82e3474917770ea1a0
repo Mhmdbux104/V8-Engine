@@ -80,6 +80,30 @@
       },
       "revId": "1730dcc75a53af5c0eb5bb82e3474917770ea1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009c95b1_44b6a584",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-03T17:50:48Z",
+      "side": 1,
+      "message": "Pick what you like, for me it\u0027s \"retained maps not a Smi 0 implies that it\u0027s a weak array list\" :)",
+      "parentUuid": "e5a4befa_91d50bdd",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 7
+      },
+      "revId": "1730dcc75a53af5c0eb5bb82e3474917770ea1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
