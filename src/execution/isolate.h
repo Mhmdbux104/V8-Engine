@@ -2434,6 +2434,13 @@ class StackLimitCheck {
     return GetCurrentStackPosition() < stack_guard->climit();
   }
 
+  const int kLoopInterruptLength = 0xFFF;
+  V8_INLINE bool InterruptRequestedInLoop(int loop_index) {
+    if ((loop_index & kLoopInterruptLength) != kLoopInterruptLength)
+      return false;
+    return this->InterruptRequested();
+  }
+
   // Use this to check for stack-overflow when entering runtime from JS code.
   bool JsHasOverflowed(uintptr_t gap = 0) const;
 
