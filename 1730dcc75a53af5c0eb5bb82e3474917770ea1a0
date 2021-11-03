@@ -56,6 +56,30 @@
       },
       "revId": "1730dcc75a53af5c0eb5bb82e3474917770ea1a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a4befa_91d50bdd",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-03T17:49:15Z",
+      "side": 1,
+      "message": "You mean like `CHECK_IMPLIES(retained_maps() !\u003d Smi::zero(), retained_maps().IsWeakArrayList());`? IMHO the other version is easier to read but that\u0027s fine for me as well.",
+      "parentUuid": "ad61d998_78653c4b",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 7
+      },
+      "revId": "1730dcc75a53af5c0eb5bb82e3474917770ea1a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
