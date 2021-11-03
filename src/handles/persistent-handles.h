@@ -10,7 +10,6 @@
 #include "include/v8-internal.h"
 #include "src/api/api.h"
 #include "src/base/macros.h"
-#include "src/execution/isolate.h"
 #include "src/objects/visitors.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
 
@@ -18,6 +17,8 @@ namespace v8 {
 namespace internal {
 
 class Heap;
+class Isolate;
+class LocalIsolate;
 
 // PersistentHandles serves as a container for handles that can be passed back
 // and forth between threads. Allocation and deallocation of this class is
