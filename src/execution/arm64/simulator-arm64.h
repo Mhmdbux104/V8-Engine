@@ -20,6 +20,7 @@
 #include "src/codegen/arm64/decoder-arm64.h"
 #include "src/codegen/assembler.h"
 #include "src/diagnostics/arm64/disasm-arm64.h"
+#include "src/execution/encoded-c-signature.h"
 #include "src/execution/simulator-base.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
@@ -1438,6 +1439,23 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
                                            PACKey key, PointerType type);
   V8_EXPORT_PRIVATE static uint64_t StripPAC(uint64_t ptr, PointerType type);
 
+  // Calls AddSignatureForTarget for each function and signature.
+  // Note that this function is called from the compiler thread, which is a
+  // single writer to the underlying mapping, while the main thread might be
+  // reading at the same time from it.
+  void RegisterFunctionsAndSignatures(
+      const ZoneVector<Address>& c_functions,
+      const ZoneVector<const CFunctionInfo*>& c_signatures);
+  // The following 2 methods are used to add/query the signature for a given
+  // target function. Add* is supposed to be called whenever one compiles a
+  // fast API function and Get* is used by the simulator itself to query
+  // whether a signature is registered for the call target and use this
+  // information to address arguments correctly (load them from either GP or
+  // FP registers, or from the stack).
+  void AddSignatureForTarget(Address target,
+                             const EncodedCSignature& signature);
+  const EncodedCSignature& GetSignatureForTarget(Address target);
+
  protected:
   // Simulation helpers ------------------------------------
   bool ConditionPassed(Condition cond) {
@@ -2449,6 +2467,9 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
 
   V8_EXPORT_PRIVATE void CallImpl(Address entry, CallArgument* args);
 
+  void CallAnyCTypeFunction(Address target_address,
+                            const EncodedCSignature& signature);
+
   // Read floating point return values.
   template <typename T>
   typename std::enable_if<std::is_floating_point<T>::value, T>::type
@@ -2514,6 +2535,9 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // Instruction counter only valid if FLAG_stop_sim_at isn't 0.
   int icount_for_stop_sim_at_;
   Isolate* isolate_;
+
+  typedef std::unordered_map<Address, EncodedCSignature> TargetToSignatureTable;
+  TargetToSignatureTable target_to_signature_table_;
 };
 
 template <>
