@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f813a0ee_b5d78d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "second round",
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44ac5d24_4150b60f",
+        "filename": "include/v8-embedder-state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "let\u0027s add some minimal documentation to EmbedderStateTag and EmbedderState",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a995f19_4849bc75",
+        "filename": "include/v8-embedder-state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "not implemented, please remove",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ba4a71_4430d750",
+        "filename": "include/v8-embedder-state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "nit: mark const",
+      "range": {
+        "startLine": 30,
+        "startChar": 19,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f8d7a3_d85c583b",
+        "filename": "include/v8-embedder-state.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused why we need this here.\n\nFrom my understanding EmbedderState should only ever be stack-allocated and we should probably enforce this more strictly on the object (private new / delete operators).\n\nIf we\u0027re only stack-allocated and we need to pass a Local\u003cContext\u003e for construction, that implies that we already have an active handle scope (and thus we can use normal Locals instead of the rather expensive Persistent handles)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 69
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5fc1b2_847c8c49",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "nit: please fix.",
+      "range": {
+        "startLine": 837,
+        "startChar": 18,
+        "endLine": 837,
+        "endChar": 25
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de01653c_fd3b6874",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8295,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "Let\u0027s add some minimal checks:\n\n DCHECK_NE(embedder_state, isolate-\u003ecurrent_embedder_state());",
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc27302_e5334471",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 10254,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "CopyablePersistentTraits explicitly sets kResetInDestructor \u003d true, so we don\u0027t need this here.",
+      "range": {
+        "startLine": 10254,
+        "startChar": 2,
+        "endLine": 10254,
+        "endChar": 19
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42293eb4_1b543217",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 10261,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "this is on the hot path for sampling, probably makes more sense to do that at construction time if a context is provided.\n\nProbably also makes sense to move this method to the header file so it can be inlined.",
+      "range": {
+        "startLine": 10261,
+        "startChar": 0,
+        "endLine": 10261,
+        "endChar": 27
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff0f536_29a24f4a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "not needed, just forward declare EmbedderState",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f2b594_b70b69b4",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3918,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "This should have already happened in the EmbedderState constructor, maybe enforce this with a CHECK:\n\n  CHECK_EQ(isolate-\u003eGetEmbedderState(), \u0026embedderState);",
+      "range": {
+        "startLine": 3918,
+        "startChar": 0,
+        "endLine": 3918,
+        "endChar": 44
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd46ea9_e7323a79",
+        "filename": "test/cctest/test-cpu-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3979,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T10:00:44Z",
+      "side": 1,
+      "message": "same as above.",
+      "range": {
+        "startLine": 3979,
+        "startChar": 0,
+        "endLine": 3979,
+        "endChar": 44
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
