@@ -16,6 +16,109 @@
       "message": "PTAL",
       "revId": "e71ba72249dc9a31222797fc16ea6e6f5e6cc659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9310b49_3bf89731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-04T14:44:36Z",
+      "side": 1,
+      "message": "lgtm ",
+      "revId": "e71ba72249dc9a31222797fc16ea6e6f5e6cc659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "032d5093_b3436f13",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2301,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-04T14:44:36Z",
+      "side": 1,
+      "message": "Let\u0027s remove this newline here and rename them to e.g. \n  global_safepoint_prev_client_isolate_",
+      "revId": "e71ba72249dc9a31222797fc16ea6e6f5e6cc659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10837775_ffc8540d",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2303,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-04T14:44:36Z",
+      "side": 1,
+      "message": "Maybe just \n  // Client isolates list managed by GlobalSafepoint.",
+      "range": {
+        "startLine": 2302,
+        "startChar": 2,
+        "endLine": 2303,
+        "endChar": 27
+      },
+      "revId": "e71ba72249dc9a31222797fc16ea6e6f5e6cc659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced8ac39_c5c893cc",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2305,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-04T14:44:36Z",
+      "side": 1,
+      "message": "Food for thought: We could have a GlobalSafepoint for *every* Isolate, not just the shared one. We could also contain the list there.\n\nThis would require thinking about the GlobalSafepoint differently though.",
+      "range": {
+        "startLine": 2305,
+        "startChar": 11,
+        "endLine": 2305,
+        "endChar": 31
+      },
+      "revId": "e71ba72249dc9a31222797fc16ea6e6f5e6cc659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14681de5_1a8871bf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2259,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-04T14:44:36Z",
+      "side": 1,
+      "message": "How does the comment relate to the 2 lines below which lock/setup the isolate() which is not the initiator Isolate?",
+      "range": {
+        "startLine": 2259,
+        "startChar": 5,
+        "endLine": 2259,
+        "endChar": 8
+      },
+      "revId": "e71ba72249dc9a31222797fc16ea6e6f5e6cc659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
