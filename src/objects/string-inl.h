@@ -807,8 +807,19 @@ uint8_t SeqOneByteString::Get(
 }
 
 void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
-  DCHECK(index >= 0 && index < length() && value <= kMaxOneByteCharCode);
+  DCHECK_GE(index, 0);
+  DCHECK_LT(index, length());
+  DCHECK_LE(value, kMaxOneByteCharCode);
   WriteField<byte>(kHeaderSize + index * kCharSize, static_cast<byte>(value));
+}
+
+void SeqOneByteString::SeqOneByteStringSetChars(int index, int string_length,
+                                                const uint8_t* string) {
+  DCHECK_GE(index, 0);
+  DCHECK_LT((index + string_length), length());
+  void* address =
+      reinterpret_cast<void*>(field_address(kHeaderSize + index * kCharSize));
+  MemCopy(address, string, string_length);
 }
 
 Address SeqOneByteString::GetCharsAddress() const {
