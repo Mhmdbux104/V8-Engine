@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "475a2421_629693a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "This now creates a temporary ClassScope during reparsing, and the private name resolution is forwarded to the deserialized scope - it seems nicer to just recreate this scope and then drop it later instead of using the deserialized scope directly during parsing, otherwise we need to throw some logic into the declaration of private names/computed field names so that they don\u0027t get re-declared in the deserialized scope.",
+      "parentUuid": "66da0497_43d5f332",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5b81742_c2c3d9c0",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 13
@@ -123,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35b1fde_bb998e66",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "I now deserialize and allocate the variables in the ScopeInfo early, so this is no longer necessary.",
+      "parentUuid": "8eaf5e27_66533f5d",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989b4f02_c6192fb3",
@@ -136,6 +172,24 @@
       "writtenOn": "2021-09-01T11:13:30Z",
       "side": 1,
       "message": "Why isn\u0027t \"was_lazily_parsed()\" enough?",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8749fdf_3e6ba10d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "obsolete.",
+      "parentUuid": "989b4f02_c6192fb3",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a52176f_3a98e243",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "AllocateVariables now no longer runs on the reparsed ClassScope, so this has been removed.",
+      "parentUuid": "0e41f6fe_49b6c063",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "215e483e_a34ee8b4",
@@ -170,6 +242,24 @@
       "writtenOn": "2021-09-01T11:13:30Z",
       "side": 1,
       "message": "If we streamline everything else, I kinda hope we can get rid of this too.",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d645e318_0e503c79",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2703,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "This now propagates the reparsed scope with variables saved in the ScopeInfo - I have to do this early at one go instead of looking them up from the ScopeInfo on demand since that requires internalized names which we don\u0027t have at parsing time (and the way private name resolution works requires the variables to be present at parsing time).",
+      "parentUuid": "215e483e_a34ee8b4",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -262,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf454a9_1f66c305",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "The lazy flag flipping has been removed, it\u0027s only set once when we start to reparse the class literal.",
+      "parentUuid": "45a06c00_186b81c9",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4e6bd2d_4fe6207c",
@@ -293,6 +401,24 @@
       "side": 1,
       "message": "Ah, good point, should add some tests for this.",
       "parentUuid": "e4e6bd2d_4fe6207c",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2c59eb_26e55c03",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2798,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "obsolete now that we no longer have parse_for_instance_initialization() in the parser.",
+      "parentUuid": "392b483a_c9013724",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -364,6 +490,24 @@
       "side": 1,
       "message": "Ah, makes sense, didn\u0027t realize that it should already work once it\u0027s set to lazy when parsing the class. I\u0027ll remove those.",
       "parentUuid": "78963bd2_1cce9e92",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2daf88_27a5d883",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eac424e6_90fc6227",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

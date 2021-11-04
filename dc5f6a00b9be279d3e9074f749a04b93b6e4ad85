@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73b018d_4aaa6b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-04T22:03:52Z",
+      "side": 1,
+      "message": "I\u0027ve reworked the implementation and removed the unnecessary bits in the parser (the interpreter part is unchanged). Toon and Marja, PTAL, thanks!",
+      "revId": "dc5f6a00b9be279d3e9074f749a04b93b6e4ad85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
