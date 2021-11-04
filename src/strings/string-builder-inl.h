@@ -130,6 +130,20 @@ class IncrementalStringBuilder {
     }
   }
 
+  template <int N>
+  V8_INLINE void AppendCStringLiteral(const char (&literal)[N]) {
+    STATIC_ASSERT(N > 1);
+    if (encoding_ == String::ONE_BYTE_ENCODING && CurrentPartCanFit(N)) {
+      const uint8_t* chars = reinterpret_cast<const uint8_t*>(literal);
+      SeqOneByteString::cast(*current_part_)
+          .SeqOneByteStringSetChars(current_index_, N, chars);
+      current_index_ += N;
+      if (current_index_ == part_length_) Extend();
+      return;
+    }
+    return AppendCString(literal);
+  }
+
   V8_INLINE void AppendCString(const char* s) {
     const uint8_t* u = reinterpret_cast<const uint8_t*>(s);
     if (encoding_ == String::ONE_BYTE_ENCODING) {
