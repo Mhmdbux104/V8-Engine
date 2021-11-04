@@ -457,6 +457,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f869b660_821c3bba",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-04T12:48:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c82234ac_2059529a",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "658c6dcd_d86de617",
@@ -562,6 +580,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c24ad17e_7bda2138",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-04T12:48:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b3eb41f_b7d40c43",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60cdcd82_7b282626",
@@ -628,6 +664,24 @@
       "side": 1,
       "message": "Added a note. Regarding thread safety, please see my earlier comment.",
       "parentUuid": "8485e63c_dbbce2c8",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c650a577_0dc2c2d9",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 1447,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-04T12:48:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "96236f6d_67aa88e6",
       "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
