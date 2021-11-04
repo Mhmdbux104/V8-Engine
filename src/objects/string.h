@@ -674,6 +674,8 @@ class SeqOneByteString
   inline uint8_t Get(int index, PtrComprCageBase cage_base,
                      const SharedStringAccessGuardIfNeeded& access_guard) const;
   inline void SeqOneByteStringSet(int index, uint16_t value);
+  inline void SeqOneByteStringSetChars(int index, int string_length,
+                                       const uint8_t* string);
 
   // Get the address of the characters in this string.
   inline Address GetCharsAddress() const;
