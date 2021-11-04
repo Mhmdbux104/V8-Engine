@@ -135,6 +135,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "953f8320_410cf3ca",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T17:53:35Z",
+      "side": 1,
+      "message": "Come to think, this should not be API exposed as we could get quite weird behaviour. That goes hand-in-hand with only allowing Stack-allocated EmbedderState objects.\n\nI would say, directly include the code for this EmbedderState and only leave the getter publicly available.",
+      "range": {
+        "startLine": 839,
+        "startChar": 0,
+        "endLine": 839,
+        "endChar": 55
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de01653c_fd3b6874",
         "filename": "src/api/api.cc",
         "patchSetId": 9
