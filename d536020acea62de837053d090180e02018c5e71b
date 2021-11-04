@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f538414b_70995c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-04T10:38:01Z",
+      "side": 1,
+      "message": "Thank you both for being clear about your status; I really appreciate it 😊. The discussion in the document regarding which items should be weak seems to have stalled out and I\u0027m not sure who can help drive it to consensus. Do you have recommendations or advice on how to proceed or who should be involved?",
+      "parentUuid": "83991567_5c9e2c37",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83120abb_03a6c55d",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 12
