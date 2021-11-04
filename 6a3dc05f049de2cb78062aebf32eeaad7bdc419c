@@ -22,6 +22,30 @@
       },
       "revId": "6a3dc05f049de2cb78062aebf32eeaad7bdc419c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ade891b_8fbe53ac",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2111,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-04T10:22:11Z",
+      "side": 0,
+      "message": "It\u0027s removed because the SharedFunctionInfo parameter is removed.",
+      "parentUuid": "77e163dd_7d5fa5f6",
+      "range": {
+        "startLine": 2111,
+        "startChar": 1,
+        "endLine": 2111,
+        "endChar": 37
+      },
+      "revId": "6a3dc05f049de2cb78062aebf32eeaad7bdc419c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

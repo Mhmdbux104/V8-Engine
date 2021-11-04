@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49ca5832_19736ace",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-04T10:22:11Z",
+      "side": 1,
+      "message": "Yeah I went back and forth on this one. You\u0027re right, let\u0027s keep it as a single field.",
+      "parentUuid": "8ff375b5_72d0f222",
+      "range": {
+        "startLine": 552,
+        "startChar": 37,
+        "endLine": 552,
+        "endChar": 63
+      },
+      "revId": "09addcf36c78c084f316f82a5a70278e02fa7f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9a53fa40_b85024eb",
         "filename": "src/compiler-dispatcher/lazy-compile-dispatcher.h",
         "patchSetId": 5
