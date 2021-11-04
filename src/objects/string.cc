@@ -568,7 +568,7 @@ Handle<Object> String::ToNumber(Isolate* isolate, Handle<String> subject) {
   return isolate->factory()->NewNumber(StringToDouble(isolate, subject, flags));
 }
 
-String::FlatContent String::GetFlatContent(
+String::FlatContent String::SlowGetFlatContent(
     const DisallowGarbageCollection& no_gc) {
 #if DEBUG
   // Check that this method is called only from the main thread.
@@ -579,51 +579,54 @@ String::FlatContent String::GetFlatContent(
                    ThreadId::Current() == isolate->thread_id());
   }
 #endif
-  USE(no_gc);
+
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
-  int length = this->length();
-  StringShape shape(*this, cage_base);
   String string = *this;
+  uint32_t tag = StringShape{string, cage_base}.full_representation_tag();
   int offset = 0;
-  if (shape.representation_tag() == kConsStringTag) {
+
+  // Extract cons- and sliced strings.
+  if ((tag & kStringRepresentationMask) == kConsStringTag) {
     ConsString cons = ConsString::cast(string);
-    if (cons.second(cage_base).length() != 0) {
-      return FlatContent(no_gc);
-    }
+    if (!cons.IsFlat(cage_base)) return FlatContent(no_gc);
     string = cons.first(cage_base);
-    shape = StringShape(string, cage_base);
-  } else if (shape.representation_tag() == kSlicedStringTag) {
+    tag = StringShape{string, cage_base}.full_representation_tag();
+  } else if ((tag & kStringRepresentationMask) == kSlicedStringTag) {
     SlicedString slice = SlicedString::cast(string);
     offset = slice.offset();
     string = slice.parent(cage_base);
-    shape = StringShape(string, cage_base);
-    DCHECK(shape.representation_tag() != kConsStringTag &&
-           shape.representation_tag() != kSlicedStringTag);
+    tag = StringShape{string, cage_base}.full_representation_tag();
   }
-  if (shape.representation_tag() == kThinStringTag) {
+
+  DCHECK_NE(tag & kStringRepresentationMask, kConsStringTag);
+  DCHECK_NE(tag & kStringRepresentationMask, kSlicedStringTag);
+
+  // Extract thin strings.
+  if ((tag & kStringRepresentationMask) == kThinStringTag) {
     ThinString thin = ThinString::cast(string);
     string = thin.actual(cage_base);
-    shape = StringShape(string, cage_base);
-    DCHECK(!shape.IsCons());
-    DCHECK(!shape.IsSliced());
+    tag = StringShape{string, cage_base}.full_representation_tag();
   }
-  if (shape.encoding_tag() == kOneByteStringTag) {
-    const uint8_t* start;
-    if (shape.representation_tag() == kSeqStringTag) {
-      start = SeqOneByteString::cast(string).GetChars(no_gc);
-    } else {
-      start = ExternalOneByteString::cast(string).GetChars(cage_base);
-    }
-    return FlatContent(start + offset, length, no_gc);
-  } else {
-    DCHECK_EQ(shape.encoding_tag(), kTwoByteStringTag);
-    const base::uc16* start;
-    if (shape.representation_tag() == kSeqStringTag) {
-      start = SeqTwoByteString::cast(string).GetChars(no_gc);
-    } else {
-      start = ExternalTwoByteString::cast(string).GetChars(cage_base);
-    }
-    return FlatContent(start + offset, length, no_gc);
+
+  switch (tag) {
+    case kSeqStringTag | kOneByteStringTag:
+      return FlatContent(
+          SeqOneByteString::cast(string).GetChars(no_gc) + offset, length(),
+          no_gc);
+    case kSeqStringTag | kTwoByteStringTag:
+      return FlatContent(
+          SeqTwoByteString::cast(string).GetChars(no_gc) + offset, length(),
+          no_gc);
+    case kExternalStringTag | kOneByteStringTag:
+      return FlatContent(
+          ExternalOneByteString::cast(string).GetChars(cage_base) + offset,
+          length(), no_gc);
+    case kExternalStringTag | kTwoByteStringTag:
+      return FlatContent(
+          ExternalTwoByteString::cast(string).GetChars(cage_base) + offset,
+          length(), no_gc);
+    default:
+      UNREACHABLE();
   }
 }
 
