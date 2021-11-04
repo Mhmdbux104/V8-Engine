@@ -45,7 +45,7 @@ Object CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   // As a post-condition of CompileOptimized, the function *must* be compiled,
   // i.e. the installed Code object must not be the CompileLazy builtin.
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->codet();
 }
 
 }  // namespace
@@ -75,7 +75,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
     return ReadOnlyRoots(isolate).exception();
   }
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->codet();
 }
 
 RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
@@ -91,7 +91,8 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
   Code baseline_code = sfi->baseline_code(kAcquireLoad);
   function->set_code(baseline_code);
-  return baseline_code;
+  // TODO(v8:11880): avoid roundtrips between cdc and code.
+  return ToCodeT(baseline_code);
 }
 
 RUNTIME_FUNCTION(Runtime_CompileOptimized_Concurrent) {
@@ -125,7 +126,7 @@ RUNTIME_FUNCTION(Runtime_FunctionFirstExecution) {
   function->feedback_vector().ClearOptimizationMarker();
   // Return the code to continue execution, we don't care at this point whether
   // this is for lazy compilation or has been eagerly complied.
-  return function->code();
+  return function->codet();
 }
 
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
@@ -138,7 +139,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
   function->feedback_vector().EvictOptimizedCodeMarkedForDeoptimization(
       function->raw_feedback_cell(), function->shared(),
       "Runtime_HealOptimizedCodeSlot");
-  return function->code();
+  return function->codet();
 }
 
 RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
@@ -171,8 +172,8 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
   }
   shared->set_is_asm_wasm_broken(true);
 #endif
-  DCHECK_EQ(function->code(), *BUILTIN_CODE(isolate, InstantiateAsmJs));
-  function->set_code(*BUILTIN_CODE(isolate, CompileLazy));
+  DCHECK_EQ(function->codet(), *BUILTIN_CODET(isolate, InstantiateAsmJs));
+  function->set_codet(*BUILTIN_CODET(isolate, CompileLazy));
   DCHECK(!isolate->has_pending_exception());
   return Smi::zero();
 }

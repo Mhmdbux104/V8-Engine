@@ -86,6 +86,10 @@ class JSFunction
   // are fully initialized.
   DECL_ACCESSORS(code, Code)
   DECL_RELEASE_ACQUIRE_ACCESSORS(code, Code)
+  // Same as above but doesn't convert CodeT to Code when V8_EXTERNAL_CODE_SPACE
+  // is enabled.
+  // TODO(v8:11880): remove once the main code accessors are migrated to CodeT.
+  DECL_ACCESSORS(codet, CodeT)
 
   // Returns the address of the function code's instruction start.
   inline Address code_entry_point() const;

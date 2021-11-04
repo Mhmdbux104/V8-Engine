@@ -155,6 +155,11 @@ void JSFunction::set_code(Code code, ReleaseStoreTag, WriteBarrierMode mode) {
   set_raw_code(ToCodeT(code), kReleaseStore, mode);
 }
 
+DEF_GETTER(JSFunction, codet, CodeT) { return raw_code(cage_base); }
+void JSFunction::set_codet(CodeT code, WriteBarrierMode mode) {
+  set_raw_code(code, mode);
+}
+
 Address JSFunction::code_entry_point() const {
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     return CodeDataContainer::cast(raw_code()).code_entry_point();
