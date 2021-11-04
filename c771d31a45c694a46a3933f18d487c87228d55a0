@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "c771d31a45c694a46a3933f18d487c87228d55a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca0414ee_466a7735",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T11:08:24Z",
+      "side": 1,
+      "message": "This part could be shared String::SlowGetFlatContent (+ offset)?",
+      "range": {
+        "startLine": 648,
+        "startChar": 0,
+        "endLine": 661,
+        "endChar": 17
+      },
+      "revId": "c771d31a45c694a46a3933f18d487c87228d55a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8b213f_9ab2cf50",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T11:08:24Z",
+      "side": 1,
+      "message": "I prefer the old code for the type checks and I\u0027d be surprised if those small helpers didn\u0027t get inlined properly (especially after your previous CL).",
+      "range": {
+        "startLine": 589,
+        "startChar": 6,
+        "endLine": 589,
+        "endChar": 58
+      },
+      "revId": "c771d31a45c694a46a3933f18d487c87228d55a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36697b55_11a5eb9a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-04T11:08:24Z",
+      "side": 1,
+      "message": "Just out of curiosity, would an if-else branch be as fast?\n\n if (shape.IsSequentialOneByte()) {\n   ...\n } else if (shape.:IsSequentialTwoByte()) {\n   ...\n } else {\n   UNREACHABLE();\n }\n \nThis would make this code a bit less cluttered.\n\nAlternatively, we could introduce combined tags (e.g. kSeqOneByteStringTag) as I\u0027ve seen this pattern pop up in other places. low-prio separate CL though.",
+      "range": {
+        "startLine": 612,
+        "startChar": 9,
+        "endLine": 612,
+        "endChar": 42
+      },
+      "revId": "c771d31a45c694a46a3933f18d487c87228d55a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
