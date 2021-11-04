@@ -2118,6 +2118,7 @@ void Script::ScriptPrint(std::ostream& os) {
   os << "\n - context data: " << Brief(context_data());
   os << "\n - compilation type: " << compilation_type();
   os << "\n - line ends: " << Brief(line_ends());
+  os << "\n - host_defined_options: " << Brief(host_defined_options());
   bool is_wasm = false;
 #if V8_ENABLE_WEBASSEMBLY
   if ((is_wasm = (type() == TYPE_WASM))) {

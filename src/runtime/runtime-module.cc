@@ -39,6 +39,7 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
 
   Handle<Script> referrer_script =
       GetEvalOrigin(isolate, Script::cast(function->shared().script()));
+  referrer_script->host_defined_options().Print();
   RETURN_RESULT_OR_FAILURE(isolate,
                            isolate->RunHostImportModuleDynamicallyCallback(
                                referrer_script, specifier, import_assertions));

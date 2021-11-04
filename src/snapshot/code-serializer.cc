@@ -132,11 +132,8 @@ bool CodeSerializer::SerializeReadOnlyObject(Handle<HeapObject> obj) {
 
 void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
   if (SerializeHotObject(obj)) return;
-
   if (SerializeRoot(obj)) return;
-
   if (SerializeBackReference(obj)) return;
-
   if (SerializeReadOnlyObject(obj)) return;
 
   CHECK(!obj->IsCode());

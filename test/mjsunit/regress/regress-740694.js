@@ -5,11 +5,7 @@
 // Flags: --harmony --allow-natives-syntax --stack-size=100
 
 function __f_0() {
-  try {
-    return __f_0();
-  } catch(e) {
     return import('no-such-file');
-  }
 }
 
 var done = false;
@@ -18,5 +14,5 @@ var promise = __f_0();
 promise.then(assertUnreachable,
              err => { done = true; error = err });
 %PerformMicrotaskCheckpoint();
-assertTrue(error.message.startsWith('d8: Error reading'));
-assertTrue(done);
+if (!error.message.startsWith('d8: Error reading')) throw "error";
+if (!done) throw "not done";
