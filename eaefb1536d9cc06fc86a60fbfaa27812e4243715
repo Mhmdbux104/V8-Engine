@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f811e28_cd60d01f",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-04T11:34:55Z",
+      "side": 1,
+      "message": "Refactoring separated in this CL https://crrev.com/c/3259529\nlkgr finder configs modified here https://crrev.com/c/3259774",
+      "parentUuid": "c5fdd18a_1a17a3de",
+      "range": {
+        "startLine": 18,
+        "startChar": 28,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "eaefb1536d9cc06fc86a60fbfaa27812e4243715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6b6169_099f9a2f",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "Id does not interfere with testing, no.",
       "parentUuid": "2c6b6169_099f9a2f",
+      "range": {
+        "startLine": 1856,
+        "startChar": 0,
+        "endLine": 1859,
+        "endChar": 14
+      },
+      "revId": "eaefb1536d9cc06fc86a60fbfaa27812e4243715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa4a86f_762692b6",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-04T11:34:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5edc3bb3_2f6dd2e5",
       "range": {
         "startLine": 1856,
         "startChar": 0,
