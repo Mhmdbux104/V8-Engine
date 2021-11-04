@@ -427,7 +427,7 @@ void TypeVisitor::VisitClassFieldsAndMethods(
             "found type ",
             *field_type);
       }
-      if (field_expression.weak) {
+      if (field_expression.custom_weak) {
         ReportError("in-object properties cannot be weak");
       }
     }
@@ -438,7 +438,7 @@ void TypeVisitor::VisitClassFieldsAndMethods(
          array_length,
          {field_expression.name_and_type.name->value, field_type},
          class_offset.SingleValue(),
-         field_expression.weak,
+         field_expression.custom_weak,
          field_expression.const_qualified,
          field_expression.read_synchronization,
          field_expression.write_synchronization});
