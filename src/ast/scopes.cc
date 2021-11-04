@@ -1872,6 +1872,8 @@ void Scope::Print(int n) {
     if (scope->needs_private_name_context_chain_recalc()) {
       Indent(n1, "// needs #-name context chain recalc\n");
     }
+    Indent(n1, "// ");
+    PrintF("%s\n", FunctionKind2String(scope->function_kind()));
   }
   if (num_stack_slots_ > 0) {
     Indent(n1, "// ");
@@ -2661,6 +2663,118 @@ bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
   }
 }
 
+void ClassScope::PrepareReparseForInitialization(
+    Isolate* isolate, AstValueFactory* ast_value_factory,
+    ClassScope* reparsed_scope) {
+  DisallowGarbageCollection no_gc;
+  // Set a forwarding reference in the reparsed scope so that later
+  // when unresolved private names are encountered, they are stored
+  // in the deserialized scope instead.
+  reparsed_scope->forwarded_scope_ = this;
+  DCHECK(!scope_info_.is_null());
+  DCHECK(!scope_info_->IsEmpty());
+
+  int context_local_count = scope_info_->ContextLocalCount();
+  int context_header_length = scope_info_->ContextHeaderLength();
+  int brand_index = -1;
+  if (this->brand() != nullptr) {
+    brand_index = this->brand()->index();
+  }
+  int class_var_index = -1;
+  if (this->class_variable_ != nullptr) {
+    class_var_index = this->class_variable_->index();
+  }
+  for (int i = 0; i < context_local_count; ++i) {
+    // There are 6 types of variables that can be in a class scope:
+    // 1. the brand variable, with the name ".brand"
+    // 2. the class variable, with the same name as the class
+    // 3. the home object variable, with the name ".home_object"
+    // 4. the static home object variable, with the name "._static_home_object"
+    // 5. computed field names with the format ".class-field-{index}"
+    // 6. private name variables, starting with "#"
+    // We don't care about 1-4 when reparsing the class for instance member
+    // initialization, though we need to watch out for duplicates in 1-2
+    // since they can be deserialized early. We need to deserialize and
+    // allocate 5-6 early for instance member initialization so that
+    // later we can reset the references to the field names in the
+    // AST and when DeclarationScope::Analyze is run on the initializer
+    // function the variables are resolved correctly.
+    int slot_index = context_header_length + i;
+    if (slot_index == brand_index || slot_index == class_var_index) {
+      // The brand should be deserialized already if it is present.
+      // The class variable may be deserialized already if
+      // should_save_class_variable_index() was true.
+      continue;
+    }
+    DCHECK_LT(slot_index, scope_info_->ContextLength());
+
+    String name = scope_info_->ContextLocalName(i);
+    const AstRawString* string =
+        ast_value_factory->GetString(handle(name, isolate));
+    bool was_added = false;
+    Variable* var = nullptr;
+
+    if (name.Get(0) == '#') {  // private name
+      DCHECK(IsConstVariableMode(scope_info_->ContextLocalMode(i)));
+      DCHECK_EQ(scope_info_->ContextLocalInitFlag(i),
+                InitializationFlag::kNeedsInitialization);
+      DCHECK_EQ(scope_info_->ContextLocalMaybeAssignedFlag(i),
+                MaybeAssignedFlag::kNotAssigned);
+      var = DeclarePrivateName(string, scope_info_->ContextLocalMode(i),
+                               scope_info_->ContextLocalIsStaticFlag(i),
+                               &was_added);
+    } else {
+      var = Declare(zone(), string, scope_info_->ContextLocalMode(i),
+                    NORMAL_VARIABLE, scope_info_->ContextLocalInitFlag(i),
+                    scope_info_->ContextLocalMaybeAssignedFlag(i), &was_added);
+    }
+    DCHECK(was_added);
+    var->AllocateTo(VariableLocation::CONTEXT, slot_index);
+  }
+}
+
+Variable* ClassScope::UpdateReparsedVariable(Variable* reparsed_variable) {
+  const AstRawString* name = reparsed_variable->raw_name();
+  Variable* var = nullptr;
+  if (name->IsPrivateName()) {
+    var = LookupLocalPrivateName(name);
+  } else {
+    var = variables_.Lookup(name);
+  }
+  DCHECK_NOT_NULL(var);
+  var->set_initializer_position(reparsed_variable->initializer_position());
+  return var;
+}
+
+void ClassScope::ReplaceReparsedClassScope(AstNodeFactory* ast_node_factory,
+                                           ClassScope* reparsed_scope) {
+  DCHECK_EQ(outer_scope_, reparsed_scope->outer_scope());
+  Scope* outer = outer_scope_;
+
+  // reparsed_scope->unresolved_list_ can be non-empty here, but that should
+  // only contain VariableProxies in the heritage position, which we don't
+  // need to care about during instance member initialization.
+  DCHECK_IMPLIES(
+      reparsed_scope->GetRareData() != nullptr,
+      reparsed_scope->GetRareData()->unresolved_private_names.is_empty());
+
+  outer->RemoveInnerScope(reparsed_scope);
+  outer->RemoveInnerScope(this);
+  outer->AddInnerScope(this);
+
+  DCHECK_NULL(inner_scope_);
+  if (reparsed_scope->inner_scope_ != nullptr) {
+    Scope* scope = reparsed_scope->inner_scope_;
+    scope->outer_scope_ = this;
+    while (scope->sibling_ != nullptr) {
+      scope = scope->sibling_;
+      scope->outer_scope_ = this;
+    }
+    scope->sibling_ = this->inner_scope_;
+    this->inner_scope_ = scope;
+  }
+}
+
 Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
                                          VariableMode mode,
                                          IsStaticFlag is_static_flag,
@@ -2684,6 +2798,7 @@ Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
 }
 
 Variable* ClassScope::LookupLocalPrivateName(const AstRawString* name) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr) {
     return nullptr;
@@ -2692,6 +2807,7 @@ Variable* ClassScope::LookupLocalPrivateName(const AstRawString* name) {
 }
 
 UnresolvedList::Iterator ClassScope::GetUnresolvedPrivateNameTail() {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr) {
     return UnresolvedList::Iterator();
@@ -2700,6 +2816,7 @@ UnresolvedList::Iterator ClassScope::GetUnresolvedPrivateNameTail() {
 }
 
 void ClassScope::ResetUnresolvedPrivateNameTail(UnresolvedList::Iterator tail) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr ||
       rare_data->unresolved_private_names.end() == tail) {
@@ -2717,6 +2834,7 @@ void ClassScope::ResetUnresolvedPrivateNameTail(UnresolvedList::Iterator tail) {
 
 void ClassScope::MigrateUnresolvedPrivateNameTail(
     AstNodeFactory* ast_node_factory, UnresolvedList::Iterator tail) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr ||
       rare_data->unresolved_private_names.end() == tail) {
@@ -2747,6 +2865,7 @@ void ClassScope::MigrateUnresolvedPrivateNameTail(
 
 Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
   DCHECK(!scope_info_.is_null());
+  DCHECK_NULL(forwarded_scope_);
   DCHECK_NULL(LookupLocalPrivateName(name));
   DisallowGarbageCollection no_gc;
 
@@ -2773,6 +2892,7 @@ Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
 }
 
 Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
+  DCHECK_NULL(forwarded_scope_);
   DCHECK(!proxy->is_resolved());
 
   for (PrivateNameScopeIterator scope_iter(this); !scope_iter.Done();
@@ -2792,6 +2912,7 @@ Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
 }
 
 bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr || rare_data->unresolved_private_names.is_empty()) {
     return true;
@@ -2821,6 +2942,10 @@ bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
 }
 
 VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
+  if (forwarded_scope_) {
+    return forwarded_scope_->ResolvePrivateNamesPartially();
+  }
+
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr || rare_data->unresolved_private_names.is_empty()) {
     return nullptr;
