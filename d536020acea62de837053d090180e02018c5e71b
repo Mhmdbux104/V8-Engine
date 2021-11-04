@@ -120,6 +120,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3deca9a0_4b21a5ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-04T12:28:59Z",
+      "side": 1,
+      "message": "From my end we\u0027re almost good to go; tebbi\u0027s taking a look at the design doc from a TF perspective today. Unless we find a reason why the simple approach (without requesting deopts) doesn\u0027t work, we could try going for that initially, keeping the work easy to back out in case problems pop up. \n\nNote I\u0027m OOO until Monday, I can start reviewing then.",
+      "parentUuid": "f538414b_70995c2b",
+      "revId": "d536020acea62de837053d090180e02018c5e71b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83120abb_03a6c55d",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 12
