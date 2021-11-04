@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "dcddc24e46e63b55062803d866ff0ed60ea5cb1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8bad0c_b03e2769",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-04T12:17:02Z",
+      "side": 1,
+      "message": "This one was a trap. The builder is already just a \"builder\". We don\u0027t run any tests:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20vtunejit/44852/overview\n\nMaybe just leave it as it is with a comment?",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 33
+      },
+      "revId": "dcddc24e46e63b55062803d866ff0ed60ea5cb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
