@@ -248,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0a14a0d_866ecaaf",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-04T06:22:45Z",
+      "side": 1,
+      "message": "There can be multiple compiler threads that race with each other; also, I don\u0027t think it\u0027s safe to read from T1 and write from T2 simultaneously - note the site you link to says \u0027multiple readers OR one writer\u0027.\n\nThe simple solution is a mutex - and given this is only for sim builds, that\u0027s totally okay in my book.",
+      "parentUuid": "9edb0ef6_388864d5",
+      "revId": "4dca1ede9dacdb467c436d2b7395fd2f4e390b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4322a57f_7b263dcd",
         "filename": "src/codegen/external-reference.h",
         "patchSetId": 40
