@@ -640,6 +640,31 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
   return string;
 }
 
+String::FlatContent String::GetFlatContent(
+    const DisallowGarbageCollection& no_gc) {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  String string = *this;
+  switch (StringShape{string, cage_base}.full_representation_tag()) {
+    case kSeqStringTag | kOneByteStringTag:
+      return FlatContent(SeqOneByteString::cast(string).GetChars(no_gc),
+                         length(), no_gc);
+    case kSeqStringTag | kTwoByteStringTag:
+      return FlatContent(SeqTwoByteString::cast(string).GetChars(no_gc),
+                         length(), no_gc);
+    case kExternalStringTag | kOneByteStringTag:
+      return FlatContent(
+          ExternalOneByteString::cast(string).GetChars(cage_base), length(),
+          no_gc);
+    case kExternalStringTag | kTwoByteStringTag:
+      return FlatContent(
+          ExternalTwoByteString::cast(string).GetChars(cage_base), length(),
+          no_gc);
+    default:
+      return SlowGetFlatContent(no_gc);
+  }
+  UNREACHABLE();
+}
+
 uint16_t String::Get(int index) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
   return GetImpl(index, GetPtrComprCageBase(*this),
