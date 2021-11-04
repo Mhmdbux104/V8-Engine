@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e3bd311d5fcceb72995258f6d64d0eb137959ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "613cbc56_a6325945",
+        "filename": "lib/lib.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-04T18:26:15Z",
+      "side": 1,
+      "message": "Do you need that part? Does it otherwise fail if the key doesn\u0027t exist?",
+      "range": {
+        "startLine": 499,
+        "startChar": 52,
+        "endLine": 499,
+        "endChar": 58
+      },
+      "revId": "e3bd311d5fcceb72995258f6d64d0eb137959ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
