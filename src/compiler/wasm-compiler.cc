@@ -660,9 +660,10 @@ Node* WasmGraphBuilder::BuildLoadIsolateRoot() {
       // that the generated code is Isolate independent.
       return LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
     case kWasmApiFunctionRefMode:
-      return gasm_->Load(MachineType::Pointer(), Param(0),
-                         wasm::ObjectAccess::ToTagged(
-                             WasmApiFunctionRef::kForeignAddressOffset));
+      // This doesn't work as BuildLoadExternalPointer calls
+      // BuildLoadIsolateRoot again... :(
+      return BuildLoadExternalPointer(
+          Param(0), WasmApiFunctionRef::kForeignAddressOffset);
     case kNoSpecialParameterMode:
       return mcgraph()->IntPtrConstant(isolate_->isolate_root());
   }
@@ -3176,26 +3177,38 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
 
 Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
     Node* function_data) {
-  // TODO(saelo) move this code into a common LoadExternalPointer routine?
-#ifdef V8_HEAP_SANDBOX
-  Node* index = gasm_->LoadFromObject(
-      MachineType::Pointer(), function_data,
-      wasm::ObjectAccess::ToTagged(WasmFunctionData::kForeignAddressOffset));
+  return BuildLoadExternalPointerFromObject(
+      function_data, WasmFunctionData::kForeignAddressOffset);
+}
 
+Node* WasmGraphBuilder::BuildDecodeExternalPointer(Node* external_pointer) {
+#ifdef V8_HEAP_SANDBOX
   Node* isolate_root = BuildLoadIsolateRoot();
   Node* table =
       gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
                             IsolateData::external_pointer_table_offset() +
                                 Internals::kExternalPointerTableBufferOffset);
-  Node* offset = gasm_->Int32Mul(index, gasm_->Int32Constant(8));
-  Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), table, offset);
+  Node* table_offset =
+      gasm_->Int32Mul(external_pointer, gasm_->Int32Constant(8));
+  Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), table, table_offset);
   Node* tag = gasm_->IntPtrConstant(~kForeignForeignAddressTag);
   return gasm_->WordAnd(decoded_ptr, tag);
 #else
-  return gasm_->LoadFromObject(
-      MachineType::Pointer(), function_data,
-      wasm::ObjectAccess::ToTagged(WasmFunctionData::kForeignAddressOffset));
+  return external_pointer;
 #endif
+}
+
+Node* WasmGraphBuilder::BuildLoadExternalPointerFromObject(Node* object,
+                                                           int offset) {
+  Node* value = gasm_->LoadFromObject(MachineType::Pointer(), object,
+                                      wasm::ObjectAccess::ToTagged(offset));
+  return BuildDecodeExternalPointer(value);
+}
+
+Node* WasmGraphBuilder::BuildLoadExternalPointer(Node* base, int offset) {
+  Node* value = gasm_->Load(MachineType::Pointer(), base,
+                            wasm::ObjectAccess::ToTagged(offset));
+  return BuildDecodeExternalPointer(value);
 }
 
 // TODO(9495): Support CAPI function refs.

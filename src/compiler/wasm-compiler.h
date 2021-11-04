@@ -745,6 +745,11 @@ class WasmGraphBuilder {
 
   Node* BuildLoadCallTargetFromExportedFunctionData(Node* function_data);
 
+  // Heap Sandbox suppoert.
+  Node* BuildDecodeExternalPointer(Node* external_pointer);
+  Node* BuildLoadExternalPointerFromObject(Node* object, int offset);
+  Node* BuildLoadExternalPointer(Node* base, int offset);
+
   //-----------------------------------------------------------------------
   // Operations involving the CEntry, a dependency we want to remove
   // to get off the GC heap.
