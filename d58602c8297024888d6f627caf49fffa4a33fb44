@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a00be51_fa732a9f",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1859,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-04T14:20:52Z",
+      "side": 1,
+      "message": "It might not be harmful, but it\u0027d still be more robust if you\u0027d filter this property in the pair abstraction. You could just hardcode removing a binary_size_tracking key from the properties of the tester, since this will never be used on testers.",
+      "range": {
+        "startLine": 1856,
+        "startChar": 11,
+        "endLine": 1859,
+        "endChar": 14
+      },
+      "revId": "d58602c8297024888d6f627caf49fffa4a33fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
