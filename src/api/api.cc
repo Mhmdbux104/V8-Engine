@@ -135,6 +135,7 @@
 
 #if V8_OS_LINUX || V8_OS_MACOSX || V8_OS_FREEBSD
 #include <signal.h>
+
 #include "include/v8-wasm-trap-handler-posix.h"
 #include "src/trap-handler/handler-inside-posix.h"
 #endif
@@ -9833,6 +9834,12 @@ void CpuProfiler::SetSamplingInterval(int us) {
       base::TimeDelta::FromMicroseconds(us));
 }
 
+void CpuProfiler::CaptureSnapshot(
+    std::unique_ptr<DiscardSnapshotDelegate> delegate) {
+  return reinterpret_cast<i::CpuProfiler*>(this)->CaptureSnapshot(
+      std::move(delegate));
+}
+
 void CpuProfiler::SetUsePreciseSampling(bool use_precise_sampling) {
   reinterpret_cast<i::CpuProfiler*>(this)->set_use_precise_sampling(
       use_precise_sampling);
@@ -9857,10 +9864,11 @@ CpuProfilingStatus CpuProfiler::StartProfiling(Local<String> title,
 CpuProfilingStatus CpuProfiler::StartProfiling(Local<String> title,
                                                CpuProfilingMode mode,
                                                bool record_samples,
-                                               unsigned max_samples) {
+                                               unsigned max_samples,
+                                               bool sampling) {
   CpuProfilingOptions options(mode, record_samples ? max_samples : 0);
   return reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), options);
+      *Utils::OpenHandle(*title), options, nullptr, sampling);
 }
 
 CpuProfile* CpuProfiler::StopProfiling(Local<String> title) {

@@ -1817,6 +1817,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       v8::metrics::Recorder::ContextId id);
 
   void UpdateLongTaskStats();
+  size_t GetLongTaskCounter() const;
   v8::metrics::LongTaskStats* GetCurrentLongTaskStats();
 
   LocalIsolate* main_thread_local_isolate() {

@@ -340,6 +340,13 @@ void ProfilerListener::CodeDeoptEvent(Handle<Code> code, DeoptimizeKind kind,
   DispatchCodeEvent(evt_rec);
 }
 
+void ProfilerListener::TickSampleEvent(const TickSample* tick_sample) {
+  CodeEventsContainer evt_rec(CodeEventRecord::TICK_SAMPLE_SNAPSHOT);
+  TickSampleRecord* rec = &evt_rec.TickSampleRecord_;
+  rec->sample = tick_sample;
+  DispatchCodeEvent(evt_rec);
+}
+
 void ProfilerListener::WeakCodeClearEvent() { weak_code_registry_.Sweep(this); }
 
 void ProfilerListener::OnHeapObjectDeletion(CodeEntry* entry) {

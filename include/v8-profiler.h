@@ -139,13 +139,13 @@ class V8_EXPORT CpuProfileNode {
   bool GetLineTicks(LineTick* entries, unsigned int length) const;
 
   /** Returns bailout reason for the function
-    * if the optimization was disabled for it.
-    */
+   * if the optimization was disabled for it.
+   */
   const char* GetBailoutReason() const;
 
   /**
-    * Returns the count of samples where the function was currently executing.
-    */
+   * Returns the count of samples where the function was currently executing.
+   */
   unsigned GetHitCount() const;
 
   /** Returns id of the node. The id is unique within the tree */
@@ -171,7 +171,6 @@ class V8_EXPORT CpuProfileNode {
   static const int kNoLineNumberInfo = Message::kNoLineNumberInfo;
   static const int kNoColumnNumberInfo = Message::kNoColumnInfo;
 };
-
 
 /**
  * CpuProfile contains a CPU profile in a form of top-down call tree
@@ -266,10 +265,21 @@ enum class CpuProfilingStatus {
  */
 class V8_EXPORT DiscardedSamplesDelegate {
  public:
-  DiscardedSamplesDelegate() {}
+  DiscardedSamplesDelegate() = default;
 
   virtual ~DiscardedSamplesDelegate() = default;
   virtual void Notify() = 0;
+};
+
+/**
+ * Delegate for when max samples reached and samples are discarded.
+ */
+class V8_EXPORT DiscardSnapshotDelegate {
+ public:
+  DiscardSnapshotDelegate() = default;
+
+  virtual ~DiscardSnapshotDelegate() = default;
+  virtual bool ShouldInclude(Isolate* isolate) = 0;
 };
 
 /**
@@ -359,6 +369,8 @@ class V8_EXPORT CpuProfiler {
    */
   void SetUsePreciseSampling(bool);
 
+  void CaptureSnapshot(std::unique_ptr<DiscardSnapshotDelegate> delegate);
+
   /**
    * Starts collecting a CPU profile. Title may be an empty string. Several
    * profiles may be collected at once. Attempts to start collecting several
@@ -381,7 +393,8 @@ class V8_EXPORT CpuProfiler {
    */
   CpuProfilingStatus StartProfiling(
       Local<String> title, CpuProfilingMode mode, bool record_samples = false,
-      unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
+      unsigned max_samples = CpuProfilingOptions::kNoSampleLimit,
+      bool sampling = true);
   /**
    * The same as StartProfiling above, but the CpuProfilingMode defaults to
    * kLeafNodeLineNumbers mode, which was the previous default behavior of the
@@ -445,7 +458,6 @@ class V8_EXPORT HeapGraphEdge {
   const HeapGraphNode* GetToNode() const;
 };
 
-
 /**
  * HeapGraphNode represents a node in a heap graph.
  */
@@ -495,16 +507,12 @@ class V8_EXPORT HeapGraphNode {
   const HeapGraphEdge* GetChild(int index) const;
 };
 
-
 /**
  * An interface for exporting data from V8, using "push" model.
  */
 class V8_EXPORT OutputStream {
  public:
-  enum WriteResult {
-    kContinue = 0,
-    kAbort = 1
-  };
+  enum WriteResult { kContinue = 0, kAbort = 1 };
   virtual ~OutputStream() = default;
   /** Notify about the end of stream. */
   virtual void EndOfStream() = 0;
@@ -587,17 +595,13 @@ class V8_EXPORT HeapSnapshot {
                  SerializationFormat format = kJSON) const;
 };
 
-
 /**
  * An interface for reporting progress and controlling long-running
  * activities.
  */
 class V8_EXPORT ActivityControl {
  public:
-  enum ControlOption {
-    kContinue = 0,
-    kAbort = 1
-  };
+  enum ControlOption { kContinue = 0, kAbort = 1 };
   virtual ~ActivityControl() = default;
   /**
    * Notify about current progress. The activity can be stopped by
@@ -1019,10 +1023,10 @@ class V8_EXPORT HeapProfiler {
  */
 struct HeapStatsUpdate {
   HeapStatsUpdate(uint32_t index, uint32_t count, uint32_t size)
-    : index(index), count(count), size(size) { }
+      : index(index), count(count), size(size) {}
   uint32_t index;  // Index of the time interval that was changed.
   uint32_t count;  // New value of count field for the interval with this index.
-  uint32_t size;  // New value of size field for the interval with this index.
+  uint32_t size;   // New value of size field for the interval with this index.
 };
 
 #define CODE_EVENTS_LIST(V) \
@@ -1117,6 +1121,5 @@ class V8_EXPORT CodeEventHandler {
 };
 
 }  // namespace v8
-
 
 #endif  // V8_V8_PROFILER_H_

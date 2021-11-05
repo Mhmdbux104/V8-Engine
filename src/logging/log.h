@@ -16,6 +16,7 @@
 #include "src/execution/isolate.h"
 #include "src/logging/code-events.h"
 #include "src/objects/objects.h"
+#include "src/profiler/tick-sample.h"
 
 namespace v8 {
 
@@ -26,7 +27,6 @@ class Sampler;
 namespace internal {
 
 struct TickSample;
-
 // Logger is used for collecting logging information from V8 during
 // execution. The result is dumped to a file.
 //
@@ -225,6 +225,7 @@ class Logger : public CodeEventListener {
   void CodeMoveEvent(AbstractCode from, AbstractCode to) override;
   void SharedFunctionInfoMoveEvent(Address from, Address to) override;
   void NativeContextMoveEvent(Address from, Address to) override {}
+  void TickSampleEvent(const TickSample* tick_sample) override {}
   void CodeMovingGCEvent() override;
   void CodeDisableOptEvent(Handle<AbstractCode> code,
                            Handle<SharedFunctionInfo> shared) override;
@@ -448,6 +449,7 @@ class V8_EXPORT_PRIVATE CodeEventLogger : public CodeEventListener {
   void SetterCallbackEvent(Handle<Name> name, Address entry_point) override {}
   void SharedFunctionInfoMoveEvent(Address from, Address to) override {}
   void NativeContextMoveEvent(Address from, Address to) override {}
+  void TickSampleEvent(const TickSample* tick_sample) override {}
   void CodeMovingGCEvent() override {}
   void CodeDeoptEvent(Handle<Code> code, DeoptimizeKind kind, Address pc,
                       int fp_to_sp_delta, bool reuse_code) override {}
@@ -514,6 +516,7 @@ class ExternalCodeEventListener : public CodeEventListener {
   void SetterCallbackEvent(Handle<Name> name, Address entry_point) override {}
   void SharedFunctionInfoMoveEvent(Address from, Address to) override {}
   void NativeContextMoveEvent(Address from, Address to) override {}
+  void TickSampleEvent(const TickSample* tick_sample) override {}
   void CodeMoveEvent(AbstractCode from, AbstractCode to) override;
   void CodeDisableOptEvent(Handle<AbstractCode> code,
                            Handle<SharedFunctionInfo> shared) override {}

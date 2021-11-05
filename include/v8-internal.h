@@ -385,6 +385,12 @@ class Internals {
     ++(*reinterpret_cast<size_t*>(addr));
   }
 
+  V8_INLINE static size_t GetLongTasksCounter(v8::Isolate* isolate) {
+    internal::Address addr = reinterpret_cast<internal::Address>(isolate) +
+                             kIsolateLongTaskStatsCounterOffset;
+    return *reinterpret_cast<size_t*>(addr);
+  }
+
   V8_INLINE static internal::Address* GetRoot(v8::Isolate* isolate, int index) {
     internal::Address addr = reinterpret_cast<internal::Address>(isolate) +
                              kIsolateRootsOffset +

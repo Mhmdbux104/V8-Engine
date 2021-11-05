@@ -22,6 +22,7 @@ class AbstractCode;
 class Name;
 class SharedFunctionInfo;
 class String;
+struct TickSample;
 
 namespace wasm {
 class WasmCode;
@@ -99,6 +100,7 @@ class CodeEventListener {
   virtual void CodeMoveEvent(AbstractCode from, AbstractCode to) = 0;
   virtual void SharedFunctionInfoMoveEvent(Address from, Address to) = 0;
   virtual void NativeContextMoveEvent(Address from, Address to) = 0;
+  virtual void TickSampleEvent(const TickSample* tick_sample) = 0;
   virtual void CodeMovingGCEvent() = 0;
   virtual void CodeDisableOptEvent(Handle<AbstractCode> code,
                                    Handle<SharedFunctionInfo> shared) = 0;
@@ -221,6 +223,11 @@ class CodeEventDispatcher : public CodeEventListener {
   void NativeContextMoveEvent(Address from, Address to) override {
     DispatchEventToListeners([=](CodeEventListener* listener) {
       listener->NativeContextMoveEvent(from, to);
+    });
+  }
+  void TickSampleEvent(const TickSample* tick_sample) override {
+    DispatchEventToListeners([=](CodeEventListener* listener) {
+      listener->TickSampleEvent(tick_sample);
     });
   }
   void CodeMovingGCEvent() override {

@@ -5135,6 +5135,10 @@ void Isolate::UpdateLongTaskStats() {
   }
 }
 
+size_t Isolate::GetLongTaskCounter() const {
+  return isolate_data_.long_task_stats_counter_;
+}
+
 v8::metrics::LongTaskStats* Isolate::GetCurrentLongTaskStats() {
   UpdateLongTaskStats();
   return &long_task_stats_;

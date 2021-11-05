@@ -68,6 +68,7 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener,
   void CodeDependencyChangeEvent(Handle<Code> code,
                                  Handle<SharedFunctionInfo> sfi,
                                  const char* reason) override {}
+  void TickSampleEvent(const TickSample* tick_sample) override;
   void WeakCodeClearEvent() override;
 
   void OnHeapObjectDeletion(CodeEntry*) override;

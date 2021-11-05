@@ -11,6 +11,7 @@
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
+#include "src/libsampler/sampler.h"
 #include "src/profiler/circular-queue.h"
 #include "src/profiler/profiler-listener.h"
 #include "src/profiler/tick-sample.h"
@@ -37,9 +38,10 @@ class Symbolizer;
   V(REPORT_BUILTIN, ReportBuiltinEventRecord)    \
   V(CODE_DELETE, CodeDeleteEventRecord)
 
-#define VM_EVENTS_TYPE_LIST(V) \
-  CODE_EVENTS_TYPE_LIST(V)     \
-  V(NATIVE_CONTEXT_MOVE, NativeContextMoveEventRecord)
+#define VM_EVENTS_TYPE_LIST(V)                         \
+  CODE_EVENTS_TYPE_LIST(V)                             \
+  V(NATIVE_CONTEXT_MOVE, NativeContextMoveEventRecord) \
+  V(TICK_SAMPLE_SNAPSHOT, TickSampleRecord)
 
 class CodeEventRecord {
  public:
@@ -51,7 +53,6 @@ class CodeEventRecord {
   mutable unsigned order;
 };
 
-
 class CodeCreateEventRecord : public CodeEventRecord {
  public:
   Address instruction_start;
@@ -61,7 +62,6 @@ class CodeCreateEventRecord : public CodeEventRecord {
   V8_INLINE void UpdateCodeMap(CodeMap* code_map);
 };
 
-
 class CodeMoveEventRecord : public CodeEventRecord {
  public:
   Address from_instruction_start;
@@ -70,7 +70,6 @@ class CodeMoveEventRecord : public CodeEventRecord {
   V8_INLINE void UpdateCodeMap(CodeMap* code_map);
 };
 
-
 class CodeDisableOptEventRecord : public CodeEventRecord {
  public:
   Address instruction_start;
@@ -78,7 +77,6 @@ class CodeDisableOptEventRecord : public CodeEventRecord {
 
   V8_INLINE void UpdateCodeMap(CodeMap* code_map);
 };
-
 
 class CodeDeoptEventRecord : public CodeEventRecord {
  public:
@@ -92,7 +90,6 @@ class CodeDeoptEventRecord : public CodeEventRecord {
 
   V8_INLINE void UpdateCodeMap(CodeMap* code_map);
 };
-
 
 class ReportBuiltinEventRecord : public CodeEventRecord {
  public:
@@ -110,6 +107,11 @@ class NativeContextMoveEventRecord : public CodeEventRecord {
   Address to_address;
 };
 
+class TickSampleRecord : public CodeEventRecord {
+ public:
+  const TickSample* sample;
+};
+
 // A record type for sending samples from the main thread/signal handler to the
 // profiling thread.
 class TickSampleEventRecord {
@@ -117,7 +119,7 @@ class TickSampleEventRecord {
   // The parameterless constructor is used when we dequeue data from
   // the ticks buffer.
   TickSampleEventRecord() = default;
-  explicit TickSampleEventRecord(unsigned order) : order(order) { }
+  explicit TickSampleEventRecord(unsigned order) : order(order) {}
 
   unsigned order;
   TickSample sample;
@@ -138,7 +140,7 @@ class CodeEventsContainer {
       CodeEventRecord::Type type = CodeEventRecord::NONE) {
     generic.type = type;
   }
-  union  {
+  union {
     CodeEventRecord generic;
 #define DECLARE_CLASS(ignore, type) type type##_;
     VM_EVENTS_TYPE_LIST(DECLARE_CLASS)
@@ -237,19 +239,21 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
   // producer (from CpuSampler::SampleStack()). For testing, use AddSample.
   inline TickSample* StartTickSample();
   inline void FinishTickSample();
+  static void SymbolizeAndAddToProfiles(Symbolizer* symbolizer,
+                                        CpuProfilesCollection* profiles,
+                                        const TickSample& sample);
 
   sampler::Sampler* sampler() { return sampler_.get(); }
   base::TimeDelta period() const { return period_; }
 
  private:
   SampleProcessingResult ProcessOneSample() override;
-  void SymbolizeAndAddToProfiles(const TickSampleEventRecord* record);
 
   static const size_t kTickSampleBufferSize = 512 * KB;
   static const size_t kTickSampleQueueLength =
       kTickSampleBufferSize / sizeof(TickSampleEventRecord);
-  SamplingCircularQueue<TickSampleEventRecord,
-                        kTickSampleQueueLength> ticks_buffer_;
+  SamplingCircularQueue<TickSampleEventRecord, kTickSampleQueueLength>
+      ticks_buffer_;
   std::unique_ptr<sampler::Sampler> sampler_;
   base::TimeDelta period_;           // Samples & code events processing period.
   const bool use_precise_sampling_;  // Whether or not busy-waiting is used for
@@ -262,7 +266,8 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
 // lifetime is associated with the given CodeEntryStorage.
 class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
  public:
-  explicit ProfilerCodeObserver(Isolate*, CodeEntryStorage&);
+  explicit ProfilerCodeObserver(Isolate*, CodeEntryStorage&, Symbolizer*,
+                                CpuProfilesCollection*);
 
   void CodeEventHandler(const CodeEventsContainer& evt_rec) override;
   CodeEntryStorage* code_entries() { return &code_entries_; }
@@ -295,7 +300,11 @@ class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
   CodeMap code_map_;
   WeakCodeRegistry weak_code_registry_;
   ProfilerEventsProcessor* processor_;
+  Symbolizer* symbolizer_;
+  CpuProfilesCollection* profiles_;
 };
+
+typedef bool (*ShouldIncludeSample)(v8::Isolate* isolate);
 
 // The CpuProfiler is a sampling CPU profiler for JS frames. It corresponds to
 // v8::CpuProfiler at the API level. It spawns an additional thread which is
@@ -325,8 +334,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
               CpuProfilingLoggingMode logging_mode,
               CpuProfilesCollection* profiles, Symbolizer* test_symbolizer,
-              ProfilerEventsProcessor* test_processor,
-              ProfilerCodeObserver* test_code_observer);
+              ProfilerEventsProcessor* test_processor);
 
   ~CpuProfiler();
   CpuProfiler(const CpuProfiler&) = delete;
@@ -345,12 +353,15 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   void set_use_precise_sampling(bool);
   void CollectSample();
   size_t GetEstimatedMemoryUsage() const;
+  void CaptureSnapshot(std::unique_ptr<DiscardSnapshotDelegate> delegate);
   StartProfilingStatus StartProfiling(
       const char* title, CpuProfilingOptions options = {},
-      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr,
+      bool sampling = true);
   StartProfilingStatus StartProfiling(
       String title, CpuProfilingOptions options = {},
-      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr,
+      bool sampling = true);
 
   CpuProfile* StopProfiling(const char* title);
   CpuProfile* StopProfiling(String title);
