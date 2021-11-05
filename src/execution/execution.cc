@@ -263,7 +263,7 @@ MaybeHandle<Context> NewScriptContext(Isolate* isolate,
 }
 
 V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
-                                                 const InvokeParams& params) {
+                                                 InvokeParams& params) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kInvoke);
   DCHECK(!params.receiver->IsJSGlobalObject());
   DCHECK_LE(params.argc, FixedArray::kMaxLength);
@@ -330,10 +330,13 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
 #endif
     // Set up a ScriptContext when running scripts that need it.
     if (function->shared().needs_script_context()) {
+      DCHECK(function->shared().is_script());
       DCHECK_EQ(params.argc, 1);
       Handle<Context> context;
       Handle<FixedArray> host_defined_options =
           Handle<FixedArray>::cast(params.argv[0]);
+      params.argc = 0;
+      params.argv = nullptr;
       if (!NewScriptContext(isolate, function, host_defined_options)
                .ToHandle(&context)) {
         if (params.message_handling == Execution::MessageHandling::kReport) {
