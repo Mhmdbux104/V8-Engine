@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "88c6acdc95c28a4ad2d9521397934ba7a4b986ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e909538e_26fcfd0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T12:05:49Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "88c6acdc95c28a4ad2d9521397934ba7a4b986ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fffcaed_4de32918",
+        "filename": "test/mjsunit/escape.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T12:05:49Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here, how about replacing this loop and the one in line 116 with the pattern {3 runs, %OptimizeFONC, 1 run}?",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "88c6acdc95c28a4ad2d9521397934ba7a4b986ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbab3747_718bc533",
+        "filename": "test/mjsunit/escape.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T12:05:49Z",
+      "side": 1,
+      "message": "nit: bogus indentation",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "88c6acdc95c28a4ad2d9521397934ba7a4b986ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
