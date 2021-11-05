@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a4cddf1_a2db7186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:53:06Z",
+      "side": 1,
+      "message": "Forgot to reply here: I\u0027d really hope that virtual calls are amortized by the fact that this is an allocator for larger regions of memory and we will likely also need syscalls to make such regions usable.",
+      "parentUuid": "9c38f37d_bda0c06d",
+      "revId": "082a36b04d705c3a3f88e684783c8815b4f56017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de40eca_82b73637",
