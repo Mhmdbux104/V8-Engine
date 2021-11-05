@@ -2,6 +2,13 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+def add_builder(builders, builder, category):
+    cbuilder = dict(
+        name = "buildbucket/luci.v8.ci/" + builder,
+        category = category,
+    )
+    builders.append(cbuilder)
+
 def aggregate_builder_tester_console(ctx):
     """
     This callback collects and groups all builders by parent name in separate
@@ -31,11 +38,47 @@ def aggregate_builder_tester_console(ctx):
         if console.name == "builder-tester":
             for category, contents in categories.items():
                 for builder in contents:
-                    cbuilder = dict(
-                        name = "buildbucket/luci.v8.ci/" + builder,
-                        category = category,
-                    )
-                    console.builders.append(cbuilder)
+                    add_builder(console.builders, builder, category)
+
+def mirror_console(original_console, dev_console):
+    # Key builder lists by categories.
+    categories = dict()
+    for builder in original_console.builders:
+        categories.setdefault(builder.category, []).append(builder.name)
+
+    # Analyze each category separately for subcategories.
+    for category, contents in categories.items():
+        sub_builders = []
+        sub_testers = []
+        for builder in contents:
+            if builder.endswith("builder"):
+                sub_builders.append(builder)
+            else:
+                sub_testers.append(builder)
+
+        # Create subcategories only with enough builders of each kind.
+        add_sub_cat = len(sub_builders) > 1 and len(sub_testers) > 1
+        sub_cat = category
+        if add_sub_cat:
+            sub_cat = category + "|builder"
+        for builder in sub_builders:
+            add_builder(dev_console.builders, builder, sub_cat)
+        if add_sub_cat:
+            sub_cat = category + "|tester"
+        for tester in sub_testers:
+            add_builder(dev_console.builders, tester, sub_cat)
+
+def mirror_dev_consoles(ctx):
+    """
+    Mirror main and ports as main-dev and ports-dev with builders and testers
+    grouped under subcategories.
+    """
+    consoles = dict()
+    milo = ctx.output["luci-milo.cfg"]
+    for console in milo.consoles:
+        consoles[console.name] = console
+    mirror_console(consoles["main"], consoles["main-dev"])
+    mirror_console(consoles["ports"], consoles["ports-dev"])
 
 def ensure_forward_triggering_properties(ctx):
     """
@@ -61,5 +104,7 @@ def ensure_forward_triggering_properties(ctx):
                 builder.properties = json.encode(properties)
 
 lucicfg.generator(aggregate_builder_tester_console)
+
+lucicfg.generator(mirror_dev_consoles)
 
 lucicfg.generator(ensure_forward_triggering_properties)
