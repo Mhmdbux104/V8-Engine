@@ -33,6 +33,24 @@
       "message": "Sorry for the review delay",
       "revId": "762387ae18409351dae653b8ae2d943f64942709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c1404b_7175f6a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-05T09:57:30Z",
+      "side": 1,
+      "message": "Thanks for the reviews!",
+      "parentUuid": "f20c8c3e_3feb85b7",
+      "revId": "762387ae18409351dae653b8ae2d943f64942709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
