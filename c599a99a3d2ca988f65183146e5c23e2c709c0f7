@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "975e127e_6492a1c2",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-05T10:53:07Z",
+      "side": 0,
+      "message": "Same here",
+      "revId": "c599a99a3d2ca988f65183146e5c23e2c709c0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e0d90f6_44a67d35",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7293,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-05T10:53:07Z",
+      "side": 0,
+      "message": "Maybe we should keep a CodePageCollectionMemoryModificationScope scope here such that this test doesn\u0027t become too slow (we are running that CopyCode in a loop)?",
+      "revId": "c599a99a3d2ca988f65183146e5c23e2c709c0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
