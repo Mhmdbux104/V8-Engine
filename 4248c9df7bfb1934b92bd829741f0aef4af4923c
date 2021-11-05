@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8894d33_1fce1b44",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1451,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T10:30:30Z",
+      "side": 1,
+      "message": "Ack, this should work because of the operator\u003d\u003d of shared_ptr. It\u0027s pretty implicit though.",
+      "parentUuid": "2be1bcc2_48c282ef",
+      "range": {
+        "startLine": 1451,
+        "startChar": 2,
+        "endLine": 1451,
+        "endChar": 17
+      },
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93721345_2e767adb",
