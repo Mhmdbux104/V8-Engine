@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5e85722_d12d1e11",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here that AllowGarbageCollection is necessary to allow for shared GCs that have already been started which may happen on Detach().",
+      "parentUuid": "3df49a0c_1822d172",
+      "range": {
+        "startLine": 3208,
+        "startChar": 4,
+        "endLine": 3208,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a16715a_49ff1d03",
         "filename": "src/heap/collection-barrier.h",
         "patchSetId": 33
@@ -424,6 +448,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c160f0e7_41c5a2b4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4facb936_4511b731",
+      "range": {
+        "startLine": 2158,
+        "startChar": 4,
+        "endLine": 2158,
+        "endChar": 26
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "656c5521_33ffeced",
@@ -437,6 +485,30 @@
       "writtenOn": "2021-11-02T10:42:32Z",
       "side": 1,
       "message": "Could this be a separate change with unit tests?",
+      "range": {
+        "startLine": 260,
+        "startChar": 12,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "0d8039c100b73314794e4b00246c21b7f751cd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8594eb3_02426b97",
+        "filename": "src/heap/local-heap.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "(Resolving. I think we agreed that this is hard.)",
+      "parentUuid": "656c5521_33ffeced",
       "range": {
         "startLine": 260,
         "startChar": 12,

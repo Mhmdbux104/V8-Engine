@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2e276f_3ffa86a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83570827_8fb63fa6",
+        "filename": "src/heap/collection-barrier.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "nit: Add something like\n  // Collection may have been cancelled after blocking for it.",
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e092c679_0c4eca0d",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "TryRequestGC()?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc6fd97_aa50ce36",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "nit:\n  // A shared heap may have already acquired the client mutex to perform a shared garbage collection. We need to park the Isolate here to allow for a shared GC.",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 32
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d352f76_6b1f4e9c",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-05T16:32:04Z",
+      "side": 1,
+      "message": "Is `SharedGCSafePoint` a beter name here?",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
