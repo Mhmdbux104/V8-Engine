@@ -401,6 +401,14 @@
 #define BIT_FIELD_ACCESSORS(holder, field, name, BitField) \
   BIT_FIELD_ACCESSORS2(holder, field, field, name, BitField)
 
+#define RELAXED_INT8_ACCESSORS(holder, name, offset) \
+  int16_t holder::name() const {                     \
+    return RELAXED_READ_INT8_FIELD(*this, offset);   \
+  }                                                  \
+  void holder::set_##name(int16_t value) {           \
+    RELAXED_WRITE_INT8_FIELD(*this, offset, value);  \
+  }
+
 #define RELAXED_INT16_ACCESSORS(holder, name, offset) \
   int16_t holder::name() const {                      \
     return RELAXED_READ_INT16_FIELD(*this, offset);   \

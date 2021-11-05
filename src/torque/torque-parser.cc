@@ -45,6 +45,11 @@ struct EnumEntry {
 class BuildFlags : public ContextualClass<BuildFlags> {
  public:
   BuildFlags() {
+#ifdef DEBUG
+    build_flags_["DEBUG"] = true;
+#else
+    build_flags_["DEBUG"] = false;
+#endif
     build_flags_["V8_SFI_HAS_UNIQUE_ID"] = V8_SFI_HAS_UNIQUE_ID;
     build_flags_["V8_EXTERNAL_CODE_SPACE"] = V8_EXTERNAL_CODE_SPACE_BOOL;
     build_flags_["TAGGED_SIZE_8_BYTES"] = TAGGED_SIZE_8_BYTES;
