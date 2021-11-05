@@ -21,6 +21,7 @@ per-file DEPS=file:INFRA_OWNERS
 # For Test262 rolls.
 per-file DEPS=mathias@chromium.org
 per-file DEPS=syg@chromium.org
+per-file OWNERS=file:INFRA_OWNERS
 per-file PRESUBMIT.py=file:INFRA_OWNERS
 per-file codereview.settings=file:INFRA_OWNERS
 
