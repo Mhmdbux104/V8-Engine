@@ -157,6 +157,10 @@ int32_t SharedFunctionInfo::relaxed_flags() const {
   return flags(kRelaxedLoad);
 }
 void SharedFunctionInfo::set_relaxed_flags(int32_t flags) {
+  // These flags should be read only, once SFI is finalized.
+  // Here, we consider SFI finalized when function_data is
+  // properly set.
+  DCHECK(function_data(kAcquireLoad) != Code());
   return set_flags(flags, kRelaxedStore);
 }
 
@@ -309,12 +313,21 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
                     private_name_lookup_skips_outer_class,
                     SharedFunctionInfo::PrivateNameLookupSkipsOuterClassBit)
 
+bool SharedFunctionInfo::available_baseline_code() const {
+  return AvailableBaselineCodeBit::decode(flags(kRelaxedLoad));
+}
+
+void SharedFunctionInfo::set_available_baseline_code(bool value) {
+  set_flags(AvailableBaselineCodeBit::update(flags(kRelaxedLoad), value),
+            kRelaxedStore);
+}
+
 bool SharedFunctionInfo::optimization_disabled() const {
   return disabled_optimization_reason() != BailoutReason::kNoReason;
 }
 
 BailoutReason SharedFunctionInfo::disabled_optimization_reason() const {
-  return DisabledOptimizationReasonBits::decode(flags(kRelaxedLoad));
+  return DisabledOptimizationReasonBits::decode(flags2());
 }
 
 LanguageMode SharedFunctionInfo::language_mode() const {

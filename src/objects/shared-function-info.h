@@ -678,6 +678,9 @@ class SharedFunctionInfo
   inline int32_t relaxed_flags() const;
   inline void set_relaxed_flags(int32_t flags);
 
+  inline bool available_baseline_code() const;
+  inline void set_available_baseline_code(bool value);
+
   template <typename Impl>
   friend class FactoryBase;
   friend class V8HeapExplorer;
