@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d633dcf_bd198075",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T15:01:10Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff2bf69_c0f10648",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3736,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T15:01:10Z",
+      "side": 1,
+      "message": "Is this addressed by this patch?",
+      "range": {
+        "startLine": 3736,
+        "startChar": 2,
+        "endLine": 3736,
+        "endChar": 31
+      },
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea1a8e9_80cc1c00",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T15:01:10Z",
+      "side": 1,
+      "message": "nit: as an alternative to this USE, you could put lines 2097-2100 in an `#if DEBUG` block.",
+      "range": {
+        "startLine": 2101,
+        "startChar": 2,
+        "endLine": 2101,
+        "endChar": 12
+      },
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87be84a2_8d61fa7d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-05T15:01:10Z",
+      "side": 1,
+      "message": "Please move kGCScanSlotCountOffset from builtins-x64.cc to frame-constants.h and reuse it here.",
+      "range": {
+        "startLine": 2105,
+        "startChar": 40,
+        "endLine": 2105,
+        "endChar": 64
+      },
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
