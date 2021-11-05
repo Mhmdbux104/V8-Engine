@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "d3a83ec5a03db6843bd172e793fdc7cd93bfede6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4069fad_25704de6",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-05T15:01:02Z",
+      "side": 1,
+      "message": ".is_null() ? When is this actually not the case though? SharedFunctionInfo::Init already sets builtin_id (which is a Smi function_data). Perhaps you mean \"!IsBytecodeArray\"?",
+      "range": {
+        "startLine": 163,
+        "startChar": 36,
+        "endLine": 163,
+        "endChar": 46
+      },
+      "revId": "d3a83ec5a03db6843bd172e793fdc7cd93bfede6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae60edb_5d1cb8aa",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-05T15:01:02Z",
+      "side": 1,
+      "message": "you could move these into the above flags if you wanted",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 55
+      },
+      "revId": "d3a83ec5a03db6843bd172e793fdc7cd93bfede6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
