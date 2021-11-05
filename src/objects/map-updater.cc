@@ -873,7 +873,6 @@ Handle<DescriptorArray> MapUpdater::BuildDescriptorArray() {
 
       MaybeObjectHandle wrapped_type(
           Map::WrapFieldType(isolate_, next_field_type));
-      Descriptor d;
       if (next_kind == kData) {
         d = Descriptor::DataField(key, current_offset, next_attributes,
                                   next_constness, next_representation,
@@ -1121,7 +1120,7 @@ void MapUpdater::UpdateFieldType(Isolate* isolate, Handle<Map> map,
       backlog.push(target);
     }
     DescriptorArray descriptors = current.instance_descriptors(isolate);
-    PropertyDetails details = descriptors.GetDetails(descriptor);
+    details = descriptors.GetDetails(descriptor);
 
     // It is allowed to change representation here only from None
     // to something or from Smi or HeapObject to Tagged.
