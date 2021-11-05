@@ -39,6 +39,30 @@
       },
       "revId": "e3bd311d5fcceb72995258f6d64d0eb137959ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc0501a_5159401e",
+        "filename": "lib/lib.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-05T10:02:16Z",
+      "side": 1,
+      "message": "Ack, yes it fails and gives the error \"Error in pop: pop: missing key\"",
+      "parentUuid": "613cbc56_a6325945",
+      "range": {
+        "startLine": 499,
+        "startChar": 52,
+        "endLine": 499,
+        "endChar": 58
+      },
+      "revId": "e3bd311d5fcceb72995258f6d64d0eb137959ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
