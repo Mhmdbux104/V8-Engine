@@ -124,7 +124,7 @@ bool ConcurrentAllocator::EnsureLab(AllocationOrigin origin) {
       local_heap_, kLabSize, kMaxLabSize, kWordAligned, origin);
   if (!result) return false;
 
-  if (local_heap_->heap()->incremental_marking()->black_allocation()) {
+  if (IsBlackAllocationEnabled()) {
     Address top = result->first;
     Address limit = top + result->second;
     Page::FromAllocationAreaAddress(top)->CreateBlackAreaBackground(top, limit);
@@ -149,12 +149,19 @@ AllocationResult ConcurrentAllocator::AllocateOutsideLab(
 
   HeapObject object = HeapObject::FromAddress(result->first);
 
-  if (local_heap_->heap()->incremental_marking()->black_allocation()) {
-    local_heap_->heap()->incremental_marking()->MarkBlackBackground(
-        object, object_size);
+  if (IsBlackAllocationEnabled()) {
+    space_->heap()->incremental_marking()->MarkBlackBackground(object,
+                                                               object_size);
   }
 
   return AllocationResult(object);
+}
+
+bool ConcurrentAllocator::IsBlackAllocationEnabled() const {
+  // Check black allocation flag on the heap that owns the space. Shared
+  // allocations must not respect the state of the client isolate but of the
+  // shared isolate.
+  return space_->heap()->incremental_marking()->black_allocation();
 }
 
 }  // namespace internal
