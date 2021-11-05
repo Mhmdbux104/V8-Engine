@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "797cb389_806762de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-05T17:00:24Z",
+      "side": 1,
+      "message": "Right, I think in terms of CPU time it shouldn\u0027t matter. I\u0027m more thinking in terms of memory overhead due to the increased structure size. But I agree, the number of Regions should in practice be relatively small.",
+      "parentUuid": "2a4cddf1_a2db7186",
+      "revId": "082a36b04d705c3a3f88e684783c8815b4f56017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de40eca_82b73637",
@@ -66,6 +84,30 @@
       "writtenOn": "2021-11-05T16:51:44Z",
       "side": 1,
       "message": "nit: Expected value as LHS.",
+      "range": {
+        "startLine": 32,
+        "startChar": 41,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "082a36b04d705c3a3f88e684783c8815b4f56017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a147a6_d77728c4",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-05T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de40eca_82b73637",
       "range": {
         "startLine": 32,
         "startChar": 41,
@@ -99,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c77d258_93acf081",
+        "filename": "src/base/region-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-05T17:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed90564_36003643",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 18
+      },
+      "revId": "082a36b04d705c3a3f88e684783c8815b4f56017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2d4f77_4c82ee98",
@@ -112,6 +178,30 @@
       "writtenOn": "2021-11-05T16:51:44Z",
       "side": 1,
       "message": "Split() and MergeWith(): Move impl to .cc file as there\u0027s anyways no way that this would be devirtualized at compile time?",
+      "range": {
+        "startLine": 66,
+        "startChar": 43,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "082a36b04d705c3a3f88e684783c8815b4f56017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a3b961_0603ef00",
+        "filename": "src/base/region-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-05T17:00:24Z",
+      "side": 1,
+      "message": "Yep, thanks!",
+      "parentUuid": "6f2d4f77_4c82ee98",
       "range": {
         "startLine": 66,
         "startChar": 43,
