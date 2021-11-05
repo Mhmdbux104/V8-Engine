@@ -16,6 +16,23 @@
       "message": "Thanks Dominik! PTAL again!",
       "revId": "33352c1f1bd37fb74fe589303b9dcfe16677e0f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32935e8_ba233d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-05T11:43:43Z",
+      "side": 1,
+      "message": "wasm lgtm",
+      "revId": "33352c1f1bd37fb74fe589303b9dcfe16677e0f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
