@@ -18,23 +18,24 @@ constexpr double kMaxLoadFactorForRandomization = 0.40;
 // Max number of attempts to allocate page at random address.
 constexpr int kMaxRandomizationAttempts = 3;
 
-RegionAllocator::RegionAllocator(Address memory_region_begin,
-                                 size_t memory_region_size, size_t page_size)
-    : whole_region_(memory_region_begin, memory_region_size,
-                    RegionState::kFree),
+RegionAllocator::RegionAllocator(Address address, size_t size, size_t page_size)
+    : RegionAllocator(new Region(address, size, RegionState::kFree),
+                      page_size) {}
+
+RegionAllocator::RegionAllocator(Region* region, size_t page_size)
+    : whole_region_(*region),
       region_size_in_pages_(size() / page_size),
       max_load_for_randomization_(
           static_cast<size_t>(size() * kMaxLoadFactorForRandomization)),
       free_size_(0),
       page_size_(page_size) {
+  CHECK_EQ(RegionState::kFree, region->state());
   CHECK_LT(begin(), end());
   CHECK(base::bits::IsPowerOfTwo(page_size_));
   CHECK(IsAligned(size(), page_size_));
   CHECK(IsAligned(begin(), page_size_));
 
   // Initial region.
-  Region* region = new Region(whole_region_);
-
   all_regions_.insert(region);
 
   FreeListAddRegion(region);
@@ -87,20 +88,18 @@ RegionAllocator::Region* RegionAllocator::Split(Region* region,
   DCHECK_NE(new_size, 0);
   DCHECK_GT(region->size(), new_size);
 
-  // Create new region and put it to the lists after the |region|.
-  DCHECK(!region->is_excluded());
-  RegionState state = region->state();
-  Region* new_region =
-      new Region(region->begin() + new_size, region->size() - new_size, state);
-  if (state == RegionState::kFree) {
-    // Remove region from the free list before updating it's size.
+  if (region->state() == RegionState::kFree) {
+    // Remove region from the free list before splitting it.
     FreeListRemoveRegion(region);
   }
-  region->set_size(new_size);
+
+  // Create new region and put it to the lists after the |region|.
+  DCHECK(!region->is_excluded());
+  Region* new_region = region->Split(new_size);
 
   all_regions_.insert(new_region);
 
-  if (state == RegionState::kFree) {
+  if (region->state() == RegionState::kFree) {
     FreeListAddRegion(region);
     FreeListAddRegion(new_region);
   }
@@ -111,14 +110,13 @@ void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
                             AllRegionsSet::iterator next_iter) {
   Region* prev = *prev_iter;
   Region* next = *next_iter;
-  DCHECK_EQ(prev->end(), next->begin());
-  prev->set_size(prev->size() + next->size());
 
   all_regions_.erase(next_iter);  // prev_iter stays valid.
-
   // The |next| region must already not be in the free list.
   DCHECK_EQ(free_regions_.find(next), free_regions_.end());
-  delete next;
+
+  // This also deletes the |next| region object.
+  prev->MergeWith(next);
 }
 
 RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
@@ -301,6 +299,19 @@ bool RegionAllocator::IsFree(Address address, size_t size) {
   }
   Region* region = *region_iter;
   return region->is_free() && region->contains(address, size);
+}
+
+RegionAllocator::Region* RegionAllocator::Region::Split(size_t new_size) {
+  Region* new_region =
+      new Region(begin() + new_size, size() - new_size, state());
+  set_size(new_size);
+  return new_region;
+}
+
+void RegionAllocator::Region::MergeWith(Region* other) {
+  DCHECK_EQ(end(), other->begin());
+  set_size(size() + other->size());
+  delete other;
 }
 
 namespace {

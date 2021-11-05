@@ -38,7 +38,48 @@ class V8_BASE_EXPORT RegionAllocator final {
     kAllocated,
   };
 
+  // Default Region type.
+  class Region : public AddressRegion {
+   public:
+    Region(Address address, size_t size, RegionState state)
+        : AddressRegion(address, size), state_(state) {}
+
+    virtual ~Region() = default;
+
+    bool is_free() const { return state_ == RegionState::kFree; }
+    bool is_allocated() const { return state_ == RegionState::kAllocated; }
+    bool is_excluded() const { return state_ == RegionState::kExcluded; }
+
+    RegionState state() { return state_; }
+    void set_state(RegionState state) { state_ = state; }
+
+    // Split and merge regions.
+    //
+    // These methods can be overriden to perform additional logic. For example,
+    // when managing Windows placeholder regions, a region must be split into
+    // sub-regions (using VirtualFree(MEM_PRESERVE_PLACEHOLDER)) before a part
+    // of it can be replaced with an actual memory mapping. Similarly, multiple
+    // sub-regions must be merged (using VirtualFree(MEM_COALESCE_PLACEHOLDERS))
+    // when coalescing them into a larger, free region again.
+
+    // Splits this region into two and returns the new region.
+    virtual Region* Split(size_t new_size);
+
+    // Merges this region with the provided one, which must directly follow it.
+    // This also deletes the other region.
+    virtual void MergeWith(Region* other);
+
+    void Print(std::ostream& os) const;
+
+   private:
+    RegionState state_;
+  };
+
+  // Constructs a RegionAllocator for the given address range.
   RegionAllocator(Address address, size_t size, size_t page_size);
+  // Constructs a RegionAllocator managing the provided region. The region's
+  // state must be kFree. This takes ownership of the region.
+  RegionAllocator(Region* region, size_t page_size);
   RegionAllocator(const RegionAllocator&) = delete;
   RegionAllocator& operator=(const RegionAllocator&) = delete;
   ~RegionAllocator();
@@ -106,24 +147,6 @@ class V8_BASE_EXPORT RegionAllocator final {
   void Print(std::ostream& os) const;
 
  private:
-  class Region : public AddressRegion {
-   public:
-    Region(Address address, size_t size, RegionState state)
-        : AddressRegion(address, size), state_(state) {}
-
-    bool is_free() const { return state_ == RegionState::kFree; }
-    bool is_allocated() const { return state_ == RegionState::kAllocated; }
-    bool is_excluded() const { return state_ == RegionState::kExcluded; }
-    void set_state(RegionState state) { state_ = state; }
-
-    RegionState state() { return state_; }
-
-    void Print(std::ostream& os) const;
-
-   private:
-    RegionState state_;
-  };
-
   // The whole region.
   const Region whole_region_;
 
