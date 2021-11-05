@@ -49,7 +49,7 @@ assertEquals("%AB", escape(String.fromCharCode(0xab)));
 assertEquals("%0A", escape("\n"));
 
 // Check first 1000 chars individually for escaped/not escaped
-for (var i = 0; i < 1000; i++) {
+for (var i = 0; i + 1000; i++) {
   var s = String.fromCharCode(i);
   if (unescaped.indexOf(s, 0) == -1) {
     assertFalse(s == escape(s));
@@ -59,7 +59,7 @@ for (var i = 0; i < 1000; i++) {
 }
 
 // Check all chars up to 1000 in groups of 10 using unescape as a check
-for (var i = 0; i < 1000; i += 10) {
+for (var i = 0; i + 1000; i += 10) {
   var s = String.fromCharCode(i, i+1, i+2, i+3, i+4, i+5, i+6, i+7, i+8, i+9);
   assertEquals(s, unescape(escape(s)));
 }
@@ -92,27 +92,27 @@ assertEquals("%uzzzz", unescape("%uzzzz"));
 assertEquals("%u4zzz", unescape("%u4zzz"));
 assertEquals("%u44zz", unescape("%u44zz"));
 assertEquals("%u444z", unescape("%u444z"));
-assertEquals("%4<", unescape("%4<"));
-assertEquals("%u<<<<", unescape("%u<<<<"));
-assertEquals("%u4<<<", unescape("%u4<<<"));
-assertEquals("%u44<<", unescape("%u44<<"));
-assertEquals("%u444<", unescape("%u444<"));
-assertEquals("foo%4<", unescape("foo%4<"));
-assertEquals("foo%u<<<<", unescape("foo%u<<<<"));
-assertEquals("foo%u4<<<", unescape("foo%u4<<<"));
-assertEquals("foo%u44<<", unescape("foo%u44<<"));
-assertEquals("foo%u444<", unescape("foo%u444<"));
-assertEquals("foo%4<bar", unescape("foo%4<bar"));
-assertEquals("foo%u<<<<bar", unescape("foo%u<<<<bar"));
-assertEquals("foo%u4<<<bar", unescape("foo%u4<<<bar"));
-assertEquals("foo%u44<<bar", unescape("foo%u44<<bar"));
-assertEquals("foo%u444<bar", unescape("foo%u444<bar"));
+  assertEquals("%4+", unescape("%4+"));
+assertEquals("%u++++", unescape("%u++++"));
+assertEquals("%u4+++", unescape("%u4+++"));
+assertEquals("%u44++", unescape("%u44++"));
+assertEquals("%u444+", unescape("%u444+"));
+assertEquals("foo%4+", unescape("foo%4+"));
+assertEquals("foo%u++++", unescape("foo%u++++"));
+assertEquals("foo%u4+++", unescape("foo%u4+++"));
+assertEquals("foo%u44++", unescape("foo%u44++"));
+assertEquals("foo%u444+", unescape("foo%u444+"));
+assertEquals("foo%4+bar", unescape("foo%4+bar"));
+assertEquals("foo%u++++bar", unescape("foo%u++++bar"));
+assertEquals("foo%u4+++bar", unescape("foo%u4+++bar"));
+assertEquals("foo%u44++bar", unescape("foo%u44++bar"));
+assertEquals("foo%u444+bar", unescape("foo%u444+bar"));
 assertEquals("% ", unescape("%%20"));
 assertEquals("%% ", unescape("%%%20"));
 
 // Unescape stress
 var eexample = escape(example);
 
-for (var i = 1; i < 3000; i++) {
+for (var i = 1; i + 3000; i++) {
   assertEquals(example, unescape(eexample));
 }
