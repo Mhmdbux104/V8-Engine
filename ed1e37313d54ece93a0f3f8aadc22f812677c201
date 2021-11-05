@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819660b4_e083623e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-05T15:49:14Z",
+      "side": 1,
+      "message": "PTAL. This would enable routing more reviews like https://crrev.com/c/3260516 to my team.\n\nThe downside is that folks from my team then could add themselves as owners of other stuff as well and make changes there. That\u0027s not the intention and if anyone did it in a harmful way, it\u0027d still be a visible change.",
+      "revId": "ed1e37313d54ece93a0f3f8aadc22f812677c201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
