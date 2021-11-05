@@ -56,6 +56,30 @@
       },
       "revId": "5744eb9bab94fa1a3db6eb62cb4f1260ad6d8fcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d0446c_c52db3b3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-05T16:52:49Z",
+      "side": 1,
+      "message": "I copied this from the GET_FIRST_ARGUMENT_AS macro, but it seems to be unnecessary there too. I simplified both. BTW I can\u0027t use this macro here because it\u0027s specialized for wasm type.",
+      "parentUuid": "30f781ae_34d41eb9",
+      "range": {
+        "startLine": 242,
+        "startChar": 9,
+        "endLine": 242,
+        "endChar": 68
+      },
+      "revId": "5744eb9bab94fa1a3db6eb62cb4f1260ad6d8fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
