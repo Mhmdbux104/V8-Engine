@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd87f054_0d25c013",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-05T11:31:57Z",
+      "side": 1,
+      "message": "The comment is somewhat still correct, but I\u0027ve updated to something clearer.",
+      "parentUuid": "f6d5cf41_0230fdc7",
+      "revId": "8ac8a63ad7752acc0a9050c0bcf69a45c7acdf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00570036_d1cd6158",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-05T10:53:07Z",
       "side": 1,
       "message": "Why do we need that CodeSpaceMemoryModificationScope here at all? Can you please check whether that function works without that scope as well. Then we wouldn\u0027t need the SafepointScope here...",
+      "revId": "8ac8a63ad7752acc0a9050c0bcf69a45c7acdf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8301270f_cf6af37f",
+        "filename": "test/cctest/heap/heap-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-05T11:31:57Z",
+      "side": 1,
+      "message": "The test  cctest/test-api/SetJitCodeEventHandler fails otherwise.\nI\u0027ve changed to CodePageCollectionMemoryModificationScope and removed the safepoint.",
+      "parentUuid": "00570036_d1cd6158",
       "revId": "8ac8a63ad7752acc0a9050c0bcf69a45c7acdf55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
