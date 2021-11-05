@@ -227,7 +227,8 @@ HEAP_TEST(TestNewSpaceRefsInCopiedCode) {
 
   Handle<Code> copy;
   {
-    CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
+    CodePageCollectionMemoryModificationScope modification_scope(
+        isolate->heap());
     copy = factory->CopyCode(code);
   }
 
@@ -7289,8 +7290,6 @@ TEST(Regress10900) {
   Handle<Code> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
   {
-    // Generate multiple code pages.
-    CodeSpaceMemoryModificationScope modification_scope(isolate->heap());
     for (int i = 0; i < 100; i++) {
       factory->CopyCode(code);
     }
