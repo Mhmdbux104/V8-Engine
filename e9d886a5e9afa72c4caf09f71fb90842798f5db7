@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bc05c7e_a210d0eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-05T09:48:07Z",
+      "side": 1,
+      "message": "PTAL. Just tight the link to the SFI flag disabled_optimization_reason.\nleszek: src/codegen\ncbruni: src/profiler",
+      "revId": "e9d886a5e9afa72c4caf09f71fb90842798f5db7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
