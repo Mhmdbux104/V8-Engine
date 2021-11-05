@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0030589b_d3ba66c1",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-05T16:24:35Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "parentUuid": "92231be6_c40bc1cc",
+      "range": {
+        "startLine": 2006,
+        "startChar": 0,
+        "endLine": 2011,
+        "endChar": 23
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6b55e6_0e7e677c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-05T09:30:24Z",
       "side": 1,
       "message": "nit: maybe update this error message as well to \"custom weak\"",
+      "range": {
+        "startLine": 431,
+        "startChar": 52,
+        "endLine": 431,
+        "endChar": 56
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4130c710_6f50bc09",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-05T16:24:35Z",
+      "side": 1,
+      "message": "Good catch, thanks.",
+      "parentUuid": "5f6b55e6_0e7e677c",
       "range": {
         "startLine": 431,
         "startChar": 52,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c239e7_1bef4601",
+        "filename": "src/torque/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-05T16:24:35Z",
+      "side": 1,
+      "message": "Good point. I\u0027ve now updated custom_weak and is_custom_weak to both be custom_weak_marking, so it clearly aligns with @customWeakMarking.",
+      "parentUuid": "3c9c99d2_e3b76d7c",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20bd81b5_8aa93b6d",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-11-05T09:30:24Z",
       "side": 1,
       "message": "nit: would an \"Or\" make more sense here than an \"And\"?\n\"MaybeStrongTagged\" and \"MaybeWeakTagged\" could also be an option. Wdyt?",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 30
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16f9997_0f15883a",
+        "filename": "src/torque/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-05T16:24:35Z",
+      "side": 1,
+      "message": "Good point. It\u0027s one of those linguistically confusing cases. \"Every field in the struct is strong tagged OR untagged\", but \"the struct contains strong tagged AND tagged fields\". I think the cleanest option is to just get rid of these; they\u0027re not very helpful.",
+      "parentUuid": "20bd81b5_8aa93b6d",
       "range": {
         "startLine": 624,
         "startChar": 4,
