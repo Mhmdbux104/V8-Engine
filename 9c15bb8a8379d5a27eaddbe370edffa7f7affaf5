@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9173a5af_7e37d47f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-05T12:33:33Z",
+      "side": 1,
+      "message": "Suggested alternative:\nReport young generation GC statistics to the Recorder api.\nThese will be used by Blink to populate UMA histograms.\nExisting UMA reporting in V8 remains as is for now and will be removed in a followup.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "9c15bb8a8379d5a27eaddbe370edffa7f7affaf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
