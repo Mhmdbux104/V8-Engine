@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "44521ef6022723179d3ddd9c81d15c9ed4c6739b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd0807d8_5c291ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-05T13:14:57Z",
+      "side": 1,
+      "message": "LGTM % typo",
+      "revId": "44521ef6022723179d3ddd9c81d15c9ed4c6739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9742a424_6a79d718",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2107,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-05T13:14:57Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 2107,
+        "startChar": 36,
+        "endLine": 2107,
+        "endChar": 45
+      },
+      "revId": "44521ef6022723179d3ddd9c81d15c9ed4c6739b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
