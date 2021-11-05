@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aed44c5_1fe85465",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-05T12:14:45Z",
+      "side": 1,
+      "message": "const it will be; it cannot be inlined as it\u0027s also used below",
+      "parentUuid": "93721345_2e767adb",
+      "range": {
+        "startLine": 1455,
+        "startChar": 2,
+        "endLine": 1455,
+        "endChar": 8
+      },
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda3d9af_ca870f90",
@@ -142,6 +166,30 @@
       "writtenOn": "2021-11-05T10:07:30Z",
       "side": 1,
       "message": "const (or just inline in next statement)",
+      "range": {
+        "startLine": 1462,
+        "startChar": 2,
+        "endLine": 1462,
+        "endChar": 8
+      },
+      "revId": "4248c9df7bfb1934b92bd829741f0aef4af4923c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29030c72_109b97d8",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-05T12:14:45Z",
+      "side": 1,
+      "message": "const it will be; it cannot be inlined as it\u0027s also used below",
+      "parentUuid": "fda3d9af_ca870f90",
       "range": {
         "startLine": 1462,
         "startChar": 2,
