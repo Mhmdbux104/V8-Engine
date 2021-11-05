@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2447de8_b27ce89c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-05T09:26:14Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve inlined it in the overloaded Make method.",
+      "parentUuid": "940b8392_e420c7f7",
+      "range": {
+        "startLine": 505,
+        "startChar": 0,
+        "endLine": 505,
+        "endChar": 59
+      },
+      "revId": "a860ad4f3940b8d13d42bb6046f053f449b86711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9813d85_e21fb961",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac1845b_78eac827",
+        "filename": "src/common/globals.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-05T09:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9813d85_e21fb961",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 40
+      },
+      "revId": "a860ad4f3940b8d13d42bb6046f053f449b86711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "929e2d4d_b3bbf266",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-04T14:25:21Z",
       "side": 1,
       "message": "Wouldn\u0027t the following be much simpler?\n\n  CFunction add_all_seq_c_func \u003d\n    CFunction::Make(\n      FastCApiObject::AddAllSequenceFastCallback\n      IF_USE_SIMULATOR(\n        , FastCApiObject::AddAllSequenceFastSimulatorCallback)));\n\nI find \"wrapper\" a bit a confusing name, since you\u0027re not really wrapping around the existing callback directly rather you provide a separate implementation for the simulator.\n\nWhether or not you\u0027re actually going to be able to use it can still be decided in the overloaded ::Make() method.",
+      "range": {
+        "startLine": 649,
+        "startChar": 15,
+        "endLine": 649,
+        "endChar": 29
+      },
+      "revId": "a860ad4f3940b8d13d42bb6046f053f449b86711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06665b38_aaa1267f",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-05T09:26:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929e2d4d_b3bbf266",
       "range": {
         "startLine": 649,
         "startChar": 15,
