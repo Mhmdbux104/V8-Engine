@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47cc41c_4b44c224",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-05T17:11:19Z",
+      "side": 1,
+      "message": "Thanks Leszek! I\u0027ve added a new field (in DEBUG mode) to SFI that checks if SFI is finalised.\nI\u0027ve also moved 3 flags to Flags2 struct that are actually changed after compilation.",
+      "revId": "fe074351f33b6d23b772e7ba0b1f20c93f6e9c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
