@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c38f37d_bda0c06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-05T16:43:29Z",
+      "side": 1,
+      "message": "This will soon be required to manage virtual memory reservations on Windows (\u003d\u003d placeholder mappings) with the new virtual memory API.\nThis way of implementing it is fairly clean (I think) but adds a vtable pointer to the Region objects. That may not matter in practice depending on the actual heap chunk size, but it\u0027s not ideal. We could probably do it via templates as well, that will increase code size though, or by supplying custom Split+Merge routines in some other way to the RegionAllocator. Any thoughts appreciated!\nNot urgent though :)",
+      "revId": "082a36b04d705c3a3f88e684783c8815b4f56017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
