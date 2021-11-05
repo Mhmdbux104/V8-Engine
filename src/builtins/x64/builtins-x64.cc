@@ -3651,7 +3651,7 @@ void LoadJumpBuffer(MacroAssembler* masm, Register jmpbuf) {
 
 void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // Set up the stackframe.
-  __ EnterFrame(StackFrame::JS_TO_WASM);
+  __ EnterFrame(StackFrame::RETURN_PROMISE_ON_SUSPEND);
 
   // Parameters.
   Register closure = kJSFunctionRegister;                  // rdi
@@ -3661,7 +3661,11 @@ void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   }
 
   constexpr int kFrameMarkerOffset = -kSystemPointerSize;
-  constexpr int kParamCountOffset = kFrameMarkerOffset - kSystemPointerSize;
+  // This slot contains the number of slots at the top of the frame that need to
+  // be scanned by the GC.
+  constexpr int kGCScanSlotCountOffset =
+      kFrameMarkerOffset - kSystemPointerSize;
+  constexpr int kParamCountOffset = kGCScanSlotCountOffset - kSystemPointerSize;
   // The frame marker is not included in the slot count.
   constexpr int kNumSpillSlots =
       -(kParamCountOffset - kFrameMarkerOffset) / kSystemPointerSize;
@@ -3723,6 +3727,8 @@ void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // -------------------------------------------
   // Allocate a new continuation.
   // -------------------------------------------
+  MemOperand GCScanSlotPlace = MemOperand(rbp, kGCScanSlotCountOffset);
+  __ Move(GCScanSlotPlace, 3);
   __ Push(wasm_instance);
   __ Push(function_data);
   __ Push(wasm_instance);
@@ -3750,6 +3756,14 @@ void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // Switch stack!
   LoadJumpBuffer(masm, target_jmpbuf);
   __ movq(rbp, rsp);  // New stack, there is no frame yet.
+  __ Move(GCScanSlotPlace, 3);
+  __ Push(wasm_instance);
+  __ Push(function_data);
+  __ Push(wasm_instance);
+  __ Move(kContextRegister, Smi::zero());
+  __ CallRuntime(Runtime::kWasmSyncStackLimit);
+  __ Pop(function_data);
+  __ Pop(wasm_instance);
   foreign_jmpbuf = no_reg;
   target_jmpbuf = no_reg;
   // live: [rsi, rdi]
@@ -3827,6 +3841,7 @@ void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // Switch stack!
   LoadJumpBuffer(masm, jmpbuf);
   __ leaq(rbp, Operand(rsp, (kNumSpillSlots + 1) * kSystemPointerSize));
+  __ Move(GCScanSlotPlace, 2);
   __ Push(wasm_instance);  // Spill.
   __ Push(wasm_instance);  // First arg.
   __ Move(kContextRegister, Smi::zero());
@@ -3841,7 +3856,7 @@ void Builtins::Generate_WasmReturnPromiseOnSuspend(MacroAssembler* masm) {
   // Epilogue.
   // -------------------------------------------
   __ movq(param_count, MemOperand(rbp, kParamCountOffset));
-  __ LeaveFrame(StackFrame::JS_TO_WASM);
+  __ LeaveFrame(StackFrame::RETURN_PROMISE_ON_SUSPEND);
   __ DropArguments(param_count, r8, TurboAssembler::kCountIsInteger,
                    TurboAssembler::kCountExcludesReceiver);
   __ ret(0);

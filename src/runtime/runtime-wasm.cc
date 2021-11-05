@@ -721,6 +721,8 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateContinuation) {
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
+  isolate->heap()->CollectGarbage(AllocationSpace::OLD_SPACE,
+                                  GarbageCollectionReason::kTesting);
   auto parent = instance->active_continuation();
   auto target = WasmContinuationObject::New(isolate, parent);
   instance->set_active_continuation(*target);
