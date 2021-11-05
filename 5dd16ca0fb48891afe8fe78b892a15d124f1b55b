@@ -16,6 +16,24 @@
       "message": "Hi Joyee, sorry but I had to revert your CL - it seems to contain use of uninitialized value, and we missed that on the review. :( Ping me if you need help fixing and I\u0027m around for a review!",
       "revId": "5dd16ca0fb48891afe8fe78b892a15d124f1b55b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f4da35_f002b217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-05T12:52:41Z",
+      "side": 1,
+      "message": "I will try to build an MSAN build locally to see what\u0027s going on, though from a quick look at the failures, the access to uninitialized value comes from a longest_match() in zlib, which contains this comment\n\n        /* Skip to next match if the match length cannot increase\n         * or if the match length is less than 2.  Note that the checks below\n         * for insufficient lookahead only occur occasionally for performance\n         * reasons.  Therefore uninitialized memory will be accessed, and\n         * conditional jumps will be made that depend on those values.\n         * However the length of the match is limited to the lookahead, so\n         * the output of deflate is not affected by the uninitialized values.\n         */\n\nMy guess is this test just happened to produce a blob that, when compressed by zlib (which the SnapshotCreator does), will trigger paths that access uninitialized values as described. A proper fix might have to be done in zlib (if this was done in the way intended, that might be difficult because this was done for performance), though I wonder if adjusting the compression options in the SnapshotCreator or simply tweaking the test somehow to avoid hitting uninitialized values (even though that might still come up in the wild if the issue lies in zlib).",
+      "parentUuid": "0a539a86_6f807b7b",
+      "revId": "5dd16ca0fb48891afe8fe78b892a15d124f1b55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
