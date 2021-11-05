@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc39e858_d323a406",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 52
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-05T12:41:32Z",
+      "side": 1,
+      "message": "Thanks for the reviews folks, submitting. Please let me know if I should fix something in a follow-up CL.",
+      "revId": "1b40a460c4a6022bb49193b412f2fba444a0d818",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
