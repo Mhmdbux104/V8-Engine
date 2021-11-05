@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d425fd4b_2306f76c",
+        "filename": "test/mjsunit/escape.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-05T13:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fffcaed_4de32918",
+      "range": {
+        "startLine": 73,
+        "startChar": 20,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "88c6acdc95c28a4ad2d9521397934ba7a4b986ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbab3747_718bc533",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-05T12:05:49Z",
       "side": 1,
       "message": "nit: bogus indentation",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "88c6acdc95c28a4ad2d9521397934ba7a4b986ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ff221f2_91192743",
+        "filename": "test/mjsunit/escape.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-05T13:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbab3747_718bc533",
       "range": {
         "startLine": 95,
         "startChar": 0,
