@@ -34,6 +34,24 @@
       "parentUuid": "5e61d47f_109bd285",
       "revId": "5c391aeaac1653a2b4241c5273fbbe52ab0c337f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "766f98c9_cdad3ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-05T18:52:54Z",
+      "side": 1,
+      "message": "PTAL. I defused it to dot files. I cannot say if it\u0027s going to work though. As a follow up I\u0027ll try to make a fake change in one of the dot files and check if I still own it.",
+      "parentUuid": "985c406f_4889f1e8",
+      "revId": "5c391aeaac1653a2b4241c5273fbbe52ab0c337f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
