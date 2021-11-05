@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8d4e52_edf3702b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3736,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-05T16:32:31Z",
+      "side": 1,
+      "message": "Indeed, done.",
+      "parentUuid": "bff2bf69_c0f10648",
+      "range": {
+        "startLine": 3736,
+        "startChar": 2,
+        "endLine": 3736,
+        "endChar": 31
+      },
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ea1a8e9_80cc1c00",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d6de0d_9fd623b1",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-05T16:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea1a8e9_80cc1c00",
+      "range": {
+        "startLine": 2101,
+        "startChar": 2,
+        "endLine": 2101,
+        "endChar": 12
+      },
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87be84a2_8d61fa7d",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-11-05T15:01:10Z",
       "side": 1,
       "message": "Please move kGCScanSlotCountOffset from builtins-x64.cc to frame-constants.h and reuse it here.",
+      "range": {
+        "startLine": 2105,
+        "startChar": 40,
+        "endLine": 2105,
+        "endChar": 64
+      },
+      "revId": "90a60511033cbc2fc07f8ebf8a459f3a17d62f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df22dc27_22d9db00",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-11-05T16:32:31Z",
+      "side": 1,
+      "message": "Done, also in the GenericJSToWasmWrapper.",
+      "parentUuid": "87be84a2_8d61fa7d",
       "range": {
         "startLine": 2105,
         "startChar": 40,
