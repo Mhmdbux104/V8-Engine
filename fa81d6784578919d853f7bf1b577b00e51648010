@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0068b67_f5191785",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-05T18:42:48Z",
+      "side": 1,
+      "message": "You could defined the USE_SIMULATOR_WITH_GENERIC_C_CALLS in include/v8config.h (probably as V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS), seems like there are other defines there are well.\n\nIf you plan to only support arm64 this should be fine.",
+      "parentUuid": "465d1a7e_9a00b410",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 512,
+        "endChar": 61
+      },
+      "revId": "fa81d6784578919d853f7bf1b577b00e51648010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "099d8dd0_23f23adc",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 51
