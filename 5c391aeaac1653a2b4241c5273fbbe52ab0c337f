@@ -16,6 +16,24 @@
       "message": "Leszek also suggested that infra owners could own all dot files (if the syntax allows it). That might be a weaker alternative that already solves most of our cases.",
       "revId": "5c391aeaac1653a2b4241c5273fbbe52ab0c337f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985c406f_4889f1e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-11-05T17:25:56Z",
+      "side": 1,
+      "message": "If that works I\u0027d prefer it, for the same security reasons mentioned by Leszek in chat.",
+      "parentUuid": "5e61d47f_109bd285",
+      "revId": "5c391aeaac1653a2b4241c5273fbbe52ab0c337f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
