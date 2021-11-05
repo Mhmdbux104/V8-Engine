@@ -577,6 +577,7 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   // Find the module context (assuming there is one) and return the associated
   // module object.
   SourceTextModule module() const;
+  FixedArray host_defined_options() const;
 
   // Get the context where var declarations will be hoisted to, which
   // may be the context itself.
