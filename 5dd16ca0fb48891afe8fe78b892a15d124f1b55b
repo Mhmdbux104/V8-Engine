@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a539a86_6f807b7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-05T12:01:31Z",
+      "side": 1,
+      "message": "Hi Joyee, sorry but I had to revert your CL - it seems to contain use of uninitialized value, and we missed that on the review. :( Ping me if you need help fixing and I\u0027m around for a review!",
+      "revId": "5dd16ca0fb48891afe8fe78b892a15d124f1b55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
