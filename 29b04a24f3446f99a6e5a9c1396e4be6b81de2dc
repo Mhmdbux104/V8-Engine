@@ -16,6 +16,23 @@
       "message": "Hi Zhi, please help to review this CL, Thanks!",
       "revId": "29b04a24f3446f99a6e5a9c1396e4be6b81de2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5572f173_1e860d46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-05T16:39:26Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "29b04a24f3446f99a6e5a9c1396e4be6b81de2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
