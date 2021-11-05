@@ -16,6 +16,115 @@
       "message": "PTAL, thanks.",
       "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88e6559_d8e4e313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-05T09:30:24Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92231be6_c40bc1cc",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2011,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-05T09:30:24Z",
+      "side": 1,
+      "message": "Very nice!",
+      "range": {
+        "startLine": 2006,
+        "startChar": 0,
+        "endLine": 2011,
+        "endChar": 23
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6b55e6_0e7e677c",
+        "filename": "src/torque/type-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-05T09:30:24Z",
+      "side": 1,
+      "message": "nit: maybe update this error message as well to \"custom weak\"",
+      "range": {
+        "startLine": 431,
+        "startChar": 52,
+        "endLine": 431,
+        "endChar": 56
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c9c99d2_e3b76d7c",
+        "filename": "src/torque/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-05T09:30:24Z",
+      "side": 1,
+      "message": "is there a reason you didn\u0027t rename this to custom marking as well?",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 22
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bd81b5_8aa93b6d",
+        "filename": "src/torque/types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-05T09:30:24Z",
+      "side": 1,
+      "message": "nit: would an \"Or\" make more sense here than an \"And\"?\n\"MaybeStrongTagged\" and \"MaybeWeakTagged\" could also be an option. Wdyt?",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 30
+      },
+      "revId": "d8d76e21c31e5cc3b13190326dad99c1e517797f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
