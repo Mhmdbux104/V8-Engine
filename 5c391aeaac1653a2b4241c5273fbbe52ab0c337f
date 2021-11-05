@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e61d47f_109bd285",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-05T16:00:20Z",
+      "side": 1,
+      "message": "Leszek also suggested that infra owners could own all dot files (if the syntax allows it). That might be a weaker alternative that already solves most of our cases.",
+      "revId": "5c391aeaac1653a2b4241c5273fbbe52ab0c337f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
