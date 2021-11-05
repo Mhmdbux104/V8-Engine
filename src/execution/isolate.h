@@ -607,6 +607,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   bool IsCurrent() const { return this == TryGetCurrent(); }
 
+  bool IsInitialized() const { return initialized_; }
+
   // Usually called by Init(), but can be called early e.g. to allow
   // testing components that require logging but not the whole
   // isolate.

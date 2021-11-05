@@ -478,6 +478,7 @@ UNINITIALIZED_TEST(ConcurrentRecordRelocSlot) {
   v8::Isolate* isolate = v8::Isolate::New(create_params);
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
   Heap* heap = i_isolate->heap();
+  CodePageCollectionMemoryModificationScope modification_scope(heap);
 
   Code code;
   HeapObject value;
@@ -511,7 +512,6 @@ UNINITIALIZED_TEST(ConcurrentRecordRelocSlot) {
   CHECK(heap->incremental_marking()->marking_state()->IsWhite(value));
 
   {
-    CodeSpaceMemoryModificationScope modification_scope(heap);
     auto thread =
         std::make_unique<ConcurrentRecordRelocSlotThread>(heap, code, value);
     CHECK(thread->Start());
