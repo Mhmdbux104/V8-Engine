@@ -75,7 +75,7 @@ Handle<Code> BuildPlaceholder(Isolate* isolate, Builtin builtin) {
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
-                          .set_self_reference(masm.CodeObject())
+                          .set_self_reference(masm.CodeObject().ToHandle())
                           .set_builtin(builtin)
                           .Build();
   return scope.CloseAndEscape(code);
@@ -115,7 +115,7 @@ Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
                handler_table_offset);
 
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
-                          .set_self_reference(masm.CodeObject())
+                          .set_self_reference(masm.CodeObject().ToHandle())
                           .set_builtin(builtin)
                           .Build();
 #if defined(V8_OS_WIN64)
@@ -140,7 +140,7 @@ Code BuildAdaptor(Isolate* isolate, Builtin builtin, Address builtin_address,
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
-                          .set_self_reference(masm.CodeObject())
+                          .set_self_reference(masm.CodeObject().ToHandle())
                           .set_builtin(builtin)
                           .Build();
   return *code;

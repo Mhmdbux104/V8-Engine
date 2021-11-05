@@ -55,7 +55,8 @@ class Eternal {
   V8_INLINE Local<T> Get(Isolate* isolate) const {
     // The eternal handle will never go away, so as with the roots, we don't
     // even need to open a handle.
-    return Local<T>(val_);
+    return Local<T>(
+        reinterpret_cast<T*>(*reinterpret_cast<internal::Address*>(val_)));
   }
 
   V8_INLINE bool IsEmpty() const { return val_ == nullptr; }
@@ -358,7 +359,7 @@ class Persistent : public PersistentBase<T> {
   friend class ReturnValue;
 
   explicit V8_INLINE Persistent(T* that) : PersistentBase<T>(that) {}
-  V8_INLINE T* operator*() const { return this->val_; }
+  V8_INLINE T* operator*() const { return *reinterpret_cast<T**>(this->val_); }
   template <class S, class M2>
   V8_INLINE void Copy(const Persistent<S, M2>& that);
 };
@@ -446,7 +447,7 @@ class V8_EXPORT PersistentHandleVisitor {
 
 template <class T>
 T* PersistentBase<T>::New(Isolate* isolate, T* that) {
-  if (that == nullptr) return nullptr;
+  if (that == reinterpret_cast<T*>(kTaggedNullAddress)) return nullptr;
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
   return reinterpret_cast<T*>(api_internal::GlobalizeReference(
       reinterpret_cast<internal::Isolate*>(isolate), p));
@@ -488,7 +489,9 @@ void PersistentBase<T>::Reset(Isolate* isolate, const Local<S>& other) {
   static_assert(std::is_base_of<T, S>::value, "type check");
   Reset();
   if (other.IsEmpty()) return;
-  this->val_ = New(isolate, other.val_);
+  this->val_ = New(
+      isolate,
+      reinterpret_cast<T*>(*reinterpret_cast<internal::Address*>(other.val_)));
 }
 
 /**
@@ -560,10 +563,13 @@ uint16_t PersistentBase<T>::WrapperClassId() const {
 
 template <class T>
 Global<T>::Global(Global&& other) : PersistentBase<T>(other.val_) {
+  /* if (reinterpret_cast<internal::Address>(other.val_) != kTaggedNullAddress)
+   * { */
   if (other.val_ != nullptr) {
     api_internal::MoveGlobalReference(
         reinterpret_cast<internal::Address**>(&other.val_),
         reinterpret_cast<internal::Address**>(&this->val_));
+    /* other.val_ = reinterpret_cast<T*>(kTaggedNullAddress); */
     other.val_ = nullptr;
   }
 }

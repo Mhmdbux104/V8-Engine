@@ -99,8 +99,9 @@ AlignedCachedData* CodeSerializer::SerializeSharedFunctionInfo(
     Handle<SharedFunctionInfo> info) {
   DisallowGarbageCollection no_gc;
 
-  VisitRootPointer(Root::kHandleScope, nullptr,
-                   FullObjectSlot(info.location()));
+  Address* loc = reinterpret_cast<Address*>(&info);
+
+  VisitRootPointer(Root::kHandleScope, nullptr, FullObjectSlot(loc));
   SerializeDeferredObjects();
   Pad();
 

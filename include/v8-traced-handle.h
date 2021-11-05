@@ -37,7 +37,7 @@ enum class GlobalHandleStoreMode {
 };
 
 V8_EXPORT internal::Address* GlobalizeTracedReference(
-    internal::Isolate* isolate, internal::Address* handle,
+    internal::Isolate* isolate, internal::Address handle,
     internal::Address* slot, GlobalHandleDestructionMode destruction_mode,
     GlobalHandleStoreMode store_mode);
 V8_EXPORT void MoveTracedGlobalReference(internal::Address** from,
@@ -435,8 +435,9 @@ internal::Address* BasicTracedReference<T>::New(
     Isolate* isolate, T* that, void* slot,
     internal::GlobalHandleDestructionMode destruction_mode,
     internal::GlobalHandleStoreMode store_mode) {
-  if (that == nullptr) return nullptr;
-  internal::Address* p = reinterpret_cast<internal::Address*>(that);
+  if (reinterpret_cast<internal::Address>(that) == kTaggedNullAddress)
+    return nullptr;
+  internal::Address p = reinterpret_cast<internal::Address>(that);
   return internal::GlobalizeTracedReference(
       reinterpret_cast<internal::Isolate*>(isolate), p,
       reinterpret_cast<internal::Address*>(slot), destruction_mode, store_mode);

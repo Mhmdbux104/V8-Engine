@@ -315,6 +315,9 @@ class NodeBase {
   Object object() const { return Object(object_); }
   FullObjectSlot location() { return FullObjectSlot(&object_); }
   Handle<Object> handle() { return Handle<Object>(&object_); }
+  IndirectHandle<Object> indirect_handle() {
+    return IndirectHandle<Object>(&object_);
+  }
 
   uint8_t index() const { return index_; }
   void set_index(uint8_t value) { index_ = value; }
@@ -944,20 +947,20 @@ GlobalHandles::GlobalHandles(Isolate* isolate)
 
 GlobalHandles::~GlobalHandles() { regular_nodes_.reset(nullptr); }
 
-Handle<Object> GlobalHandles::Create(Object value) {
+IndirectHandle<Object> GlobalHandles::Create(Object value) {
   GlobalHandles::Node* result = regular_nodes_->Acquire(value);
   if (ObjectInYoungGeneration(value) && !result->is_in_young_list()) {
     young_nodes_.push_back(result);
     result->set_in_young_list(true);
   }
-  return result->handle();
+  return result->indirect_handle();
 }
 
-Handle<Object> GlobalHandles::Create(Address value) {
+IndirectHandle<Object> GlobalHandles::Create(Address value) {
   return Create(Object(value));
 }
 
-Handle<Object> GlobalHandles::CreateTraced(
+IndirectHandle<Object> GlobalHandles::CreateTraced(
     Object value, Address* slot, GlobalHandleDestructionMode destruction_mode,
     GlobalHandleStoreMode store_mode) {
   return CreateTraced(
@@ -965,7 +968,7 @@ Handle<Object> GlobalHandles::CreateTraced(
       on_stack_nodes_->IsOnStack(reinterpret_cast<uintptr_t>(slot)));
 }
 
-Handle<Object> GlobalHandles::CreateTraced(
+IndirectHandle<Object> GlobalHandles::CreateTraced(
     Object value, Address* slot, GlobalHandleDestructionMode destruction_mode,
     GlobalHandleStoreMode store_mode, bool is_on_stack) {
   GlobalHandles::TracedNode* result;
@@ -985,16 +988,16 @@ Handle<Object> GlobalHandles::CreateTraced(
       destruction_mode == GlobalHandleDestructionMode::kWithDestructor;
   result->set_has_destructor(has_destructor);
   result->set_parameter(has_destructor ? slot : nullptr);
-  return result->handle();
+  return result->indirect_handle();
 }
 
-Handle<Object> GlobalHandles::CreateTraced(
+IndirectHandle<Object> GlobalHandles::CreateTraced(
     Address value, Address* slot, GlobalHandleDestructionMode destruction_mode,
     GlobalHandleStoreMode store_mode) {
   return CreateTraced(Object(value), slot, destruction_mode, store_mode);
 }
 
-Handle<Object> GlobalHandles::CopyGlobal(Address* location) {
+IndirectHandle<Object> GlobalHandles::CopyGlobal(Address* location) {
   DCHECK_NOT_NULL(location);
   GlobalHandles* global_handles =
       Node::FromLocation(location)->global_handles();
@@ -1027,7 +1030,7 @@ void GlobalHandles::CopyTracedGlobal(const Address* const* from, Address** to) {
 
   GlobalHandles* global_handles =
       GlobalHandles::From(const_cast<TracedNode*>(node));
-  Handle<Object> o = global_handles->CreateTraced(
+  IndirectHandle<Object> o = global_handles->CreateTraced(
       node->object(), reinterpret_cast<Address*>(to),
       node->has_destructor() ? GlobalHandleDestructionMode::kWithDestructor
                              : GlobalHandleDestructionMode::kWithoutDestructor,
@@ -1099,7 +1102,7 @@ void GlobalHandles::MoveTracedGlobal(Address** from, Address** to) {
     // Move involving a stack slot.
     if (!to_node) {
       DCHECK(global_handles);
-      Handle<Object> o = global_handles->CreateTraced(
+      IndirectHandle<Object> o = global_handles->CreateTraced(
           from_node->object(), reinterpret_cast<Address*>(to),
           from_node->has_destructor()
               ? GlobalHandleDestructionMode::kWithDestructor

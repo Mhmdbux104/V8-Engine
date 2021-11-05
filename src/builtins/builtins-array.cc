@@ -689,7 +689,8 @@ class ArrayConcatVisitor {
     }
 
     if (!is_fixed_array()) {
-      LookupIterator it(isolate_, storage_, index, LookupIterator::OWN);
+      LookupIterator it(isolate_, storage_.ToHandle(), index,
+                        LookupIterator::OWN);
       MAYBE_RETURN(
           JSReceiver::CreateDataProperty(&it, elm, Just(kThrowOnError)), false);
       return true;
@@ -759,7 +760,8 @@ class ArrayConcatVisitor {
 
   V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> ToJSReceiver() {
     DCHECK(!is_fixed_array());
-    Handle<JSReceiver> result = Handle<JSReceiver>::cast(storage_);
+    Handle<JSReceiver> result =
+        IndirectHandle<JSReceiver>::cast(storage_).ToHandle();
     Handle<Object> length =
         isolate_->factory()->NewNumber(static_cast<double>(index_offset_));
     RETURN_ON_EXCEPTION(
@@ -778,7 +780,7 @@ class ArrayConcatVisitor {
   // Convert storage to dictionary mode.
   void SetDictionaryMode() {
     DCHECK(fast_elements() && is_fixed_array());
-    Handle<FixedArray> current_storage = storage_fixed_array();
+    IndirectHandle<FixedArray> current_storage = storage_fixed_array();
     Handle<NumberDictionary> slow_storage(
         NumberDictionary::New(isolate_, current_storage->length()));
     uint32_t current_length = static_cast<uint32_t>(current_storage->length());
@@ -822,14 +824,14 @@ class ArrayConcatVisitor {
     bit_field_ = ExceedsLimitField::update(bit_field_, exceeds);
   }
   bool is_fixed_array() const { return IsFixedArrayField::decode(bit_field_); }
-  Handle<FixedArray> storage_fixed_array() {
+  IndirectHandle<FixedArray> storage_fixed_array() {
     DCHECK(is_fixed_array());
     DCHECK(has_simple_elements());
-    return Handle<FixedArray>::cast(storage_);
+    return IndirectHandle<FixedArray>::cast(storage_);
   }
 
   Isolate* isolate_;
-  Handle<Object> storage_;  // Always a global handle.
+  IndirectHandle<Object> storage_;  // Always a global handle.
   // Index after last seen index. Always less than or equal to
   // JSArray::kMaxArrayLength.
   uint32_t index_offset_;

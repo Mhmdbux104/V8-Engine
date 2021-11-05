@@ -374,8 +374,10 @@ void RegExpMacroAssemblerX64::CheckNotBackReferenceIgnoreCase(
     }
 
     // Restore original values before reacting on result value.
-    __ Move(code_object_pointer(), masm_.CodeObject());
+    __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
     PopCallerSavedRegisters();
+    __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
+    __ popq(backtrack_stackpointer());
 
     // Check if function returned non-zero for success or zero for failure.
     __ testq(rax, rax);
@@ -544,7 +546,7 @@ void RegExpMacroAssemblerX64::CallIsCharacterInRangeArray(
   }
 
   PopCallerSavedRegisters();
-  __ Move(code_object_pointer(), masm_.CodeObject());
+  __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
 }
 
 bool RegExpMacroAssemblerX64::CheckCharacterInRangeArray(
@@ -829,7 +831,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     __ jmp(&return_rax);
 
     __ bind(&stack_limit_hit);
-    __ Move(code_object_pointer(), masm_.CodeObject());
+    __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
     __ pushq(backtrack_stackpointer());
     CallCheckStackGuardState();  // Preserves no registers beside rbp and rsp.
     __ popq(backtrack_stackpointer());
@@ -862,7 +864,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   __ movq(Operand(rbp, kStringStartMinusOne), rax);
 
   // Initialize code object pointer.
-  __ Move(code_object_pointer(), masm_.CodeObject());
+  __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
 
   Label load_char_start_regexp;  // Execution restarts here for global regexps.
   {
@@ -1038,7 +1040,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     __ j(not_zero, &return_rax);
 
     // Restore registers.
-    __ Move(code_object_pointer(), masm_.CodeObject());
+    __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
     __ popq(rdi);
 
     LoadRegExpStackPointerFromMemory(backtrack_stackpointer());
@@ -1073,7 +1075,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     // Otherwise use return value as new stack pointer.
     __ movq(backtrack_stackpointer(), rax);
     // Restore saved registers and continue.
-    __ Move(code_object_pointer(), masm_.CodeObject());
+    __ Move(code_object_pointer(), masm_.CodeObject().ToHandle());
     SafeReturn();
   }
 
@@ -1097,7 +1099,7 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   Isolate* isolate = this->isolate();
   masm_.GetCode(isolate, &code_desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, code_desc, CodeKind::REGEXP)
-                          .set_self_reference(masm_.CodeObject())
+                          .set_self_reference(masm_.CodeObject().ToHandle())
                           .Build();
   PROFILE(isolate,
           RegExpCodeCreateEvent(Handle<AbstractCode>::cast(code), source));

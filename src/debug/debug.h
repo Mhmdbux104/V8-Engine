@@ -555,7 +555,7 @@ class V8_EXPORT_PRIVATE Debug {
 
 #if V8_ENABLE_WEBASSEMBLY
   // This is a global handle, lazily initialized.
-  Handle<WeakArrayList> wasm_scripts_with_breakpoints_;
+  IndirectHandle<WeakArrayList> wasm_scripts_with_breakpoints_;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   Isolate* isolate_;

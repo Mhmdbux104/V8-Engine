@@ -1941,7 +1941,8 @@ AsyncCompileJob::AsyncCompileJob(
       isolate->global_handles()->Create(context->native_context());
   incumbent_context_ = isolate->global_handles()->Create(*incumbent_context);
   DCHECK(native_context_->IsNativeContext());
-  context_id_ = isolate->GetOrRegisterRecorderContextId(native_context_);
+  context_id_ =
+      isolate->GetOrRegisterRecorderContextId(native_context_.ToHandle());
   metrics_event_.async = true;
 }
 
@@ -2199,7 +2200,7 @@ void AsyncCompileJob::AsyncCompileSucceeded(Handle<WasmModuleObject> result) {
   // We have to make sure that an "incumbent context" is available in case
   // the module's start function calls out to Blink.
   Local<v8::Context> backup_incumbent_context =
-      Utils::ToLocal(incumbent_context_);
+      Utils::ToLocal(incumbent_context_.ToHandle());
   v8::Context::BackupIncumbentScope incumbent(backup_incumbent_context);
   resolver_->OnCompilationSucceeded(result);
 }
@@ -2611,7 +2612,7 @@ class AsyncCompileJob::CompileFinished : public CompileStep {
 
 void AsyncCompileJob::FinishModule() {
   TRACE_COMPILE("(4) Finish module...\n");
-  AsyncCompileSucceeded(module_object_);
+  AsyncCompileSucceeded(module_object_.ToHandle());
   GetWasmEngine()->RemoveCompileJob(this);
 }
 

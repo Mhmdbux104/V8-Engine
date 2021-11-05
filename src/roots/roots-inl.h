@@ -49,13 +49,28 @@ bool RootsTable::IsRootHandleLocation(Address* handle_location,
   return true;
 }
 
+bool RootsTable::IsRootHandleLocation(Address handle_location,
+                                      RootIndex* index) const {
+  // Cast it back because there is no intermediate pointer
+  Address handle_ptr = reinterpret_cast<Address>(handle_location);
+
+  FullObjectSlot first_root(&roots_[0]);
+  FullObjectSlot last_root(&roots_[kEntriesCount]);
+  for (FullObjectSlot p = first_root; p < last_root; ++p) {
+    if (*reinterpret_cast<Address*>(p.address()) == handle_ptr) {
+      *index = static_cast<RootIndex>(p - first_root);
+      return true;
+    }
+  }
+  return false;
+}
+
 template <typename T>
 bool RootsTable::IsRootHandle(Handle<T> handle, RootIndex* index) const {
   // This can't use handle.location() because it is called from places
   // where handle dereferencing is disallowed. Comparing the handle's
   // location against the root handle list is safe though.
-  Address* handle_location = reinterpret_cast<Address*>(handle.address());
-  return IsRootHandleLocation(handle_location, index);
+  return IsRootHandleLocation(handle.address(), index);
 }
 
 ReadOnlyRoots::ReadOnlyRoots(Heap* heap)
