@@ -111,3 +111,116 @@
   assertThrows('class C { get #a() {} get #a() {} }', SyntaxError);
   assertThrows('class C { set #a(val) {} set #a(val) {} }', SyntaxError);
 }
+
+// Test that the lhs don't get re-evaluated in the assignment.
+{
+  const INITIALIZED = '0';
+  const RESET = '1';
+  const ASSIGNED = '2';
+
+  let bar;
+
+  class Foo {
+    result = '0';
+
+    get #foo() {
+      bar = new Foo;
+      return this.result;
+    }
+
+    set #foo(x) {
+      this.result = x;
+    }
+
+    reset(obj) {
+      bar = obj;
+      bar.result = '1';
+    }
+
+    compound() {
+      bar.#foo += '2';
+    }
+
+    assign() {
+      bar.#foo = bar.#foo + '2';
+    }
+
+    twice() {
+      bar.#foo = bar.#foo + bar.#foo;
+    }
+  }
+
+  const foo = new Foo();
+  foo.reset(foo);
+  foo.compound();
+  assertEquals(foo.result, RESET + ASSIGNED);
+  assertEquals(bar.result, INITIALIZED);
+
+  foo.reset(foo);
+  foo.assign();
+  assertEquals(foo.result, RESET + ASSIGNED);
+  assertEquals(bar.result, INITIALIZED);
+
+  foo.reset(foo);
+  foo.twice();
+  assertEquals(foo.result, RESET + INITIALIZED);
+  assertEquals(bar.result, INITIALIZED);
+}
+
+{
+  let bar;
+  let set = false;
+  let get = false;
+  let caught = false;
+
+  class Foo {
+    result = '0';
+
+    set #foo(x) {
+      set = true;
+      this.result = x;
+    }
+
+    get #foo() {
+      bar = {};
+      get = true;
+      return this.result;
+    }
+
+    reset(obj) {
+      bar = obj;
+      bar.result = '1';
+      set = false;
+      get = false;
+    }
+
+    compound() {
+      bar.#foo += '2';
+    }
+
+    assign() {
+      bar.#foo = bar.#foo + '2';
+    }
+  }
+
+  const foo = new Foo();
+  foo.reset(foo);
+  try {
+    foo.assign();
+  } catch {
+    caught = true;
+  }
+  assertTrue(set);
+  assertTrue(get);
+  assertFalse(caught);
+
+  foo.reset(foo);
+  try {
+    foo.compound();
+  } catch {
+    caught = true;
+  }
+  assertTrue(set);
+  assertTrue(get);
+  assertFalse(caught);
+}
