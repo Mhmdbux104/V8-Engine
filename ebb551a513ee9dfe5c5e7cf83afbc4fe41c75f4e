@@ -50,6 +50,24 @@
       "message": "Formatting: extra indentation",
       "revId": "ebb551a513ee9dfe5c5e7cf83afbc4fe41c75f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ff45bd_57a8bea0",
+        "filename": "test/js-perf-test/ClassFields/evaluate-class.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-06T05:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83a31852_f3e91243",
+      "revId": "ebb551a513ee9dfe5c5e7cf83afbc4fe41c75f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
