@@ -16,6 +16,24 @@
       "message": "Is there an #endif missing here?",
       "revId": "c39435058fc98a7537e47c87c12380f588ca1e48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6ca61c_c7c82918",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-08T15:32:37Z",
+      "side": 1,
+      "message": "I am just extended a scope here, so no.",
+      "parentUuid": "8f7f4bb3_543a6de4",
+      "revId": "c39435058fc98a7537e47c87c12380f588ca1e48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
