@@ -1402,6 +1402,16 @@ base::Optional<UCollationResult> TryFastCompareStrings(
 
 }  // namespace
 
+// static
+const uint8_t* Intl::AsciiCollationWeightsL1() {
+  return &kCollationWeightsL1[0];
+}
+
+// static
+const uint8_t* Intl::AsciiCollationWeightsL3() {
+  return &kCollationWeightsL3[0];
+}
+
 // ecma402/#sec-collator-comparestrings
 int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
                          Handle<String> string1, Handle<String> string2,

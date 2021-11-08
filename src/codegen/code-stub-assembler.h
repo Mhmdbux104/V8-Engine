@@ -2937,6 +2937,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<RawPtr<Uint16T>> ExternalTwoByteStringGetChars(
       TNode<ExternalTwoByteString> string);
 
+  TNode<RawPtr<Uint8T>> IntlAsciiCollationWeightsL1();
+  TNode<RawPtr<Uint8T>> IntlAsciiCollationWeightsL3();
+
   // Performs a hash computation and string table lookup for the given string,
   // and jumps to:
   // - |if_index| if the string is an array index like "123"; |var_index|
