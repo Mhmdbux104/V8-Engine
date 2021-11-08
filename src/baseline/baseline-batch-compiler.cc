@@ -304,9 +304,10 @@ void BaselineBatchCompiler::InstallBatch() {
 
 void BaselineBatchCompiler::EnsureQueueCapacity() {
   if (compilation_queue_.is_null()) {
-    compilation_queue_ = isolate_->global_handles()->Create(
-        *isolate_->factory()->NewWeakFixedArray(kInitialQueueSize,
-                                                AllocationType::kOld));
+    compilation_queue_ = isolate_->global_handles()
+                             ->Create(*isolate_->factory()->NewWeakFixedArray(
+                                 kInitialQueueSize, AllocationType::kOld))
+                             .ToHandle();
     return;
   }
   if (last_index_ >= compilation_queue_->length()) {
@@ -314,7 +315,8 @@ void BaselineBatchCompiler::EnsureQueueCapacity() {
         isolate_->factory()->CopyWeakFixedArrayAndGrow(compilation_queue_,
                                                        last_index_);
     GlobalHandles::Destroy(compilation_queue_.location());
-    compilation_queue_ = isolate_->global_handles()->Create(*new_queue);
+    compilation_queue_ =
+        isolate_->global_handles()->Create(*new_queue).ToHandle();
   }
 }
 

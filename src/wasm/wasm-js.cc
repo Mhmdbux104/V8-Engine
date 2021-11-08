@@ -262,7 +262,7 @@ class AsyncCompilationResolver : public i::wasm::CompilationResultResolver {
     if (finished_) return;
     finished_ = true;
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Resolve(promise_, result);
+        i::JSPromise::Resolve(promise_.ToHandle(), result);
     CHECK_EQ(promise_result.is_null(),
              promise_->GetIsolate()->has_pending_exception());
   }
@@ -271,7 +271,7 @@ class AsyncCompilationResolver : public i::wasm::CompilationResultResolver {
     if (finished_) return;
     finished_ = true;
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Reject(promise_, error_reason);
+        i::JSPromise::Reject(promise_.ToHandle(), error_reason);
     CHECK_EQ(promise_result.is_null(),
              promise_->GetIsolate()->has_pending_exception());
   }
@@ -280,7 +280,7 @@ class AsyncCompilationResolver : public i::wasm::CompilationResultResolver {
   static constexpr char kGlobalPromiseHandle[] =
       "AsyncCompilationResolver::promise_";
   bool finished_ = false;
-  i::Handle<i::JSPromise> promise_;
+  i::IndirectHandle<i::JSPromise> promise_;
 };
 
 constexpr char AsyncCompilationResolver::kGlobalPromiseHandle[];
@@ -304,14 +304,14 @@ class InstantiateModuleResultResolver
   void OnInstantiationSucceeded(
       i::Handle<i::WasmInstanceObject> instance) override {
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Resolve(promise_, instance);
+        i::JSPromise::Resolve(promise_.ToHandle(), instance);
     CHECK_EQ(promise_result.is_null(),
              promise_->GetIsolate()->has_pending_exception());
   }
 
   void OnInstantiationFailed(i::Handle<i::Object> error_reason) override {
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Reject(promise_, error_reason);
+        i::JSPromise::Reject(promise_.ToHandle(), error_reason);
     CHECK_EQ(promise_result.is_null(),
              promise_->GetIsolate()->has_pending_exception());
   }
@@ -319,7 +319,7 @@ class InstantiateModuleResultResolver
  private:
   static constexpr char kGlobalPromiseHandle[] =
       "InstantiateModuleResultResolver::promise_";
-  i::Handle<i::JSPromise> promise_;
+  i::IndirectHandle<i::JSPromise> promise_;
 };
 
 constexpr char InstantiateModuleResultResolver::kGlobalPromiseHandle[];
@@ -362,16 +362,17 @@ class InstantiateBytesResultResolver
 
     i::JSObject::AddProperty(isolate_, result, instance_name, instance,
                              i::NONE);
-    i::JSObject::AddProperty(isolate_, result, module_name, module_, i::NONE);
+    i::JSObject::AddProperty(isolate_, result, module_name, module_.ToHandle(),
+                             i::NONE);
 
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Resolve(promise_, result);
+        i::JSPromise::Resolve(promise_.ToHandle(), result);
     CHECK_EQ(promise_result.is_null(), isolate_->has_pending_exception());
   }
 
   void OnInstantiationFailed(i::Handle<i::Object> error_reason) override {
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Reject(promise_, error_reason);
+        i::JSPromise::Reject(promise_.ToHandle(), error_reason);
     CHECK_EQ(promise_result.is_null(), isolate_->has_pending_exception());
   }
 
@@ -381,8 +382,8 @@ class InstantiateBytesResultResolver
   static constexpr char kGlobalModuleHandle[] =
       "InstantiateBytesResultResolver::module_";
   i::Isolate* isolate_;
-  i::Handle<i::JSPromise> promise_;
-  i::Handle<i::WasmModuleObject> module_;
+  i::IndirectHandle<i::JSPromise> promise_;
+  i::IndirectHandle<i::WasmModuleObject> module_;
 };
 
 constexpr char InstantiateBytesResultResolver::kGlobalPromiseHandle[];
@@ -400,7 +401,7 @@ class AsyncInstantiateCompileResultResolver
       : isolate_(isolate),
         promise_(isolate_->global_handles()->Create(*promise)),
         maybe_imports_(maybe_imports.is_null()
-                           ? maybe_imports
+                           ? internal::IndirectHandle<i::JSReceiver>()
                            : isolate_->global_handles()->Create(
                                  *maybe_imports.ToHandleChecked())) {
     i::GlobalHandles::AnnotateStrongRetainer(promise_.location(),
@@ -423,16 +424,16 @@ class AsyncInstantiateCompileResultResolver
     finished_ = true;
     i::wasm::GetWasmEngine()->AsyncInstantiate(
         isolate_,
-        std::make_unique<InstantiateBytesResultResolver>(isolate_, promise_,
-                                                         result),
-        result, maybe_imports_);
+        std::make_unique<InstantiateBytesResultResolver>(
+            isolate_, promise_.ToHandle(), result),
+        result, maybe_imports_.ToMaybeHandle());
   }
 
   void OnCompilationFailed(i::Handle<i::Object> error_reason) override {
     if (finished_) return;
     finished_ = true;
     i::MaybeHandle<i::Object> promise_result =
-        i::JSPromise::Reject(promise_, error_reason);
+        i::JSPromise::Reject(promise_.ToHandle(), error_reason);
     CHECK_EQ(promise_result.is_null(), isolate_->has_pending_exception());
   }
 
@@ -443,8 +444,8 @@ class AsyncInstantiateCompileResultResolver
       "AsyncInstantiateCompileResultResolver::module_";
   bool finished_ = false;
   i::Isolate* isolate_;
-  i::Handle<i::JSPromise> promise_;
-  i::MaybeHandle<i::JSReceiver> maybe_imports_;
+  i::IndirectHandle<i::JSPromise> promise_;
+  i::MaybeIndirectHandle<i::JSReceiver> maybe_imports_;
 };
 
 constexpr char AsyncInstantiateCompileResultResolver::kGlobalPromiseHandle[];

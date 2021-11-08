@@ -1680,6 +1680,9 @@ bool Heap::CollectGarbage(AllocationSpace space,
     CHECK(always_allocate());
     FatalProcessOutOfMemory("GC during deserialization");
   }
+
+  return false;
+#if 0
   const char* collector_reason = nullptr;
   GarbageCollector collector = SelectGarbageCollector(space, &collector_reason);
   is_current_gc_forced_ = gc_callback_flags & v8::kGCCallbackFlagForced ||
@@ -1885,6 +1888,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   }
 
   return freed_global_handles > 0;
+#endif
 }
 
 int Heap::NotifyContextDisposed(bool dependant_context) {

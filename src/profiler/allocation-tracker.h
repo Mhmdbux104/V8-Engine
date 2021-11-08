@@ -135,7 +135,7 @@ class AllocationTracker {
    private:
     static void HandleWeakScript(const v8::WeakCallbackInfo<void>& data);
 
-    Handle<Script> script_;
+    IndirectHandle<Script> script_;
     int start_position_;
     FunctionInfo* info_;
   };

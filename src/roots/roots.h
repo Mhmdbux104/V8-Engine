@@ -427,6 +427,9 @@ class RootsTable {
   inline bool IsRootHandleLocation(Address* handle_location,
                                    RootIndex* index) const;
 
+  inline bool IsRootHandleLocation(Address handle_location,
+                                   RootIndex* index) const;
+
   template <typename T>
   bool IsRootHandle(Handle<T> handle, RootIndex* index) const;
 

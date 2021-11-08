@@ -13,11 +13,11 @@ namespace v8 {
 namespace internal {
 
 template <typename T>
-Handle<T> GlobalHandles::Create(T value) {
+IndirectHandle<T> GlobalHandles::Create(T value) {
   static_assert(std::is_base_of<Object, T>::value, "static type violation");
   // The compiler should only pick this method if T is not Object.
   static_assert(!std::is_same<Object, T>::value, "compiler error");
-  return Handle<T>::cast(Create(Object(value)));
+  return IndirectHandle<T>::cast(Create(Object(value)));
 }
 
 template <typename T>

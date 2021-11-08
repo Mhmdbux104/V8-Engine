@@ -181,7 +181,13 @@ class PersistentValueMapBase {
    * Get value stored in map.
    */
   Local<V> Get(const K& key) {
-    return Local<V>::New(isolate_, FromVal(Traits::Get(&impl_, key)));
+    auto p = FromVal(Traits::Get(&impl_, key));
+    if (p == nullptr) {
+      return Local<V>();
+    }
+    return Local<V>::New(
+        isolate_,
+        reinterpret_cast<V*>(*reinterpret_cast<internal::Address**>(p)));
   }
 
   /**
@@ -236,7 +242,9 @@ class PersistentValueMapBase {
         : value_(other.value_) { }
 
     Local<V> NewLocal(Isolate* isolate) const {
-      return Local<V>::New(isolate, FromVal(value_));
+      V* val = reinterpret_cast<V*>(
+          *reinterpret_cast<internal::Address*>(FromVal(value_)));
+      return Local<V>::New(isolate, val);
     }
     bool IsEmpty() const {
       return value_ == kPersistentContainerNotFound;
@@ -615,7 +623,8 @@ class PersistentValueVector {
    * Retrieve the i-th value in the vector.
    */
   Local<V> Get(size_t index) const {
-    return Local<V>::New(isolate_, FromVal(Traits::Get(&impl_, index)));
+    return Local<V>::New(
+        isolate_, *reinterpret_cast<V**>(FromVal(Traits::Get(&impl_, index))));
   }
 
   /**

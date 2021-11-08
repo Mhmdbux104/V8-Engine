@@ -318,13 +318,16 @@ bool Builtins::IsBuiltin(const Code code) {
 
 bool Builtins::IsBuiltinHandle(Handle<HeapObject> maybe_code,
                                Builtin* builtin) const {
-  Address* handle_location = maybe_code.location();
+  Address handle_location = maybe_code.address();
   Address* builtins_table = isolate_->builtin_table();
-  if (handle_location < builtins_table) return false;
   Address* builtins_table_end = &builtins_table[Builtins::kBuiltinCount];
-  if (handle_location >= builtins_table_end) return false;
-  *builtin = FromInt(static_cast<int>(handle_location - builtins_table));
-  return true;
+  for (Address* p = builtins_table; p <= builtins_table_end; ++p) {
+    if (*p == handle_location) {
+      *builtin = FromInt(static_cast<int>(p - builtins_table));
+      return true;
+    }
+  }
+  return false;
 }
 
 bool Builtins::IsBuiltinCodeDataContainerHandle(Handle<HeapObject> maybe_code,
@@ -427,7 +430,7 @@ class OffHeapTrampolineGenerator {
     return desc;
   }
 
-  Handle<HeapObject> CodeObject() { return masm_.CodeObject(); }
+  Handle<HeapObject> CodeObject() { return masm_.CodeObject().ToHandle(); }
 
  private:
   Isolate* isolate_;

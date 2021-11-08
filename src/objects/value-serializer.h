@@ -310,8 +310,8 @@ class ValueDeserializer {
   uint32_t next_id_ = 0;
 
   // Always global handles.
-  Handle<FixedArray> id_map_;
-  MaybeHandle<SimpleNumberDictionary> array_buffer_transfer_map_;
+  IndirectHandle<FixedArray> id_map_;
+  MaybeIndirectHandle<SimpleNumberDictionary> array_buffer_transfer_map_;
 };
 
 }  // namespace internal

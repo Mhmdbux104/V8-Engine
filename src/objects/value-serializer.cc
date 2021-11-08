@@ -1137,7 +1137,7 @@ ValueDeserializer::ValueDeserializer(Isolate* isolate, const uint8_t* data,
 ValueDeserializer::~ValueDeserializer() {
   GlobalHandles::Destroy(id_map_.location());
 
-  Handle<Object> transfer_map_handle;
+  IndirectHandle<Object> transfer_map_handle;
   if (array_buffer_transfer_map_.ToHandle(&transfer_map_handle)) {
     GlobalHandles::Destroy(transfer_map_handle.location());
   }
@@ -1268,11 +1268,11 @@ void ValueDeserializer::TransferArrayBuffer(
     array_buffer_transfer_map_ = isolate_->global_handles()->Create(
         *SimpleNumberDictionary::New(isolate_, 0));
   }
-  Handle<SimpleNumberDictionary> dictionary =
+  IndirectHandle<SimpleNumberDictionary> dictionary =
       array_buffer_transfer_map_.ToHandleChecked();
   Handle<SimpleNumberDictionary> new_dictionary = SimpleNumberDictionary::Set(
-      isolate_, dictionary, transfer_id, array_buffer);
-  if (!new_dictionary.is_identical_to(dictionary)) {
+      isolate_, dictionary.ToHandle(), transfer_id, array_buffer);
+  if (!new_dictionary.is_identical_to(dictionary.ToHandle())) {
     GlobalHandles::Destroy(dictionary.location());
     array_buffer_transfer_map_ =
         isolate_->global_handles()->Create(*new_dictionary);
@@ -1838,7 +1838,7 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
 MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadTransferredJSArrayBuffer() {
   uint32_t id = next_id_++;
   uint32_t transfer_id;
-  Handle<SimpleNumberDictionary> transfer_map;
+  IndirectHandle<SimpleNumberDictionary> transfer_map;
   if (!ReadVarint<uint32_t>().To(&transfer_id) ||
       !array_buffer_transfer_map_.ToHandle(&transfer_map)) {
     return MaybeHandle<JSArrayBuffer>();
@@ -2225,10 +2225,10 @@ void ValueDeserializer::AddObjectWithID(uint32_t id,
                                         Handle<JSReceiver> object) {
   DCHECK(!HasObjectWithID(id));
   Handle<FixedArray> new_array =
-      FixedArray::SetAndGrow(isolate_, id_map_, id, object);
+      FixedArray::SetAndGrow(isolate_, id_map_.ToHandle(), id, object);
 
   // If the dictionary was reallocated, update the global handle.
-  if (!new_array.is_identical_to(id_map_)) {
+  if (!new_array.is_identical_to(id_map_.ToHandle())) {
     GlobalHandles::Destroy(id_map_.location());
     id_map_ = isolate_->global_handles()->Create(*new_array);
   }

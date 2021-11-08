@@ -121,6 +121,9 @@ class IdentityMap : public IdentityMapBase {
   IdentityMapFindResult<V> FindOrInsert(Handle<Object> key) {
     return FindOrInsert(*key);
   }
+  IdentityMapFindResult<V> FindOrInsert(IndirectHandle<Object> key) {
+    return FindOrInsert(*key);
+  }
   IdentityMapFindResult<V> FindOrInsert(Object key) {
     auto raw = FindOrInsertEntry(key.ptr());
     return {reinterpret_cast<V*>(raw.entry), raw.already_exists};
@@ -131,6 +134,7 @@ class IdentityMap : public IdentityMapBase {
   //    found => a pointer to the storage location for the value
   //    not found => {nullptr}
   V* Find(Handle<Object> key) const { return Find(*key); }
+  V* Find(IndirectHandle<Object> key) const { return Find(*key); }
   V* Find(Object key) const {
     return reinterpret_cast<V*>(FindEntry(key.ptr()));
   }
@@ -138,11 +142,15 @@ class IdentityMap : public IdentityMapBase {
   // Insert the value for the given key. The key must not have previously
   // existed.
   void Insert(Handle<Object> key, V v) { Insert(*key, v); }
+  void Insert(IndirectHandle<Object> key, V v) { Insert(*key, v); }
   void Insert(Object key, V v) {
     *reinterpret_cast<V*>(InsertEntry(key.ptr())) = v;
   }
-
   bool Delete(Handle<Object> key, V* deleted_value) {
+    return Delete(*key, deleted_value);
+  }
+
+  bool Delete(IndirectHandle<Object> key, V* deleted_value) {
     return Delete(*key, deleted_value);
   }
   bool Delete(Object key, V* deleted_value) {
