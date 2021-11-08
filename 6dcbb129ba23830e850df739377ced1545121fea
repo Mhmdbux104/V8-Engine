@@ -16,6 +16,132 @@
       "message": "PTAL, thanks",
       "revId": "6dcbb129ba23830e850df739377ced1545121fea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3717881_e16f6ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T07:58:28Z",
+      "side": 1,
+      "message": "Some comments about the tests, I\u0027ll need to first convince myself that it tests the relevant stuff before I can comment on the code :) ",
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3800c732_e9080fca",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T07:58:28Z",
+      "side": 1,
+      "message": "IMO this test is more complex than it needs to be (or I am missing something).\n\n1) It\u0027s hard to follow what it does since both reset() and get #foo() change what \"bar\" is. Is that complexity necessary?\n\n2) It\u0027s hard to follow which things operate on \"foo\" and which operate on \"bar\", in addition sometimes they are the same object and sometimes not.\n\nHow about a simpler logger \n\nlet log \u003d \"\";\n\nclass Foo {\n  get #foo() {\n    log +\u003d \"getter \";\n  }\n  set #foo() {\n    log +\u003d \"setter \";\n  }\n  ...\n  \n  compound() {\n    this.#foo +\u003d \u00272\u0027;\n  }\n}\n\n(new Foo()).compound();\nassertEquals(\"getter setter \", log);\n\n-\u003e Would writing the tests in this style achieve what you\u0027re trying to test here?",
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f71dd79_1447266a",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T07:58:28Z",
+      "side": 1,
+      "message": "Could this be named more illustratively? \"savedFoo\"? \"savedObject\"?",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d373a79_a6bc9a69",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T07:58:28Z",
+      "side": 1,
+      "message": "I\u0027m confused... now that this resets \"bar\", how do you make sure this is not called too many times?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c9d6cb1_3c431c71",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T07:58:28Z",
+      "side": 1,
+      "message": "It would make sense to use the constants here too (RESET etc).",
+      "range": {
+        "startLine": 137,
+        "startChar": 19,
+        "endLine": 137,
+        "endChar": 22
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908b8bf7_41faae38",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T07:58:28Z",
+      "side": 1,
+      "message": "Could these be static? That\u0027d make the test easier to read, since it\u0027s easier to see these don\u0027t do anything with the receiver.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
