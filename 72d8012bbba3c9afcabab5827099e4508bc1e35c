@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a337b09e_ec57d8d3",
+        "filename": "src/heap/collection-barrier.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-08T09:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83570827_8fb63fa6",
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e092c679_0c4eca0d",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-11-05T16:32:04Z",
       "side": 1,
       "message": "TryRequestGC()?",
+      "range": {
+        "startLine": 33,
+        "startChar": 7,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f651074_6a518624",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-08T09:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e092c679_0c4eca0d",
       "range": {
         "startLine": 33,
         "startChar": 7,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0052e13b_7d70b834",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-08T09:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc6fd97_aa50ce36",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 262,
+        "endChar": 32
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d352f76_6b1f4e9c",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-11-05T16:32:04Z",
       "side": 1,
       "message": "Is `SharedGCSafePoint` a beter name here?",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0718c3b_8d5bd52b",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-08T09:32:43Z",
+      "side": 1,
+      "message": "Hmm, not sure. This is still just a local/client safepoint, so I fear we might confuse `SharedGCSafePoint` with a global safepoint. Wdyt?",
+      "parentUuid": "5d352f76_6b1f4e9c",
       "range": {
         "startLine": 151,
         "startChar": 19,
