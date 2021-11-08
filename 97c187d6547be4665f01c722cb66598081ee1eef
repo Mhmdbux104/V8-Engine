@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737e6d40_7e06e98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-08T13:53:45Z",
+      "side": 1,
+      "message": "lgtm % Jakob\u0027s comments\n\nThanks for pushing this through and allowing for some time to double-check the semantics here.",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "808f9a37_60302cac",
