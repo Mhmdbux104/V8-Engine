@@ -381,10 +381,10 @@ TF_BUILTIN(AsyncGeneratorAwaitCaught, AsyncGeneratorBuiltinsAssembler) {
 }
 
 TF_BUILTIN(AsyncGeneratorResumeNext, AsyncGeneratorBuiltinsAssembler) {
-  using Descriptor = AsyncGeneratorResumeNextDescriptor;
+  using ResumeNextDescriptor = AsyncGeneratorResumeNextDescriptor;
   const auto generator =
-      Parameter<JSAsyncGeneratorObject>(Descriptor::kGenerator);
-  const auto context = Parameter<Context>(Descriptor::kContext);
+      Parameter<JSAsyncGeneratorObject>(ResumeNextDescriptor::kGenerator);
+  const auto context = Parameter<Context>(ResumeNextDescriptor::kContext);
 
   // The penultimate step of proposal-async-iteration/#sec-asyncgeneratorresolve
   // and proposal-async-iteration/#sec-asyncgeneratorreject both recursively
@@ -542,11 +542,11 @@ TF_BUILTIN(AsyncGeneratorResolve, AsyncGeneratorBuiltinsAssembler) {
 }
 
 TF_BUILTIN(AsyncGeneratorReject, AsyncGeneratorBuiltinsAssembler) {
-  using Descriptor = AsyncGeneratorRejectDescriptor;
+  using RejectDescriptor = AsyncGeneratorRejectDescriptor;
   const auto generator =
-      Parameter<JSAsyncGeneratorObject>(Descriptor::kGenerator);
-  const auto value = Parameter<Object>(Descriptor::kValue);
-  const auto context = Parameter<Context>(Descriptor::kContext);
+      Parameter<JSAsyncGeneratorObject>(RejectDescriptor::kGenerator);
+  const auto value = Parameter<Object>(RejectDescriptor::kValue);
+  const auto context = Parameter<Context>(RejectDescriptor::kContext);
 
   TNode<AsyncGeneratorRequest> next =
       TakeFirstAsyncGeneratorRequestFromQueue(generator);
