@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808f9a37_60302cac",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-08T11:31:11Z",
+      "side": 1,
+      "message": "Please create a dedicated Factory::NewDeoptimizationLiteralArray method.",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19157d44_b9e1b6aa",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-08T11:31:11Z",
+      "side": 1,
+      "message": "q: to effectively disable this change, we\u0027d only have to remove this branch, right?",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5949cf2_8ca7a9b2",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-08T11:31:11Z",
+      "side": 1,
+      "message": "Perhaps add a matching comment there.",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
