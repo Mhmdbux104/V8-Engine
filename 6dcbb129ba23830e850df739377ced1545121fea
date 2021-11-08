@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44aaf058_e5aea38d",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T08:17:12Z",
+      "side": 1,
+      "message": "How about this:\n\nlet lhsEvaluationCount \u003d 0;\n\nlet lhsObject \u003d {\n    get property() {\n        ++lhsEvaluationCount;\n        return new Foo();\n    }\n};\n\nclass Foo {\n  get #foo() {\n    return 0;\n  }\n\n  set #foo(x) {\n  }\n\n  static compound() {\n     lhsObject.property.#foo +\u003d 1;\n  }\n\n  // TODO: other compound operations maybe?\n}\n\nlhsEvaluationCount \u003d 0;\nFoo.compound();\nassertEquals(1, lhsEvaluationCount);",
+      "parentUuid": "f0b02703_3e8d06d4",
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f71dd79_1447266a",
         "filename": "test/mjsunit/harmony/private-accessors.js",
         "patchSetId": 7
