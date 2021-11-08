@@ -192,6 +192,30 @@
       },
       "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c8ab9a_472f3960",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-08T09:35:03Z",
+      "side": 1,
+      "message": "No need to fix for this CL.\n\nIsn\u0027t the idea of a SafepointScopeWithoutLocalGC that we can only do shared GCs?",
+      "parentUuid": "e0718c3b_8d5bd52b",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
