@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2065bda1_e3a3b6ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-08T12:59:30Z",
+      "side": 1,
+      "message": "nit: released",
+      "range": {
+        "startLine": 15,
+        "startChar": 53,
+        "endLine": 15,
+        "endChar": 60
+      },
+      "revId": "d0177fc64bfc64dd4323c728b127987081fc1443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d006a547_293cc4b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-08T12:59:30Z",
+      "side": 1,
+      "message": "again",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 35
+      },
+      "revId": "d0177fc64bfc64dd4323c728b127987081fc1443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0e949457_4ef25164",
@@ -14,6 +60,46 @@
       "writtenOn": "2021-11-08T09:02:00Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d0177fc64bfc64dd4323c728b127987081fc1443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07da5291_cee13874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-08T12:59:30Z",
+      "side": 1,
+      "message": "LGTM with nits and a question.",
+      "revId": "d0177fc64bfc64dd4323c728b127987081fc1443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7036c8f_c981b301",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-08T12:59:30Z",
+      "side": 1,
+      "message": "Do we really want these to get freed after the first round of compilations? Wouldn\u0027t that make us miss things in reported compile times in telemetry tests (or even UKM)?",
+      "range": {
+        "startLine": 1655,
+        "startChar": 6,
+        "endLine": 1655,
+        "endChar": 29
+      },
       "revId": "d0177fc64bfc64dd4323c728b127987081fc1443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
