@@ -826,7 +826,6 @@ CodePageCollectionMemoryModificationScope::
     : heap_(heap) {
   if (heap_->write_protect_code_memory() &&
       !heap_->code_space_memory_modification_scope_depth()) {
-    heap_->EnableUnprotectedMemoryChunksRegistry();
     heap_->IncrementCodePageCollectionMemoryModificationScopeDepth();
   }
 }
