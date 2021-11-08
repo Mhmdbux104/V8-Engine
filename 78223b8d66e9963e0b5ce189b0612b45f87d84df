@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4453e249_f671799e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-08T09:11:45Z",
+      "side": 1,
+      "message": "Please add the line:\nNo-Try: true\n\nThis does not need to run CQ.",
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77926dbe_a660ea61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-08T09:11:45Z",
+      "side": 1,
+      "message": "Thanks Thad! LGTM % minor nits...",
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a148c1_825c4ba7",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 2195,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-08T09:11:45Z",
+      "side": 1,
+      "message": "Interesting... is that another bazel issue? 😊",
+      "range": {
+        "startLine": 2195,
+        "startChar": 12,
+        "endLine": 2195,
+        "endChar": 94
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf972218_03799aad",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-08T09:11:45Z",
+      "side": 1,
+      "message": "Add a comment here and below, explaining the windows issue.\nLike in bazel/defs.bzl",
+      "range": {
+        "startLine": 3306,
+        "startChar": 0,
+        "endLine": 3306,
+        "endChar": 37
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bad9fd81_a296ef90",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-08T09:11:45Z",
+      "side": 1,
+      "message": "Why not @config?",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 30
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7adde227_9390c9d7",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-08T09:11:45Z",
+      "side": 1,
+      "message": "Can you please add a comment \"TODO(victorgomes): Remove alias once bug is fixed\" ?\nIt makes it easier to grep for TODOs later on...",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 58
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
