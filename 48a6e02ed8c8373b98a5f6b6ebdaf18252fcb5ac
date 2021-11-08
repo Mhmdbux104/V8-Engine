@@ -16,6 +16,24 @@
       "message": "I think it would be nicer to support logic customization by adding on_split/on_merge callbacks to the RegionAllocator",
       "revId": "48a6e02ed8c8373b98a5f6b6ebdaf18252fcb5ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de65643f_0f90eab9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-08T13:05:51Z",
+      "side": 1,
+      "message": "Sure, PTAL!",
+      "parentUuid": "9ef95d25_b102886e",
+      "revId": "48a6e02ed8c8373b98a5f6b6ebdaf18252fcb5ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
