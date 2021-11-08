@@ -33,6 +33,46 @@
       "message": "jgruber: PTAL at src/execution and src/init",
       "revId": "37ed6d9e205746f0109653fafed67e239f78fddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade83e3b_1060d3a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-08T12:23:22Z",
+      "side": 1,
+      "message": "rubberstamp lgtm",
+      "revId": "37ed6d9e205746f0109653fafed67e239f78fddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf34ceac_4ca813c2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 3201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-08T12:23:22Z",
+      "side": 1,
+      "message": "might have to",
+      "range": {
+        "startLine": 3201,
+        "startChar": 26,
+        "endLine": 3201,
+        "endChar": 33
+      },
+      "revId": "37ed6d9e205746f0109653fafed67e239f78fddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
