@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0b02703_3e8d06d4",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-08T08:09:13Z",
+      "side": 1,
+      "message": "Ok now I read the bug report in more detail, the problem is\n\n\"When V8 is evaluating \"bar.#foo *\u003d 3\" it seems to load \"bar\" again after \"bar.#foo\" is evaluated.\"\n\nSo we need to somehow track how many times \"bar\" is evaluated, but I still think that can be achieved in a simpler \u0026 more direct way.",
+      "parentUuid": "3800c732_e9080fca",
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f71dd79_1447266a",
         "filename": "test/mjsunit/harmony/private-accessors.js",
         "patchSetId": 7
