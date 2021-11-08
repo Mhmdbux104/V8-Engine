@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5fe0328_55b3a1da",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-08T15:33:26Z",
+      "side": 1,
+      "message": "Good idea, thanks.",
+      "parentUuid": "808f9a37_60302cac",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19157d44_b9e1b6aa",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aefb3be_4572f10c",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-08T15:33:26Z",
+      "side": 1,
+      "message": "Yes, that would cause all of the deopt literals to be treated strongly again.",
+      "parentUuid": "19157d44_b9e1b6aa",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5949cf2_8ca7a9b2",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-11-08T11:31:11Z",
       "side": 1,
       "message": "Perhaps add a matching comment there.",
+      "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcc4b06_8bd6f1ea",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-08T15:33:26Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "f5949cf2_8ca7a9b2",
       "revId": "97c187d6547be4665f01c722cb66598081ee1eef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
