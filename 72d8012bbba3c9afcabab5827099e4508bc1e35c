@@ -216,6 +216,30 @@
       },
       "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657a139c_f8c6c2fd",
+        "filename": "src/heap/safepoint.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-08T09:48:09Z",
+      "side": 1,
+      "message": "I think of this as SafepointScope (a local/client safepoint). But with the difference that we might not be able to lock that mutex because a shared GC was requested, so we need to invoke Park() and in general that Park() operation might not only allow the shared GC but also might run a local GC at the same time. So we use that separate type with the WithoutLocalGC postfix to signal that this Park() operation shall only allow shared GCs. Otherwise this is just like SafepointScope.",
+      "parentUuid": "e7c8ab9a_472f3960",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 47
+      },
+      "revId": "72d8012bbba3c9afcabab5827099e4508bc1e35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
