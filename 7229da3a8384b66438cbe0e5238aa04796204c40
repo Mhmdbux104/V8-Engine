@@ -22,6 +22,30 @@
       },
       "revId": "7229da3a8384b66438cbe0e5238aa04796204c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd429c3f_8ea161e6",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-09T17:20:31Z",
+      "side": 1,
+      "message": "Good suggestion, seems to work! (though I don\u0027t see where TF_BUILTIN defines AsyncGeneratorResumeNextDescriptor)",
+      "parentUuid": "a537acd0_cf6653eb",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 384,
+        "endChar": 66
+      },
+      "revId": "7229da3a8384b66438cbe0e5238aa04796204c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
