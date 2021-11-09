@@ -431,6 +431,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e45d983_50152bf5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 10261,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-09T12:11:57Z",
+      "side": 1,
+      "message": "I meant storing i::Handle\u003ci::NativeContext\u003e directly, so you don\u0027t have to do any additional computing when creating the sample.",
+      "parentUuid": "055befe3_15b8673a",
+      "range": {
+        "startLine": 10261,
+        "startChar": 0,
+        "endLine": 10261,
+        "endChar": 27
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ff0f536_29a24f4a",
         "filename": "src/execution/isolate.h",
         "patchSetId": 9
