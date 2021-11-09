@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d8bb84_980a2c3c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T12:23:33Z",
+      "side": 1,
+      "message": "Yeah, I was merely adopting the \"never_compact\" style.\n\nAs discussed offline: Let\u0027s change that in a follow up so that all these flags are named consistently.",
+      "parentUuid": "1fdae705_42f4c8e5",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ca2e9de_6654aafa",
@@ -99,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7228f5f1_664793d3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T12:23:33Z",
+      "side": 1,
+      "message": "As discussed offline: I want to experiment with regular C++ runtime stacks as well already, so c_entry_fp is not enough. I am not super excited with the current approach but let\u0027s use it for getting an estimate.\n\nFor the real system we only need to avoid compaction in certain scenarios with stack.",
+      "parentUuid": "6312e41f_9d3e4cd7",
+      "range": {
+        "startLine": 500,
+        "startChar": 11,
+        "endLine": 500,
+        "endChar": 27
+      },
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "422012fd_3974083c",
@@ -112,6 +154,24 @@
       "writtenOn": "2021-11-09T11:14:51Z",
       "side": 1,
       "message": "Shouldn\u0027t this be \u0026\u0026 here? Otherwise an empty stack would override FLAG_compact_code_space AFAICT.",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fef768_6cb40431",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T12:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "422012fd_3974083c",
       "revId": "74435158a8425785ac27f501f4a35663197d0382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6055f83d_489959d1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3564,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T12:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b1d50a9_99a48eae",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e607320_3c6c5254",
@@ -150,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35ca69e_9f01b7a7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T12:23:33Z",
+      "side": 1,
+      "message": "Factored out in a free standing function.",
+      "parentUuid": "9e607320_3c6c5254",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c38e83_bf6fbcd5",
@@ -163,6 +259,24 @@
       "writtenOn": "2021-11-09T11:14:51Z",
       "side": 1,
       "message": "Should we remove these comments?",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed56990_5d29abc1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T12:23:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74c38e83_bf6fbcd5",
       "revId": "74435158a8425785ac27f501f4a35663197d0382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
