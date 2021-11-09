@@ -62,9 +62,9 @@ class V8_EXPORT_PRIVATE CsaLoadElimination final
   };
 
   // Design doc: https://bit.ly/36MfD6Y
-  class AbstractState final : public ZoneObject {
+  class HalfState final : public ZoneObject {
    public:
-    explicit AbstractState(Zone* zone)
+    explicit HalfState(Zone* zone)
         : zone_(zone),
           fresh_entries_(zone, InnerMap(zone)),
           constant_entries_(zone, InnerMap(zone)),
@@ -73,7 +73,7 @@ class V8_EXPORT_PRIVATE CsaLoadElimination final
           constant_unknown_entries_(zone, InnerMap(zone)),
           arbitrary_unknown_entries_(zone, InnerMap(zone)) {}
 
-    bool Equals(AbstractState const* that) const {
+    bool Equals(HalfState const* that) const {
       return fresh_entries_ == that->fresh_entries_ &&
              constant_entries_ == that->constant_entries_ &&
              arbitrary_entries_ == that->arbitrary_entries_ &&
@@ -81,12 +81,12 @@ class V8_EXPORT_PRIVATE CsaLoadElimination final
              constant_unknown_entries_ == that->constant_unknown_entries_ &&
              arbitrary_unknown_entries_ == that->arbitrary_unknown_entries_;
     }
-    void IntersectWith(AbstractState const* that);
+    void IntersectWith(HalfState const* that);
 
-    AbstractState const* KillField(Node* object, Node* offset,
-                                   MachineRepresentation repr) const;
-    AbstractState const* AddField(Node* object, Node* offset, Node* value,
-                                  MachineRepresentation repr) const;
+    HalfState const* KillField(Node* object, Node* offset,
+                               MachineRepresentation repr) const;
+    HalfState const* AddField(Node* object, Node* offset, Node* value,
+                              MachineRepresentation repr) const;
     FieldInfo Lookup(Node* object, Node* offset) const;
 
     void Print() const;
@@ -131,6 +131,28 @@ class V8_EXPORT_PRIVATE CsaLoadElimination final
     static void Print(const UnknownOffsetInfos& infos);
   };
 
+  // An {AbstractState} consists of two {HalfState}s, representing the mutable
+  // and immutable sets of known fields, respectively. These sets correspond to
+  // LoadFromObject/StoreToObject and LoadImmutableFromObject/
+  // InitializeImmutableInObject respectively, and should be maintained mutually
+  // exclusive.
+  struct AbstractState : public ZoneObject {
+    explicit AbstractState(Zone* zone)
+        : mutable_state(zone), immutable_state(zone) {}
+    explicit AbstractState(HalfState mutable_state, HalfState immutable_state)
+        : mutable_state(mutable_state), immutable_state(immutable_state) {}
+    HalfState mutable_state;
+    HalfState immutable_state;
+    bool Equals(AbstractState const* that) const {
+      return this->immutable_state.Equals(&that->immutable_state) &&
+             this->mutable_state.Equals(&that->mutable_state);
+    }
+    void IntersectWith(AbstractState const* that) {
+      mutable_state.IntersectWith(&that->mutable_state);
+      immutable_state.IntersectWith(&that->immutable_state);
+    }
+  };
+
   Reduction ReduceLoadFromObject(Node* node, ObjectAccess const& access);
   Reduction ReduceStoreToObject(Node* node, ObjectAccess const& access);
   Reduction ReduceEffectPhi(Node* node);
@@ -155,6 +177,7 @@ class V8_EXPORT_PRIVATE CsaLoadElimination final
   AbstractState const* empty_state() const { return &empty_state_; }
 
   AbstractState const empty_state_;
+
   NodeAuxData<AbstractState const*> node_states_;
   JSGraph* const jsgraph_;
   Zone* zone_;

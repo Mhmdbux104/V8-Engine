@@ -28,7 +28,8 @@ Reduction WasmEscapeAnalysis::ReduceAllocateRaw(Node* node) {
   for (Edge edge : node->use_edges()) {
     if (NodeProperties::IsValueEdge(edge)) {
       if (edge.index() != 0 ||
-          edge.from()->opcode() != IrOpcode::kStoreToObject) {
+          (edge.from()->opcode() != IrOpcode::kStoreToObject &&
+           edge.from()->opcode() != IrOpcode::kInitializeImmutableInObject)) {
         return NoChange();
       }
     }
@@ -40,7 +41,8 @@ Reduction WasmEscapeAnalysis::ReduceAllocateRaw(Node* node) {
     if (NodeProperties::IsValueEdge(edge)) {
       Node* use = edge.from();
       DCHECK_EQ(edge.index(), 0);
-      DCHECK_EQ(use->opcode(), IrOpcode::kStoreToObject);
+      DCHECK(use->opcode() == IrOpcode::kStoreToObject ||
+             use->opcode() == IrOpcode::kInitializeImmutableInObject);
       ReplaceWithValue(use, mcgraph_->Dead(),
                        NodeProperties::GetEffectInput(use), mcgraph_->Dead());
     }
