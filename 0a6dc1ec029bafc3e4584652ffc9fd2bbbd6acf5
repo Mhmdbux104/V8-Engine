@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3ec546_d0819561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T16:46:01Z",
+      "side": 1,
+      "message": "Thanks, LGTM with comments",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8311bd36_a9d1ee65",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T16:46:01Z",
+      "side": 1,
+      "message": "It seems compacting_ here should always be false, can we DCHECK this and return false here? Should we add a comment as well?",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd3fd10_2e5a6ec4",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T16:46:01Z",
+      "side": 1,
+      "message": "This condition should always be true I think (I just ran all tests with CHECK(false) in the else-branch).",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
