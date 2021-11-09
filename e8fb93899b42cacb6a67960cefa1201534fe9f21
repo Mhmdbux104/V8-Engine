@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1c7e6e_8398524b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-09T13:41:32Z",
+      "side": 1,
+      "message": "nit: removed",
+      "range": {
+        "startLine": 17,
+        "startChar": 46,
+        "endLine": 17,
+        "endChar": 52
+      },
+      "revId": "e8fb93899b42cacb6a67960cefa1201534fe9f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a74ece0_f5ce0504",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-11-09T13:08:15Z",
       "side": 1,
       "message": "mslekova@ ptal src/codegen",
+      "revId": "e8fb93899b42cacb6a67960cefa1201534fe9f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab447e56_1e03dc47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-09T13:41:32Z",
+      "side": 1,
+      "message": "LGTM for src/codegen, thanks!",
       "revId": "e8fb93899b42cacb6a67960cefa1201534fe9f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
