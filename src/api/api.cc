@@ -171,8 +171,7 @@ static ScriptOrigin GetScriptOriginForScript(i::Isolate* isolate,
                                              i::Handle<i::Script> script) {
   i::Handle<i::Object> scriptName(script->GetNameOrSourceURL(), isolate);
   i::Handle<i::Object> source_map_url(script->source_mapping_url(), isolate);
-  i::Handle<i::FixedArray> host_defined_options(script->host_defined_options(),
-                                                isolate);
+  i::Handle<i::Object> host_defined_options;
   ScriptOriginOptions options(script->origin_options());
   bool is_wasm = false;
 #if V8_ENABLE_WEBASSEMBLY
@@ -183,7 +182,7 @@ static ScriptOrigin GetScriptOriginForScript(i::Isolate* isolate,
       script->line_offset(), script->column_offset(),
       options.IsSharedCrossOrigin(), script->id(),
       Utils::ToLocal(source_map_url), options.IsOpaque(), is_wasm,
-      options.IsModule(), Utils::PrimitiveArrayToLocal(host_defined_options));
+      options.IsModule(), Utils::ToLocal(host_defined_options));
   return origin;
 }
 
@@ -192,7 +191,7 @@ ScriptOrigin::ScriptOrigin(
     Local<Integer> column_offset, Local<Boolean> is_shared_cross_origin,
     Local<Integer> script_id, Local<Value> source_map_url,
     Local<Boolean> is_opaque, Local<Boolean> is_wasm, Local<Boolean> is_module,
-    Local<PrimitiveArray> host_defined_options)
+    Local<Data> host_defined_options)
     : ScriptOrigin(
           Isolate::GetCurrent(), resource_name,
           line_offset.IsEmpty() ? 0 : static_cast<int>(line_offset->Value()),
@@ -208,7 +207,7 @@ ScriptOrigin::ScriptOrigin(Local<Value> resource_name, int line_offset,
                            int column_offset, bool is_shared_cross_origin,
                            int script_id, Local<Value> source_map_url,
                            bool is_opaque, bool is_wasm, bool is_module,
-                           Local<PrimitiveArray> host_defined_options)
+                           Local<Data> host_defined_options)
     : isolate_(Isolate::GetCurrent()),
       resource_name_(resource_name),
       resource_line_offset_(line_offset),
@@ -228,6 +227,13 @@ Local<Integer> ScriptOrigin::ResourceColumnOffset() const {
 
 Local<Integer> ScriptOrigin::ScriptID() const {
   return v8::Integer::New(isolate_, script_id_);
+}
+
+Local<PrimitiveArray> ScriptOrigin::HostDefinedOptions() const {
+  // TODO(cbruni, chromium:1244145): remove once migrated to the context.
+  i::Handle<i::FixedArray> options =
+      Utils::OpenHandle(*host_defined_options_.As<FixedArray>());
+  return Utils::PrimitiveArrayToLocal(options);
 }
 
 // --- E x c e p t i o n   B e h a v i o r ---
@@ -2105,10 +2111,10 @@ MaybeLocal<Value> Script::Run(Local<Context> context,
   }
 
   i::Handle<i::Object> receiver = isolate->global_proxy();
-  // TODO(cbruni, chromium:1244145): Remove once migrated to the context.
-  i::Handle<i::FixedArray> options(
-      i::Script::cast(fun->shared().script()).host_defined_options(), isolate);
   Local<Value> result;
+  i::Handle<i::Object> options = host_defined_options.IsEmpty()
+                                     ? isolate->factory()->empty_fixed_array()
+                                     : Utils::OpenHandle(*host_defined_options);
   has_pending_exception = !ToLocal<Value>(
       i::Execution::CallScript(isolate, fun, receiver, options), &result);
 
@@ -2134,11 +2140,15 @@ Local<Value> ScriptOrModule::GetResourceName() {
 }
 
 Local<PrimitiveArray> ScriptOrModule::GetHostDefinedOptions() {
+  return HostDefinedOptions().As<PrimitiveArray>();
+}
+
+Local<Data> ScriptOrModule::HostDefinedOptions() {
   i::Handle<i::ScriptOrModule> obj = Utils::OpenHandle(this);
   i::Isolate* isolate = i::GetIsolateFromWritableObject(*obj);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  i::Handle<i::FixedArray> val(obj->host_defined_options(), isolate);
-  return ToApiHandle<PrimitiveArray>(val);
+  i::Handle<i::Object> val(obj->host_defined_options(), isolate);
+  return ToApiHandle<Data>(val);
 }
 
 Local<UnboundScript> Script::GetUnboundScript() {
@@ -2197,6 +2207,12 @@ Local<Primitive> PrimitiveArray::Get(Isolate* v8_isolate, int index) {
                   "array length");
   i::Handle<i::Object> i_item(array->get(index), isolate);
   return ToApiHandle<Primitive>(i_item);
+}
+
+void v8::PrimitiveArray::CheckCast(v8::Data* that) {
+  i::Handle<i::Object> obj = Utils::OpenHandle(that);
+  Utils::ApiCheck(obj->IsFixedArray(), "v8::PrimitiveArray::Cast",
+                  "Value is not a PrimitiveArray");
 }
 
 int FixedArray::Length() const {
@@ -2478,21 +2494,14 @@ Maybe<bool> Module::SetSyntheticModuleExport(Isolate* isolate,
 
 namespace {
 
-i::ScriptDetails GetScriptDetails(i::Isolate* isolate,
-                                  Local<Value> resource_name,
-                                  int resource_line_offset,
-                                  int resource_column_offset,
-                                  Local<Value> source_map_url,
-                                  Local<PrimitiveArray> host_defined_options,
-                                  ScriptOriginOptions origin_options) {
+i::ScriptDetails GetScriptDetails(
+    i::Isolate* isolate, Local<Value> resource_name, int resource_line_offset,
+    int resource_column_offset, Local<Value> source_map_url,
+    Local<Data> host_defined_options, ScriptOriginOptions origin_options) {
   i::ScriptDetails script_details(Utils::OpenHandle(*(resource_name), true),
                                   origin_options);
   script_details.line_offset = resource_line_offset;
   script_details.column_offset = resource_column_offset;
-  script_details.host_defined_options =
-      host_defined_options.IsEmpty()
-          ? isolate->factory()->empty_fixed_array()
-          : Utils::OpenHandle(*(host_defined_options));
   if (!source_map_url.IsEmpty()) {
     script_details.source_map_url = Utils::OpenHandle(*(source_map_url));
   }
@@ -2596,7 +2605,12 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (!maybe.ToLocal(&unbound)) return MaybeLocal<Module>();
   i::Handle<i::SharedFunctionInfo> shared = Utils::OpenHandle(*unbound);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  return ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(shared));
+  i::Handle<i::Object> host_defined_options =
+      source->host_defined_options.IsEmpty()
+          ? i_isolate->factory()->empty_fixed_array()
+          : Utils::OpenHandle(*source->host_defined_options);
+  return ToApiHandle<Module>(
+      i_isolate->factory()->NewSourceTextModule(shared, host_defined_options));
 }
 
 namespace {
@@ -2720,11 +2734,15 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInternal(
     i::Isolate* isolate = function->GetIsolate();
     i::Handle<i::SharedFunctionInfo> shared(function->shared(), isolate);
     i::Handle<i::Script> script(i::Script::cast(shared->script()), isolate);
+    i::Handle<i::Object> host_defined_options =
+        source->host_defined_options.IsEmpty()
+            ? isolate->factory()->empty_fixed_array()
+            : Utils::OpenHandle(*source->host_defined_options);
     // TODO(cbruni, v8:12302): Avoid creating tempory ScriptOrModule objects.
     auto script_or_module = i::Handle<i::ScriptOrModule>::cast(
         isolate->factory()->NewStruct(i::SCRIPT_OR_MODULE_TYPE));
     script_or_module->set_resource_name(script->name());
-    script_or_module->set_host_defined_options(script->host_defined_options());
+    script_or_module->set_host_defined_options(*host_defined_options);
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     i::Handle<i::ArrayList> list =
         i::handle(script->script_or_modules(), isolate);
@@ -2776,7 +2794,7 @@ i::MaybeHandle<i::SharedFunctionInfo> CompileStreamedSource(
   i::ScriptDetails script_details =
       GetScriptDetails(isolate, origin.ResourceName(), origin.LineOffset(),
                        origin.ColumnOffset(), origin.SourceMapUrl(),
-                       origin.HostDefinedOptions(), origin.Options());
+                       origin.GetHostDefinedOptions(), origin.Options());
   i::ScriptStreamingData* data = v8_source->impl();
   return i::Compiler::GetSharedFunctionInfoForStreamedScript(
       isolate, str, script_details, data);
@@ -2819,8 +2837,13 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (has_pending_exception) isolate->ReportPendingMessages();
   RETURN_ON_FAILED_EXECUTION(Module);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  RETURN_ESCAPED(
-      ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(sfi)));
+  // TODO(cleanup)
+  i::Handle<i::Object> options =
+      origin.GetHostDefinedOptions().IsEmpty()
+          ? i_isolate->factory()->empty_fixed_array()
+          : Utils::OpenHandle(*origin.GetHostDefinedOptions());
+  RETURN_ESCAPED(ToApiHandle<Module>(
+      i_isolate->factory()->NewSourceTextModule(sfi, options)));
 }
 
 uint32_t ScriptCompiler::CachedDataVersionTag() {
@@ -3028,6 +3051,20 @@ ScriptOrigin Message::GetScriptOrigin() const {
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::Handle<i::Script> script(self->script(), isolate);
   return GetScriptOriginForScript(isolate, script);
+}
+
+void ScriptOrigin::VerifyHostDefinedOptions() const {
+  // TODO(cbruni, chromium:1244145): Remove checks once we allow arbitrary
+  // host-defined options.
+  if (host_defined_options_.IsEmpty()) return;
+  Utils::ApiCheck(host_defined_options_->IsFixedArray(), "ScriptOrigin()",
+                  "Host-defined options has to be a PrimitiveArray");
+  i::Handle<i::FixedArray> options =
+      Utils::OpenHandle(*host_defined_options_.As<FixedArray>());
+  for (int i = 0; i < options->length(); i++) {
+    Utils::ApiCheck(options->get(i).IsPrimitive(), "ScriptOrigin()",
+                    "PrimitiveArray can only contain primtive values");
+  }
 }
 
 v8::Local<Value> Message::GetScriptResourceName() const {
