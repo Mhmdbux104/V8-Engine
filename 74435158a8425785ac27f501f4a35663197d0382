@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a591d8c1_055374b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T10:30:17Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca2e9de_6654aafa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T10:30:17Z",
+      "side": 1,
+      "message": "Any better idea here? Maybe handle scope depth or something?",
+      "range": {
+        "startLine": 500,
+        "startChar": 11,
+        "endLine": 500,
+        "endChar": 27
+      },
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
