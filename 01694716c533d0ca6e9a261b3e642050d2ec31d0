@@ -63,6 +63,30 @@
       },
       "revId": "01694716c533d0ca6e9a261b3e642050d2ec31d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6550d83_98c01d91",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5699,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-11-09T10:10:35Z",
+      "side": 1,
+      "message": "I see.\n\nI\u0027d feel a bit more comfortable with setting the AsyncEventDelegate explicitly. In case some future change affects AsyncEventDelegate we would notice that it might affect this test case.",
+      "parentUuid": "4d0cb22e_2e7f60ab",
+      "range": {
+        "startLine": 5698,
+        "startChar": 0,
+        "endLine": 5699,
+        "endChar": 64
+      },
+      "revId": "01694716c533d0ca6e9a261b3e642050d2ec31d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
