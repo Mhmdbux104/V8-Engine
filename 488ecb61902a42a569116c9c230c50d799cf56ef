@@ -16,6 +16,23 @@
       "message": "PTAL at the CL again, I\u0027ve removed AllowLocalGC and all XXXWithoutLocalGC scopes.",
       "revId": "488ecb61902a42a569116c9c230c50d799cf56ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182be631_2877c6cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T14:57:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "488ecb61902a42a569116c9c230c50d799cf56ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
