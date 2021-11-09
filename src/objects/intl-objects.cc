@@ -1069,7 +1069,7 @@ namespace {
 //       print_weight_list("kCollationWeightsL3", to_ordinal(l3s))
 
 // clang-format off
-constexpr uint8_t kCollationWeightsL1[] = {
+constexpr uint8_t kCollationWeightsL1[256] = {
     0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  0,  0,
     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
     6, 12, 16, 28, 38, 29, 27, 15, 17, 18, 24, 32,  9,  8, 14, 25,
@@ -1079,7 +1079,7 @@ constexpr uint8_t kCollationWeightsL1[] = {
    30, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
    64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 21, 36, 22, 37,  0,
 };
-constexpr uint8_t kCollationWeightsL3[] = {
+constexpr uint8_t kCollationWeightsL3[256] = {
     0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  1,  1,  1,  1,  0,  0,
     0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
     1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
@@ -1089,9 +1089,7 @@ constexpr uint8_t kCollationWeightsL3[] = {
     1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
     1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,
 };
-constexpr int kCollationWeightsLength =
-    arraysize(kCollationWeightsL1);
-STATIC_ASSERT(kCollationWeightsLength == 128);
+constexpr int kCollationWeightsLength = arraysize(kCollationWeightsL1);
 STATIC_ASSERT(kCollationWeightsLength == arraysize(kCollationWeightsL3));
 // clang-format on
 
@@ -1401,6 +1399,16 @@ base::Optional<UCollationResult> TryFastCompareStrings(
 }
 
 }  // namespace
+
+// static
+const uint8_t* Intl::AsciiCollationWeightsL1() {
+  return &kCollationWeightsL1[0];
+}
+
+// static
+const uint8_t* Intl::AsciiCollationWeightsL3() {
+  return &kCollationWeightsL3[0];
+}
 
 // ecma402/#sec-collator-comparestrings
 int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
