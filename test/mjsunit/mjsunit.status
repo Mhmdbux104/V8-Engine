@@ -1283,6 +1283,13 @@
 }], # arch != x64 or deopt_fuzzer
 
 ##############################################################################
+# Skip for both deopt_fuzzer and gc_stress
+['deopt_fuzzer or gc_stress', {
+  # BUG(v8:12185).
+  'wasm/wasm-struct-js-interop': [SKIP],
+}], # deopt_fuzzer or gc_stress
+
+##############################################################################
 # Skip Liftoff tests on platforms that do not fully implement Liftoff.
 ['arch not in (x64, ia32, arm64, arm, s390x, ppc64)', {
   'wasm/liftoff': [SKIP],
