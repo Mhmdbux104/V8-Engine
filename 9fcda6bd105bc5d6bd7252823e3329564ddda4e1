@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb9b361f_8d4f734b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-09T13:37:02Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9fcda6bd105bc5d6bd7252823e3329564ddda4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad08c38_a2fdb193",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-09T13:37:02Z",
+      "side": 1,
+      "message": "It seems better to me to have a second declaration of \"Descriptor d;\" here instead of having one outside the if...else",
+      "revId": "9fcda6bd105bc5d6bd7252823e3329564ddda4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
