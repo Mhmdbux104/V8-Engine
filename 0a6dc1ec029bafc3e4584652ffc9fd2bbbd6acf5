@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae400cb7_a24e31ca",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T16:52:08Z",
+      "side": 1,
+      "message": "I think this can actually be true in the case where we started compaction on incremental marking start and we run the final atomic pause with stack and  !FLAG_compact_with_stack.\n\nIn that case compaction is on but we would later on abort (re-record) pages.\n\nThoughts?",
+      "parentUuid": "8311bd36_a9d1ee65",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cd3fd10_2e5a6ec4",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 1
