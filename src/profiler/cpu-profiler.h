@@ -162,17 +162,30 @@ class ProfilerCodeObserver;
 
 // This class implements both the profile events processor thread and
 // methods called by event producers: VM and stack sampler threads.
-class V8_EXPORT_PRIVATE ProfilerEventsProcessor : public base::Thread,
-                                                  public CodeEventObserver {
+class V8_EXPORT_PRIVATE ProfilerEventsProcessor :
+    // todo remove thread dependency
+    public base::Thread,
+    public CodeEventObserver {
  public:
+  ProfilerEventsProcessor(Isolate* isolate, Symbolizer* symbolizer,
+                          ProfilerCodeObserver* code_observer,
+                          CpuProfilesCollection* profiles,
+                          base::TimeDelta period);
+
   ~ProfilerEventsProcessor() override;
 
   void CodeEventHandler(const CodeEventsContainer& evt_rec) override;
 
+  // SamplingCircularQueue has stricter alignment requirements than a normal new
+  // can fulfil, so we need to provide our own new/delete here.
+  void* operator new(size_t size);
+  void operator delete(void* ptr);
+
   // Thread control.
-  void Run() override = 0;
-  void StopSynchronously();
-  bool running() { return running_.load(std::memory_order_relaxed); }
+  void Run() override {}
+  virtual void StopSynchronously() {}
+  virtual bool running() { return false; }
+
   void Enqueue(const CodeEventsContainer& event);
 
   // Puts current stack into the tick sample events buffer.
@@ -180,54 +193,10 @@ class V8_EXPORT_PRIVATE ProfilerEventsProcessor : public base::Thread,
   void AddDeoptStack(Address from, int fp_to_sp_delta);
   // Add a sample into the tick sample events buffer. Used for testing.
   void AddSample(TickSample sample);
+  base::TimeDelta period() const { return period_; }
+  sampler::Sampler* sampler() { return sampler_.get(); }
 
   virtual void SetSamplingInterval(base::TimeDelta) {}
-
- protected:
-  ProfilerEventsProcessor(Isolate* isolate, Symbolizer* symbolizer,
-                          ProfilerCodeObserver* code_observer,
-                          CpuProfilesCollection* profiles);
-
-  // Called from events processing thread (Run() method.)
-  bool ProcessCodeEvent();
-
-  enum SampleProcessingResult {
-    OneSampleProcessed,
-    FoundSampleForNextCodeEvent,
-    NoSamplesInQueue
-  };
-  virtual SampleProcessingResult ProcessOneSample() = 0;
-
-  Symbolizer* symbolizer_;
-  ProfilerCodeObserver* code_observer_;
-  CpuProfilesCollection* profiles_;
-  std::atomic_bool running_{true};
-  base::ConditionVariable running_cond_;
-  base::Mutex running_mutex_;
-  LockedQueue<CodeEventsContainer> events_buffer_;
-  LockedQueue<TickSampleEventRecord> ticks_from_vm_buffer_;
-  std::atomic<unsigned> last_code_event_id_;
-  unsigned last_processed_code_event_id_;
-  Isolate* isolate_;
-};
-
-class V8_EXPORT_PRIVATE SamplingEventsProcessor
-    : public ProfilerEventsProcessor {
- public:
-  SamplingEventsProcessor(Isolate* isolate, Symbolizer* symbolizer,
-                          ProfilerCodeObserver* code_observer,
-                          CpuProfilesCollection* profiles,
-                          base::TimeDelta period, bool use_precise_sampling);
-  ~SamplingEventsProcessor() override;
-
-  // SamplingCircularQueue has stricter alignment requirements than a normal new
-  // can fulfil, so we need to provide our own new/delete here.
-  void* operator new(size_t size);
-  void operator delete(void* ptr);
-
-  void Run() override;
-
-  void SetSamplingInterval(base::TimeDelta period) override;
 
   // Tick sample events are filled directly in the buffer of the circular
   // queue (because the structure is of fixed width, but usually not all
@@ -238,20 +207,53 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
   inline TickSample* StartTickSample();
   inline void FinishTickSample();
 
-  sampler::Sampler* sampler() { return sampler_.get(); }
-  base::TimeDelta period() const { return period_; }
+ protected:
+  // Called from events processing thread (Run() method.)
+  bool ProcessCodeEvent();
+  enum SampleProcessingResult {
+    OneSampleProcessed,
+    FoundSampleForNextCodeEvent,
+    NoSamplesInQueue
+  };
 
- private:
-  SampleProcessingResult ProcessOneSample() override;
   void SymbolizeAndAddToProfiles(const TickSampleEventRecord* record);
+  SampleProcessingResult ProcessOneSample();
+
+  Symbolizer* symbolizer_;
+  ProfilerCodeObserver* code_observer_;
+  CpuProfilesCollection* profiles_;
 
   static const size_t kTickSampleBufferSize = 512 * KB;
   static const size_t kTickSampleQueueLength =
       kTickSampleBufferSize / sizeof(TickSampleEventRecord);
-  SamplingCircularQueue<TickSampleEventRecord,
-                        kTickSampleQueueLength> ticks_buffer_;
+  SamplingCircularQueue<TickSampleEventRecord, kTickSampleQueueLength>
+      ticks_buffer_;
+  LockedQueue<CodeEventsContainer> events_buffer_;
+  LockedQueue<TickSampleEventRecord> ticks_from_vm_buffer_;
+  std::atomic<unsigned> last_code_event_id_;
+  unsigned last_processed_code_event_id_;
+  Isolate* isolate_;
   std::unique_ptr<sampler::Sampler> sampler_;
-  base::TimeDelta period_;           // Samples & code events processing period.
+  base::TimeDelta period_;  // Samples & code events processing period.
+};
+
+class V8_EXPORT_PRIVATE SamplingEventsProcessor
+    : public ProfilerEventsProcessor {
+ public:
+  SamplingEventsProcessor(Isolate* isolate, Symbolizer* symbolizer,
+                          ProfilerCodeObserver* code_observer,
+                          CpuProfilesCollection* profiles,
+                          base::TimeDelta period, bool use_precise_sampling);
+
+  void Run() override;
+  void StopSynchronously() override;
+  void SetSamplingInterval(base::TimeDelta) override;
+  bool running() override { return running_.load(std::memory_order_relaxed); }
+
+ private:
+  std::atomic_bool running_{true};
+  base::ConditionVariable running_cond_;
+  base::Mutex running_mutex_;
   const bool use_precise_sampling_;  // Whether or not busy-waiting is used for
                                      // low sampling intervals on Windows.
 };
