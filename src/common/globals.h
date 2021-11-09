@@ -122,11 +122,6 @@ STATIC_ASSERT(V8_DEFAULT_STACK_SIZE_KB* KB +
 // physical memory by checking the max old space size.
 const size_t kShortBuiltinCallsOldSpaceSizeThreshold = size_t{2} * GB;
 
-// This constant is used for detecting whether code range could be
-// allocated within the +/- 2GB boundary to builtins' embedded blob
-// to use short builtin calls.
-const size_t kShortBuiltinCallsBoundary = size_t{2} * GB;
-
 // Determine whether dict mode prototypes feature is enabled.
 #ifdef V8_ENABLE_SWISS_NAME_DICTIONARY
 #define V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL true

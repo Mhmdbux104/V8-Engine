@@ -119,13 +119,17 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   // GetAddressHint().
   const size_t allocate_page_size = page_allocator->AllocatePageSize();
   params.base_alignment =
-      V8_EXTERNAL_CODE_SPACE_BOOL
-          ? base::bits::RoundUpToPowerOfTwo(requested)
-          : VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
+      VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
   params.base_bias_size = RoundUp(reserved_area, allocate_page_size);
   params.page_size = MemoryChunk::kPageSize;
   params.requested_start_hint =
       GetCodeRangeAddressHint()->GetAddressHint(requested, allocate_page_size);
+
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    params.base_alignment = base::bits::RoundUpToPowerOfTwo(requested);
+    params.requested_start_hint =
+        RoundUp(params.requested_start_hint, params.base_alignment);
+  }
 
   if (!VirtualMemoryCage::InitReservation(params)) return false;
 
