@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc985ad2_3d4edee2",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T07:56:58Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I updated the tests - also added a operations array because we also need to check if the accessors are done on the right objects.",
+      "parentUuid": "44aaf058_e5aea38d",
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f71dd79_1447266a",
@@ -101,6 +119,30 @@
       "writtenOn": "2021-11-08T07:58:28Z",
       "side": 1,
       "message": "Could this be named more illustratively? \"savedFoo\"? \"savedObject\"?",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed8328a_b5c046a3",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T07:56:58Z",
+      "side": 1,
+      "message": "This global is now gone.",
+      "parentUuid": "0f71dd79_1447266a",
       "range": {
         "startLine": 121,
         "startChar": 6,
@@ -134,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c33af0b_fd1b64cc",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T07:56:58Z",
+      "side": 1,
+      "message": "We no longer reset the bar here.",
+      "parentUuid": "6d373a79_a6bc9a69",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 5
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c9d6cb1_3c431c71",
@@ -157,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a39fc18_0324d9b9",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T07:56:58Z",
+      "side": 1,
+      "message": "this is now gone.",
+      "parentUuid": "5c9d6cb1_3c431c71",
+      "range": {
+        "startLine": 137,
+        "startChar": 19,
+        "endLine": 137,
+        "endChar": 22
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "908b8bf7_41faae38",
@@ -170,6 +260,30 @@
       "writtenOn": "2021-11-08T07:58:28Z",
       "side": 1,
       "message": "Could these be static? That\u0027d make the test easier to read, since it\u0027s easier to see these don\u0027t do anything with the receiver.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 12
+      },
+      "revId": "6dcbb129ba23830e850df739377ced1545121fea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5539f47e_e717e600",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T07:56:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "908b8bf7_41faae38",
       "range": {
         "startLine": 140,
         "startChar": 4,
