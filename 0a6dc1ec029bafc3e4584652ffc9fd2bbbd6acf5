@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2db2e3a8_4cf30963",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T17:55:37Z",
+      "side": 1,
+      "message": "I think we don\u0027t call into StartCompaction() in the atomic pause if we ran incremental marking (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d912-920;drc\u003db6e40f8ab247ea209bcecff994386a70a4169e9d;bpv\u003d1;bpt\u003d1).",
+      "parentUuid": "ae400cb7_a24e31ca",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6cd3fd10_2e5a6ec4",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 1
