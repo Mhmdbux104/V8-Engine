@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca1da91_4bcec89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-11-09T15:35:06Z",
+      "side": 1,
+      "message": "This time to branch 9.7, which is the correct branch according to https://chromiumdash.appspot.com/branches",
+      "revId": "9055da7647bd95761cd94fec1cc0089d0f2a8270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
