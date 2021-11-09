@@ -197,6 +197,9 @@ class Deserializer : public SerializerDeserializer {
   // Special handling for serialized code like hooking up internalized strings.
   void PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
                             SnapshotSpace space);
+  void PostProcessNewJSReceiver(Map map, Handle<JSReceiver> obj,
+                                JSReceiver raw_obj, InstanceType instance_type,
+                                SnapshotSpace space);
 
   HeapObject Allocate(AllocationType allocation, int size,
                       AllocationAlignment alignment);
