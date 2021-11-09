@@ -33,6 +33,24 @@
       "message": "It seems better to me to have a second declaration of \"Descriptor d;\" here instead of having one outside the if...else",
       "revId": "9fcda6bd105bc5d6bd7252823e3329564ddda4e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f48145_94564323",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-09T17:12:51Z",
+      "side": 1,
+      "message": "Good idea, moving the declaration closer to the use makes it easier to read.",
+      "parentUuid": "cad08c38_a2fdb193",
+      "revId": "9fcda6bd105bc5d6bd7252823e3329564ddda4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
