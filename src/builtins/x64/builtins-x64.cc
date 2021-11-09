@@ -699,12 +699,31 @@ static void AssertCodeIsBaseline(MacroAssembler* masm, Register code,
 
 static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
                                                     Register sfi_data,
-                                                    Register scratch1,
+                                                    Register sfi,
                                                     Label* is_baseline) {
   ASM_CODE_COMMENT(masm);
   Label done;
-  __ LoadMap(scratch1, sfi_data);
+  Register scratch1 = sfi;
 
+  // Check and install code if baseline was compiled concurrently.
+  Label not_available_baseline_code;
+  __ testl(FieldOperand(scratch1, SharedFunctionInfo::kFlagsOffset),
+           Immediate(SharedFunctionInfo::AvailableBaselineCodeBit::kMask));
+  __ j(zero, &not_available_baseline_code);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    for (int i = 0; i < Register::kNumRegisters; i++) {
+      __ pushq(Register::from_code(i));
+    }
+    __ CallRuntime(Runtime::kInstallBaselineBatch, 0);
+    for (int i = Register::kNumRegisters - 1; i >= 0; i--) {
+      __ popq(Register::from_code(i));
+    }
+  }
+  __ bind(&not_available_baseline_code);
+
+  // Check if baseline code.
+  __ LoadMap(scratch1, sfi_data);
   __ CmpInstanceType(scratch1, CODET_TYPE);
   if (FLAG_debug_code) {
     Label not_baseline;
@@ -721,9 +740,9 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
     __ j(equal, is_baseline);
   }
 
+  // Load bytecode array if interpreted code.
   __ CmpInstanceType(scratch1, INTERPRETER_DATA_TYPE);
   __ j(not_equal, &done, Label::kNear);
-
   __ LoadTaggedPointerField(
       sfi_data, FieldOperand(sfi_data, InterpreterData::kBytecodeArrayOffset));
 
@@ -822,9 +841,11 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   if (FLAG_debug_code) {
     Label is_baseline, ok;
     __ LoadTaggedPointerField(
-        rcx, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
+        kScratchRegister,
+        FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
     __ LoadTaggedPointerField(
-        rcx, FieldOperand(rcx, SharedFunctionInfo::kFunctionDataOffset));
+        rcx, FieldOperand(kScratchRegister,
+                          SharedFunctionInfo::kFunctionDataOffset));
     GetSharedFunctionInfoBytecodeOrBaseline(masm, rcx, kScratchRegister,
                                             &is_baseline);
     __ CmpObjectType(rcx, BYTECODE_ARRAY_TYPE, rcx);

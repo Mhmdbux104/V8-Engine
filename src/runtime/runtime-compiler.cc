@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/asmjs/asm-js.h"
+#include "src/baseline/baseline-batch-compiler.h"
 #include "src/baseline/baseline.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
@@ -94,6 +95,13 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   CodeT baseline_code = sfi->baseline_code(kAcquireLoad);
   function->set_code(baseline_code);
   return baseline_code;
+}
+
+RUNTIME_FUNCTION(Runtime_InstallBaselineBatch) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(0, args.length());
+  isolate->baseline_batch_compiler()->InstallBatch();
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_CompileOptimized_Concurrent) {

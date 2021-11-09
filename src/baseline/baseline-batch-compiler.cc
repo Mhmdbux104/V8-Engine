@@ -57,6 +57,7 @@ class BaselineCompilerTask {
       code->Print();
     }
     shared_function_info_->set_baseline_code(ToCodeT(*code), kReleaseStore);
+    shared_function_info_->set_available_baseline_code(false);
     if (V8_LIKELY(FLAG_use_osr)) {
       // Arm back edges for OSR
       shared_function_info_->GetBytecodeArray(isolate)
@@ -71,6 +72,10 @@ class BaselineCompilerTask {
       OFStream os(scope.file());
       os << ss.str();
     }
+  }
+
+  void SetAvailableBaselineCode() {
+    shared_function_info_->set_available_baseline_code(true);
   }
 
  private:
@@ -131,6 +136,12 @@ class BaselineBatchCompilerJob {
       task.Compile(&local_isolate);
     }
 
+    // We only set the code available after the entire batch is compiled.
+    // TODO(victorgomes): Think how we could do this more incrementally.
+    for (auto& task : tasks_) {
+      task.SetAvailableBaselineCode();
+    }
+
     // Get the handle back since we'd need them to install the code later.
     handles_ = local_isolate.heap()->DetachPersistentHandles();
   }
@@ -153,12 +164,9 @@ class ConcurrentBaselineCompiler {
   class JobDispatcher : public v8::JobTask {
    public:
     JobDispatcher(
-        Isolate* isolate,
         LockedQueue<std::unique_ptr<BaselineBatchCompilerJob>>* incoming_queue,
         LockedQueue<std::unique_ptr<BaselineBatchCompilerJob>>* outcoming_queue)
-        : isolate_(isolate),
-          incoming_queue_(incoming_queue),
-          outgoing_queue_(outcoming_queue) {}
+        : incoming_queue_(incoming_queue), outgoing_queue_(outcoming_queue) {}
 
     void Run(JobDelegate* delegate) override {
       while (!incoming_queue_->IsEmpty() && !delegate->ShouldYield()) {
@@ -167,7 +175,6 @@ class ConcurrentBaselineCompiler {
         job->Compile();
         outgoing_queue_->Enqueue(std::move(job));
       }
-      isolate_->stack_guard()->RequestInstallBaselineCode();
     }
 
     size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -175,7 +182,6 @@ class ConcurrentBaselineCompiler {
     }
 
    private:
-    Isolate* isolate_;
     LockedQueue<std::unique_ptr<BaselineBatchCompilerJob>>* incoming_queue_;
     LockedQueue<std::unique_ptr<BaselineBatchCompilerJob>>* outgoing_queue_;
   };
@@ -184,8 +190,7 @@ class ConcurrentBaselineCompiler {
     if (FLAG_concurrent_sparkplug) {
       job_handle_ = V8::GetCurrentPlatform()->PostJob(
           TaskPriority::kUserVisible,
-          std::make_unique<JobDispatcher>(isolate_, &incoming_queue_,
-                                          &outgoing_queue_));
+          std::make_unique<JobDispatcher>(&incoming_queue_, &outgoing_queue_));
     }
   }
 
