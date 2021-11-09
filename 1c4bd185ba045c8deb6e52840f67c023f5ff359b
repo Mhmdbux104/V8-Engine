@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0603b30d_6f915408",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T14:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8d253d3_06837c4e",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8314ac_0a9c53f1",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-11-09T08:41:07Z",
       "side": 1,
       "message": "I was confused by this; I guess the intention is to make \"new Foo()\" return something that\u0027s not a Foo so that we can test the brand check failing.\n\nHow about making get property() above return something that\u0027s not a Foo in this case?",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 57
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385265b5_4d214ff0",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T14:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8314ac_0a9c53f1",
       "range": {
         "startLine": 168,
         "startChar": 6,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e4b0fa8_2309a1cf",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T14:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cf7423_49f82a1b",
+      "range": {
+        "startLine": 182,
+        "startChar": 33,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5663c93b_a2c1448c",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-11-09T08:41:07Z",
       "side": 1,
       "message": "Since you\u0027re not expecting this to fail, you don\u0027t need the try catch, the test will fail if there\u0027s an uncaught exception. (Here and below.)",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 3
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe160eb_5178e979",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-09T14:31:04Z",
+      "side": 1,
+      "message": "Done. I use switched to assertThrows for the last case that should throw.",
+      "parentUuid": "5663c93b_a2c1448c",
       "range": {
         "startLine": 194,
         "startChar": 0,
