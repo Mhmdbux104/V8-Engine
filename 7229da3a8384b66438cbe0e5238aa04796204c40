@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a537acd0_cf6653eb",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-09T09:03:48Z",
+      "side": 1,
+      "message": "did you try removing this entirely, and relying on the Descriptor defined by TF_BUILTIN?",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 384,
+        "endChar": 66
+      },
+      "revId": "7229da3a8384b66438cbe0e5238aa04796204c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
