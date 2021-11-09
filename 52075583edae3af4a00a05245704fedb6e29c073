@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1441abc_2ebaf513",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-09T13:07:42Z",
+      "side": 1,
+      "message": "you\u0027re right, let me add an API check here.",
+      "parentUuid": "cc83a395_91a03b15",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 236,
+        "endChar": 65
+      },
+      "revId": "52075583edae3af4a00a05245704fedb6e29c073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b541518_190a6214",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-09T12:30:15Z",
       "side": 1,
       "message": "I guess the user would see \"Value is not a PrimitiveArray\" if they choose to use anything else in Data. Would that be confusing? Wouldn\u0027t make sense to say that this is temporarily?",
+      "range": {
+        "startLine": 2215,
+        "startChar": 0,
+        "endLine": 2216,
+        "endChar": 51
+      },
+      "revId": "52075583edae3af4a00a05245704fedb6e29c073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02f3a7c_510a05b8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2216,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-09T13:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b541518_190a6214",
       "range": {
         "startLine": 2215,
         "startChar": 0,
