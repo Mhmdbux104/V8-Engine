@@ -111,3 +111,119 @@
   assertThrows('class C { get #a() {} get #a() {} }', SyntaxError);
   assertThrows('class C { set #a(val) {} set #a(val) {} }', SyntaxError);
 }
+
+// Test that the lhs don't get re-evaluated in the assignment, and it always
+// gets evaluated before the rhs.
+{
+  let objectCount = 0;
+  let operations = [];
+  let lhsObject = {
+    get property() {
+      return new Foo();
+    }
+  };
+  class Foo {
+    id = objectCount++;
+    get #foo() {
+      operations.push('get', this.id);
+      return 0;
+    }
+    set #foo(x) {
+      operations.push('set', this.id);
+    }
+    static compound() {
+      lhsObject.property.#foo += 1;
+    }
+    static assign() {
+      lhsObject.property.#foo = lhsObject.property.#foo + 1;
+    }
+  }
+  objectCount = 0;
+  operations = [];
+  Foo.compound();
+  assertEquals(1, objectCount);
+  assertEquals(['get', 0, 'set', 0], operations);
+
+  objectCount = 0;
+  operations = [];
+  Foo.assign();
+  assertEquals(2, objectCount);
+  assertEquals(['get', 1, 'set', 0], operations);
+}
+
+// Test that the brand checks are done on the lhs evaluated before the rhs.
+{
+  let objectCount = 0;
+  let operations = [];
+  let errors = [];
+  let maximumObjects = 1;
+  let lhsObject = {
+    get property() {
+      return new Foo();
+    }
+  };
+
+  class Foo {
+    constructor() {
+      if (objectCount >= maximumObjects) return {id: -1};
+      this.id = objectCount++;
+    }
+
+    set #foo(val) {
+      operations.push('set', this.id);
+    }
+
+    get #foo() {
+      operations.push('get', this.id);
+      return 0;
+    }
+
+    static compound() {
+      lhsObject.property.#foo += 1;
+    }
+
+    static assign() {
+      lhsObject.property.#foo = lhsObject.property.#foo + 1;
+    }
+  }
+
+  objectCount = 0;
+  operations = [];
+  errors = [];
+  maximumObjects = 1;
+  try {
+    Foo.compound();
+  } catch(e) {
+    errors.push(e);
+  }
+  assertEquals(1, objectCount);
+  assertEquals(['get', 0, 'set', 0], operations);
+  assertEquals([], errors);
+
+  objectCount = 0;
+  operations = [];
+  errors = [];
+  maximumObjects = 2;
+  try {
+    Foo.assign();
+  } catch(e) {
+    errors.push(e);
+  }
+  assertEquals(2, objectCount);
+  assertEquals(['get', 1, 'set', 0], operations);
+  assertEquals([], errors);
+
+  objectCount = 0;
+  operations = [];
+  errors = [];
+  maximumObjects = 1;
+  try {
+    Foo.assign();
+  } catch(e) {
+    errors.push(e);
+  }
+  assertEquals(1, objectCount);
+  assertEquals([], operations);
+  assertEquals(1, errors.length);
+  assertTrue(/Receiver must be an instance of class Foo/.test(errors[0].message));
+}
