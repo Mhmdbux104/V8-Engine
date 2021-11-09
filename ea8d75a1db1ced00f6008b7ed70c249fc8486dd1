@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086f6bc0_1f9130ac",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-09T16:01:32Z",
+      "side": 0,
+      "message": "I removed this one as we generally allow overriding with the compaction flags. I don\u0027t think this is relevant in production.",
+      "range": {
+        "startLine": 913,
+        "startChar": 10,
+        "endLine": 913,
+        "endChar": 28
+      },
+      "revId": "ea8d75a1db1ced00f6008b7ed70c249fc8486dd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
