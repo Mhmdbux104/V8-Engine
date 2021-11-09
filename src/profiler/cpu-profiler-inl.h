@@ -60,7 +60,7 @@ void ReportBuiltinEventRecord::UpdateCodeMap(CodeMap* code_map) {
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
 
-TickSample* SamplingEventsProcessor::StartTickSample() {
+TickSample* ProfilerEventsProcessor::StartTickSample() {
   void* address = ticks_buffer_.StartEnqueue();
   if (address == nullptr) return nullptr;
   TickSampleEventRecord* evt =
@@ -73,7 +73,7 @@ void CodeDeleteEventRecord::UpdateCodeMap(CodeMap* code_map) {
   CHECK(removed);
 }
 
-void SamplingEventsProcessor::FinishTickSample() {
+void ProfilerEventsProcessor::FinishTickSample() {
   ticks_buffer_.FinishEnqueue();
 }
 
