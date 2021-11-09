@@ -4,11 +4,13 @@
 
 #include "src/profiler/cpu-profiler.h"
 
+#include <memory>
 #include <unordered_map>
 #include <utility>
 
 #include "include/v8-locker.h"
 #include "src/base/lazy-instance.h"
+#include "src/base/platform/time.h"
 #include "src/base/template-utils.h"
 #include "src/debug/debug.h"
 #include "src/execution/frames-inl.h"
@@ -33,7 +35,7 @@ static const int kProfilerStackSize = 64 * KB;
 
 class CpuSampler : public sampler::Sampler {
  public:
-  CpuSampler(Isolate* isolate, SamplingEventsProcessor* processor)
+  CpuSampler(Isolate* isolate, ProfilerEventsProcessor* processor)
       : sampler::Sampler(reinterpret_cast<v8::Isolate*>(isolate)),
         processor_(processor),
         perThreadData_(isolate->FindPerThreadDataForThisThread()) {}
@@ -67,7 +69,7 @@ class CpuSampler : public sampler::Sampler {
   }
 
  private:
-  SamplingEventsProcessor* processor_;
+  ProfilerEventsProcessor* processor_;
   Isolate::PerIsolateThreadData* perThreadData_;
 };
 
@@ -106,35 +108,30 @@ ProfilingScope::~ProfilingScope() {
 
 ProfilerEventsProcessor::ProfilerEventsProcessor(
     Isolate* isolate, Symbolizer* symbolizer,
-    ProfilerCodeObserver* code_observer, CpuProfilesCollection* profiles)
+    ProfilerCodeObserver* code_observer, CpuProfilesCollection* profiles,
+    base::TimeDelta period)
     : Thread(Thread::Options("v8:ProfEvntProc", kProfilerStackSize)),
       symbolizer_(symbolizer),
       code_observer_(code_observer),
       profiles_(profiles),
       last_code_event_id_(0),
       last_processed_code_event_id_(0),
-      isolate_(isolate) {
-  DCHECK(!code_observer_->processor());
+      isolate_(isolate),
+      sampler_(new CpuSampler(isolate, this)),
+      period_(period) {
   code_observer_->set_processor(this);
+  sampler_->Start();
 }
 
 SamplingEventsProcessor::SamplingEventsProcessor(
     Isolate* isolate, Symbolizer* symbolizer,
     ProfilerCodeObserver* code_observer, CpuProfilesCollection* profiles,
     base::TimeDelta period, bool use_precise_sampling)
-    : ProfilerEventsProcessor(isolate, symbolizer, code_observer, profiles),
-      sampler_(new CpuSampler(isolate, this)),
-      period_(period),
-      use_precise_sampling_(use_precise_sampling) {
-  sampler_->Start();
-}
+    : ProfilerEventsProcessor(isolate, symbolizer, code_observer, profiles,
+                              period),
+      use_precise_sampling_(use_precise_sampling) {}
 
-SamplingEventsProcessor::~SamplingEventsProcessor() { sampler_->Stop(); }
-
-ProfilerEventsProcessor::~ProfilerEventsProcessor() {
-  DCHECK_EQ(code_observer_->processor(), this);
-  code_observer_->clear_processor();
-}
+ProfilerEventsProcessor::~ProfilerEventsProcessor() { sampler_->Stop(); }
 
 void ProfilerEventsProcessor::Enqueue(const CodeEventsContainer& event) {
   event.generic.order = ++last_code_event_id_;
@@ -174,7 +171,7 @@ void ProfilerEventsProcessor::AddSample(TickSample sample) {
   ticks_from_vm_buffer_.Enqueue(record);
 }
 
-void ProfilerEventsProcessor::StopSynchronously() {
+void SamplingEventsProcessor::StopSynchronously() {
   bool expected = true;
   if (!running_.compare_exchange_strong(expected, false,
                                         std::memory_order_relaxed))
@@ -185,7 +182,6 @@ void ProfilerEventsProcessor::StopSynchronously() {
   }
   Join();
 }
-
 
 bool ProfilerEventsProcessor::ProcessCodeEvent() {
   CodeEventsContainer record;
@@ -228,7 +224,7 @@ void ProfilerEventsProcessor::CodeEventHandler(
   }
 }
 
-void SamplingEventsProcessor::SymbolizeAndAddToProfiles(
+void ProfilerEventsProcessor::SymbolizeAndAddToProfiles(
     const TickSampleEventRecord* record) {
   Symbolizer::SymbolizedSample symbolized =
       symbolizer_->SymbolizeTickSample(record->sample);
@@ -239,7 +235,7 @@ void SamplingEventsProcessor::SymbolizeAndAddToProfiles(
 }
 
 ProfilerEventsProcessor::SampleProcessingResult
-SamplingEventsProcessor::ProcessOneSample() {
+ProfilerEventsProcessor::ProcessOneSample() {
   TickSampleEventRecord record1;
   if (ticks_from_vm_buffer_.Peek(&record1) &&
       (record1.order == last_processed_code_event_id_)) {
@@ -332,11 +328,11 @@ void SamplingEventsProcessor::SetSamplingInterval(base::TimeDelta period) {
   StartSynchronously();
 }
 
-void* SamplingEventsProcessor::operator new(size_t size) {
+void* ProfilerEventsProcessor::operator new(size_t size) {
   return AlignedAlloc(size, alignof(SamplingEventsProcessor));
 }
 
-void SamplingEventsProcessor::operator delete(void* ptr) { AlignedFree(ptr); }
+void ProfilerEventsProcessor::operator delete(void* ptr) { AlignedFree(ptr); }
 
 ProfilerCodeObserver::ProfilerCodeObserver(Isolate* isolate,
                                            CodeEntryStorage& storage)
@@ -356,7 +352,7 @@ void ProfilerCodeObserver::ClearCodeMap() {
 
 void ProfilerCodeObserver::CodeEventHandler(
     const CodeEventsContainer& evt_rec) {
-  if (processor_) {
+  if (processor_ && processor_->running()) {
     processor_->CodeEventHandler(evt_rec);
     return;
   }
@@ -366,11 +362,12 @@ void ProfilerCodeObserver::CodeEventHandler(
 size_t ProfilerCodeObserver::GetEstimatedMemoryUsage() const {
   // To avoid race condition in codemap,
   // for now limit computation in kEagerLogging mode
-  if (!processor_) {
-    return sizeof(*this) + code_map_.GetEstimatedMemoryUsage() +
-           code_entries_.strings().GetStringSize();
+  if (processor_ && processor_->running()) {
+    return 0;
   }
-  return 0;
+
+  return sizeof(*this) + code_map_.GetEstimatedMemoryUsage() +
+         code_entries_.strings().GetStringSize();
 }
 
 void ProfilerCodeObserver::CodeEventHandlerInternal(
@@ -515,6 +512,16 @@ CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
   profiles_->set_cpu_profiler(this);
   GetProfilersManager()->AddProfiler(isolate, this);
 
+  if (!symbolizer_) {
+    symbolizer_ = std::make_unique<Symbolizer>(code_observer_->code_map());
+  }
+
+  if (!processor_) {
+    processor_ = std::make_unique<ProfilerEventsProcessor>(
+        isolate_, symbolizer_.get(), code_observer_.get(), profiles_.get(),
+        base::TimeDelta());
+  }
+
   if (logging_mode == kEagerLogging) EnableLogging();
 }
 
@@ -571,7 +578,7 @@ base::TimeDelta CpuProfiler::ComputeSamplingInterval() const {
 }
 
 void CpuProfiler::AdjustSamplingInterval() {
-  if (!processor_) return;
+  if (!is_profiling_) return;
 
   base::TimeDelta base_interval = ComputeSamplingInterval();
   processor_->SetSamplingInterval(base_interval);
@@ -583,7 +590,7 @@ void CpuProfiler::CollectSample(Isolate* isolate) {
 }
 
 void CpuProfiler::CollectSample() {
-  if (processor_) {
+  if (is_profiling_) {
     processor_->AddCurrentStack();
   }
 }
@@ -623,7 +630,7 @@ CpuProfilingStatus CpuProfiler::StartProfiling(
 }
 
 void CpuProfiler::StartProcessorIfNotStarted() {
-  if (processor_) {
+  if (is_profiling_) {
     processor_->AddCurrentStack();
     return;
   }
@@ -631,10 +638,6 @@ void CpuProfiler::StartProcessorIfNotStarted() {
   if (!profiling_scope_) {
     DCHECK_EQ(logging_mode_, kLazyLogging);
     EnableLogging();
-  }
-
-  if (!symbolizer_) {
-    symbolizer_ = std::make_unique<Symbolizer>(code_observer_->code_map());
   }
 
   base::TimeDelta sampling_interval = ComputeSamplingInterval();
@@ -671,7 +674,9 @@ CpuProfile* CpuProfiler::StopProfiling(String title) {
 void CpuProfiler::StopProcessor() {
   is_profiling_ = false;
   processor_->StopSynchronously();
-  processor_.reset();
+  processor_.reset(new ProfilerEventsProcessor(
+      isolate_, symbolizer_.get(), code_observer_.get(), profiles_.get(),
+      base::TimeDelta()));
 }
 }  // namespace internal
 }  // namespace v8
