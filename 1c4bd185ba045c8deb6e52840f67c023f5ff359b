@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb52e43_3c4b354f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-09T08:41:07Z",
+      "side": 1,
+      "message": "Thanks for rewriting the test, it\u0027s much clearer now. LGTM with some minor suggestions for the test.",
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d253d3_06837c4e",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-09T08:41:07Z",
+      "side": 1,
+      "message": "For completeness, IMO would be nice if we add to \"operations\" too, like operations.push(\u0027lhsEvaluation\u0027);",
+      "range": {
+        "startLine": 122,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b8314ac_0a9c53f1",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-09T08:41:07Z",
+      "side": 1,
+      "message": "I was confused by this; I guess the intention is to make \"new Foo()\" return something that\u0027s not a Foo so that we can test the brand check failing.\n\nHow about making get property() above return something that\u0027s not a Foo in this case?",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 57
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14cf7423_49f82a1b",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-09T08:41:07Z",
+      "side": 1,
+      "message": "You could make the rhs something where you can track whether it was evaluated or not.\n\nE.g., () \u003d\u003e {operations.push(\u0027rhsEvaluation\u0027); return 1; }();\n\nThen you can verify that it was not evaluated in the cases where the brand check failed.\n\n(Also in the test above you could add this and verify the lhs and rhs are evaluated in the right order.)",
+      "range": {
+        "startLine": 182,
+        "startChar": 33,
+        "endLine": 182,
+        "endChar": 35
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5663c93b_a2c1448c",
+        "filename": "test/mjsunit/harmony/private-accessors.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-09T08:41:07Z",
+      "side": 1,
+      "message": "Since you\u0027re not expecting this to fail, you don\u0027t need the try catch, the test will fail if there\u0027s an uncaught exception. (Here and below.)",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 3
+      },
+      "revId": "1c4bd185ba045c8deb6e52840f67c023f5ff359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
