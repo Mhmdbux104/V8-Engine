@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3473f42_db09381e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T14:11:53Z",
+      "side": 1,
+      "message": "PTAL at the CL again, I\u0027ve removed AllowLocalGC and all XXXWithoutLocalGC scopes.",
+      "revId": "488ecb61902a42a569116c9c230c50d799cf56ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
