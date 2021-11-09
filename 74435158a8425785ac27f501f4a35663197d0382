@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fdae705_42f4c8e5",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T11:14:51Z",
+      "side": 1,
+      "message": "Should we turn around the value of this flag to `compact_with_stack` (and the next one)? Most of the time we seem to use it as `!never_compact_with_stack` anyways and if someone wants to ensure its disabled, would need to use `--no-never-compact-with-stack` with double negation.",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ca2e9de_6654aafa",
         "filename": "src/heap/heap.cc",
         "patchSetId": 8
@@ -37,6 +54,98 @@
         "endLine": 500,
         "endChar": 27
       },
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6312e41f_9d3e4cd7",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T11:14:51Z",
+      "side": 1,
+      "message": "You mean for detecting whether there is something on the stack? Not sure but I suspect we could check c_entry_fp as well. If it\u0027s null the stack should be empty. Might be a bit more precise in some situations since in V8 we only care about JS stack frames, regular C++ frames are fine atm (until we switch to direct handles but you might want to do that on purpose already).\n\nI guess we could just check whether there is at least one stack frame with the StackFrameIterator as well.",
+      "parentUuid": "2ca2e9de_6654aafa",
+      "range": {
+        "startLine": 500,
+        "startChar": 11,
+        "endLine": 500,
+        "endChar": 27
+      },
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "422012fd_3974083c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T11:14:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be \u0026\u0026 here? Otherwise an empty stack would override FLAG_compact_code_space AFAICT.",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b1d50a9_99a48eae",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3564,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T11:14:51Z",
+      "side": 1,
+      "message": "Why the lambda instead of `FLAG_never_compact_with_stack || page-\u003eowner_identity() \u003d\u003d CODE_SPACE`?",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e607320_3c6c5254",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T11:14:51Z",
+      "side": 1,
+      "message": "I think PostProcessEvacuationCandidates is easier to read when we create a separate method for this.",
+      "revId": "74435158a8425785ac27f501f4a35663197d0382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c38e83_bf6fbcd5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4339,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-09T11:14:51Z",
+      "side": 1,
+      "message": "Should we remove these comments?",
       "revId": "74435158a8425785ac27f501f4a35663197d0382",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
