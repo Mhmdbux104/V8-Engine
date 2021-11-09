@@ -39,6 +39,30 @@
       },
       "revId": "01694716c533d0ca6e9a261b3e642050d2ec31d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0cb22e_2e7f60ab",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5699,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-11-09T10:05:46Z",
+      "side": 1,
+      "message": "The debugger is active when the DebugDelegate is set, while the AsyncEventDelegate is a nullptr by default. We could make that explicit though.\n\nI\u0027m not sure if its possible, but we could also check the intermediate state, that a promise was pushed inbetween. But really the only thing we care about is that there is no left-over state after the script executes.",
+      "parentUuid": "8b553aeb_5b83aa75",
+      "range": {
+        "startLine": 5698,
+        "startChar": 0,
+        "endLine": 5699,
+        "endChar": 64
+      },
+      "revId": "01694716c533d0ca6e9a261b3e642050d2ec31d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
