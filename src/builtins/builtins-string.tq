@@ -252,4 +252,98 @@ builtin StringCharAt(implicit context: Context)(
   // And return the single character string with only that {code}
   return StringFromSingleCharCode(code);
 }
+
+macro EqualContent(a: ConstSlice<char8>, b: ConstSlice<char8>): bool {
+  const length = a.length;
+  if (length != b.length) return false;
+  if (SameSlice(a, b)) return true;
+  let aFirst = a.UncheckedAtIndex(0);
+  let bFirst = b.UncheckedAtIndex(0);
+  let aLast = a.UncheckedAtIndex(length - 1);
+  let bLast = b.UncheckedAtIndex(length - 1);
+  while (aFirst.offset <= aLast.offset) {
+    if (*aFirst != *bFirst || *aLast != *bLast) return false;
+    aFirst = unsafe::AddOffset(aFirst, 1);
+    aLast = unsafe::AddOffset(aLast, -1);
+    bFirst = unsafe::AddOffset(bFirst, 1);
+    bLast = unsafe::AddOffset(bFirst, -1);
+  }
+  return true;
+}
+
+extern macro IntlAsciiCollationWeightsL1(): RawPtr<uint8>;
+extern macro IntlAsciiCollationWeightsL3(): RawPtr<uint8>;
+
+macro IntlAsciiCollationWeightL1(c: char8): uint8 {
+  return IntlAsciiCollationWeightsL1()[Convert<intptr>(Convert<uint32>(c))];
+}
+macro IntlAsciiCollationWeightL3(c: char8): uint8 {
+  return IntlAsciiCollationWeightsL3()[Convert<intptr>(Convert<uint32>(c))];
+}
+
+macro LocaleCompareFastPath(
+    left: ConstSlice<char8>, right: ConstSlice<char8>): Number labels Bailout {
+  if (EqualContent(left, right)) return 0;
+  let leftIt = left.Iterator();
+  let rightIt = right.Iterator();
+  while (true) {
+    try {
+      const leftWeight = IntlAsciiCollationWeightL1(
+          leftIt.Next() otherwise goto LeftExhausted);
+      if (leftWeight == 0) goto Bailout;
+      const rightWeight =
+          IntlAsciiCollationWeightL1(rightIt.Next() otherwise return 1);
+      if (rightWeight == 0) goto Bailout;
+      if (leftWeight == rightWeight) continue;
+      if (leftWeight < rightWeight) return -1;
+      return 1;
+    } label LeftExhausted {
+      const rightWeight =
+          IntlAsciiCollationWeightL1(rightIt.Next() otherwise break);
+      if (rightWeight == 0) goto Bailout;
+      return -1;
+    }
+  }
+  leftIt = left.Iterator();
+  rightIt = right.Iterator();
+  while (true) {
+    try {
+      const leftWeight = IntlAsciiCollationWeightL3(
+          leftIt.Next() otherwise goto LeftExhausted);
+      dcheck(leftWeight != 0);
+      const rightWeight =
+          IntlAsciiCollationWeightL3(rightIt.Next() otherwise return 1);
+      dcheck(rightWeight != 0);
+      if (rightWeight == 0) goto Bailout;
+      if (leftWeight == rightWeight) continue;
+      if (leftWeight < rightWeight) return -1;
+    } label LeftExhausted {
+      const rightWeight =
+          IntlAsciiCollationWeightL3(rightIt.Next() otherwise break);
+      dcheck(rightWeight != 0);
+      return -1;
+    }
+  }
+  unreachable;
+}
+
+transitioning builtin StringFastLocaleCompare(implicit context: Context)(
+    localeCompareFn: JSFunction, left: JSAny, right: JSAny): JSAny {
+  if (TaggedEqual(left, right)) return SmiConstant(0);
+  try {
+    const left = Cast<String>(left) otherwise Bailout;
+    StringToSlice(left) otherwise LeftOneByte, TwoByte;
+  } label LeftOneByte(leftSlice: ConstSlice<char8>) {
+    try {
+      const right = Cast<String>(right) otherwise Bailout;
+      StringToSlice(right) otherwise RightOneByte, TwoByte;
+    } label RightOneByte(rightSlice: ConstSlice<char8>) {
+      return LocaleCompareFastPath(leftSlice, rightSlice) otherwise Bailout;
+    }
+  } label TwoByte(_slice: ConstSlice<char16>) {
+    goto Bailout;
+  } label Bailout {
+    return Call(context, localeCompareFn, left, right);
+  }
+}
 }
