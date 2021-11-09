@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc37dca_958ee0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-09T18:38:42Z",
+      "side": 1,
+      "message": "PTAL.\nPatch 1 shows the generalization refactoring just applied on the previous builder/tester split. That patchset had no generated code change.",
+      "revId": "6e0a3d8bcce6aa059efa84e755725ac557e3d170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
