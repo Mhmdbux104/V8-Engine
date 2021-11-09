@@ -171,8 +171,7 @@ static ScriptOrigin GetScriptOriginForScript(i::Isolate* isolate,
                                              i::Handle<i::Script> script) {
   i::Handle<i::Object> scriptName(script->GetNameOrSourceURL(), isolate);
   i::Handle<i::Object> source_map_url(script->source_mapping_url(), isolate);
-  i::Handle<i::Object> host_defined_options(script->host_defined_options(),
-                                            isolate);
+  i::Handle<i::Object> host_defined_options;
   ScriptOriginOptions options(script->origin_options());
   bool is_wasm = false;
 #if V8_ENABLE_WEBASSEMBLY
@@ -2116,10 +2115,10 @@ MaybeLocal<Value> Script::Run(Local<Context> context,
   }
 
   i::Handle<i::Object> receiver = isolate->global_proxy();
-  // TODO(cbruni, chromium:1244145): Remove once migrated to the context.
-  i::Handle<i::Object> options(
-      i::Script::cast(fun->shared().script()).host_defined_options(), isolate);
   Local<Value> result;
+  i::Handle<i::Object> options = host_defined_options.IsEmpty()
+                                     ? isolate->factory()->empty_fixed_array()
+                                     : Utils::OpenHandle(*host_defined_options);
   has_pending_exception = !ToLocal<Value>(
       i::Execution::CallScript(isolate, fun, receiver, options), &result);
 
@@ -2509,10 +2508,6 @@ i::ScriptDetails GetScriptDetails(
                                   origin_options);
   script_details.line_offset = resource_line_offset;
   script_details.column_offset = resource_column_offset;
-  script_details.host_defined_options =
-      host_defined_options.IsEmpty()
-          ? isolate->factory()->empty_fixed_array()
-          : Utils::OpenHandle(*(host_defined_options));
   if (!source_map_url.IsEmpty()) {
     script_details.source_map_url = Utils::OpenHandle(*(source_map_url));
   }
@@ -2616,7 +2611,12 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (!maybe.ToLocal(&unbound)) return MaybeLocal<Module>();
   i::Handle<i::SharedFunctionInfo> shared = Utils::OpenHandle(*unbound);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  return ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(shared));
+  i::Handle<i::Object> host_defined_options =
+      source->host_defined_options.IsEmpty()
+          ? i_isolate->factory()->empty_fixed_array()
+          : Utils::OpenHandle(*source->host_defined_options);
+  return ToApiHandle<Module>(
+      i_isolate->factory()->NewSourceTextModule(shared, host_defined_options));
 }
 
 namespace {
@@ -2740,11 +2740,15 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInternal(
     i::Isolate* isolate = function->GetIsolate();
     i::Handle<i::SharedFunctionInfo> shared(function->shared(), isolate);
     i::Handle<i::Script> script(i::Script::cast(shared->script()), isolate);
+    i::Handle<i::Object> host_defined_options =
+        source->host_defined_options.IsEmpty()
+            ? isolate->factory()->empty_fixed_array()
+            : Utils::OpenHandle(*source->host_defined_options);
     // TODO(cbruni, v8:12302): Avoid creating tempory ScriptOrModule objects.
     auto script_or_module = i::Handle<i::ScriptOrModule>::cast(
         isolate->factory()->NewStruct(i::SCRIPT_OR_MODULE_TYPE));
     script_or_module->set_resource_name(script->name());
-    script_or_module->set_host_defined_options(script->host_defined_options());
+    script_or_module->set_host_defined_options(*host_defined_options);
 #ifdef V8_SCRIPTORMODULE_LEGACY_LIFETIME
     i::Handle<i::ArrayList> list =
         i::handle(script->script_or_modules(), isolate);
@@ -2839,8 +2843,13 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (has_pending_exception) isolate->ReportPendingMessages();
   RETURN_ON_FAILED_EXECUTION(Module);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  RETURN_ESCAPED(
-      ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(sfi)));
+  // TODO(cleanup)
+  i::Handle<i::Object> options =
+      origin.GetHostDefinedOptions().IsEmpty()
+          ? i_isolate->factory()->empty_fixed_array()
+          : Utils::OpenHandle(*origin.GetHostDefinedOptions());
+  RETURN_ESCAPED(ToApiHandle<Module>(
+      i_isolate->factory()->NewSourceTextModule(sfi, options)));
 }
 
 uint32_t ScriptCompiler::CachedDataVersionTag() {
