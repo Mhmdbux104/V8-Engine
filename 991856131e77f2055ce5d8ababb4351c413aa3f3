@@ -33,6 +33,24 @@
       "message": "Could you explain me why this is so complicated? Intuitively I would expect something like\n\nif new_size \u003c\u003d old_capacity then use the old_capacity\nelse new_capacity \u003d calculate_new_capacity(old_capacity, new_size);\n...",
       "revId": "991856131e77f2055ce5d8ababb4351c413aa3f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557aab48_0b09ed92",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-09T09:57:02Z",
+      "side": 1,
+      "message": "You are right, it should be fixed now.",
+      "parentUuid": "2ddd1e6d_2dbc0d83",
+      "revId": "991856131e77f2055ce5d8ababb4351c413aa3f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
