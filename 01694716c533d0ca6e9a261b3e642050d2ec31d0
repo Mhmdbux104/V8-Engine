@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582e697e_130e8cd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-11-09T09:57:03Z",
+      "side": 1,
+      "message": "lgtm with a question.",
+      "revId": "01694716c533d0ca6e9a261b3e642050d2ec31d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b553aeb_5b83aa75",
+        "filename": "test/cctest/test-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5699,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-11-09T09:57:03Z",
+      "side": 1,
+      "message": "The test does not seem to match this comment?",
+      "range": {
+        "startLine": 5698,
+        "startChar": 0,
+        "endLine": 5699,
+        "endChar": 64
+      },
+      "revId": "01694716c533d0ca6e9a261b3e642050d2ec31d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
