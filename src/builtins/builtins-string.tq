@@ -252,4 +252,123 @@ builtin StringCharAt(implicit context: Context)(
   // And return the single character string with only that {code}
   return StringFromSingleCharCode(code);
 }
+
+macro EqualContent<T1: type, T2: type>(
+    a: ConstSlice<T1>, b: ConstSlice<T2>): bool {
+  const length = a.length;
+  if (length != b.length) return false;
+  if (a.GCUnsafeStartPointer() == b.GCUnsafeStartPointer()) return true;
+  let aFirst = a.UncheckedAtIndex(0);
+  let bFirst = b.UncheckedAtIndex(0);
+  let aLast = a.UncheckedAtIndex(length - 1);
+  let bLast = b.UncheckedAtIndex(length - 1);
+  while (aFirst.offset <= aLast.offset) {
+    if (*aFirst != *bFirst || *aLast != *bLast) return false;
+    aFirst = unsafe::AddOffset(aFirst, 1);
+    aLast = unsafe::AddOffset(aLast, -1);
+    bFirst = unsafe::AddOffset(bFirst, 1);
+    bLast = unsafe::AddOffset(bFirst, -1);
+  }
+  return true;
+}
+
+extern macro IntlAsciiCollationWeightsL1(): RawPtr<uint8>;
+extern macro IntlAsciiCollationWeightsL3(): RawPtr<uint8>;
+
+macro IntlAsciiCollationWeightL1(c: char8): uint8 labels _Bailout {
+  return IntlAsciiCollationWeightsL1()[Convert<intptr>(Convert<uint32>(c))];
+}
+macro IntlAsciiCollationWeightL1(c: char16): uint8 labels Bailout {
+  if (c > 255) goto Bailout;
+  return IntlAsciiCollationWeightsL1()[Convert<intptr>(Convert<uint32>(c))];
+}
+
+macro IntlAsciiCollationWeightL3(c: char8): uint8 labels _Bailout {
+  return IntlAsciiCollationWeightsL3()[Convert<intptr>(Convert<uint32>(c))];
+}
+macro IntlAsciiCollationWeightL3(c: char16): uint8 labels Bailout {
+  if (c > 255) goto Bailout;
+  return IntlAsciiCollationWeightsL3()[Convert<intptr>(Convert<uint32>(c))];
+}
+
+macro LocaleCompareFastPath<T1: type, T2: type>(
+    left: ConstSlice<T1>, right: ConstSlice<T2>): Number labels Bailout {
+  if (EqualContent(left, right)) return 0;
+  let leftIt = left.Iterator();
+  let rightIt = right.Iterator();
+  while (true) {
+    try {
+      const leftWeight =
+          IntlAsciiCollationWeightL1(leftIt.Next() otherwise goto LeftExhausted)
+          otherwise Bailout;
+      if (leftWeight == 0) goto Bailout;
+      const rightWeight =
+          IntlAsciiCollationWeightL1(rightIt.Next() otherwise return 1)
+          otherwise Bailout;
+      if (rightWeight == 0) goto Bailout;
+      if (leftWeight == rightWeight) continue;
+      if (leftWeight < rightWeight) return -1;
+      return 1;
+    } label LeftExhausted {
+      const rightWeight =
+          IntlAsciiCollationWeightL1(rightIt.Next() otherwise break)
+          otherwise Bailout;
+      if (rightWeight == 0) goto Bailout;
+      return -1;
+    }
+  }
+  leftIt = left.Iterator();
+  rightIt = right.Iterator();
+  while (true) {
+    try {
+      const leftWeight =
+          IntlAsciiCollationWeightL3(leftIt.Next() otherwise goto LeftExhausted)
+          otherwise Bailout;
+      dcheck(leftWeight != 0);
+      const rightWeight =
+          IntlAsciiCollationWeightL3(rightIt.Next() otherwise return 1)
+          otherwise Bailout;
+      dcheck(rightWeight != 0);
+      if (rightWeight == 0) goto Bailout;
+      if (leftWeight == rightWeight) continue;
+      if (leftWeight < rightWeight) return -1;
+    } label LeftExhausted {
+      const rightWeight =
+          IntlAsciiCollationWeightL3(rightIt.Next() otherwise break)
+          otherwise Bailout;
+      dcheck(rightWeight != 0);
+      return -1;
+    }
+  }
+  unreachable;
+}
+
+transitioning builtin StringFastLocaleCompare(implicit context: Context)(
+    localeCompareFn: JSFunction, left: JSAny, right: JSAny): JSAny {
+  if (TaggedEqual(left, right)) return SmiConstant(0);
+  try {
+    const left = Cast<String>(left) otherwise Bailout;
+    StringToSlice(left) otherwise LeftOneByte, LeftTwoByte;
+  } label LeftOneByte(leftSlice: ConstSlice<char8>) {
+    try {
+      const right = Cast<String>(right) otherwise Bailout;
+      StringToSlice(right) otherwise RightOneByte, RightTwoByte;
+    } label RightOneByte(rightSlice: ConstSlice<char8>) {
+      return LocaleCompareFastPath(leftSlice, rightSlice) otherwise Bailout;
+    } label RightTwoByte(rightSlice: ConstSlice<char16>) {
+      return LocaleCompareFastPath(leftSlice, rightSlice) otherwise Bailout;
+    }
+  } label LeftTwoByte(leftSlice: ConstSlice<char16>) {
+    try {
+      const right = Cast<String>(right) otherwise Bailout;
+      StringToSlice(right) otherwise RightOneByte, RightTwoByte;
+    } label RightOneByte(rightSlice: ConstSlice<char8>) {
+      return LocaleCompareFastPath(leftSlice, rightSlice) otherwise Bailout;
+    } label RightTwoByte(rightSlice: ConstSlice<char16>) {
+      return LocaleCompareFastPath(leftSlice, rightSlice) otherwise Bailout;
+    }
+  } label Bailout deferred {
+    return Call(context, localeCompareFn, left, right);
+  }
+}
 }
