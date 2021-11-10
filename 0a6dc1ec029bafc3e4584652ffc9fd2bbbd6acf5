@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04b233f_f57b211b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T08:09:07Z",
+      "side": 1,
+      "message": "Thanks a lot, I totally missed this part. I refactored this method a bit to make this more clear with better DCHECKs.",
+      "parentUuid": "2db2e3a8_4cf30963",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd3fd10_2e5a6ec4",
@@ -101,6 +119,24 @@
       "writtenOn": "2021-11-09T16:46:01Z",
       "side": 1,
       "message": "This condition should always be true I think (I just ran all tests with CHECK(false) in the else-branch).",
+      "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748f29ff_5f6044d1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T08:09:07Z",
+      "side": 1,
+      "message": "Done (some refactoring).",
+      "parentUuid": "6cd3fd10_2e5a6ec4",
       "revId": "0a6dc1ec029bafc3e4584652ffc9fd2bbbd6acf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
