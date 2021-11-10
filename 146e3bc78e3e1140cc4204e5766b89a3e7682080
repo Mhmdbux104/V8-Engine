@@ -16,6 +16,46 @@
       "message": "Thanks, LGTM!",
       "revId": "146e3bc78e3e1140cc4204e5766b89a3e7682080",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4706fe_c0f0d473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T17:14:07Z",
+      "side": 1,
+      "message": "Since you asked before, lgtm :) ",
+      "revId": "146e3bc78e3e1140cc4204e5766b89a3e7682080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86893572_f3d1091a",
+        "filename": "src/handles/handles-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T17:14:07Z",
+      "side": 1,
+      "message": "If this is such a hot path (I believe that), then maybe we should even think about how we could use some anchor/dummy state to avoid branches here and always be able to CloseScope() on an anchor/dummy without branch.\n\n(I guess this is all just relevant if a scope is moved away which doesn\u0027t look like the majority of uses.)",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "146e3bc78e3e1140cc4204e5766b89a3e7682080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
