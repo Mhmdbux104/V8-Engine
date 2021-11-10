@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d95430_5212acde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T12:11:38Z",
+      "side": 1,
+      "message": "Are we already finching this config somewhere?",
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d12a70_bf63423f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T12:11:38Z",
+      "side": 1,
+      "message": "Please describe what the change is doing, e.g. replacing the fixed G offset with the platform-specific kMaxPCRelativeCodeRangeInMB constant.",
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "575a19f8_905530fa",
@@ -14,6 +48,69 @@
       "writtenOn": "2021-11-10T12:00:33Z",
       "side": 1,
       "message": "Michael, PTAL @ heap\nJakob, PTAL @ all\n",
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "effbdb08_9bf4454d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T12:11:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c798d78_f7f82231",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T12:11:38Z",
+      "side": 1,
+      "message": "Doesn\u0027t this mean that it doesn\u0027t work with pointer compression enabled?",
+      "range": {
+        "startLine": 107,
+        "startChar": 37,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c74235_63e75d2a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-10T12:11:38Z",
+      "side": 1,
+      "message": "not that it should matter: static constexpr?",
+      "range": {
+        "startLine": 1643,
+        "startChar": 4,
+        "endLine": 1643,
+        "endChar": 9
+      },
       "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
