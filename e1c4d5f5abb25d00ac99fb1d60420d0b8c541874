@@ -479,6 +479,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66575ac9_fb86343c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 10261,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-10T20:33:31Z",
+      "side": 1,
+      "message": "Ah right, you would have to do some cast-dance to have an internal implementation that is not directly exposed.\n\nv8::internal::NativeContext inherits from v8::internal::Context, that should be possible to store in a v8::Local\u003cv8::Context\u003e or v8::Local\u003cv8::Data\u003e since you only really care about the address in the end.",
+      "parentUuid": "16c10492_63f5734b",
+      "range": {
+        "startLine": 10261,
+        "startChar": 0,
+        "endLine": 10261,
+        "endChar": 27
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ff0f536_29a24f4a",
         "filename": "src/execution/isolate.h",
         "patchSetId": 9
