@@ -63,6 +63,30 @@
       },
       "revId": "b45e6c6edda60ffc9a8a8d4f6ba3046ab60042e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84d708c_0ea6eb37",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-10T16:40:02Z",
+      "side": 1,
+      "message": "Good point. It looks like `node` and `use` are loop variables, while `loop` is a constant parameter, so this call seems unnecessary. Thanks for looking into it!",
+      "parentUuid": "0ec8df49_b47eeef0",
+      "range": {
+        "startLine": 665,
+        "startChar": 12,
+        "endLine": 665,
+        "endChar": 21
+      },
+      "revId": "b45e6c6edda60ffc9a8a8d4f6ba3046ab60042e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
