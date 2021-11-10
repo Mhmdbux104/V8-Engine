@@ -5,6 +5,7 @@
 #include "src/profiler/profile-generator.h"
 
 #include <algorithm>
+#include <atomic>
 
 #include "include/v8-profiler.h"
 #include "src/base/lazy-instance.h"
@@ -910,6 +911,9 @@ CpuProfilingStatus CpuProfilesCollection::StartProfiling(
     }
   }
 
+  if (options.auto_sample()) {
+    atomic_auto_sample.fetch_add(1, std::memory_order_relaxed);
+  }
   current_profiles_.emplace_back(
       new CpuProfile(profiler_, title, options, std::move(delegate)));
   current_profiles_semaphore_.Signal();
@@ -932,6 +936,9 @@ CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
     finished_profiles_.push_back(std::move(*it));
     // Convert reverse iterator to matching forward iterator.
     current_profiles_.erase(--(it.base()));
+    if (profile->auto_sample()) {
+      atomic_auto_sample.fetch_sub(1, std::memory_order_relaxed);
+    }
   }
 
   current_profiles_semaphore_.Signal();
@@ -945,6 +952,9 @@ bool CpuProfilesCollection::IsLastProfile(const char* title) {
   return title[0] == '\0' || strcmp(current_profiles_[0]->title(), title) == 0;
 }
 
+bool CpuProfilesCollection::NeedAutoSample() {
+  return atomic_auto_sample.load(std::memory_order_relaxed) > 0;
+}
 
 void CpuProfilesCollection::RemoveProfile(CpuProfile* profile) {
   // Called from VM thread for a completed profile.

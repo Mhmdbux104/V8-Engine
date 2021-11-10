@@ -17,6 +17,7 @@
 #include "src/libsampler/sampler.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
+#include "src/objects/contexts.h"
 #include "src/profiler/cpu-profiler-inl.h"
 #include "src/profiler/profiler-stats.h"
 #include "src/profiler/symbolizer.h"
@@ -195,6 +196,9 @@ bool ProfilerEventsProcessor::ProcessCodeEvent() {
           record.NativeContextMoveEventRecord_;
       profiles_->UpdateNativeContextAddressForCurrentProfiles(
           nc_record.from_address, nc_record.to_address);
+    } else if (record.generic.type == CodeEventRecord::MANUAL_SAMPLE) {
+      ManualSampleEventRecord& ms_record = record.ManualSampleEventRecord_;
+      ms_record.semaphore_processed->Signal();
     } else {
       code_observer_->CodeEventHandlerInternal(record);
     }
@@ -212,6 +216,7 @@ void ProfilerEventsProcessor::CodeEventHandler(
     case CodeEventRecord::CODE_DISABLE_OPT:
     case CodeEventRecord::CODE_DELETE:
     case CodeEventRecord::NATIVE_CONTEXT_MOVE:
+    case CodeEventRecord::MANUAL_SAMPLE:
       Enqueue(evt_rec);
       break;
     case CodeEventRecord::CODE_DEOPT: {
@@ -309,8 +314,10 @@ void SamplingEventsProcessor::Run() {
       }
     }
 
-    // Schedule next sample.
-    sampler_->DoSample();
+    if (profiles_->NeedAutoSample()) {
+      // Schedule next sample.
+      sampler_->DoSample();
+    }
   }
 
   // Process remaining tick events.
@@ -331,6 +338,8 @@ void SamplingEventsProcessor::SetSamplingInterval(base::TimeDelta period) {
 
   StartSynchronously();
 }
+
+void SamplingEventsProcessor::Sample() { sampler_->DoSample(); }
 
 void* SamplingEventsProcessor::operator new(size_t size) {
   return AlignedAlloc(size, alignof(SamplingEventsProcessor));
@@ -515,11 +524,17 @@ CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
   profiles_->set_cpu_profiler(this);
   GetProfilersManager()->AddProfiler(isolate, this);
 
-  if (logging_mode == kEagerLogging) EnableLogging();
+  if (logging_mode_ == kEagerLogging) {
+    EnableLogging();
+  }
 }
 
 CpuProfiler::~CpuProfiler() {
-  DCHECK(!is_profiling_);
+  if (use_eager_profile_) {
+    StopProcessor();
+  } else {
+    DCHECK(!is_profiling_);
+  }
   GetProfilersManager()->RemoveProfiler(isolate_, this);
 
   DisableLogging();
@@ -538,6 +553,14 @@ void CpuProfiler::set_sampling_interval(base::TimeDelta value) {
 void CpuProfiler::set_use_precise_sampling(bool value) {
   DCHECK(!is_profiling_);
   use_precise_sampling_ = value;
+}
+
+void CpuProfiler::StartEagerProfiler() {
+  DCHECK(!is_profiling_);
+  DCHECK(logging_mode_ == kEagerLogging);
+  DCHECK(!use_eager_profile_);
+  use_eager_profile_ = true;
+  StartProcessorIfNotStarted();
 }
 
 void CpuProfiler::ResetProfiles() {
@@ -567,7 +590,11 @@ void CpuProfiler::DisableLogging() {
 }
 
 base::TimeDelta CpuProfiler::ComputeSamplingInterval() const {
-  return profiles_->GetCommonSamplingInterval();
+  base::TimeDelta sampling = profiles_->GetCommonSamplingInterval();
+  if (sampling.InMicroseconds() == 0 && logging_mode_ == kEagerLogging) {
+    return base_sampling_interval_;
+  }
+  return sampling;
 }
 
 void CpuProfiler::AdjustSamplingInterval() {
@@ -586,6 +613,34 @@ void CpuProfiler::CollectSample() {
   if (processor_) {
     processor_->AddCurrentStack();
   }
+}
+
+CpuProfile* CpuProfiler::CollectProfile(const char* title,
+                                        MaybeLocal<v8::Context> context) {
+  DCHECK(is_profiling_);
+
+  // eager_profile means the processor's lifecycle is the same as the
+  // CpuProfiler's. This condition is necessary currently as CollectProfile is
+  // intended to be callable from multiple threads. In non eager mode there is
+  // potential for the processor to be shut down in the main thread before we
+  // get to call sample.
+  if (!use_eager_profile_ || processor_ == nullptr) {
+    return nullptr;
+  }
+  StartProfilingStatus status = profiles_->StartProfiling(
+      title, CpuProfilingOptions(kLeafNodeLineNumbers, 1, 0, context), nullptr);
+  switch (status) {
+    case CpuProfilingStatus::kAlreadyStarted:
+    case CpuProfilingStatus::kErrorTooManyProfilers:
+      return nullptr;
+    case CpuProfilingStatus::kStarted:
+      break;
+  }
+  processor_->Sample();
+  base::Semaphore pending_sample_semaphor(0);
+  PROFILE(isolate_, ManualSampleEvent(&pending_sample_semaphor));
+  pending_sample_semaphor.Wait();
+  return StopProfiling(title);
 }
 
 // static
@@ -651,7 +706,7 @@ void CpuProfiler::StartProcessorIfNotStarted() {
 CpuProfile* CpuProfiler::StopProfiling(const char* title) {
   if (!is_profiling_) return nullptr;
   const bool last_profile = profiles_->IsLastProfile(title);
-  if (last_profile) StopProcessor();
+  if (last_profile && !use_eager_profile_) StopProcessor();
   CpuProfile* result = profiles_->StopProfiling(title);
 
   AdjustSamplingInterval();

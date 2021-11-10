@@ -310,6 +310,12 @@ void ProfilerListener::NativeContextMoveEvent(Address from, Address to) {
   DispatchCodeEvent(evt_rec);
 }
 
+void ProfilerListener::ManualSampleEvent(base::Semaphore* semaphore_processed) {
+  CodeEventsContainer evt_rec(CodeEventRecord::MANUAL_SAMPLE);
+  evt_rec.ManualSampleEventRecord_.semaphore_processed = semaphore_processed;
+  DispatchCodeEvent(evt_rec);
+}
+
 void ProfilerListener::CodeDisableOptEvent(Handle<AbstractCode> code,
                                            Handle<SharedFunctionInfo> shared) {
   CodeEventsContainer evt_rec(CodeEventRecord::CODE_DISABLE_OPT);

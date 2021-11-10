@@ -294,15 +294,20 @@ class V8_EXPORT CpuProfilingOptions {
    *                             the profiler's sampling interval.
    * \param filter_context If specified, profiles will only contain frames
    *                       using this context. Other frames will be elided.
+   * \param auto_sample Specifies if this profile is sampled automatically
+   *                    or manually.
+   *
    */
   CpuProfilingOptions(
       CpuProfilingMode mode = kLeafNodeLineNumbers,
       unsigned max_samples = kNoSampleLimit, int sampling_interval_us = 0,
-      MaybeLocal<Context> filter_context = MaybeLocal<Context>());
+      MaybeLocal<Context> filter_context = MaybeLocal<Context>(),
+      bool auto_sample = true);
 
   CpuProfilingMode mode() const { return mode_; }
   unsigned max_samples() const { return max_samples_; }
   int sampling_interval_us() const { return sampling_interval_us_; }
+  int auto_sample() const { return auto_sample_; }
 
  private:
   friend class internal::CpuProfile;
@@ -314,6 +319,7 @@ class V8_EXPORT CpuProfilingOptions {
   unsigned max_samples_;
   int sampling_interval_us_;
   CopyablePersistentTraits<Context>::CopyablePersistent filter_context_;
+  bool auto_sample_;
 };
 
 /**

@@ -432,6 +432,8 @@ class CpuProfile {
     return options_.sampling_interval_us();
   }
 
+  bool auto_sample() const { return options_.auto_sample(); }
+
   base::TimeTicks start_time() const { return start_time_; }
   base::TimeTicks end_time() const { return end_time_; }
   CpuProfiler* cpu_profiler() const { return profiler_; }
@@ -547,6 +549,7 @@ class V8_EXPORT_PRIVATE CpuProfilesCollection {
   const char* GetName(Name name) { return resource_names_.GetName(name); }
   bool IsLastProfile(const char* title);
   void RemoveProfile(CpuProfile* profile);
+  bool NeedAutoSample();
 
   // Finds a common sampling interval dividing each CpuProfile's interval,
   // rounded up to the nearest multiple of the CpuProfiler's sampling interval.
@@ -574,6 +577,7 @@ class V8_EXPORT_PRIVATE CpuProfilesCollection {
   // Accessed by VM thread and profile generator thread.
   std::vector<std::unique_ptr<CpuProfile>> current_profiles_;
   base::Semaphore current_profiles_semaphore_;
+  std::atomic<int> atomic_auto_sample{0};
 };
 
 }  // namespace internal

@@ -37,9 +37,10 @@ class Symbolizer;
   V(REPORT_BUILTIN, ReportBuiltinEventRecord)    \
   V(CODE_DELETE, CodeDeleteEventRecord)
 
-#define VM_EVENTS_TYPE_LIST(V) \
-  CODE_EVENTS_TYPE_LIST(V)     \
-  V(NATIVE_CONTEXT_MOVE, NativeContextMoveEventRecord)
+#define VM_EVENTS_TYPE_LIST(V)                         \
+  CODE_EVENTS_TYPE_LIST(V)                             \
+  V(NATIVE_CONTEXT_MOVE, NativeContextMoveEventRecord) \
+  V(MANUAL_SAMPLE, ManualSampleEventRecord)
 
 class CodeEventRecord {
  public:
@@ -108,6 +109,12 @@ class NativeContextMoveEventRecord : public CodeEventRecord {
  public:
   Address from_address;
   Address to_address;
+};
+
+// Signals that a manual sample has been generated
+class ManualSampleEventRecord : public CodeEventRecord {
+ public:
+  base::Semaphore* semaphore_processed;
 };
 
 // A record type for sending samples from the main thread/signal handler to the
@@ -182,6 +189,7 @@ class V8_EXPORT_PRIVATE ProfilerEventsProcessor : public base::Thread,
   void AddSample(TickSample sample);
 
   virtual void SetSamplingInterval(base::TimeDelta) {}
+  virtual void Sample() {}
 
  protected:
   ProfilerEventsProcessor(Isolate* isolate, Symbolizer* symbolizer,
@@ -202,6 +210,7 @@ class V8_EXPORT_PRIVATE ProfilerEventsProcessor : public base::Thread,
   ProfilerCodeObserver* code_observer_;
   CpuProfilesCollection* profiles_;
   std::atomic_bool running_{true};
+  std::atomic_bool auto_sampling_{true};
   base::ConditionVariable running_cond_;
   base::Mutex running_mutex_;
   LockedQueue<CodeEventsContainer> events_buffer_;
@@ -228,6 +237,8 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
   void Run() override;
 
   void SetSamplingInterval(base::TimeDelta period) override;
+
+  void Sample() override;
 
   // Tick sample events are filled directly in the buffer of the circular
   // queue (because the structure is of fixed width, but usually not all
@@ -341,9 +352,12 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   using StartProfilingStatus = CpuProfilingStatus;
 
   base::TimeDelta sampling_interval() const { return base_sampling_interval_; }
+  void StartEagerProfiler();
   void set_sampling_interval(base::TimeDelta value);
   void set_use_precise_sampling(bool);
   void CollectSample();
+  CpuProfile* CollectProfile(const char* title,
+                             MaybeLocal<v8::Context> context);
   size_t GetEstimatedMemoryUsage() const;
   StartProfilingStatus StartProfiling(
       const char* title, CpuProfilingOptions options = {},
@@ -404,6 +418,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   std::unique_ptr<ProfilerListener> profiler_listener_;
   std::unique_ptr<ProfilingScope> profiling_scope_;
   bool is_profiling_;
+  bool use_eager_profile_ = false;
 };
 
 }  // namespace internal
