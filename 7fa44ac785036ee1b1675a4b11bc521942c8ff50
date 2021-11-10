@@ -1,0 +1,282 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e1e7c72_c7361fb3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "v8:12196\n\nPlease add a brief explanation too.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d68346a_322a73e0",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "bLast",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22aaa042_38de0eb2",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "I wonder how much we\u0027d improve by moving this extref closer to the root register. Seems like a good microbenchmark to check this.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661d0add_3e0c9905",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Please add a comment here and below that the range check isn\u0027t needed because size \u003d\u003d 256.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ca63fe_82f8031e",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Would it make sense to add a Convert override from char8 to intptr?",
+      "range": {
+        "startLine": 282,
+        "startChar": 39,
+        "endLine": 282,
+        "endChar": 63
+      },
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05f9ca2_36210a46",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Haven\u0027t we already checked this as `fooWeigth \u003d\u003d 0` above?",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf9ef59_283129fc",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Let\u0027s explain this check is to rule out combining chars, same above. Actually we could skip the weight check for 1-byte strings, no?",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc71b6af_e145c3b0",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Please comment why -1 (\u003d length wins if L1-equal). Same above for the opposite case.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6da180_e4974ab7",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Could this also be unreachable? We know the strings are 1. not equal and 2. of equal length. So there must be some L3 diff found if we reach this loop.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059dcde2_387fd0e1",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "otherwise unreachable, also below (the loop above ensures this)",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614794cb_19b0a5a5",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "please also dcheck leftL1 \u003d\u003d rightL1",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a08d8a51_52e8a6ed",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "If the comment above holds then this could be unreachable too.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b38864e_c2f53f4b",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Wdyt about moving this to CheckString in TF?",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95015744_96e90371",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "UNREACHABLE()",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4274c2_efe560e5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6658,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Please rewrite this to check the actual values of arg1 and arg2. If that doesn\u0027t work for some reason, please move next to the arity check, change to a DCHECK, and explain in a comment.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b80799_dc895ea5",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1052,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T08:04:49Z",
+      "side": 1,
+      "message": "Please also update here.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
