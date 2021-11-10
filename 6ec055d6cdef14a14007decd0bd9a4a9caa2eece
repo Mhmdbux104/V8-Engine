@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1092c69_1eef0039",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-10T09:29:15Z",
+      "side": 1,
+      "message": "This is actually public: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/shared-function-info.h;drc\u003d13bcdc5b381a128bf5836813a7d2e129ff6dcb82;l\u003d411\n\nBut you\u0027re right, it makes more sense if they\u0027re private. I\u0027ll change it.",
+      "parentUuid": "c1f26eba_ed52145d",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 18
+      },
+      "revId": "6ec055d6cdef14a14007decd0bd9a4a9caa2eece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92395908_3befb7e0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-09T16:49:53Z",
       "side": 1,
       "message": "Maybe rename to Mutable/ImmutableFlags?",
+      "range": {
+        "startLine": 24,
+        "startChar": 16,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "6ec055d6cdef14a14007decd0bd9a4a9caa2eece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4039c6ac_a051d4a8",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-10T09:29:15Z",
+      "side": 1,
+      "message": "These flags are not really immutable, since available_baseline_code can be changed. I think adding the suffix Immutable here would be misleading.",
+      "parentUuid": "92395908_3befb7e0",
       "range": {
         "startLine": 24,
         "startChar": 16,
