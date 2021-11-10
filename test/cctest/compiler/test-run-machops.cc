@@ -7613,6 +7613,41 @@ TEST(Regression12330) {
 }
 #endif  // V8_TARGET_ARCH_64_BIT
 
+#if V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_LOONG64
+
+TEST(Regression12331) {
+  BufferedRawMachineAssemblerTester<int64_t> m(MachineType::Int64(),
+                                               MachineType::Int64());
+  BufferedRawMachineAssemblerTester<int64_t> n(MachineType::Int64());
+
+  Node* Mul_RR = m.Int64Mul(m.Parameter(0), m.Parameter(1));
+  Node* Mul_RI = n.Int64Mul(n.Parameter(0), n.Int64Constant(0x100000001));
+
+  m.Return(Mul_RR);
+  n.Return(Mul_RI);
+  FOR_INT64_INPUTS(i) { CHECK_EQ(m.Call(i, 0x100000001), n.Call(i)); }
+}
+
+TEST(Regression12332) {
+  BufferedRawMachineAssemblerTester<int64_t> m(
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64());
+  BufferedRawMachineAssemblerTester<int64_t> n(MachineType::Int64(),
+                                               MachineType::Int64());
+
+  Node* Add_RR =
+      m.Int64Add(m.Word64Shl(m.Parameter(0), m.Parameter(1)), m.Parameter(2));
+  Node* Add_RI =
+      n.Int64Add(n.Word64Shl(n.Parameter(0), n.Int64Constant(0x100000001)),
+                 n.Parameter(1));
+
+  m.Return(Add_RR);
+  n.Return(Add_RI);
+  FOR_INT64_INPUTS(i) {
+    CHECK_EQ(m.Call(i, 0x100000001, int64_t(0)), n.Call(i, int64_t(0)));
+  }
+}
+#endif  // V8_TARGET_ARCH_MIPS64 || V8_TARGET_ARCH_LOONG64
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
