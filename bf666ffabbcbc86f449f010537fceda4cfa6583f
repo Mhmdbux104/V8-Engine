@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08b240c3_054bd1c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "If we manage to allocate external code range close enough to embedded builtins then we enable the short builtin calls feature.\nBut if we fail to allocate the code range close enough and still want to use short builtin calls feature then we can do so by copying the embedded builtins code into the code range (i.e. by re-mapping).",
+      "parentUuid": "b2b24102_2653bea3",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfd14946_aaab6ee3",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-10T14:19:52Z",
       "side": 1,
       "message": "Is there a more specific tracking bug?",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce63cf9_f33e63c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "I think this one is fine. The fix is for the ext-code-space use case.",
+      "parentUuid": "cfd14946_aaab6ee3",
       "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081c8305_40e01e48",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "Right! Done.",
+      "parentUuid": "75dee076_f5684ca2",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0191567_fbf4f4ac",
@@ -71,6 +131,24 @@
       "writtenOn": "2021-11-10T14:19:52Z",
       "side": 1,
       "message": "Not sure I get this and the below change yet - what was the issue before and how do these changes fix it?",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876fc828_11ea2e22",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3524,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "The changes in this function and the below one do exactly (2) from the CL\u0027s description - if up to line 3775 we decided to use short builtin calls for this Isolate then do use them even if we fail to allocate the code range close enough to the embedded builtins (but in this case we\u0027ll still have to \"remap\" the builtins into code range). This seems to be a common scenario for arm64 where the max pc-relative distance is small compared to x64.",
+      "parentUuid": "a0191567_fbf4f4ac",
       "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5366a347_7777da3b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8cb530a_81330310",
+      "range": {
+        "startLine": 1640,
+        "startChar": 54,
+        "endLine": 1641,
+        "endChar": 9
+      },
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a02a9174_048967fb",
@@ -115,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed869800_26bd2a39",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "I was about to introduce another function GetFasterCPPCallRegion() that should return a potentially bigger region around C++ code from where even the full calls to C++ code are a bit faster (for example, +/- 4GB on x64).\nBut ok, I can introduce the helper later.",
+      "parentUuid": "a02a9174_048967fb",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2de3c440_714c2d49",
@@ -128,6 +248,30 @@
       "writtenOn": "2021-11-10T14:19:52Z",
       "side": 1,
       "message": "around",
+      "range": {
+        "startLine": 1952,
+        "startChar": 40,
+        "endLine": 1952,
+        "endChar": 47
+      },
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec4ed4b9_3b9b1708",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de3c440_714c2d49",
       "range": {
         "startLine": 1952,
         "startChar": 40,

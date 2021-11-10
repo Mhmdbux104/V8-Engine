@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "127e0ec7_25e5b45d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T20:20:08Z",
+      "side": 1,
+      "message": "I added a comment. This mode should help those embedders who don\u0027t enable pointer compression. It was made specifically for Node.js performance.",
+      "parentUuid": "3a942e2b_ac806275",
+      "range": {
+        "startLine": 107,
+        "startChar": 37,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c74235_63e75d2a",
