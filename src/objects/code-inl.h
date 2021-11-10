@@ -1214,7 +1214,12 @@ inline Object DeoptimizationLiteralArray::get(PtrComprCageBase cage_base,
 
 inline void DeoptimizationLiteralArray::set(int index, Object value) {
   MaybeObject maybe = MaybeObject::FromObject(value);
-  if (value.IsHeapObject() &&
+  // Select whether to store this deoptimization literal as a weak pointer. Maps
+  // must be strong because they can be used as part of the description for how
+  // to materialize an object upon deoptimization, in which case it is possible
+  // to reach the code that requires the Map without anything else holding a
+  // strong pointer to that Map.
+  if (value.IsHeapObject() && !value.IsMap() &&
       Code::IsWeakObjectInOptimizedCode(HeapObject::cast(value))) {
     maybe = MaybeObject::MakeWeak(maybe);
   }
