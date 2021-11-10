@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10ebc3b_ccdb035a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-11-10T21:30:35Z",
+      "side": 1,
+      "message": "This removes a \"helpful\" feature that was just causing confusion for MinGW users, and doesn\u0027t affect normal Chromium/V8 builds at all. WDYT?",
+      "revId": "19139c737c4b517c2c7b290ec8ddc43e8919425c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
