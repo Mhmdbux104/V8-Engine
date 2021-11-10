@@ -1500,7 +1500,11 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     sub(sp, sp, r0);
     // Update stack pointer.
     addi(dest, sp, Operand(-kSystemPointerSize));
-    addi(r0, actual_parameter_count, Operand(1));
+    if (!kJSArgcIncludesReceiver) {
+      addi(r0, actual_parameter_count, Operand(1));
+    } else {
+      mr(r0, actual_parameter_count);
+    }
     mtctr(r0);
 
     bind(&copy);
