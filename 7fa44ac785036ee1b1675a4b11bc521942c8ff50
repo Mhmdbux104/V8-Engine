@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1f61b3_44039182",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T09:29:21Z",
+      "side": 1,
+      "message": "I\u0027ve seen accesses to large offsets (0x1d90) to be significantly slower than small offsets.",
+      "parentUuid": "b04f3cea_ee143f34",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "661d0add_3e0c9905",
@@ -169,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d81008d_0b456f82",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T09:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b687df84_edba484d",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cf9ef59_283129fc",
@@ -200,6 +236,24 @@
       "side": 1,
       "message": "This is not just about combining chars. There are ignored characters in ASCII such as most code points up to 0x1F. If such a character follows, then the strings might still compare equal.",
       "parentUuid": "0cf9ef59_283129fc",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f12c9d_3310f0b2",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T09:29:21Z",
+      "side": 1,
+      "message": "Re equal: once we reach the loop after EqualContent, I think we know lhs !\u003d rhs.\n\nRe comment: please add one here and above in any case, the algo is involved enough to help future readers along.\n\nRe rightWeight \u003d\u003d 0: Not sure I understand this check. If lhs and rhs compare equal up to the common length, and rhs[common_length] is not a combining mark, then the comparison result is (lhs.length - rhs.length). The only reason to bail out would be a combining mark, which we approximate in the C++ algo as \u0027outside ASCII range\u0027.",
+      "parentUuid": "5560ba28_18bbe3f8",
       "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -362,6 +416,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3c30edb_27630b3d",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T09:29:21Z",
+      "side": 1,
+      "message": "Dann bitte fuer left, wenn moeglich ;)",
+      "parentUuid": "19836a8e_d908e81d",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95015744_96e90371",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
@@ -391,6 +463,24 @@
       "side": 1,
       "message": "Unfortunately, I don\u0027t think it is at the moment because the builtin is added unconditionally. I guess I should move the builtin to a different .tq file that\u0027s only included on intl-builds.",
       "parentUuid": "95015744_96e90371",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fbf67f_43988088",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8103,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T09:29:21Z",
+      "side": 1,
+      "message": "Should be fine as long as we only call the builtin in intl-builds?",
+      "parentUuid": "c98352e6_83e6eaec",
       "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
