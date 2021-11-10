@@ -55,6 +55,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ea4a56cc_c9e7003e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T13:52:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f7394e_8e91e8ab",
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10319d57_620e1324",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T13:52:39Z",
+      "side": 1,
+      "message": "Not yet. It\u0027s controlled by a build flag, so finching is complicated. Once it\u0027ll be stable enough we\u0027ll temporarily enable it in Canaries.",
+      "parentUuid": "43d95430_5212acde",
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "575a19f8_905530fa",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -110,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad4905a_fddeb3f1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T13:52:39Z",
+      "side": 1,
+      "message": "Right, when pointer compression is enabled, the code range is allocated inside the pointer compression cage, so it can\u0027t be allocated near the embedded builtins.",
+      "parentUuid": "5c798d78_f7f82231",
+      "range": {
+        "startLine": 107,
+        "startChar": 37,
+        "endLine": 107,
+        "endChar": 71
+      },
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c74235_63e75d2a",
@@ -123,6 +183,30 @@
       "writtenOn": "2021-11-10T12:11:38Z",
       "side": 1,
       "message": "not that it should matter: static constexpr?",
+      "range": {
+        "startLine": 1643,
+        "startChar": 4,
+        "endLine": 1643,
+        "endChar": 9
+      },
+      "revId": "b0d0f3ece9baa9217cb92866f75b760b46f6d1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460305c0_1ad3159c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-10T13:52:39Z",
+      "side": 1,
+      "message": "I guess constexpr should be enough. Done.",
+      "parentUuid": "c9c74235_63e75d2a",
       "range": {
         "startLine": 1643,
         "startChar": 4,
