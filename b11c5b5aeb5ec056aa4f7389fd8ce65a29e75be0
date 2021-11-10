@@ -22,6 +22,30 @@
       },
       "revId": "b11c5b5aeb5ec056aa4f7389fd8ce65a29e75be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977b8058_f5a1cff7",
+        "filename": "generated/luci-notify.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-10T16:38:42Z",
+      "side": 0,
+      "message": "Since the experiment_builder uses the v8_notifier function; it notified on \"FAILURE\" and \"INFRA_FAILURE\" which I think includes compilation failures.",
+      "parentUuid": "2962fcad_1e6ef2d8",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 92
+      },
+      "revId": "b11c5b5aeb5ec056aa4f7389fd8ce65a29e75be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
