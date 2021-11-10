@@ -231,7 +231,7 @@ class RegExpAssertion final : public RegExpTree {
     END_OF_INPUT = 3,
     BOUNDARY = 4,
     NON_BOUNDARY = 5,
-    LAST_TYPE = NON_BOUNDARY,
+    LAST_ASSERTION_TYPE = NON_BOUNDARY,
   };
   explicit RegExpAssertion(AssertionType type) : assertion_type_(type) {}
 
