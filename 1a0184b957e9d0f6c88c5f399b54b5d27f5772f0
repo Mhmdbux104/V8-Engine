@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08921e1_698c45f8",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-11-10T13:24:21Z",
+      "side": 1,
+      "message": "string-\u003eIsPrivateName()",
+      "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e548c531_8c53f6ff",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-11-10T13:24:21Z",
+      "side": 1,
+      "message": "I believe ClassLiteral::Property\u0027s underlying var is the entire reason why all of the other code in this CL exists: we eagerly create variables while parsing the literal and resolve to them for ClassLiteral::Property. At that point we don\u0027t have internalized strings yet (on-heap), so we create this shadow scope.\n\nI think what we could do instead is: Simply parse the class. Once you get a class literal out, you nuke the contents of the class literal and attach the ScopeInfo. The nuked variables aren\u0027t used anywhere yet except for by ClassLiteral::Property. You can update those as you do here by set_private_name_var(...LookupInScopeInfo) which at that point will deserialize the variables. Right before doing this you can Internalize the AstRawStrings since you\u0027re anyway on the main thread and it\u0027s fine to do so at this point. LookupInScope info will automatically do the equivalent of \"UpdateReparsedVariable\": the variables have been nuked and LookupInScopeInfo will \"cache\" the lookup result in the variable maps. When we run scope resolution after this, all references to those properties will automatically correctly resolve through LookupInScopeInfo or the variable-map cache on the ClassScope.",
+      "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
