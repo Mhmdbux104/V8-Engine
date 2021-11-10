@@ -182,15 +182,15 @@ class V8_EXPORT SnapshotCreator {
 template <class T>
 size_t SnapshotCreator::AddData(Local<Context> context, Local<T> object) {
   T* object_ptr = *object;
-  internal::Address* p = reinterpret_cast<internal::Address*>(object_ptr);
-  return AddData(context, *p);
+  internal::Address p = reinterpret_cast<internal::Address>(object_ptr);
+  return AddData(context, p);
 }
 
 template <class T>
 size_t SnapshotCreator::AddData(Local<T> object) {
   T* object_ptr = *object;
-  internal::Address* p = reinterpret_cast<internal::Address*>(object_ptr);
-  return AddData(*p);
+  internal::Address p = reinterpret_cast<internal::Address>(object_ptr);
+  return AddData(p);
 }
 
 }  // namespace v8

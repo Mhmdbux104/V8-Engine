@@ -101,9 +101,8 @@ void Generate_PushArguments(MacroAssembler* masm, Register array, Register argc,
   }
   __ jmp(&entry);
   __ bind(&loop);
-  Operand value(array, counter, times_system_pointer_size, 0);
-  if (element_type == ArgumentsElementType::kHandle) {
-    __ movq(kScratchRegister, value);
+  Operand value = Operand(array, counter, times_system_pointer_size, 0);
+  if (element_type != ArgumentsElementType::kHandle) {
     value = Operand(kScratchRegister, 0);
   }
   __ Push(value);

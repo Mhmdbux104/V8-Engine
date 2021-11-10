@@ -57,7 +57,7 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
 
   static void MoveGlobal(Address** from, Address** to);
 
-  static Handle<Object> CopyGlobal(Address* location);
+  static IndirectHandle<Object> CopyGlobal(Address* location);
 
   static void Destroy(Address* location);
 
@@ -99,22 +99,22 @@ class V8_EXPORT_PRIVATE GlobalHandles final {
   ~GlobalHandles();
 
   // Creates a new global handle that is alive until Destroy is called.
-  Handle<Object> Create(Object value);
-  Handle<Object> Create(Address value);
+  IndirectHandle<Object> Create(Object value);
+  IndirectHandle<Object> Create(Address value);
 
   template <typename T>
-  inline Handle<T> Create(T value);
+  inline IndirectHandle<T> Create(T value);
 
-  Handle<Object> CreateTraced(Object value, Address* slot,
-                              GlobalHandleDestructionMode destruction_mode,
-                              GlobalHandleStoreMode store_mode,
-                              bool is_on_stack);
-  Handle<Object> CreateTraced(Object value, Address* slot,
-                              GlobalHandleDestructionMode destruction_mode,
-                              GlobalHandleStoreMode store_mode);
-  Handle<Object> CreateTraced(Address value, Address* slot,
-                              GlobalHandleDestructionMode destruction_mode,
-                              GlobalHandleStoreMode store_mode);
+  IndirectHandle<Object> CreateTraced(
+      Object value, Address* slot, GlobalHandleDestructionMode destruction_mode,
+      GlobalHandleStoreMode store_mode, bool is_on_stack);
+  IndirectHandle<Object> CreateTraced(
+      Object value, Address* slot, GlobalHandleDestructionMode destruction_mode,
+      GlobalHandleStoreMode store_mode);
+  IndirectHandle<Object> CreateTraced(
+      Address value, Address* slot,
+      GlobalHandleDestructionMode destruction_mode,
+      GlobalHandleStoreMode store_mode);
 
   void RecordStats(HeapStats* stats);
 
@@ -296,8 +296,8 @@ class EternalHandles final {
   V8_EXPORT_PRIVATE void Create(Isolate* isolate, Object object, int* index);
 
   // Grab the handle for an existing EternalHandle.
-  inline Handle<Object> Get(int index) {
-    return Handle<Object>(GetLocation(index));
+  inline IndirectHandle<Object> Get(int index) {
+    return IndirectHandle<Object>(GetLocation(index));
   }
 
   // Iterates over all handles.

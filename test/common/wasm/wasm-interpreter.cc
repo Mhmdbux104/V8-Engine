@@ -1201,8 +1201,10 @@ class WasmInterpreterInternals {
         codemap_(module, module_bytes_.data(), zone),
         isolate_(instance_object->GetIsolate()),
         instance_object_(instance_object),
-        reference_stack_(isolate_->global_handles()->Create(
-            ReadOnlyRoots(isolate_).empty_fixed_array())),
+        reference_stack_(
+            isolate_->global_handles()
+                ->Create(ReadOnlyRoots(isolate_).empty_fixed_array())
+                .ToHandle()),
         frames_(zone) {}
 
   ~WasmInterpreterInternals() {
@@ -1498,7 +1500,9 @@ class WasmInterpreterInternals {
       caught_exception_stack->FillWithHoles(
           0, code->side_table->max_control_stack_height);
       frames_.back().caught_exception_stack =
-          isolate_->global_handles()->Create(*caught_exception_stack);
+          isolate_->global_handles()
+              ->Create(*caught_exception_stack)
+              .ToHandle();
     }
     frames_.back().caught_exception_stack->set(handler->target_control_index,
                                                *exception_object);
@@ -4013,7 +4017,8 @@ class WasmInterpreterInternals {
     new_ref_stack->FillWithHoles(static_cast<int>(old_size),
                                  static_cast<int>(new_size));
     isolate_->global_handles()->Destroy(reference_stack_.location());
-    reference_stack_ = isolate_->global_handles()->Create(*new_ref_stack);
+    reference_stack_ =
+        isolate_->global_handles()->Create(*new_ref_stack).ToHandle();
   }
 
   sp_t StackHeight() { return sp_ - stack_.get(); }
@@ -4157,7 +4162,9 @@ void NopFinalizer(const v8::WeakCallbackInfo<void>& data) {
 Handle<WasmInstanceObject> MakeWeak(
     Isolate* isolate, Handle<WasmInstanceObject> instance_object) {
   Handle<WasmInstanceObject> weak_instance =
-      isolate->global_handles()->Create<WasmInstanceObject>(*instance_object);
+      isolate->global_handles()
+          ->Create<WasmInstanceObject>(*instance_object)
+          .ToHandle();
   Address* global_handle_location = weak_instance.location();
   GlobalHandles::MakeWeak(global_handle_location, global_handle_location,
                           &NopFinalizer, v8::WeakCallbackType::kParameter);

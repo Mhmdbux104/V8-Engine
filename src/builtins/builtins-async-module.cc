@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/builtins/builtins-utils-inl.h"
+#include "src/handles/global-handles-inl.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/objects-inl.h"
 
@@ -11,8 +12,9 @@ namespace internal {
 
 BUILTIN(CallAsyncModuleFulfilled) {
   HandleScope handle_scope(isolate);
-  Handle<SourceTextModule> module(args.at<SourceTextModule>(0));
-  SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module);
+  IndirectHandle<SourceTextModule> module(
+      isolate->global_handles()->Create(*args.at<SourceTextModule>(0)));
+  SourceTextModule::AsyncModuleExecutionFulfilled(isolate, module.ToHandle());
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
@@ -21,9 +23,11 @@ BUILTIN(CallAsyncModuleRejected) {
 
   // Arguments should be a SourceTextModule and an exception object.
   DCHECK_EQ(args.length(), 2);
-  Handle<SourceTextModule> module(args.at<SourceTextModule>(0));
+  IndirectHandle<SourceTextModule> module(
+      isolate->global_handles()->Create(*args.at<SourceTextModule>(0)));
   Handle<Object> exception(args.at(1));
-  SourceTextModule::AsyncModuleExecutionRejected(isolate, module, exception);
+  SourceTextModule::AsyncModuleExecutionRejected(isolate, module.ToHandle(),
+                                                 exception);
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
