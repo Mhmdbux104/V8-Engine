@@ -367,8 +367,9 @@ uint32_t Isolate::CurrentEmbeddedBlobDataSize() {
       std::memory_order::memory_order_relaxed);
 }
 
-base::AddressRegion Isolate::GetShortBuiltinsCallRegion() {
-  DCHECK_LT(CurrentEmbeddedBlobCodeSize(), kShortBuiltinCallsBoundary);
+// static
+base::AddressRegion Isolate::GetEmbeddedBuiltinsVicinityRegion(size_t radius) {
+  DCHECK_LT(CurrentEmbeddedBlobCodeSize(), radius);
   Address embedded_blob_code_start =
       reinterpret_cast<Address>(CurrentEmbeddedBlobCode());
   if (embedded_blob_code_start == kNullAddress) {
@@ -378,10 +379,8 @@ base::AddressRegion Isolate::GetShortBuiltinsCallRegion() {
   Address embedded_blob_code_end =
       embedded_blob_code_start + CurrentEmbeddedBlobCodeSize();
   Address region_start =
-      (embedded_blob_code_end > kShortBuiltinCallsBoundary)
-          ? (embedded_blob_code_end - kShortBuiltinCallsBoundary)
-          : 0;
-  Address region_end = embedded_blob_code_start + kShortBuiltinCallsBoundary;
+      (embedded_blob_code_end > radius) ? (embedded_blob_code_end - radius) : 0;
+  Address region_end = embedded_blob_code_start + radius;
   return base::AddressRegion(region_start, region_end - region_start);
 }
 
@@ -3518,8 +3517,13 @@ void Isolate::CreateAndSetEmbeddedBlob() {
 }
 
 void Isolate::MaybeRemapEmbeddedBuiltinsIntoCodeRange() {
-  if (!is_short_builtin_calls_enabled() || V8_ENABLE_NEAR_CODE_RANGE_BOOL ||
-      !RequiresCodeRange()) {
+  if (!is_short_builtin_calls_enabled() || !RequiresCodeRange()) {
+    return;
+  }
+  if (V8_ENABLE_NEAR_CODE_RANGE_BOOL &&
+      GetShortBuiltinsCallRegion().contains(heap_.code_region())) {
+    // The embedded builtins are within the pc-relative reach from the code
+    // range, so there's no need to remap embedded builtins.
     return;
   }
 
@@ -3752,10 +3756,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       }
     }
     if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
-      // When enable short builtin calls by near code range, the
-      // code range should be close (<2GB) to the embedded blob to use
-      // pc-relative calls.
-      is_short_builtin_calls_enabled_ =
+      // The short builtin calls could still be enabled if allocated code range
+      // is close enough to embedded builtins so that the latter could be
+      // reached using pc-relative (short) calls/jumps.
+      is_short_builtin_calls_enabled_ |=
           GetShortBuiltinsCallRegion().contains(heap_.code_region());
     }
   }
