@@ -455,6 +455,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16c10492_63f5734b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 10261,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-11-10T08:04:17Z",
+      "side": 1,
+      "message": "Thanks for the clarification. it seems that I cannot hold internal datastructures like i::Handle\u003ci::NativeContext\u003e in a V8_EXPORT class under include/ is this correct ?",
+      "parentUuid": "5e45d983_50152bf5",
+      "range": {
+        "startLine": 10261,
+        "startChar": 0,
+        "endLine": 10261,
+        "endChar": 27
+      },
+      "revId": "e1c4d5f5abb25d00ac99fb1d60420d0b8c541874",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9ff0f536_29a24f4a",
         "filename": "src/execution/isolate.h",
         "patchSetId": 9
