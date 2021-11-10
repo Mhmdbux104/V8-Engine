@@ -1636,9 +1636,18 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return V8_SHORT_BUILTIN_CALLS_BOOL && is_short_builtin_calls_enabled_;
   }
 
-  // Returns a region from which it's possible to make short calls/jumps to
-  // embedded builtins or empty region if there's no embedded blob.
-  static base::AddressRegion GetShortBuiltinsCallRegion();
+  // Returns a region from which it's possible to make pc-relative (short)
+  // calls/jumps to embedded builtins or empty region if there's no embedded
+  // blob.
+  static base::AddressRegion GetShortBuiltinsCallRegion() {
+    constexpr size_t max_pc_relative_code_range =
+        kMaxPCRelativeCodeRangeInMB * MB;
+    if (max_pc_relative_code_range == 0) {
+      // Return empty region if pc-relative calls are not supported.
+      return base::AddressRegion(kNullAddress, 0);
+    }
+    return GetEmbeddedBuiltinsVicinityRegion(max_pc_relative_code_range);
+  }
 
   void set_array_buffer_allocator(v8::ArrayBuffer::Allocator* allocator) {
     array_buffer_allocator_ = allocator;
@@ -1939,6 +1948,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 #endif
 
   void Deinit();
+
+  // Returns a region of given "radius" arround embedded builtins location
+  // or empty region if there's no embedded blob.
+  static base::AddressRegion GetEmbeddedBuiltinsVicinityRegion(size_t radius);
 
   static void SetIsolateThreadLocals(Isolate* isolate,
                                      PerIsolateThreadData* data);
