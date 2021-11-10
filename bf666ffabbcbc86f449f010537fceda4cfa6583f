@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b24102_2653bea3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "Do you mean \u0027close enough to\u0027? If not, I\u0027m confused.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd14946_aaab6ee3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "Is there a more specific tracking bug?",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75dee076_f5684ca2",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "Don\u0027t we have to do the same overflow check here?",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0191567_fbf4f4ac",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3524,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "Not sure I get this and the below change yet - what was the issue before and how do these changes fix it?",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cb530a_81330310",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "Also if there\u0027s no rip-relative calls.",
+      "range": {
+        "startLine": 1640,
+        "startChar": 54,
+        "endLine": 1641,
+        "endChar": 9
+      },
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02a9174_048967fb",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "q: Why this wrapper around GetEmbeddedBuiltinsVicinityRegion? If possible please just combine the two functions.",
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de3c440_714c2d49",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1952,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-10T14:19:52Z",
+      "side": 1,
+      "message": "around",
+      "range": {
+        "startLine": 1952,
+        "startChar": 40,
+        "endLine": 1952,
+        "endChar": 47
+      },
+      "revId": "bf666ffabbcbc86f449f010537fceda4cfa6583f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
