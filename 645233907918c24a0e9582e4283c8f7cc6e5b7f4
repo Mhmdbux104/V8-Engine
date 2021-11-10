@@ -33,6 +33,46 @@
       "message": "Forgot to add Nico! 😊 ",
       "revId": "645233907918c24a0e9582e4283c8f7cc6e5b7f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bfa78d_2828c65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-10T10:08:24Z",
+      "side": 1,
+      "message": "LGTM except for nit",
+      "revId": "645233907918c24a0e9582e4283c8f7cc6e5b7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe7fd54_757e5e63",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-10T10:08:24Z",
+      "side": 1,
+      "message": "nit: use build_flags_[\"DEBUG\"] \u003d DEBUG_BOOL; instead",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "645233907918c24a0e9582e4283c8f7cc6e5b7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
