@@ -85,7 +85,7 @@ String16 stackTraceIdToString(uintptr_t id);
 
 }  // namespace v8_inspector
 
-// See third_party/inspector_protocol/crdtp/serializer_traits.h.
+// See third_party/inspector_protocol/crdtp/protocol_traits.h.
 namespace v8_crdtp {
 
 template <>
@@ -102,12 +102,6 @@ struct ProtocolTypeTraits<v8_inspector::protocol::Binary> {
                           v8_inspector::protocol::Binary* value);
   static void Serialize(const v8_inspector::protocol::Binary& value,
                         std::vector<uint8_t>* bytes);
-};
-
-template <>
-struct SerializerTraits<v8_inspector::protocol::Binary> {
-  static void Serialize(const v8_inspector::protocol::Binary& binary,
-                        std::vector<uint8_t>* out);
 };
 
 namespace detail {
