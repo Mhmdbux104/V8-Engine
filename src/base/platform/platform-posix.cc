@@ -823,6 +823,65 @@ void OS::StrNCpy(char* dest, int length, const char* src, size_t n) {
   strncpy(dest, src, n);
 }
 
+// ----------------------------------------------------------------------------
+// POSIX virtual memory reservation support.
+//
+
+OS::AddressSpaceReservation OS::ReserveVirtualAddressSpace(void* hint,
+                                                           size_t size,
+                                                           size_t alignment) {
+  // On POSIX, virtual address space reservations are backed by private,
+  // anonymous memory mappings.
+  void* reservation =
+      OS::Allocate(hint, size, alignment, OS::MemoryPermission::kNoAccess);
+  if (!reservation) return AddressSpaceReservation();
+  return AddressSpaceReservation(reservation, size);
+}
+
+bool OS::FreeAddressSpaceReservation(OS::AddressSpaceReservation& reservation) {
+  return OS::Free(reservation.base(), reservation.size());
+}
+
+OS::AddressSpaceReservation OS::CreateSubReservation(
+    OS::AddressSpaceReservation& reservation, void* addr, size_t size) {
+  DCHECK(reservation.contains(addr, size));
+
+  // size_t page_size = AllocatePageSize();
+  // DCHECK_EQ(0, size % page_size);
+  // DCHECK_EQ(0, alignment % page_size);
+  // hint = AlignedAddress(hint, alignment);
+  return AddressSpaceReservation(addr, size);
+}
+
+bool OS::DeleteSubReservation(AddressSpaceReservation& reservation) {
+  return true;
+}
+
+bool OS::ReplaceReservedRegionWithPrivateMapping(
+    OS::AddressSpaceReservation& reservation, void* addr, size_t size,
+    MemoryPermission access) {
+  // The region is already mmap'ed, so it just has to be made accessible now.
+  DCHECK(reservation.contains(addr, size));
+  return OS::SetPermissions(addr, size, access);
+}
+
+bool OS::UnmapPrivateMappingInReservedAddressSpace(
+    AddressSpaceReservation& reservation, void* addr, size_t size) {
+  DCHECK(reservation.contains(addr, size));
+  return OS::DecommitPages(addr, size);
+}
+
+/*
+bool VirtualMemoryReservation::ReplaceRegionWithSharedMapping(
+    void* addr, size_t size, OS::MemoryPermission access, uintptr_t handle,
+    size_t offset) {
+  return false;
+}
+
+bool VirtualMemoryReservation::UnmapSharedMapping(void* addr, size_t size) {
+  return false;
+}
+*/
 
 // ----------------------------------------------------------------------------
 // POSIX thread support.

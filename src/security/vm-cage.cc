@@ -10,6 +10,7 @@
 #include "src/base/cpu.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/utils/random-number-generator.h"
+#include "src/base/virtual-memory-space-page-allocator.h"
 #include "src/flags/flags.h"
 #include "src/utils/allocation.h"
 
@@ -230,7 +231,7 @@ static Address DetermineAddressSpaceLimit() {
   return address_space_limit;
 }
 
-bool V8VirtualMemoryCage::Initialize(PageAllocator* page_allocator) {
+bool V8VirtualMemoryCage::Initialize(v8::VirtualMemorySpace* vms) {
   // Take the number of virtual address bits into account when determining the
   // size of the cage. For example, if there are only 39 bits available, split
   // evenly between userspace and kernel, then userspace can only address 256GB
@@ -271,17 +272,17 @@ bool V8VirtualMemoryCage::Initialize(PageAllocator* page_allocator) {
   DCHECK_LE(cage_size, address_space_limit);
 
   if (create_fake_cage) {
-    return InitializeAsFakeCage(page_allocator, cage_size, size_to_reserve);
+    return InitializeAsFakeCage(vms, cage_size, size_to_reserve);
   } else {
     // TODO(saelo) if this fails, we could still fall back to creating a fake
     // cage. Decide if that would make sense.
     const bool use_guard_regions = true;
-    return Initialize(page_allocator, cage_size, use_guard_regions);
+    return Initialize(vms, cage_size, use_guard_regions);
   }
 }
 
-bool V8VirtualMemoryCage::Initialize(v8::PageAllocator* page_allocator,
-                                     size_t size, bool use_guard_regions) {
+bool V8VirtualMemoryCage::Initialize(v8::VirtualMemorySpace* vms, size_t size,
+                                     bool use_guard_regions) {
   CHECK(!initialized_);
   CHECK(!disabled_);
   CHECK(base::bits::IsPowerOfTwo(size));
@@ -297,7 +298,7 @@ bool V8VirtualMemoryCage::Initialize(v8::PageAllocator* page_allocator,
   // Which of these options is ultimately taken likey depends on how frequently
   // cage reservation failures occur in practice.
   size_t reservation_size;
-  while (!reservation_base_ && size >= kVirtualMemoryCageMinimumSize) {
+  while (!virtual_memory_space_ && size >= kVirtualMemoryCageMinimumSize) {
     reservation_size = size;
     if (use_guard_regions) {
       reservation_size += 2 * kVirtualMemoryCageGuardRegionSize;
@@ -308,32 +309,41 @@ bool V8VirtualMemoryCage::Initialize(v8::PageAllocator* page_allocator,
     // PA anyway uses MAP_JIT for V8 mappings. Further, we want to eventually
     // move JIT pages out of the cage, at which point we'd like to forbid
     // making pages inside the cage executable, and so don't want MAP_JIT.
-    Address hint = RoundDown(
-        reinterpret_cast<Address>(page_allocator->GetRandomMmapAddr()),
-        kVirtualMemoryCageAlignment);
-    reservation_base_ = reinterpret_cast<Address>(page_allocator->AllocatePages(
-        reinterpret_cast<void*>(hint), reservation_size,
-        kVirtualMemoryCageAlignment, PageAllocator::kNoAccess));
-    if (!reservation_base_) {
+    Address hint =
+        RoundDown(reinterpret_cast<Address>(vms->GetRandomPageAddress()),
+                  kVirtualMemoryCageAlignment);
+    virtual_memory_space_ =
+        vms->AllocateSubSpace(reinterpret_cast<void*>(hint), reservation_size,
+                              kVirtualMemoryCageAlignment);
+    if (!virtual_memory_space_) {
       size /= 2;
     }
   }
 
-  if (!reservation_base_) return false;
+  if (!virtual_memory_space_) return false;
 
+  reservation_base_ =
+      reinterpret_cast<Address>(virtual_memory_space_->GetBase());
   base_ = reservation_base_;
   if (use_guard_regions) {
     base_ += kVirtualMemoryCageGuardRegionSize;
   }
 
-  page_allocator_ = page_allocator;
   size_ = size;
   end_ = base_ + size_;
   reservation_size_ = reservation_size;
 
-  cage_page_allocator_ = std::make_unique<base::BoundedPageAllocator>(
-      page_allocator_, base_, size_, page_allocator_->AllocatePageSize(),
-      base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized);
+  if (use_guard_regions) {
+    CHECK(virtual_memory_space_->AllocateGuardPagesAt(
+        reinterpret_cast<void*>(reservation_base_),
+        kVirtualMemoryCageGuardRegionSize));
+    CHECK(virtual_memory_space_->AllocateGuardPagesAt(
+        reinterpret_cast<void*>(end_), kVirtualMemoryCageGuardRegionSize));
+  }
+
+  cage_page_allocator_ =
+      std::make_unique<base::VirtualMemorySpacePageAllocator>(
+          virtual_memory_space_.get());
 
   initialized_ = true;
   is_fake_cage_ = false;
@@ -341,8 +351,9 @@ bool V8VirtualMemoryCage::Initialize(v8::PageAllocator* page_allocator,
   return true;
 }
 
-bool V8VirtualMemoryCage::InitializeAsFakeCage(
-    v8::PageAllocator* page_allocator, size_t size, size_t size_to_reserve) {
+bool V8VirtualMemoryCage::InitializeAsFakeCage(v8::VirtualMemorySpace* vms,
+                                               size_t size,
+                                               size_t size_to_reserve) {
   CHECK(!initialized_);
   CHECK(!disabled_);
   CHECK(base::bits::IsPowerOfTwo(size));
@@ -350,6 +361,7 @@ bool V8VirtualMemoryCage::InitializeAsFakeCage(
   CHECK_GE(size, kVirtualMemoryCageMinimumSize);
   CHECK_LT(size_to_reserve, size);
 
+  /*
   // Use a custom random number generator here to ensure that we get uniformly
   // distributed random numbers. We figure out the available address space
   // ourselves, and so are potentially better positioned to determine a good
@@ -401,13 +413,14 @@ bool V8VirtualMemoryCage::InitializeAsFakeCage(
       page_allocator_, base_, size_, reservation_size_);
 
   return true;
+  */
+  return false;
 }
 
 void V8VirtualMemoryCage::TearDown() {
   if (initialized_) {
-    cage_page_allocator_.reset();
-    CHECK(page_allocator_->FreePages(reinterpret_cast<void*>(reservation_base_),
-                                     reservation_size_));
+    // This destroys the sub space and frees the virtual memory reservation.
+    virtual_memory_space_.reset();
     base_ = kNullAddress;
     end_ = kNullAddress;
     size_ = 0;
@@ -415,7 +428,6 @@ void V8VirtualMemoryCage::TearDown() {
     reservation_size_ = 0;
     initialized_ = false;
     is_fake_cage_ = false;
-    page_allocator_ = nullptr;
   }
   disabled_ = false;
 }

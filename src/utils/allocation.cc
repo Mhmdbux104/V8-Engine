@@ -15,6 +15,7 @@
 #include "src/base/platform/wrappers.h"
 #include "src/base/sanitizer/lsan-page-allocator.h"
 #include "src/base/vector.h"
+#include "src/base/virtual-memory-space.h"
 #include "src/flags/flags.h"
 #include "src/init/v8.h"
 #include "src/security/vm-cage.h"
@@ -82,6 +83,11 @@ const int kAllocationTries = 2;
 v8::PageAllocator* GetPlatformPageAllocator() {
   DCHECK_NOT_NULL(GetPageAllocatorInitializer()->page_allocator());
   return GetPageAllocatorInitializer()->page_allocator();
+}
+
+v8::VirtualMemorySpace* GetPlatformVirtualMemorySpace() {
+  static base::LeakyObject<base::VirtualMemorySpace> vms;
+  return vms.get();
 }
 
 #ifdef V8_VIRTUAL_MEMORY_CAGE

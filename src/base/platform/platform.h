@@ -116,6 +116,8 @@ inline intptr_t InternalGetExistingThreadLocal(intptr_t index) {
 #endif  // V8_NO_FAST_TLS
 
 class PageAllocator;
+class VirtualMemorySpace;
+class VirtualMemorySubSpace;
 class TimezoneCache;
 
 // ----------------------------------------------------------------------------
@@ -294,6 +296,8 @@ class V8_BASE_EXPORT OS {
   friend class MemoryMappedFile;
   friend class PosixMemoryMappedFile;
   friend class v8::base::PageAllocator;
+  friend class v8::base::VirtualMemorySpace;
+  friend class v8::base::VirtualMemorySubSpace;
 
   static size_t AllocatePageSize();
 
@@ -325,6 +329,72 @@ class V8_BASE_EXPORT OS {
                                                        size_t size);
 
   V8_WARN_UNUSED_RESULT static bool DecommitPages(void* address, size_t size);
+
+  class V8_BASE_EXPORT AddressSpaceReservation {
+   public:
+    AddressSpaceReservation() = default;
+    AddressSpaceReservation(void* base, size_t size)
+        : base_(base), size_(size) {}
+
+    void* base() const { return base_; }
+    size_t size() const { return size_; }
+
+    bool is_valid() const { return base_ != nullptr; }
+
+    bool contains(void* region_addr, size_t region_size) {
+      Address base = reinterpret_cast<Address>(base_);
+      Address region_base = reinterpret_cast<Address>(region_addr);
+      return (region_base >= base) &&
+             ((region_base + region_size) <= (base + size_));
+    }
+
+    constexpr explicit operator bool() const { return is_valid(); }
+
+#if V8_OS_FUCHSIA
+    xz::vmar const vmar() { return vmar_; }
+#endif
+
+   private:
+    void* base_ = nullptr;
+    size_t size_ = 0;
+
+#if V8_OS_FUCHSIA
+    zx::vmar vmar_;
+#endif
+  };
+
+  V8_WARN_UNUSED_RESULT static AddressSpaceReservation
+  ReserveVirtualAddressSpace(void* hint, size_t size, size_t alignment);
+
+  V8_WARN_UNUSED_RESULT static bool FreeAddressSpaceReservation(
+      AddressSpaceReservation& reservation);
+
+#if V8_OS_WINDOWS
+  V8_WARN_UNUSED_RESULT static bool SplitReservedAddressSpace(void* addr,
+                                                              size_t size);
+  V8_WARN_UNUSED_RESULT static bool MergReservedAddressSpace(void* addr,
+                                                             size_t size);
+#endif
+
+  V8_WARN_UNUSED_RESULT static AddressSpaceReservation CreateSubReservation(
+      AddressSpaceReservation& reservation, void* addr, size_t size);
+
+  V8_WARN_UNUSED_RESULT static bool DeleteSubReservation(
+      AddressSpaceReservation& reservation);
+
+  V8_WARN_UNUSED_RESULT static bool ReplaceReservedRegionWithPrivateMapping(
+      AddressSpaceReservation& reservation, void* addr, size_t size,
+      MemoryPermission access);
+
+  V8_WARN_UNUSED_RESULT static bool UnmapPrivateMappingInReservedAddressSpace(
+      AddressSpaceReservation& reservation, void* addr, size_t size);
+
+  /*
+  V8_WARN_UNUSED_RESULT static bool ReplaceRegionWithSharedMapping(void* addr,
+  size_t size, OS::MemoryPermission access, uintptr_t handle, size_t offset);
+
+  V8_WARN_UNUSED_RESULT static bool UnmapSharedMapping(void* addr, size_t size);
+  */
 
   static const int msPerSecond = 1000;
 
