@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8161cc_6a997c30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:43:54Z",
+      "side": 1,
+      "message": "Thanks, lgtm.",
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb582887_dc1e8d68",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:43:54Z",
+      "side": 1,
+      "message": "I wonder if this flag is ever unset; if not we could remove it and simplify.\n\nEdit: checked with Yang and it looks like we can remove the flag. Perhaps in a followup?",
+      "range": {
+        "startLine": 247,
+        "startChar": 22,
+        "endLine": 247,
+        "endChar": 42
+      },
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fe111d_91f3fdf5",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:43:54Z",
+      "side": 1,
+      "message": "q: Are these ordering optimizations for startup deserialization? I mainly ask because the contents of startup and code cache snapshots are presumably very different and optimizing for one may hurt the other.",
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd69d88_4ecd8379",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:43:54Z",
+      "side": 1,
+      "message": "rehashing",
+      "range": {
+        "startLine": 472,
+        "startChar": 65,
+        "endLine": 472,
+        "endChar": 74
+      },
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bcab853_d89ddc68",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:43:54Z",
+      "side": 1,
+      "message": "If it\u0027s because of rehashing, please remove this DCHECK and let\u0027s rely on the understandable NeedsRehashing in the next line.",
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
