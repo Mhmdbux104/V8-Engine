@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "231f6d57_3fd6c9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-11-11T03:07:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "c43ede01_3ac5fe3d",
+      "revId": "7a9ec733073b15126d298040368bd21b8f0e692d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f4e4956_f6cdbdf7",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-10T16:46:19Z",
       "side": 1,
       "message": "Style nit: variables should be lowercase: mul_rr, mul_ri.",
+      "range": {
+        "startLine": 7621,
+        "startChar": 10,
+        "endLine": 7621,
+        "endChar": 16
+      },
+      "revId": "7a9ec733073b15126d298040368bd21b8f0e692d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26b10e1c_8fab95d6",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7621,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-11-11T03:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4e4956_f6cdbdf7",
       "range": {
         "startLine": 7621,
         "startChar": 10,
