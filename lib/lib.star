@@ -29,6 +29,7 @@ def main_console_builder():
     def builder():
         console_view("main")
         console_view("ports")
+        console_view("memory")
         console_view("main-dev")
         console_view("ports-dev")
 
@@ -359,6 +360,12 @@ def multibranch_builder(**kwargs):
         v8_basic_builder(defaults_ci, bucket = branch.bucket, **args)
         added_builders.append(branch.bucket + "/" + kwargs["name"])
     return added_builders
+
+def main_multibranch_builder(**kwargs):
+    props = kwargs.pop("properties", {})
+    props["builder_group"] = "client.v8"
+    kwargs["properties"] = props
+    return multibranch_builder(**kwargs)
 
 def resolve_parent_tiggering(args, bucket_name, parent_builder):
     # By the time the generators are executed the parent_builder property
