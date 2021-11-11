@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7def6c6c_a6ad072b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-11T19:29:04Z",
+      "side": 1,
+      "message": "PTAL. This drops the new flag and the old behavior, making the old flag activate the new behavior instead.",
+      "revId": "39a25de2f5c1136e128aae7ba6211f6bbf7d6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
