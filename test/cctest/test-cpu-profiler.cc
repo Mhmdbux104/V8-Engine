@@ -1374,6 +1374,7 @@ static const char* call_function_test_source =
 //    19    19    (program) [-1] #2
 TEST(FunctionCallSample) {
   i::FLAG_allow_natives_syntax = true;
+  i::FLAG_concurrent_sparkplug = false;
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
 
@@ -1431,6 +1432,7 @@ static const char* function_apply_test_source =
 //    10    10    (program) [-1] #0 2
 TEST(FunctionApplySample) {
   i::FLAG_allow_natives_syntax = true;
+  i::FLAG_concurrent_sparkplug = false;
   LocalContext env;
   v8::HandleScope scope(env->GetIsolate());
 
@@ -1910,6 +1912,7 @@ static const char* inlining_test_source2 = R"(
 //     2    (program):0 0 #2
 TEST(Inlining2) {
   FLAG_allow_natives_syntax = true;
+  FLAG_concurrent_sparkplug = false;
   v8::Isolate* isolate = CcTest::isolate();
   LocalContext env;
   v8::CpuProfiler::UseDetailedSourcePositionsForProfiling(isolate);
@@ -1998,6 +2001,7 @@ static const char* cross_script_source_b = R"(
 
 TEST(CrossScriptInliningCallerLineNumbers) {
   i::FLAG_allow_natives_syntax = true;
+  i::FLAG_concurrent_sparkplug = false;
   v8::Isolate* isolate = CcTest::isolate();
   LocalContext env;
   v8::CpuProfiler::UseDetailedSourcePositionsForProfiling(isolate);
