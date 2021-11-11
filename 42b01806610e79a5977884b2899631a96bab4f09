@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7670d215_98190c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-11T13:21:00Z",
+      "side": 1,
+      "message": "Let\u0027s wait with this until after https://crrev.com/c/3275563 has landed and had a bit time to get build history.\n\nThis also needs to be communicated to sheriffs. Please call it \"memory\" (similar to how chromium called this console).\n\nIt also needs to be first-class, with all relevant links in the headers.",
+      "revId": "42b01806610e79a5977884b2899631a96bab4f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
