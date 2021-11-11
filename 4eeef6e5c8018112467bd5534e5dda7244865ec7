@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c437762e_3a228d36",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-11T12:20:40Z",
+      "side": 1,
+      "message": "I assume those you refactor in a separate CL?",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 6
+      },
+      "revId": "4eeef6e5c8018112467bd5534e5dda7244865ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
