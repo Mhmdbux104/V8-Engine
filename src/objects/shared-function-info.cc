@@ -482,13 +482,10 @@ void SharedFunctionInfo::DisableOptimization(BailoutReason reason) {
   }
 }
 
-// static
-template <typename IsolateT>
-void SharedFunctionInfo::InitFromFunctionLiteral(
-    IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
-    FunctionLiteral* lit, bool is_toplevel) {
-  DCHECK(!shared_info->name_or_scope_info(kAcquireLoad).IsScopeInfo());
+namespace {
 
+void InitSharedFunctionInfoFlagsFromFunctionLiteral(
+    Handle<SharedFunctionInfo> shared_info, FunctionLiteral* lit) {
   // When adding fields here, make sure DeclarationScope::AnalyzePartially is
   // updated accordingly.
   shared_info->set_internal_formal_parameter_count(
@@ -513,36 +510,15 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
                  IsClassConstructor(lit->kind()));
   shared_info->set_has_static_private_methods_or_accessors(
       lit->has_static_private_methods_or_accessors());
-
-  shared_info->set_is_toplevel(is_toplevel);
-  DCHECK(shared_info->outer_scope_info().IsTheHole());
-  if (!is_toplevel) {
-    Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
-    if (outer_scope) {
-      shared_info->set_outer_scope_info(*outer_scope->scope_info());
-      shared_info->set_private_name_lookup_skips_outer_class(
-          lit->scope()->private_name_lookup_skips_outer_class());
-    }
-  }
-
+  shared_info->set_private_name_lookup_skips_outer_class(
+      lit->scope()->private_name_lookup_skips_outer_class());
   shared_info->set_length(lit->function_length());
+}
 
-  // For lazy parsed functions, the following flags will be inaccurate since we
-  // don't have the information yet. They're set later in
-  // UpdateSharedFunctionFlagsAfterCompilation (compiler.cc), when the function
-  // is really parsed and compiled.
-  if (lit->ShouldEagerCompile()) {
-    shared_info->set_has_duplicate_parameters(lit->has_duplicate_parameters());
-    shared_info->UpdateAndFinalizeExpectedNofPropertiesFromEstimate(lit);
-    DCHECK_NULL(lit->produced_preparse_data());
-
-    // If we're about to eager compile, we'll have the function literal
-    // available, so there's no need to wastefully allocate an uncompiled data.
-    return;
-  }
-
-  shared_info->UpdateExpectedNofPropertiesFromEstimate(lit);
-
+template <typename IsolateT>
+void InitSharedFunctionInfoUncompiledDataFromFunctionLiteral(
+    IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
+    FunctionLiteral* lit) {
   Handle<UncompiledData> data;
 
   ProducedPreparseData* scope_data = lit->produced_preparse_data();
@@ -561,6 +537,46 @@ void SharedFunctionInfo::InitFromFunctionLiteral(
   shared_info->set_uncompiled_data(*data);
 }
 
+}  // namespace
+
+// static
+template <typename IsolateT>
+void SharedFunctionInfo::InitFromFunctionLiteral(
+    IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
+    FunctionLiteral* lit, bool is_toplevel) {
+  // We shouldn't have already initialised this SharedFunctionInfo with a scope.
+  DCHECK(!shared_info->name_or_scope_info(kAcquireLoad).IsScopeInfo());
+
+  InitSharedFunctionInfoFlagsFromFunctionLiteral(shared_info, lit);
+  shared_info->set_is_toplevel(is_toplevel);
+
+  DCHECK(shared_info->outer_scope_info().IsTheHole());
+  if (!is_toplevel) {
+    Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
+    if (outer_scope) {
+      shared_info->set_outer_scope_info(*outer_scope->scope_info());
+    }
+  }
+
+  // For lazy parsed functions, the following flags will be inaccurate since we
+  // don't have the information yet. They're set later in
+  // UpdateSharedFunctionFlagsAfterCompilation (compiler.cc), when the function
+  // is really parsed and compiled.
+  if (lit->ShouldEagerCompile()) {
+    shared_info->set_has_duplicate_parameters(lit->has_duplicate_parameters());
+    shared_info->UpdateAndFinalizeExpectedNofPropertiesFromEstimate(lit);
+    DCHECK_NULL(lit->produced_preparse_data());
+
+    // If we're about to eager compile, we'll have the function literal
+    // available, so there's no need to wastefully allocate an uncompiled data.
+    return;
+  }
+
+  shared_info->UpdateExpectedNofPropertiesFromEstimate(lit);
+  InitSharedFunctionInfoUncompiledDataFromFunctionLiteral(isolate, shared_info,
+                                                          lit);
+}
+
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     InitFromFunctionLiteral<Isolate>(Isolate* isolate,
                                      Handle<SharedFunctionInfo> shared_info,
@@ -569,6 +585,39 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
     InitFromFunctionLiteral<LocalIsolate>(
         LocalIsolate* isolate, Handle<SharedFunctionInfo> shared_info,
         FunctionLiteral* lit, bool is_toplevel);
+
+// static
+template <typename IsolateT>
+void SharedFunctionInfo::InitFromFunctionLiteralBeforeParseComplete(
+    IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
+    FunctionLiteral* lit) {
+  // As described in the function's doc comment, this is only allowed for
+  // top-level functions.
+  DCHECK(lit->scope()->outer_scope()->is_script_scope());
+  DCHECK(lit->scope()->is_function_scope());
+
+  // We shouldn't have already initialised this SharedFunctionInfo with a scope.
+  DCHECK(!shared_info->name_or_scope_info(kAcquireLoad).IsScopeInfo());
+
+  // We should never call this function for eagerly compiled functions.
+  DCHECK(!lit->ShouldEagerCompile());
+
+  InitSharedFunctionInfoFlagsFromFunctionLiteral(shared_info, lit);
+  shared_info->set_is_toplevel(false);
+
+  shared_info->UpdateExpectedNofPropertiesFromEstimate(lit);
+  InitSharedFunctionInfoUncompiledDataFromFunctionLiteral(isolate, shared_info,
+                                                          lit);
+}
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
+    InitFromFunctionLiteralBeforeParseComplete<Isolate>(
+        Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
+        FunctionLiteral* lit);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void SharedFunctionInfo::
+    InitFromFunctionLiteralBeforeParseComplete<LocalIsolate>(
+        LocalIsolate* isolate, Handle<SharedFunctionInfo> shared_info,
+        FunctionLiteral* lit);
 
 uint16_t SharedFunctionInfo::get_property_estimate_from_literal(
     FunctionLiteral* literal) {

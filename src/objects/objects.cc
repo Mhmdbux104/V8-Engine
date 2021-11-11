@@ -4975,6 +4975,27 @@ Object Script::GetNameOrSourceURL() {
   return name();
 }
 
+// static
+template <typename IsolateT>
+void Script::EnsureSharedFunctionInfosArray(IsolateT* isolate,
+                                            Handle<Script> script, int size) {
+  if (script->shared_function_info_count() > 0) {
+    DCHECK_LE(script->shared_function_info_count(),
+              script->shared_function_infos().length());
+    DCHECK_EQ(script->shared_function_info_count(), size);
+    return;
+  }
+  Handle<WeakFixedArray> infos(
+      isolate->factory()->NewWeakFixedArray(size, AllocationType::kOld));
+  script->set_shared_function_infos(*infos);
+}
+template void Script::EnsureSharedFunctionInfosArray(Isolate* isolate,
+                                                     Handle<Script> script,
+                                                     int size);
+template void Script::EnsureSharedFunctionInfosArray(LocalIsolate* isolate,
+                                                     Handle<Script> script,
+                                                     int size);
+
 template <typename IsolateT>
 MaybeHandle<SharedFunctionInfo> Script::FindSharedFunctionInfo(
     Handle<Script> script, IsolateT* isolate,

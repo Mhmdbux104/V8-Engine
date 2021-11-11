@@ -199,6 +199,10 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
                                              int code_offset);
   int GetLineNumber(int code_pos) const;
 
+  template <typename IsolateT>
+  static void EnsureSharedFunctionInfosArray(IsolateT* isolate,
+                                             Handle<Script> script, int size);
+
   // Look through the list of existing shared function infos to find one
   // that matches the function literal. Return empty handle if not found.
   template <typename IsolateT>
