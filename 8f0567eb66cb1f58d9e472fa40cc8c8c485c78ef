@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692c9289_6e7ecb8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-11T08:01:06Z",
+      "side": 1,
+      "message": "lgtm but i\u0027m confused",
+      "revId": "8f0567eb66cb1f58d9e472fa40cc8c8c485c78ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d309eb_6536db4c",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-11T08:01:06Z",
+      "side": 1,
+      "message": "I\u0027m confused, which variable does this shadow? The c0_ in AdvanceUntil? That\u0027s pretty surprising.",
+      "range": {
+        "startLine": 214,
+        "startChar": 29,
+        "endLine": 214,
+        "endChar": 31
+      },
+      "revId": "8f0567eb66cb1f58d9e472fa40cc8c8c485c78ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
