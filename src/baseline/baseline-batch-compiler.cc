@@ -174,7 +174,7 @@ class ConcurrentBaselineCompiler {
     }
 
     size_t GetMaxConcurrency(size_t worker_count) const override {
-      return incoming_queue_->size();
+      return incoming_queue_->size() > 0 ? 1 : 0;
     }
 
    private:
