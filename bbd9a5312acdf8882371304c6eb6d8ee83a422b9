@@ -33,6 +33,24 @@
       "message": "Please consider extracting this to a IsWeakObjectInDeoptimizationLiteralArray helper.",
       "revId": "bbd9a5312acdf8882371304c6eb6d8ee83a422b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8dfcff_948dd3eb",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-11T16:58:26Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "14617f14_1bb2d2bb",
+      "revId": "bbd9a5312acdf8882371304c6eb6d8ee83a422b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
