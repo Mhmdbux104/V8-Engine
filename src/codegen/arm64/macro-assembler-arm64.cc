@@ -1963,7 +1963,12 @@ void TurboAssembler::LoadEntryFromBuiltinIndex(Register builtin_index) {
 
 void TurboAssembler::LoadEntryFromBuiltin(Builtin builtin,
                                           Register destination) {
-  Ldr(destination, EntryFromBuiltinAsOperand(builtin));
+  if (root_array_available_ && options().enable_root_relative_access) {
+    Ldr(destination, EntryFromBuiltinAsOperand(builtin));
+  } else {
+    Ldr(destination,
+        Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
+  }
 }
 
 MemOperand TurboAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
@@ -1990,7 +1995,7 @@ void TurboAssembler::CallBuiltin(Builtin builtin) {
   } else {
     UseScratchRegisterScope temps(this);
     Register scratch = temps.AcquireX();
-    Ldr(scratch, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
+    LoadEntryFromBuiltin(builtin, scratch);
     Call(scratch);
   }
 }
@@ -2015,7 +2020,7 @@ void TurboAssembler::TailCallBuiltin(Builtin builtin) {
     // (i.e. `bti j`) landing pads for the tail-called code.
     Register temp = x17;
 
-    Ldr(temp, Operand(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET));
+    LoadEntryFromBuiltin(builtin, temp);
     Jump(temp);
   }
 }
