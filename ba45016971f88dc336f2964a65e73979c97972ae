@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "105ef7a0_2e8a0ef6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-11T12:32:49Z",
+      "side": 1,
+      "message": "PTAL again! I\u0027ve moved the implication to closer to the non readonly concurrent_sparkplug flag.",
+      "revId": "ba45016971f88dc336f2964a65e73979c97972ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
