@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d69efa_0fa0858c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-11T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7670d215_98190c90",
+      "revId": "42b01806610e79a5977884b2899631a96bab4f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e893564_77ba8d4c",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-11-11T13:23:48Z",
       "side": 1,
       "message": "Maybe let\u0027s have subcategories of the different checking options instead?\n\nASAN, MSAN, TSAN, UBSAN, CFI?",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "42b01806610e79a5977884b2899631a96bab4f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b7931e_a737db45",
+        "filename": "builders/multibranch/sanitizers.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-11T15:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e893564_77ba8d4c",
       "range": {
         "startLine": 11,
         "startChar": 5,
