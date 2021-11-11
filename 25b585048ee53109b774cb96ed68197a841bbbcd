@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4181bd_c39ff08f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:19:10Z",
+      "side": 1,
+      "message": "Thanks! Took me a while to understand the the reasoning :) Repeating here: previously it could happen that SBCs were disabled when code space was allocated too far from .text; but this CL changes logic s.t. SBC can remain enabled if we unembed builtins for that particular isolate.",
+      "revId": "25b585048ee53109b774cb96ed68197a841bbbcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
