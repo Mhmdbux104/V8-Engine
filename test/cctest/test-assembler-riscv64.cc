@@ -1993,7 +1993,6 @@ TEST(li_estimate) {
     CHECK(!memcmp(src, dst, sizeof(src)));                           \
   }
 
-#ifdef CAN_USE_RVV_INSTRUCTIONS
 UTEST_LOAD_STORE_RVV(vl, vs, E8, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
                      15, 16)
 // UTEST_LOAD_STORE_RVV(vl, vs, E8, 127, 127, 127, 127, 127, 127, 127)
@@ -2397,8 +2396,6 @@ UTEST_RVV_VNCLIP_E32M2_E16M1(vnclipu_vi, u)
 UTEST_RVV_VNCLIP_E32M2_E16M1(vnclip_vi, )
 
 #undef UTEST_RVV_VNCLIP_E32M2_E16M1
-
-#endif
 
 #undef __
 
