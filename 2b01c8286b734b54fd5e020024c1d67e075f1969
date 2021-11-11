@@ -22,6 +22,30 @@
       },
       "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e61489ac_c4b0be36",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2021-11-11T14:29:59Z",
+      "side": 0,
+      "message": "I\u0027m in favor of this. I would like to run an experiment to quantify the real world impact (it\u0027s one of the reasons I\u0027ve been adding the metrics recently). This would no doubt complicate the build a bit, but it shouldn\u0027t be that bad. WDYT?",
+      "parentUuid": "8f0c0a1a_206e86cf",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 12
+      },
+      "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
