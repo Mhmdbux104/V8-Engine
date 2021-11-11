@@ -306,6 +306,25 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfoForLiteral(
 }
 
 template <typename Impl>
+Handle<SharedFunctionInfo>
+FactoryBase<Impl>::NewSharedFunctionInfoForLiteralBeforeParseComplete(
+    FunctionLiteral* literal, Handle<Script> script) {
+  FunctionKind kind = literal->kind();
+  Handle<SharedFunctionInfo> shared =
+      NewSharedFunctionInfo(literal->GetName(isolate()), MaybeHandle<Code>(),
+                            Builtin::kCompileLazy, kind);
+  SharedFunctionInfo::InitFromFunctionLiteralBeforeParseComplete(
+      isolate(), shared, literal);
+  // We should set the script on the SharedFunctionInfo, but there shouldn't yet
+  // be a shared_function_infos array on the script, so don't try to set on
+  // that using SetScript.
+  DCHECK_EQ(script->shared_function_infos(),
+            read_only_roots().empty_weak_fixed_array());
+  shared->set_script(*script);
+  return shared;
+}
+
+template <typename Impl>
 Handle<SharedFunctionInfo> FactoryBase<Impl>::CloneSharedFunctionInfo(
     Handle<SharedFunctionInfo> other) {
   Map map = read_only_roots().shared_function_info_map();

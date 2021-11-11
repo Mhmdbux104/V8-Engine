@@ -562,6 +562,17 @@ class SharedFunctionInfo
                                       Handle<SharedFunctionInfo> shared_info,
                                       FunctionLiteral* lit, bool is_toplevel);
 
+  // Initialize a SharedFunctionInfo from a preparsed function literal, before
+  // the rest of the parse completed and scopes have been analyzed.
+  //
+  // This should only ever be called for functions we can start compiling before
+  // parse completes, which, due to variable hoisting and scope analysis, is in
+  // practice only top-level functions.
+  template <typename IsolateT>
+  static void InitFromFunctionLiteralBeforeParseComplete(
+      IsolateT* isolate, Handle<SharedFunctionInfo> shared_info,
+      FunctionLiteral* lit);
+
   // Updates the expected number of properties based on estimate from parser.
   void UpdateExpectedNofPropertiesFromEstimate(FunctionLiteral* literal);
   void UpdateAndFinalizeExpectedNofPropertiesFromEstimate(
