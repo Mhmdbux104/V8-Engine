@@ -16,6 +16,29 @@
       "message": "Let\u0027s wait with this until after https://crrev.com/c/3275563 has landed and had a bit time to get build history.\n\nThis also needs to be communicated to sheriffs. Please call it \"memory\" (similar to how chromium called this console).\n\nIt also needs to be first-class, with all relevant links in the headers.",
       "revId": "42b01806610e79a5977884b2899631a96bab4f09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e893564_77ba8d4c",
+        "filename": "builders/multibranch/sanitizers.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-11T13:23:48Z",
+      "side": 1,
+      "message": "Maybe let\u0027s have subcategories of the different checking options instead?\n\nASAN, MSAN, TSAN, UBSAN, CFI?",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "42b01806610e79a5977884b2899631a96bab4f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
