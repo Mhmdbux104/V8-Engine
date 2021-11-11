@@ -16,6 +16,23 @@
       "message": "Hello Jakob, would you please take a look? Thanks!",
       "revId": "bbd9a5312acdf8882371304c6eb6d8ee83a422b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14617f14_1bb2d2bb",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T06:10:15Z",
+      "side": 1,
+      "message": "Please consider extracting this to a IsWeakObjectInDeoptimizationLiteralArray helper.",
+      "revId": "bbd9a5312acdf8882371304c6eb6d8ee83a422b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
