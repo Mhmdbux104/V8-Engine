@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab75c701_d887b7b1",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-11T17:53:26Z",
+      "side": 0,
+      "message": "This doesn\u0027t correctly use the multi-branch builder yet, or there\u0027s a bug somewhere.\n\nNote that you need to delete my temporary generator from my last CL again. I think when it\u0027s still there it might overwrite the builders lists of the memory consoles, hence they are empty here.\n\nStrangely the builders are still in the main branch consoles. \n\nPlease review also the generated code on such non-trivial changes.",
+      "range": {
+        "startLine": 1830,
+        "startChar": 7,
+        "endLine": 1830,
+        "endChar": 21
+      },
+      "revId": "a30bb328b7a4cc8dad43a53b31508f8c65e3aca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
