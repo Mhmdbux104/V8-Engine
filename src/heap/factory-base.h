@@ -162,6 +162,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase
   Handle<SharedFunctionInfo> NewSharedFunctionInfoForLiteral(
       FunctionLiteral* literal, Handle<Script> script, bool is_toplevel);
 
+  Handle<SharedFunctionInfo> NewSharedFunctionInfoForLiteralBeforeParseComplete(
+      FunctionLiteral* literal, Handle<Script> script);
+
   // Create a copy of a given SharedFunctionInfo for use as a placeholder in
   // off-thread compilation
   Handle<SharedFunctionInfo> CloneSharedFunctionInfo(
