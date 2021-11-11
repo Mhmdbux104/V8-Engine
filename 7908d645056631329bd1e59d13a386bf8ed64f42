@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "7908d645056631329bd1e59d13a386bf8ed64f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6147190_2c67341b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-11T23:24:52Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "7908d645056631329bd1e59d13a386bf8ed64f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d34dcc_bc4d6c78",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-11T23:24:52Z",
+      "side": 1,
+      "message": "nit: BaseSpace?",
+      "range": {
+        "startLine": 244,
+        "startChar": 30,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "7908d645056631329bd1e59d13a386bf8ed64f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fc2400_79c888ba",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-11T23:24:52Z",
+      "side": 1,
+      "message": "Do we need to add a scope within #if-#endif? Otherwise, the semantics changes between debug/non-debug builds.",
+      "range": {
+        "startLine": 245,
+        "startChar": 39,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "7908d645056631329bd1e59d13a386bf8ed64f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
