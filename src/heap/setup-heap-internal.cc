@@ -804,6 +804,15 @@ void Heap::CreateInitialObjects() {
   set_feedback_vectors_for_profiling_tools(roots.undefined_value());
   set_pending_optimize_for_test_bytecode(roots.undefined_value());
   set_shared_wasm_memories(roots.empty_weak_array_list());
+#ifdef V8_ENABLE_WEBASSEMBLY
+  if (FLAG_experimental_wasm_stack_switching) {
+    std::unique_ptr<wasm::StackMemory> stack(
+        wasm::StackMemory::GetCurrentStackView(isolate()));
+    auto continuation =
+        WasmContinuationObject::New(isolate(), std::move(stack));
+    set_active_continuation(*continuation);
+  }
+#endif
 
   set_script_list(roots.empty_weak_array_list());
 
