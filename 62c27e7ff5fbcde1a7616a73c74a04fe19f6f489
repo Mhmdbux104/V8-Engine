@@ -33,6 +33,24 @@
       "message": "LGTM but soon we\u0027ll need a better solution, --no-concurrent-inlining is scheduled to be removed in a couple of weeks.",
       "revId": "62c27e7ff5fbcde1a7616a73c74a04fe19f6f489",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec161c5_6d15a477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-11T17:04:37Z",
+      "side": 1,
+      "message": "Interesting, thanks. I suppose --single-threaded or --predictable would be sufficient, although they seem a little more strict than necessary.",
+      "parentUuid": "e9110896_707f40ce",
+      "revId": "62c27e7ff5fbcde1a7616a73c74a04fe19f6f489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
