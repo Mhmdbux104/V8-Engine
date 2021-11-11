@@ -34,6 +34,24 @@
       "parentUuid": "b3e61bf5_53564b95",
       "revId": "82f272cf357b28e6cb7bbe723f075f40ddd2a3d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a1f7bf_47032a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-11-11T09:27:30Z",
+      "side": 1,
+      "message": "I ran an experiment to measure impact on the hot path, specifically the TickSample::Init path.\nFor this I wrote a unit test profiling a simple script invoking CollectSample on the cpu profiler.\n\nTo try to get meaningful result, I modified CollectSample so that it triggers a million sample and averaged the timings for 50 invocations of CollectSample.\nThe test execution on this diff include an EmbedderState set on the isolate to include GetRawEmbedderContext().\ntimings can be found here https://docs.google.com/spreadsheets/d/1QDo59kiBpAdsiPeq2bazuaZUtj0nVqYM2J3ilzTcbKk/edit#gid\u003d0\n\nI also sampled the test with `perf`, I included the diff for TickSample Init.\n\nOverall the diffs all seems to be hidden behind the noise of this experiment.",
+      "parentUuid": "5d621b14_00ab6914",
+      "revId": "82f272cf357b28e6cb7bbe723f075f40ddd2a3d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
