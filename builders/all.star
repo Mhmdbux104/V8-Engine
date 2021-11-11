@@ -4,6 +4,7 @@
 
 exec("/multibranch/main.star")
 exec("/multibranch/ports.star")
+exec("/multibranch/sanitizers.star")
 exec("/chromium.star")
 exec("/clusterfuzz.star")
 exec("/experiments.star")
