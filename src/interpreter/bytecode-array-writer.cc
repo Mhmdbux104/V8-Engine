@@ -162,6 +162,7 @@ void BytecodeArrayWriter::BindLabel(BytecodeLabel* label) {
 }
 
 void BytecodeArrayWriter::BindLoopHeader(BytecodeLoopHeader* loop_header) {
+  if (exit_seen_in_block_) return;  // Don't bind when the entire loop is dead.
   size_t current_offset = bytecodes()->size();
   loop_header->bind_to(current_offset);
   StartBasicBlock();
