@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "b79d72309533e2d551641a40c764be639a36bcfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4919c60_9ff1416f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T11:01:10Z",
+      "side": 1,
+      "message": "Let\u0027s please involve others in this decision too - V8 folks but also smaier@ who implemented snapshot compression and sky@ for crbug.com/1257321#c9. Perhaps a quick one-pager would be a good place to get LGTMs. (I do agree this sounds reasonable on desktop.)",
+      "parentUuid": "b0c8eb12_0f6e6fbe",
+      "revId": "b79d72309533e2d551641a40c764be639a36bcfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
