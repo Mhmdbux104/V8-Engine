@@ -16,6 +16,24 @@
       "message": "What is the shadow warning here? The enum is inside RegExpAssertion so I\u0027d be surprised at any shadowing.",
       "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7a5e81_93a3b176",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-11T18:32:38Z",
+      "side": 0,
+      "message": "It shadows https://source.chromium.org/chromium/chromium/src/+/c51fc89f7c7b6573c50082a352f7b6b3e25b51e9:v8/src/objects/instance-type.h;l\u003d172-172\nInstanceType::LastType\nBut yea, it does seem weird to have the warning trigger here.\nMaybe I can make this an enum class instead, ptal PS2, a bigger change, and maybe not that necessary. wdyt?",
+      "parentUuid": "4bfc8071_edf50203",
+      "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
