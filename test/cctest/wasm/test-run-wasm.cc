@@ -285,7 +285,8 @@ void TestInt32Unop(TestExecutionTier execution_tier, WasmOpcode opcode,
     WasmRunner<int32_t> r(execution_tier);
     // return op K
     BUILD(r, WASM_UNOP(opcode, WASM_I32V(a)));
-    CHECK_EQ(expected, r.Call());
+    auto a = r.Call();
+    CHECK_EQ(expected, a);
   }
   {
     WasmRunner<int32_t, int32_t> r(execution_tier);
