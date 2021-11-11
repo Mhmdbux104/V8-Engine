@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bfc8071_edf50203",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-11T05:53:40Z",
+      "side": 0,
+      "message": "What is the shadow warning here? The enum is inside RegExpAssertion so I\u0027d be surprised at any shadowing.",
+      "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
