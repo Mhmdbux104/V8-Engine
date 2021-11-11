@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0c0a1a_206e86cf",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-11T11:01:15Z",
+      "side": 0,
+      "message": "Why was written Disable here? 😕\nAnyways...",
+      "range": {
+        "startLine": 278,
+        "startChar": 4,
+        "endLine": 278,
+        "endChar": 12
+      },
+      "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
