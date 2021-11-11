@@ -39,6 +39,30 @@
       },
       "revId": "8f0567eb66cb1f58d9e472fa40cc8c8c485c78ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cbe232_92b837e1",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-11T17:34:06Z",
+      "side": 1,
+      "message": "the c0_ in Scanner, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/scanner.h;l\u003d728;drc\u003d3e9ba672664c1aff2723d1e5e31283d04576ba06",
+      "parentUuid": "06d309eb_6536db4c",
+      "range": {
+        "startLine": 214,
+        "startChar": 29,
+        "endLine": 214,
+        "endChar": 31
+      },
+      "revId": "8f0567eb66cb1f58d9e472fa40cc8c8c485c78ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
