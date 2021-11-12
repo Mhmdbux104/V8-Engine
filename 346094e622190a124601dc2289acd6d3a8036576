@@ -16,6 +16,23 @@
       "message": "Found this when implementing more shared string table stuff.",
       "revId": "346094e622190a124601dc2289acd6d3a8036576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905a81f1_d7626277",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-12T18:46:36Z",
+      "side": 1,
+      "message": "Thanks, LGTM! Please add a commit message as well",
+      "revId": "346094e622190a124601dc2289acd6d3a8036576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
