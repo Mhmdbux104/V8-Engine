@@ -81,10 +81,24 @@ void StressConcurrentAllocatorTask::Schedule(Isolate* isolate) {
 }
 
 void ConcurrentAllocator::FreeLinearAllocationArea() {
+  // The code page of the linear allocation area needs to be unprotected
+  // because we are going to write a filler into that memory area below.
+  if (lab_.IsValid() && space_->identity() == CODE_SPACE) {
+    local_heap_->heap()->UnprotectAndRegisterMemoryChunk(
+        MemoryChunk::FromAddress(lab_.top()),
+        UnprotectMemoryOrigin::kMaybeOffMainThread);
+  }
   lab_.CloseAndMakeIterable();
 }
 
 void ConcurrentAllocator::MakeLinearAllocationAreaIterable() {
+  // The code page of the linear allocation area needs to be unprotected
+  // because we are going to write a filler into that memory area below.
+  if (lab_.IsValid() && space_->identity() == CODE_SPACE) {
+    local_heap_->heap()->UnprotectAndRegisterMemoryChunk(
+        MemoryChunk::FromAddress(lab_.top()),
+        UnprotectMemoryOrigin::kMaybeOffMainThread);
+  }
   lab_.MakeIterable();
 }
 
