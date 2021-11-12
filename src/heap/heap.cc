@@ -3518,14 +3518,24 @@ void Heap::CreateFillerForArray(T object, int elements_to_trim,
 
 void Heap::MakeHeapIterable() {
   mark_compact_collector()->EnsureSweepingCompleted();
-
   MakeLocalHeapLabsIterable();
+  MakePagedSpaceLabsIterable();
+  // New space is bump-pointer allocation only and therefore guaranteed to be
+  // iterable up to top().
 }
 
 void Heap::MakeLocalHeapLabsIterable() {
   safepoint()->IterateLocalHeaps([](LocalHeap* local_heap) {
     local_heap->MakeLinearAllocationAreaIterable();
   });
+}
+
+void Heap::MakePagedSpaceLabsIterable() {
+  PagedSpaceIterator spaces(this);
+  for (PagedSpace* space = spaces.Next(); space != nullptr;
+       space = spaces.Next()) {
+    space->MakeLinearAllocationAreaIterable();
+  }
 }
 
 namespace {
