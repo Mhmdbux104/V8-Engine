@@ -46,6 +46,30 @@
       },
       "revId": "7229da3a8384b66438cbe0e5238aa04796204c40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e3575d_70150592",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-12T15:20:38Z",
+      "side": 1,
+      "message": "I believe the magic comes from here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/interface-descriptors.h;l\u003d1998;drc\u003d2e955523d1d960f6046e979aa5f0c7c25017221e",
+      "parentUuid": "fd429c3f_8ea161e6",
+      "range": {
+        "startLine": 384,
+        "startChar": 2,
+        "endLine": 384,
+        "endChar": 66
+      },
+      "revId": "7229da3a8384b66438cbe0e5238aa04796204c40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
