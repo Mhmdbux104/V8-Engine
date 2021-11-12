@@ -228,8 +228,8 @@ void V8::InitializePlatform(v8::Platform* platform) {
 bool V8::InitializeVirtualMemoryCage() {
   // Platform must have been initialized already.
   CHECK(platform_);
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
-  return GetProcessWideVirtualMemoryCage()->Initialize(page_allocator);
+  v8::VirtualMemorySpace* vms = GetPlatformVirtualMemorySpace();
+  return GetProcessWideVirtualMemoryCage()->Initialize(vms);
 }
 #endif
 
