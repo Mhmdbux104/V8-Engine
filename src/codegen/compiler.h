@@ -61,6 +61,10 @@ using UnoptimizedCompilationJobList =
 class V8_EXPORT_PRIVATE Compiler : public AllStatic {
  public:
   enum ClearExceptionFlag { KEEP_EXCEPTION, CLEAR_EXCEPTION };
+  enum CollectSourcePositionsFlag {
+    DONT_COLLECT_SOURCE_POSITIONS,
+    COLLECT_SOURCE_POSITIONS
+  };
 
   // ===========================================================================
   // The following family of methods ensures a given function is compiled. The
@@ -70,7 +74,9 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
 
   static bool Compile(Isolate* isolate, Handle<SharedFunctionInfo> shared,
                       ClearExceptionFlag flag,
-                      IsCompiledScope* is_compiled_scope);
+                      IsCompiledScope* is_compiled_scope,
+                      CollectSourcePositionsFlag source_positions_flag =
+                          DONT_COLLECT_SOURCE_POSITIONS);
   static bool Compile(Isolate* isolate, Handle<JSFunction> function,
                       ClearExceptionFlag flag,
                       IsCompiledScope* is_compiled_scope);
