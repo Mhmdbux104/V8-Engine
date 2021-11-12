@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4afcd7a_f09397af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-11-12T13:21:25Z",
+      "side": 1,
+      "message": "Nico: In the previous CL we thought that this check is not needed, but I found a counterexample (see CL). ",
+      "revId": "553248b20c74af6dbcd797ddaa281bb87ed25ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
