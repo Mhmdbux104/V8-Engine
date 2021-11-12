@@ -511,6 +511,118 @@ class PageAllocator {
 };
 
 /**
+ * Page permissions.
+ */
+enum class PagePermissions {
+  kNoAccess,
+  kRead,
+  kReadWrite,
+  kReadWriteExecute,
+  kReadExecute,
+};
+
+/**
+ * Class to manage virtual memory. This should eventually replace the
+ * PageAllocator interface once it is stable, and can be used as an alternative
+ * in the meantime.
+ */
+class VirtualMemorySpace {
+ public:
+  using Address = uintptr_t;
+
+  virtual ~VirtualMemorySpace() = default;
+
+  /**
+   * Gets the page size.
+   */
+  virtual size_t PageSize() = 0;
+
+  /**
+   * Gets the base address of the virtual memory space managed by this instance.
+   */
+  virtual Address GetBase() = 0;
+
+  /**
+   * Gets the size of the virtual memory space managed by this instance.
+   */
+  virtual size_t GetSize() = 0;
+
+  /**
+   * Whether this instance is a sub-space of another space.
+   */
+  virtual bool IsSubSpace() = 0;
+
+  virtual void SetRandomSeed(int64_t seed) = 0;
+
+  virtual Address GetRandomPageAddress() = 0;
+
+  // Allocates private memory pages with the given alignment and access
+  // permissions. If a hint is specified, the allocation is attempted to be
+  // placed at the given address, but there is no guarantee. XXX The size will
+  // be rounded up to the nearest multiple of the minimum page allocation
+  // granularity.
+  // The provided address is treated as a hint, and the allocation is attempted
+  // to be placed there. However, if the memory cannot be allocated at the
+  // specified address, it will be allocated elsewhere, possibly nearby, but
+  // that is not guaranteed. Specifying zero for the address always causes this
+  // function to choose a random address. Address must be aligned to the page
+  // size.
+  static constexpr Address kNoHint = 0;
+  virtual Address AllocatePages(Address hint, size_t size, size_t alignment,
+                                PagePermissions permissions) = 0;
+
+  // Free private memory pages previously allocated through AllocatePages or
+  // AllocatePagesAt.
+  virtual bool FreePages(Address address, size_t size) = 0;
+
+  /**
+   * Sets permissions of all allocated pages in the given range.
+   */
+  virtual bool SetPagePermissions(Address address, size_t size,
+                                  PagePermissions permissions) = 0;
+
+  virtual bool CanAllocateSubSpaces() = 0;
+
+  /*
+   * The max_permissions parameters indicates the maximum permissions that pages
+   * allocated in the subspace can obtain.
+   * The size must be a multiple of the page size.
+   */
+  virtual std::unique_ptr<VirtualMemorySpace> AllocateSubSpace(
+      Address hint, size_t size, size_t alignment,
+      PagePermissions max_permissions) = 0;
+
+  //
+  // TODO(v8) maybe refactor the methods below before stabilizing the API.
+  //
+
+  /**
+   * Releases memory in a range that was allocated by a call to AllocatePages.
+   */
+  virtual bool ReleasePages(Address address, size_t length,
+                            size_t new_length) = 0;
+
+  /**
+   * Frees memory in the given [address, address + size) range. address and size
+   * should be operating system page-aligned. The next write to this
+   * memory area brings the memory transparently back. This should be treated as
+   * a hint to the OS that the pages are no longer needed. It does not guarantee
+   * that the pages will be discarded immediately or at all.
+   */
+  virtual bool DiscardSystemPages(Address address, size_t size) { return true; }
+
+  /**
+   * Decommits any wired memory pages in the given range, allowing the OS to
+   * reclaim them, and marks the region as inacessible (kNoAccess). The address
+   * range stays reserved and can be accessed again later by changing its
+   * permissions. However, in that case the memory content is guaranteed to be
+   * zero-initialized again. The memory must have been previously allocated by a
+   * call to AllocatePages. Returns true on success, false otherwise.
+   */
+  virtual bool DecommitPages(Address address, size_t size) = 0;
+};
+
+/**
  * V8 Allocator used for allocating zone backings.
  */
 class ZoneBackingAllocator {
