@@ -16,6 +16,23 @@
       "message": "Tobias, PTAL @ compiler",
       "revId": "5a0e2030e87c02e1cda23b9d75ec82ae8097017f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eeec135_a4bb6db8",
+        "filename": "src/objects/shared-function-info.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-11-12T15:26:16Z",
+      "side": 1,
+      "message": "This flag should be passed through here and be passed from EnsureSourcePositionsAvailable.",
+      "revId": "5a0e2030e87c02e1cda23b9d75ec82ae8097017f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
