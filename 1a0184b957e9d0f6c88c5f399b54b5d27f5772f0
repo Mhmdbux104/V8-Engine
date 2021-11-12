@@ -51,6 +51,24 @@
       "parentUuid": "e548c531_8c53f6ff",
       "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20d2b33_d3e61f02",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-11-12T10:30:54Z",
+      "side": 1,
+      "message": "AstValueFactory::Internalize doesn\u0027t do anything if it\u0027s already done. ResetStrings removes all already internalized strings from the list of strings-to-internalize.",
+      "parentUuid": "61ecf903_097bf3b4",
+      "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
