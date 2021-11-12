@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "82843aee71d15fee05e041f42808664198b17118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37740d71_940a6b31",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5447,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-11-12T10:09:48Z",
+      "side": 1,
+      "message": "Mmh the line right below can also (and will likely?) reparse the code again. Can we make sure that EnsureBytecodeArrayAvailable simply generates source positions during its parse instead of parsing twice?",
+      "revId": "82843aee71d15fee05e041f42808664198b17118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
