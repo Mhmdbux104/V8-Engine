@@ -828,6 +828,53 @@ uint8_t* RandomizedVirtualAlloc(size_t size, DWORD flags, DWORD protect,
 
 }  // namespace
 
+static void* AllocateInternal(void* hint, size_t size, size_t alignment,
+                              DWORD flags, DWORD protect,
+                              bool use_virtual_alloc2 = false) {
+  // First, try an exact size aligned allocation.
+  uint8_t* base = RandomizedVirtualAlloc(size, flags, protect, hint);
+  if (base == nullptr) return nullptr;  // Can't allocate, we're OOM.
+
+  // If address is suitably aligned, we're done.
+  uint8_t* aligned_base = reinterpret_cast<uint8_t*>(
+      RoundUp(reinterpret_cast<uintptr_t>(base), alignment));
+  if (base == aligned_base) return reinterpret_cast<void*>(base);
+
+  // Otherwise, free it and try a larger allocation.
+  CHECK(VirtualFree(base, 0, MEM_RELEASE));
+
+  // Clear the hint. It's unlikely we can allocate at this address.
+  hint = nullptr;
+
+  // Add the maximum misalignment so we are guaranteed an aligned base address
+  // in the allocated region.
+  size_t padded_size = size + (alignment - AllocatePageSize());
+  const int kMaxAttempts = 3;
+  aligned_base = nullptr;
+  for (int i = 0; i < kMaxAttempts; ++i) {
+    base = RandomizedVirtualAlloc(padded_size, flags, protect, hint);
+    if (base == nullptr) return nullptr;  // Can't allocate, we're OOM.
+
+    // Try to trim the allocation by freeing the padded allocation and then
+    // calling VirtualAlloc at the aligned base.
+    CHECK(VirtualFree(base, 0, MEM_RELEASE));
+    aligned_base = reinterpret_cast<uint8_t*>(
+        RoundUp(reinterpret_cast<uintptr_t>(base), alignment));
+    if (use_virtual_alloc2) {
+      base = reinterpret_cast<uint8_t*>(VirtualAlloc2(
+          GetCurrentProcess(), aligned_base, size, flags, protect, NULL, 0));
+    } else {
+      base = reinterpret_cast<uint8_t*>(
+          VirtualAlloc(aligned_base, size, flags, protect));
+    }
+    // We might not get the reduced allocation due to a race. In that case,
+    // base will be nullptr.
+    if (base != nullptr) break;
+  }
+  DCHECK_IMPLIES(base, base == aligned_base);
+  return reinterpret_cast<void*>(base);
+}
+
 // static
 void* OS::Allocate(void* hint, size_t size, size_t alignment,
                    MemoryPermission access) {
@@ -842,43 +889,7 @@ void* OS::Allocate(void* hint, size_t size, size_t alignment,
                     : MEM_RESERVE | MEM_COMMIT;
   DWORD protect = GetProtectionFromMemoryPermission(access);
 
-  // First, try an exact size aligned allocation.
-  uint8_t* base = RandomizedVirtualAlloc(size, flags, protect, hint);
-  if (base == nullptr) return nullptr;  // Can't allocate, we're OOM.
-
-  // If address is suitably aligned, we're done.
-  uint8_t* aligned_base = reinterpret_cast<uint8_t*>(
-      RoundUp(reinterpret_cast<uintptr_t>(base), alignment));
-  if (base == aligned_base) return reinterpret_cast<void*>(base);
-
-  // Otherwise, free it and try a larger allocation.
-  CHECK(Free(base, size));
-
-  // Clear the hint. It's unlikely we can allocate at this address.
-  hint = nullptr;
-
-  // Add the maximum misalignment so we are guaranteed an aligned base address
-  // in the allocated region.
-  size_t padded_size = size + (alignment - page_size);
-  const int kMaxAttempts = 3;
-  aligned_base = nullptr;
-  for (int i = 0; i < kMaxAttempts; ++i) {
-    base = RandomizedVirtualAlloc(padded_size, flags, protect, hint);
-    if (base == nullptr) return nullptr;  // Can't allocate, we're OOM.
-
-    // Try to trim the allocation by freeing the padded allocation and then
-    // calling VirtualAlloc at the aligned base.
-    CHECK(Free(base, padded_size));
-    aligned_base = reinterpret_cast<uint8_t*>(
-        RoundUp(reinterpret_cast<uintptr_t>(base), alignment));
-    base = reinterpret_cast<uint8_t*>(
-        VirtualAlloc(aligned_base, size, flags, protect));
-    // We might not get the reduced allocation due to a race. In that case,
-    // base will be nullptr.
-    if (base != nullptr) break;
-  }
-  DCHECK_IMPLIES(base, base == aligned_base);
-  return reinterpret_cast<void*>(base);
+  return AllocateInternal(hint, size, alignment, flags, protect);
 }
 
 // static
@@ -947,6 +958,67 @@ bool OS::DecommitPages(void* address, size_t size) {
   // for MEM_COMMIT: "The function also guarantees that when the caller later
   // initially accesses the memory, the contents will be zero."
   return VirtualFree(address, size, MEM_DECOMMIT) != 0;
+}
+
+OS::AddressSpaceReservation OS::CreateAddressSpaceReservation(
+    void* hint, size_t size, size_t alignment,
+    MemoryPermission max_permission) {
+  // On Windows, address space reservations are backed by placeholder mappings.
+  void* reservation =
+      AllocateInternal(hint, size, alignment,
+                       MEM_RESERVE | MEM_RESERVE_PLACEHOLDER, PAGE_NOACCESS);
+  if (!reservation) return AddressSpaceReservation();
+  constexpr bool is_sub_reservation = false;
+  return AddressSpaceReservation(reservation, size, is_sub_reservation);
+}
+
+OS::AddressSpaceReservation OS::CreateAddressSpaceSubReservation(
+    AddressSpaceReservation& reservation, void* addr, size_t size) {
+  // Nothing to do, the sub reservation must already have been split by now.
+  DCHECK(reservation.contains(addr, size));
+
+  // size_t page_size = AllocatePageSize();
+  // DCHECK_EQ(0, size % page_size);
+  // DCHECK_EQ(0, alignment % page_size);
+  // hint = AlignedAddress(hint, alignment);
+  constexpr bool is_sub_reservation = true;
+  return AddressSpaceReservation(addr, size, is_sub_reservation);
+}
+
+bool OS::FreeAddressSpaceReservation(AddressSpaceReservation& reservation) {
+  DCHECK(reservation.is_valid());
+  if (!reservation.is_sub_reservation()) {
+    return Free(reservation.base(), reservation.size());
+  } else {
+    // Nothing to do. TODO(saelo) DecommitPages maybe?
+    return true;
+  }
+}
+
+bool OS::SplitAddressSpaceReservation(AddressSpaceReservation& reservation,
+                                      void* addr, size_t size) {
+  return VirtualFree(addr, size, MEM_RELEASE | MEM_PRESERVE_PLACEHOLDER);
+}
+
+bool OS::MergeAddressSpaceReservations(AddressSpaceReservation& reservation,
+                                       void* addr, size_t size) {
+  return VirtualFree(addr, size, MEM_RELEASE | MEM_COALESCE_PLACEHOLDERS);
+}
+
+bool OS::CreatePrivateMappingInAddressSpaceReservation(
+    AddressSpaceReservation& reservation, void* addr, size_t size,
+    MemoryPermission access) {
+  DWORD flags = (access == OS::MemoryPermission::kNoAccess)
+                    ? MEM_RESERVE | MEM_REPLACE_PLACEHOLDER
+                    : MEM_RESERVE | MEM_COMMIT | MEM_REPLACE_PLACEHOLDER;
+  DWORD protect = GetProtectionFromMemoryPermission(access);
+  return VirtualAlloc2(GetCurrentProcess(), addr, size, flags, protect, NULL,
+                       0);
+}
+
+bool OS::FreePrivateMappingInAddressSpaceReservation(
+    AddressSpaceReservation& reservation, void* addr, size_t size) {
+  return VirtualFree(addr, size, MEM_RELEASE | MEM_PRESERVE_PLACEHOLDER);
 }
 
 // static
