@@ -324,7 +324,9 @@ TEST(WrapperReplacement_IndirectExport) {
     Handle<Object> function =
         WasmTableObject::Get(isolate, table, function_index);
     Handle<WasmExportedFunction> indirect_function =
-        handle(WasmExportedFunction::cast(*function), isolate);
+        handle(WasmExportedFunction::cast(
+                   WasmInternalFunction::cast(*function).external()),
+               isolate);
     // Get the function data.
     Handle<WasmExportedFunctionData> indirect_function_data = handle(
         indirect_function->shared().wasm_exported_function_data(), isolate);

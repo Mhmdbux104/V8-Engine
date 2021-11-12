@@ -584,6 +584,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                        Handle<Map> opt_parent,
                                        int instance_size_bytes,
                                        Handle<WasmInstanceObject> instance);
+  Handle<WasmInternalFunction> NewWasmInternalFunction(Address opt_call_target,
+                                                       Handle<HeapObject> ref);
   Handle<WasmCapiFunctionData> NewWasmCapiFunctionData(
       Address call_target, Handle<Foreign> embedder_data,
       Handle<Code> wrapper_code,
