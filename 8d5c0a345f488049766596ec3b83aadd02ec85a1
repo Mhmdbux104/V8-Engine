@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "8d5c0a345f488049766596ec3b83aadd02ec85a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55b2f38_94ab22e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-12T14:29:58Z",
+      "side": 1,
+      "message": "Thanks, LGTM with comment",
+      "revId": "8d5c0a345f488049766596ec3b83aadd02ec85a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c64f41_08d16e1c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-12T14:29:58Z",
+      "side": 1,
+      "message": "I think we should use `write_protect_code_memory()` here instead of the flag directly to be consistent with the rest of the code.",
+      "revId": "8d5c0a345f488049766596ec3b83aadd02ec85a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
