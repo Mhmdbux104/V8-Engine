@@ -56,7 +56,7 @@ BUILTIN(DataViewConstructor) {
   }
 
   // 5. Let bufferByteLength be buffer.[[ArrayBufferByteLength]].
-  size_t const buffer_byte_length = array_buffer->byte_length();
+  size_t buffer_byte_length = array_buffer->GetByteLength();
 
   // 6. If offset > bufferByteLength, throw a RangeError exception.
   if (view_byte_offset > buffer_byte_length) {
@@ -65,10 +65,12 @@ BUILTIN(DataViewConstructor) {
   }
 
   size_t view_byte_length;
+  bool length_tracking = false;
   if (byte_length->IsUndefined(isolate)) {
     // 7. If byteLength is undefined, then
     //       a. Let viewByteLength be bufferByteLength - offset.
     view_byte_length = buffer_byte_length - view_byte_offset;
+    length_tracking = array_buffer->is_resizable();
   } else {
     // 8. Else,
     //       a. Let viewByteLength be ? ToIndex(byteLength).
@@ -97,6 +99,9 @@ BUILTIN(DataViewConstructor) {
     // TODO(v8:10391, saelo): Handle external pointers in EmbedderDataSlot
     data_view->SetEmbedderField(i, Smi::zero());
   }
+  data_view->set_is_backed_by_rab(array_buffer->is_resizable() &&
+                                  !array_buffer->is_shared());
+  data_view->set_is_length_tracking(length_tracking);
 
   // We have to set the internal slots before the detached check on step 10 or
   // the TorqueGeneratedClassVerifier ended up complaining that the slot is
@@ -108,7 +113,7 @@ BUILTIN(DataViewConstructor) {
   data_view->set_buffer(*array_buffer);
 
   // 12. Set O.[[ByteLength]] to viewByteLength.
-  data_view->set_byte_length(view_byte_length);
+  data_view->set_byte_length(length_tracking ? 0 : view_byte_length);
 
   // 13. Set O.[[ByteOffset]] to offset.
   data_view->set_byte_offset(view_byte_offset);
@@ -116,15 +121,26 @@ BUILTIN(DataViewConstructor) {
       isolate,
       static_cast<uint8_t*>(array_buffer->backing_store()) + view_byte_offset);
 
-  // 10. If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
+  // 14. If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
   if (array_buffer->was_detached()) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kDetachedOperation,
                               isolate->factory()->NewStringFromAsciiChecked(
                                   kMethodName)));
   }
+  // Re-check against buffer byte length.
+  buffer_byte_length = array_buffer->GetByteLength();
+  if (view_byte_offset > buffer_byte_length) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidOffset, byte_offset));
+  }
+  if (!length_tracking &&
+      view_byte_offset + view_byte_length > buffer_byte_length) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidDataViewLength));
+  }
 
-  // 14. Return O.
+  // 15. Return O.
   return *result;
 }
 
