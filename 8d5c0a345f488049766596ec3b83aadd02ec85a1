@@ -50,6 +50,24 @@
       "message": "I think we should use `write_protect_code_memory()` here instead of the flag directly to be consistent with the rest of the code.",
       "revId": "8d5c0a345f488049766596ec3b83aadd02ec85a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5982fb_b8ebd30a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-12T14:46:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47c64f41_08d16e1c",
+      "revId": "8d5c0a345f488049766596ec3b83aadd02ec85a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
