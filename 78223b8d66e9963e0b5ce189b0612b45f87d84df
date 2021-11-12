@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ff25201d_0a10623e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1526172
+      },
+      "writtenOn": "2021-11-12T20:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4453e249_f671799e",
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "77926dbe_a660ea61",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -81,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6a39781_060f0944",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 1526172
+      },
+      "writtenOn": "2021-11-12T20:28:07Z",
+      "side": 1,
+      "message": "This actually was from my testing, and didn\u0027t need to be changed. Fixing in next patchset.",
+      "parentUuid": "bf972218_03799aad",
+      "range": {
+        "startLine": 3306,
+        "startChar": 0,
+        "endLine": 3306,
+        "endChar": 37
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad9fd81_a296ef90",
@@ -104,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "386ad593_08d2b77e",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1526172
+      },
+      "writtenOn": "2021-11-12T20:28:07Z",
+      "side": 1,
+      "message": "Since we already have usages of the v8 config variables in this same select block, it seemed weirder to mix and match them.",
+      "parentUuid": "bad9fd81_a296ef90",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 30
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7adde227_9390c9d7",
@@ -117,6 +183,30 @@
       "writtenOn": "2021-11-08T09:11:45Z",
       "side": 1,
       "message": "Can you please add a comment \"TODO(victorgomes): Remove alias once bug is fixed\" ?\nIt makes it easier to grep for TODOs later on...",
+      "range": {
+        "startLine": 211,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 58
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526504dd_26e9a72b",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1526172
+      },
+      "writtenOn": "2021-11-12T20:28:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7adde227_9390c9d7",
       "range": {
         "startLine": 211,
         "startChar": 8,
