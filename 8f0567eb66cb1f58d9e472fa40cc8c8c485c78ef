@@ -63,6 +63,30 @@
       },
       "revId": "8f0567eb66cb1f58d9e472fa40cc8c8c485c78ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e604912_bfde0614",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T13:11:35Z",
+      "side": 1,
+      "message": "Ah, of course. Now I realize we\u0027re usually protected from this \"shadowed variable is not in the immediate vicinity\" problem because of the naming convention, and that here we had it since this named a local variable \"something_\". Thx!",
+      "parentUuid": "66cbe232_92b837e1",
+      "range": {
+        "startLine": 214,
+        "startChar": 29,
+        "endLine": 214,
+        "endChar": 31
+      },
+      "revId": "8f0567eb66cb1f58d9e472fa40cc8c8c485c78ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
