@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78da03ee_a73522cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T21:45:50Z",
+      "side": 1,
+      "message": "lgtm w/ marja@\u0027s comments also resolved",
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d314e231_c08b4c72",
@@ -54,6 +71,47 @@
         "endLine": 1438,
         "endChar": 27
       },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a94c0bb7_d956949d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T21:45:50Z",
+      "side": 1,
+      "message": "+1, the nullptr logic here is confusing.",
+      "parentUuid": "d314e231_c08b4c72",
+      "range": {
+        "startLine": 1438,
+        "startChar": 11,
+        "endLine": 1438,
+        "endChar": 27
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b75e464_f5006ea9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T21:45:50Z",
+      "side": 1,
+      "message": "Nit: In the comment, capitalize \u0027We\u0027 and end with period.",
       "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcde336f_c222dffc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5615,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T21:45:50Z",
+      "side": 1,
+      "message": "+1 a comment would be good.\n\nRight, so constructor_scope-\u003eprivate_name_lookup_skips_outer_class() is true for private name lookups inside classes in heritage position, like\n\n  class C extends class InHeritage {\n    foo() { this.#privateName \u003d \"inner\"; }\n  } {\n    #privateName \u003d \"outer\";\n  }\n  \nThe scope chain is setup such that C is the outer class of InHeritage. But InHeritage isn\u0027t a normally nested class scope, so its use of #privateName shouldn\u0027t be able to look up C\u0027s, thus the \"skips outer class\" part.",
+      "parentUuid": "8ab597a1_e20f5292",
+      "range": {
+        "startLine": 5615,
+        "startChar": 6,
+        "endLine": 5615,
+        "endChar": 65
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b353790c_84eabfed",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
@@ -100,6 +182,46 @@
         "endLine": 5616,
         "endChar": 64
       },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ba42fc_a51acaf8",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T21:45:50Z",
+      "side": 1,
+      "message": "Nit: please move these two lines below right above the use of \u0027depth\u0027.",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 22
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f50ecb_a38c4e71",
+        "filename": "test/mjsunit/harmony/private-brand-nested-super.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T21:45:50Z",
+      "side": 1,
+      "message": "Nit: extra empty line at the top.",
       "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
