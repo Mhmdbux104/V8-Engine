@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb610f9_06b000ea",
+        "filename": "test/cctest/test-api-icu.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T02:25:39Z",
+      "side": 1,
+      "message": "I *can* read this. zh-CN moved from AM/PM to 12-hour time?",
+      "revId": "09303b67fc66865485242de0f0df4f5a6d9777ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4db5f3_5837fa74",
+        "filename": "test/intl/regress-10529.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-12T02:25:39Z",
+      "side": 1,
+      "message": "I don\u0027t know how to review this. I\u0027ll take your word for it. :)",
+      "revId": "09303b67fc66865485242de0f0df4f5a6d9777ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
