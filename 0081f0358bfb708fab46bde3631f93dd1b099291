@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce65d72_e5111d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-12T10:41:18Z",
+      "side": 1,
+      "message": "PTAL. This is to ensure we actually compare something different with differential fuzzing.",
+      "revId": "0081f0358bfb708fab46bde3631f93dd1b099291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
