@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "893020b8_811d528e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T12:09:25Z",
+      "side": 1,
+      "message": "ptal\n\n(automatic testing omitted for now, since ultimately i\u0027d need to test that the error reporting in d8 and web-snapshots.cc works together, and for that i\u0027d need to add an error test, but i don\u0027t want to add a binary web snapshot to the repository, as the format is unstable)",
+      "revId": "c63587e69ce9985cd0fe8d5a10b82511864e5c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
