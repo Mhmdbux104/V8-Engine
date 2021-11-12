@@ -17,6 +17,7 @@ class DataViewBuiltinsAssembler : public CodeStubAssembler {
   explicit DataViewBuiltinsAssembler(compiler::CodeAssemblerState* state)
       : CodeStubAssembler(state) {}
 
+// FIXME: need to change something about loading; where's the detached check?
   TNode<Uint8T> LoadUint8(TNode<RawPtrT> data_pointer, TNode<UintPtrT> offset) {
     return UncheckedCast<Uint8T>(
         Load(MachineType::Uint8(), data_pointer, offset));
