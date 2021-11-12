@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a373924_33ab46d0",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-12T10:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99d34dcc_bc4d6c78",
+      "range": {
+        "startLine": 244,
+        "startChar": 30,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "7908d645056631329bd1e59d13a386bf8ed64f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fc2400_79c888ba",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-11-11T23:24:52Z",
       "side": 1,
       "message": "Do we need to add a scope within #if-#endif? Otherwise, the semantics changes between debug/non-debug builds.",
+      "range": {
+        "startLine": 245,
+        "startChar": 39,
+        "endLine": 245,
+        "endChar": 44
+      },
+      "revId": "7908d645056631329bd1e59d13a386bf8ed64f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e43a34_6fc27999",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-12T10:56:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fc2400_79c888ba",
       "range": {
         "startLine": 245,
         "startChar": 39,
