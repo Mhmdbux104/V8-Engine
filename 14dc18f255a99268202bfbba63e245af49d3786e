@@ -16,6 +16,115 @@
       "message": "PTAL, thanks",
       "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e342fd87_88b1d8be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T07:39:48Z",
+      "side": 1,
+      "message": "thanks for fixing this! some comments below, but in general lg",
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d314e231_c08b4c72",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T07:39:48Z",
+      "side": 1,
+      "message": "The code below seems to assume we don\u0027t hit nullptr, so this is redundant. Alternatively, you could make this function not crash when called with a Scope which doesn\u0027t have a constructor scope.\n\nI wonder if the condition would be clearer as\nwhile (scope !\u003d nullptr \u0026\u0026 (!scope-\u003eis_declaration_scope() || !IsClassConstructor(...)))",
+      "range": {
+        "startLine": 1438,
+        "startChar": 11,
+        "endLine": 1438,
+        "endChar": 27
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab597a1_e20f5292",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5615,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T07:39:48Z",
+      "side": 1,
+      "message": "When is constructor_scope-\u003eprivate_name_lookup_skips_outer_class true and why is it correct to not build the brand initialization at all in that case? Could you add a comment about that?\n\n(I vaguely understand / remember this is about the \"class in heritage position\" which you also test, but the details are unclear to me at this point. Especially the omitted class scopes.)",
+      "range": {
+        "startLine": 5615,
+        "startChar": 6,
+        "endLine": 5615,
+        "endChar": 65
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b353790c_84eabfed",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T07:39:48Z",
+      "side": 1,
+      "message": "Could this if clause be an \"else\" for the \"if (info()-\u003eliteral()-\u003eclass_scope_has_private_brand())\" above? Here it looks like we might overwrite class_scope_with_brand, except that this DCHECK assures us we won\u0027t.",
+      "range": {
+        "startLine": 5616,
+        "startChar": 4,
+        "endLine": 5616,
+        "endChar": 64
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eeb1678_2a69b3f7",
+        "filename": "test/mjsunit/harmony/private-brand-nested-super.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-12T07:39:48Z",
+      "side": 1,
+      "message": "Neat!",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 7
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
