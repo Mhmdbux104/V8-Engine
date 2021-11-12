@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cfd8fcc_ba4d638d",
+        "filename": "test/cctest/test-api-icu.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-12T10:59:32Z",
+      "side": 1,
+      "message": "\u003e I *can* read this. zh-CN moved from AM/PM to 12-hour time?\n\nsee https://unicode-org.atlassian.net/browse/CLDR-10560\n\n\nPeter Edberg\nJune 2, 2021, 8:31 AM\nEdited\n\nFeedback (from translators/localizers/internationalQA) is:\n\nFor CN, strongly prefer 24-hour time, HH:mm. Many many examples provided to suggest that this now the most common form for times in text (though not necessarily in informal speech), I can attach these later.",
+      "parentUuid": "adb610f9_06b000ea",
+      "revId": "09303b67fc66865485242de0f0df4f5a6d9777ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c4db5f3_5837fa74",
         "filename": "test/intl/regress-10529.js",
         "patchSetId": 12
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-12T02:25:39Z",
       "side": 1,
       "message": "I don\u0027t know how to review this. I\u0027ll take your word for it. :)",
+      "revId": "09303b67fc66865485242de0f0df4f5a6d9777ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ca4fa4_f946e6ad",
+        "filename": "test/intl/regress-10529.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-12T10:59:32Z",
+      "side": 1,
+      "message": "this has been confirmed as a FIXED\nsee\nhttps://unicode-org.atlassian.net/browse/ICU-21813",
+      "parentUuid": "9c4db5f3_5837fa74",
       "revId": "09303b67fc66865485242de0f0df4f5a6d9777ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
