@@ -16,6 +16,23 @@
       "message": "Ownership review:\nOmer for src/heap, src/objects\nMarja for src/parsing\nJakob for src/codegen, src/debug\nPtal, thanks!",
       "revId": "dbef87f0f616b7d84966acceb326d6c482429356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d19c44_bcc6f7ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-12T10:05:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dbef87f0f616b7d84966acceb326d6c482429356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
