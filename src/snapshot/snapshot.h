@@ -65,7 +65,17 @@ class Snapshot : public AllStatic {
       const std::vector<SerializeInternalFieldsCallback>&
           embedder_fields_serializers,
       const DisallowGarbageCollection& no_gc,
-      SerializerFlags flags = kDefaultSerializerFlags);
+      SerializerFlags flags = kDefaultSerializerFlags
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+#if defined(V8_SNAPSHOT_COMPRESSION)
+      ,
+      bool compress = true
+#else
+      ,
+      bool compress = false
+#endif
+#endif
+  );  // NOLINT(whitespace/parens)
 
   // Convenience helper for the above when only serializing a single context.
   static v8::StartupData Create(

@@ -31,6 +31,14 @@ class V8_EXPORT StartupData {
 
   const char* data;
   int raw_size;
+
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+#if defined(V8_SNAPSHOT_COMPRESSION)
+  bool is_compressed = true;
+#else
+  bool is_compressed = false;
+#endif
+#endif
 };
 
 /**
@@ -93,7 +101,17 @@ class V8_EXPORT SnapshotCreator {
    */
   SnapshotCreator(Isolate* isolate,
                   const intptr_t* external_references = nullptr,
-                  StartupData* existing_blob = nullptr);
+                  StartupData* existing_blob = nullptr
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+#if defined(V8_SNAPSHOT_COMPRESSION)
+                  ,
+                  bool compress = true
+#else
+                  ,
+                  bool compress = false
+#endif
+#endif
+  );  // NOLINT(whitespace/parens)
 
   /**
    * Create and enter an isolate, and set it up for serialization.
@@ -104,8 +122,17 @@ class V8_EXPORT SnapshotCreator {
    *        that must be equivalent to CreateParams::external_references.
    */
   SnapshotCreator(const intptr_t* external_references = nullptr,
-                  StartupData* existing_blob = nullptr);
-
+                  StartupData* existing_blob = nullptr
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+#if defined(V8_SNAPSHOT_COMPRESSION)
+                  ,
+                  bool compress = true
+#else
+                  ,
+                  bool compress = false
+#endif
+#endif
+  );  // NOLINT(whitespace/parens)
   /**
    * Destroy the snapshot creator, and exit and dispose of the Isolate
    * associated with it.
@@ -177,6 +204,9 @@ class V8_EXPORT SnapshotCreator {
   size_t AddData(internal::Address object);
 
   void* data_;
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+  const bool compress_;
+#endif
 };
 
 template <class T>
