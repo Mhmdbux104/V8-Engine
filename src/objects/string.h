@@ -23,6 +23,7 @@ namespace v8 {
 namespace internal {
 
 class SharedStringAccessGuardIfNeeded;
+class StringMapWitness;
 
 enum InstanceType : uint16_t;
 
@@ -178,7 +179,7 @@ class String : public TorqueGeneratedString<String, Name> {
   };
 
   template <typename IsolateT>
-  void MakeThin(IsolateT* isolate, String canonical);
+  void MakeThin(IsolateT* isolate, StringMapWitness& witness, String canonical);
 
   template <typename Char>
   V8_INLINE base::Vector<const Char> GetCharVector(

@@ -363,6 +363,9 @@ class InternalizedStringKey final : public StringTableKey {
 
   Handle<String> AsHandle(Isolate* isolate) {
     // Internalize the string in-place if possible.
+    //
+    // There is no special handling of IsShared() strings since string
+    // internalization misses are always threadsafe.
     MaybeHandle<Map> maybe_internalized_map;
     StringTransitionStrategy strategy =
         isolate->factory()->ComputeInternalizationStrategyForString(
@@ -437,23 +440,26 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
   //    correctly ordered by LookupKey's write mutex and see the updated map
   //    during the re-lookup.
   //
-  //    For lookup misses, the internalized string map is the same map in RO
-  //    space regardless of which thread is doing the lookup.
+  // For lookup misses, the internalized string map is the same map in RO space
+  // regardless of which thread is doing the lookup.
   //
-  //    For lookup hits, String::MakeThin is not threadsafe but is currently
-  //    only called on strings that are not accessible from multiple threads,
-  //    even if in the shared heap. TODO(v8:12007) Make String::MakeThin
-  //    threadsafe so old- generation flat strings can be shared across threads.
+  // For lookup hits, String::MakeThin is threadsafe and spinlocks on
+  // migrating into a ThinString.
 
   string = String::Flatten(isolate, string);
   if (string->IsInternalizedString()) return string;
 
+  // TODO(syg): LookupKey races with MakeThin.
   InternalizedStringKey key(string);
   Handle<String> result = LookupKey(isolate, &key);
 
-  if (!string->IsInternalizedString()) {
-    string->MakeThin(isolate, *result);
+  StringMapWitness witness(*string);
+  if (!witness.shape().IsInternalized() && !witness.shape().IsThin()) {
+    string->MakeThin(isolate, witness, *result);
+  } else {
+    DCHECK_IMPLIES(witness.shape().IsThin(), string->IsShared());
   }
+
   return result;
 }
 
@@ -663,7 +669,8 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
   }
 
   String internalized = String::cast(string_table_data->Get(isolate, entry));
-  string.MakeThin(isolate, internalized);
+  StringMapWitness witness(string);
+  string.MakeThin(isolate, witness, internalized);
   return internalized.ptr();
 }
 

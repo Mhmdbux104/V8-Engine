@@ -179,34 +179,130 @@ void MigrateExternalString(Isolate* isolate, String string,
 
 }  // namespace
 
-template <typename IsolateT>
-void String::MakeThin(IsolateT* isolate, String internalized) {
-  DisallowGarbageCollection no_gc;
-  DCHECK_NE(*this, internalized);
-  DCHECK(internalized.IsInternalizedString());
-  // TODO(v8:12007): Make this method threadsafe.
-  DCHECK(!IsShared());
-  DCHECK_IMPLIES(
-      InSharedWritableHeap(),
-      ThreadId::Current() == GetIsolateFromWritableObject(*this)->thread_id());
+class V8_NODISCARD ThinStringMapMigrator {
+ public:
+  template <typename IsolateT>
+  ThinStringMapMigrator(IsolateT* isolate, StringMapWitness& witness,
+                        bool migrating_to_one_byte)
+      : witness_(witness),
+        target_map_(ComputeTargetMap(isolate, migrating_to_one_byte)),
+        // Use uninitialized_map() to mean "not migrated".
+        reloaded_map_(*isolate->factory()->uninitialized_map()) {
+    DCHECK(witness.valid());
+    if (witness.shape().IsShared()) {
+      // TODO(syg): Add timers to trace contention time.
+      Map sentinel_map = ComputeSentinelMap(isolate);
 
-  if (this->IsExternalString()) {
-    MigrateExternalString(isolate->AsIsolate(), *this, internalized);
+      // Try to acquire the migration lock.
+      if (witness.string_.release_compare_and_swap_map_word(
+              MapWord::FromMap(witness.map_), MapWord::FromMap(sentinel_map))) {
+        return;
+      }
+
+      // If the lock couldn't be acquired, another thread must be migrating this
+      // string to a thin string.
+      do {
+        reloaded_map_ = witness.string_.map(kAcquireLoad);
+      } while (reloaded_map_ == sentinel_map);
+
+      // Another thread must have migrated once the map is no longer the
+      // sentinel map.
+      witness.invalidate();
+      DCHECK(IsMigrated());
+    }
   }
 
-  bool has_pointers = StringShape(*this).IsIndirect();
+  ~ThinStringMapMigrator() { DCHECK(IsMigrated()); }
 
-  int old_size = this->Size();
-  bool one_byte = internalized.IsOneByteRepresentation();
-  Handle<Map> map = one_byte ? isolate->factory()->thin_one_byte_string_map()
-                             : isolate->factory()->thin_string_map();
-  // Update actual first and then do release store on the map word. This ensures
-  // that the concurrent marker will read the pointer when visiting a
-  // ThinString.
-  ThinString thin = ThinString::unchecked_cast(*this);
-  thin.set_actual(internalized);
-  DCHECK_GE(old_size, ThinString::kSize);
-  this->set_map(*map, kReleaseStore);
+  template <typename IsolateT>
+  void Migrate(IsolateT* isolate) {
+    if (DEBUG_BOOL && witness_.shape().IsShared()) {
+      // In debug mode, check that all string migrations are using this class,
+      // which implies that to be in the migration critical section, the
+      // witnessed string's current map must be the sentinel map.
+      DCHECK_NE(witness_.map_, target_map_);
+      Map sentinel_map = ComputeSentinelMap(isolate);
+      DCHECK(witness_.string_.release_compare_and_swap_map_word(
+          MapWord::FromMap(sentinel_map), MapWord::FromMap(target_map_)));
+      reloaded_map_ = witness_.ReloadAndCheck(kAcquireLoad);
+    } else {
+      witness_.string_.set_map(target_map_, kReleaseStore);
+      reloaded_map_ = target_map_;
+      witness_.invalidate();
+    }
+  }
+
+  bool IsMigrated() const {
+    const bool result = reloaded_map_ == target_map_;
+    DCHECK_IMPLIES(
+        result,
+        !witness_.valid() && witness_.string_.map(kAcquireLoad) == target_map_);
+    return result;
+  }
+
+ private:
+  template <typename IsolateT>
+  Map ComputeSentinelMap(IsolateT* isolate) {
+    DCHECK(witness_.valid());
+    InstanceType instance_type = witness_.map_.instance_type();
+    DCHECK(String::IsInPlaceInternalizable(instance_type));
+    switch (instance_type) {
+      case SHARED_STRING_TYPE:
+        return *isolate->factory()->seq_to_thin_string_migration_sentinel_map();
+      case SHARED_ONE_BYTE_STRING_TYPE:
+        return *isolate->factory()
+                    ->one_byte_seq_to_thin_string_migration_sentinel_map();
+      default:
+        UNREACHABLE();
+    }
+  }
+
+  template <typename IsolateT>
+  Map ComputeTargetMap(IsolateT* isolate, bool one_byte) {
+    if (witness_.shape().IsShared()) {
+      return one_byte ? *isolate->factory()->shared_thin_one_byte_string_map()
+                      : *isolate->factory()->shared_thin_string_map();
+    }
+    return one_byte ? *isolate->factory()->thin_one_byte_string_map()
+                    : *isolate->factory()->thin_string_map();
+  }
+
+  StringMapWitness& witness_;
+  Map target_map_;
+  Map reloaded_map_;
+};
+
+template <typename IsolateT>
+void String::MakeThin(IsolateT* isolate, StringMapWitness& witness,
+                      String internalized) {
+  DCHECK_EQ(*this, witness.string());
+  DCHECK_NE(*this, internalized);
+  DCHECK(internalized.IsInternalizedString());
+
+  bool has_pointers = witness.shape().IsIndirect();
+
+  ThinString thin;
+  int old_size;
+  {
+    ThinStringMapMigrator map_migrator(isolate, witness,
+                                       internalized.IsOneByteRepresentation());
+    if (map_migrator.IsMigrated()) return;
+
+    if (witness.shape().IsExternal()) {
+      MigrateExternalString(isolate->AsIsolate(), *this, internalized);
+    }
+
+    old_size = this->SizeFromMap(witness.map());
+
+    // Update actual first and then do release store on the map word. This
+    // ensures that the concurrent marker will read the pointer when visiting a
+    // ThinString.
+    thin = ThinString::unchecked_cast(*this);
+    thin.set_actual(internalized);
+    DCHECK_GE(old_size, ThinString::kSize);
+    map_migrator.Migrate(isolate);
+  }
+
   Address thin_end = thin.address() + ThinString::kSize;
   int size_delta = old_size - ThinString::kSize;
   if (size_delta != 0) {
@@ -222,8 +318,10 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
   }
 }
 
-template void String::MakeThin(Isolate* isolate, String internalized);
-template void String::MakeThin(LocalIsolate* isolate, String internalized);
+template void String::MakeThin(Isolate* isolate, StringMapWitness& witness,
+                               String internalized);
+template void String::MakeThin(LocalIsolate* isolate, StringMapWitness& witness,
+                               String internalized);
 
 bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // Disallow garbage collection to avoid possible GC vs string access deadlock.

@@ -144,6 +144,12 @@ class Symbol;
     UncachedExternalOneByteStringMap)                                          \
   V(Map, shared_one_byte_string_map, SharedOneByteStringMap)                   \
   V(Map, shared_string_map, SharedStringMap)                                   \
+  V(Map, shared_thin_one_byte_string_map, SharedThinOneByteStringMap)          \
+  V(Map, shared_thin_string_map, SharedThinStringMap)                          \
+  V(Map, seq_to_thin_string_migration_sentinel_map,                            \
+    SeqToThinStringMigrationSentinelMap)                                       \
+  V(Map, one_byte_seq_to_thin_string_migration_sentinel_map,                   \
+    OneByteSeqToThinStringMigrationSentinelMap)                                \
   /* Oddball maps */                                                           \
   V(Map, undefined_map, UndefinedMap)                                          \
   V(Map, the_hole_map, TheHoleMap)                                             \

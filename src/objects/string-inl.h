@@ -1401,6 +1401,8 @@ bool String::IsInPlaceInternalizable(InstanceType instance_type) {
   switch (instance_type) {
     case STRING_TYPE:
     case ONE_BYTE_STRING_TYPE:
+    case SHARED_STRING_TYPE:
+    case SHARED_ONE_BYTE_STRING_TYPE:
     case EXTERNAL_STRING_TYPE:
     case EXTERNAL_ONE_BYTE_STRING_TYPE:
       return true;
@@ -1408,6 +1410,52 @@ bool String::IsInPlaceInternalizable(InstanceType instance_type) {
       return false;
   }
 }
+
+// TODO(syg): This is not quite a witness since it has no type system
+// support. Better name?
+class V8_NODISCARD StringMapWitness {
+ public:
+  explicit StringMapWitness(String str)
+      : string_(str), map_(str.map(kAcquireLoad)), shape_(map_), valid_(true) {}
+
+  String string() const { return string_; }
+  Map map() const {
+    DCHECK(valid());
+    return map_;
+  }
+  StringShape shape() const {
+    DCHECK(valid());
+    return shape_;
+  }
+
+#ifdef DEBUG
+  bool valid() const { return valid_; }
+#endif
+
+  Map ReloadAndCheck(AcquireLoadTag tag) {
+    Map reloaded_map = string_.map(tag);
+    if (reloaded_map != map_) invalidate();
+    return reloaded_map;
+  }
+
+ private:
+  friend class ThinStringMapMigrator;
+
+  void invalidate() {
+#ifdef DEBUG
+    valid_ = false;
+#endif
+  }
+
+  DisallowGarbageCollection no_gc_;
+  String string_;
+  Map map_;
+  StringShape shape_;
+
+#ifdef DEBUG
+  bool valid_;
+#endif
+};
 
 }  // namespace internal
 }  // namespace v8
