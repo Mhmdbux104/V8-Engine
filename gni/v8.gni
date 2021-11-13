@@ -88,6 +88,11 @@ declare_args() {
   # Enable advanced BigInt algorithms, costing about 10-30 KB binary size
   # depending on platform. Disabled on Android to save binary size.
   v8_advanced_bigint_algorithms = !is_android
+
+  # If true, snapshot compression is specified at runtime. If false, snapshot
+  # compression is configured via compile time flags
+  # (v8_enable_snapshot_compression).
+  v8_snapshot_compression_specified_at_runtime = is_win
 }
 
 if (v8_use_external_startup_data == "") {

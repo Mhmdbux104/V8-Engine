@@ -493,7 +493,14 @@ struct SnapshotCreatorData {
 
 SnapshotCreator::SnapshotCreator(Isolate* isolate,
                                  const intptr_t* external_references,
-                                 StartupData* existing_snapshot) {
+                                 StartupData* existing_snapshot
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+                                 ,
+                                 bool compress)
+    : compress_(compress) {
+#else
+) {
+#endif
   SnapshotCreatorData* data = new SnapshotCreatorData(isolate);
   i::Isolate* internal_isolate = reinterpret_cast<i::Isolate*>(isolate);
   internal_isolate->set_array_buffer_allocator(&data->allocator_);
@@ -515,9 +522,20 @@ SnapshotCreator::SnapshotCreator(Isolate* isolate,
 }
 
 SnapshotCreator::SnapshotCreator(const intptr_t* external_references,
-                                 StartupData* existing_snapshot)
+                                 StartupData* existing_snapshot
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+                                 ,
+                                 bool compress
+#endif
+                                 )
     : SnapshotCreator(Isolate::Allocate(), external_references,
-                      existing_snapshot) {}
+                      existing_snapshot
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+                      ,
+                      compress
+#endif
+      ) {
+}
 
 SnapshotCreator::~SnapshotCreator() {
   SnapshotCreatorData* data = SnapshotCreatorData::cast(data_);
@@ -714,7 +732,13 @@ StartupData SnapshotCreator::CreateBlob(
 
   data->created_ = true;
   return i::Snapshot::Create(isolate, &contexts, embedder_fields_serializers,
-                             no_gc_from_here_on);
+                             no_gc_from_here_on,
+                             i::Snapshot::kDefaultSerializerFlags
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+                             ,
+                             compress_
+#endif
+  );  // NOLINT(whitespace/parens)
 }
 
 bool StartupData::CanBeRehashed() const {
