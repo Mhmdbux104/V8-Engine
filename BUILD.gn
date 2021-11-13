@@ -691,6 +691,8 @@ external_v8_defines = [
   "V8_USE_PERFETTO",
   "V8_MAP_PACKING",
   "V8_IS_TSAN",
+  "V8_SNAPSHOT_COMPRESSION",
+  "V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME",
 ]
 
 enabled_external_v8_defines = []
@@ -732,6 +734,13 @@ if (v8_enable_map_packing) {
 }
 if (is_tsan) {
   enabled_external_v8_defines += [ "V8_IS_TSAN" ]
+}
+if (v8_snapshot_compression_specified_at_runtime) {
+  enabled_external_v8_defines +=
+      [ "V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME" ]
+}
+if (v8_enable_snapshot_compression) {
+  enabled_external_v8_defines += [ "V8_SNAPSHOT_COMPRESSION" ]
 }
 
 disabled_external_v8_defines = external_v8_defines - enabled_external_v8_defines
@@ -921,9 +930,6 @@ config("features") {
   }
   if (v8_enable_regexp_interpreter_threaded_dispatch) {
     defines += [ "V8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH" ]
-  }
-  if (v8_enable_snapshot_compression) {
-    defines += [ "V8_SNAPSHOT_COMPRESSION" ]
   }
   if (v8_control_flow_integrity) {
     defines += [ "V8_ENABLE_CONTROL_FLOW_INTEGRITY" ]
