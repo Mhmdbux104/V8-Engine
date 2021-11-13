@@ -27,7 +27,8 @@
 #include "src/utils/memcopy.h"
 #include "src/utils/version.h"
 
-#ifdef V8_SNAPSHOT_COMPRESSION
+#if defined(V8_SNAPSHOT_COMPRESSION) || \
+    defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
 #include "src/snapshot/snapshot-compression.h"
 #endif
 
@@ -43,7 +44,12 @@ class SnapshotImpl : public AllStatic {
       const SnapshotData* read_only_snapshot_in,
       const SnapshotData* shared_heap_snapshot_in,
       const std::vector<SnapshotData*>& context_snapshots_in,
-      bool can_be_rehashed);
+      bool can_be_rehashed
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+      ,
+      bool compress
+#endif
+  );  // NOLINT(whitespace/parens)
 
   static uint32_t ExtractNumContexts(const v8::StartupData* data);
   static uint32_t ExtractContextOffset(const v8::StartupData* data,
@@ -118,11 +124,23 @@ class SnapshotImpl : public AllStatic {
   }
 };
 
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+bool IsStartupDataCompressed(const v8::StartupData* blob) {
+  return blob->is_compressed;
+}
+#elif defined(V8_SNAPSHOT_COMPRESSION)
+bool IsStartupDataCompressed(const v8::StartupData* blob) { return true; }
+#endif
+
 }  // namespace
 
-SnapshotData MaybeDecompress(const base::Vector<const byte>& snapshot_data) {
+SnapshotData MaybeDecompress(const v8::StartupData* blob,
+                             const base::Vector<const byte>& snapshot_data) {
   TRACE_EVENT0("v8", "V8.SnapshotDecompress");
-#ifdef V8_SNAPSHOT_COMPRESSION
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+  return blob->is_compressed ? SnapshotCompression::Decompress(snapshot_data)
+                             : SnapshotData(snapshot_data);
+#elif defined(V8_SNAPSHOT_COMPRESSION)
   return SnapshotCompression::Decompress(snapshot_data);
 #else
   return SnapshotData(snapshot_data);
@@ -176,16 +194,19 @@ bool Snapshot::Initialize(Isolate* isolate) {
   base::Vector<const byte> shared_heap_data =
       SnapshotImpl::ExtractSharedHeapData(blob);
 
-#ifdef V8_SNAPSHOT_COMPRESSION
+#if defined(V8_SNAPSHOT_COMPRESSION) || \
+    defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
   base::Optional<NestedTimedHistogramScope> decompress_histogram;
-  if (base::TimeTicks::IsHighResolution()) {
+  if (base::TimeTicks::IsHighResolution() && IsStartupDataCompressed(blob)) {
     decompress_histogram.emplace(isolate->counters()->snapshot_decompress());
   }
 #endif
-  SnapshotData startup_snapshot_data(MaybeDecompress(startup_data));
-  SnapshotData read_only_snapshot_data(MaybeDecompress(read_only_data));
-  SnapshotData shared_heap_snapshot_data(MaybeDecompress(shared_heap_data));
-#ifdef V8_SNAPSHOT_COMPRESSION
+  SnapshotData startup_snapshot_data(MaybeDecompress(blob, startup_data));
+  SnapshotData read_only_snapshot_data(MaybeDecompress(blob, read_only_data));
+  SnapshotData shared_heap_snapshot_data(
+      MaybeDecompress(blob, shared_heap_data));
+#if defined(V8_SNAPSHOT_COMPRESSION) || \
+    defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
   decompress_histogram.reset();
 #endif
 
@@ -215,14 +236,15 @@ MaybeHandle<Context> Snapshot::NewContextFromSnapshot(
       blob, static_cast<uint32_t>(context_index));
   base::Optional<SnapshotData> snapshot_data;
   {
-#ifdef V8_SNAPSHOT_COMPRESSION
+#if defined(V8_SNAPSHOT_COMPRESSION) || \
+    defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
     base::Optional<NestedTimedHistogramScope> decompress_histogram;
-    if (base::TimeTicks::IsHighResolution()) {
+    if (base::TimeTicks::IsHighResolution() && IsStartupDataCompressed(blob)) {
       decompress_histogram.emplace(
           isolate->counters()->context_snapshot_decompress());
     }
 #endif
-    snapshot_data.emplace(MaybeDecompress(context_data));
+    snapshot_data.emplace(MaybeDecompress(blob, context_data));
   }
 
   MaybeHandle<Context> maybe_result = ContextDeserializer::DeserializeContext(
@@ -378,7 +400,12 @@ v8::StartupData Snapshot::Create(
     Isolate* isolate, std::vector<Context>* contexts,
     const std::vector<SerializeInternalFieldsCallback>&
         embedder_fields_serializers,
-    const DisallowGarbageCollection& no_gc, SerializerFlags flags) {
+    const DisallowGarbageCollection& no_gc, SerializerFlags flags
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+    ,
+    bool compress
+#endif
+) {
   TRACE_EVENT0("v8", "V8.SnapshotCreate");
   DCHECK_EQ(contexts->size(), embedder_fields_serializers.size());
   DCHECK_GT(contexts->size(), 0);
@@ -454,7 +481,12 @@ v8::StartupData Snapshot::Create(
   SnapshotData startup_snapshot(&startup_serializer);
   v8::StartupData result = SnapshotImpl::CreateSnapshotBlob(
       &startup_snapshot, &read_only_snapshot, &shared_heap_snapshot,
-      context_snapshots, can_be_rehashed);
+      context_snapshots, can_be_rehashed
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+      ,
+      compress
+#endif
+  );  // NOLINT(whitespace/parens)
 
   for (const SnapshotData* ptr : context_snapshots) delete ptr;
 
@@ -468,15 +500,29 @@ v8::StartupData Snapshot::Create(Isolate* isolate, Context default_context,
                                  SerializerFlags flags) {
   std::vector<Context> contexts{default_context};
   std::vector<SerializeInternalFieldsCallback> callbacks{{}};
-  return Snapshot::Create(isolate, &contexts, callbacks, no_gc, flags);
+  return Snapshot::Create(isolate, &contexts, callbacks, no_gc, flags
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+#if defined(V8_SNAPSHOT_COMPRESSION)
+                          ,
+                          true
+#else
+                          ,
+                          false
+#endif
+#endif
+  );  // NOLINT(whitespace/parens)
 }
 
 v8::StartupData SnapshotImpl::CreateSnapshotBlob(
     const SnapshotData* startup_snapshot_in,
     const SnapshotData* read_only_snapshot_in,
     const SnapshotData* shared_heap_snapshot_in,
-    const std::vector<SnapshotData*>& context_snapshots_in,
-    bool can_be_rehashed) {
+    const std::vector<SnapshotData*>& context_snapshots_in, bool can_be_rehashed
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+    ,
+    bool compress
+#endif
+) {
   TRACE_EVENT0("v8", "V8.SnapshotCompress");
   // Have these separate from snapshot_in for compression, since we need to
   // access the compressed data as well as the uncompressed reservations.
@@ -484,26 +530,42 @@ v8::StartupData SnapshotImpl::CreateSnapshotBlob(
   const SnapshotData* read_only_snapshot;
   const SnapshotData* shared_heap_snapshot;
   const std::vector<SnapshotData*>* context_snapshots;
-#ifdef V8_SNAPSHOT_COMPRESSION
-  SnapshotData startup_compressed(
-      SnapshotCompression::Compress(startup_snapshot_in));
-  SnapshotData read_only_compressed(
-      SnapshotCompression::Compress(read_only_snapshot_in));
-  SnapshotData shared_heap_compressed(
-      SnapshotCompression::Compress(shared_heap_snapshot_in));
-  startup_snapshot = &startup_compressed;
-  read_only_snapshot = &read_only_compressed;
-  shared_heap_snapshot = &shared_heap_compressed;
+#if defined(V8_SNAPSHOT_COMPRESSION) || \
+    defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+  base::Optional<SnapshotData> startup_compressed;
+  base::Optional<SnapshotData> read_only_compressed;
+  base::Optional<SnapshotData> shared_heap_compressed;
   std::vector<SnapshotData> context_snapshots_compressed;
-  context_snapshots_compressed.reserve(context_snapshots_in.size());
   std::vector<SnapshotData*> context_snapshots_compressed_ptrs;
-  for (unsigned int i = 0; i < context_snapshots_in.size(); ++i) {
-    context_snapshots_compressed.push_back(
-        SnapshotCompression::Compress(context_snapshots_in[i]));
-    context_snapshots_compressed_ptrs.push_back(
-        &context_snapshots_compressed[i]);
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+  const bool should_compress = compress;
+#else
+  const bool should_compress = true;
+#endif
+  if (should_compress) {
+    startup_compressed.emplace(
+        SnapshotCompression::Compress(startup_snapshot_in));
+    read_only_compressed.emplace(
+        SnapshotCompression::Compress(read_only_snapshot_in));
+    shared_heap_compressed.emplace(
+        SnapshotCompression::Compress(shared_heap_snapshot_in));
+    startup_snapshot = &(*startup_compressed);
+    read_only_snapshot = &(*read_only_compressed);
+    shared_heap_snapshot = &(*shared_heap_compressed);
+    context_snapshots_compressed.reserve(context_snapshots_in.size());
+    for (unsigned int i = 0; i < context_snapshots_in.size(); ++i) {
+      context_snapshots_compressed.push_back(
+          SnapshotCompression::Compress(context_snapshots_in[i]));
+      context_snapshots_compressed_ptrs.push_back(
+          &context_snapshots_compressed[i]);
+    }
+    context_snapshots = &context_snapshots_compressed_ptrs;
+  } else {
+    startup_snapshot = startup_snapshot_in;
+    read_only_snapshot = read_only_snapshot_in;
+    shared_heap_snapshot = shared_heap_snapshot_in;
+    context_snapshots = &context_snapshots_in;
   }
-  context_snapshots = &context_snapshots_compressed_ptrs;
 #else
   startup_snapshot = startup_snapshot_in;
   read_only_snapshot = read_only_snapshot_in;
@@ -602,6 +664,9 @@ v8::StartupData SnapshotImpl::CreateSnapshotBlob(
       data, SnapshotImpl::kChecksumOffset,
       Checksum(SnapshotImpl::ChecksummedContent(&result)));
 
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+  result.is_compressed = compress;
+#endif
   return result;
 }
 
@@ -750,7 +815,17 @@ v8::StartupData CreateSnapshotDataBlobInternal(
   if (isolate == nullptr) isolate = v8::Isolate::Allocate();
 
   // Optionally run a script to embed, and serialize to create a snapshot blob.
-  v8::SnapshotCreator snapshot_creator(isolate);
+  v8::SnapshotCreator snapshot_creator(isolate, nullptr, nullptr
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+#if defined(V8_SNAPSHOT_COMPRESSION)
+                                       ,
+                                       true
+#else
+                                       ,
+                                       false
+#endif
+#endif
+  );  // NOLINT(whitespace/parens)
   {
     v8::HandleScope scope(isolate);
     v8::Local<v8::Context> context = v8::Context::New(isolate);
@@ -774,7 +849,12 @@ v8::StartupData WarmUpSnapshotDataBlobInternal(
   //    compilation of executed functions.
   //  - Create a new context. This context will be unpolluted.
   //  - Serialize the isolate and the second context into a new snapshot blob.
-  v8::SnapshotCreator snapshot_creator(nullptr, &cold_snapshot_blob);
+  v8::SnapshotCreator snapshot_creator(nullptr, &cold_snapshot_blob
+#if defined(V8_SNAPSHOT_COMPRESSION_SPECIFIED_AT_RUNTIME)
+                                       ,
+                                       cold_snapshot_blob.is_compressed
+#endif
+  );  // NOLINT(whitespace/parens)
   v8::Isolate* isolate = snapshot_creator.GetIsolate();
   {
     v8::HandleScope scope(isolate);
