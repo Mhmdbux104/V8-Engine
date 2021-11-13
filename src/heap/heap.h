@@ -1788,6 +1788,12 @@ class Heap {
   // Ensure that LABs of local heaps are iterable.
   void MakeLocalHeapLabsIterable();
 
+  // Free all LABs in the heap.
+  void FreeLinearAllocationAreas();
+
+  // Free all shared LABs.
+  void FreeSharedLinearAllocationAreas();
+
   // Performs garbage collection in a safepoint.
   // Returns the number of freed global handles.
   size_t PerformGarbageCollection(
