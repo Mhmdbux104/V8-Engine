@@ -19,6 +19,7 @@
 #include "src/base/platform/semaphore.h"
 #include "src/heap/code-range.h"
 #include "src/heap/heap.h"
+#include "src/heap/huge-page-range.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/spaces.h"
 #include "src/tasks/cancelable-task.h"
@@ -47,6 +48,8 @@ class MemoryAllocator {
         : heap_(heap), allocator_(allocator) {
       chunks_[kRegular].reserve(kReservedQueueingSlots);
       chunks_[kPooled].reserve(kReservedQueueingSlots);
+      huge_page_ranges_[kRegularRange].reserve(kReservedQueueingHugeSlots);
+      huge_page_ranges_[kPooledRange].reserve(kReservedQueueingHugeSlots);
     }
 
     void AddMemoryChunkSafe(MemoryChunk* chunk) {
@@ -74,17 +77,35 @@ class MemoryAllocator {
       return chunk;
     }
 
+    HugePageRange* TryGetPooledHugePageRangeSafe() {
+      HugePageRange* range = GetHugePageRangeSafe<kPooledRange>();
+      if (range == nullptr) {
+        range = GetHugePageRangeSafe<kRegularRange>();
+        if (range != nullptr) {
+          for (HugePageRange::PageIterator iter = range->begin();
+               iter != range->end(); ++iter) {
+            Page* page = *iter;
+            page->ReleaseAllAllocatedMemory();
+          }
+        }
+      }
+      return range;
+    }
+
     V8_EXPORT_PRIVATE void FreeQueuedChunks();
     void CancelAndWaitForPendingTasks();
     void PrepareForGC();
     V8_EXPORT_PRIVATE void EnsureUnmappingCompleted();
     V8_EXPORT_PRIVATE void TearDown();
     size_t NumberOfCommittedChunks();
+    size_t NumberOfCommittedHugePageRanges();
     V8_EXPORT_PRIVATE int NumberOfChunks();
+    V8_EXPORT_PRIVATE int NumberOfHugePageRanges();
     size_t CommittedBufferedMemory();
 
    private:
     static const int kReservedQueueingSlots = 64;
+    static const int kReservedQueueingHugeSlots = 8;
     static const int kMaxUnmapperTasks = 4;
 
     enum ChunkQueueType {
@@ -93,6 +114,12 @@ class MemoryAllocator {
       kNonRegular,  // Large chunks and executable chunks.
       kPooled,      // Pooled chunks, already uncommited and ready for reuse.
       kNumberOfChunkQueues,
+    };
+
+    enum HugePageRangeQueueType {
+      kRegularRange,
+      kPooledRange,
+      kNumberOfHugePageRangeQueues
     };
 
     enum class FreeMode {
@@ -106,6 +133,12 @@ class MemoryAllocator {
       chunks_[type].push_back(chunk);
     }
 
+    template <HugePageRangeQueueType type>
+    void AddHugePageRangeSafe(HugePageRange* range) {
+      base::MutexGuard guard(&mutex_);
+      huge_page_ranges_[type].push_back(range);
+    }
+
     template <ChunkQueueType type>
     MemoryChunk* GetMemoryChunkSafe() {
       base::MutexGuard guard(&mutex_);
@@ -115,10 +148,23 @@ class MemoryAllocator {
       return chunk;
     }
 
+    template <HugePageRangeQueueType type>
+    HugePageRange* GetHugePageRangeSafe() {
+      base::MutexGuard guard(&mutex_);
+      if (huge_page_ranges_[type].empty()) return nullptr;
+      HugePageRange* range = huge_page_ranges_[type].back();
+      huge_page_ranges_[type].pop_back();
+      return range;
+    }
+
     bool MakeRoomForNewTasks();
 
     template <FreeMode mode>
     void PerformFreeMemoryOnQueuedChunks(JobDelegate* delegate = nullptr);
+
+    template <FreeMode mode>
+    void PerformFreeMemoryOnQueuedHugePageRanges(
+        JobDelegate* delegate = nullptr);
 
     void PerformFreeMemoryOnQueuedNonRegularChunks(
         JobDelegate* delegate = nullptr);
@@ -127,6 +173,8 @@ class MemoryAllocator {
     MemoryAllocator* const allocator_;
     base::Mutex mutex_;
     std::vector<MemoryChunk*> chunks_[kNumberOfChunkQueues];
+    std::vector<HugePageRange*> huge_page_ranges_[kNumberOfHugePageRangeQueues];
+
     std::unique_ptr<v8::JobHandle> job_handle_;
 
     friend class MemoryAllocator;
@@ -166,6 +214,17 @@ class MemoryAllocator {
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   Page* AllocatePage(size_t size, SpaceType* owner, Executability executable);
 
+  template <typename SpaceType>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  Page* AllocatePageAt(Address base, size_t size, SpaceType* owner,
+                       Executability executable);
+
+  template <MemoryAllocator::AllocationMode alloc_mode = kRegular,
+            typename SpaceType>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  HugePageRange* AllocateHugePageRange(
+      SpaceType* owner, Executability executable = NOT_EXECUTABLE);
+
   LargePage* AllocateLargePage(size_t size, LargeObjectSpace* owner,
                                Executability executable);
 
@@ -177,6 +236,11 @@ class MemoryAllocator {
   template <MemoryAllocator::FreeMode mode = kFull>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   void Free(MemoryChunk* chunk);
+
+  template <MemoryAllocator::FreeMode mode = kFull>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  void Free(HugePageRange* range);
+
   void FreeReadOnlyPage(ReadOnlyPage* chunk);
 
   // Returns allocated spaces in bytes.
@@ -281,14 +345,21 @@ class MemoryAllocator {
   // pages.
   void PreFreeMemory(MemoryChunk* chunk);
 
+  void PreFreeMemory(HugePageRange* range);
+
   // PerformFreeMemory can be called concurrently when PreFree was executed
   // before.
   void PerformFreeMemory(MemoryChunk* chunk);
+
+  void PerformFreeMemory(HugePageRange* range);
 
   // See AllocatePage for public interface. Note that currently we only
   // support pools for NOT_EXECUTABLE pages of size MemoryChunk::kPageSize.
   template <typename SpaceType>
   MemoryChunk* AllocatePagePooled(SpaceType* owner);
+
+  template <typename SpaceType>
+  HugePageRange* AllocateHugePageRangePooled(SpaceType* owner);
 
   // Initializes pages in a chunk. Returns the first page address.
   // This function and GetChunkId() are provided for the mark-compact

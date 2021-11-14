@@ -87,6 +87,9 @@ class MemoryAllocator::Unmapper::UnmapFreeMemoryJob : public JobTask {
 
  private:
   void RunImpl(JobDelegate* delegate) {
+    unmapper_
+        ->PerformFreeMemoryOnQueuedHugePageRanges<FreeMode::kUncommitPooled>(
+            delegate);
     unmapper_->PerformFreeMemoryOnQueuedChunks<FreeMode::kUncommitPooled>(
         delegate);
     if (FLAG_trace_unmapper) {
@@ -110,6 +113,7 @@ void MemoryAllocator::Unmapper::FreeQueuedChunks() {
       }
     }
   } else {
+    PerformFreeMemoryOnQueuedHugePageRanges<FreeMode::kUncommitPooled>();
     PerformFreeMemoryOnQueuedChunks<FreeMode::kUncommitPooled>();
   }
 }
@@ -131,6 +135,7 @@ void MemoryAllocator::Unmapper::PrepareForGC() {
 
 void MemoryAllocator::Unmapper::EnsureUnmappingCompleted() {
   CancelAndWaitForPendingTasks();
+  PerformFreeMemoryOnQueuedHugePageRanges<FreeMode::kReleasePooled>();
   PerformFreeMemoryOnQueuedChunks<FreeMode::kReleasePooled>();
 }
 
@@ -172,8 +177,37 @@ void MemoryAllocator::Unmapper::PerformFreeMemoryOnQueuedChunks(
   PerformFreeMemoryOnQueuedNonRegularChunks();
 }
 
+template <MemoryAllocator::Unmapper::FreeMode mode>
+void MemoryAllocator::Unmapper::PerformFreeMemoryOnQueuedHugePageRanges(
+    JobDelegate* delegate) {
+  HugePageRange* range = nullptr;
+  if (FLAG_trace_unmapper) {
+    PrintIsolate(heap_->isolate(),
+                 "Unmapper::PerformFreeMemoryOnQueuedHugePageRanges: %d queued "
+                 "huge page ranges\n",
+                 NumberOfHugePageRanges());
+  }
+
+  while ((range = GetHugePageRangeSafe<kRegularRange>()) != nullptr) {
+    bool pooled = range->pooled();
+    allocator_->PerformFreeMemory(range);
+    if (pooled) AddHugePageRangeSafe<kPooledRange>(range);
+    if (delegate && delegate->ShouldYield()) return;
+  }
+  if (mode == MemoryAllocator::Unmapper::FreeMode::kReleasePooled) {
+    while ((range = GetHugePageRangeSafe<kPooledRange>()) != nullptr) {
+      allocator_->Free<MemoryAllocator::kAlreadyPooled>(range);
+      if (delegate && delegate->ShouldYield()) return;
+    }
+  }
+}
+
 void MemoryAllocator::Unmapper::TearDown() {
   CHECK(!job_handle_ || !job_handle_->IsValid());
+  PerformFreeMemoryOnQueuedHugePageRanges<FreeMode::kReleasePooled>();
+  for (int i = 0; i < kNumberOfHugePageRangeQueues; i++) {
+    DCHECK(huge_page_ranges_[i].empty());
+  }
   PerformFreeMemoryOnQueuedChunks<FreeMode::kReleasePooled>();
   for (int i = 0; i < kNumberOfChunkQueues; i++) {
     DCHECK(chunks_[i].empty());
@@ -185,11 +219,25 @@ size_t MemoryAllocator::Unmapper::NumberOfCommittedChunks() {
   return chunks_[kRegular].size() + chunks_[kNonRegular].size();
 }
 
+size_t MemoryAllocator::Unmapper::NumberOfCommittedHugePageRanges() {
+  base::MutexGuard guard(&mutex_);
+  return huge_page_ranges_[kRegularRange].size();
+}
+
 int MemoryAllocator::Unmapper::NumberOfChunks() {
   base::MutexGuard guard(&mutex_);
   size_t result = 0;
   for (int i = 0; i < kNumberOfChunkQueues; i++) {
     result += chunks_[i].size();
+  }
+  return static_cast<int>(result);
+}
+
+int MemoryAllocator::Unmapper::NumberOfHugePageRanges() {
+  base::MutexGuard guard(&mutex_);
+  size_t result = 0;
+  for (int i = 0; i < kNumberOfHugePageRangeQueues; i++) {
+    result += huge_page_ranges_[i].size();
   }
   return static_cast<int>(result);
 }
@@ -488,6 +536,19 @@ void MemoryAllocator::PreFreeMemory(MemoryChunk* chunk) {
   chunk->SetFlag(MemoryChunk::PRE_FREED);
 }
 
+void MemoryAllocator::PreFreeMemory(HugePageRange* range) {
+  DCHECK(!range->pre_freed());
+  for (HugePageRange::PageIterator iter = range->begin(); iter != range->end();
+       ++iter) {
+    Page* page = *iter;
+    DCHECK(!page->IsFlagSet(MemoryChunk::PRE_FREED));
+    UnregisterMemory(page);
+    // RememberUnmappedPage, TODO
+    page->SetFlag(MemoryChunk::PRE_FREED);
+  }
+  range->SetPreFreed();
+}
+
 void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   DCHECK(chunk->IsFlagSet(MemoryChunk::UNREGISTERED));
   DCHECK(chunk->IsFlagSet(MemoryChunk::PRE_FREED));
@@ -500,6 +561,24 @@ void MemoryAllocator::PerformFreeMemory(MemoryChunk* chunk) {
   } else {
     DCHECK(reservation->IsReserved());
     reservation->Free();
+  }
+}
+
+void MemoryAllocator::PerformFreeMemory(HugePageRange* range) {
+  DCHECK(range->pre_freed());
+  for (HugePageRange::PageIterator iter = range->begin(); iter != range->end();
+       ++iter) {
+    Page* page = *iter;
+    DCHECK(!page->InReadOnlySpace());
+    page->ReleaseAllAllocatedMemory();
+  }
+
+  VirtualMemory* reservation = range->reserved_memory();
+  if (range->pooled()) {
+    UncommitMemory(reservation);
+  } else {
+    DCHECK(reservation->IsReserved());
+    delete range;
   }
 }
 
@@ -541,6 +620,46 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void MemoryAllocator::Free<
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void MemoryAllocator::Free<
     MemoryAllocator::kPooledAndQueue>(MemoryChunk* chunk);
 
+template <MemoryAllocator::FreeMode mode>
+void MemoryAllocator::Free(HugePageRange* range) {
+  switch (mode) {
+    case kFull:
+      PreFreeMemory(range);
+      PerformFreeMemory(range);
+      break;
+    case kAlreadyPooled:
+      delete range;
+      break;
+    case kPooledAndQueue:
+#ifdef DEBUG
+      for (HugePageRange::PageIterator iter = range->begin();
+           iter != range->end(); ++iter) {
+        Page* page = *iter;
+        DCHECK_EQ(page->executable(), NOT_EXECUTABLE);
+      }
+#endif
+      range->SetPooled();
+      V8_FALLTHROUGH;
+    case kPreFreeAndQueue:
+      PreFreeMemory(range);
+      // The chunks added to this queue will be freed by a concurrent thread.
+      unmapper()->AddHugePageRangeSafe<Unmapper::kRegularRange>(range);
+      break;
+  }
+}
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void MemoryAllocator::Free<
+    MemoryAllocator::kFull>(HugePageRange* range);
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void MemoryAllocator::Free<
+    MemoryAllocator::kAlreadyPooled>(HugePageRange* range);
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void MemoryAllocator::Free<
+    MemoryAllocator::kPreFreeAndQueue>(HugePageRange* range);
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void MemoryAllocator::Free<
+    MemoryAllocator::kPooledAndQueue>(HugePageRange* range);
+
 template <MemoryAllocator::AllocationMode alloc_mode, typename SpaceType>
 Page* MemoryAllocator::AllocatePage(size_t size, SpaceType* owner,
                                     Executability executable) {
@@ -568,6 +687,70 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     Page* MemoryAllocator::AllocatePage<MemoryAllocator::kPooled, SemiSpace>(
         size_t size, SemiSpace* owner, Executability executable);
+
+template <typename SpaceType>
+Page* MemoryAllocator::AllocatePageAt(Address base, size_t size,
+                                      SpaceType* owner,
+                                      Executability executable) {
+  //  TODO , executable
+  if (Heap::ShouldZapGarbage()) {
+    ZapBlock(base, size, kZapValue);
+  }
+  Address area_start = base + MemoryChunkLayout::ObjectStartOffsetInDataPage();
+  Address area_end = base + size;
+  VirtualMemory reservation(
+      isolate_->heap()->memory_allocator()->page_allocator(NOT_EXECUTABLE),
+      base, MemoryChunk::kPageSize);
+  BasicMemoryChunk* basic_chunk = BasicMemoryChunk::Initialize(
+      isolate_->heap(), base, MemoryChunk::kPageSize, area_start, area_end,
+      owner, std::move(reservation));
+
+  MemoryChunk* chunk =
+      MemoryChunk::Initialize(basic_chunk, isolate_->heap(), NOT_EXECUTABLE);
+  Page* page = owner->InitializePage(chunk);
+  return page;
+}
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    Page* MemoryAllocator::AllocatePageAt<SemiSpace>(Address base, size_t size,
+                                                     SemiSpace* owner,
+                                                     Executability executable);
+
+template <MemoryAllocator::AllocationMode alloc_mode, typename SpaceType>
+HugePageRange* MemoryAllocator::AllocateHugePageRange(
+    SpaceType* owner, Executability executable) {
+  HugePageRange* range = nullptr;
+  if (alloc_mode == kPooled) {
+    DCHECK_EQ(executable, NOT_EXECUTABLE);
+    range = AllocateHugePageRangePooled(owner);
+  }
+
+  if (range == nullptr) {
+    void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
+                                        HugePageRange::kHugeRangeSize);
+
+    Address base = kNullAddress;
+    VirtualMemory reserved;
+    base = isolate_->heap()->memory_allocator()->AllocateAlignedMemory(
+        HugePageRange::kHugeRangeSize, HugePageRange::kHugeRangeSize,
+        HugePageRange::kHugeRangeSize, executable, address_hint, &reserved);
+    if (base == kNullAddress) {
+      return nullptr;
+    }
+    range =
+        HugePageRange::Initialize(isolate_->heap(), owner, std::move(reserved));
+  }
+  return range;
+}
+
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    HugePageRange* MemoryAllocator::AllocateHugePageRange<
+        MemoryAllocator::kRegular, SemiSpace>(SemiSpace* owner,
+                                              Executability executable);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
+    HugePageRange* MemoryAllocator::AllocateHugePageRange<
+        MemoryAllocator::kPooled, SemiSpace>(SemiSpace* owner,
+                                             Executability executable);
 
 ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(size_t size,
                                                     ReadOnlySpace* owner) {
@@ -616,6 +799,21 @@ MemoryChunk* MemoryAllocator::AllocatePagePooled(SpaceType* owner) {
   MemoryChunk::Initialize(basic_chunk, isolate_->heap(), NOT_EXECUTABLE);
   size_ += size;
   return chunk;
+}
+
+template <typename SpaceType>
+HugePageRange* MemoryAllocator::AllocateHugePageRangePooled(SpaceType* owner) {
+  HugePageRange* range = unmapper()->TryGetPooledHugePageRangeSafe();
+  if (range == nullptr) return nullptr;
+  HugePageRange::InitializePooled(range, isolate_->heap(), owner);
+  const int size = HugePageRange::kHugeRangeSize;
+  const Address start = range->address();
+  if (!CommitMemory(range->reserved_memory())) return nullptr;
+  if (Heap::ShouldZapGarbage()) {
+    ZapBlock(start, size, kZapValue);
+  }
+  size_ += size;
+  return range;
 }
 
 void MemoryAllocator::ZapBlock(Address start, size_t size,

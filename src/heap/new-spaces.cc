@@ -7,6 +7,7 @@
 #include "src/common/globals.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/huge-page-range.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/memory-allocator.h"
@@ -105,22 +106,37 @@ void SemiSpace::TearDown() {
 
 bool SemiSpace::Commit() {
   DCHECK(!IsCommitted());
-  const int num_pages = static_cast<int>(target_capacity_ / Page::kPageSize);
-  DCHECK(num_pages);
-  for (int pages_added = 0; pages_added < num_pages; pages_added++) {
-    // Pages in the new spaces can be moved to the old space by the full
-    // collector. Therefore, they must be initialized with the same FreeList as
-    // old pages.
-    Page* new_page =
-        heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
-            MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
-            NOT_EXECUTABLE);
-    if (new_page == nullptr) {
-      if (pages_added) RewindPages(pages_added);
-      DCHECK(!IsCommitted());
-      return false;
+  if (FLAG_huge_page_in_new_space &&
+      target_capacity_ >= HugePageRange::kHugeRangeSize) {
+    const int delta_ranges =
+        static_cast<int>(target_capacity_ / HugePageRange::kHugeRangeSize);
+    DCHECK(delta_ranges);
+    for (int ranges_added = 0; ranges_added < delta_ranges; ranges_added++) {
+      HugePageRange* range = CreateHugeRange();
+      for (size_t page_index = 0; page_index < HugePageRange::kMaxPageNum;
+           ++page_index) {
+        AllocatePageInHugePageRange(range);
+      }
     }
-    memory_chunk_list_.PushBack(new_page);
+    set_in_huge_page_range(true);
+  } else {
+    const int num_pages = static_cast<int>(target_capacity_ / Page::kPageSize);
+    DCHECK(num_pages);
+    for (int pages_added = 0; pages_added < num_pages; pages_added++) {
+      // Pages in the new spaces can be moved to the old space by the full
+      // collector. Therefore, they must be initialized with the same FreeList
+      // as old pages.
+      Page* new_page =
+          heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
+              MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
+              NOT_EXECUTABLE);
+      if (new_page == nullptr) {
+        if (pages_added) RewindPages(pages_added);
+        DCHECK(!IsCommitted());
+        return false;
+      }
+      memory_chunk_list_.PushBack(new_page);
+    }
   }
   Reset();
   AccountCommitted(target_capacity_);
@@ -136,8 +152,17 @@ bool SemiSpace::Uncommit() {
   while (!memory_chunk_list_.Empty()) {
     MemoryChunk* chunk = memory_chunk_list_.front();
     memory_chunk_list_.Remove(chunk);
-    heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(chunk);
+    if (!chunk->InReservedRange()) {
+      heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(chunk);
+    }
   }
+
+  for (HugePageRange* huge_range : huge_ranges_) {
+    heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(
+        huge_range);
+  }
+  huge_ranges_.clear();
+
   current_page_ = nullptr;
   current_capacity_ = 0;
   AccountUncommitted(target_capacity_);
@@ -163,24 +188,40 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   DCHECK_LE(new_capacity, maximum_capacity_);
   DCHECK_GT(new_capacity, target_capacity_);
   const size_t delta = new_capacity - target_capacity_;
-  DCHECK(IsAligned(delta, AllocatePageSize()));
-  const int delta_pages = static_cast<int>(delta / Page::kPageSize);
-  DCHECK(last_page());
   IncrementalMarking::NonAtomicMarkingState* marking_state =
       heap()->incremental_marking()->non_atomic_marking_state();
-  for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
-    Page* new_page =
-        heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
-            MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
-            NOT_EXECUTABLE);
-    if (new_page == nullptr) {
-      if (pages_added) RewindPages(pages_added);
-      return false;
+  if (FLAG_huge_page_in_new_space && in_huge_page_range_) {
+    DCHECK(IsAligned(delta, HugePageRange::kHugeRangeSize));
+    const int delta_ranges =
+        static_cast<int>(delta / HugePageRange::kHugeRangeSize);
+    for (int ranges_added = 0; ranges_added < delta_ranges; ranges_added++) {
+      HugePageRange* range = CreateHugeRange();
+      for (size_t page_index = 0; page_index < HugePageRange::kMaxPageNum;
+           ++page_index) {
+        Page* new_page = AllocatePageInHugePageRange(range);
+        marking_state->ClearLiveness(new_page);
+        // Duplicate the flags that was set on the old page.
+        new_page->SetFlags(last_page()->GetFlags(), Page::kCopyOnFlipFlagsMask);
+      }
     }
-    memory_chunk_list_.PushBack(new_page);
-    marking_state->ClearLiveness(new_page);
-    // Duplicate the flags that was set on the old page.
-    new_page->SetFlags(last_page()->GetFlags(), Page::kCopyOnFlipFlagsMask);
+  } else {
+    DCHECK(IsAligned(delta, AllocatePageSize()));
+    const int delta_pages = static_cast<int>(delta / Page::kPageSize);
+    DCHECK(last_page());
+    for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
+      Page* new_page =
+          heap()->memory_allocator()->AllocatePage<MemoryAllocator::kPooled>(
+              MemoryChunkLayout::AllocatableMemoryInDataPage(), this,
+              NOT_EXECUTABLE);
+      if (new_page == nullptr) {
+        if (pages_added) RewindPages(pages_added);
+        return false;
+      }
+      memory_chunk_list_.PushBack(new_page);
+      marking_state->ClearLiveness(new_page);
+      // Duplicate the flags that was set on the old page.
+      new_page->SetFlags(last_page()->GetFlags(), Page::kCopyOnFlipFlagsMask);
+    }
   }
   AccountCommitted(delta);
   target_capacity_ = new_capacity;
@@ -198,15 +239,34 @@ void SemiSpace::RewindPages(int num_pages) {
   }
 }
 
+void SemiSpace::RewindHugeRanges(int num_huge_ranges) {
+  // std::cout << "SemiSpace::RewindHugeRanges" << std::endl;
+  DCHECK_LE(num_huge_ranges, huge_ranges_.size());
+  while (num_huge_ranges > 0) {
+    HugePageRange* last = huge_ranges_.back();
+    RemoveHugePageRangeFromMemoryChunkList(last);
+    heap()->memory_allocator()->Free<MemoryAllocator::kPooledAndQueue>(last);
+    huge_ranges_.pop_back();
+    num_huge_ranges--;
+  }
+}
+
 void SemiSpace::ShrinkTo(size_t new_capacity) {
   DCHECK_EQ(new_capacity & kPageAlignmentMask, 0u);
   DCHECK_GE(new_capacity, minimum_capacity_);
   DCHECK_LT(new_capacity, target_capacity_);
   if (IsCommitted()) {
     const size_t delta = target_capacity_ - new_capacity;
-    DCHECK(IsAligned(delta, Page::kPageSize));
-    int delta_pages = static_cast<int>(delta / Page::kPageSize);
-    RewindPages(delta_pages);
+    if (FLAG_huge_page_in_new_space && in_huge_page_range_) {
+      DCHECK(IsAligned(delta, HugePageRange::kHugeRangeSize));
+      int delta_ranges =
+          static_cast<int>(delta / HugePageRange::kHugeRangeSize);
+      RewindHugeRanges(delta_ranges);
+    } else {
+      DCHECK(IsAligned(delta, Page::kPageSize));
+      int delta_pages = static_cast<int>(delta / Page::kPageSize);
+      RewindPages(delta_pages);
+    }
     AccountUncommitted(delta);
     heap()->memory_allocator()->unmapper()->FreeQueuedChunks();
   }
@@ -286,6 +346,8 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   std::swap(from->current_page_, to->current_page_);
   std::swap(from->external_backing_store_bytes_,
             to->external_backing_store_bytes_);
+  std::swap(from->in_huge_page_range_, to->in_huge_page_range_);
+  std::swap(from->huge_ranges_, to->huge_ranges_);
 
   to->FixPagesFlags(saved_to_space_flags, Page::kCopyOnFlipFlagsMask);
   from->FixPagesFlags(Page::NO_FLAGS, Page::NO_FLAGS);
@@ -303,6 +365,37 @@ void SemiSpace::set_age_mark(Address mark) {
 std::unique_ptr<ObjectIterator> SemiSpace::GetObjectIterator(Heap* heap) {
   // Use the NewSpace::NewObjectIterator to iterate the ToSpace.
   UNREACHABLE();
+}
+
+HugePageRange* SemiSpace::CreateHugeRange() {
+  HugePageRange* range =
+      heap()
+          ->memory_allocator()
+          ->AllocateHugePageRange<MemoryAllocator::kPooled, SemiSpace>(
+              this, NOT_EXECUTABLE);
+  huge_ranges_.push_back(range);
+  return range;
+}
+
+Page* SemiSpace::AllocatePageInHugePageRange(HugePageRange* range) {
+  if (range->page_num() == HugePageRange::kMaxPageNum) {
+    return nullptr;
+  }
+  Address base = range->address() + Page::kPageSize * range->page_num();
+  Page* page = heap()->memory_allocator()->AllocatePageAt(base, Page::kPageSize,
+                                                          this, NOT_EXECUTABLE);
+  page->SetFlag(Page::IN_RESERVERED_RANGE);
+  range->PageNumIncrease();
+  memory_chunk_list_.PushBack(page);
+  return page;
+}
+
+void SemiSpace::RemoveHugePageRangeFromMemoryChunkList(HugePageRange* range) {
+  for (HugePageRange::PageIterator iter = range->begin(); iter != range->end();
+       ++iter) {
+    Page* page = *iter;
+    memory_chunk_list_.Remove(page);
+  }
 }
 
 #ifdef DEBUG
@@ -404,8 +497,11 @@ NewSpace::NewSpace(Heap* heap, v8::PageAllocator* page_allocator,
     : SpaceWithLinearArea(heap, NEW_SPACE, new NoFreeList()),
       to_space_(heap, kToSpace),
       from_space_(heap, kFromSpace) {
+  if (FLAG_huge_page_in_new_space) {
+    max_semispace_capacity =
+        RoundUp(max_semispace_capacity, HugePageRange::kHugeRangeSize);
+  }
   DCHECK(initial_semispace_capacity <= max_semispace_capacity);
-
   to_space_.SetUp(initial_semispace_capacity, max_semispace_capacity);
   from_space_.SetUp(initial_semispace_capacity, max_semispace_capacity);
   if (!to_space_.Commit()) {
@@ -435,6 +531,12 @@ void NewSpace::Grow() {
   size_t new_capacity = std::min(
       MaximumCapacity(),
       static_cast<size_t>(FLAG_semi_space_growth_factor) * TotalCapacity());
+
+  if (FLAG_huge_page_in_new_space &&
+      new_capacity >= HugePageRange::kHugeRangeSize) {
+    new_capacity = ::RoundUp(new_capacity, HugePageRange::kHugeRangeSize);
+  }
+
   if (to_space_.GrowTo(new_capacity)) {
     // Only grow from space if we managed to grow to-space.
     if (!from_space_.GrowTo(new_capacity)) {
@@ -448,7 +550,17 @@ void NewSpace::Grow() {
 
 void NewSpace::Shrink() {
   size_t new_capacity = std::max(InitialTotalCapacity(), 2 * Size());
-  size_t rounded_new_capacity = ::RoundUp(new_capacity, Page::kPageSize);
+  size_t rounded_new_capacity = 0;
+  if (FLAG_huge_page_in_new_space &&
+      to_space_.target_capacity() >= HugePageRange::kHugeRangeSize) {
+    // return;
+    // Make sure current page won't not shrinked.
+    rounded_new_capacity =
+        ::RoundUp(new_capacity, HugePageRange::kHugeRangeSize);
+  } else {
+    rounded_new_capacity = ::RoundUp(new_capacity, Page::kPageSize);
+  }
+
   if (rounded_new_capacity < TotalCapacity()) {
     to_space_.ShrinkTo(rounded_new_capacity);
     // Only shrink from-space if we managed to shrink to-space.
@@ -523,7 +635,8 @@ bool NewSpace::AddFreshPage() {
 
   // We park unused allocation buffer space of allocations happenting from the
   // mutator.
-  if (FLAG_allocation_buffer_parking && heap()->gc_state() == Heap::NOT_IN_GC &&
+  if (FLAG_allocation_buffer_parking && FLAG_huge_page_in_new_space &&
+      heap()->gc_state() == Heap::NOT_IN_GC &&
       remaining_in_page >= kAllocationBufferParkingThreshold) {
     parked_allocation_buffers_.push_back(
         ParkedAllocationBuffer(remaining_in_page, top));
@@ -579,7 +692,7 @@ bool NewSpace::EnsureAllocation(int size_in_bytes,
   // Not enough room in the page, try to allocate a new one.
   if (!AddFreshPage()) {
     // When we cannot grow NewSpace anymore we query for parked allocations.
-    if (!FLAG_allocation_buffer_parking ||
+    if (!FLAG_allocation_buffer_parking || FLAG_huge_page_in_new_space ||
         !AddParkedAllocationBuffer(size_in_bytes, alignment))
       return false;
   }

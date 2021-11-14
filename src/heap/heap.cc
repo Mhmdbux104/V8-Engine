@@ -946,6 +946,7 @@ void Heap::GarbageCollectionPrologueInSafepoint() {
 
   if (new_space_) {
     UpdateNewSpaceAllocationCounter();
+    CheckFromSpaceTransferToHugeRange();
     CheckNewSpaceExpansionCriteria();
     new_space_->ResetParkedAllocationBuffers();
   }
@@ -2528,6 +2529,16 @@ void Heap::CheckNewSpaceExpansionCriteria() {
     survived_since_last_expansion_ = 0;
   }
   new_lo_space()->SetCapacity(new_space()->Capacity());
+}
+
+void Heap::CheckFromSpaceTransferToHugeRange() {
+  if (FLAG_huge_page_in_new_space) {
+    SemiSpace& from_space = new_space_->from_space();
+    if (!from_space.in_huge_page_range() && from_space.IsCommitted() &&
+        from_space.target_capacity() >= HugePageRange::kHugeRangeSize) {
+      from_space.Uncommit();
+    }
+  }
 }
 
 void Heap::EvacuateYoungGeneration() {

@@ -753,6 +753,9 @@ class Heap {
   // Check new space expansion criteria and expand semispaces if it was hit.
   void CheckNewSpaceExpansionCriteria();
 
+  // Check whether from space need to transfer to huge page range.
+  void CheckFromSpaceTransferToHugeRange();
+
   void VisitExternalResources(v8::ExternalResourceVisitor* visitor);
 
   // An object should be promoted if the object has survived a
