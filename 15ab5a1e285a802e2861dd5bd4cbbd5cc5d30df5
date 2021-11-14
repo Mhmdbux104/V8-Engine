@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f598c70d_1564b0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117029
+      },
+      "writtenOn": "2021-11-14T21:33:45Z",
+      "side": 1,
+      "message": "Hi Michael,\n\nYou were the last one to touch this file. Any reason to hold on to it?\nhttps://chromium-review.googlesource.com/c/1421318",
+      "revId": "15ab5a1e285a802e2861dd5bd4cbbd5cc5d30df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
