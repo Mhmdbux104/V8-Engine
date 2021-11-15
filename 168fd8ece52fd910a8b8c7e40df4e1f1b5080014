@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe0d873_e0e0214c",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:12:11Z",
+      "side": 1,
+      "message": "Please have a look at this fix for the ignorable suffix issue.",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
