@@ -34,6 +34,24 @@
       "parentUuid": "34919afa_661c3825",
       "revId": "ddacb1dc1520b770bd6d8578d59f5a894a22ee9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc2e83b_5c5ea275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-15T16:50:12Z",
+      "side": 1,
+      "message": "Could you explain why you have the right conditions?\nHow is chrome os different from non-mobile?",
+      "parentUuid": "278e6ace_241261b6",
+      "revId": "ddacb1dc1520b770bd6d8578d59f5a894a22ee9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
