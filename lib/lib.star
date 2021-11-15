@@ -34,6 +34,11 @@ def main_console_builder():
         console_view("memory-dev")
         console_view("ports-dev")
 
+        # Headless version for sheriffing.
+        console_view("main-headless")
+        console_view("memory-headless")
+        console_view("ports-headless")
+
     return builder
 
 def branch_console_builder(bucket, version_tag, refs):
