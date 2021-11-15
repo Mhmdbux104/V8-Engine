@@ -17,6 +17,7 @@
 #include "src/compiler/access-info.h"
 #include "src/compiler/allocation-builder-inl.h"
 #include "src/compiler/allocation-builder.h"
+#include "src/compiler/common-operator.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/graph-assembler.h"
@@ -24,6 +25,7 @@
 #include "src/compiler/linkage.h"
 #include "src/compiler/map-inference.h"
 #include "src/compiler/node-matchers.h"
+#include "src/compiler/opcodes.h"
 #include "src/compiler/property-access-builder.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/state-values-utils.h"
@@ -37,6 +39,10 @@
 #include "src/objects/js-function.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/ordered-hash-table.h"
+
+#ifdef V8_INTL_SUPPORT
+#include "src/objects/intl-objects.h"
+#endif
 
 namespace v8 {
 namespace internal {
@@ -4767,6 +4773,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceStringFromCodePoint(node);
     case Builtin::kStringPrototypeIterator:
       return ReduceStringPrototypeIterator(node);
+    case Builtin::kStringPrototypeLocaleCompare:
+      return ReduceStringPrototypeLocaleCompare(node);
     case Builtin::kStringIteratorPrototypeNext:
       return ReduceStringIteratorPrototypeNext(node);
     case Builtin::kStringPrototypeConcat:
@@ -6645,6 +6653,64 @@ Reduction JSCallReducer::ReduceStringPrototypeIterator(Node* node) {
                        jsgraph()->NoContextConstant(), effect);
   ReplaceWithValue(node, iterator, effect, control);
   return Replace(iterator);
+}
+
+Reduction JSCallReducer::ReduceStringPrototypeLocaleCompare(Node* node) {
+#ifdef V8_INTL_SUPPORT
+  JSCallNode n(node);
+  if (n.ArgumentCount() < 1 || n.ArgumentCount() > 3) {
+    return NoChange();
+  }
+  HeapObjectMatcher m(n.ArgumentOrUndefined(1, jsgraph()));
+  if (!m.HasResolvedValue()) return NoChange();
+
+  Handle<Object> locales;
+  if (m.Is(factory()->undefined_value())) {
+    locales = factory()->undefined_value();
+  } else {
+    ObjectRef ref = m.Ref(broker());
+    if (!ref.IsString()) return NoChange();
+    StringRef locales_ref = ref.AsString();
+    if (base::Optional<Handle<String>> locales_s =
+            locales_ref.ObjectIfContentAccessible()) {
+      locales = *locales_s;
+    } else {
+      return NoChange();
+    }
+  }
+  TNode<Object> options = n.ArgumentOrUndefined(2, jsgraph());
+  if (options != jsgraph()->UndefinedConstant()) {
+    return NoChange();
+  }
+
+  if (Intl::CompareStringsOptionsFor(isolate(), locales,
+                                     factory()->undefined_value()) !=
+      Intl::CompareStringsOptions::kTryFastPath) {
+    return NoChange();
+  }
+
+  Callable callable =
+      Builtins::CallableFor(isolate(), Builtin::kStringFastLocaleCompare);
+  auto call_descriptor = Linkage::GetStubCallDescriptor(
+      graph()->zone(), callable.descriptor(),
+      callable.descriptor().GetStackParameterCount(),
+      CallDescriptor::kNeedsFrameState);
+  node->RemoveInput(n.FeedbackVectorIndex());
+  if (n.ArgumentCount() >= 3) {
+    node->RemoveInput(n.ArgumentIndex(2));
+  }
+  if (n.ArgumentCount() < 2) {
+    node->InsertInput(graph()->zone(), n.LastArgumentIndex() + 1,
+                      jsgraph()->UndefinedConstant());
+    node->RemoveInput(n.ArgumentIndex(1));
+  }
+  node->InsertInput(graph()->zone(), 0,
+                    jsgraph()->HeapConstant(callable.code()));
+  NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
+  return Changed(node);
+#else
+  return NoChange();
+#endif
 }
 
 Reduction JSCallReducer::ReduceStringIteratorPrototypeNext(Node* node) {
