@@ -3,6 +3,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "051aa320_93cc2c6d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "Not sure about the never-serialized part of the check; if it\u0027s about allowing reads of RO objects, then I\u0027d prefer we turn it into a whitelist here and at the other spots.",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff452925_aadd1324",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "Perhaps comment the signature `localeCompare(compareString, locales, options)`.",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab35e49_34d25492",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "Would it make sense to check against UndefinedConstant here (like below), and move the matcher inside the else case?",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fafae3_ed719980",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6676,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "In this case we may need the SharedStringAccessGuard to access content: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string-inl.h;l\u003d736;drc\u003d15a616c8043551a7cb22c4f73a88e83afb94631c",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f22d1f_83b69808",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6699,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "nit: given the above, please change to n.ArgumentCount() \u003d\u003d 3 (that way the RemoveInput makes sense).",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597cf2d3_1724d0c6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6702,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "nit: else if (n.ArgumentCount() \u003d\u003d 1)",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b841961_9d01a84c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6703,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "Not sure I got this path, it looks like we insert arg1 then remove arg1?",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fe0d873_e0e0214c",
         "filename": "src/objects/intl-objects.cc",
         "patchSetId": 12
@@ -14,6 +133,24 @@
       "writtenOn": "2021-11-15T12:12:11Z",
       "side": 1,
       "message": "Please have a look at this fix for the ignorable suffix issue.",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36942203_c29e27d0",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T13:24:11Z",
+      "side": 1,
+      "message": "I think we\u0027ll catch all spots by updatind CharIsAsciiOrOutOfBounds to instead be CanFastCompareOrOutOfBounds. We\u0027d catch the length-wins case in line 1386 above.",
+      "parentUuid": "2fe0d873_e0e0214c",
       "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
