@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8ac6a5_fb9c4439",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-15T10:44:52Z",
+      "side": 1,
+      "message": "Sure! My mistake. I would prefer all @config. But that\u0027s okay, I will change them eventually.",
+      "parentUuid": "386ad593_08d2b77e",
+      "range": {
+        "startLine": 92,
+        "startChar": 13,
+        "endLine": 92,
+        "endChar": 30
+      },
+      "revId": "78223b8d66e9963e0b5ce189b0612b45f87d84df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7adde227_9390c9d7",
