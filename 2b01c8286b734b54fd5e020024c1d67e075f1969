@@ -34,6 +34,24 @@
       "parentUuid": "4bfc8071_edf50203",
       "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f2e532_6694d087",
+        "filename": "src/regexp/regexp-ast.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T07:32:26Z",
+      "side": 0,
+      "message": "Hmm, either seem okay to me. But indeed the shadowing warning is a bit unexpected. Maybe it\u0027s motivated by LAST_TYPE being shadowed inside RegExpAssertion methods.",
+      "parentUuid": "bf7a5e81_93a3b176",
+      "revId": "2b01c8286b734b54fd5e020024c1d67e075f1969",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
