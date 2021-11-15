@@ -27,6 +27,9 @@ console_view("clusterfuzz")
 console_view("chromium", repo = "https://chromium.googlesource.com/chromium/src")
 console_view("builder-tester")
 
+# Headless version of consoles relevant for sheriffing.
+console_view("integration-headless")
+
 console_view(
     name = "official",
     repo = "https://chromium.googlesource.com/v8/v8",
