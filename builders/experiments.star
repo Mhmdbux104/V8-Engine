@@ -80,7 +80,7 @@ in_category(
         use_goma = GOMA.DEFAULT,
         to_notify = ["ishell@chromium.org"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - disable runtime call stats",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -98,7 +98,7 @@ in_category(
         use_goma = GOMA.DEFAULT,
         to_notify = ["ishell@chromium.org"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - Fuzzilli",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -111,7 +111,7 @@ in_category(
 
 in_category(
     "FYI",
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - bazel",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -139,7 +139,7 @@ in_category(
         properties = {"builder_group": "client.v8"},
         to_notify = ["jgruber@chromium.org"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux gcc",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -152,7 +152,7 @@ in_category(
             "mtv-sf-v8-sheriff@grotations.appspotmail.com",
         ],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 gcc - debug",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -165,7 +165,7 @@ in_category(
             "mtv-sf-v8-sheriff@grotations.appspotmail.com",
         ],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - gcov coverage",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -177,7 +177,7 @@ in_category(
             "mtv-sf-v8-sheriff@grotations.appspotmail.com",
         ],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux - predictable",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -233,7 +233,7 @@ in_category(
 
 in_category(
     "Mac",
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 iOS - sim",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -295,7 +295,7 @@ in_category(
             "mtv-sf-v8-sheriff@grotations.appspotmail.com",
         ],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Mac64 - full debug",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -309,7 +309,7 @@ in_category(
 
 in_category(
     "Reclient",
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - builder (goma cache silo)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -318,7 +318,7 @@ in_category(
         use_goma = GOMA.CACHE_SILO,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - builder (reclient)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -328,7 +328,7 @@ in_category(
         use_rbe = RECLIENT.CACHE_SILO,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - builder (reclient compare)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -338,7 +338,7 @@ in_category(
         use_rbe = RECLIENT.COMPARE,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - node.js integration ng (goma cache silo)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -348,7 +348,7 @@ in_category(
         use_goma = GOMA.CACHE_SILO,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - node.js integration ng (reclient)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -359,7 +359,7 @@ in_category(
         use_rbe = RECLIENT.CACHE_SILO,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Linux64 - node.js integration ng (reclient compare)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -370,7 +370,7 @@ in_category(
         use_rbe = RECLIENT.COMPARE,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Win32 - builder (goma cache silo)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -379,7 +379,7 @@ in_category(
         use_goma = GOMA.CACHE_SILO,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Win32 - builder (reclient)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -389,7 +389,7 @@ in_category(
         use_rbe = RECLIENT.CACHE_SILO,
         to_notify = ["abdelaal@google.com"],
     ),
-    experiment_builder(
+    experiment_builder_pair(
         name = "V8 Win32 - builder (reclient compare)",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
