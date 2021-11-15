@@ -46,6 +46,30 @@
       },
       "revId": "a30bb328b7a4cc8dad43a53b31508f8c65e3aca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de3e570_e860fe20",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-15T15:19:41Z",
+      "side": 0,
+      "message": "Seems alright, even though the generator code is not yet removed. But I can do that as a follow up.",
+      "parentUuid": "ea46771e_86cd6570",
+      "range": {
+        "startLine": 1830,
+        "startChar": 7,
+        "endLine": 1830,
+        "endChar": 21
+      },
+      "revId": "a30bb328b7a4cc8dad43a53b31508f8c65e3aca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
