@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e84c21_6a12da43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-15T19:47:35Z",
+      "side": 1,
+      "message": "Michael, PTAL",
+      "revId": "b96631b2ff7f1549f57ef4928b1144041aec8e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9863365_c64c9c41",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-15T19:47:35Z",
+      "side": 1,
+      "message": "I\u0027m calling the AllocateRawAligned() entry point here as in OldSpaceAllocateAligned(). This change is necessary to overcome consequences of using the USE_ALLOCATION_ALIGNMENT_BOOL flag in NewSpace::AllocateRaw().",
+      "range": {
+        "startLine": 1793,
+        "startChar": 36,
+        "endLine": 1793,
+        "endChar": 43
+      },
+      "revId": "b96631b2ff7f1549f57ef4928b1144041aec8e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d47a579f_d02914fe",
+        "filename": "test/cctest/heap/test-lab.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-15T19:47:35Z",
+      "side": 1,
+      "message": "Same here: instead of disabling the AllocateAligned test on 64-bit platforms we can just use the allocate function that supports allocation alignment.",
+      "range": {
+        "startLine": 18,
+        "startChar": 58,
+        "endLine": 18,
+        "endChar": 65
+      },
+      "revId": "b96631b2ff7f1549f57ef4928b1144041aec8e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
