@@ -75,6 +75,37 @@ def temporary_memory_consoles(ctx):
         consoles["br.extended.memory"],
     )
 
+def single_headless_console(old_console, target_console):
+    target_console.header = None
+    target_console.favicon_url = None
+    for builder in old_console.builders:
+        target_console.builders.append(
+            dict(name = builder.name, category = builder.category),
+        )
+
+def headless_consoles(ctx):
+    """
+    Console duplicates without headers for being included in an iFrame-based
+    dashboard.
+    """
+    consoles = consoles_map(ctx)
+    single_headless_console(
+        consoles["main"],
+        consoles["main-headless"],
+    )
+    single_headless_console(
+        consoles["memory"],
+        consoles["memory-headless"],
+    )
+    single_headless_console(
+        consoles["ports"],
+        consoles["ports-headless"],
+    )
+    single_headless_console(
+        consoles["integration"],
+        consoles["integration-headless"],
+    )
+
 def is_artifact_builder(builder):
     return builder.name.endswith("builder")
 
@@ -170,6 +201,8 @@ def ensure_forward_triggering_properties(ctx):
 lucicfg.generator(aggregate_builder_tester_console)
 
 lucicfg.generator(temporary_memory_consoles)
+
+lucicfg.generator(headless_consoles)
 
 lucicfg.generator(mirror_dev_consoles)
 
