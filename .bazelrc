@@ -8,6 +8,11 @@ build --action_env=CC=clang
 build --action_env=CXX=clang++
 build --action_env=PATH
 
+# V8 build with goma
+build:goma --action_env=CC=gomacc_clang
+build:goma --action_env=CXX=gomacc_clang++
+build:goma --local_cpu_resources=10
+
 # V8 debug config
 build:debug --compilation_mode=dbg
 build:debug --config=v8_enable_debugging_features

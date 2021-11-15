@@ -1,0 +1,2 @@
+#!/usr/bin/bash
+/usr/local/google/home/victorgomes/repos/depot_tools/.cipd_bin/gomacc /usr/local/google/home/victorgomes/repos/v8/v8/third_party/llvm-build/Release+Asserts/bin/clang++ $@ 
