@@ -96,7 +96,7 @@ void LazyCompileDispatcher::Enqueue(
   {
     base::MutexGuard lock(&mutex_);
     if (trace_compiler_dispatcher_) {
-      PrintF("LazyCompileDispatcher: enqueued job for  ");
+      PrintF("LazyCompileDispatcher: enqueued job for ");
       shared_info->ShortPrint();
       PrintF("\n");
     }
