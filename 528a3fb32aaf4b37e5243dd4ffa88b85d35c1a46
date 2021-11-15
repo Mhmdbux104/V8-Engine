@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "312ae5bd_f47b5dec",
+        "filename": "../../../../../../../COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-15T09:43:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1eb04d_0f94fb56",
+      "revId": "528a3fb32aaf4b37e5243dd4ffa88b85d35c1a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc1eb04d_0f94fb56",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-11-12T17:12:51Z",
       "side": 1,
       "message": "I\u0027m not 100% certain what this comment implies. Is this about future compiles where we might have aged an inner function? Do you expect code cache hits where we\u0027ve aged the top-level script?",
+      "revId": "528a3fb32aaf4b37e5243dd4ffa88b85d35c1a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5522bb6_a3f24bd4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2521,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-15T09:43:43Z",
+      "side": 1,
+      "message": "I\u0027ve clarified the comment.",
+      "parentUuid": "2e19771f_dcfd3796",
       "revId": "528a3fb32aaf4b37e5243dd4ffa88b85d35c1a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
