@@ -273,6 +273,10 @@ class Intl {
 
   static const uint8_t* ToLatin1LowerTable();
 
+  static const uint8_t* AsciiCollationWeightsL1();
+  static const uint8_t* AsciiCollationWeightsL3();
+  static const int kAsciiCollationWeightsLength;
+
   static String ConvertOneByteToLower(String src, String dst);
 
   static const std::set<std::string>& GetAvailableLocales();
