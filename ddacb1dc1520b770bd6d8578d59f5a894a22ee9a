@@ -52,6 +52,24 @@
       "parentUuid": "278e6ace_241261b6",
       "revId": "ddacb1dc1520b770bd6d8578d59f5a894a22ee9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd41dc4_d3ebf9c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-15T17:29:09Z",
+      "side": 1,
+      "message": "Updated my CL and excluded fuchsia as well, since they\u0027ve been worried about binary size as well.\n\nFeel free to comment on my CL and the design doc (http://doc/1ddweOSYUicVeVmephgD6xIQz0oHp3gIFNa_2mwZbH-s).\n\nI prefer owning this as part of our ongoing jetstream and real-world investigations (which are quite independent of your android investigation on https://crbug.com/1257321)",
+      "parentUuid": "afc2e83b_5c5ea275",
+      "revId": "ddacb1dc1520b770bd6d8578d59f5a894a22ee9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
