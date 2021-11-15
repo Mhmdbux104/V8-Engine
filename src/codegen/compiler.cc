@@ -1530,7 +1530,17 @@ void BackgroundCompileTask::Run() {
   // Parser needs to stay alive for finalizing the parsing on the main
   // thread.
   Parser parser(&isolate, info_.get(), script_);
-  parser.InitializeEmptyScopeChain(info_.get());
+  if (flags().is_toplevel()) {
+    parser.InitializeEmptyScopeChain(info_.get());
+  } else {
+    // TODO(leszeks): Consider keeping Scope zones alive between compile tasks
+    // and passing the Scope for the FunctionLiteral through here directly
+    // without copying/deserializing.
+    parser.DeserializeScopeChain(
+        &isolate, info_.get(),
+        handle(input_shared_info_.ToHandleChecked()->GetOuterScopeInfo(),
+               &isolate));
+  }
 
   parser.ParseOnBackground(&isolate, info_.get(), start_position_,
                            end_position_, function_literal_id_);

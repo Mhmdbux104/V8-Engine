@@ -474,8 +474,9 @@ void Parser::InitializeEmptyScopeChain(ParseInfo* info) {
   original_scope_ = script_scope;
 }
 
+template <typename IsolateT>
 void Parser::DeserializeScopeChain(
-    Isolate* isolate, ParseInfo* info,
+    IsolateT* isolate, ParseInfo* info,
     MaybeHandle<ScopeInfo> maybe_outer_scope_info,
     Scope::DeserializationMode mode) {
   InitializeEmptyScopeChain(info);
@@ -491,6 +492,15 @@ void Parser::DeserializeScopeChain(
     }
   }
 }
+
+template void Parser::DeserializeScopeChain(
+    Isolate* isolate, ParseInfo* info,
+    MaybeHandle<ScopeInfo> maybe_outer_scope_info,
+    Scope::DeserializationMode mode);
+template void Parser::DeserializeScopeChain(
+    LocalIsolate* isolate, ParseInfo* info,
+    MaybeHandle<ScopeInfo> maybe_outer_scope_info,
+    Scope::DeserializationMode mode);
 
 namespace {
 
@@ -2585,13 +2595,17 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
 
   const bool should_preparse_inner = parse_lazily() && is_lazy_inner_function;
 
+  const bool can_post_parallel_task =
+      parse_lazily() && info()->dispatcher() &&
+      scanner()->stream()->can_be_cloned_for_parallel_access();
+
   // If parallel compile tasks are enabled, and the function is an eager
   // top level function, then we can pre-parse the function and parse / compile
   // in a parallel task on a worker thread.
   bool should_post_parallel_task =
-      parse_lazily() && is_eager_top_level_function &&
-      FLAG_parallel_compile_tasks && info()->dispatcher() &&
-      scanner()->stream()->can_be_cloned_for_parallel_access();
+      can_post_parallel_task &&
+      ((FLAG_parallel_compile_tasks && is_eager_top_level_function) ||
+       FLAG_aggressively_eager_lazy_compile_tasks);
 
   // This may be modified later to reflect preparsing decision taken
   bool should_preparse = (parse_lazily() && is_lazy_top_level_function) ||
