@@ -67,6 +67,24 @@
       "message": "q: why uint8_t? Personally I\u0027d cast to uint32_t, that way we\u0027re future-proof in case type of the enum class ever changes. Same in all other spots.",
       "revId": "dbef87f0f616b7d84966acceb326d6c482429356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54b1c9d_a5a3933e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-15T21:55:17Z",
+      "side": 1,
+      "message": "Because in function-kind.h it is backed by a uint8_t (enum FunctionKind : uint8_t), so i figured i would cast to a uint8_t to keep the same representation. Casting to uint32_t does look more future proof.\nFixed in latest PS, ptal.",
+      "parentUuid": "fe509384_be4dedad",
+      "revId": "dbef87f0f616b7d84966acceb326d6c482429356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
