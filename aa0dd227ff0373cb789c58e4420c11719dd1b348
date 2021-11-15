@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d035f4_82de61ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-15T08:07:08Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "aa0dd227ff0373cb789c58e4420c11719dd1b348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd0d3aa2_521686bc",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-11-15T07:46:57Z",
       "side": 1,
       "message": "I\u0027d (optionally) take a PagedSpace* here as well to only fix up the space that we actually need.",
+      "revId": "aa0dd227ff0373cb789c58e4420c11719dd1b348",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90797b7_00a506cc",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-15T08:07:08Z",
+      "side": 1,
+      "message": "Fair enough. I will add a method for making the PagedSpace iterable when either an additional use case comes up or the current use cases is too expensive.",
+      "parentUuid": "cd0d3aa2_521686bc",
       "revId": "aa0dd227ff0373cb789c58e4420c11719dd1b348",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
