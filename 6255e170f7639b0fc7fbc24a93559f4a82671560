@@ -56,6 +56,30 @@
       },
       "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75ea19c2_70bdcab9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-15T10:03:32Z",
+      "side": 1,
+      "message": "Hmm, not sure we create a filler in the new space at all, since e.g. VerifyEvacuation iterates the last page in new space only up to top() instead of area_end(): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d357-363;drc\u003d8a6b7d8bd2c19eb1e09bc68f5415f79d904eec22?q\u003dEvacuationVerifier::VerifyEvacuation\u0026ss\u003dchromium%2Fchromium%2Fsrc.\n\nEvacuatePrologue (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d3124;drc\u003d65c9257f1777731d6d0669598f6fe6fe65fa61d3;bpv\u003d1;bpt\u003d1?q\u003dEvacuatePrologue\u0026ss\u003dchromium%2Fchromium%2Fsrc) seems to reset the LAB but I haven\u0027t found the creation of the filler object yet.\n\nWe create filler objects in the PagedSpaces when we free LABs in PrepareForMarkCompact() though.",
+      "parentUuid": "d6afd4e4_aec45e12",
+      "range": {
+        "startLine": 3542,
+        "startChar": 2,
+        "endLine": 3543,
+        "endChar": 26
+      },
+      "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
