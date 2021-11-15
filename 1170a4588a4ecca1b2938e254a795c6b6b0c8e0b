@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c0b43c_fe936755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2021-11-15T17:37:31Z",
+      "side": 1,
+      "message": "I\u0027m not an owner here, but this LGTM",
+      "revId": "1170a4588a4ecca1b2938e254a795c6b6b0c8e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615ab8dc_8723afc4",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2021-11-15T17:37:31Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 52
+      },
+      "revId": "1170a4588a4ecca1b2938e254a795c6b6b0c8e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
