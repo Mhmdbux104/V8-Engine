@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3278f4b_37b788b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-15T18:52:00Z",
+      "side": 1,
+      "message": "Please review these builders on the console. Most of them don\u0027t run any tests and hence are already compile-only. Splitting makes no sense (we\u0027d get an empty tester bot).\n\nSome don\u0027t use the v8 recipe but a different executable. Those don\u0027t support splitting either.\n\nGcov doesn\u0027t use swarming, hence can\u0027t be split either (commented on that previously).",
+      "revId": "5c5ea551d4d63c7ee50260967863de80324acce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
