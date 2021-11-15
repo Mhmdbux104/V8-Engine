@@ -511,6 +511,158 @@ class PageAllocator {
 };
 
 /**
+ * Page permissions.
+ */
+enum class PagePermissions {
+  kNoAccess,
+  kRead,
+  kReadWrite,
+  kReadWriteExecute,
+  kReadExecute,
+};
+
+/**
+ * Class to manage a virtual memory address space.
+ *
+ * This class is used to allocate and free memory pages and to modify various
+ * properties of them. Further, it can be used to create subspaces which
+ * represent a reserved, contiguous region of virtual address space in the
+ * parent space inside of which pages can also be allocated and managed. This
+ * interface is meant to eventually replace the PageAllocator interface once it
+ * is stable, and can be used as an alternative in the meantime.
+ */
+class VirtualMemorySpace {
+ public:
+  using Address = uintptr_t;
+
+  virtual ~VirtualMemorySpace() = default;
+
+  /**
+   * The page size used inside this space.
+   *
+   * Guaranteed to be a power of two. Used as granularity for all page-related
+   * operations except for allocation, which use the AllocationGranularity(),
+   * see below.
+   */
+  virtual size_t PageSize() = 0;
+
+  /**
+   * Page allocation granularity.
+   *
+   * The granularity of page allocations and, by extension, of subspace
+   * allocations. This is guaranteed to be a power of two and a multiple of the
+   * PageSize(). In practice, this is equal to the page size on most OSes, but
+   * on Windows it is usually 64KB, while the page size is 4KB.
+   */
+  virtual size_t AllocationGranularity() = 0;
+
+  /**
+   * The base address of the address space managed by this instance.
+   */
+  virtual Address GetBase() = 0;
+
+  /**
+   * The size of the address space managed by this instance.
+   */
+  virtual size_t GetSize() = 0;
+
+  /**
+   * Whether this instance is a subspace of another space.
+   */
+  virtual bool IsSubspace() = 0;
+
+  /**
+   * Sets the random seed so that GetRandomPageAddress() will generate
+   * repeatable sequences of random addresses.
+   */
+  virtual void SetRandomSeed(int64_t seed) = 0;
+
+  /**
+   * Returns a randomized address, suitable for page allocations. The address
+   * will be aligned to the AllocationGranularity().
+   */
+  virtual Address GetRandomPageAddress() = 0;
+
+  /**
+   * Allocates private memory pages with the given alignment and permissions.
+   *
+   * If a hint is specified, the allocation is attempted to be placed at the
+   * given address first. If that fails, the allocation is attempted to be
+   * placed elsewhere, possibly nearby, but that is not guaranteed. Specifying
+   * zero for the address always causes this function to choose a random
+   * address.
+   *
+   * The hint, size, and alignment must be multiples of the
+   * AllocationGranularity.
+   */
+  static constexpr Address kNoHint = 0;
+  virtual Address AllocatePages(Address hint, size_t size, size_t alignment,
+                                PagePermissions permissions) = 0;
+
+  /**
+   * Frees previously allocated pages.
+   */
+  virtual bool FreePages(Address address, size_t size) = 0;
+
+  /**
+   * Sets permissions of all allocated pages in the given range.
+   */
+  virtual bool SetPagePermissions(Address address, size_t size,
+                                  PagePermissions permissions) = 0;
+
+  /**
+   * Whether this instance can allocate subspaces or not.
+   */
+  virtual bool CanAllocateSubspaces() = 0;
+
+  /*
+   * Allocate a subspace.
+   *
+   * A subspace represents a contiguous region of virtual address space inside
+   * of which pages can be allocated and managed. The address space region of a
+   * subspace stays reserved in the parent space for the lifetime of the
+   * subspace. As such, page allocations from the parent space cannot end up
+   * inside a subspace.
+   *
+   * The max_permissions parameters indicates the maximum permissions that pages
+   * allocated in the subspace can obtain. The hint, size, and alignment must be
+   * multiples of the AllocationGranularity().
+   */
+  virtual std::unique_ptr<VirtualMemorySpace> AllocateSubspace(
+      Address hint, size_t size, size_t alignment,
+      PagePermissions max_permissions) = 0;
+
+  //
+  // TODO(v8) maybe refactor the methods below before stabilizing the API.
+  //
+
+  /**
+   * Releases memory in a range that was allocated by a call to AllocatePages.
+   */
+  virtual bool ReleasePages(Address address, size_t length,
+                            size_t new_length) = 0;
+
+  /**
+   * Frees memory in the given [address, address + size) range. address and size
+   * should be operating system page-aligned. The next write to this
+   * memory area brings the memory transparently back. This should be treated as
+   * a hint to the OS that the pages are no longer needed. It does not guarantee
+   * that the pages will be discarded immediately or at all.
+   */
+  virtual bool DiscardSystemPages(Address address, size_t size) { return true; }
+
+  /**
+   * Decommits any wired memory pages in the given range, allowing the OS to
+   * reclaim them, and marks the region as inacessible (kNoAccess). The address
+   * range stays reserved and can be accessed again later by changing its
+   * permissions. However, in that case the memory content is guaranteed to be
+   * zero-initialized again. The memory must have been previously allocated by a
+   * call to AllocatePages. Returns true on success, false otherwise.
+   */
+  virtual bool DecommitPages(Address address, size_t size) = 0;
+};
+
+/**
  * V8 Allocator used for allocating zone backings.
  */
 class ZoneBackingAllocator {

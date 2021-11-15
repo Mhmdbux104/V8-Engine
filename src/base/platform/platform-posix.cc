@@ -823,6 +823,62 @@ void OS::StrNCpy(char* dest, int length, const char* src, size_t n) {
   strncpy(dest, src, n);
 }
 
+// ----------------------------------------------------------------------------
+// POSIX virtual address space reservation support.
+//
+//
+bool OS::CanReserveAddressSpace() { return true; }
+
+OS::AddressSpaceReservation OS::CreateAddressSpaceReservation(
+    void* hint, size_t size, size_t alignment,
+    MemoryPermission max_permission) {
+  // On POSIX, virtual address space reservations are backed by private memory
+  // mappings.
+  MemoryPermission permission = MemoryPermission::kNoAccess;
+  if (max_permission == MemoryPermission::kReadWriteExecute) {
+    permission = MemoryPermission::kNoAccessWillJitLater;
+  }
+
+  void* reservation = Allocate(hint, size, alignment, permission);
+  if (!reservation) return AddressSpaceReservation();
+
+  constexpr bool is_sub_reservation = false;
+  return AddressSpaceReservation(reservation, size, is_sub_reservation);
+}
+
+OS::AddressSpaceReservation OS::CreateAddressSpaceSubReservation(
+    AddressSpaceReservation& reservation, void* addr, size_t size) {
+  DCHECK(reservation.contains(addr, size));
+
+  DCHECK_EQ(0, size % AllocatePageSize());
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(addr) % AllocatePageSize());
+  constexpr bool is_sub_reservation = true;
+  return AddressSpaceReservation(addr, size, is_sub_reservation);
+}
+
+bool OS::FreeAddressSpaceReservation(AddressSpaceReservation& reservation) {
+  DCHECK(reservation.is_valid());
+  if (!reservation.is_sub_reservation()) {
+    return Free(reservation.base(), reservation.size());
+  } else {
+    // Nothing to do. TODO(saelo) DecommitPages maybe?
+    return true;
+  }
+}
+
+bool OS::CreatePrivateMappingInAddressSpaceReservation(
+    AddressSpaceReservation& reservation, void* addr, size_t size,
+    MemoryPermission access) {
+  // The region is already mmap'ed, so it just has to be made accessible now.
+  DCHECK(reservation.contains(addr, size));
+  return SetPermissions(addr, size, access);
+}
+
+bool OS::FreePrivateMappingInAddressSpaceReservation(
+    AddressSpaceReservation& reservation, void* addr, size_t size) {
+  DCHECK(reservation.contains(addr, size));
+  return DecommitPages(addr, size);
+}
 
 // ----------------------------------------------------------------------------
 // POSIX thread support.
