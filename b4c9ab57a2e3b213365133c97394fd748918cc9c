@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dcba56f_85197013",
+        "filename": "builders/all.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-15T14:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7906db_f20f80a8",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "b4c9ab57a2e3b213365133c97394fd748918cc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d8fd33_07b520ea",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-11-11T17:53:26Z",
       "side": 1,
       "message": "Why the order change? This creates also an order change in the generated code and makes review harder.",
+      "revId": "b4c9ab57a2e3b213365133c97394fd748918cc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04ca8c2_8c1f52ae",
+        "filename": "lib/lib.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-15T14:45:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d8fd33_07b520ea",
       "revId": "b4c9ab57a2e3b213365133c97394fd748918cc9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
