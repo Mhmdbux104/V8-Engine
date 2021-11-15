@@ -70,6 +70,24 @@
       "parentUuid": "afc2e83b_5c5ea275",
       "revId": "ddacb1dc1520b770bd6d8578d59f5a894a22ee9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2a3bb44_f577d38f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2021-11-15T17:34:33Z",
+      "side": 1,
+      "message": "Sure thing. The condition is_android (similar to any is_os) is based on the current_os. For android, the binary used to generate the snapshot is not actually run on android (otherwise it would require an emulator), rather a separate gn toolchain is used that runs on the current os (linux). What you want to look at is the target_os, which will always be android.\n\nAs far as excluding chromeos, the chromeos team is actively looking to reduce size. I don\u0027t think they would be happy with an increase in disk size.",
+      "parentUuid": "afc2e83b_5c5ea275",
+      "revId": "ddacb1dc1520b770bd6d8578d59f5a894a22ee9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
