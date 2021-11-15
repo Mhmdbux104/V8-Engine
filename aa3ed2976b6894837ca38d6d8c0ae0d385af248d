@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "527e0823_d325406d",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-15T10:31:02Z",
+      "side": 1,
+      "message": "Might be a bit cleaner to have the ReportPendingMessages() call only before the ScriptCompile part (see comment below)",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 5
+      },
+      "revId": "aa3ed2976b6894837ca38d6d8c0ae0d385af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8280172e_60cd5837",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-15T10:31:02Z",
+      "side": 1,
+      "message": "nit: success",
+      "range": {
+        "startLine": 961,
+        "startChar": 7,
+        "endLine": 961,
+        "endChar": 19
+      },
+      "revId": "aa3ed2976b6894837ca38d6d8c0ae0d385af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c3552b_cbc2ec05",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-15T10:31:02Z",
+      "side": 1,
+      "message": "How about splitting this (and use better names than what I just suggested) and do the error handling only in here:\n\n   if (!DeserializeSnapshot()) {\n     isolate_-\u003eReportPendingMessages();\n     return false;\n   }\n   return DeserializeScirpt();",
+      "range": {
+        "startLine": 991,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 45
+      },
+      "revId": "aa3ed2976b6894837ca38d6d8c0ae0d385af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

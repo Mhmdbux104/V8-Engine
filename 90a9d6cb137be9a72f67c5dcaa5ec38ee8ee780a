@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80741514_2039d35b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-15T10:31:02Z",
+      "side": 0,
+      "message": "I\u0027m a bit confused why you would remove this here, now you run code that can throw without a try-catch handler (or is there an outer one?)\n\n  TryCatch try_catch(isolate);\n  try_catch.SetVerbose(true)\n  bool success \u003d true;\n  \n  if (!success \u0026\u0026 try_catch.HasCaught()) {\n    ReportException(isolate, \u0026try_catch);\n  }\n  return success;",
+      "range": {
+        "startLine": 1437,
+        "startChar": 0,
+        "endLine": 1437,
+        "endChar": 30
+      },
+      "revId": "90a9d6cb137be9a72f67c5dcaa5ec38ee8ee780a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
