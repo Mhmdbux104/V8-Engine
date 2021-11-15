@@ -16,6 +16,24 @@
       "message": "Not sure we really want to move that line to Heap::Scavenge(). Depending on whether MinorMC handles mementos as well..",
       "revId": "5ee6b7a701b6a56d592f3c10a34f5634bd56a60d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77807f6e_d1ab3ef4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1723,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-15T15:49:54Z",
+      "side": 0,
+      "message": "I think independently it\u0027s nice to have the guarantee that we can iterate the space on GC and I would keep it for both GCs.",
+      "parentUuid": "c44951d4_86e6eaa1",
+      "revId": "5ee6b7a701b6a56d592f3c10a34f5634bd56a60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
