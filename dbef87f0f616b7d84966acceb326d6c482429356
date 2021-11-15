@@ -50,6 +50,23 @@
       "message": "parsing \u0026 ast lgtm, thx",
       "revId": "dbef87f0f616b7d84966acceb326d6c482429356",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe509384_be4dedad",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T07:35:18Z",
+      "side": 1,
+      "message": "q: why uint8_t? Personally I\u0027d cast to uint32_t, that way we\u0027re future-proof in case type of the enum class ever changes. Same in all other spots.",
+      "revId": "dbef87f0f616b7d84966acceb326d6c482429356",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
