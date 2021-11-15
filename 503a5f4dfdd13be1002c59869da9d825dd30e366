@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424a1f66_164503ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-15T16:53:41Z",
+      "side": 1,
+      "message": "Added my comments.",
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c769c1b5_c7287b8c",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-15T16:53:41Z",
+      "side": 1,
+      "message": "Maybe do not declare the consoles with console_view(name) and create a copy of the console with the desired suffix here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 41,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71db38e_9eb3e85d",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-15T16:53:41Z",
+      "side": 1,
+      "message": "DRYer:\n```\nto_duplicate \u003d [\"main\", \"memory\", \"ports\", \"integration\"]\nfor name in to_duplicate:\n  single_headless_console(\n        consoles[name],\n        consoles[name + \"-headless\"],\n    )\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9668ae_e68d4031",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-15T16:53:41Z",
+      "side": 1,
+      "message": "This concern could be handled entirely in the generator. No real need to declare these consoles here.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
