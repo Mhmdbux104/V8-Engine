@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14fcc940_9623eaea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-15T07:56:46Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6afd4e4_aec45e12",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-15T07:56:46Z",
+      "side": 1,
+      "message": "If we place the filler at top then the whole space becomes iterable as well? I guess we don\u0027t need it for these uses but generally when entering GC we did write a filler at top().",
+      "range": {
+        "startLine": 3542,
+        "startChar": 2,
+        "endLine": 3543,
+        "endChar": 26
+      },
+      "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
