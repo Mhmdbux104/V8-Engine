@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "245acc1d_8208d19c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this, just copied the logic from the other functions. Do you think it is unsafe as it is?",
+      "parentUuid": "051aa320_93cc2c6d",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff452925_aadd1324",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-15T13:24:11Z",
       "side": 1,
       "message": "Perhaps comment the signature `localeCompare(compareString, locales, options)`.",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd2d24bd_884cf46e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6662,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff452925_aadd1324",
       "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b3aae15_c47de9c5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6664,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "I actually prefer this way, because I don\u0027t think we can rely on undefined HeapConstant nodes always being canonical. Perhaps I should change the other one to be a matcher too?",
+      "parentUuid": "eab35e49_34d25492",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8fafae3_ed719980",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 12
@@ -65,6 +119,24 @@
       "writtenOn": "2021-11-15T13:24:11Z",
       "side": 1,
       "message": "In this case we may need the SharedStringAccessGuard to access content: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string-inl.h;l\u003d736;drc\u003d15a616c8043551a7cb22c4f73a88e83afb94631c",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "647d745d_4dab203a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6676,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fafae3_ed719980",
       "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41f5160_cc218f92",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6699,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f22d1f_83b69808",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597cf2d3_1724d0c6",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "373d3355_f621f75e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6702,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597cf2d3_1724d0c6",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b841961_9d01a84c",
@@ -116,6 +224,24 @@
       "writtenOn": "2021-11-15T13:24:11Z",
       "side": 1,
       "message": "Not sure I got this path, it looks like we insert arg1 then remove arg1?",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d3dfae_db505ef0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6703,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "Good catch, that\u0027s an edit mistake.",
+      "parentUuid": "2b841961_9d01a84c",
       "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +277,24 @@
       "side": 1,
       "message": "I think we\u0027ll catch all spots by updatind CharIsAsciiOrOutOfBounds to instead be CanFastCompareOrOutOfBounds. We\u0027d catch the length-wins case in line 1386 above.",
       "parentUuid": "2fe0d873_e0e0214c",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad48280_4fc1241d",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T15:42:22Z",
+      "side": 1,
+      "message": "I tried and that doesn\u0027t work, because it checks one character too far ahead in this case.",
+      "parentUuid": "36942203_c29e27d0",
       "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
