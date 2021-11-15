@@ -33,6 +33,23 @@
       "message": "The common pattern in V8 is to define a V8_SNAPSHOT_COMPRESSION_BOOL and then reference that. Same below and in other files. Perhaps in v8config.h?",
       "revId": "50ab61321b7e80ad31497339617c723f0a15a058",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d69ca6b8_54cfa926",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T08:37:34Z",
+      "side": 1,
+      "message": "I wonder, is there any reason to keep the `v8_snapshot_compression_specified_at_runtime \u003d false` configuration? Looks to me like we can simply make \u0027specified_at_runtime\u0027 the default and remove the extra build config and defines.",
+      "revId": "50ab61321b7e80ad31497339617c723f0a15a058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
