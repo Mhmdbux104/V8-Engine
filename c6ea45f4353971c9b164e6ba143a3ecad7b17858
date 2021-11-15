@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b8f898_dded43b0",
+        "filename": "consoles/header_branch.textpb",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-15T18:30:06Z",
+      "side": 1,
+      "message": "nit: Why still this order? The old builders were on the main console before and now split off. Though, let\u0027s land now and see how it looks... we can change it later.\n\nWhat is your rationale for ordering?",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 3
+      },
+      "revId": "c6ea45f4353971c9b164e6ba143a3ecad7b17858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
