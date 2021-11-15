@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8369fdfb_c3bf546b",
+        "filename": "gni/v8.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T08:36:23Z",
+      "side": 1,
+      "message": "Please link to the tracking bug here.",
+      "revId": "50ab61321b7e80ad31497339617c723f0a15a058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "432c2d41_fda16d70",
+        "filename": "include/v8-snapshot.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-15T08:36:23Z",
+      "side": 1,
+      "message": "The common pattern in V8 is to define a V8_SNAPSHOT_COMPRESSION_BOOL and then reference that. Same below and in other files. Perhaps in v8config.h?",
+      "revId": "50ab61321b7e80ad31497339617c723f0a15a058",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
