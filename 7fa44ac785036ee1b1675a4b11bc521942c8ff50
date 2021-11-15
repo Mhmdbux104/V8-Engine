@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e1b7fbeb_5fb6ef4e",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d68346a_322a73e0",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "22aaa042_38de0eb2",
         "filename": "src/builtins/builtins-string.tq",
         "patchSetId": 9
@@ -105,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3918b8a4_5f4bc47d",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "I added a corresponding assert instead.",
+      "parentUuid": "661d0add_3e0c9905",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ca63fe_82f8031e",
@@ -142,6 +178,30 @@
       "side": 1,
       "message": "Yeah, sounds good.",
       "parentUuid": "16ca63fe_82f8031e",
+      "range": {
+        "startLine": 282,
+        "startChar": 39,
+        "endLine": 282,
+        "endChar": 63
+      },
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401527aa_b90c710f",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2354f4b9_49e3dd40",
       "range": {
         "startLine": 282,
         "startChar": 39,
@@ -258,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2b74f1_60d584ac",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57f12c9d_3310f0b2",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc71b6af_e145c3b0",
@@ -271,6 +349,24 @@
       "writtenOn": "2021-11-10T08:04:49Z",
       "side": 1,
       "message": "Please comment why -1 (\u003d length wins if L1-equal). Same above for the opposite case.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88271575_4cb5a3ee",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc71b6af_e145c3b0",
       "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +406,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9598e35d_70c9d25f",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf7f4e2_18b504a1",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "059dcde2_387fd0e1",
@@ -345,6 +459,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1c1879_2a7a1385",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256d101f_01dca821",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "614794cb_19b0a5a5",
@@ -362,6 +494,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe80734_be0940fb",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614794cb_19b0a5a5",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a08d8a51_52e8a6ed",
@@ -375,6 +525,24 @@
       "writtenOn": "2021-11-10T08:04:49Z",
       "side": 1,
       "message": "If the comment above holds then this could be unreachable too.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4584eea7_6babe20f",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a08d8a51_52e8a6ed",
       "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -434,6 +602,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a8f98c7_a93979a7",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "On second thought, localeCompare also works for non-strings, so we can\u0027t really rely on it and we don\u0027t have feedback that it will be a string. So preventing deopt-loops will be hard. Also, this check is pretty cheap and not significant compared with the cost for the rest of the fast path. So the complexity is rather not worth the effort I think.",
+      "parentUuid": "a3c30edb_27630b3d",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95015744_96e90371",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
@@ -485,6 +671,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce398d9_ebb46135",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8103,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86fbf67f_43988088",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4274c2_efe560e5",
@@ -498,6 +702,24 @@
       "writtenOn": "2021-11-10T08:04:49Z",
       "side": 1,
       "message": "Please rewrite this to check the actual values of arg1 and arg2. If that doesn\u0027t work for some reason, please move next to the arity check, change to a DCHECK, and explain in a comment.",
+      "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a6a061_ea7ad973",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6658,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-15T12:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b4274c2_efe560e5",
       "revId": "7fa44ac785036ee1b1675a4b11bc521942c8ff50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
