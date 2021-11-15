@@ -34,6 +34,24 @@
       "parentUuid": "ecd2f8b9_92b7d1bb",
       "revId": "4812dd1a9b4c60d2a472b8717c71eb57007f11d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cbd238_2620dfb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-15T13:34:02Z",
+      "side": 1,
+      "message": "Thanks for clarification. 2 separate CLs SGTM.",
+      "parentUuid": "1293b8c7_333dc7be",
+      "revId": "4812dd1a9b4c60d2a472b8717c71eb57007f11d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
