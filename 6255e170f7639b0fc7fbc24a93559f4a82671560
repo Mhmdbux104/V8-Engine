@@ -152,6 +152,30 @@
       },
       "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99874a19_f2b5bdbe",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-15T11:43:53Z",
+      "side": 1,
+      "message": "Great, thanks for the review!",
+      "parentUuid": "5c1e9808_a77ce9f5",
+      "range": {
+        "startLine": 3542,
+        "startChar": 2,
+        "endLine": 3543,
+        "endChar": 26
+      },
+      "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
