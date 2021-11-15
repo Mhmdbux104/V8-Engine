@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffbc93d_074b8b74",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-15T14:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "527e0823_d325406d",
+      "range": {
+        "startLine": 948,
+        "startChar": 0,
+        "endLine": 950,
+        "endChar": 5
+      },
+      "revId": "aa3ed2976b6894837ca38d6d8c0ae0d385af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8280172e_60cd5837",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b59d7d4_5142d208",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-15T14:21:41Z",
+      "side": 1,
+      "message": "Removed this variable so we don\u0027t need to discuss its name ;)",
+      "parentUuid": "8280172e_60cd5837",
+      "range": {
+        "startLine": 961,
+        "startChar": 7,
+        "endLine": 961,
+        "endChar": 19
+      },
+      "revId": "aa3ed2976b6894837ca38d6d8c0ae0d385af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7c3552b_cbc2ec05",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-11-15T10:31:02Z",
       "side": 1,
       "message": "How about splitting this (and use better names than what I just suggested) and do the error handling only in here:\n\n   if (!DeserializeSnapshot()) {\n     isolate_-\u003eReportPendingMessages();\n     return false;\n   }\n   return DeserializeScirpt();",
+      "range": {
+        "startLine": 991,
+        "startChar": 0,
+        "endLine": 991,
+        "endChar": 45
+      },
+      "revId": "aa3ed2976b6894837ca38d6d8c0ae0d385af248d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70c8a3e_f4ce2df4",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-15T14:21:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7c3552b_cbc2ec05",
       "range": {
         "startLine": 991,
         "startChar": 0,

@@ -22,6 +22,30 @@
       },
       "revId": "90a9d6cb137be9a72f67c5dcaa5ec38ee8ee780a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2f826b_06f696e6",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-15T14:21:41Z",
+      "side": 0,
+      "message": "It\u0027s not needed, since there\u0027s a message handler set up by Shell::Initialize.",
+      "parentUuid": "80741514_2039d35b",
+      "range": {
+        "startLine": 1437,
+        "startChar": 0,
+        "endLine": 1437,
+        "endChar": 30
+      },
+      "revId": "90a9d6cb137be9a72f67c5dcaa5ec38ee8ee780a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
