@@ -104,6 +104,30 @@
       },
       "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b695bca_f5d63b20",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3543,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-15T10:20:13Z",
+      "side": 1,
+      "message": "Ah, good catch! I would like to move that method into NewSpace as MakeIterable() as well. I would propose to keep the current CL as-is and fix the new space in a subsequent CL today. Wdyt?",
+      "parentUuid": "4ce2cb16_41cf16c5",
+      "range": {
+        "startLine": 3542,
+        "startChar": 2,
+        "endLine": 3543,
+        "endChar": 26
+      },
+      "revId": "6255e170f7639b0fc7fbc24a93559f4a82671560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
