@@ -56,6 +56,30 @@
       },
       "revId": "f1e61f50f65aa1d9c672abacfcd85d4ad4d87ade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af36cfe_1c837211",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-15T09:11:37Z",
+      "side": 1,
+      "message": "During evacuation we will use the \"regular\" main thread allocation path, so we won\u0027t call this method RawRefillLabBackground but RawRefillLabMain (the DCHECK I added in RawSweep was failing because of that, had to remove it).\n\nFor shared heap allocations we might want to sweep as well but so far we only have shared heap allocations on the main thread, so we should always allow sweeping here as well.",
+      "parentUuid": "7177d130_d4779ab0",
+      "range": {
+        "startLine": 606,
+        "startChar": 34,
+        "endLine": 606,
+        "endChar": 44
+      },
+      "revId": "f1e61f50f65aa1d9c672abacfcd85d4ad4d87ade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
