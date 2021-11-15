@@ -16,6 +16,24 @@
       "message": "Technically this change isn\u0027t necessary atm, but I think conceptually it\u0027s more right. When sweeping state is set to kDone, the CodeObjectRegistry should be set up.",
       "revId": "4c03e3c5478ddf8282a5c292be258446382b2368",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d037fc3_5aa39c06",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-15T08:15:17Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "5a02e24d_1494f73e",
+      "revId": "4c03e3c5478ddf8282a5c292be258446382b2368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
