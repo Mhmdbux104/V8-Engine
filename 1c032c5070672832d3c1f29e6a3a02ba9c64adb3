@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "998927f9_85186fd9",
+        "filename": "lib/lib.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T19:08:19Z",
+      "side": 1,
+      "message": "Hmm, should have reviewed this better. This has a logic bug. If the console_kind is ports, line 54 always sets it to \"\".\n\nI think that\u0027s the reason that now all ports consoles are empty and instead the builders are added to the main console.\n\nAl, could you fix that?",
+      "range": {
+        "startLine": 53,
+        "startChar": 12,
+        "endLine": 54,
+        "endChar": 66
+      },
+      "revId": "1c032c5070672832d3c1f29e6a3a02ba9c64adb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
