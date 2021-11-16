@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42aa3f13_e3159c1a",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-16T22:39:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08db6beb_10f7930c",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d9668ae_e68d4031",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "I create them now with an extra flag here, which is shorter. Copying in generator didn\u0027t work for me, see above.",
       "parentUuid": "7d9668ae_e68d4031",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01025b3_800dbcc5",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-16T22:39:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31505744_ce2a72c6",
       "range": {
         "startLine": 38,
         "startChar": 0,

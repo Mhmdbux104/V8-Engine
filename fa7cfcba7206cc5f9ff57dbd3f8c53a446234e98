@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc336782_ea8be480",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-16T22:39:12Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fa7cfcba7206cc5f9ff57dbd3f8c53a446234e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b4b276_5d30973c",
+        "filename": "lib/lib.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-16T22:39:12Z",
+      "side": 1,
+      "message": "My thinking was that you do not even need this here. You can decide on the generator level what console gets to have a headless version. You can add the console in the generator. But this works fine too.",
+      "range": {
+        "startLine": 567,
+        "startChar": 7,
+        "endLine": 567,
+        "endChar": 19
+      },
+      "revId": "fa7cfcba7206cc5f9ff57dbd3f8c53a446234e98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
