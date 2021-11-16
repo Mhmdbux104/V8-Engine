@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef925de_e9b6db71",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-16T08:24:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d9863365_c64c9c41",
+      "range": {
+        "startLine": 1793,
+        "startChar": 36,
+        "endLine": 1793,
+        "endChar": 43
+      },
+      "revId": "b96631b2ff7f1549f57ef4928b1144041aec8e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d47a579f_d02914fe",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-15T19:47:35Z",
       "side": 1,
       "message": "Same here: instead of disabling the AllocateAligned test on 64-bit platforms we can just use the allocate function that supports allocation alignment.",
+      "range": {
+        "startLine": 18,
+        "startChar": 58,
+        "endLine": 18,
+        "endChar": 65
+      },
+      "revId": "b96631b2ff7f1549f57ef4928b1144041aec8e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e36414e3_724f09d5",
+        "filename": "test/cctest/heap/test-lab.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-16T08:24:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d47a579f_d02914fe",
       "range": {
         "startLine": 18,
         "startChar": 58,
