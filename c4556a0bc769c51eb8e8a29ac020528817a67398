@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "690646eb_ea0cef60",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T15:57:39Z",
+      "side": 1,
+      "message": "Can\u0027t we just drop these calls to Reset?",
+      "range": {
+        "startLine": 298,
+        "startChar": 57,
+        "endLine": 298,
+        "endChar": 62
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722f4fb2_8d993130",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T15:57:39Z",
+      "side": 1,
+      "message": "Why is |ensure_created| is needed?\nIf we need to still call Reset from the .cc file, can\u0027t we just pass false to |create_new|?",
+      "range": {
+        "startLine": 249,
+        "startChar": 31,
+        "endLine": 249,
+        "endChar": 72
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5983b777_0be54272",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T15:57:39Z",
+      "side": 1,
+      "message": "nit: I think manually inlining this one into the macros below might be simpler.",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f90b7be_0fb581c1",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T15:57:39Z",
+      "side": 1,
+      "message": "This is never used so you can just drop it",
+      "range": {
+        "startLine": 255,
+        "startChar": 18,
+        "endLine": 255,
+        "endChar": 40
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c877b3_b942a38d",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T15:57:39Z",
+      "side": 1,
+      "message": "What happens if a histogram is supposed to be disabled?\nDisabled histograms are identified by having a null |histogram_| field. In this case we will try to Reset it everytime we get the histogram.\nMaybe we need a separate field to mark a histogram as already initialized?",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 18
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
