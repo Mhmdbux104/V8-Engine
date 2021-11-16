@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "871b0261_c8a1723b",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T08:33:19Z",
+      "side": 1,
+      "message": "I didn\u0027t know how to do that. The consoles are of type proto.Message\u003cmilo.Console\u003e - how do I create/copy that easily? Anyways... I tried a completely different version now.",
+      "parentUuid": "c769c1b5_c7287b8c",
+      "range": {
+        "startLine": 78,
+        "startChar": 41,
+        "endLine": 78,
+        "endChar": 55
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a71db38e_9eb3e85d",
         "filename": "generators.star",
         "patchSetId": 3
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08db6beb_10f7930c",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T08:33:19Z",
+      "side": 1,
+      "message": "New code is even shorter and more generic.",
+      "parentUuid": "a71db38e_9eb3e85d",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 5
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d9668ae_e68d4031",
         "filename": "lib/lib.star",
         "patchSetId": 3
@@ -94,6 +142,30 @@
       "writtenOn": "2021-11-15T16:53:41Z",
       "side": 1,
       "message": "This concern could be handled entirely in the generator. No real need to declare these consoles here.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 38
+      },
+      "revId": "503a5f4dfdd13be1002c59869da9d825dd30e366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31505744_ce2a72c6",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-16T08:33:19Z",
+      "side": 1,
+      "message": "I create them now with an extra flag here, which is shorter. Copying in generator didn\u0027t work for me, see above.",
+      "parentUuid": "7d9668ae_e68d4031",
       "range": {
         "startLine": 38,
         "startChar": 0,
