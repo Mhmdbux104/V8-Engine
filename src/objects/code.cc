@@ -775,9 +775,11 @@ void DependentCode::InstallDependency(Isolate* isolate, Handle<Code> code,
                                  isolate);
   Handle<DependentCode> new_deps =
       InsertWeakCode(isolate, old_deps, group, code);
+
   // Update the list head if necessary.
-  if (!new_deps.is_identical_to(old_deps))
+  if (!new_deps.is_identical_to(old_deps)) {
     DependentCode::SetDependentCode(object, new_deps);
+  }
 }
 
 Handle<DependentCode> DependentCode::InsertWeakCode(
@@ -800,15 +802,17 @@ Handle<DependentCode> DependentCode::InsertWeakCode(
 
   DCHECK_EQ(group, entries->group());
   int count = entries->count();
-  // Check for existing entry to avoid duplicates.
+#ifdef DEBUG
+  // Callers are required to deduplicate deps.
   {
     DisallowHeapAllocation no_gc;
     HeapObjectReference weak_code_entry =
         HeapObjectReference::Weak(ToCodeT(*code));
     for (int i = 0; i < count; i++) {
-      if (entries->object_at(i) == weak_code_entry) return entries;
+      DCHECK_NE(entries->object_at(i), weak_code_entry);
     }
   }
+#endif  // DEBUG
   if (entries->length() < kCodesStartIndex + count + 1) {
     entries = EnsureSpace(isolate, entries);
     // Count could have changed, reload it.
