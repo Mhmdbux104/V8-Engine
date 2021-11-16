@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "736b95b0_b85ea6e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-16T14:02:21Z",
+      "side": 1,
+      "message": "Having some difficulties parsing this :)",
+      "revId": "fde27e8fb4acaf6376c484dd52c5a216a2f48d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153b5970_b572ea8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-16T14:02:21Z",
+      "side": 1,
+      "message": "Please add a short justification/motivation.",
+      "revId": "fde27e8fb4acaf6376c484dd52c5a216a2f48d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9f09d3_cda77299",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-16T14:02:21Z",
+      "side": 1,
+      "message": "For all the snapshot-related perf work, please create a tracking bug.",
+      "revId": "fde27e8fb4acaf6376c484dd52c5a216a2f48d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e7baa87d_f15538a9",
@@ -14,6 +65,23 @@
       "writtenOn": "2021-11-16T13:48:59Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "fde27e8fb4acaf6376c484dd52c5a216a2f48d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ea6e18_1641620b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-16T14:02:21Z",
+      "side": 1,
+      "message": "lgtm with comments",
       "revId": "fde27e8fb4acaf6376c484dd52c5a216a2f48d96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
