@@ -16,6 +16,29 @@
       "message": "Jakob for src/ic, Nico for src/compiler, ptal, thanks!",
       "revId": "622ee5ad86170345345240e780e48ce3e57b3680",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e2bcb8_7d9d5cab",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1768,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-16T13:28:50Z",
+      "side": 1,
+      "message": "nit: Should we maybe rename those to kElement and kProperty?",
+      "range": {
+        "startLine": 1768,
+        "startChar": 25,
+        "endLine": 1768,
+        "endChar": 42
+      },
+      "revId": "622ee5ad86170345345240e780e48ce3e57b3680",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
