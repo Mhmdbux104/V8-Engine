@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2115c1_20ef85de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T16:08:46Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed9fe74_6e410256",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T16:08:46Z",
+      "side": 1,
+      "message": "I\u0027d assume we should not have a stack when the Heap dies",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
