@@ -241,9 +241,19 @@ class Histogram {
 
   Counters* counters() const { return counters_; }
 
-  // Reset the cached internal pointer.
-  void Reset(bool create_new = true) {
-    histogram_ = create_new ? CreateHistogram() : nullptr;
+  // Reset the cached internal pointer. Parameter create_new is used to override
+  // creation for specific histograms. Parameter ensure_created is used to delay
+  // creation of histograms, if this is called from
+  // Counters::ResetCreateHistogramFunction.
+  void Reset(bool ensure_created, bool create_new = true) {
+    histogram_ = create_new && (ensure_created || histogram_ != nullptr)
+                     ? CreateHistogram()
+                     : nullptr;
+  }
+
+  // Lazily create the histogram, if it has not been created yet.
+  void CreateLazy(bool create_new = true) {
+    if (histogram_ == nullptr) Reset(true, create_new);
   }
 
  private:
@@ -539,33 +549,58 @@ class Counters : public std::enable_shared_from_this<Counters> {
   }
 
 #define HR(name, caption, min, max, num_buckets) \
-  Histogram* name() { return &name##_; }
+  Histogram* name() {                            \
+    name##_.CreateLazy();                        \
+    return &name##_;                             \
+  }
   HISTOGRAM_RANGE_LIST(HR)
 #undef HR
 
 #define HT(name, caption, max, res) \
-  NestedTimedHistogram* name() { return &name##_; }
+  NestedTimedHistogram* name() {    \
+    name##_.CreateLazy();           \
+    return &name##_;                \
+  }
   NESTED_TIMED_HISTOGRAM_LIST(HT)
+#undef HT
+
+#define HT(name, caption, max, res)           \
+  NestedTimedHistogram* name() {              \
+    name##_.CreateLazy(FLAG_slow_histograms); \
+    return &name##_;                          \
+  }
   NESTED_TIMED_HISTOGRAM_LIST_SLOW(HT)
 #undef HT
 
 #define HT(name, caption, max, res) \
-  TimedHistogram* name() { return &name##_; }
+  TimedHistogram* name() {          \
+    name##_.CreateLazy();           \
+    return &name##_;                \
+  }
   TIMED_HISTOGRAM_LIST(HT)
 #undef HT
 
-#define AHT(name, caption) \
-  AggregatableHistogramTimer* name() { return &name##_; }
+#define AHT(name, caption)             \
+  AggregatableHistogramTimer* name() { \
+    name##_.CreateLazy();              \
+    return &name##_;                   \
+  }
   AGGREGATABLE_HISTOGRAM_TIMER_LIST(AHT)
 #undef AHT
 
 #define HP(name, caption) \
-  Histogram* name() { return &name##_; }
+  Histogram* name() {     \
+    name##_.CreateLazy(); \
+    return &name##_;      \
+  }
   HISTOGRAM_PERCENTAGE_LIST(HP)
 #undef HP
 
 #define HM(name, caption) \
-  Histogram* name() { return &name##_; }
+  Histogram* name() {     \
+    name##_.CreateLazy(); \
+    return &name##_;      \
+  }
   HISTOGRAM_LEGACY_MEMORY_LIST(HM)
 #undef HM
 
