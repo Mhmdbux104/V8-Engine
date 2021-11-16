@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5450e85b_33fe8a4a",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-16T17:58:44Z",
+      "side": 1,
+      "message": "I would keep this, since there exists fma instructions where the vector length matters (256-bit fma instruction).\nI think we can extend vinstr to take a VectorLength instead, then we won\u0027t need this. I can do that in a follow-up.",
+      "parentUuid": "b3b31193_03a75894",
+      "revId": "e66d8b028121155d730597756e4ef194bae5c550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9862fc8d_7e2c40ed",
         "filename": "src/codegen/ia32/fma-instr.h",
         "patchSetId": 2
@@ -65,6 +83,30 @@
       "writtenOn": "2021-11-16T17:52:26Z",
       "side": 1,
       "message": "What is the use case for LIG? It looks like it\u0027s just L128 underneath?",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "e66d8b028121155d730597756e4ef194bae5c550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4204ebb3_5b923d5f",
+        "filename": "src/codegen/ia32/fma-instr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-16T17:58:44Z",
+      "side": 1,
+      "message": "Just following the encoding in https://www.felixcloutier.com/x86/vfmadd132ss:vfmadd213ss:vfmadd231ss, it means it is ignored.",
+      "parentUuid": "9862fc8d_7e2c40ed",
       "range": {
         "startLine": 21,
         "startChar": 17,
