@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60119935_52f4191a",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-16T17:33:08Z",
+      "side": 1,
+      "message": "I tried to keep the semantics as close to the original ones as possible. If this is called a second time, when the histograms already exist, it \"resets\" them. The calls are necessary if we want to keep this behaviour.",
+      "parentUuid": "690646eb_ea0cef60",
+      "range": {
+        "startLine": 298,
+        "startChar": 57,
+        "endLine": 298,
+        "endChar": 62
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "722f4fb2_8d993130",
         "filename": "src/logging/counters.h",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-16T15:57:39Z",
       "side": 1,
       "message": "Why is |ensure_created| is needed?\nIf we need to still call Reset from the .cc file, can\u0027t we just pass false to |create_new|?",
+      "range": {
+        "startLine": 249,
+        "startChar": 31,
+        "endLine": 249,
+        "endChar": 72
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14ec055d_8c17728d",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-16T17:33:08Z",
+      "side": 1,
+      "message": "The answer is the same as in the previous comment.",
+      "parentUuid": "722f4fb2_8d993130",
       "range": {
         "startLine": 249,
         "startChar": 31,
@@ -95,6 +143,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83470327_a65d5845",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-16T17:33:08Z",
+      "side": 1,
+      "message": "It is used, it is passed to Reset. There is one call, for slow histograms that passes a create_new that is not necessarily true.",
+      "parentUuid": "9f90b7be_0fb581c1",
+      "range": {
+        "startLine": 255,
+        "startChar": 18,
+        "endLine": 255,
+        "endChar": 40
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c770a28e_b213748f",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-16T17:33:08Z",
+      "side": 1,
+      "message": "I think I prefer it like this but I won\u0027t insist.",
+      "parentUuid": "5983b777_0be54272",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4c877b3_b942a38d",
         "filename": "src/logging/counters.h",
         "patchSetId": 1
@@ -106,6 +202,30 @@
       "writtenOn": "2021-11-16T15:57:39Z",
       "side": 1,
       "message": "What happens if a histogram is supposed to be disabled?\nDisabled histograms are identified by having a null |histogram_| field. In this case we will try to Reset it everytime we get the histogram.\nMaybe we need a separate field to mark a histogram as already initialized?",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 18
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c3f9bb_1be77be4",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-16T17:33:08Z",
+      "side": 1,
+      "message": "You may be right in this one, I\u0027ll take a closer look.",
+      "parentUuid": "e4c877b3_b942a38d",
       "range": {
         "startLine": 256,
         "startChar": 8,
