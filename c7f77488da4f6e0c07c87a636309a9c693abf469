@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "c7f77488da4f6e0c07c87a636309a9c693abf469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db10197_6000e251",
+        "filename": "test/benchmarks/cpp/cppgc/benchmark_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T11:39:36Z",
+      "side": 1,
+      "message": "Can you clarify the diff here?\nI always assumed that if you provide InitializeProcess, ShutdownProcess, SetUp and Teardown, everything else should work out of the box.",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "c7f77488da4f6e0c07c87a636309a9c693abf469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
