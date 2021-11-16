@@ -33,6 +33,23 @@
       "message": "+ adamk@ for eng. review for adding new top-level temporal/ to hold Tempora-related algorithms and stuff, like src/date.\n\n(Ignore duplicate message, neglected to actually +adamk@ last time...)",
       "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e70c39c_d8919ee7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-11-16T01:34:00Z",
+      "side": 1,
+      "message": "Given the size of temporal a top-level directory, this makes sense to me, +verwaest for a second eng-review-owners opinion.\n\nBut I\u0027d like to see an OWNERS file in this subdir as well, and one that has at least two names in it. Do we have good candidates for such an OWNERS file?",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
