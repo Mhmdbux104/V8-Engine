@@ -50,6 +50,607 @@
       "message": "Given the size of temporal a top-level directory, this makes sense to me, +verwaest for a second eng-review-owners opinion.\n\nBut I\u0027d like to see an OWNERS file in this subdir as well, and one that has at least two names in it. Do we have good candidates for such an OWNERS file?",
       "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57de31c0_877bc6cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "ftang@ should be one. I\u0027m reluctant to volunteer, but I don\u0027t see another candidate for continuity and who would have this stuff paged in, so tentatively also myself.",
+      "parentUuid": "9e70c39c_d8919ee7",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fb8fdd_5f46eef5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Thanks for splitting this out and doing the rewrite. The specific functions look correct to me, though I think the code organization could still use improvement.\n\nTop-level comments:\n\n1. I find the style to recompute the character position for the current character to be error prone and hard to eyeball. I\u0027d like to see this switch to a style where a cursor position is kept as state and incremented.\n\n1a. Can these functions be refactored into a class that keeps the input buffer cursor as state? This class doesn\u0027t need to be exposed via the header. The parse methods seem fine as entrypoints.\n\n2. I\u0027d still like to avoid std::string allocations where possible, please see specific comments below.\n\n3. I\u0027d like to avoid the \"clear some subset of fields\" kind of logic on failed scans. I think this is too error prone and hard to reason about, and would prefer the style where we set the appropriate fields on the result struct when we know we have a successful scan. Would that be possible?",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca36574_a86d091e",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "I don\u0027t see any string builder usage here.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "286a7097_6ca66502",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Please use base::IsInRange from src/base/bounds.h",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 16
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0858a9_711fc829",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "A bunch of these should be using the predicates available in src/strings/char-predicates-inl.h",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e4d179_37146bf1",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Can these be functions instead of macros? These are for the most part all simple predicates and can be functions. And I feel like the macros actually hurt readability here. Modern C++ compilers should be able to inline all this stuff even if they were macros for call sites in the same compilation unit, if you were worried about performance.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff83ef1_2f418204",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Typo: store",
+      "range": {
+        "startLine": 51,
+        "startChar": 65,
+        "endLine": 51,
+        "endChar": 71
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512335cb_eb5b6354",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "if the expected string is successfully scanned",
+      "range": {
+        "startLine": 52,
+        "startChar": 28,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a1f172_1e788d82",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "length of the matched text?",
+      "range": {
+        "startLine": 53,
+        "startChar": 19,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498ac3c8_3cde9135",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Would be good to have the outparams be consistently named between ScanFoo and SatisfyFoo.",
+      "range": {
+        "startLine": 58,
+        "startChar": 60,
+        "endLine": 58,
+        "endChar": 61
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5115b7e_12a03fd6",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "I\u0027d prefer the version that outputs an int to not create an intermediate string. Please consume the two characters directly here to convert to an int.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b64d249_ea294142",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "This looks like arbitrary backtracking and is a very inefficient way of scanning alternates.\n\nFor each use case below, could you justify using this style because the lookahead is known to be a small constant (e.g. \u003c 2)",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208f02ff_5baafb9a",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Style nit: mixing styles here on whether to put the constant on the LHS or the RHS.",
+      "range": {
+        "startLine": 170,
+        "startChar": 35,
+        "endLine": 170,
+        "endChar": 71
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "675950bc_a693a351",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "An aside, you don\u0027t need to do this optimization here.\n\nSince there are only basically 8 powers to consider here, it might be worthwhile as a future optimization to just cache the 8 powers like constexpr int kTen8 \u003d 100000000, etc, and then switch on (9 - len) to see what constant to multiple by.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b10fe0b_eb30118c",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "I find the repeated additions to compute the cursor position hard to read. WDYT about using a local cursor variable and incrementing?",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d4f2f1_009dde66",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "I also find the need to clear some subset of fields on a failed scan to be confusing and error-prone. Is it possible to refactor the \"clear subset of fields\" logic to only initialize what\u0027s successfully scanned?\n\nIn other words, for this particular case, why not make ScanTimeMinute return TimeMinute field in an int32 outparam instead of having it assign to r-\u003etime_minute directly, and then assign it to the appropriate field in r when you know you have a success scan?",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652db559_3983c804",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: Please {} around if bodies on separate lines.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100bc6cf_5d1126d4",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Similar to above, re-writing the cursor position arithmetic over and over again is asking for OOB bugs, I feel like. Please change this to use a cursor position variable that\u0027s incremented.",
+      "range": {
+        "startLine": 457,
+        "startChar": 11,
+        "endLine": 457,
+        "endChar": 26
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cf181d_5a1d42d6",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: Bracketed",
+      "range": {
+        "startLine": 670,
+        "startChar": 20,
+        "endLine": 670,
+        "endChar": 27
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a76f0710_38f0ffd0",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: Bracketed",
+      "range": {
+        "startLine": 682,
+        "startChar": 20,
+        "endLine": 682,
+        "endChar": 27
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7977b9_35b40004",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: {} around multiline if.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34620d03_893e6994",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Please use the cursor variable instead of recomputing the offset.",
+      "range": {
+        "startLine": 835,
+        "startChar": 39,
+        "endLine": 835,
+        "endChar": 43
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d748d6d2_bd1aaa95",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Since this struct isn\u0027t in its own namespace, how about ParsedISO8601Result?",
+      "range": {
+        "startLine": 23,
+        "startChar": 7,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bef378f_fc0bb14d",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Here and below, I still prefer that we don\u0027t have std::strings.\n\nMy observations are that these parse result strings are always substrings of the input buffer. Are these parse result strings consumed under a NoGC scope of the input buffer?\n\nIf so, I suggest we just keep base::Vectors pointing to the input buffer substrings.\n\nIf not, we can make a Zone and allocate new byte arrays which we then copy the substrings into.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9dfd23b_d281a3a2",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Here and below, \u0027inline\u0027 is unnecessary for full definitions, which are already inline.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e63aa7_6d5b714c",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: These should be capitalized like ClearDateYear, etc.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da59759_ad2ee439",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: capitalize Clear.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41ada7b5_f2471281",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Similarly, how about ParsedISO8601Duration?",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb8589b_2d0111fb",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: could you reformat the comment so that the \"(1 / 1e9 seconds)\" part appears on the same line? The line break makes it read weird.",
+      "range": {
+        "startLine": 121,
+        "startChar": 78,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ea3976_ed680e98",
+        "filename": "src/temporal/temporal-parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-16T02:43:07Z",
+      "side": 1,
+      "message": "Nit: capitalize Clear.",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
