@@ -1,0 +1,126 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_BASE_EMULATED_VIRTUAL_MEMORY_SPACE_H_
+#define V8_BASE_EMULATED_VIRTUAL_MEMORY_SPACE_H_
+
+#include "include/v8-platform.h"
+#include "src/base/base-export.h"
+#include "src/base/compiler-specific.h"
+#include "src/base/platform/mutex.h"
+#include "src/base/region-allocator.h"
+#include "src/base/virtual-memory-space.h"
+
+namespace v8 {
+namespace base {
+
+/**
+ * Emulates a virtual memory (sub)space.
+ *
+ * This class is (optionally) backed by a page mapping and emulates a virtual
+ * memory space that is potentially larger than that mapping. It generally first
+ * attempts to satisfy page allocation from its backing mapping, but will also
+ * attempt to obtain new page mappings inside its address space by using page
+ * allocation hints.
+ */
+class V8_BASE_EXPORT EmulatedVirtualMemorySpace
+    : public NON_EXPORTED_BASE(::v8::VirtualMemorySpace) {
+ public:
+  EmulatedVirtualMemorySpace(v8::VirtualMemorySpace* parent_space, Address base,
+                             size_t mapped_size, size_t total_size);
+
+  ~EmulatedVirtualMemorySpace() override = default;
+
+  size_t PageSize() override { return parent_space_->PageSize(); }
+  size_t AllocationGranularity() override {
+    return parent_space_->AllocationGranularity();
+  }
+
+  Address GetBase() override { return base_; }
+  size_t GetSize() override { return total_size_; }
+
+  bool IsSubspace() override { return true; }
+
+  void SetRandomSeed(int64_t seed) override;
+
+  Address GetRandomPageAddress() override;
+
+  Address AllocatePages(Address hint, size_t size, size_t alignment,
+                        PagePermissions permissions) override;
+
+  bool FreePages(Address address, size_t size) override;
+
+  bool SetPagePermissions(Address address, size_t size,
+                          PagePermissions permissions) override;
+
+  bool CanAllocateSubspaces() override;
+
+  std::unique_ptr<v8::VirtualMemorySpace> AllocateSubspace(
+      Address hint, size_t size, size_t alignment,
+      PagePermissions max_permissions) override;
+
+  bool ReleasePages(Address address, size_t size, size_t new_size) override;
+
+  bool DiscardSystemPages(Address address, size_t size) override;
+
+  bool DecommitPages(Address address, size_t size) override;
+
+ private:
+  size_t size() const { return total_size_; }
+  size_t mapped_size() const { return mapped_size_; }
+  size_t unmapped_size() const { return total_size_ - mapped_size_; }
+
+  Address base() const { return base_; }
+  Address mapped_base() const { return base_; }
+  Address unmapped_base() const {
+    return reinterpret_cast<Address>(reinterpret_cast<Address>(base_) +
+                                     mapped_size_);
+  }
+
+  bool Contains(Address outer_start, size_t outer_size, Address inner_start,
+                size_t inner_size) const {
+    return (inner_start >= outer_start) &&
+           ((inner_start + inner_size) <= (outer_start + outer_size));
+  }
+
+  bool Contains(Address addr, size_t length) const {
+    return Contains(base(), size(), addr, length);
+  }
+
+  bool MappedRegionContains(Address addr, size_t length) const {
+    return Contains(mapped_base(), mapped_size(), addr, length);
+  }
+
+  bool UnmappedRegionContains(Address addr, size_t length) const {
+    return Contains(unmapped_base(), unmapped_size(), addr, length);
+  }
+
+  // The base address of this virtual memory space. Also the base address of the
+  // mapped region.
+  Address const base_;
+
+  const size_t mapped_size_;
+  const size_t total_size_;
+
+  // Pointer to the parent space from which the backing pages were allocated.
+  v8::VirtualMemorySpace* parent_space_;
+
+  // Mutex guarding the non-threadsafe RegionAllocator and
+  // RandomNumberGenerator.
+  // In general, this mutex should be held throughout the entire execution of a
+  // method.
+  Mutex mutex_;
+
+  // RegionAllocator to manage the page allocation and divide it into further
+  // regions as necessary.
+  RegionAllocator region_allocator_;
+
+  // Random number generator for generating random addresses.
+  RandomNumberGenerator rng_;
+};
+
+}  // namespace base
+}  // namespace v8
+
+#endif  // V8_BASE_EMULATED_VIRTUAL_MEMORY_SPACE_H_

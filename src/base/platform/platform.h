@@ -36,6 +36,10 @@
 #include "src/base/qnx-math.h"
 #endif
 
+#if V8_OS_FUCHSIA
+#include <zircon/types.h>
+#endif
+
 #ifdef V8_USE_ADDRESS_SANITIZER
 #include <sanitizer/asan_interface.h>
 #endif  // V8_USE_ADDRESS_SANITIZER
@@ -116,6 +120,8 @@ inline intptr_t InternalGetExistingThreadLocal(intptr_t index) {
 #endif  // V8_NO_FAST_TLS
 
 class PageAllocator;
+class VirtualMemorySpace;
+class VirtualMemorySubspace;
 class TimezoneCache;
 
 // ----------------------------------------------------------------------------
@@ -131,6 +137,17 @@ class V8_BASE_EXPORT OS {
   // - hard_abort: If true, OS::Abort() will crash instead of aborting.
   // - gc_fake_mmap: Name of the file for fake gc mmap used in ll_prof.
   static void Initialize(bool hard_abort, const char* const gc_fake_mmap);
+
+#if V8_OS_WIN
+  // On Windows, ensure the newer memory API is loaded if available.  This
+  // includes function like VirtualAlloc2 and MapViewOfFile3.
+  // TODO(chromium:1218005) this should probably happen as part of Initialize,
+  // but that is currently invoked too later, after the virtual memory cage
+  // is initialized. However, eventually the virtual memory cage initialization
+  // will happen as part of V8::Initialize, at which point this function can
+  // probably be merged into OS::Initialize.
+  static void EnsureWin32MemoryAPILoaded();
+#endif
 
   // Returns the accumulated user time for thread. This routine
   // can be used for profiling. The implementation should
@@ -294,6 +311,8 @@ class V8_BASE_EXPORT OS {
   friend class MemoryMappedFile;
   friend class PosixMemoryMappedFile;
   friend class v8::base::PageAllocator;
+  friend class v8::base::VirtualMemorySpace;
+  friend class v8::base::VirtualMemorySubspace;
 
   static size_t AllocatePageSize();
 
@@ -325,6 +344,97 @@ class V8_BASE_EXPORT OS {
                                                        size_t size);
 
   V8_WARN_UNUSED_RESULT static bool DecommitPages(void* address, size_t size);
+
+  class V8_BASE_EXPORT AddressSpaceReservation {
+   public:
+    AddressSpaceReservation() = default;
+#if V8_OS_FUCHSIA
+    AddressSpaceReservation(void* base, size_t size, bool is_sub_reservation,
+                            zx_handle_t vmar)
+        : base_(base),
+          size_(size),
+          is_sub_reservation_(is_sub_reservation),
+          vmar_(vmar) {}
+#else
+    AddressSpaceReservation(void* base, size_t size, bool is_sub_reservation)
+        : base_(base), size_(size), is_sub_reservation_(is_sub_reservation) {}
+#endif
+
+    void* base() const { return base_; }
+    size_t size() const { return size_; }
+
+    bool is_valid() const { return base_ != nullptr; }
+
+    bool is_sub_reservation() const { return is_sub_reservation_; }
+
+    bool contains(void* region_addr, size_t region_size) {
+      Address base = reinterpret_cast<Address>(base_);
+      Address region_base = reinterpret_cast<Address>(region_addr);
+      return (region_base >= base) &&
+             ((region_base + region_size) <= (base + size_));
+    }
+
+    constexpr explicit operator bool() const { return is_valid(); }
+
+#if V8_OS_FUCHSIA
+    zx_handle_t vmar() const { return vmar_; }
+#endif
+
+   private:
+    void* base_ = nullptr;
+    size_t size_ = 0;
+
+    // Is this a sub reservation of another reservation?
+    bool is_sub_reservation_ = false;
+
+#if V8_OS_FUCHSIA
+    // On Fuchsia, address space reservations are backed by VMARs.
+    zx_handle_t vmar_;
+#endif
+  };
+
+  V8_WARN_UNUSED_RESULT static bool CanReserveAddressSpace();
+
+  V8_WARN_UNUSED_RESULT static AddressSpaceReservation
+  CreateAddressSpaceReservation(void* hint, size_t size, size_t alignment,
+                                MemoryPermission max_permission);
+
+  V8_WARN_UNUSED_RESULT static AddressSpaceReservation
+  CreateAddressSpaceReservation(AddressSpaceReservation& reservation,
+                                void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT static bool FreeAddressSpaceReservation(
+      AddressSpaceReservation& reservation);
+
+#if V8_OS_WIN
+  // On Windows, the placeholder mappings backing address space reservations
+  // need to be split and merged. Page allocations can only replace an entire
+  // placeholder mapping, not parts of it.
+  V8_WARN_UNUSED_RESULT static bool SplitAddressSpaceReservation(
+      AddressSpaceReservation& reservation, void* address, size_t size);
+  V8_WARN_UNUSED_RESULT static bool MergeAddressSpaceReservations(
+      AddressSpaceReservation& reservation, void* address, size_t size);
+#endif
+
+  V8_WARN_UNUSED_RESULT static bool Allocate(
+      AddressSpaceReservation& reservation, void* address, size_t size,
+      MemoryPermission access);
+
+  V8_WARN_UNUSED_RESULT static bool Free(AddressSpaceReservation& reservation,
+                                         void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT static bool Release(
+      AddressSpaceReservation& reservation, void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT static bool SetPermissions(
+      AddressSpaceReservation& reservation, void* address, size_t size,
+      MemoryPermission access);
+
+  V8_WARN_UNUSED_RESULT static bool DiscardSystemPages(
+      AddressSpaceReservation& reservation, void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT static bool DecommitPages(
+      AddressSpaceReservation& reservation, void* address, size_t size);
 
   static const int msPerSecond = 1000;
 
