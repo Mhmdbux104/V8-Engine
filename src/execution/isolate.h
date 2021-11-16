@@ -540,7 +540,18 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     FIELD_ACCESSOR(ThreadState*, thread_state)
 
 #if USE_SIMULATOR
-    FIELD_ACCESSOR(Simulator*, simulator)
+    // This function attempts to store `sim` into the current simulator, if it
+    // currently has the value in `old`. Regardless of the success, it returns
+    // the current value of the simulator.
+    inline V8_WARN_UNUSED_RESULT Simulator* try_set_simulator(Simulator* old,
+                                                              Simulator* sim) {
+      if (simulator_.compare_exchange_weak(old, sim)) {
+        return sim;
+      } else {
+        return simulator();
+      }
+    }
+    inline Simulator* simulator() const { return simulator_.load(); }
 #endif
 
     bool Matches(Isolate* isolate, ThreadId thread_id) const {
@@ -554,7 +565,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     ThreadState* thread_state_;
 
 #if USE_SIMULATOR
-    Simulator* simulator_;
+    std::atomic<Simulator*> simulator_;
 #endif
 
     friend class Isolate;

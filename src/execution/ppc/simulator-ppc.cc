@@ -769,7 +769,7 @@ Simulator* Simulator::current(Isolate* isolate) {
   if (sim == nullptr) {
     // TODO(146): delete the simulator object when a thread/isolate goes away.
     sim = new Simulator(isolate);
-    isolate_data->set_simulator(sim);
+    isolate_data->try_set_simulator(sim);
   }
   return sim;
 }
