@@ -160,6 +160,24 @@ void Heap_GenerationalEphemeronKeyBarrierSlow(Heap* heap,
   heap->RecordEphemeronKeyWrite(table, slot);
 }
 
+void Heap::SetAdaptShadowStackOffsetToSubtract(int pc_offset) {
+  DCHECK(pc_offset > 0);
+  if (adapt_shadow_stack_offset_to_subtract().value() > 0) {
+    CHECK_EQ(pc_offset, adapt_shadow_stack_offset_to_subtract().value());
+    return;
+  }
+  set_adapt_shadow_stack_offset_to_subtract(Smi::FromInt(pc_offset));
+}
+
+void Heap::SetDeoptHelperDeoptPCOffset(int pc_offset) {
+  DCHECK(pc_offset > 0);
+  if (deopt_helper_deopt_pc_offset().value() > 0) {
+    CHECK_EQ(pc_offset, deopt_helper_deopt_pc_offset().value());
+    return;
+  }
+  set_deopt_helper_deopt_pc_offset(Smi::FromInt(pc_offset));
+}
+
 void Heap::SetConstructStubCreateDeoptPCOffset(int pc_offset) {
   DCHECK_EQ(Smi::zero(), construct_stub_create_deopt_pc_offset());
   set_construct_stub_create_deopt_pc_offset(Smi::FromInt(pc_offset));
