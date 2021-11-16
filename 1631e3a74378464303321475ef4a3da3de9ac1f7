@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad009535_e21a6b80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-16T17:50:32Z",
+      "side": 1,
+      "message": "Hello Leszek, Benedikt, and Patrick,\n\nI\u0027m adding a patch that Leszek proposed (with a tiny change: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1259878#c11). This patch moves the source position to the point where the BlockContext has already been created for a class. Before, we would run into a failing DCHECK, since we expected to already be in a class scope (in the ScopeIterator), but we didn\u0027t see the BlockContext yet.\n\nPTAL!",
+      "revId": "1631e3a74378464303321475ef4a3da3de9ac1f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
