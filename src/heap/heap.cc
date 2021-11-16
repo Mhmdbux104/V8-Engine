@@ -3318,6 +3318,11 @@ void Heap::OnMoveEvent(HeapObject target, HeapObject source,
     LOG_CODE_EVENT(isolate_, SharedFunctionInfoMoveEvent(source.address(),
                                                          target.address()));
   } else if (target.IsNativeContext()) {
+    if (isolate_->current_embedder_state() != nullptr) {
+      isolate_->current_embedder_state()->OnMoveEvent(
+          reinterpret_cast<void*>(source.address()),
+          reinterpret_cast<void*>(target.address()));
+    }
     PROFILE(isolate_,
             NativeContextMoveEvent(source.address(), target.address()));
   }
