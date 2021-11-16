@@ -80,6 +80,53 @@
       },
       "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99453a1_fdbde51a",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T16:30:42Z",
+      "side": 1,
+      "message": "This should always be called after HeapBase::Terminate, right? if that\u0027s the case, all objects should have been swept already.\nregardless, after this dtor we also destroy the caged heap and the allocator. Specifically we release all the memory the Heap allocated, so nothing will be left alive anyway.\nI don\u0027t understand why we need to scan the stack when destroying the Heap.\nI think this is not a matter of correctness but just performance (and my claim is that there\u0027s no point to scanning the stack right before releasing everything).",
+      "parentUuid": "873e9daf_78097c36",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "882cf4d6_47859727",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T16:30:42Z",
+      "side": 1,
+      "message": "Should we have this scope also in CppHeap::DetachFromIsolate (also called from the CppHeap dtor)?",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
