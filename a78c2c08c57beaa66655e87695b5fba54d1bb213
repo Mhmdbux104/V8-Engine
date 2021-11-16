@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2009f7c8_b0748855",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-16T09:42:20Z",
+      "side": 1,
+      "message": "kMaxFunctions is not available here, it\u0027s specific to the wasm-compile fuzzer. I slightly extended the comment above to say that we choose configurations for the first four functions, the rest (for fuzzers that generate more, like the wasm-fuzzer) will use the default.",
+      "parentUuid": "c7a25657_d868fd87",
+      "range": {
+        "startLine": 595,
+        "startChar": 22,
+        "endLine": 595,
+        "endChar": 23
+      },
+      "revId": "a78c2c08c57beaa66655e87695b5fba54d1bb213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "aebc1f69_5eae662c",
         "filename": "test/fuzzer/wasm-fuzzer-common.cc",
         "patchSetId": 1
