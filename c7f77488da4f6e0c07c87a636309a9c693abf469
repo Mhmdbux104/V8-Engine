@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5528636c_9b884577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T11:59:19Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c7f77488da4f6e0c07c87a636309a9c693abf469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db10197_6000e251",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "I could not find process init/shutdown hooks in Goolge benchmark, so I expanded the macro manually to be able to have some global init/shutdown.",
       "parentUuid": "3db10197_6000e251",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 32
+      },
+      "revId": "c7f77488da4f6e0c07c87a636309a9c693abf469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb051ab_ff298171",
+        "filename": "test/benchmarks/cpp/cppgc/benchmark_main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T11:59:19Z",
+      "side": 1,
+      "message": "Oh, I guess it was just for unittests.",
+      "parentUuid": "031fb6f3_078ae01f",
       "range": {
         "startLine": 9,
         "startChar": 18,
