@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d73de93_89859b2f",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-16T16:47:26Z",
+      "side": 1,
+      "message": "\u003e This should always be called after HeapBase::Terminate, right? if that\u0027s the case, all objects should have been swept already.\n\nThere may not be a Terminate() call.\n\n\u003e regardless, after this dtor we also destroy the caged heap and the allocator. Specifically we release all the memory the Heap allocated, so nothing will be left alive anyway.\n\u003e I don\u0027t understand why we need to scan the stack when destroying the Heap.\n\u003e I think this is not a matter of correctness but just performance (and my claim is that there\u0027s no point to scanning the stack right before releasing everything).\n\nThe only reason to scan the stack is to avoid desribing what destructors would be called in the case.\n\n{\n  auto heap \u003d ...\n  Foo* object \u003d MakeGCed(); // Start GC.\n  // Why would we invoke ~Foo()?\n}\n\nI think it\u0027s easiest to describe it at \"we don\u0027t invoke dtors on live objects\".",
+      "parentUuid": "f99453a1_fdbde51a",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "882cf4d6_47859727",
         "filename": "src/heap/cppgc/heap.cc",
         "patchSetId": 2
@@ -119,6 +143,30 @@
       "writtenOn": "2021-11-16T16:30:42Z",
       "side": 1,
       "message": "Should we have this scope also in CppHeap::DetachFromIsolate (also called from the CppHeap dtor)?",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25c23e4_ca945f96",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-16T16:47:26Z",
+      "side": 1,
+      "message": "I guess you mean here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-js/cpp-heap.cc;l\u003d383;drc\u003da618b831a17a7d178f56ee720e55483e7403b01e\n\nI think this would make sense although Blink always calls Terminate().",
+      "parentUuid": "882cf4d6_47859727",
       "range": {
         "startLine": 103,
         "startChar": 12,
