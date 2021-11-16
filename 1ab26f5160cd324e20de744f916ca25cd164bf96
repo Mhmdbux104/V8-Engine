@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17995605_27a7bb1f",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T17:08:20Z",
+      "side": 1,
+      "message": "Resolved offline",
+      "parentUuid": "7d73de93_89859b2f",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882cf4d6_47859727",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "I guess you mean here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-js/cpp-heap.cc;l\u003d383;drc\u003da618b831a17a7d178f56ee720e55483e7403b01e\n\nI think this would make sense although Blink always calls Terminate().",
       "parentUuid": "882cf4d6_47859727",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 36
+      },
+      "revId": "1ab26f5160cd324e20de744f916ca25cd164bf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22097673_ad17c3c0",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-16T17:08:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a25c23e4_ca945f96",
       "range": {
         "startLine": 103,
         "startChar": 12,
