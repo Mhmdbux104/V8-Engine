@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "336c3629_235acdd5",
+        "filename": "src/codegen/ia32/assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3225,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-11-16T18:04:43Z",
+      "side": 1,
+      "message": "Sg, thanks.",
+      "parentUuid": "5450e85b_33fe8a4a",
+      "revId": "e66d8b028121155d730597756e4ef194bae5c550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9862fc8d_7e2c40ed",
         "filename": "src/codegen/ia32/fma-instr.h",
         "patchSetId": 2
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "Just following the encoding in https://www.felixcloutier.com/x86/vfmadd132ss:vfmadd213ss:vfmadd231ss, it means it is ignored.",
       "parentUuid": "9862fc8d_7e2c40ed",
+      "range": {
+        "startLine": 21,
+        "startChar": 17,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "e66d8b028121155d730597756e4ef194bae5c550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d150643_4e3584d5",
+        "filename": "src/codegen/ia32/fma-instr.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-11-16T18:04:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4204ebb3_5b923d5f",
       "range": {
         "startLine": 21,
         "startChar": 17,
