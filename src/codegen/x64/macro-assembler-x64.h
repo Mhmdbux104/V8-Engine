@@ -906,6 +906,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // ---------------------------------------------------------------------------
   // In-place weak references.
   void LoadWeakValue(Register in_out, Label* target_if_cleared);
+  static const int kAdaptShadowStackDispatchPCOffset = 5;
 
  private:
   // Helper functions for generating invokes.

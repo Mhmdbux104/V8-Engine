@@ -365,6 +365,9 @@ v8_source_set("cctest_sources") {
     ]
     if (is_win) {
       sources += [ "test-stack-unwinding-win64.cc" ]
+      if (enable_cet_shadow_stack) {
+        sources += [ "test-cet-shadow-stack.cc" ]
+      }
     }
   } else if (v8_current_cpu == "ppc" || v8_current_cpu == "ppc64") {
     sources += [  ### gcmole(arch:ppc) ###

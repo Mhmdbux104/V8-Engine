@@ -19,9 +19,10 @@
 
 // This has to come after windows.h.
 #include <VersionHelpers.h>
-#include <dbghelp.h>   // For SymLoadModule64 and al.
-#include <mmsystem.h>  // For timeGetTime().
-#include <tlhelp32.h>  // For Module32First and al.
+#include <dbghelp.h>            // For SymLoadModule64 and al.
+#include <mmsystem.h>           // For timeGetTime().
+#include <processthreadsapi.h>  // For GetProcessMitigationPolicy().
+#include <tlhelp32.h>           // For Module32First and al.
 
 #include <limits>
 
@@ -131,6 +132,7 @@ namespace base {
 namespace {
 
 bool g_hard_abort = false;
+bool g_cet_on = false;
 
 }  // namespace
 
@@ -614,6 +616,110 @@ bool OS::isDirectorySeparator(const char ch) {
   return ch == '/' || ch == '\\';
 }
 
+// The running version of Windows.  This is declared outside OSInfo for
+// syntactic sugar reasons; see the declaration of GetVersion() below.
+// NOTE: Keep these in order so callers can do things like
+// "if (base::win::GetVersion() >= base::win::Version::VISTA) ...".
+// (Copied from chromium/src/base/win/windows-version.h)
+enum class Version {
+  PRE_XP = 0,  // Not supported.
+  XP = 1,
+  SERVER_2003 = 2,  // Also includes XP Pro x64 and Server 2003 R2.
+  VISTA = 3,        // Also includes Windows Server 2008.
+  WIN7 = 4,         // Also includes Windows Server 2008 R2.
+  WIN8 = 5,         // Also includes Windows Server 2012.
+  WIN8_1 = 6,       // Also includes Windows Server 2012 R2.
+  WIN10 = 7,        // Threshold 1: Version 1507, Build 10240.
+  WIN10_TH2 = 8,    // Threshold 2: Version 1511, Build 10586.
+  WIN10_RS1 = 9,    // Redstone 1: Version 1607, Build 14393.
+  WIN10_RS2 = 10,   // Redstone 2: Version 1703, Build 15063.
+  WIN10_RS3 = 11,   // Redstone 3: Version 1709, Build 16299.
+  WIN10_RS4 = 12,   // Redstone 4: Version 1803, Build 17134.
+  WIN10_RS5 = 13,   // Redstone 5: Version 1809, Build 17763.
+  WIN10_19H1 = 14,  // 19H1: Version 1903, Build 18362.
+  WIN10_19H2 = 15,  // 19H2: Version 1909, Build 18363.
+  WIN10_20H1 = 16,  // 20H1: Build 19041.
+  WIN10_20H2 = 17,  // 20H2: Build 19042.
+  WIN10_21H1 = 18,  // 21H1: Build 19043.
+  WIN_LAST,         // Indicates error condition.
+};
+
+Version MajorMinorBuildToVersion(uint32_t major, uint32_t minor,
+                                 uint32_t build) {
+  if (major == 10) {
+    if (build >= 19043) return Version::WIN10_21H1;
+    if (build >= 19042) return Version::WIN10_20H2;
+    if (build >= 19041) return Version::WIN10_20H1;
+    if (build >= 18363) return Version::WIN10_19H2;
+    if (build >= 18362) return Version::WIN10_19H1;
+    if (build >= 17763) return Version::WIN10_RS5;
+    if (build >= 17134) return Version::WIN10_RS4;
+    if (build >= 16299) return Version::WIN10_RS3;
+    if (build >= 15063) return Version::WIN10_RS2;
+    if (build >= 14393) return Version::WIN10_RS1;
+    if (build >= 10586) return Version::WIN10_TH2;
+    return Version::WIN10;
+  }
+
+  if (major > 6) {
+    // Hitting this likely means that it's time for a >10 block above.
+    DCHECK(false);
+    return Version::WIN_LAST;
+  }
+
+  if (major == 6) {
+    switch (minor) {
+      case 0:
+        return Version::VISTA;
+      case 1:
+        return Version::WIN7;
+      case 2:
+        return Version::WIN8;
+      default:
+        DCHECK_EQ(minor, 3u);
+        return Version::WIN8_1;
+    }
+  }
+
+  if (major == 5 && minor != 0) {
+    // Treat XP Pro x64, Home Server, and Server 2003 R2 as Server 2003.
+    return minor == 1 ? Version::XP : Version::SERVER_2003;
+  }
+
+  // Win 2000 or older.
+  return Version::PRE_XP;
+}
+
+Version GetVersion() {
+  OSVERSIONINFO version_info;
+  ZeroMemory(&version_info, sizeof(OSVERSIONINFO));
+  version_info.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
+  ::GetVersionEx(&version_info);
+  Version version = MajorMinorBuildToVersion(version_info.dwMajorVersion,
+                                             version_info.dwMinorVersion,
+                                             version_info.dwBuildNumber);
+  return version;
+}
+
+bool OS::IsHardwareEnforcedShadowStacksEnabled() {
+  // Only supported post Win 10 2004.
+  if (GetVersion() < Version::WIN10_20H1) return false;
+
+  auto get_process_mitigation_policy =
+      reinterpret_cast<decltype(&GetProcessMitigationPolicy)>(::GetProcAddress(
+          ::GetModuleHandle(L"Kernel32.dll"), "GetProcessMitigationPolicy"));
+
+  PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY uss_policy;
+  if (!get_process_mitigation_policy(GetCurrentProcess(),
+                                     ProcessUserShadowStackPolicy, &uss_policy,
+                                     sizeof(uss_policy))) {
+    return false;
+  }
+
+  if (uss_policy.EnableUserShadowStack) return true;
+
+  return false;
+}
 
 FILE* OS::OpenTemporaryFile() {
   // tmpfile_s tries to use the root dir, don't use it.
@@ -720,6 +826,38 @@ static LazyMutex rng_mutex = LAZY_MUTEX_INITIALIZER;
 
 void OS::Initialize(bool hard_abort, const char* const gc_fake_mmap) {
   g_hard_abort = hard_abort;
+  if (OS::IsHardwareEnforcedShadowStacksEnabled()) {
+    // We need to set strict mode in order to avoid the need to add regions of
+    // dynamic memory to the shadow stack (additionally, we need higher
+    // permissions to be able to add those regions than Windows grants to a
+    // normal user).
+    //
+    // We need to turn on the rights to add regions of dynamic memory to the
+    // shadow stack.
+    auto get_process_mitigation_policy =
+        reinterpret_cast<decltype(&GetProcessMitigationPolicy)>(
+            ::GetProcAddress(::GetModuleHandle(L"Kernel32.dll"),
+                             "GetProcessMitigationPolicy"));
+    PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY shadow_stack_policy;
+    ZeroMemory(&shadow_stack_policy,
+               sizeof(PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY));
+    if (get_process_mitigation_policy(
+            GetCurrentProcess(), ProcessUserShadowStackPolicy,
+            &shadow_stack_policy,
+            sizeof(PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY))) {
+      if (!shadow_stack_policy.EnableUserShadowStackStrictMode) {
+        shadow_stack_policy.EnableUserShadowStackStrictMode = true;
+        auto set_process_mitigation_policy =
+            reinterpret_cast<decltype(&SetProcessMitigationPolicy)>(
+                ::GetProcAddress(::GetModuleHandle(L"Kernel32.dll"),
+                                 "SetProcessMitigationPolicy"));
+        set_process_mitigation_policy(
+            ProcessUserShadowStackPolicy, &shadow_stack_policy,
+            sizeof(PROCESS_MITIGATION_USER_SHADOW_STACK_POLICY));
+      }
+    }
+    g_cet_on = true;
+  }
 }
 
 // static
@@ -904,7 +1042,36 @@ bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
     return VirtualFree(address, size, MEM_DECOMMIT) != 0;
   }
   DWORD protect = GetProtectionFromMemoryPermission(access);
-  return VirtualAlloc(address, size, MEM_COMMIT, protect) != nullptr;
+  bool result = VirtualAlloc(address, size, MEM_COMMIT, protect) != nullptr;
+  // Also do the CET work.
+  if ((protect & PAGE_EXECUTE_READ) || (protect & PAGE_EXECUTE_READWRITE)) {
+    /*
+    * We only need the code below if we are not in CET strict mode.
+    if (g_cet_on) {
+      printf("I need to do CET on %p, %zx\n", address, size);
+      auto set_process_dynamic_enforced_cet_compatible_ranges =
+    reinterpret_cast< decltype(&SetProcessDynamicEnforcedCetCompatibleRanges)>(
+              ::GetProcAddress(::GetModuleHandle(L"Kernel32.dll"),
+                               "SetProcessDynamicEnforcedCetCompatibleRanges"));
+
+      PROCESS_DYNAMIC_ENFORCED_ADDRESS_RANGE range;
+      range.BaseAddress = reinterpret_cast<ULONG_PTR>(address);
+      range.Size = size;
+      range.Flags = DYNAMIC_ENFORCED_ADDRESS_RANGE_ADD;
+      if (!set_process_dynamic_enforced_cet_compatible_ranges(
+              GetCurrentProcess(),
+              1, &range)) {
+        printf("Error setting range: %d\n", GetLastError());
+      }
+      // The function should update the flags in range if it succeeded.
+      if (!(range.Flags & DYNAMIC_ENFORCED_ADDRESS_RANGE_PROCESSED)) {
+        printf("Apparently, the range was not added\n");
+      }
+    }
+    */
+  }
+
+  return result;
 }
 
 // static
