@@ -467,6 +467,7 @@ bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
   return ret == 0;
 }
 
+// static
 bool OS::DiscardSystemPages(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
@@ -495,6 +496,7 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
   return ret == 0;
 }
 
+// static
 bool OS::DecommitPages(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
@@ -823,6 +825,94 @@ void OS::StrNCpy(char* dest, int length, const char* src, size_t n) {
   strncpy(dest, src, n);
 }
 
+// ----------------------------------------------------------------------------
+// POSIX virtual address space reservation support.
+//
+//
+// static
+bool OS::CanReserveAddressSpace() { return true; }
+
+// static
+OS::AddressSpaceReservation OS::CreateAddressSpaceReservation(
+    void* hint, size_t size, size_t alignment,
+    MemoryPermission max_permission) {
+  // On POSIX, address space reservations are backed by private memory mappings.
+  MemoryPermission permission = MemoryPermission::kNoAccess;
+  if (max_permission == MemoryPermission::kReadWriteExecute) {
+    permission = MemoryPermission::kNoAccessWillJitLater;
+  }
+
+  void* reservation = Allocate(hint, size, alignment, permission);
+  if (!reservation) return AddressSpaceReservation();
+
+  constexpr bool is_sub_reservation = false;
+  return AddressSpaceReservation(reservation, size, is_sub_reservation);
+}
+
+// static
+OS::AddressSpaceReservation OS::CreateAddressSpaceReservation(
+    AddressSpaceReservation& reservation, void* address, size_t size) {
+  DCHECK(reservation.contains(address, size));
+  DCHECK_EQ(0, size % AllocatePageSize());
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % AllocatePageSize());
+
+  constexpr bool is_sub_reservation = true;
+  return AddressSpaceReservation(address, size, is_sub_reservation);
+}
+
+// static
+bool OS::FreeAddressSpaceReservation(AddressSpaceReservation& reservation) {
+  DCHECK(reservation.is_valid());
+  if (!reservation.is_sub_reservation()) {
+    return Free(reservation.base(), reservation.size());
+  } else {
+    // Nothing to do. The allocated pages must've already been freed.
+    return true;
+  }
+}
+
+// static
+bool OS::Allocate(AddressSpaceReservation& reservation, void* address,
+                  size_t size, MemoryPermission access) {
+  // The region is already mmap'ed, so it just has to be made accessible now.
+  DCHECK(reservation.contains(address, size));
+  return SetPermissions(address, size, access);
+}
+
+// static
+bool OS::Free(AddressSpaceReservation& reservation, void* address,
+              size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return DecommitPages(address, size);
+}
+
+// static
+bool OS::Release(AddressSpaceReservation& reservation, void* address,
+                 size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return Release(address, size);
+}
+
+// static
+bool OS::SetPermissions(AddressSpaceReservation& reservation, void* address,
+                        size_t size, MemoryPermission access) {
+  DCHECK(reservation.contains(address, size));
+  return SetPermissions(address, size, access);
+}
+
+// static
+bool OS::DiscardSystemPages(AddressSpaceReservation& reservation, void* address,
+                            size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return DiscardSystemPages(address, size);
+}
+
+// static
+bool OS::DecommitPages(AddressSpaceReservation& reservation, void* address,
+                       size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return DecommitPages(address, size);
+}
 
 // ----------------------------------------------------------------------------
 // POSIX thread support.

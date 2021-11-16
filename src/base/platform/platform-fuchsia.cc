@@ -7,6 +7,7 @@
 #include <lib/zx/vmar.h>
 #include <lib/zx/vmo.h>
 
+#include "src/base/bits.h"
 #include "src/base/macros.h"
 #include "src/base/platform/platform-posix-time.h"
 #include "src/base/platform/platform-posix.h"
@@ -34,19 +35,12 @@ zx_vm_option_t GetProtectionFromMemoryPermission(OS::MemoryPermission access) {
   UNREACHABLE();
 }
 
-}  // namespace
-
-TimezoneCache* OS::CreateTimezoneCache() {
-  return new PosixDefaultTimezoneCache();
-}
-
-// static
-void* OS::Allocate(void* address, size_t size, size_t alignment,
-                   OS::MemoryPermission access) {
-  size_t page_size = OS::AllocatePageSize();
+void* AllocateInternal(zx::vmar vmar, size_t page_size, uint64_t vmar_offset,
+                       bool address_is_hint, size_t size, size_t alignment,
+                       OS::MemoryPermission access) {
   DCHECK_EQ(0, size % page_size);
   DCHECK_EQ(0, alignment % page_size);
-  address = AlignedAddress(address, alignment);
+  DCHECK(IsAligned(address, alignment));
   // Add the maximum misalignment so we are guaranteed an aligned base address.
   size_t request_size = size + (alignment - page_size);
 
@@ -68,20 +62,17 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
 
   zx_vm_option_t options = GetProtectionFromMemoryPermission(access);
 
-  uint64_t vmar_offset = 0;
-  if (address) {
-    vmar_offset = reinterpret_cast<uint64_t>(address);
+  if (vmar_offset != 0) {
     options |= ZX_VM_SPECIFIC;
   }
 
   zx_vaddr_t reservation;
-  zx_status_t status = zx::vmar::root_self()->map(options, vmar_offset, vmo, 0,
-                                                  request_size, &reservation);
-  if (status != ZX_OK && address != nullptr) {
+  zx_status_t status =
+      vmar->map(options, vmar_offset, vmo, 0, request_size, &reservation);
+  if (status != ZX_OK && address != nullptr && address_is_hint) {
     // Retry without the hint, if we supplied one.
     options &= ~(ZX_VM_SPECIFIC);
-    status = zx::vmar::root_self()->map(options, 0, vmo, 0, request_size,
-                                        &reservation);
+    status = vmar->map(options, 0, vmo, 0, request_size, &reservation);
   }
   if (status != ZX_OK) {
     return nullptr;
@@ -95,8 +86,7 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   if (aligned_base != base) {
     DCHECK_LT(base, aligned_base);
     size_t prefix_size = static_cast<size_t>(aligned_base - base);
-    zx::vmar::root_self()->unmap(reinterpret_cast<uintptr_t>(base),
-                                 prefix_size);
+    vmar->unmap(reinterpret_cast<uintptr_t>(base), prefix_size);
     request_size -= prefix_size;
   }
 
@@ -105,8 +95,8 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   if (aligned_size != request_size) {
     DCHECK_LT(aligned_size, request_size);
     size_t suffix_size = request_size - aligned_size;
-    zx::vmar::root_self()->unmap(
-        reinterpret_cast<uintptr_t>(aligned_base + aligned_size), suffix_size);
+    vmar->unmap(reinterpret_cast<uintptr_t>(aligned_base + aligned_size),
+                suffix_size);
     request_size -= suffix_size;
   }
 
@@ -114,45 +104,233 @@ void* OS::Allocate(void* address, size_t size, size_t alignment,
   return static_cast<void*>(aligned_base);
 }
 
+bool FreeInternal(zx::vmar vmar, size_t page_size, void* address,
+                  const size_t size) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % page_size);
+  DCHECK_EQ(0, size % page_size);
+  return vmar->unmap(reinterpret_cast<uintptr_t>(address), size) == ZX_OK;
+}
+
+bool ReleaseInternal(zx::vmar vmar, size_t page_size, void* address,
+                     size_t size) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % page_size);
+  DCHECK_EQ(0, size % page_size);
+  return vmar->unmap(reinterpret_cast<uintptr_t>(address), size) == ZX_OK;
+}
+
+bool SetPermissionsInternal(zx::vmar vmar, size_t page_size, void* address,
+                            size_t size, MemoryPermission access) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % page_size);
+  DCHECK_EQ(0, size % page_size);
+  uint32_t prot = GetProtectionFromMemoryPermission(access);
+  return vmar->protect(prot, reinterpret_cast<uintptr_t>(address), size) ==
+         ZX_OK;
+}
+
+bool DiscardSystemPagesInternal(zx::vmar vmar, size_t page_size, void* address,
+                                size_t size) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % page_size);
+  DCHECK_EQ(0, size % page_size);
+  uint64_t address_int = reinterpret_cast<uint64_t>(address);
+  return vmar->op_range(ZX_VMO_OP_DECOMMIT, address_int, size, nullptr, 0) ==
+         ZX_OK;
+}
+
+zx_status_t CreateAddressSpaceReservationInternal(
+    zx::vmar vmar, size_t page_size, uint64_t vmar_offset, address,
+    bool address_is_hint, size_t size, size_t alignment,
+    MemoryPermission max_permission, zx::vmar* child, zx_vaddr_t* child_addr) {
+  DCHECK_EQ(0, size % page_size);
+  DCHECK_EQ(0, alignment % page_size);
+  DCHECK(IsAligned(address, alignment));
+
+  // TODO(v8) determine these based on max_permission.
+  zx_vm_option_t options = ZX_VM_CAN_MAP_READ | ZX_VM_CAN_MAP_WRITE |
+                           ZX_VM_CAN_MAP_EXECUTE | ZX_VM_CAN_MAP_SPECIFIC;
+
+  if (vmar_offset != 0) {
+    options |= ZX_VM_SPECIFIC;
+  }
+
+  zx_status_t status =
+      vmar->allocate(vmar_offset, size, options, child, child_addr);
+  if (status != ZX_OK && vmar_offset != 0 && address_is_hint) {
+    // Retry without the hint, if we supplied one.
+    options &= ~(ZX_VM_SPECIFIC);
+
+    // The alignment must be one of the ZX_VM_ALIGN_X constants.
+    // See zircon/system/public/zircon/types.h.
+    static_assert(
+        ZX_VM_ALIGN_1KB == (10 << ZX_VM_ALIGN_BASE),
+        "Fuchsia's ZX_VM_ALIGN_1KB constant doesn't match expected value");
+    static_assert(
+        ZX_VM_ALIGN_4GB == (32 << ZX_VM_ALIGN_BASE),
+        "Fuchsia's ZX_VM_ALIGN_4GB constant doesn't match expected value");
+    size_t alignment_log2 = 0;
+    for (int shift = 10; shift <= 32; shift++) {
+      if (alignment == (size_t{1} << shift)) {
+        alignment_log2 = shift;
+        break;
+      }
+    }
+    if (alignment_log2 == 0) return status;
+    options |= (alignment_log2 << ZX_VM_ALIGN_BASE);
+    status = vmar->allocate(0, size, options, child, child_addr);
+  }
+
+  return status;
+}
+
+}  // namespace
+
+TimezoneCache* OS::CreateTimezoneCache() {
+  return new PosixDefaultTimezoneCache();
+}
+
+// static
+void* OS::Allocate(void* address, size_t size, size_t alignment,
+                   OS::MemoryPermission access) {
+  constexpr bool address_is_hint = true;
+  return AllocateInternal(zx::vmar::root_self(), AllocatePageSize(),
+                          reinterpret_cast<uint64_t>(address), address_is_hint,
+                          size, alignment, access);
+}
+
 // static
 bool OS::Free(void* address, const size_t size) {
-  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % AllocatePageSize());
-  DCHECK_EQ(0, size % AllocatePageSize());
-  return zx::vmar::root_self()->unmap(reinterpret_cast<uintptr_t>(address),
-                                      size) == ZX_OK;
+  return FreeInternal(zx::vmar::root_self(), AllocatePageSize(), address, size);
 }
 
 // static
 bool OS::Release(void* address, size_t size) {
-  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
-  DCHECK_EQ(0, size % CommitPageSize());
-  return zx::vmar::root_self()->unmap(reinterpret_cast<uintptr_t>(address),
-                                      size) == ZX_OK;
+  return ReleaseInternal(zx::vmar::root_self(), CommitPageSize(), address,
+                         size);
 }
 
 // static
 bool OS::SetPermissions(void* address, size_t size, MemoryPermission access) {
-  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
-  DCHECK_EQ(0, size % CommitPageSize());
-  uint32_t prot = GetProtectionFromMemoryPermission(access);
-  return zx::vmar::root_self()->protect(
-             prot, reinterpret_cast<uintptr_t>(address), size) == ZX_OK;
+  return SetPermissionsInternal(zx::vmar::root_self(), CommitPageSize(),
+                                address, size, access);
 }
 
 // static
 bool OS::DiscardSystemPages(void* address, size_t size) {
-  uint64_t address_int = reinterpret_cast<uint64_t>(address);
-  zx_status_t status = zx::vmar::root_self()->op_range(
-      ZX_VMO_OP_DECOMMIT, address_int, size, nullptr, 0);
-  return status == ZX_OK;
+  return DiscardSystemPagesInternal(zx::vmar::root_self(), CommitPageSize(),
+                                    address, size);
 }
 
+// static
 bool OS::DecommitPages(void* address, size_t size) {
   // We rely on DiscardSystemPages decommitting the pages immediately (via
   // ZX_VMO_OP_DECOMMIT) so that they are guaranteed to be zero-initialized
   // should they be accessed again later on.
   return SetPermissions(address, size, MemoryPermission::kNoAccess) &&
          DiscardSystemPages(address, size);
+}
+
+// static
+bool OS::CanReserveAddressSpace() { return true; }
+
+// static
+OS::AddressSpaceReservation OS::CreateAddressSpaceReservation(
+    void* hint, size_t size, size_t alignment,
+    MemoryPermission max_permission) {
+  zx::vmar child;
+  zx_vaddr_t child_addr;
+  uint64_t vmar_offset = reinterpret_cast<uint64_t>(address);
+  constexpr bool address_is_hint = true;
+  zx_status_t status = CreateAddressSpaceReservationInternal(
+      zx::vmar::root_self(), AllocatePageSize(), vmar_offset, address_is_hint,
+      size, &child, &child_addr);
+  if (status != ZX_OK) return AddressSpaceReservation();
+  constexpr bool is_sub_reservation = false;
+  return AddressSpaceReservation(reinterpret_cast<void*>(child_addr), size,
+                                 is_sub_reservation, child);
+}
+
+// static
+OS::AddressSpaceReservation OS::CreateAddressSpaceReservation(
+    AddressSpaceReservation& reservation, void* address, size_t size) {
+  DCHECK(reservation.contains(address, size));
+
+  zx::vmar child;
+  zx_vaddr_t child_addr;
+  uint64_t vmar_offset = 0;
+  if (address != 0) {
+    vmar_offset = reinterpret_cast<uint64_t>(address) -
+                  reinterpret_cast<uint64_t>(reservation.base());
+  }
+  constexpr bool address_is_hint = false;
+  zx_status_t status = CreateAddressSpaceReservationInternal(
+      reservation.vmar(), AllocatePageSize(), vmar_offset, address_is_hint,
+      size, &child, &child_addr);
+  if (status != ZX_OK) return AddressSpaceReservation();
+  DCHECK_EQ(reinterpret_cast<void*>(child_addr), address);
+  constexpr bool is_sub_reservation = true;
+  return AddressSpaceReservation(reinterpret_cast<void*>(child_addr), size,
+                                 is_sub_reservation, child);
+}
+
+// static
+bool OS::FreeAddressSpaceReservation(AddressSpaceReservation& reservation) {
+  return reservation.vmar()->destroy() == ZX_OK;
+}
+
+// static
+bool OS::Allocate(AddressSpaceReservation& reservation, void* address,
+                  size_t size, MemoryPermission access) {
+  DCHECK(reservation.contains(address, size));
+  uint64_t vmar_offset = 0;
+  if (address != 0) {
+    vmar_offset = reinterpret_cast<uint64_t>(address) -
+                  reinterpret_cast<uint64_t>(reservation.base());
+  }
+  constexpr bool address_is_hint = false;
+  void* allocation =
+      AllocateInternal(reservation.vmar(), CommitPageSize(), vmar_offset,
+                       address_is_hint, size, access);
+  DCHECK(!allocation || allocation == address);
+  return allocation != nullptr;
+}
+
+// static
+bool OS::Free(AddressSpaceReservation& reservation, void* address,
+              size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return FreeInternal(reservation.vmar(), AllocatePageSize(), address, size);
+}
+
+// static
+bool OS::Release(AddressSpaceReservation& reservation, void* address,
+                 size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return ReleaseInternal(reservation.vmar(), CommitPageSize(), address, size);
+}
+
+// static
+bool OS::SetPermissions(AddressSpaceReservation& reservation, void* address,
+                        size_t size, MemoryPermission access) {
+  DCHECK(reservation.contains(address, size));
+  return SetPermissionsInternal(reservation.vmar(), CommitPageSize(), address,
+                                size, access);
+}
+
+// static
+bool OS::DiscardSystemPages(AddressSpaceReservation& reservation, void* address,
+                            size_t size) {
+  DCHECK(reservation.contains(address, size));
+  return DiscardSystemPagesInternal(reservation.vmar(), CommitPageSize(),
+                                    address, size);
+}
+
+// static
+bool OS::DecommitPages(AddressSpaceReservation& reservation, void* address,
+                       size_t size) {
+  DCHECK(reservation.contains(address, size));
+  // See comment in OS::DecommitPages.
+  return SetPermissionsInAddressSpaceReservaton(reservation, address, size,
+                                                MemoryPermission::kNoAccess) &&
+         DiscardSystemPagesInternal(reservation, address, size);
 }
 
 // static
