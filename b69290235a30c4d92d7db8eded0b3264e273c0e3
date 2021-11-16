@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc2f7ba_ce820425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-16T17:03:46Z",
+      "side": 1,
+      "message": "PTAL again, now with proper concurrency and locale-reset support.",
+      "revId": "b69290235a30c4d92d7db8eded0b3264e273c0e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
