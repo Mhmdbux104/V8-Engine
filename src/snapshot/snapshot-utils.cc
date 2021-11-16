@@ -4,6 +4,7 @@
 
 #include "src/snapshot/snapshot-utils.h"
 
+#include "src/base/platform/elapsed-timer.h"
 #include "src/base/sanitizer/msan.h"
 #include "third_party/zlib/zlib.h"
 
