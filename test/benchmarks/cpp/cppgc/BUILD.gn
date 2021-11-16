@@ -26,11 +26,20 @@ if (v8_enable_google_benchmark) {
     sources = [
       "../../../../test/unittests/heap/cppgc/test-platform.cc",
       "../../../../test/unittests/heap/cppgc/test-platform.h",
+<<<<<<< HEAD
       "benchmark_main.cc",
       "benchmark_utils.cc",
       "benchmark_utils.h",
     ]
     public_deps = [ "//third_party/google_benchmark:google_benchmark" ]
+=======
+      "utils.h",
+      "utils.cc",
+      "benchmark_main.cc",
+    ]
+    #deps = [ "//third_party/google_benchmark:benchmark_main" ]
+    deps = []
+>>>>>>> cd3ab8d8f9 (Richards)
     if (cppgc_is_standalone) {
       deps = [ "../../../..:cppgc_for_testing" ]
     } else {
@@ -50,6 +59,23 @@ if (v8_enable_google_benchmark) {
       "allocation_perf.cc",
       "trace_perf.cc",
     ]
+    deps = [ ":cppgc_benchmark_support" ]
+    if (cppgc_is_standalone) {
+      deps += [ "../../../..:cppgc_for_testing" ]
+    } else {
+      deps += [ "../../../..:v8_for_testing" ]
+    }
+  }
+
+  v8_executable("cppgc_richards_perf") {
+    testonly = true
+
+    configs = [
+      "../../../..:external_config",
+      "../../../..:internal_config_base",
+      "../../../..:cppgc_base_config",
+    ]
+    sources = [ "richards_perf.cc" ]
     deps = [ ":cppgc_benchmark_support" ]
     if (cppgc_is_standalone) {
       deps += [ "../../../..:cppgc_for_testing" ]
