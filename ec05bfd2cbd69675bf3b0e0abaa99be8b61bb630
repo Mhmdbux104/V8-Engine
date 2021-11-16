@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a2c8c4_5eaeb3c8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-16T13:49:23Z",
+      "side": 1,
+      "message": "this will never be a problem™ \n\nWould std::unorderd_set\u003cv8::Global..., uint32_t\u003e work here?",
+      "range": {
+        "startLine": 4829,
+        "startChar": 0,
+        "endLine": 4833,
+        "endChar": 5
+      },
+      "revId": "ec05bfd2cbd69675bf3b0e0abaa99be8b61bb630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a234a5c9_da523c28",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-16T13:49:23Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 2073,
+        "startChar": 53,
+        "endLine": 2073,
+        "endChar": 75
+      },
+      "revId": "ec05bfd2cbd69675bf3b0e0abaa99be8b61bb630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
