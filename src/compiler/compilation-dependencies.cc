@@ -62,6 +62,8 @@ const char* CompilationDependencyKindToString(CompilationDependencyKind kind) {
   return names[kind];
 }
 
+class PendingDependencies;
+
 }  // namespace
 
 class CompilationDependency : public ZoneObject {
@@ -70,7 +72,7 @@ class CompilationDependency : public ZoneObject {
 
   virtual bool IsValid() const = 0;
   virtual void PrepareInstall() const {}
-  virtual void Install(Handle<Code> code) const = 0;
+  virtual void Install(PendingDependencies* deps) const = 0;
 
 #define V(Name)                                     \
   bool Is##Name() const { return kind == k##Name; } \
@@ -103,6 +105,46 @@ bool CompilationDependencies::CompilationDependencyEqual::operator()(
 
 namespace {
 
+// Dependencies can only be fully deduplicated immediately prior to
+// installation (because PrepareInstall may create the object on which the dep
+// will be installed). We gather and dedupe deps in this class, and install
+// them from here.
+class PendingDependencies final {
+ public:
+  explicit PendingDependencies(Zone* zone) : deps_(zone) {}
+
+  void Register(Handle<HeapObject> object,
+                DependentCode::DependencyGroup group) {
+    deps_.emplace(object, group);
+  }
+
+  void InstallAll(Isolate* isolate, Handle<Code> code) {
+    AllowGarbageCollection yes_gc;  // Deduplication done.
+    for (const ObjectAndGroup& o_and_g : deps_) {
+      DependentCode::InstallDependency(isolate, code, o_and_g.first,
+                                       o_and_g.second);
+    }
+  }
+
+ private:
+  using ObjectAndGroup =
+      std::pair<Handle<HeapObject>, DependentCode::DependencyGroup>;
+  struct ObjectAndGroupHash {
+    size_t operator()(const ObjectAndGroup& x) const {
+      return base::hash_combine(x.first->ptr(), x.second);
+    }
+  };
+  struct ObjectAndGroupEqual {
+    bool operator()(const ObjectAndGroup& lhs,
+                    const ObjectAndGroup& rhs) const {
+      return lhs.first.is_identical_to(rhs.first) && lhs.second == rhs.second;
+    }
+  };
+  ZoneUnorderedSet<ObjectAndGroup, ObjectAndGroupHash, ObjectAndGroupEqual>
+      deps_;
+  const DisallowGarbageCollection no_gc_;
+};
+
 class InitialMapDependency final : public CompilationDependency {
  public:
   InitialMapDependency(JSHeapBroker* broker, const JSFunctionRef& function,
@@ -117,11 +159,10 @@ class InitialMapDependency final : public CompilationDependency {
            function->initial_map() == *initial_map_.object();
   }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(function_.isolate(), code,
-                                     initial_map_.object(),
-                                     DependentCode::kInitialMapChangedGroup);
+    deps->Register(initial_map_.object(),
+                   DependentCode::kInitialMapChangedGroup);
   }
 
  private:
@@ -169,13 +210,12 @@ class PrototypePropertyDependency final : public CompilationDependency {
     if (!function->has_initial_map()) JSFunction::EnsureHasInitialMap(function);
   }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
     Handle<JSFunction> function = function_.object();
     CHECK(function->has_initial_map());
     Handle<Map> initial_map(function->initial_map(), function_.isolate());
-    DependentCode::InstallDependency(function_.isolate(), code, initial_map,
-                                     DependentCode::kInitialMapChangedGroup);
+    deps->Register(initial_map, DependentCode::kInitialMapChangedGroup);
   }
 
  private:
@@ -206,11 +246,9 @@ class StableMapDependency final : public CompilationDependency {
     // heap state modifications.
     return !map_.object()->is_dictionary_map() && map_.object()->is_stable();
   }
-
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(map_.isolate(), code, map_.object(),
-                                     DependentCode::kPrototypeCheckGroup);
+    deps->Register(map_.object(), DependentCode::kPrototypeCheckGroup);
   }
 
  private:
@@ -246,7 +284,7 @@ class ConstantInDictionaryPrototypeChainDependency final
   // starting at |receiver_map_|.
   bool IsValid() const override { return !GetHolderIfValid().is_null(); }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
     Isolate* isolate = receiver_map_.isolate();
     Handle<JSObject> holder = GetHolderIfValid().ToHandleChecked();
@@ -255,19 +293,15 @@ class ConstantInDictionaryPrototypeChainDependency final
     while (map->prototype() != *holder) {
       map = handle(map->prototype().map(), isolate);
       DCHECK(map->IsJSObjectMap());  // Due to IsValid holding.
-      DependentCode::InstallDependency(isolate, code, map,
-                                       DependentCode::kPrototypeCheckGroup);
+      deps->Register(map, DependentCode::kPrototypeCheckGroup);
     }
 
     DCHECK(map->prototype().map().IsJSObjectMap());  // Due to IsValid holding.
-    DependentCode::InstallDependency(isolate, code,
-                                     handle(map->prototype().map(), isolate),
-                                     DependentCode::kPrototypeCheckGroup);
+    deps->Register(handle(map->prototype().map(), isolate),
+                   DependentCode::kPrototypeCheckGroup);
   }
 
  private:
-  // If the dependency is still valid, returns holder of the constant. Otherwise
-  // returns null.
   // TODO(neis) Currently, invoking IsValid and then Install duplicates the call
   // to GetHolderIfValid. Instead, consider letting IsValid change the state
   // (and store the holder), or merge IsValid and Install.
@@ -410,7 +444,7 @@ class OwnConstantDataPropertyDependency final : public CompilationDependency {
     return true;
   }
 
-  void Install(Handle<Code> code) const override {}
+  void Install(PendingDependencies* deps) const override {}
 
  private:
   size_t Hash() const override {
@@ -482,7 +516,7 @@ class OwnConstantDictionaryPropertyDependency final
     return true;
   }
 
-  void Install(Handle<Code> code) const override {}
+  void Install(PendingDependencies* deps) const override {}
 
  private:
   size_t Hash() const override {
@@ -515,7 +549,7 @@ class ConsistentJSFunctionViewDependency final : public CompilationDependency {
     return function_.IsConsistentWithHeapState();
   }
 
-  void Install(Handle<Code> code) const override {}
+  void Install(PendingDependencies* deps) const override {}
 
  private:
   size_t Hash() const override {
@@ -542,10 +576,9 @@ class TransitionDependency final : public CompilationDependency {
 
   bool IsValid() const override { return !map_.object()->is_deprecated(); }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(map_.isolate(), code, map_.object(),
-                                     DependentCode::kTransitionGroup);
+    deps->Register(map_.object(), DependentCode::kTransitionGroup);
   }
 
  private:
@@ -574,12 +607,10 @@ class PretenureModeDependency final : public CompilationDependency {
   bool IsValid() const override {
     return allocation_ == site_.object()->GetAllocationType();
   }
-
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(
-        site_.isolate(), code, site_.object(),
-        DependentCode::kAllocationSiteTenuringChangedGroup);
+    deps->Register(site_.object(),
+                   DependentCode::kAllocationSiteTenuringChangedGroup);
   }
 
  private:
@@ -616,7 +647,7 @@ class FieldRepresentationDependency final : public CompilationDependency {
                                       .representation());
   }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
     Isolate* isolate = map_.isolate();
     Handle<Map> owner(map_.object()->FindFieldOwner(isolate, descriptor_),
@@ -625,8 +656,7 @@ class FieldRepresentationDependency final : public CompilationDependency {
     CHECK(representation_.Equals(owner->instance_descriptors(isolate)
                                      .GetDetails(descriptor_)
                                      .representation()));
-    DependentCode::InstallDependency(isolate, code, owner,
-                                     DependentCode::kFieldRepresentationGroup);
+    deps->Register(owner, DependentCode::kFieldRepresentationGroup);
   }
 
   bool DependsOn(const Handle<Map>& receiver_map) const {
@@ -670,7 +700,7 @@ class FieldTypeDependency final : public CompilationDependency {
                                   .GetFieldType(descriptor_);
   }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
     Isolate* isolate = map_.isolate();
     Handle<Map> owner(map_.object()->FindFieldOwner(isolate, descriptor_),
@@ -678,8 +708,7 @@ class FieldTypeDependency final : public CompilationDependency {
     CHECK(!owner->is_deprecated());
     CHECK_EQ(*type_.object(),
              owner->instance_descriptors(isolate).GetFieldType(descriptor_));
-    DependentCode::InstallDependency(isolate, code, owner,
-                                     DependentCode::kFieldTypeGroup);
+    deps->Register(owner, DependentCode::kFieldTypeGroup);
   }
 
  private:
@@ -717,7 +746,7 @@ class FieldConstnessDependency final : public CompilationDependency {
                .constness();
   }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
     Isolate* isolate = map_.isolate();
     Handle<Map> owner(map_.object()->FindFieldOwner(isolate, descriptor_),
@@ -726,8 +755,7 @@ class FieldConstnessDependency final : public CompilationDependency {
     CHECK_EQ(PropertyConstness::kConst, owner->instance_descriptors(isolate)
                                             .GetDetails(descriptor_)
                                             .constness());
-    DependentCode::InstallDependency(isolate, code, owner,
-                                     DependentCode::kFieldConstGroup);
+    deps->Register(owner, DependentCode::kFieldConstGroup);
   }
 
  private:
@@ -768,11 +796,9 @@ class GlobalPropertyDependency final : public CompilationDependency {
     return type_ == cell->property_details().cell_type() &&
            read_only_ == cell->property_details().IsReadOnly();
   }
-
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(cell_.isolate(), code, cell_.object(),
-                                     DependentCode::kPropertyCellChangedGroup);
+    deps->Register(cell_.object(), DependentCode::kPropertyCellChangedGroup);
   }
 
  private:
@@ -802,11 +828,9 @@ class ProtectorDependency final : public CompilationDependency {
     Handle<PropertyCell> cell = cell_.object();
     return cell->value() == Smi::FromInt(Protectors::kProtectorValid);
   }
-
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(cell_.isolate(), code, cell_.object(),
-                                     DependentCode::kPropertyCellChangedGroup);
+    deps->Register(cell_.object(), DependentCode::kPropertyCellChangedGroup);
   }
 
  private:
@@ -839,12 +863,10 @@ class ElementsKindDependency final : public CompilationDependency {
             : site->GetElementsKind();
     return kind_ == kind;
   }
-
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
-    DependentCode::InstallDependency(
-        site_.isolate(), code, site_.object(),
-        DependentCode::kAllocationSiteTransitionChangedGroup);
+    deps->Register(site_.object(),
+                   DependentCode::kAllocationSiteTransitionChangedGroup);
   }
 
  private:
@@ -884,10 +906,7 @@ class OwnConstantElementDependency final : public CompilationDependency {
 
     return maybe_element.value() == *element_.object();
   }
-
-  void Install(Handle<Code> code) const override {
-    // This dependency has no effect after code finalization.
-  }
+  void Install(PendingDependencies* deps) const override {}
 
  private:
   size_t Hash() const override {
@@ -931,7 +950,7 @@ class InitialMapInstanceSizePredictionDependency final
     function_.object()->CompleteInobjectSlackTrackingIfActive();
   }
 
-  void Install(Handle<Code> code) const override {
+  void Install(PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid());
     DCHECK(
         !function_.object()->initial_map().IsInobjectSlackTrackingInProgress());
@@ -1120,21 +1139,25 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
     dep->PrepareInstall();
   }
 
-  DisallowCodeDependencyChange no_dependency_change;
-  for (auto dep : dependencies_) {
-    // Check each dependency's validity again right before installing it,
-    // because the first iteration above might have invalidated some
-    // dependencies. For example, PrototypePropertyDependency::PrepareInstall
-    // can call EnsureHasInitialMap, which can invalidate a StableMapDependency
-    // on the prototype object's map.
-    if (!dep->IsValid()) {
-      if (FLAG_trace_compilation_dependencies) {
-        TraceInvalidCompilationDependency(dep);
+  {
+    PendingDependencies pending_deps(zone_);
+    DisallowCodeDependencyChange no_dependency_change;
+    for (auto dep : dependencies_) {
+      // Check each dependency's validity again right before installing it,
+      // because the first iteration above might have invalidated some
+      // dependencies. For example, PrototypePropertyDependency::PrepareInstall
+      // can call EnsureHasInitialMap, which can invalidate a
+      // StableMapDependency on the prototype object's map.
+      if (!dep->IsValid()) {
+        if (FLAG_trace_compilation_dependencies) {
+          TraceInvalidCompilationDependency(dep);
+        }
+        dependencies_.clear();
+        return false;
       }
-      dependencies_.clear();
-      return false;
+      dep->Install(&pending_deps);
     }
-    dep->Install(code);
+    pending_deps.InstallAll(broker_->isolate(), code);
   }
 
   // It is even possible that a GC during the above installations invalidated
