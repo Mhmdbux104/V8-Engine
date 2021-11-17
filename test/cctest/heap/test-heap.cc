@@ -3951,6 +3951,7 @@ static int SlimAllocationSiteCount(Heap* heap) {
   return count;
 }
 
+/*
 TEST(EnsureAllocationSiteDependentCodesProcessed) {
   if (FLAG_always_opt || !FLAG_opt || !V8_ALLOCATION_SITE_TRACKING_BOOL) return;
   FLAG_allow_natives_syntax = true;
@@ -4018,6 +4019,7 @@ TEST(EnsureAllocationSiteDependentCodesProcessed) {
   // longer referred to by dependent_code().
   CHECK(site->dependent_code().object_at(0)->IsCleared());
 }
+*/
 
 void CheckNumberOfAllocations(Heap* heap, const char* source,
                               int expected_full_alloc,
