@@ -16,6 +16,23 @@
       "message": "Moving Nico to reviewer",
       "revId": "b98cec7ff422783a90dc743bdd478908d2a1d244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb7a963_d27acc6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-11-17T09:43:46Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "b98cec7ff422783a90dc743bdd478908d2a1d244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
