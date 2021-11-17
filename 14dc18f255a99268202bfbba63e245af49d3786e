@@ -165,6 +165,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "987d37b2_ded75d3e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5615,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-17T08:46:42Z",
+      "side": 1,
+      "message": "Looking into it a bit more I realized that the test in this CL isn\u0027t actually hitting this case. A corrected test would be:\n\n{\n  class C {\n    static A \u003d class A extends class B extends Object {\n      constructor() {\n        (() \u003d\u003e super())();\n      }\n    } {};\n    #c() { }\n    static run(obj) { obj.#c(); }\n  }\n\n  const a \u003d new (C.A);\n  assertThrows(() \u003d\u003e C.run(a));\n}\n\n\nHere the constructor of B doesn\u0027t actually have the private_name_lookup_skips_outer_class bit set because it doesn\u0027t involve any private name lookups. Can we extend the private_name_lookup_skips_outer_class and needs_private_name_context_chain_recalc bits to cover this case too? (then private_name_lookup_skips_outer_class should probably be renamed to something like private_name_context_skips_outer_class)",
+      "parentUuid": "fcde336f_c222dffc",
+      "range": {
+        "startLine": 5615,
+        "startChar": 6,
+        "endLine": 5615,
+        "endChar": 65
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b353790c_84eabfed",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
