@@ -1888,18 +1888,21 @@ bool IsSwitchOptimizable(SwitchStatement* stmt, SwitchInfo* info) {
     }
   }
 
+  int64_t min = static_cast<int64_t>(info->MinCase());
+  int64_t max = static_cast<int64_t>(info->MaxCase());
+  int64_t spread = max - min + 1;
+
   // GCC also jump-table optimizes switch statements with 6 cases or more.
-  if (!(static_cast<int>(info->covered_cases.size()) >=
-            FLAG_switch_table_min_cases &&
-        IsSpreadAcceptable(info->MaxCase() - info->MinCase(),
-                           cases->length()))) {
-    // Invariant- covered_cases has all cases and only cases that will go in the
-    // jump table.
-    info->covered_cases.clear();
-    return false;
-  } else {
+  if (static_cast<int>(info->covered_cases.size()) >=
+      FLAG_switch_table_min_cases &&
+      spread <= INT_MAX &&
+      IsSpreadAcceptable(static_cast<int>(spread), cases->length())) {
     return true;
   }
+  // Invariant- covered_cases has all cases and only cases that will go in the
+  // jump table.
+  info->covered_cases.clear();
+  return false;
 }
 
 }  // namespace
