@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33017c78_be74c811",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-17T13:51:45Z",
+      "side": 1,
+      "message": "This is my point, signed overflow is undefined behaviour. You could cast both values to int64_t before subtracting them, then you\u0027re guaranteed to have no overflow; then you can check against INT_MAX",
+      "parentUuid": "b2048325_d00fc2a0",
+      "range": {
+        "startLine": 1830,
+        "startChar": 9,
+        "endLine": 1830,
+        "endChar": 19
+      },
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38d6cb71_c4736f07",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
