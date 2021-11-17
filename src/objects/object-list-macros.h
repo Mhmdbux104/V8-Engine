@@ -158,6 +158,7 @@ class ZoneForwardList;
   V(JSRegExpStringIterator)                    \
   V(JSSet)                                     \
   V(JSSetIterator)                             \
+  V(JSShadowRealm)                             \
   V(JSSpecialObject)                           \
   V(JSStringIterator)                          \
   V(JSTemporalCalendar)                        \
@@ -175,6 +176,7 @@ class ZoneForwardList;
   V(JSWeakRef)                                 \
   V(JSWeakMap)                                 \
   V(JSWeakSet)                                 \
+  V(JSWrappedFunction)                         \
   V(LoadHandler)                               \
   V(Map)                                       \
   V(MapCache)                                  \
