@@ -33,6 +33,42 @@
       "message": "Perhaps update the comment here too as done in x64?",
       "revId": "efdb4debd739f89415bb743d2fe2c7c729e7b6bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a1e8d0_aeae23f1",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-17T23:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45471028_3d6db49b",
+      "revId": "efdb4debd739f89415bb743d2fe2c7c729e7b6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f7d17e_9d9845f9",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-17T23:19:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45471028_3d6db49b",
+      "revId": "efdb4debd739f89415bb743d2fe2c7c729e7b6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
