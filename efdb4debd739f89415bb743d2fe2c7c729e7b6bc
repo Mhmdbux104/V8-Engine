@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c1f51d_5fced6f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-11-17T20:00:29Z",
+      "side": 1,
+      "message": "Deleted draft by mistake, resending.",
+      "revId": "efdb4debd739f89415bb743d2fe2c7c729e7b6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45471028_3d6db49b",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-11-17T20:00:29Z",
+      "side": 1,
+      "message": "Perhaps update the comment here too as done in x64?",
+      "revId": "efdb4debd739f89415bb743d2fe2c7c729e7b6bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
