@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd75d8c7_5e3cee24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-17T13:45:57Z",
+      "side": 1,
+      "message": "PTAL - the dedupe logic is straightforward, for DependentCode changes look at code.h.\n\nThis CL contains / obsoletes crrev.com/c/3281921.",
+      "revId": "f91a3b2b8d4f3132fe09cb5c904838e3ca4cb1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0789ef_fc824bbc",
+        "filename": "src/objects/code.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-17T13:45:57Z",
+      "side": 1,
+      "message": "Currently we shrink (logically) only when marking code for deopts.",
+      "revId": "f91a3b2b8d4f3132fe09cb5c904838e3ca4cb1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de42bb2_957ada3d",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3954,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-17T13:45:57Z",
+      "side": 1,
+      "message": "TODO: Update this test before landing.",
+      "revId": "f91a3b2b8d4f3132fe09cb5c904838e3ca4cb1c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
