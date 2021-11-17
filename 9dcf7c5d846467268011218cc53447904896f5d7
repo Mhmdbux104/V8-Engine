@@ -16,6 +16,46 @@
       "message": "Hi all,\n\nI just fixed the bug https://bugs.chromium.org/p/v8/issues/detail?id\u003d12389 by stop v8 from jump-table optimizing switch statement when (maxCase - minCase) overflowing. Please have a look when you are free.\n\nAny feedbacks are welcome! Thank you!",
       "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0455ac_3b3ddb7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-17T12:03:18Z",
+      "side": 1,
+      "message": "Nice catch, thanks -- the comment isn\u0027t quite right though, so please fix that",
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d6cb71_c4736f07",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-17T12:03:18Z",
+      "side": 1,
+      "message": "this isn\u0027t the correct reason, the reason is because the size includes both the min and the max (if min\u003d5, max\u003d6, then size has to be 2 \u003d 6 - 5 + 1)",
+      "range": {
+        "startLine": 1894,
+        "startChar": 11,
+        "endLine": 1894,
+        "endChar": 51
+      },
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
