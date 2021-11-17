@@ -416,6 +416,7 @@ class CpuProfile {
   // Checks whether or not the given TickSample should be (sub)sampled, given
   // the sampling interval of the profiler that recorded it (in microseconds).
   V8_EXPORT_PRIVATE bool CheckSubsample(base::TimeDelta sampling_interval);
+  bool SubtractDelay(base::TimeDelta sampling_interval);
   // Add pc -> ... -> main() call path to the profile.
   void AddPath(base::TimeTicks timestamp, const ProfileStackTrace& path,
                int src_line, bool update_stats,
@@ -431,6 +432,8 @@ class CpuProfile {
   int64_t sampling_interval_us() const {
     return options_.sampling_interval_us();
   }
+
+  base::TimeDelta delay_start_us() const { return delay_start_us_; }
 
   base::TimeTicks start_time() const { return start_time_; }
   base::TimeTicks end_time() const { return end_time_; }
@@ -458,7 +461,7 @@ class CpuProfile {
   // Number of microseconds worth of profiler ticks that should elapse before
   // the next sample is recorded.
   base::TimeDelta next_sample_delta_;
-
+  base::TimeDelta delay_start_us_;
   static std::atomic<uint32_t> last_id_;
 };
 
@@ -547,6 +550,7 @@ class V8_EXPORT_PRIVATE CpuProfilesCollection {
   const char* GetName(Name name) { return resource_names_.GetName(name); }
   bool IsLastProfile(const char* title);
   void RemoveProfile(CpuProfile* profile);
+  bool NeedAutoSample(base::TimeDelta sampling_interval);
 
   // Finds a common sampling interval dividing each CpuProfile's interval,
   // rounded up to the nearest multiple of the CpuProfiler's sampling interval.
@@ -574,6 +578,8 @@ class V8_EXPORT_PRIVATE CpuProfilesCollection {
   // Accessed by VM thread and profile generator thread.
   std::vector<std::unique_ptr<CpuProfile>> current_profiles_;
   base::Semaphore current_profiles_semaphore_;
+  std::atomic<int> delayed_sample{0};
+  std::atomic<int> need_sample{0};
 };
 
 }  // namespace internal

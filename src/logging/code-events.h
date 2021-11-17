@@ -99,6 +99,7 @@ class CodeEventListener {
   virtual void CodeMoveEvent(AbstractCode from, AbstractCode to) = 0;
   virtual void SharedFunctionInfoMoveEvent(Address from, Address to) = 0;
   virtual void NativeContextMoveEvent(Address from, Address to) = 0;
+  virtual void ManualSampleEvent(base::Semaphore* semaphore_processed) = 0;
   virtual void CodeMovingGCEvent() = 0;
   virtual void CodeDisableOptEvent(Handle<AbstractCode> code,
                                    Handle<SharedFunctionInfo> shared) = 0;
@@ -223,6 +224,12 @@ class CodeEventDispatcher : public CodeEventListener {
       listener->NativeContextMoveEvent(from, to);
     });
   }
+  void ManualSampleEvent(base::Semaphore* semaphore_processed) override {
+    DispatchEventToListeners([=](CodeEventListener* listener) {
+      listener->ManualSampleEvent(semaphore_processed);
+    });
+  }
+
   void CodeMovingGCEvent() override {
     DispatchEventToListeners(
         [](CodeEventListener* listener) { listener->CodeMovingGCEvent(); });

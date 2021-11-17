@@ -139,13 +139,13 @@ class V8_EXPORT CpuProfileNode {
   bool GetLineTicks(LineTick* entries, unsigned int length) const;
 
   /** Returns bailout reason for the function
-    * if the optimization was disabled for it.
-    */
+   * if the optimization was disabled for it.
+   */
   const char* GetBailoutReason() const;
 
   /**
-    * Returns the count of samples where the function was currently executing.
-    */
+   * Returns the count of samples where the function was currently executing.
+   */
   unsigned GetHitCount() const;
 
   /** Returns id of the node. The id is unique within the tree */
@@ -171,7 +171,6 @@ class V8_EXPORT CpuProfileNode {
   static const int kNoLineNumberInfo = Message::kNoLineNumberInfo;
   static const int kNoColumnNumberInfo = Message::kNoColumnInfo;
 };
-
 
 /**
  * CpuProfile contains a CPU profile in a form of top-down call tree
@@ -294,15 +293,20 @@ class V8_EXPORT CpuProfilingOptions {
    *                             the profiler's sampling interval.
    * \param filter_context If specified, profiles will only contain frames
    *                       using this context. Other frames will be elided.
+   * \param delay_start_us Specifies the delay after which the profiler is
+   *                       active.
+   *
    */
   CpuProfilingOptions(
       CpuProfilingMode mode = kLeafNodeLineNumbers,
       unsigned max_samples = kNoSampleLimit, int sampling_interval_us = 0,
-      MaybeLocal<Context> filter_context = MaybeLocal<Context>());
+      MaybeLocal<Context> filter_context = MaybeLocal<Context>(),
+      int delay_start_us = 0);
 
   CpuProfilingMode mode() const { return mode_; }
   unsigned max_samples() const { return max_samples_; }
   int sampling_interval_us() const { return sampling_interval_us_; }
+  int delay_start_us() const { return delay_start_us_; }
 
  private:
   friend class internal::CpuProfile;
@@ -314,6 +318,7 @@ class V8_EXPORT CpuProfilingOptions {
   unsigned max_samples_;
   int sampling_interval_us_;
   CopyablePersistentTraits<Context>::CopyablePersistent filter_context_;
+  int delay_start_us_;
 };
 
 /**
@@ -358,6 +363,8 @@ class V8_EXPORT CpuProfiler {
    * no profiles being recorded.
    */
   void SetUsePreciseSampling(bool);
+
+  void StartEagerProfiler();
 
   /**
    * Starts collecting a CPU profile. Title may be an empty string. Several
@@ -445,7 +452,6 @@ class V8_EXPORT HeapGraphEdge {
   const HeapGraphNode* GetToNode() const;
 };
 
-
 /**
  * HeapGraphNode represents a node in a heap graph.
  */
@@ -495,16 +501,12 @@ class V8_EXPORT HeapGraphNode {
   const HeapGraphEdge* GetChild(int index) const;
 };
 
-
 /**
  * An interface for exporting data from V8, using "push" model.
  */
 class V8_EXPORT OutputStream {
  public:
-  enum WriteResult {
-    kContinue = 0,
-    kAbort = 1
-  };
+  enum WriteResult { kContinue = 0, kAbort = 1 };
   virtual ~OutputStream() = default;
   /** Notify about the end of stream. */
   virtual void EndOfStream() = 0;
@@ -587,17 +589,13 @@ class V8_EXPORT HeapSnapshot {
                  SerializationFormat format = kJSON) const;
 };
 
-
 /**
  * An interface for reporting progress and controlling long-running
  * activities.
  */
 class V8_EXPORT ActivityControl {
  public:
-  enum ControlOption {
-    kContinue = 0,
-    kAbort = 1
-  };
+  enum ControlOption { kContinue = 0, kAbort = 1 };
   virtual ~ActivityControl() = default;
   /**
    * Notify about current progress. The activity can be stopped by
@@ -1019,10 +1017,10 @@ class V8_EXPORT HeapProfiler {
  */
 struct HeapStatsUpdate {
   HeapStatsUpdate(uint32_t index, uint32_t count, uint32_t size)
-    : index(index), count(count), size(size) { }
+      : index(index), count(count), size(size) {}
   uint32_t index;  // Index of the time interval that was changed.
   uint32_t count;  // New value of count field for the interval with this index.
-  uint32_t size;  // New value of size field for the interval with this index.
+  uint32_t size;   // New value of size field for the interval with this index.
 };
 
 #define CODE_EVENTS_LIST(V) \
@@ -1117,6 +1115,5 @@ class V8_EXPORT CodeEventHandler {
 };
 
 }  // namespace v8
-
 
 #endif  // V8_V8_PROFILER_H_
