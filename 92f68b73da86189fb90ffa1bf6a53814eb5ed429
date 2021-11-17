@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71657660_9065c21b",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-17T15:15:03Z",
+      "side": 1,
+      "message": "Open that scope after SafepointScope",
+      "revId": "92f68b73da86189fb90ffa1bf6a53814eb5ed429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
