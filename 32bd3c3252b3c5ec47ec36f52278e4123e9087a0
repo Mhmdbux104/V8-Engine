@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f426234_57ca41cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-17T22:27:07Z",
+      "side": 1,
+      "message": "Cool, I like it, nice design!",
+      "revId": "32bd3c3252b3c5ec47ec36f52278e4123e9087a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "738f153c_b9a23c04",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-17T22:27:07Z",
+      "side": 1,
+      "message": "The hash functions don\u0027t include the kind. You could add it here.",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "32bd3c3252b3c5ec47ec36f52278e4123e9087a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8dd16b_bbf0959e",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-17T22:27:07Z",
+      "side": 1,
+      "message": "Optional, just writing this because I thought about it for a while:\nYou could do compaction here when the capacity is exceeded. A strategy with constant amortized complexity would be:\nIf the capacity is exceeded, first measure the fill-rate of the array. If it\u0027s less than a certain fraction (say 0.5), then just compact and insert. Otherwise, first grow and then compact.",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 72
+      },
+      "revId": "32bd3c3252b3c5ec47ec36f52278e4123e9087a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
