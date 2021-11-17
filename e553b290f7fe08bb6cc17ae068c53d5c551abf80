@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480d6f56_0ee631df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-11-17T05:27:05Z",
+      "side": 1,
+      "message": "Replaced logic that was derefencing a Local handle in the profiler handler that isn\u0027t safe by direct address comparison with update of the address on Native Context Move event. This logic is similar to the way the ContextFilter is updated in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/profiler/profile-generator.cc;drc\u003d429093c183d9f48446bc5d2dae196fa6d907c9e1;l\u003d566 ",
+      "revId": "e553b290f7fe08bb6cc17ae068c53d5c551abf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
