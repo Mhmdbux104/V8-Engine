@@ -253,9 +253,9 @@ void Snapshot::ClearReconstructableDataForSerialization(
     HandleScope scope(isolate);
     std::vector<i::Handle<i::SharedFunctionInfo>> sfis_to_clear;
     {
+      i::HeapObjectIterator it(isolate->heap());
       // Heap allocation is disallowed within this scope.
       DisallowGarbageCollection disallow_gc;
-      i::HeapObjectIterator it(isolate->heap());
       for (i::HeapObject o = it.Next(); !o.is_null(); o = it.Next()) {
         if (o.IsSharedFunctionInfo(cage_base)) {
           i::SharedFunctionInfo shared = i::SharedFunctionInfo::cast(o);
@@ -391,7 +391,12 @@ v8::StartupData Snapshot::Create(
   // table iteration, as that iteration relies on there not being any concurrent
   // threads mutating the string table. But, there's currently no harm in
   // holding it for the entire snapshot serialization.
-  SafepointScope safepoint(isolate->heap());
+  base::Optional<SafepointScope> safepoint_scope;
+
+  {
+    AllowGarbageCollection allow_shared_gc;
+    safepoint_scope.emplace(isolate->heap());
+  }
 
   ReadOnlySerializer read_only_serializer(isolate, flags);
   read_only_serializer.SerializeReadOnlyRoots();
