@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fc01e7_cb9310e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T12:54:21Z",
+      "side": 1,
+      "message": "I introduced `GetMarkerRefForTesting()` to be able to fix `CompactorTest` which isn\u0027t a `TestWithHeap`.",
+      "revId": "4f1ed45e188ef8cdd991375d9a2ead6fd805815b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
