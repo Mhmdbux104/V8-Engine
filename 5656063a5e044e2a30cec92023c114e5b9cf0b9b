@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b079e8f_f4ea94dd",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-17T11:15:59Z",
+      "side": 1,
+      "message": "not going to split or rename this one since it is a special case where the same builder and has to compile and run the tests.",
+      "range": {
+        "startLine": 169,
+        "startChar": 15,
+        "endLine": 169,
+        "endChar": 43
+      },
+      "revId": "5656063a5e044e2a30cec92023c114e5b9cf0b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
