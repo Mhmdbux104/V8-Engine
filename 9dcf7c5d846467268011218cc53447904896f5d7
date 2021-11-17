@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27f869e9_42d2b839",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-17T12:57:23Z",
+      "side": 1,
+      "message": "I assume this is guarding against max \u003d\u003d max_int, min \u003d\u003d 0, and max - min + 1 overflowing? Signed overflow is actually UB, so this can\u0027t happen; we should rather first cast to undefined and then do the calculation",
+      "range": {
+        "startLine": 1830,
+        "startChar": 9,
+        "endLine": 1830,
+        "endChar": 19
+      },
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38d6cb71_c4736f07",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
