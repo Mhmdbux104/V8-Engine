@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80193ab3_b6388cf5",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-11-17T14:55:29Z",
+      "side": 1,
+      "message": "How about my latest change?\n\nI\u0027d like to not pass {min} and {max} but still {spread} into {IsSpreadAcceptable} due to its name implies it requires an argument {spread}. :)",
+      "parentUuid": "ae5b1a0e_0a14e9f2",
+      "range": {
+        "startLine": 1830,
+        "startChar": 9,
+        "endLine": 1830,
+        "endChar": 19
+      },
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d6cb71_c4736f07",
