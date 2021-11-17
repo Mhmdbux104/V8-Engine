@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "327b9241_79a1903e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4949,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T15:27:31Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "b3eee30f_c812092a",
+      "revId": "05813641db40cd7aa7dcaffe2f169933b4d87ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9e462db_754ab945",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-17T15:15:03Z",
       "side": 0,
       "message": "CombinedHeapObjectIterator creates that scope",
+      "revId": "05813641db40cd7aa7dcaffe2f169933b4d87ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a94a9a3_3c33e05f",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1979,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T15:27:31Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "b9e462db_754ab945",
       "revId": "05813641db40cd7aa7dcaffe2f169933b4d87ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

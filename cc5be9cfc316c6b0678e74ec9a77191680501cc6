@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "cc5be9cfc316c6b0678e74ec9a77191680501cc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21ffd141_6d020047",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T15:27:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cc5be9cfc316c6b0678e74ec9a77191680501cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f4bcb0_2b5bcc41",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T15:27:31Z",
+      "side": 1,
+      "message": "Any reason you didn\u0027t use base::Optional\u003cHeapObjectIterator\u003e to scope the AllowGC around the constructor call?",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 24
+      },
+      "revId": "cc5be9cfc316c6b0678e74ec9a77191680501cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8870615_d6908263",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T15:27:31Z",
+      "side": 1,
+      "message": "Can you add a comment why that is safe? E.g., that GC is mostly done here.",
+      "range": {
+        "startLine": 2231,
+        "startChar": 4,
+        "endLine": 2231,
+        "endChar": 26
+      },
+      "revId": "cc5be9cfc316c6b0678e74ec9a77191680501cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

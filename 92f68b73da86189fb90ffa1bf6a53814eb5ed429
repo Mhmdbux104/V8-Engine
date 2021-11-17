@@ -16,6 +16,24 @@
       "message": "Open that scope after SafepointScope",
       "revId": "92f68b73da86189fb90ffa1bf6a53814eb5ed429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d3216c3_c9fc1196",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-17T15:27:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71657660_9065c21b",
+      "revId": "92f68b73da86189fb90ffa1bf6a53814eb5ed429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
