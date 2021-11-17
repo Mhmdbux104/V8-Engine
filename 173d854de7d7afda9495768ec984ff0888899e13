@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b58be74_3ce5a0ef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-17T15:33:27Z",
+      "side": 1,
+      "message": "Actually, seems that this DCHECK is failing in the case where there are no Smi cases at all. You may need a spread \u003e 0 check after all",
+      "range": {
+        "startLine": 1899,
+        "startChar": 2,
+        "endLine": 1899,
+        "endChar": 23
+      },
+      "revId": "173d854de7d7afda9495768ec984ff0888899e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
