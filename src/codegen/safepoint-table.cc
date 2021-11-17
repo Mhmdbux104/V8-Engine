@@ -94,19 +94,35 @@ int SafepointTableBuilder::GetCodeOffset() const {
 int SafepointTableBuilder::UpdateDeoptimizationInfo(int pc, int trampoline,
                                                     int start,
                                                     int deopt_index) {
+  DCHECK_NE(SafepointEntry::kNoTrampolinePC, trampoline);
+  DCHECK_NE(SafepointEntry::kNoDeoptIndex, deopt_index);
   int index = start;
-  for (auto it = deoptimization_info_.Find(start);
-       it != deoptimization_info_.end(); it++, index++) {
-    if (it->pc == pc) {
-      it->trampoline = trampoline;
-      it->deopt_index = deopt_index;
-      return index;
-    }
-  }
-  UNREACHABLE();
+  auto it = deoptimization_info_.Find(start);
+  DCHECK(std::any_of(it, deoptimization_info_.end(),
+                     [pc](auto& info) { return info.pc == pc; }));
+  while (it->pc != pc) ++it, ++index;
+  it->trampoline = trampoline;
+  it->deopt_index = deopt_index;
+  return index;
 }
 
 void SafepointTableBuilder::Emit(Assembler* assembler, int bits_per_entry) {
+#ifdef DEBUG
+  int last_pc = -1;
+  int last_trampoline = -1;
+  for (const DeoptimizationInfo& info : deoptimization_info_) {
+    // Entries are ordered by PC.
+    DCHECK_LT(last_pc, info.pc);
+    last_pc = info.pc;
+    // Trampoline PCs are increasing, and larger than regular PCs.
+    if (info.trampoline != SafepointEntry::kNoTrampolinePC) {
+      DCHECK_LT(last_trampoline, info.trampoline);
+      DCHECK_LT(deoptimization_info_.back().pc, info.trampoline);
+      last_trampoline = info.trampoline;
+    }
+  }
+#endif  // DEBUG
+
   RemoveDuplicates();
   TrimEntries(&bits_per_entry);
 
