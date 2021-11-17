@@ -5,9 +5,11 @@
 #include "src/profiler/profile-generator.h"
 
 #include <algorithm>
+#include <atomic>
 
 #include "include/v8-profiler.h"
 #include "src/base/lazy-instance.h"
+#include "src/base/platform/time.h"
 #include "src/codegen/source-position.h"
 #include "src/objects/shared-function-info-inl.h"
 #include "src/profiler/cpu-profiler.h"
@@ -605,6 +607,7 @@ CpuProfile::CpuProfile(CpuProfiler* profiler, const char* title,
 bool CpuProfile::CheckSubsample(base::TimeDelta source_sampling_interval) {
   DCHECK_GE(source_sampling_interval, base::TimeDelta());
 
+  if (delay_start_us() > base::TimeDelta()) return false;
   // If the sampling source's sampling interval is 0, record as many samples
   // are possible irrespective of the profile's sampling interval. Manually
   // taken samples (via CollectSample) fall into this case as well.
@@ -615,6 +618,14 @@ bool CpuProfile::CheckSubsample(base::TimeDelta source_sampling_interval) {
     next_sample_delta_ =
         base::TimeDelta::FromMicroseconds(options_.sampling_interval_us());
     return true;
+  }
+  return false;
+}
+
+bool CpuProfile::SubtractDelay(base::TimeDelta sampling_interval) {
+  if (delay_start_us_ > base::TimeDelta()) {
+    delay_start_us_ -= sampling_interval;
+    return delay_start_us_ <= base::TimeDelta();
   }
   return false;
 }
@@ -910,6 +921,12 @@ CpuProfilingStatus CpuProfilesCollection::StartProfiling(
     }
   }
 
+  if (options.delay_start_us() == 0) {
+    need_sample.fetch_add(1, std::memory_order_relaxed);
+  } else {
+    delayed_sample.fetch_add(1, std::memory_order_relaxed);
+  }
+
   current_profiles_.emplace_back(
       new CpuProfile(profiler_, title, options, std::move(delegate)));
   current_profiles_semaphore_.Signal();
@@ -932,6 +949,11 @@ CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
     finished_profiles_.push_back(std::move(*it));
     // Convert reverse iterator to matching forward iterator.
     current_profiles_.erase(--(it.base()));
+    if (profile->delay_start_us() <= base::TimeDelta()) {
+      need_sample.fetch_sub(1, std::memory_order_relaxed);
+    } else {
+      delayed_sample.fetch_sub(1, std::memory_order_relaxed);
+    }
   }
 
   current_profiles_semaphore_.Signal();
@@ -945,6 +967,22 @@ bool CpuProfilesCollection::IsLastProfile(const char* title) {
   return title[0] == '\0' || strcmp(current_profiles_[0]->title(), title) == 0;
 }
 
+bool CpuProfilesCollection::NeedAutoSample(base::TimeDelta sampling_interval) {
+  if (delayed_sample.load(std::memory_order_relaxed) > 0) {
+    current_profiles_semaphore_.Wait();
+    for (const std::unique_ptr<CpuProfile>& profile : current_profiles_) {
+      if (profile->SubtractDelay(sampling_interval)) {
+        delayed_sample.fetch_sub(1, std::memory_order_relaxed);
+        need_sample.fetch_add(1, std::memory_order_relaxed);
+      }
+    }
+    current_profiles_semaphore_.Signal();
+  }
+  if (need_sample.load(std::memory_order_relaxed) > 0) {
+    return true;
+  }
+  return false;
+}
 
 void CpuProfilesCollection::RemoveProfile(CpuProfile* profile) {
   // Called from VM thread for a completed profile.
