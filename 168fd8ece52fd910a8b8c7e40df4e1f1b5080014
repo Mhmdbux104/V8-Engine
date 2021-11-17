@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27349ec5_bc9d35d5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-17T06:13:26Z",
+      "side": 1,
+      "message": "Mildly unsafe, it could just be more future-proof by switching the black- to whitelist approach. But you\u0027re right it\u0027s preserving current logic so for this CL let\u0027s stick with it.",
+      "parentUuid": "245acc1d_8208d19c",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff452925_aadd1324",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I actually prefer this way, because I don\u0027t think we can rely on undefined HeapConstant nodes always being canonical. Perhaps I should change the other one to be a matcher too?",
       "parentUuid": "eab35e49_34d25492",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88979826_ed3cad88",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-17T06:13:26Z",
+      "side": 1,
+      "message": "Hm my thought was that it\u0027s very unlikely somebody passes an explicit `undefined` as the `locales` param; and in the case argc\u003d\u003d1, undefined should be canonical. Optional comment, resolve as you like. If you prefer I\u0027m also okay with the matcher.",
+      "parentUuid": "2b3aae15_c47de9c5",
       "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
