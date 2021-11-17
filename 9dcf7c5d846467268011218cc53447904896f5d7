@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5891847_b5e2719a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-11-17T14:19:20Z",
+      "side": 1,
+      "message": "Oh, I see. Do you mean we could check if (int64_t)max - (int64_t)min + 1 \u003e INT_MAX?",
+      "parentUuid": "33017c78_be74c811",
+      "range": {
+        "startLine": 1830,
+        "startChar": 9,
+        "endLine": 1830,
+        "endChar": 19
+      },
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d6cb71_c4736f07",
