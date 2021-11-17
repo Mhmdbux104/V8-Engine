@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2048325_d00fc2a0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1830,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-11-17T13:45:33Z",
+      "side": 1,
+      "message": "Uh, I\u0027m not sure I fully understand your words. Do you mean undefined behavior when you say UB? And I\u0027m not sure about what should we cast to, would you please give me more hints?\n\nI wrote this code to guard against not only max \u003d\u003d max_int, min \u003d\u003d 0, but also some cases like max \u003d 0x50000000 and min \u003d -0x50000000.\n\nBesides, function {BytecodeArrayBuilder::AllocateJumpTable} has a {DCHECK_GT} macro inside, which requires size argument greater than 0, so the function {IsSwitchOptimizable} should not return true when max - min + 1 overflowing.",
+      "parentUuid": "27f869e9_42d2b839",
+      "range": {
+        "startLine": 1830,
+        "startChar": 9,
+        "endLine": 1830,
+        "endChar": 19
+      },
+      "revId": "9dcf7c5d846467268011218cc53447904896f5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d6cb71_c4736f07",
