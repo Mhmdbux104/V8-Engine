@@ -33,6 +33,29 @@
       "message": "LGTM",
       "revId": "2cf12091e27a9f1b6ab4b00fe78054de78a129d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ab47ec9_9f6dea58",
+        "filename": "test/mjsunit/wasm/loop-unrolling.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-17T13:54:50Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 198,
+        "startChar": 51,
+        "endLine": 198,
+        "endChar": 54
+      },
+      "revId": "2cf12091e27a9f1b6ab4b00fe78054de78a129d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
