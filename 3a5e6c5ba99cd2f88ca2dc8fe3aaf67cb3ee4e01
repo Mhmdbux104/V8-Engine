@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a347bbea_b41c63a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-17T09:05:35Z",
+      "side": 1,
+      "message": "Thanks a lot for the review, @jgruber!\n\n@jkummerow: Could you do a 1-line api.cc OWNER review? Just moved this line into isolate.cc to to make the ResetDefaultIsolate() function safer to use. (It was and will be only called from there, but I think it\u0027s nicer to keep things together.)",
+      "revId": "3a5e6c5ba99cd2f88ca2dc8fe3aaf67cb3ee4e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f68dc28_f38f199d",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-11-17T06:13:26Z",
       "side": 1,
       "message": "nit: add this to the includes below unless needed up here.",
+      "revId": "3a5e6c5ba99cd2f88ca2dc8fe3aaf67cb3ee4e01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223a39dc_9af45e50",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-17T09:05:35Z",
+      "side": 1,
+      "message": "Oops, yeah, I think the IDE added that automatically there... :)",
+      "parentUuid": "7f68dc28_f38f199d",
       "revId": "3a5e6c5ba99cd2f88ca2dc8fe3aaf67cb3ee4e01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fc30847_c3d5d28f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 6664,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-17T09:05:35Z",
+      "side": 1,
+      "message": "Sure, it will mostly work here, but I prefer a pattern that\u0027s safer to copy elsewhere.",
+      "parentUuid": "88979826_ed3cad88",
+      "revId": "168fd8ece52fd910a8b8c7e40df4e1f1b5080014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8fafae3_ed719980",
