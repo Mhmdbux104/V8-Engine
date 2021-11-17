@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "760a2e4a_2622be7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-17T07:58:31Z",
+      "side": 1,
+      "message": "I addressed the comments in https://chromium-review.googlesource.com/c/v8/v8/+/3285405",
+      "revId": "0e6eb3e219d84f023bf6e6c4c6135904bda4abed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67d23206_f5eafdef",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ee8bca_c6081712",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-17T07:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d23206_f5eafdef",
+      "revId": "0e6eb3e219d84f023bf6e6c4c6135904bda4abed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27857895_1387f669",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-11-16T09:48:58Z",
       "side": 1,
       "message": "This is a quadratic-time algorithm (erasing single elements from a vector). We usually do not have many callbacks, but I think using std::remove_if would be nicer anyway (while being linear in the size of the callbacks vector):\n\nauto new_end \u003d std::remove_if(callbacks_.begin(), callbacks_.end(), ...);\ncallbacks_.erase(new_end, callbacks_.end());",
+      "revId": "0e6eb3e219d84f023bf6e6c4c6135904bda4abed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1151ad3b_eb7e85cc",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3577,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-17T07:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27857895_1387f669",
       "revId": "0e6eb3e219d84f023bf6e6c4c6135904bda4abed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
