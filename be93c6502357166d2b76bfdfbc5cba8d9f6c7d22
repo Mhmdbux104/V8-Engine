@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180c4052_f53914d8",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-17T09:59:47Z",
+      "side": 1,
+      "message": "For another follow up maybe I\u0027d be best if we could get rid of the knowledge of ports and memory here. Otherwise adding another console lets us run into the same trap...",
+      "range": {
+        "startLine": 54,
+        "startChar": 32,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "be93c6502357166d2b76bfdfbc5cba8d9f6c7d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
