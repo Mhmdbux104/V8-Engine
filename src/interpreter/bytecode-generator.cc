@@ -1827,7 +1827,7 @@ inline int ReduceToSmiSwitchCaseValue(Expression* expr) {
 
 // Is the range of Smi's small enough relative to number of cases?
 inline bool IsSpreadAcceptable(int spread, int ncases) {
-  return spread < FLAG_switch_table_spread_threshold * ncases;
+  return spread > 0 && spread < FLAG_switch_table_spread_threshold * ncases;
 }
 
 struct SwitchInfo {
@@ -1891,7 +1891,8 @@ bool IsSwitchOptimizable(SwitchStatement* stmt, SwitchInfo* info) {
   // GCC also jump-table optimizes switch statements with 6 cases or more.
   if (!(static_cast<int>(info->covered_cases.size()) >=
             FLAG_switch_table_min_cases &&
-        IsSpreadAcceptable(info->MaxCase() - info->MinCase(),
+        // To be consistent with BytecodeArrayBuilder::AllocateJumpTable
+        IsSpreadAcceptable(info->MaxCase() - info->MinCase() + 1,
                            cases->length()))) {
     // Invariant- covered_cases has all cases and only cases that will go in the
     // jump table.
