@@ -1193,17 +1193,17 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
 
   if (new_constness != old_constness) {
     field_owner->dependent_code().DeoptimizeDependentCodeGroup(
-        DependentCode::kFieldConstGroup);
+        isolate, DependentCode::kFieldConstGroup);
   }
 
   if (!new_field_type->Equals(*old_field_type)) {
     field_owner->dependent_code().DeoptimizeDependentCodeGroup(
-        DependentCode::kFieldTypeGroup);
+        isolate, DependentCode::kFieldTypeGroup);
   }
 
   if (!new_representation.Equals(old_representation)) {
     field_owner->dependent_code().DeoptimizeDependentCodeGroup(
-        DependentCode::kFieldRepresentationGroup);
+        isolate, DependentCode::kFieldRepresentationGroup);
   }
 
   if (FLAG_trace_generalization) {
