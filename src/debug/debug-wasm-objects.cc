@@ -317,8 +317,10 @@ struct FunctionsProxy : NamedDebugProxy<FunctionsProxy, kFunctionsProxy> {
   static Handle<Object> Get(Isolate* isolate,
                             Handle<WasmInstanceObject> instance,
                             uint32_t index) {
-    return WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate,
-                                                               instance, index);
+    return handle(WasmInstanceObject::GetOrCreateWasmInternalFunction(
+                      isolate, instance, index)
+                      ->external(),
+                  isolate);
   }
 
   static Handle<String> GetName(Isolate* isolate,
