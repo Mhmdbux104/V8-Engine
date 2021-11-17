@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b48cc584_05912cfd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5615,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-17T09:05:20Z",
+      "side": 1,
+      "message": "Side note: the test wasn\u0027t hitting this path because it references the class variable in the static initializer, then the context of class B is no longer optimized away, so we must avoid referencing B and test the existence of the brand indirectly through a child class, in this A. In addition, the outer class of the scope with super() in the optimized scope chain, in this case C, must also require a brand, otherwise the `if (outer-\u003ebrand() !\u003d nullptr)` condition below would also prevent this bug. In the updated test case above, the optimized scope chain looks like this:\n\nclass C { // (0x10b815238) (-1, -1)\n  // strict mode scope\n  // 2 heap slots\n  // local vars:\n  CONST .brand;  // (0x10b815398) context[3], never assigned\n  // brand var:\n  CONST .brand;  // (0x10b815398) context[3], never assigned\n\n  function B () { // (0x10b8154e0) (1756, 1795)\n    // strict mode scope\n    // will be compiled\n    // 5 heap slots\n    // local vars:\n    CONST .new.target;  // (0x10b8156d0) context[3], forced context allocation, never assigned\n    CONST .this_function;  // (0x10b815700) context[4], forced context allocation, never assigned\n\n    arrow () { // (0x10b815740) (1770, 1783)\n      // strict mode scope\n      // will be compiled\n    }\n  }\n}",
+      "parentUuid": "987d37b2_ded75d3e",
+      "range": {
+        "startLine": 5615,
+        "startChar": 6,
+        "endLine": 5615,
+        "endChar": 65
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b353790c_84eabfed",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
