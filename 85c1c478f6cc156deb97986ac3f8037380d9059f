@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae8f4e1_ffe2a7f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-18T08:53:08Z",
+      "side": 1,
+      "message": "Hi folks, I think I finally got the fix for MSAN (huge thanks to Jakob for the help!). Could you take another look?\n\nThe issue was not really a data race, simply that I was storing the function registry within the Simulator, which is stored in the PerIsolateThreadData (which should be called PerThreadIsolateData IMO), so background threads have different Simulator instances. So I\u0027ve moved the registry to the Isolate, it already ensures safe-thread access via a mutex anyway. The interesting changes are in\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3270541/6..11\n\nAlso, other improvements are a fix for the Bazel config and the definition of the relevant macro in v8config.h, as Camillo suggested:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3270541/5..6",
+      "revId": "85c1c478f6cc156deb97986ac3f8037380d9059f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

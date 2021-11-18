@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ec0c2d_e5978242",
+        "filename": "include/v8config.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-18T08:53:08Z",
+      "side": 1,
+      "message": "@Camillo FYI: USE_SIMULATOR is not defined yet at this point.",
+      "range": {
+        "startLine": 595,
+        "startChar": 4,
+        "endLine": 595,
+        "endChar": 49
+      },
+      "revId": "8c4a1006a540049901517f3329da6a9188ae4c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
