@@ -22,6 +22,30 @@
       },
       "revId": "173d854de7d7afda9495768ec984ff0888899e13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d9666d_6558f4eb",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-11-18T05:58:48Z",
+      "side": 1,
+      "message": "I found why DCHECK_GT get failed.\n\n{covered_cases.size()} is 0 when we visit an empty switch case statement, which makes {MaxCase()} returns INT_MIN and {MinCase()} returns INT_MAX. In this case, {max - min \u003c\u003d 0}, apparently, even if {spread} is 64-bit width.\n\nThere are a lot of internal javascript code before v8 running our own code. Once there is an empty switch case statement, we get DCHECK_GT failed.\n\nSo we need to put our changes inside the if statement\n\n  if (static_cast\u003cint\u003e(info-\u003ecovered_cases.size()) \u003e\u003d\n      FLAG_switch_table_min_cases) {\n      /// ...\n  }\n\nto ensure that we always have info-\u003eMinCase() \u003c\u003d info-\u003eMaxCase().\n\nI\u0027m doing {x64.debug.checkall} now. I\u0027ll post my code as soon as passing test cases.",
+      "parentUuid": "9b58be74_3ce5a0ef",
+      "range": {
+        "startLine": 1899,
+        "startChar": 2,
+        "endLine": 1899,
+        "endChar": 23
+      },
+      "revId": "173d854de7d7afda9495768ec984ff0888899e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
