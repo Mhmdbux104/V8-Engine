@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173be3b1_2430b684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-18T16:52:52Z",
+      "side": 1,
+      "message": "sending this optimistically for review, ptal\n1) I was having some problems with field padding, pls ignore those errors if any, I\u0027ll fix later\n2) this assumes https://github.com/tc39/proposal-resizablearraybuffer/issues/79 is a legit spec bug",
+      "revId": "8175b995a8bce2d0fb94355ab5835791e62ab7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
