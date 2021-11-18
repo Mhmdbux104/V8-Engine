@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361b5b0f_80d20f2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-18T08:33:25Z",
+      "side": 1,
+      "message": "Hi Jaro,\n\nI\u0027m explicitly using the \u0027other\u0027 reason for triggered pauses and breakpoints. More cases to come, this doesn\u0027t cover all yet. PTAL!",
+      "revId": "48d9a95c039daf018fe7b2fd42bb9f81d90893e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
