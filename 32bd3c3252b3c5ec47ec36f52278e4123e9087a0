@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8d3f80_921fc8fc",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T09:42:46Z",
+      "side": 1,
+      "message": "Done, also added it to CompilationDependencyEqual and removed the explicit checks inside the CD::Equals impls.",
+      "parentUuid": "738f153c_b9a23c04",
+      "range": {
+        "startLine": 98,
+        "startChar": 9,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "32bd3c3252b3c5ec47ec36f52278e4123e9087a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d8dd16b_bbf0959e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-17T22:27:07Z",
       "side": 1,
       "message": "Optional, just writing this because I thought about it for a while:\nYou could do compaction here when the capacity is exceeded. A strategy with constant amortized complexity would be:\nIf the capacity is exceeded, first measure the fill-rate of the array. If it\u0027s less than a certain fraction (say 0.5), then just compact and insert. Otherwise, first grow and then compact.",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 72
+      },
+      "revId": "32bd3c3252b3c5ec47ec36f52278e4123e9087a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1c72d0_7cc6c53b",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T09:42:46Z",
+      "side": 1,
+      "message": "Ack that sounds reasonable. I\u0027m not sure if either compaction spot (1. growth 2. on deopt) is sufficient; I\u0027d expect both to be quite unlikely on any given object. If DependendCode size is ever an issue, I think GC support may be the best bet. I\u0027ll keep this for potential followup work.",
+      "parentUuid": "1d8dd16b_bbf0959e",
       "range": {
         "startLine": 807,
         "startChar": 0,

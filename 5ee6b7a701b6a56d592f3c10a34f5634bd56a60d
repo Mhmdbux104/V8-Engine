@@ -22,6 +22,30 @@
       },
       "revId": "5ee6b7a701b6a56d592f3c10a34f5634bd56a60d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eb8afb1_76551ed7",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T09:42:46Z",
+      "side": 0,
+      "message": "Because imo this and all the other similar comments are just repeating what the code says and thus a bit silly. In the latest PS I restructured the other spots too.",
+      "parentUuid": "e12dfe22_cef31c22",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 319,
+        "endChar": 33
+      },
+      "revId": "5ee6b7a701b6a56d592f3c10a34f5634bd56a60d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
