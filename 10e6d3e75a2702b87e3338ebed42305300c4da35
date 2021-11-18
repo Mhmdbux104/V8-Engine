@@ -16,6 +16,24 @@
       "message": "I think we should compact as well, I\u0027ve personally fixed a few memory leaks when we didn\u0027t compact WeakArrayLists.",
       "revId": "10e6d3e75a2702b87e3338ebed42305300c4da35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152df173_229c004b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T12:48:46Z",
+      "side": 1,
+      "message": "Yes sounds reasonable, but with reasoning in the previous comment I\u0027d like to keep it for potential followup task. Note prior to this CL we also never physically shrunk the weak fixed arrays (and logical compaction only on growth).",
+      "parentUuid": "74dd8f9d_4ca64db7",
+      "revId": "10e6d3e75a2702b87e3338ebed42305300c4da35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
