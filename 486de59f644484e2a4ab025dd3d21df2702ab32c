@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f69cb1f7_5228cbe4",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-18T13:09:20Z",
+      "side": 1,
+      "message": "Good point! A SafepointScope might perform a 1) local or 2) shared GC. We can disable 1) with an IgnoreLocalGCRequests scope in the safepointing CL (reland is here https://chromium-review.googlesource.com/c/v8/v8/+/3283067 - I haven\u0027t added that scope yet). Avoiding the shared GC with SafepointScope isn\u0027t possible. The shared GC should be safe in the serializer though (AFAICS we are in the serializer here), we only have the safepoint such that background threads can\u0027t modify the heap anymore but the heap should be in a valid state.",
+      "parentUuid": "96755701_ba67b291",
+      "revId": "486de59f644484e2a4ab025dd3d21df2702ab32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d386e66_041513be",
         "filename": "src/snapshot/startup-deserializer.cc",
         "patchSetId": 10
