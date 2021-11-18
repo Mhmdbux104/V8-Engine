@@ -3519,7 +3519,7 @@ bool MarkCompactCollectorBase::ShouldMovePage(
     Page* p, intptr_t live_bytes, AlwaysPromoteYoung always_promote_young) {
   const bool reduce_memory = heap()->ShouldReduceMemory();
   const Address age_mark = heap()->new_space()->age_mark();
-  return !reduce_memory && !p->NeverEvacuate() &&
+  return !reduce_memory && !p->NeverEvacuate() && !p->InReservedRange() &&
          (live_bytes > Evacuator::NewSpacePageEvacuationThreshold()) &&
          (always_promote_young == AlwaysPromoteYoung::kYes ||
           !p->Contains(age_mark)) &&

@@ -8,6 +8,7 @@
 #include <atomic>
 #include <map>
 #include <memory>
+#include <vector>
 
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
@@ -22,6 +23,7 @@ namespace internal {
 
 class Heap;
 class MemoryChunk;
+class HugePageRange;
 
 enum SemiSpaceId { kFromSpace = 0, kToSpace = 1 };
 
@@ -49,7 +51,8 @@ class SemiSpace : public Space {
         minimum_capacity_(0),
         age_mark_(kNullAddress),
         id_(semispace),
-        current_page_(nullptr) {}
+        current_page_(nullptr),
+        in_huge_page_range_(false) {}
 
   inline bool Contains(HeapObject o) const;
   inline bool Contains(Object o) const;
@@ -127,6 +130,12 @@ class SemiSpace : public Space {
 
   SemiSpaceId id() { return id_; }
 
+  // Is in huge page range.
+  bool in_huge_page_range() { return in_huge_page_range_; }
+  void set_in_huge_page_range(bool in_huge_page_range) {
+    in_huge_page_range_ = in_huge_page_range;
+  }
+
   // Approximate amount of physical memory committed for this space.
   size_t CommittedPhysicalMemory() override;
 
@@ -154,6 +163,13 @@ class SemiSpace : public Space {
 
   std::unique_ptr<ObjectIterator> GetObjectIterator(Heap* heap) override;
 
+  std::vector<HugePageRange*> huge_ranges_;
+
+  HugePageRange* CreateHugeRange();
+
+  Page* AllocatePageInHugePageRange(HugePageRange* range);
+
+  void RemoveHugePageRangeFromMemoryChunkList(HugePageRange* range);
 #ifdef DEBUG
   V8_EXPORT_PRIVATE void Print() override;
   // Validate a range of of addresses in a SemiSpace.
@@ -172,8 +188,11 @@ class SemiSpace : public Space {
  private:
   void RewindPages(int num_pages);
 
+  void RewindHugeRanges(int num_huge_ranges);
   // Copies the flags into the masked positions on all pages in the space.
   void FixPagesFlags(Page::MainThreadFlags flags, Page::MainThreadFlags mask);
+
+  Page* InitPageInHugeRange(Address base);
 
   // The currently committed space capacity.
   size_t current_capacity_;
@@ -194,6 +213,8 @@ class SemiSpace : public Space {
   SemiSpaceId id_;
 
   Page* current_page_;
+
+  bool in_huge_page_range_;
 
   friend class NewSpace;
   friend class SemiSpaceObjectIterator;
