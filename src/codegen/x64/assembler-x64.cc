@@ -2106,6 +2106,18 @@ void Assembler::pushfq() {
   emit(0x9C);
 }
 
+void Assembler::incsspq(Register src) {
+#if defined(V8_OS_WIN_X64)
+  EnsureSpace ensure_space(this);
+  emit(0xF3);
+  // emit REX.W
+  emit_rex_64(src);
+  emit(0x0F);
+  emit(0xAE);
+  emit(0xE8 | src.low_bits());
+#endif  // V8_OS_WIN_X64
+}
+
 void Assembler::ret(int imm16) {
   EnsureSpace ensure_space(this);
   DCHECK(is_uint16(imm16));
