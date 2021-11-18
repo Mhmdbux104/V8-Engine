@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "7e9a1f33d7e6df6a3194a695005b2aa6d7131e8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11624332_4f5091f8",
+        "filename": "test/benchmarks/cpp/cppgc/binary-trees_perf.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-18T09:31:53Z",
+      "side": 1,
+      "message": "This Persistent seem contrived to me and that it was only added for improving benchmark results, which feels wrong to me.\nI spent a long time staring at this code and trying to figure out what exactly felt off to me about it. I finally concluded that I would expect the benchmark to emulate \"real usage\" in the sense that it can serve as an example of how to use Oilpan. In real usage we would not have a Persistent on stack.\nI think this should be a raw pointer (like we would instruct Oilpan users to do). We can consider adding stack scanning during incremental marking if we\u0027re not happy with the current benchmark result, and imo opinion that would be a lot more genuine.",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "7e9a1f33d7e6df6a3194a695005b2aa6d7131e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da0b497_01027a16",
+        "filename": "test/benchmarks/cpp/cppgc/binary-trees_perf.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-18T09:31:53Z",
+      "side": 1,
+      "message": "nit: \"2 \u003c\u003c max_depth\" may be easier to read",
+      "range": {
+        "startLine": 73,
+        "startChar": 30,
+        "endLine": 73,
+        "endChar": 55
+      },
+      "revId": "7e9a1f33d7e6df6a3194a695005b2aa6d7131e8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
