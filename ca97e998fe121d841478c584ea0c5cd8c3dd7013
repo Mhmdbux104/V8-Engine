@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e655eb4c_020c18a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-18T09:14:52Z",
+      "side": 1,
+      "message": "Updated the bug ID to point to the (moved) chromium issue. LGTM.",
+      "revId": "ca97e998fe121d841478c584ea0c5cd8c3dd7013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
