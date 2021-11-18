@@ -16,6 +16,23 @@
       "message": "Updated the bug ID to point to the (moved) chromium issue. LGTM.",
       "revId": "ca97e998fe121d841478c584ea0c5cd8c3dd7013",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f901ffc_9130a857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-18T09:25:18Z",
+      "side": 1,
+      "message": "Andreas, it looks like this needs another LGTM.",
+      "revId": "ca97e998fe121d841478c584ea0c5cd8c3dd7013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
