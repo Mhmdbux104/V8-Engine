@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d6b3db5244de0c45c69eb7648296ffb70a569417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98696e6a_9e05492b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-11-18T08:34:22Z",
+      "side": 1,
+      "message": "So this generator did not emit anything in Milo config?",
+      "revId": "d6b3db5244de0c45c69eb7648296ffb70a569417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
