@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d2a0fd_b30f142c",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-18T14:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69cb1f7_5228cbe4",
+      "revId": "486de59f644484e2a4ab025dd3d21df2702ab32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d386e66_041513be",
