@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2708389b_489cf1a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T13:20:26Z",
+      "side": 1,
+      "message": "LGTM as discussed offline: remove the AllowGC scopes in snapshot/ and instead pass in the SafepointScope.",
+      "revId": "546656c42e0e20e9054c279263c1bac97c6dc32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
