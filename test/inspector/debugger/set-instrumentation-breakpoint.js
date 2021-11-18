@@ -11,7 +11,7 @@ InspectorTest.runAsyncTestSuite([
     const { result : firstResult } = await Protocol.Debugger.setInstrumentationBreakpoint({
       instrumentation: 'beforeScriptExecution'
     });
-    InspectorTest.log('set breakpoint..');
+    InspectorTest.log('set breakpoint');
     InspectorTest.logMessage(firstResult);
     InspectorTest.log('set breakpoint again..');
     InspectorTest.logMessage(await Protocol.Debugger.setInstrumentationBreakpoint({
