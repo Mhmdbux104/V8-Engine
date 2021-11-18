@@ -296,7 +296,8 @@ void MemoryOptimizer::VisitAllocateRaw(Node* node,
   }
 
   Reduction reduction = memory_lowering()->ReduceAllocateRaw(
-      node, allocation_type, allocation.allow_large_objects(), &state);
+      node, allocation_type, allocation.allocation_alignment(),
+      allocation.allow_large_objects(), &state);
   CHECK(reduction.Changed() && reduction.replacement() != node);
 
   ReplaceUsesAndKillNode(node, reduction.replacement());

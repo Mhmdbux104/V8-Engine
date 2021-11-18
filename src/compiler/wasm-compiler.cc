@@ -246,10 +246,12 @@ class WasmGraphAssembler : public GraphAssembler {
 
   Node* Allocate(Node* size,
                  AllowLargeObjects allow_large = AllowLargeObjects::kTrue) {
-    return AddNode(
-        graph()->NewNode(simplified_.AllocateRaw(
-                             Type::Any(), AllocationType::kYoung, allow_large),
-                         size, effect(), control()));
+    // TODO(ishell, v8:8875): Support other kinds of alignments.
+    AllocationAlignment alignment = AllocationAlignment::kTaggedAligned;
+    return AddNode(graph()->NewNode(
+        simplified_.AllocateRaw(Type::Any(), AllocationType::kYoung, alignment,
+                                allow_large),
+        size, effect(), control()));
   }
 
   Node* LoadFromObject(MachineType type, Node* base, Node* offset) {

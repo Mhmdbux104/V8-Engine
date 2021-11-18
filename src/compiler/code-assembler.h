@@ -800,6 +800,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
   // Optimized memory operations that map to Turbofan simplified nodes.
   TNode<HeapObject> OptimizedAllocate(TNode<IntPtrT> size,
                                       AllocationType allocation,
+                                      AllocationAlignment alignment,
                                       AllowLargeObjects allow_large_objects);
   void StoreToObject(MachineRepresentation rep, TNode<Object> object,
                      TNode<IntPtrT> offset, Node* value,

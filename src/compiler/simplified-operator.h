@@ -624,18 +624,24 @@ class AllocateParameters {
  public:
   AllocateParameters(
       Type type, AllocationType allocation_type,
+      AllocationAlignment allocation_alignment,
       AllowLargeObjects allow_large_objects = AllowLargeObjects::kFalse)
       : type_(type),
         allocation_type_(allocation_type),
+        allocation_alignment_(allocation_alignment),
         allow_large_objects_(allow_large_objects) {}
 
   Type type() const { return type_; }
   AllocationType allocation_type() const { return allocation_type_; }
+  AllocationAlignment allocation_alignment() const {
+    return allocation_alignment_;
+  }
   AllowLargeObjects allow_large_objects() const { return allow_large_objects_; }
 
  private:
   Type type_;
   AllocationType allocation_type_;
+  AllocationAlignment allocation_alignment_;
   AllowLargeObjects allow_large_objects_;
 };
 
@@ -648,6 +654,9 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, AllocateParameters);
 bool operator==(AllocateParameters const&, AllocateParameters const&);
 
 const AllocateParameters& AllocateParametersOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+AllocationAlignment AllocationAlignmentOf(const Operator* op)
     V8_WARN_UNUSED_RESULT;
 
 AllocationType AllocationTypeOf(const Operator* op) V8_WARN_UNUSED_RESULT;
@@ -1032,10 +1041,12 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   // transition-elements-kind object, from-map, to-map
   const Operator* TransitionElementsKind(ElementsTransition transition);
 
-  const Operator* Allocate(Type type,
-                           AllocationType allocation = AllocationType::kYoung);
+  const Operator* Allocate(
+      Type type, AllocationType allocation = AllocationType::kYoung,
+      AllocationAlignment alignment = AllocationAlignment::kTaggedAligned);
   const Operator* AllocateRaw(
       Type type, AllocationType allocation = AllocationType::kYoung,
+      AllocationAlignment alignment = AllocationAlignment::kTaggedAligned,
       AllowLargeObjects allow_large_objects = AllowLargeObjects::kFalse);
 
   const Operator* LoadMessage();

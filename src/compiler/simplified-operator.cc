@@ -616,16 +616,19 @@ SpeculativeBigIntAsNParameters const& SpeculativeBigIntAsNParametersOf(
 
 size_t hash_value(AllocateParameters info) {
   return base::hash_combine(info.type(),
-                            static_cast<int>(info.allocation_type()));
+                            static_cast<int>(info.allocation_type()),
+                            static_cast<int>(info.allocation_alignment()));
 }
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            AllocateParameters info) {
-  return os << info.type() << ", " << info.allocation_type();
+  return os << info.type() << ", " << info.allocation_type() << ", "
+            << info.allocation_alignment();
 }
 
 bool operator==(AllocateParameters const& lhs, AllocateParameters const& rhs) {
   return lhs.allocation_type() == rhs.allocation_type() &&
+         lhs.allocation_alignment() == rhs.allocation_alignment() &&
          lhs.type() == rhs.type();
 }
 
@@ -641,6 +644,15 @@ AllocationType AllocationTypeOf(const Operator* op) {
     return OpParameter<AllocationType>(op);
   }
   return AllocateParametersOf(op).allocation_type();
+}
+
+AllocationAlignment AllocationAlignmentOf(const Operator* op) {
+  if (op->opcode() == IrOpcode::kNewDoubleElements) {
+    return AllocationAlignment::kDoubleAligned;
+  } else if (op->opcode() == IrOpcode::kNewSmiOrObjectElements) {
+    return AllocationAlignment::kTaggedAligned;
+  }
+  return AllocateParametersOf(op).allocation_alignment();
 }
 
 Type AllocateTypeOf(const Operator* op) {
@@ -1819,15 +1831,15 @@ const NewArgumentsElementsParameters& NewArgumentsElementsParametersOf(
   return OpParameter<NewArgumentsElementsParameters>(op);
 }
 
-const Operator* SimplifiedOperatorBuilder::Allocate(Type type,
-                                                    AllocationType allocation) {
+const Operator* SimplifiedOperatorBuilder::Allocate(
+    Type type, AllocationType allocation, AllocationAlignment alignment) {
   return zone()->New<Operator1<AllocateParameters>>(
       IrOpcode::kAllocate, Operator::kEliminatable, "Allocate", 1, 1, 1, 1, 1,
-      0, AllocateParameters(type, allocation));
+      0, AllocateParameters(type, allocation, alignment));
 }
 
 const Operator* SimplifiedOperatorBuilder::AllocateRaw(
-    Type type, AllocationType allocation,
+    Type type, AllocationType allocation, AllocationAlignment alignment,
     AllowLargeObjects allow_large_objects) {
   // We forbid optimized allocations to allocate in a different generation than
   // requested.
@@ -1836,7 +1848,8 @@ const Operator* SimplifiedOperatorBuilder::AllocateRaw(
            !FLAG_young_generation_large_objects));
   return zone()->New<Operator1<AllocateParameters>>(
       IrOpcode::kAllocateRaw, Operator::kEliminatable, "AllocateRaw", 1, 1, 1,
-      1, 1, 1, AllocateParameters(type, allocation, allow_large_objects));
+      1, 1, 1,
+      AllocateParameters(type, allocation, alignment, allow_large_objects));
 }
 
 #define SPECULATIVE_NUMBER_BINOP(Name)                                        \

@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/logging.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/common/globals.h"
 #include "src/date/date.h"
@@ -28,6 +29,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/heap-number.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
@@ -337,6 +339,14 @@ void Symbol::SymbolVerify(Isolate* isolate) {
   CHECK_IMPLIES(IsPrivateBrand(), IsPrivateName());
 }
 
+void HeapNumber::HeapNumberVerify(Isolate* isolate) {
+  TorqueGeneratedClassVerifiers::HeapNumberVerify(*this, isolate);
+  // TODO(ishell, v8:8875): Enable the CHECK once the issue is fixed.
+  CHECK_IMPLIES(
+      USE_ALLOCATION_ALIGNMENT_BOOL,
+      IsAligned(field_address(HeapNumber::kValueOffset), kDoubleSize));
+}
+
 void BytecodeArray::BytecodeArrayVerify(Isolate* isolate) {
   // TODO(oth): Walk bytecodes and immediate values to validate sanity.
   // - All bytecodes are known and well formed.
@@ -592,6 +602,10 @@ void PropertyArray::PropertyArrayVerify(Isolate* isolate) {
 
 void FixedDoubleArray::FixedDoubleArrayVerify(Isolate* isolate) {
   TorqueGeneratedClassVerifiers::FixedDoubleArrayVerify(*this, isolate);
+  // TODO(ishell, v8:8875): Enable the CHECK once the issue is fixed.
+  CHECK_IMPLIES(
+      USE_ALLOCATION_ALIGNMENT_BOOL,
+      IsAligned(field_address(FixedDoubleArray::kHeaderSize), kDoubleSize));
   for (int i = 0; i < length(); i++) {
     if (!is_the_hole(i)) {
       uint64_t value = get_representation(i);

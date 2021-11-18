@@ -868,9 +868,44 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, Runtime::FunctionId);
 //---------------------------------------------------------------------------
 // Constants used by interface to runtime functions.
 
-using AllocateDoubleAlignFlag = base::BitField<bool, 0, 1>;
+// The helper wrapper around a set of bitfields that control allocation
+// behaviour.
+// TODO(ishell, v8:8875): merge with CodeStubAssembler::AllocationFlags
+class RtAllocationFlags {
+ public:
+  using AllocationAlignmentBits = base::BitField<AllocationAlignment, 0, 2>;
+  using AllowLargeObjectsBit =
+      AllocationAlignmentBits::Next<AllowLargeObjects, 1>;
 
-using AllowLargeObjectAllocationFlag = base::BitField<bool, 1, 1>;
+  V8_INLINE explicit RtAllocationFlags(int value) : value_(value) {}
+
+  V8_INLINE explicit RtAllocationFlags(AllocationAlignment alignment,
+                                       AllowLargeObjects allow_lo) {
+    DCHECK_IMPLIES(allow_lo == AllowLargeObjects::kTrue,
+                   alignment == AllocationAlignment::kTaggedAligned ||
+                       alignment == AllocationAlignment::kDoubleAligned);
+    value_ = AllocationAlignmentBits::encode(alignment) |
+             AllowLargeObjectsBit::encode(allow_lo);
+  }
+
+  // Default allocation flags.
+  V8_INLINE RtAllocationFlags()
+      : RtAllocationFlags(AllocationAlignment::kTaggedAligned,
+                          AllowLargeObjects::kFalse) {}
+
+  V8_INLINE AllocationAlignment allocation_alignment() const {
+    return AllocationAlignmentBits::decode(value_);
+  }
+
+  V8_INLINE bool allow_large_objects() const {
+    return AllowLargeObjectsBit::decode(value_) == AllowLargeObjects::kTrue;
+  }
+
+  int ToInt() const { return value_; }
+
+ private:
+  int value_;
+};
 
 // A set of bits returned by Runtime_GetOptimizationStatus.
 // These bits must be in sync with bits defined in test/mjsunit/mjsunit.js

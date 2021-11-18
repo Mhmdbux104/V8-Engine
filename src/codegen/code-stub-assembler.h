@@ -325,9 +325,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   enum class AllocationFlag : uint8_t {
     kNone = 0,
-    kDoubleAlignment = 1,
-    kPretenured = 1 << 1,
-    kAllowLargeObjectAllocation = 1 << 2,
+    kDoubleUnaligned = 1,
+    kDoubleAligned = 1 << 1,
+    kPretenured = 1 << 2,
+    kAllowLargeObjectAllocation = 1 << 3,
   };
 
   enum SlackTrackingMode { kWithSlackTracking, kNoSlackTracking };
@@ -3990,25 +3991,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   void HandleBreakOnNode();
 
-  TNode<HeapObject> AllocateRawDoubleAligned(TNode<IntPtrT> size_in_bytes,
-                                             AllocationFlags flags,
-                                             TNode<RawPtrT> top_address,
-                                             TNode<RawPtrT> limit_address);
-  TNode<HeapObject> AllocateRawUnaligned(TNode<IntPtrT> size_in_bytes,
-                                         AllocationFlags flags,
-                                         TNode<RawPtrT> top_address,
-                                         TNode<RawPtrT> limit_address);
-  TNode<HeapObject> AllocateRaw(TNode<IntPtrT> size_in_bytes,
-                                AllocationFlags flags,
-                                TNode<RawPtrT> top_address,
-                                TNode<RawPtrT> limit_address);
-
   // Allocate and return a JSArray of given total size in bytes with header
   // fields initialized.
   TNode<JSArray> AllocateUninitializedJSArray(
       TNode<Map> array_map, TNode<Smi> length,
       base::Optional<TNode<AllocationSite>> allocation_site,
-      TNode<IntPtrT> size_in_bytes);
+      TNode<IntPtrT> size_in_bytes,
+      AllocationFlags allocation_flags = AllocationFlag::kNone);
 
   // Increases the provided capacity to the next valid value, if necessary.
   template <typename CollectionType>

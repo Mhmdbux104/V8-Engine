@@ -1008,44 +1008,110 @@ TF_BUILTIN(AllocateInYoungGeneration, CodeStubAssembler) {
   auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
-  TNode<Smi> allocation_flags =
-      SmiConstant(Smi::FromInt(AllocateDoubleAlignFlag::encode(false) |
-                               AllowLargeObjectAllocationFlag::encode(true)));
+  RtAllocationFlags flags{AllocationAlignment::kTaggedAligned,
+                          AllowLargeObjects::kTrue};
+
   TailCallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
-                  SmiFromIntPtr(requested_size), allocation_flags);
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
+}
+
+TF_BUILTIN(AllocateDoubleAlignedInYoungGeneration, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  RtAllocationFlags flags{AllocationAlignment::kDoubleAligned,
+                          AllowLargeObjects::kTrue};
+
+  TailCallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
 }
 
 TF_BUILTIN(AllocateRegularInYoungGeneration, CodeStubAssembler) {
   auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
-  TNode<Smi> allocation_flags =
-      SmiConstant(Smi::FromInt(AllocateDoubleAlignFlag::encode(false) |
-                               AllowLargeObjectAllocationFlag::encode(false)));
+  RtAllocationFlags flags{AllocationAlignment::kTaggedAligned,
+                          AllowLargeObjects::kFalse};
+
   TailCallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
-                  SmiFromIntPtr(requested_size), allocation_flags);
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
+}
+
+TF_BUILTIN(AllocateRegularDoubleAlignedInYoungGeneration, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  RtAllocationFlags flags{AllocationAlignment::kDoubleAligned,
+                          AllowLargeObjects::kFalse};
+
+  TailCallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
+}
+
+TF_BUILTIN(AllocateRegularDoubleUnalignedInYoungGeneration, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  RtAllocationFlags flags{AllocationAlignment::kDoubleUnaligned,
+                          AllowLargeObjects::kFalse};
+
+  TailCallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
 }
 
 TF_BUILTIN(AllocateInOldGeneration, CodeStubAssembler) {
   auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
-  TNode<Smi> runtime_flags =
-      SmiConstant(Smi::FromInt(AllocateDoubleAlignFlag::encode(false) |
-                               AllowLargeObjectAllocationFlag::encode(true)));
+  RtAllocationFlags flags{AllocationAlignment::kTaggedAligned,
+                          AllowLargeObjects::kTrue};
+
   TailCallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
-                  SmiFromIntPtr(requested_size), runtime_flags);
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
+}
+
+TF_BUILTIN(AllocateDoubleAlignedInOldGeneration, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  RtAllocationFlags flags{AllocationAlignment::kDoubleAligned,
+                          AllowLargeObjects::kTrue};
+
+  TailCallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
 }
 
 TF_BUILTIN(AllocateRegularInOldGeneration, CodeStubAssembler) {
   auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
   CSA_CHECK(this, IsValidPositiveSmi(requested_size));
 
-  TNode<Smi> runtime_flags =
-      SmiConstant(Smi::FromInt(AllocateDoubleAlignFlag::encode(false) |
-                               AllowLargeObjectAllocationFlag::encode(false)));
+  RtAllocationFlags flags{AllocationAlignment::kTaggedAligned,
+                          AllowLargeObjects::kFalse};
+
   TailCallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
-                  SmiFromIntPtr(requested_size), runtime_flags);
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
+}
+
+TF_BUILTIN(AllocateRegularDoubleAlignedInOldGeneration, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  RtAllocationFlags flags{AllocationAlignment::kDoubleAligned,
+                          AllowLargeObjects::kFalse};
+
+  TailCallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
+}
+
+TF_BUILTIN(AllocateRegularDoubleUnalignedInOldGeneration, CodeStubAssembler) {
+  auto requested_size = UncheckedParameter<IntPtrT>(Descriptor::kRequestedSize);
+  CSA_CHECK(this, IsValidPositiveSmi(requested_size));
+
+  RtAllocationFlags flags{AllocationAlignment::kDoubleUnaligned,
+                          AllowLargeObjects::kFalse};
+
+  TailCallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
+                  SmiFromIntPtr(requested_size), SmiConstant(flags.ToInt()));
 }
 
 TF_BUILTIN(Abort, CodeStubAssembler) {

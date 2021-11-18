@@ -869,7 +869,7 @@ TEST(ReadOnlySpaceMetrics_OnePage) {
            committed_memory - MemoryChunkLayout::ObjectStartOffsetInDataPage());
 }
 
-TEST(ReadOnlySpaceMetrics_AlignedAllocations) {
+TEST(ReadOnlySpaceMetrics_DoubleAlignedAllocations) {
   Isolate* isolate = CcTest::i_isolate();
   Heap* heap = isolate->heap();
 
@@ -890,20 +890,15 @@ TEST(ReadOnlySpaceMetrics_AlignedAllocations) {
   int object_size =
       static_cast<int>(allocator->GetCommitPageSize() - kApiTaggedSize);
 
-// TODO(v8:8875): Pointer compression does not enable aligned memory allocation
-// yet.
-#ifdef V8_COMPRESS_POINTERS
-  int alignment = kInt32Size;
-#else
-  int alignment = kDoubleSize;
-#endif
+  const int alignment =
+      USE_ALLOCATION_ALIGNMENT_BOOL ? kDoubleSize : kTaggedSize;
 
   HeapObject object =
       faked_space->AllocateRaw(object_size, kDoubleAligned).ToObjectChecked();
-  CHECK_EQ(object.address() % alignment, 0);
+  CHECK(IsAligned(object.address(), alignment));
   object =
       faked_space->AllocateRaw(object_size, kDoubleAligned).ToObjectChecked();
-  CHECK_EQ(object.address() % alignment, 0);
+  CHECK(IsAligned(object.address(), alignment));
 
   // Calculate size of allocations based on area_start.
   Address area_start = faked_space->pages().back()->GetAreaStart();

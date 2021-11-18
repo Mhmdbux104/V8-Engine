@@ -320,7 +320,8 @@ const kFirstRabGsabFixedTypedArrayElementsKind: constexpr ElementsKind =
 extern enum AllocationFlag extends int32
 constexpr 'CodeStubAssembler::AllocationFlag' {
   kNone,
-  kDoubleAlignment,
+  kDoubleUnaligned,
+  kDoubleAligned,
   kPretenured,
   kAllowLargeObjectAllocation
 }

@@ -243,9 +243,15 @@ namespace internal {
                                                                                \
   /* Adapters for Turbofan into runtime */                                     \
   TFC(AllocateInYoungGeneration, Allocate)                                     \
+  TFC(AllocateDoubleAlignedInYoungGeneration, Allocate)                        \
   TFC(AllocateRegularInYoungGeneration, Allocate)                              \
+  TFC(AllocateRegularDoubleAlignedInYoungGeneration, Allocate)                 \
+  TFC(AllocateRegularDoubleUnalignedInYoungGeneration, Allocate)               \
   TFC(AllocateInOldGeneration, Allocate)                                       \
+  TFC(AllocateDoubleAlignedInOldGeneration, Allocate)                          \
   TFC(AllocateRegularInOldGeneration, Allocate)                                \
+  TFC(AllocateRegularDoubleAlignedInOldGeneration, Allocate)                   \
+  TFC(AllocateRegularDoubleUnalignedInOldGeneration, Allocate)                 \
                                                                                \
   /* TurboFan support builtins */                                              \
   TFS(CopyFastSmiOrObjectElements, kObject)                                    \

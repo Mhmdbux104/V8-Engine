@@ -595,6 +595,9 @@ constexpr intptr_t kPointerAlignmentMask = kPointerAlignment - 1;
 // Desired alignment for double values.
 constexpr intptr_t kDoubleAlignment = 8;
 constexpr intptr_t kDoubleAlignmentMask = kDoubleAlignment - 1;
+constexpr intptr_t kDoubleAlignmentDoubleAlignedTag = 0;
+constexpr intptr_t kDoubleAlignmentDoubleUnalignedTag =
+    kDoubleSize - kTaggedSize;
 
 // Desired alignment for generated code is 64 bytes on x64 (to allow 64-bytes
 // loop header alignment) and 32 bytes (to improve cache line utilization) on
@@ -886,8 +889,10 @@ enum AllocationAlignment {
 // allocation alignment inconsistency is fixed. For now we keep using
 // unaligned access since both x64 and arm64 architectures (where pointer
 // compression is supported) allow unaligned access to doubles and full words.
-#endif  // V8_COMPRESS_POINTERS
+#define USE_ALLOCATION_ALIGNMENT_BOOL true
+#else
 #define USE_ALLOCATION_ALIGNMENT_BOOL false
+#endif  // V8_COMPRESS_POINTERS
 #endif  // V8_HOST_ARCH_32_BIT
 
 enum class AccessMode { ATOMIC, NON_ATOMIC };

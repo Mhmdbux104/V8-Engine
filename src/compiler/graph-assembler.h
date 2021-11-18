@@ -119,29 +119,25 @@ class Reducer;
   V(Uint64Div)                               \
   V(Uint64Mod)
 
-#define JSGRAPH_SINGLETON_CONSTANT_LIST(V)      \
-  V(AllocateInOldGenerationStub, Code)          \
-  V(AllocateInYoungGenerationStub, Code)        \
-  V(AllocateRegularInOldGenerationStub, Code)   \
-  V(AllocateRegularInYoungGenerationStub, Code) \
-  V(BigIntMap, Map)                             \
-  V(BooleanMap, Map)                            \
-  V(EmptyString, String)                        \
-  V(False, Boolean)                             \
-  V(FixedArrayMap, Map)                         \
-  V(FixedDoubleArrayMap, Map)                   \
-  V(WeakFixedArrayMap, Map)                     \
-  V(HeapNumberMap, Map)                         \
-  V(MinusOne, Number)                           \
-  V(NaN, Number)                                \
-  V(NoContext, Object)                          \
-  V(Null, Oddball)                              \
-  V(One, Number)                                \
-  V(TheHole, Oddball)                           \
-  V(ToNumberBuiltin, Code)                      \
-  V(PlainPrimitiveToNumberBuiltin, Code)        \
-  V(True, Boolean)                              \
-  V(Undefined, Oddball)                         \
+#define JSGRAPH_SINGLETON_CONSTANT_LIST(V) \
+  V(BigIntMap, Map)                        \
+  V(BooleanMap, Map)                       \
+  V(EmptyString, String)                   \
+  V(False, Boolean)                        \
+  V(FixedArrayMap, Map)                    \
+  V(FixedDoubleArrayMap, Map)              \
+  V(WeakFixedArrayMap, Map)                \
+  V(HeapNumberMap, Map)                    \
+  V(MinusOne, Number)                      \
+  V(NaN, Number)                           \
+  V(NoContext, Object)                     \
+  V(Null, Oddball)                         \
+  V(One, Number)                           \
+  V(TheHole, Oddball)                      \
+  V(ToNumberBuiltin, Code)                 \
+  V(PlainPrimitiveToNumberBuiltin, Code)   \
+  V(True, Boolean)                         \
+  V(Undefined, Oddball)                    \
   V(Zero, Number)
 
 class GraphAssembler;
@@ -253,6 +249,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* Uint32Constant(uint32_t value);
   Node* Int64Constant(int64_t value);
   Node* Uint64Constant(uint64_t value);
+  Node* UniqueInt32Constant(int32_t value);
   Node* UniqueIntPtrConstant(intptr_t value);
   Node* Float64Constant(double value);
   Node* Projection(int index, Node* value);
@@ -280,6 +277,7 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   TNode<Map> LoadMap(Node* object);
   void StoreMap(Node* object, TNode<Map> map);
 
+  Node* Comment(const std::string& comment);
   Node* DebugBreak();
 
   // Unreachable nodes are similar to Goto in that they reset effect/control to
@@ -858,6 +856,7 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
 
   Node* SmiConstant(int32_t value);
   TNode<HeapObject> HeapConstant(Handle<HeapObject> object);
+  TNode<HeapObject> UniqueHeapConstant(Handle<HeapObject> object);
   TNode<Object> Constant(const ObjectRef& ref);
   TNode<Number> NumberConstant(double value);
   Node* CEntryStubConstant(int result_size);
@@ -871,7 +870,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
   JSGRAPH_SINGLETON_CONSTANT_LIST(SINGLETON_CONST_TEST_DECL)
 #undef SINGLETON_CONST_TEST_DECL
 
-  Node* Allocate(AllocationType allocation, Node* size);
+  Node* Allocate(AllocationType allocation, AllocationAlignment alignment,
+                 Node* size);
   Node* LoadField(FieldAccess const&, Node* object);
   template <typename T>
   TNode<T> LoadField(FieldAccess const& access, TNode<HeapObject> object) {

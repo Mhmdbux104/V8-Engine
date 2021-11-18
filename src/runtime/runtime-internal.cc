@@ -457,11 +457,11 @@ RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_SMI_ARG_CHECKED(size, 0);
-  CONVERT_SMI_ARG_CHECKED(flags, 1);
-  AllocationAlignment alignment =
-      AllocateDoubleAlignFlag::decode(flags) ? kDoubleAligned : kTaggedAligned;
-  bool allow_large_object_allocation =
-      AllowLargeObjectAllocationFlag::decode(flags);
+  CONVERT_SMI_ARG_CHECKED(flags_raw, 1);
+  RtAllocationFlags flags{flags_raw};
+
+  AllocationAlignment alignment = flags.allocation_alignment();
+  bool allow_large_object_allocation = flags.allow_large_objects();
   CHECK(IsAligned(size, kTaggedSize));
   CHECK_GT(size, 0);
   CHECK(FLAG_young_generation_large_objects ||
@@ -478,10 +478,8 @@ RUNTIME_FUNCTION(Runtime_AllocateInYoungGeneration) {
   SaveAndClearThreadInWasmFlag clear_wasm_flag;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-  // TODO(v8:9472): Until double-aligned allocation is fixed for new-space
-  // allocations, don't request it.
-  alignment = kTaggedAligned;
-
+  // TODO(ishell, v8:8875): Either merge Runtime_AllocateInYoungGeneration with
+  // Runtime_AllocateInOldGeneration or make NewFillerObject() inlinable.
   return *isolate->factory()->NewFillerObject(size, alignment,
                                               AllocationType::kYoung,
                                               AllocationOrigin::kGeneratedCode);
@@ -491,16 +489,18 @@ RUNTIME_FUNCTION(Runtime_AllocateInOldGeneration) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_SMI_ARG_CHECKED(size, 0);
-  CONVERT_SMI_ARG_CHECKED(flags, 1);
-  AllocationAlignment alignment =
-      AllocateDoubleAlignFlag::decode(flags) ? kDoubleAligned : kTaggedAligned;
-  bool allow_large_object_allocation =
-      AllowLargeObjectAllocationFlag::decode(flags);
+  CONVERT_SMI_ARG_CHECKED(flags_raw, 1);
+  RtAllocationFlags flags{flags_raw};
+
+  AllocationAlignment alignment = flags.allocation_alignment();
+  bool allow_large_object_allocation = flags.allow_large_objects();
   CHECK(IsAligned(size, kTaggedSize));
   CHECK_GT(size, 0);
   if (!allow_large_object_allocation) {
     CHECK(size <= kMaxRegularHeapObjectSize);
   }
+  // TODO(ishell, v8:8875): Either merge Runtime_AllocateInYoungGeneration with
+  // Runtime_AllocateInOldGeneration or make NewFillerObject() inlinable.
   return *isolate->factory()->NewFillerObject(
       size, alignment, AllocationType::kOld, AllocationOrigin::kGeneratedCode);
 }

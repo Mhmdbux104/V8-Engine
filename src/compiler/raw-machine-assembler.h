@@ -204,6 +204,7 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
   Node* Retain(Node* value) { return AddNode(common()->Retain(), value); }
 
   Node* OptimizedAllocate(Node* size, AllocationType allocation,
+                          AllocationAlignment alignment,
                           AllowLargeObjects allow_large_objects);
 
   // Unaligned memory operations

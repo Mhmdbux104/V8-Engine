@@ -16,13 +16,14 @@ namespace internal {
 namespace compiler {
 
 void AllocationBuilder::Allocate(int size, AllocationType allocation,
-                                 Type type) {
+                                 AllocationAlignment alignment, Type type) {
   CHECK_GT(size, 0);
   DCHECK_LE(size, isolate()->heap()->MaxRegularHeapObjectSize(allocation));
   effect_ = graph()->NewNode(
       common()->BeginRegion(RegionObservability::kNotObservable), effect_);
-  allocation_ = graph()->NewNode(simplified()->Allocate(type, allocation),
-                                 jsgraph()->Constant(size), effect_, control_);
+  allocation_ =
+      graph()->NewNode(simplified()->Allocate(type, allocation, alignment),
+                       jsgraph()->Constant(size), effect_, control_);
   effect_ = allocation_;
 }
 
@@ -31,7 +32,8 @@ void AllocationBuilder::AllocateContext(int variadic_part_length, MapRef map) {
                          LAST_CONTEXT_TYPE));
   DCHECK_NE(NATIVE_CONTEXT_TYPE, map.instance_type());
   int size = Context::SizeFor(variadic_part_length);
-  Allocate(size, AllocationType::kYoung, Type::OtherInternal());
+  Allocate(size, AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
+           Type::OtherInternal());
   Store(AccessBuilder::ForMap(), map);
   STATIC_ASSERT(static_cast<int>(Context::kLengthOffset) ==
                 static_cast<int>(FixedArray::kLengthOffset));
@@ -53,10 +55,16 @@ bool AllocationBuilder::CanAllocateArray(int length, MapRef map,
 void AllocationBuilder::AllocateArray(int length, MapRef map,
                                       AllocationType allocation) {
   DCHECK(CanAllocateArray(length, map, allocation));
-  int size = (map.instance_type() == FIXED_ARRAY_TYPE)
-                 ? FixedArray::SizeFor(length)
-                 : FixedDoubleArray::SizeFor(length);
-  Allocate(size, allocation, Type::OtherInternal());
+  int size;
+  AllocationAlignment alignment;
+  if (map.instance_type() == FIXED_ARRAY_TYPE) {
+    size = FixedArray::SizeFor(length);
+    alignment = AllocationAlignment::kTaggedAligned;
+  } else {
+    size = FixedDoubleArray::SizeFor(length);
+    alignment = AllocationAlignment::kDoubleAligned;
+  }
+  Allocate(size, allocation, alignment, Type::OtherInternal());
   Store(AccessBuilder::ForMap(), map);
   Store(AccessBuilder::ForFixedArrayLength(), jsgraph()->Constant(length));
 }
@@ -71,7 +79,8 @@ void AllocationBuilder::AllocateSloppyArgumentElements(
     int length, MapRef map, AllocationType allocation) {
   DCHECK(CanAllocateSloppyArgumentElements(length, map, allocation));
   int size = SloppyArgumentsElements::SizeFor(length);
-  Allocate(size, allocation, Type::OtherInternal());
+  Allocate(size, allocation, AllocationAlignment::kTaggedAligned,
+           Type::OtherInternal());
   Store(AccessBuilder::ForMap(), map);
   Store(AccessBuilder::ForFixedArrayLength(), jsgraph()->Constant(length));
 }
