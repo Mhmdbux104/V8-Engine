@@ -213,6 +213,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d93a5c22_9ceb79f3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5615,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-18T00:58:13Z",
+      "side": 1,
+      "message": "\u003e Can we extend the private_name_lookup_skips_outer_class and needs_private_name_context_chain_recalc bits to cover this case too? (then private_name_lookup_skips_outer_class should probably be renamed to something like private_name_context_skips_outer_class)\n\nSo annoying. :( Seems okay to extend setting the \"need to recalc\" bit when encountering nested super().",
+      "parentUuid": "b48cc584_05912cfd",
+      "range": {
+        "startLine": 5615,
+        "startChar": 6,
+        "endLine": 5615,
+        "endChar": 65
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b353790c_84eabfed",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 1
