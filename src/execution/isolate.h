@@ -50,6 +50,10 @@ class UMemory;
 }  // namespace U_ICU_NAMESPACE
 #endif  // V8_INTL_SUPPORT
 
+#if USE_SIMULATOR
+#include "src/execution/encoded-c-signature.h"
+#endif
+
 namespace v8_inspector {
 class V8Inspector;
 }  // namespace v8_inspector
@@ -540,7 +544,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     FIELD_ACCESSOR(ThreadState*, thread_state)
 
 #if USE_SIMULATOR
-    FIELD_ACCESSOR(Simulator*, simulator)
+    inline void set_simulator(Simulator* sim) { simulator_ = sim; }
+    inline Simulator* simulator() const { return simulator_; }
 #endif
 
     bool Matches(Isolate* isolate, ThreadId thread_id) const {
@@ -1867,6 +1872,46 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   bool OwnsStringTable() { return !FLAG_shared_string_table || is_shared(); }
 
+#if USE_SIMULATOR
+  class PerIsolateSimulatorData {
+   public:
+    // Calls AddSignatureForTarget for each function and signature, registering
+    // an encoded version of the signature within a mapping maintained by the
+    // simulator (from function address -> encoded signature). The function
+    // is supposed to be called whenever one compiles a fast API function with
+    // possibly multiple overloads.
+    // Note that this function is called from one or more compiler threads,
+    // while the main thread might be reading at the same time from the map, so
+    // both Register* and Get* are guarded with a single mutex.
+    void RegisterFunctionsAndSignatures(
+        Address* c_functions, const CFunctionInfo* const* c_signatures,
+        unsigned num_functions);
+    // The following method is used by the simulator itself to query
+    // whether a signature is registered for the call target and use this
+    // information to address arguments correctly (load them from either GP or
+    // FP registers, or from the stack).
+    const EncodedCSignature& GetSignatureForTarget(Address target);
+    // This method is exposed only for tests, which don't need synchronisation.
+    void AddSignatureForTargetForTesting(Address target,
+                                         const EncodedCSignature& signature) {
+      AddSignatureForTarget(target, signature);
+    }
+
+   private:
+    void AddSignatureForTarget(Address target,
+                               const EncodedCSignature& signature);
+
+    v8::base::Mutex signature_map_mutex_;
+    typedef std::unordered_map<Address, EncodedCSignature>
+        TargetToSignatureTable;
+    TargetToSignatureTable target_to_signature_table_;
+  };
+
+  PerIsolateSimulatorData* GetPerIsolateSimulatorData() {
+    return simulator_data_;
+  }
+#endif
+
  private:
   explicit Isolate(std::unique_ptr<IsolateAllocator> isolate_allocator,
                    bool is_shared);
@@ -2322,6 +2367,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.
   void* operator new(size_t, void* ptr) { return ptr; }
+
+#if USE_SIMULATOR
+  PerIsolateSimulatorData* simulator_data_ = nullptr;
+#endif
 
   friend class heap::HeapTester;
   friend class GlobalSafepoint;
