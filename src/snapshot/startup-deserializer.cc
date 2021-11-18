@@ -6,6 +6,7 @@
 
 #include "src/api/api.h"
 #include "src/codegen/assembler-inl.h"
+#include "src/common/assert-scope.h"
 #include "src/execution/v8threads.h"
 #include "src/heap/heap-inl.h"
 #include "src/logging/log.h"
@@ -65,7 +66,10 @@ void StartupDeserializer::DeserializeIntoIsolate() {
 
   isolate()->builtins()->MarkInitialized();
 
-  LogNewMapEvents();
+  {
+    AllowGarbageCollection allow_gc;
+    LogNewMapEvents();
+  }
   WeakenDescriptorArrays();
 
   if (FLAG_rehash_snapshot && can_rehash()) {
