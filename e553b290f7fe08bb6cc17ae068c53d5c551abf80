@@ -16,6 +16,52 @@
       "message": "Replaced logic that was derefencing a Local handle in the profiler handler that isn\u0027t safe by direct address comparison with update of the address on Native Context Move event. This logic is similar to the way the ContextFilter is updated in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/profiler/profile-generator.cc;drc\u003d429093c183d9f48446bc5d2dae196fa6d907c9e1;l\u003d566 ",
       "revId": "e553b290f7fe08bb6cc17ae068c53d5c551abf80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b89ae76_7f466ee8",
+        "filename": "include/v8-embedder-state.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-18T14:40:26Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be on the public interface. If we want to go this way I suggest creating a fully internal implementation and only expose a minimal interface to the public",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "e553b290f7fe08bb6cc17ae068c53d5c551abf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f50361f_14ecb798",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10331,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-18T14:40:26Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 10331,
+        "startChar": 0,
+        "endLine": 10331,
+        "endChar": 49
+      },
+      "revId": "e553b290f7fe08bb6cc17ae068c53d5c551abf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
