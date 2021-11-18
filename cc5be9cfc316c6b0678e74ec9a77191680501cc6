@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99e56fe2_a105e6c6",
+        "filename": "src/debug/debug-coverage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-11-18T07:37:17Z",
+      "side": 1,
+      "message": "Yes, I thought it is not necessary, since HeapObjectIterator sets up that DisallowGarbageCollection code again. But I guess this is hard for a reader to figure out, so we might want to prefer base::Optional here.",
+      "parentUuid": "13f4bcb0_2b5bcc41",
+      "range": {
+        "startLine": 532,
+        "startChar": 6,
+        "endLine": 532,
+        "endChar": 24
+      },
+      "revId": "cc5be9cfc316c6b0678e74ec9a77191680501cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8870615_d6908263",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
