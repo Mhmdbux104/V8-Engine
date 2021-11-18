@@ -56,6 +56,30 @@
       },
       "revId": "a075a4cae729193dcbd7db03c01b53450f96ae7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1d93ece_2356cf9c",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-18T16:39:50Z",
+      "side": 1,
+      "message": "We wouldn\u0027t finalize sweeping though. E.g., if we just have sweeping running then we still need the FinishIfRunning() call.",
+      "parentUuid": "482c81be_6b02bcf7",
+      "range": {
+        "startLine": 100,
+        "startChar": 59,
+        "endLine": 100,
+        "endChar": 66
+      },
+      "revId": "a075a4cae729193dcbd7db03c01b53450f96ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
