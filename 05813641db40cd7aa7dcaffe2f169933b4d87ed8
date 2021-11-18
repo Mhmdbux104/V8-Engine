@@ -86,6 +86,24 @@
       "message": "HeapObjectIterator creates that scope",
       "revId": "05813641db40cd7aa7dcaffe2f169933b4d87ed8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab0bfdb_d18adaa6",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T08:39:12Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "f443ab67_6ea5ffec",
+      "revId": "05813641db40cd7aa7dcaffe2f169933b4d87ed8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

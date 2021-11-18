@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96755701_ba67b291",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T08:39:12Z",
+      "side": 1,
+      "message": "Where\u0027s the corresponding DisallowGC scope? Are we certain it\u0027s safe to allow GC here?",
+      "revId": "486de59f644484e2a4ab025dd3d21df2702ab32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d386e66_041513be",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T08:39:12Z",
+      "side": 1,
+      "message": "Same q here. These two spots seem pretty risky (who knows which callers hold a Disallow scope) so at least we should have good comments here.",
+      "revId": "486de59f644484e2a4ab025dd3d21df2702ab32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
