@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6742cc_a42a11d1",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T09:15:28Z",
+      "side": 1,
+      "message": "Why not keep the FIELD_ACCESSOR?",
+      "revId": "febcfa6f946032349177c46551ac430664e04dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b13eaa_ce580e04",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T09:15:28Z",
+      "side": 1,
+      "message": "If possible, please move the definition back inside simulator.h and just define the field here in isolate.h.",
+      "revId": "febcfa6f946032349177c46551ac430664e04dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa145f2_f4513914",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T09:15:28Z",
+      "side": 1,
+      "message": "Please consistent names; I\u0027d suggest just \u0027SimulatorData/simulator_data\u0027 and rename the getter to \u0027simulator_data()\u0027 since it\u0027s a plain getter.",
+      "revId": "febcfa6f946032349177c46551ac430664e04dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
