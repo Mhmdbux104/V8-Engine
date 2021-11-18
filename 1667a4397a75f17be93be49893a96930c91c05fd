@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "1667a4397a75f17be93be49893a96930c91c05fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50adc479_6dec7c10",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-18T12:38:45Z",
+      "side": 1,
+      "message": "If you don\u0027t want to modify the first CL in the chain and then rebase everything (including manual conflict resolution), I\u0027m also fine with s/kMaxUInt32/-1/ in lines 199, 228, 230 as part of this CL.",
+      "range": {
+        "startLine": 230,
+        "startChar": 38,
+        "endLine": 230,
+        "endChar": 48
+      },
+      "revId": "1667a4397a75f17be93be49893a96930c91c05fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
