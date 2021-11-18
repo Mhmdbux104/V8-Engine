@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bd9d24_048d078b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-18T11:59:48Z",
+      "side": 1,
+      "message": "Thanks for the review and the question! Tried to answer in the comment.",
+      "revId": "48d9a95c039daf018fe7b2fd42bb9f81d90893e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "125b06a2_2c9f0883",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "Just so that I understand: Would the result of this test be different without your patch? As far as I can see, single hit reasons are also encoded as \u0027other\u0027 (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/v8-debugger-agent-impl.cc;l\u003d1821;drc\u003d0c3fdff2d206117b49b04690d3686080598447d8), so this test would still have the same outcome? Is the comment above saying that there would be an observable difference only once everything is passed in \u0027one call\u0027? (I assume with \u0027one call\u0027 the overall reason will be \u0027ambiguous\u0027 and the individual \u0027reasons\u0027 will be \u0027other\u0027 and \u0027instrumentation\u0027 - as opposed to just \u0027instrumentation\u0027 if we did not have this patch.)",
       "parentUuid": "125b06a2_2c9f0883",
+      "revId": "48d9a95c039daf018fe7b2fd42bb9f81d90893e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4476c369_f6085097",
+        "filename": "test/inspector/debugger/other-pause-reasons-expected.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-18T11:59:48Z",
+      "side": 1,
+      "message": "Yes, single hit reasons are encoded as \u0027other\u0027, that\u0027s correct. Since we currently still have the special casing of hitting breakpoints (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/v8-debugger.cc;drc\u003de60dc99e7f737862405ed8475dc00c71f21c354a;l\u003d457) a separate \u0027other\u0027 would be sent out, and there would *currently* not be a difference.\n\nHowever, as soon as we send one `didPause` this is the difference:\nwithout patch:\nPaused with reason: instrumentation and data: {\"url\":\"foo.js\",\"scriptId\":\"3\"}\n\nWith patch:\nPaused with reason: ambiguous and data: {\"reasons\":[{\"reason\":\"instrumentation\",\"auxData\":{\"url\":\"foo.js\",\"scriptId\":\"3\"}},{\"reason\":\"other\"}]}.\n\nDoes that may be clear up the difference? If not, let\u0027s discuss this more during our 1:1!",
+      "parentUuid": "7d202cba_77492380",
       "revId": "48d9a95c039daf018fe7b2fd42bb9f81d90893e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
