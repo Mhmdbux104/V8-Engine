@@ -16,6 +16,23 @@
       "message": "Hi Jaro,\n\nI\u0027m explicitly using the \u0027other\u0027 reason for triggered pauses and breakpoints. More cases to come, this doesn\u0027t cover all yet. PTAL!",
       "revId": "48d9a95c039daf018fe7b2fd42bb9f81d90893e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125b06a2_2c9f0883",
+        "filename": "test/inspector/debugger/other-pause-reasons-expected.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-18T08:41:03Z",
+      "side": 1,
+      "message": "JFYI: I plan to change to merge these to become one call as soon as we\u0027ve explicitly encoded all \u0027other\u0027 reasons.",
+      "revId": "48d9a95c039daf018fe7b2fd42bb9f81d90893e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
