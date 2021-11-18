@@ -3228,6 +3228,11 @@ void Isolate::Deinit() {
   delete baseline_batch_compiler_;
   baseline_batch_compiler_ = nullptr;
 
+#if USE_SIMULATOR
+  delete simulator_data_;
+  simulator_data_ = nullptr;
+#endif
+
   // After all concurrent tasks are stopped, we know for sure that stats aren't
   // updated anymore.
   DumpAndResetStats();
@@ -3691,6 +3696,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
         this, V8::GetCurrentPlatform(), FLAG_stack_size);
   }
   baseline_batch_compiler_ = new baseline::BaselineBatchCompiler(this);
+
+#if USE_SIMULATOR
+  simulator_data_ = new PerIsolateSimulatorData;
+#endif
 
   // Enable logging before setting up the heap
   logger_->SetUp(this);
@@ -5255,6 +5264,34 @@ void Isolate::DetachFromSharedIsolate() {
   attached_to_shared_isolate_ = false;
 #endif  // DEBUG
 }
+
+#if USE_SIMULATOR
+void Isolate::PerIsolateSimulatorData::RegisterFunctionsAndSignatures(
+    Address* c_functions, const CFunctionInfo* const* c_signatures,
+    unsigned num_functions) {
+  base::MutexGuard guard(&signature_map_mutex_);
+  for (unsigned i = 0; i < num_functions; ++i) {
+    EncodedCSignature sig(c_signatures[i]);
+    AddSignatureForTarget(c_functions[i], sig);
+  }
+}
+
+void Isolate::PerIsolateSimulatorData::AddSignatureForTarget(
+    Address target, const EncodedCSignature& signature) {
+  target_to_signature_table_[target] = signature;
+}
+
+const EncodedCSignature&
+Isolate::PerIsolateSimulatorData::GetSignatureForTarget(Address target) {
+  base::MutexGuard guard(&signature_map_mutex_);
+  auto entry = target_to_signature_table_.find(target);
+  if (entry != target_to_signature_table_.end()) {
+    const EncodedCSignature& sig = entry->second;
+    return sig;
+  }
+  return EncodedCSignature::Invalid();
+}
+#endif  // USE_SIMULATOR
 
 }  // namespace internal
 }  // namespace v8
