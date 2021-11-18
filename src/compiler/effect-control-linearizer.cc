@@ -3074,7 +3074,8 @@ Node* EffectControlLinearizer::LowerCheckedTruncateTaggedToWord32(
 Node* EffectControlLinearizer::LowerAllocate(Node* node) {
   Node* size = node->InputAt(0);
   AllocationType allocation = AllocationTypeOf(node->op());
-  Node* new_node = __ Allocate(allocation, size);
+  AllocationAlignment alignment = AllocationAlignmentOf(node->op());
+  Node* new_node = __ Allocate(allocation, alignment, size);
   return new_node;
 }
 
@@ -3728,7 +3729,8 @@ Node* EffectControlLinearizer::LowerNewDoubleElements(Node* node) {
                          __ IntPtrConstant(FixedDoubleArray::kHeaderSize));
 
   // Allocate the result and initialize the header.
-  Node* result = __ Allocate(allocation, size);
+  Node* result =
+      __ Allocate(allocation, AllocationAlignment::kDoubleAligned, size);
   __ StoreField(AccessBuilder::ForMap(), result,
                 __ FixedDoubleArrayMapConstant());
   __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
@@ -3776,7 +3778,8 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
                          __ IntPtrConstant(FixedArray::kHeaderSize));
 
   // Allocate the result and initialize the header.
-  Node* result = __ Allocate(allocation, size);
+  Node* result =
+      __ Allocate(allocation, AllocationAlignment::kTaggedAligned, size);
   __ StoreField(AccessBuilder::ForMap(), result, __ FixedArrayMapConstant());
   __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
                 ChangeIntPtrToSmi(length));
@@ -3872,7 +3875,8 @@ Node* EffectControlLinearizer::LowerNewConsString(Node* node) {
 
   // Allocate the resulting ConsString.
   Node* result =
-      __ Allocate(AllocationType::kYoung, __ IntPtrConstant(ConsString::kSize));
+      __ Allocate(AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
+                  __ IntPtrConstant(ConsString::kSize));
   __ StoreField(AccessBuilder::ForMap(), result, result_map);
   __ StoreField(AccessBuilder::ForNameRawHashField(), result,
                 __ Int32Constant(Name::kEmptyHashField));
@@ -4179,9 +4183,9 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
     __ Bind(&cache_miss);
     {
       // Allocate a new SeqOneByteString for {code}.
-      Node* vtrue2 =
-          __ Allocate(AllocationType::kYoung,
-                      __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
+      Node* vtrue2 = __ Allocate(
+          AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
+          __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
       __ StoreField(AccessBuilder::ForMap(), vtrue2,
                     __ HeapConstant(factory()->one_byte_string_map()));
       __ StoreField(AccessBuilder::ForNameRawHashField(), vtrue2,
@@ -4205,7 +4209,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
   {
     // Allocate a new SeqTwoByteString for {code}.
     Node* vfalse1 =
-        __ Allocate(AllocationType::kYoung,
+        __ Allocate(AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
                     __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
     __ StoreField(AccessBuilder::ForMap(), vfalse1,
                   __ HeapConstant(factory()->string_map()));
@@ -4303,9 +4307,9 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
       __ Bind(&cache_miss);
       {
         // Allocate a new SeqOneByteString for {code}.
-        Node* vtrue2 =
-            __ Allocate(AllocationType::kYoung,
-                        __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
+        Node* vtrue2 = __ Allocate(
+            AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
+            __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
         __ StoreField(AccessBuilder::ForMap(), vtrue2,
                       __ HeapConstant(factory()->one_byte_string_map()));
         __ StoreField(AccessBuilder::ForNameRawHashField(), vtrue2,
@@ -4328,9 +4332,9 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
     __ Bind(&if_not_one_byte);
     {
       // Allocate a new SeqTwoByteString for {code}.
-      Node* vfalse1 =
-          __ Allocate(AllocationType::kYoung,
-                      __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
+      Node* vfalse1 = __ Allocate(
+          AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
+          __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
       __ StoreField(AccessBuilder::ForMap(), vfalse1,
                     __ HeapConstant(factory()->string_map()));
       __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse1,
@@ -4369,7 +4373,7 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
 
     // Allocate a new SeqTwoByteString for {code}.
     Node* vfalse0 =
-        __ Allocate(AllocationType::kYoung,
+        __ Allocate(AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
                     __ IntPtrConstant(SeqTwoByteString::SizeFor(2)));
     __ StoreField(AccessBuilder::ForMap(), vfalse0,
                   __ HeapConstant(factory()->string_map()));
@@ -4668,7 +4672,8 @@ void EffectControlLinearizer::LowerCheckEqualsSymbol(Node* node,
 
 Node* EffectControlLinearizer::AllocateHeapNumberWithValue(Node* value) {
   Node* result =
-      __ Allocate(AllocationType::kYoung, __ IntPtrConstant(HeapNumber::kSize));
+      __ Allocate(AllocationType::kYoung, AllocationAlignment::kDoubleUnaligned,
+                  __ IntPtrConstant(HeapNumber::kSize));
   __ StoreField(AccessBuilder::ForMap(), result, __ HeapNumberMapConstant());
   __ StoreField(AccessBuilder::ForHeapNumberValue(), result, value);
   return result;
@@ -6813,8 +6818,10 @@ Node* EffectControlLinearizer::BuildAllocateBigInt(Node* bitfield,
 
   Node* map = __ HeapConstant(factory()->bigint_map());
 
-  Node* result = __ Allocate(AllocationType::kYoung,
-                             __ IntPtrConstant(BigInt::SizeFor(digit ? 1 : 0)));
+  // TODO(ishell, v8:8875): Use proper allocation alignment.
+  Node* result =
+      __ Allocate(AllocationType::kYoung, AllocationAlignment::kTaggedAligned,
+                  __ IntPtrConstant(BigInt::SizeFor(digit ? 1 : 0)));
   __ StoreField(AccessBuilder::ForMap(), result, map);
   __ StoreField(AccessBuilder::ForBigIntBitfield(), result,
                 bitfield ? bitfield : __ Int32Constant(zero_bitfield));

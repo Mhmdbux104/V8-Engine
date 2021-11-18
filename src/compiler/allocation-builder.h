@@ -25,9 +25,10 @@ class AllocationBuilder final {
         control_(control) {}
 
   // Primitive allocation of static size.
-  inline void Allocate(int size,
-                       AllocationType allocation = AllocationType::kYoung,
-                       Type type = Type::Any());
+  inline void Allocate(
+      int size, AllocationType allocation = AllocationType::kYoung,
+      AllocationAlignment alignment = AllocationAlignment::kTaggedAligned,
+      Type type = Type::Any());
 
   // Primitive store into a field.
   void Store(const FieldAccess& access, Node* value) {

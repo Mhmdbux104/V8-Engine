@@ -4,7 +4,9 @@
 
 #include "src/compiler/memory-lowering.h"
 
+#include "src/base/logging.h"
 #include "src/codegen/interface-descriptors-inl.h"
+#include "src/common/globals.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/linkage.h"
@@ -13,6 +15,7 @@
 #include "src/compiler/node.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/roots/roots-inl.h"
+#include "src/roots/roots.h"
 #include "src/security/external-pointer.h"
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -23,13 +26,26 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+const char* AllocationAlignmentToString(AllocationAlignment alignment) {
+  switch (alignment) {
+    case AllocationAlignment::kTaggedAligned:
+      return "AllocationAlignment::kTaggedAligned";
+    case AllocationAlignment::kDoubleAligned:
+      return "AllocationAlignment::kDoubleAligned";
+    case AllocationAlignment::kDoubleUnaligned:
+      return "AllocationAlignment::kDoubleUnaligned";
+  }
+  UNREACHABLE();
+}
+
 // An allocation group represents a set of allocations that have been folded
 // together.
 class MemoryLowering::AllocationGroup final : public ZoneObject {
  public:
-  AllocationGroup(Node* node, AllocationType allocation, Zone* zone);
-  AllocationGroup(Node* node, AllocationType allocation, Node* size,
-                  Zone* zone);
+  AllocationGroup(Node* node, AllocationType allocation,
+                  AllocationAlignment alignment, Zone* zone);
+  AllocationGroup(Node* node, AllocationType allocation,
+                  AllocationAlignment alignment, Node* size, Zone* zone);
   ~AllocationGroup() = default;
 
   void Add(Node* object);
@@ -37,13 +53,18 @@ class MemoryLowering::AllocationGroup final : public ZoneObject {
   bool IsYoungGenerationAllocation() const {
     return allocation() == AllocationType::kYoung;
   }
+  bool is_aligned() const {
+    return alignment_ != AllocationAlignment::kTaggedAligned;
+  }
 
   AllocationType allocation() const { return allocation_; }
+  AllocationAlignment alignment() const { return alignment_; }
   Node* size() const { return size_; }
 
  private:
   ZoneSet<NodeId> node_ids_;
   AllocationType const allocation_;
+  AllocationAlignment alignment_;
   Node* const size_;
 
   static inline AllocationType CheckAllocationType(AllocationType allocation) {
@@ -53,6 +74,15 @@ class MemoryLowering::AllocationGroup final : public ZoneObject {
       return AllocationType::kOld;
     }
     return allocation;
+  }
+
+  static inline AllocationAlignment CheckAllocationAlignment(
+      AllocationAlignment alignment) {
+    // When allocations alignment is not required don't bother aligning.
+    if (USE_ALLOCATION_ALIGNMENT_BOOL) {
+      return AllocationAlignment::kTaggedAligned;
+    }
+    return alignment;
   }
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(AllocationGroup);
@@ -130,8 +160,114 @@ Node* MemoryLowering::GetWasmInstanceNode() {
 
 #define __ gasm()->
 
+namespace {
+
+Builtin GetAllocationBuiltin(AllocationType allocation_type,
+                             AllocationAlignment alignment,
+                             AllowLargeObjects allow_large_objects) {
+  // TODO(v8:8875): consider merging these builtins.
+  if (allocation_type == AllocationType::kYoung) {
+    if (allow_large_objects == AllowLargeObjects::kTrue) {
+      switch (alignment) {
+        case AllocationAlignment::kTaggedAligned:
+          return Builtin::kAllocateInYoungGeneration;
+        case AllocationAlignment::kDoubleAligned:
+          return Builtin::kAllocateDoubleAlignedInYoungGeneration;
+        case AllocationAlignment::kDoubleUnaligned:
+          UNREACHABLE();
+      }
+    } else {
+      switch (alignment) {
+        case AllocationAlignment::kTaggedAligned:
+          //          return Builtin::kAllocateRegularInYoungGeneration;
+        case AllocationAlignment::kDoubleAligned:
+          return Builtin::kAllocateRegularDoubleAlignedInYoungGeneration;
+        case AllocationAlignment::kDoubleUnaligned:
+          return Builtin::kAllocateRegularDoubleUnalignedInYoungGeneration;
+      }
+    }
+  } else {
+    if (allow_large_objects == AllowLargeObjects::kTrue) {
+      switch (alignment) {
+        case AllocationAlignment::kTaggedAligned:
+          return Builtin::kAllocateInOldGeneration;
+        case AllocationAlignment::kDoubleAligned:
+          return Builtin::kAllocateDoubleAlignedInOldGeneration;
+        case AllocationAlignment::kDoubleUnaligned:
+          UNREACHABLE();
+      }
+    } else {
+      switch (alignment) {
+        case AllocationAlignment::kTaggedAligned:
+          //          return Builtin::kAllocateRegularInOldGeneration;
+        case AllocationAlignment::kDoubleAligned:
+          return Builtin::kAllocateRegularDoubleAlignedInOldGeneration;
+        case AllocationAlignment::kDoubleUnaligned:
+          return Builtin::kAllocateRegularDoubleUnalignedInOldGeneration;
+      }
+    }
+  }
+}
+
+}  // namespace
+
+Node* MemoryLowering::OnePointerFillerMapConstant() {
+  if (isolate_ != nullptr) {
+    return __ HeapConstant(
+        ReadOnlyRoots(isolate()).one_pointer_filler_map_handle());
+  } else {
+    // Wasm mode: producing isolate-independent code, loading the isolate
+    // address at runtime.
+#if V8_ENABLE_WEBASSEMBLY
+    Node* instance_node = GetWasmInstanceNode();
+    Node* isolate_root =
+        __ Load(MachineType::Pointer(), instance_node,
+                __ IntPtrConstant(WasmInstanceObject::kIsolateRootOffset -
+                                  kHeapObjectTag));
+    int offset = IsolateData::root_slot_offset(RootIndex::kOnePointerFillerMap);
+
+    return __ BitcastWordToTagged(__ Load(MachineType::Pointer(), isolate_root,
+                                          __ IntPtrConstant(offset)));
+#else
+    UNREACHABLE();
+#endif  // V8_ENABLE_WEBASSEMBLY
+  }
+}
+
+Node* MemoryLowering::AlignTop(Node* top, AllocationAlignment alignment) {
+  switch (alignment) {
+    case AllocationAlignment::kTaggedAligned:
+      //      return top;
+
+    case AllocationAlignment::kDoubleAligned:
+    case AllocationAlignment::kDoubleUnaligned: {
+      auto done = __ MakeLabel(MachineType::PointerRepresentation());
+      {
+        // Speculatively write one-tagged filler at the allocation top.
+        __ Store(StoreRepresentation(MachineRepresentation::kTagged,
+                                     kNoWriteBarrier),
+                 top, __ IntPtrConstant(0), OnePointerFillerMapConstant());
+
+        Node* alignment_mask =
+            __ WordAnd(top, __ IntPtrConstant(kDoubleAlignmentMask));
+
+        // top is guaranteed to be at least 4-byte aligned.
+        if (alignment == AllocationAlignment::kDoubleUnaligned) {
+          // Converts 0 -> 4 and 4 -> 0, which is then added to the top.
+          alignment_mask =
+              __ WordXor(alignment_mask, __ IntPtrConstant(kTaggedSize));
+        }
+        Node* aligned_top = __ IntAdd(top, alignment_mask);
+        __ Goto(&done, aligned_top);
+      }
+      __ Bind(&done);
+      return done.PhiAt(0);
+    }
+  }
+}
+
 Reduction MemoryLowering::ReduceAllocateRaw(
-    Node* node, AllocationType allocation_type,
+    Node* node, AllocationType allocation_type, AllocationAlignment alignment,
     AllowLargeObjects allow_large_objects, AllocationState const** state_ptr) {
   DCHECK_EQ(IrOpcode::kAllocateRaw, node->opcode());
   DCHECK_IMPLIES(allocation_folding_ == AllocationFolding::kDoAllocationFolding,
@@ -139,10 +275,13 @@ Reduction MemoryLowering::ReduceAllocateRaw(
   if (FLAG_single_generation && allocation_type == AllocationType::kYoung) {
     allocation_type = AllocationType::kOld;
   }
-  // Code objects may have a maximum size smaller than kMaxHeapObjectSize due to
-  // guard pages. If we need to support allocating code here we would need to
-  // call MemoryChunkLayout::MaxRegularCodeObjectSize() at runtime.
+  // Code objects may have a maximum size smaller than kMaxHeapObjectSize due
+  // to guard pages. If we need to support allocating code here we would need
+  // to call MemoryChunkLayout::MaxRegularCodeObjectSize() at runtime.
   DCHECK_NE(allocation_type, AllocationType::kCode);
+  DCHECK_IMPLIES(allow_large_objects == AllowLargeObjects::kTrue,
+                 alignment == AllocationAlignment::kTaggedAligned ||
+                     alignment == AllocationAlignment::kDoubleAligned);
   Node* value;
   Node* size = node->InputAt(0);
   Node* effect = node->InputAt(1);
@@ -150,40 +289,22 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 
   gasm()->InitializeEffectControl(effect, control);
 
+  // TODO(ishell, v8:8875): use alignment value.
+  __ Comment(std::string("=== BOOM: alignment: ") +
+             AllocationAlignmentToString(alignment));
+
+  Builtin builtin =
+      GetAllocationBuiltin(allocation_type, alignment, allow_large_objects);
+
   Node* allocate_builtin;
   if (isolate_ != nullptr) {
-    if (allocation_type == AllocationType::kYoung) {
-      if (allow_large_objects == AllowLargeObjects::kTrue) {
-        allocate_builtin = __ AllocateInYoungGenerationStubConstant();
-      } else {
-        allocate_builtin = __ AllocateRegularInYoungGenerationStubConstant();
-      }
-    } else {
-      if (allow_large_objects == AllowLargeObjects::kTrue) {
-        allocate_builtin = __ AllocateInOldGenerationStubConstant();
-      } else {
-        allocate_builtin = __ AllocateRegularInOldGenerationStubConstant();
-      }
-    }
+    allocate_builtin =
+        __ HeapConstant(isolate()->builtins()->code_handle(builtin));
   } else {
     // This lowering is used by Wasm, where we compile isolate-independent
     // code. Builtin calls simply encode the target builtin ID, which will
     // be patched to the builtin's address later.
 #if V8_ENABLE_WEBASSEMBLY
-    Builtin builtin;
-    if (allocation_type == AllocationType::kYoung) {
-      if (allow_large_objects == AllowLargeObjects::kTrue) {
-        builtin = Builtin::kAllocateInYoungGeneration;
-      } else {
-        builtin = Builtin::kAllocateRegularInYoungGeneration;
-      }
-    } else {
-      if (allow_large_objects == AllowLargeObjects::kTrue) {
-        builtin = Builtin::kAllocateInOldGeneration;
-      } else {
-        builtin = Builtin::kAllocateRegularInOldGeneration;
-      }
-    }
     static_assert(std::is_same<Smi, BuiltinPtr>(), "BuiltinPtr must be Smi");
     allocate_builtin =
         graph()->NewNode(common()->NumberConstant(static_cast<int>(builtin)));
@@ -231,19 +352,48 @@ Reduction MemoryLowering::ReduceAllocateRaw(
   // Check if we can fold this allocation into a previous allocation represented
   // by the incoming {state}.
   IntPtrMatcher m(size);
-  if (m.IsInRange(0, kMaxRegularHeapObjectSize) && FLAG_inline_new &&
+  // TODO(v8:8875): support folding double-unaligned allocations (they'll also
+  // require patching the allocation builtin used on the slow path).
+  if (alignment != AllocationAlignment::kDoubleUnaligned &&
+      m.IsInRange(0, kMaxRegularHeapObjectSize) && FLAG_inline_new &&
       allocation_folding_ == AllocationFolding::kDoAllocationFolding) {
     intptr_t const object_size = m.ResolvedValue();
     AllocationState const* state = *state_ptr;
-    if (state->size() <= kMaxRegularHeapObjectSize - object_size &&
-        state->group()->allocation() == allocation_type) {
+    AllocationGroup* const group = state->group();
+    const intptr_t max_allowed_size =
+        kMaxRegularHeapObjectSize - object_size - kTaggedSize;
+    __ Comment("=== BOOM: allocation folding #10");
+
+    const bool alignment_requred =
+        alignment != AllocationAlignment::kTaggedAligned;
+    if (state->size() <= max_allowed_size &&
+        group->allocation() == allocation_type/* &&
+        (!alignment_requred || group->is_aligned())*/) {
+      Node* top = state->top();
+      intptr_t state_size = state->size();
+
+      if (alignment_requred) {
+        DCHECK_EQ(alignment, AllocationAlignment::kDoubleAligned);
+        const int expected_alignment_tag = kDoubleAlignmentDoubleAlignedTag;
+
+        if ((state_size & kDoubleAlignmentMask) != expected_alignment_tag) {
+          __ Comment("=== Adding alignment filler");
+          __ DebugBreak();
+          // Filler is required to align the allocation.
+          __ Store(StoreRepresentation(MachineRepresentation::kTagged,
+                                       kNoWriteBarrier),
+                   top, __ IntPtrConstant(0), OnePointerFillerMapConstant());
+          top = __ IntAdd(top, __ IntPtrConstant(kTaggedSize));
+          state_size += kTaggedSize;
+        }
+      }
+
       // We can fold this Allocate {node} into the allocation {group}
       // represented by the given {state}. Compute the upper bound for
       // the new {state}.
-      intptr_t const state_size = state->size() + object_size;
+      state_size += object_size;
 
       // Update the reservation check to the actual maximum upper bound.
-      AllocationGroup* const group = state->group();
       if (machine()->Is64()) {
         if (OpParameter<int64_t>(group->size()->op()) < state_size) {
           NodeProperties::ChangeOp(group->size(),
@@ -259,7 +409,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 
       // Update the allocation top with the new object allocation.
       // TODO(bmeurer): Defer writing back top as much as possible.
-      Node* top = __ IntAdd(state->top(), size);
+      top = __ IntAdd(top, size);
       __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                    kNoWriteBarrier),
                top_address, __ IntPtrConstant(0), top);
@@ -278,15 +428,30 @@ Reduction MemoryLowering::ReduceAllocateRaw(
       auto call_runtime = __ MakeDeferredLabel();
       auto done = __ MakeLabel(MachineType::PointerRepresentation());
 
-      // Setup a mutable reservation size node; will be patched as we fold
-      // additional allocations into this new group.
+      // Setup a mutable reservation size and reservation alignment nodes; will
+      // be patched as we fold additional allocations into this new group.
       Node* reservation_size = __ UniqueIntPtrConstant(object_size);
+      // Node* reservation_alignment = __ UniqueInt32Constant(alignment);
 
       // Load allocation top and limit.
       Node* top =
           __ Load(MachineType::Pointer(), top_address, __ IntPtrConstant(0));
       Node* limit =
           __ Load(MachineType::Pointer(), limit_address, __ IntPtrConstant(0));
+
+      // if (alignment != AllocationAlignment::kTaggedAligned)
+      {
+        __ Comment("=== BOOM: align top #10");
+        auto done_aligning_top =
+            __ MakeLabel(MachineType::PointerRepresentation());
+        // __ GotoIfNot(reservation_alignment, &done_aligning_top, top);
+        // Check if we can write filler at the top to align .
+        __ GotoIfNot(__ UintLessThan(top, limit), &call_runtime);
+        __ Goto(&done_aligning_top, AlignTop(top, alignment));
+
+        __ Bind(&done_aligning_top);
+        top = done_aligning_top.PhiAt(0);
+      }
 
       // Check if we need to collect garbage before we can start bump pointer
       // allocation (always done for folded allocations).
@@ -320,10 +485,12 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 
       // Start a new allocation group.
       AllocationGroup* group = zone()->New<AllocationGroup>(
-          value, allocation_type, reservation_size, zone());
+          value, allocation_type, alignment, reservation_size, zone());
       *state_ptr =
           AllocationState::Open(group, object_size, top, effect, zone());
     }
+    __ Comment("=== BOOM: allocation folding #50");
+
   } else {
     auto call_runtime = __ MakeDeferredLabel();
     auto done = __ MakeLabel(MachineRepresentation::kTaggedPointer);
@@ -333,6 +500,18 @@ Reduction MemoryLowering::ReduceAllocateRaw(
         __ Load(MachineType::Pointer(), top_address, __ IntPtrConstant(0));
     Node* limit =
         __ Load(MachineType::Pointer(), limit_address, __ IntPtrConstant(0));
+
+    switch (alignment) {
+      case AllocationAlignment::kTaggedAligned:
+        break;
+
+      case AllocationAlignment::kDoubleAligned:
+      case AllocationAlignment::kDoubleUnaligned:
+        // Check if we can write filler at the top.
+        __ GotoIfNot(__ UintLessThan(top, limit), &call_runtime);
+        top = AlignTop(top, alignment);
+        break;
+    }
 
     // Compute the new top.
     Node* new_top = __ IntAdd(top, size);
@@ -348,6 +527,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              top_address, __ IntPtrConstant(0), new_top);
+
     __ Goto(&done, __ BitcastWordToTagged(
                        __ IntAdd(top, __ IntPtrConstant(kHeapObjectTag))));
 
@@ -362,8 +542,8 @@ Reduction MemoryLowering::ReduceAllocateRaw(
 
     if (state_ptr) {
       // Create an unfoldable allocation group.
-      AllocationGroup* group =
-          zone()->New<AllocationGroup>(value, allocation_type, zone());
+      AllocationGroup* group = zone()->New<AllocationGroup>(
+          value, allocation_type, alignment, zone());
       *state_ptr = AllocationState::Closed(group, effect, zone());
     }
   }
@@ -623,6 +803,7 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node) {
   DCHECK_EQ(IrOpcode::kAllocateRaw, node->opcode());
   const AllocateParameters& allocation = AllocateParametersOf(node->op());
   return ReduceAllocateRaw(node, allocation.allocation_type(),
+                           allocation.allocation_alignment(),
                            allocation.allow_large_objects(), nullptr);
 }
 
@@ -647,18 +828,22 @@ WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
 
 MemoryLowering::AllocationGroup::AllocationGroup(Node* node,
                                                  AllocationType allocation,
+                                                 AllocationAlignment alignment,
                                                  Zone* zone)
     : node_ids_(zone),
       allocation_(CheckAllocationType(allocation)),
+      alignment_(CheckAllocationAlignment(alignment)),
       size_(nullptr) {
   node_ids_.insert(node->id());
 }
 
 MemoryLowering::AllocationGroup::AllocationGroup(Node* node,
                                                  AllocationType allocation,
+                                                 AllocationAlignment alignment,
                                                  Node* size, Zone* zone)
     : node_ids_(zone),
       allocation_(CheckAllocationType(allocation)),
+      alignment_(CheckAllocationAlignment(alignment)),
       size_(size) {
   node_ids_.insert(node->id());
 }

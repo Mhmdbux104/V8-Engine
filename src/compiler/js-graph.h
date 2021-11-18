@@ -78,36 +78,32 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   void GetCachedNodes(NodeVector* nodes);
 
 // Cached global nodes.
-#define CACHED_GLOBAL_LIST(V)                     \
-  V(AllocateInYoungGenerationStubConstant)        \
-  V(AllocateRegularInYoungGenerationStubConstant) \
-  V(AllocateInOldGenerationStubConstant)          \
-  V(AllocateRegularInOldGenerationStubConstant)   \
-  V(ArrayConstructorStubConstant)                 \
-  V(BigIntMapConstant)                            \
-  V(BooleanMapConstant)                           \
-  V(ToNumberBuiltinConstant)                      \
-  V(PlainPrimitiveToNumberBuiltinConstant)        \
-  V(EmptyFixedArrayConstant)                      \
-  V(EmptyStringConstant)                          \
-  V(FixedArrayMapConstant)                        \
-  V(PropertyArrayMapConstant)                     \
-  V(FixedDoubleArrayMapConstant)                  \
-  V(WeakFixedArrayMapConstant)                    \
-  V(HeapNumberMapConstant)                        \
-  V(OptimizedOutConstant)                         \
-  V(StaleRegisterConstant)                        \
-  V(UndefinedConstant)                            \
-  V(TheHoleConstant)                              \
-  V(TrueConstant)                                 \
-  V(FalseConstant)                                \
-  V(NullConstant)                                 \
-  V(ZeroConstant)                                 \
-  V(MinusZeroConstant)                            \
-  V(OneConstant)                                  \
-  V(MinusOneConstant)                             \
-  V(NaNConstant)                                  \
-  V(EmptyStateValues)                             \
+#define CACHED_GLOBAL_LIST(V)              \
+  V(ArrayConstructorStubConstant)          \
+  V(BigIntMapConstant)                     \
+  V(BooleanMapConstant)                    \
+  V(ToNumberBuiltinConstant)               \
+  V(PlainPrimitiveToNumberBuiltinConstant) \
+  V(EmptyFixedArrayConstant)               \
+  V(EmptyStringConstant)                   \
+  V(FixedArrayMapConstant)                 \
+  V(PropertyArrayMapConstant)              \
+  V(FixedDoubleArrayMapConstant)           \
+  V(WeakFixedArrayMapConstant)             \
+  V(HeapNumberMapConstant)                 \
+  V(OptimizedOutConstant)                  \
+  V(StaleRegisterConstant)                 \
+  V(UndefinedConstant)                     \
+  V(TheHoleConstant)                       \
+  V(TrueConstant)                          \
+  V(FalseConstant)                         \
+  V(NullConstant)                          \
+  V(ZeroConstant)                          \
+  V(MinusZeroConstant)                     \
+  V(OneConstant)                           \
+  V(MinusOneConstant)                      \
+  V(NaNConstant)                           \
+  V(EmptyStateValues)                      \
   V(SingleDeadTypedStateValues)
 
 // Cached global node accessor methods.

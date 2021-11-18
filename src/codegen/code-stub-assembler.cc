@@ -27,6 +27,7 @@
 #include "src/objects/ordered-hash-table-inl.h"
 #include "src/objects/property-cell.h"
 #include "src/roots/roots.h"
+#include "src/runtime/runtime.h"  // For RtAllocationFlags
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-objects.h"
@@ -1205,164 +1206,10 @@ void CodeStubAssembler::GotoIfForceSlowPath(Label* if_true) {
 #endif
 }
 
-TNode<HeapObject> CodeStubAssembler::AllocateRaw(TNode<IntPtrT> size_in_bytes,
-                                                 AllocationFlags flags,
-                                                 TNode<RawPtrT> top_address,
-                                                 TNode<RawPtrT> limit_address) {
-  Label if_out_of_memory(this, Label::kDeferred);
-
-  // TODO(jgruber,jkummerow): Extract the slow paths (= probably everything
-  // but bump pointer allocation) into a builtin to save code space. The
-  // size_in_bytes check may be moved there as well since a non-smi
-  // size_in_bytes probably doesn't fit into the bump pointer region
-  // (double-check that).
-
-  intptr_t size_in_bytes_constant;
-  bool size_in_bytes_is_constant = false;
-  if (TryToIntPtrConstant(size_in_bytes, &size_in_bytes_constant)) {
-    size_in_bytes_is_constant = true;
-    CHECK(Internals::IsValidSmi(size_in_bytes_constant));
-    CHECK_GT(size_in_bytes_constant, 0);
-  } else {
-    GotoIfNot(IsValidPositiveSmi(size_in_bytes), &if_out_of_memory);
-  }
-
-  TNode<RawPtrT> top = Load<RawPtrT>(top_address);
-  TNode<RawPtrT> limit = Load<RawPtrT>(limit_address);
-
-  // If there's not enough space, call the runtime.
-  TVARIABLE(Object, result);
-  Label runtime_call(this, Label::kDeferred), no_runtime_call(this), out(this);
-
-  bool needs_double_alignment = flags & AllocationFlag::kDoubleAlignment;
-  bool allow_large_object_allocation =
-      flags & AllocationFlag::kAllowLargeObjectAllocation;
-
-  if (allow_large_object_allocation) {
-    Label next(this);
-    GotoIf(IsRegularHeapObjectSize(size_in_bytes), &next);
-
-    TNode<Smi> runtime_flags = SmiConstant(Smi::FromInt(
-        AllocateDoubleAlignFlag::encode(needs_double_alignment) |
-        AllowLargeObjectAllocationFlag::encode(allow_large_object_allocation)));
-    if (FLAG_young_generation_large_objects) {
-      result =
-          CallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
-                      SmiTag(size_in_bytes), runtime_flags);
-    } else {
-      result =
-          CallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
-                      SmiTag(size_in_bytes), runtime_flags);
-    }
-    Goto(&out);
-
-    BIND(&next);
-  }
-
-  TVARIABLE(IntPtrT, adjusted_size, size_in_bytes);
-
-  if (needs_double_alignment) {
-    Label next(this);
-    GotoIfNot(WordAnd(top, IntPtrConstant(kDoubleAlignmentMask)), &next);
-
-    adjusted_size = IntPtrAdd(size_in_bytes, IntPtrConstant(4));
-    Goto(&next);
-
-    BIND(&next);
-  }
-
-  TNode<IntPtrT> new_top =
-      IntPtrAdd(UncheckedCast<IntPtrT>(top), adjusted_size.value());
-
-  Branch(UintPtrGreaterThanOrEqual(new_top, limit), &runtime_call,
-         &no_runtime_call);
-
-  BIND(&runtime_call);
-  {
-    TNode<Smi> runtime_flags = SmiConstant(Smi::FromInt(
-        AllocateDoubleAlignFlag::encode(needs_double_alignment) |
-        AllowLargeObjectAllocationFlag::encode(allow_large_object_allocation)));
-    if (flags & AllocationFlag::kPretenured) {
-      result =
-          CallRuntime(Runtime::kAllocateInOldGeneration, NoContextConstant(),
-                      SmiTag(size_in_bytes), runtime_flags);
-    } else {
-      result =
-          CallRuntime(Runtime::kAllocateInYoungGeneration, NoContextConstant(),
-                      SmiTag(size_in_bytes), runtime_flags);
-    }
-    Goto(&out);
-  }
-
-  // When there is enough space, return `top' and bump it up.
-  BIND(&no_runtime_call);
-  {
-    StoreNoWriteBarrier(MachineType::PointerRepresentation(), top_address,
-                        new_top);
-
-    TVARIABLE(IntPtrT, address, UncheckedCast<IntPtrT>(top));
-
-    if (needs_double_alignment) {
-      Label next(this);
-      GotoIf(IntPtrEqual(adjusted_size.value(), size_in_bytes), &next);
-
-      // Store a filler and increase the address by 4.
-      StoreNoWriteBarrier(MachineRepresentation::kTagged, top,
-                          OnePointerFillerMapConstant());
-      address = IntPtrAdd(UncheckedCast<IntPtrT>(top), IntPtrConstant(4));
-      Goto(&next);
-
-      BIND(&next);
-    }
-
-    result = BitcastWordToTagged(
-        IntPtrAdd(address.value(), IntPtrConstant(kHeapObjectTag)));
-    Goto(&out);
-  }
-
-  if (!size_in_bytes_is_constant) {
-    BIND(&if_out_of_memory);
-    CallRuntime(Runtime::kFatalProcessOutOfMemoryInAllocateRaw,
-                NoContextConstant());
-    Unreachable();
-  }
-
-  BIND(&out);
-  return UncheckedCast<HeapObject>(result.value());
-}
-
-TNode<HeapObject> CodeStubAssembler::AllocateRawUnaligned(
-    TNode<IntPtrT> size_in_bytes, AllocationFlags flags,
-    TNode<RawPtrT> top_address, TNode<RawPtrT> limit_address) {
-  DCHECK_EQ(flags & AllocationFlag::kDoubleAlignment, 0);
-  return AllocateRaw(size_in_bytes, flags, top_address, limit_address);
-}
-
-TNode<HeapObject> CodeStubAssembler::AllocateRawDoubleAligned(
-    TNode<IntPtrT> size_in_bytes, AllocationFlags flags,
-    TNode<RawPtrT> top_address, TNode<RawPtrT> limit_address) {
-#if defined(V8_HOST_ARCH_32_BIT)
-  return AllocateRaw(size_in_bytes, flags | AllocationFlag::kDoubleAlignment,
-                     top_address, limit_address);
-#elif defined(V8_HOST_ARCH_64_BIT)
-#ifdef V8_COMPRESS_POINTERS
-  // TODO(ishell, v8:8875): Consider using aligned allocations once the
-  // allocation alignment inconsistency is fixed. For now we keep using
-  // unaligned access since both x64 and arm64 architectures (where pointer
-  // compression is supported) allow unaligned access to doubles and full words.
-#endif  // V8_COMPRESS_POINTERS
-  // Allocation on 64 bit machine is naturally double aligned
-  return AllocateRaw(size_in_bytes, flags & ~AllocationFlag::kDoubleAlignment,
-                     top_address, limit_address);
-#else
-#error Architecture not supported
-#endif
-}
-
 TNode<HeapObject> CodeStubAssembler::AllocateInNewSpace(
     TNode<IntPtrT> size_in_bytes, AllocationFlags flags) {
   DCHECK(flags == AllocationFlag::kNone ||
-         flags == AllocationFlag::kDoubleAlignment);
+         flags == AllocationFlag::kDoubleAligned);
   CSA_DCHECK(this, IsRegularHeapObjectSize(size_in_bytes));
   return Allocate(size_in_bytes, flags);
 }
@@ -1376,8 +1223,9 @@ TNode<HeapObject> CodeStubAssembler::Allocate(TNode<IntPtrT> size_in_bytes,
       flags & AllocationFlag::kAllowLargeObjectAllocation;
   // For optimized allocations, we don't allow the allocation to happen in a
   // different generation than requested.
-  bool const always_allocated_in_requested_space =
-      !new_space || !allow_large_objects || FLAG_young_generation_large_objects;
+  // bool const always_allocated_in_requested_space =
+  //     !new_space || !allow_large_objects ||
+  //     FLAG_young_generation_large_objects;
   if (!allow_large_objects) {
     intptr_t size_constant;
     if (TryToIntPtrConstant(size_in_bytes, &size_constant)) {
@@ -1386,60 +1234,81 @@ TNode<HeapObject> CodeStubAssembler::Allocate(TNode<IntPtrT> size_in_bytes,
       CSA_DCHECK(this, IsRegularHeapObjectSize(size_in_bytes));
     }
   }
-  if (!(flags & AllocationFlag::kDoubleAlignment) &&
-      always_allocated_in_requested_space) {
-    return OptimizedAllocate(
-        size_in_bytes,
-        new_space ? AllocationType::kYoung : AllocationType::kOld,
-        allow_large_objects ? AllowLargeObjects::kTrue
-                            : AllowLargeObjects::kFalse);
+  // TODO(ishell, v8:8875): Support other kinds of alignments.
+  AllocationAlignment alignment = AllocationAlignment::kTaggedAligned;
+  DCHECK(!(flags & AllocationFlag::kDoubleAligned) ||
+         !(flags & AllocationFlag::kDoubleUnaligned));
+
+  if (flags & AllocationFlag::kDoubleAligned) {
+    Comment("=== Allocate: AllocationFlag::kDoubleAligned ===");
+    alignment = AllocationAlignment::kDoubleAligned;
+
+  } else if (flags & AllocationFlag::kDoubleUnaligned) {
+    Comment("=== Allocate: AllocationFlag::kDoubleUnaligned ===");
+    alignment = AllocationAlignment::kDoubleUnaligned;
   }
-  TNode<ExternalReference> top_address = ExternalConstant(
-      new_space
-          ? ExternalReference::new_space_allocation_top_address(isolate())
-          : ExternalReference::old_space_allocation_top_address(isolate()));
+  return OptimizedAllocate(
+      size_in_bytes, new_space ? AllocationType::kYoung : AllocationType::kOld,
+      alignment,
+      allow_large_objects ? AllowLargeObjects::kTrue
+                          : AllowLargeObjects::kFalse);
 
-#ifdef DEBUG
-  // New space is optional and if disabled both top and limit return
-  // kNullAddress.
-  if (ExternalReference::new_space_allocation_top_address(isolate())
-          .address() != kNullAddress) {
-    Address raw_top_address =
-        ExternalReference::new_space_allocation_top_address(isolate())
-            .address();
-    Address raw_limit_address =
-        ExternalReference::new_space_allocation_limit_address(isolate())
-            .address();
+  // AllocationAlignment alignment = AllocationAlignment::kTaggedAligned;
+  // if (!(flags & AllocationFlag::kDoubleAligned) &&
+  //     always_allocated_in_requested_space) {
+  //   return OptimizedAllocate(
+  //       size_in_bytes,
+  //       new_space ? AllocationType::kYoung : AllocationType::kOld, alignment,
+  //       allow_large_objects ? AllowLargeObjects::kTrue
+  //                           : AllowLargeObjects::kFalse);
+  // }
+  //   TNode<ExternalReference> top_address = ExternalConstant(
+  //       new_space
+  //           ? ExternalReference::new_space_allocation_top_address(isolate())
+  //           :
+  //           ExternalReference::old_space_allocation_top_address(isolate()));
 
-    CHECK_EQ(kSystemPointerSize, raw_limit_address - raw_top_address);
-  }
+  // #ifdef DEBUG
+  //   // New space is optional and if disabled both top and limit return
+  //   // kNullAddress.
+  //   if (ExternalReference::new_space_allocation_top_address(isolate())
+  //           .address() != kNullAddress) {
+  //     Address raw_top_address =
+  //         ExternalReference::new_space_allocation_top_address(isolate())
+  //             .address();
+  //     Address raw_limit_address =
+  //         ExternalReference::new_space_allocation_limit_address(isolate())
+  //             .address();
 
-  DCHECK_EQ(kSystemPointerSize,
-            ExternalReference::old_space_allocation_limit_address(isolate())
-                    .address() -
-                ExternalReference::old_space_allocation_top_address(isolate())
-                    .address());
-#endif
+  //     CHECK_EQ(kSystemPointerSize, raw_limit_address - raw_top_address);
+  //   }
 
-  TNode<IntPtrT> limit_address =
-      IntPtrAdd(ReinterpretCast<IntPtrT>(top_address),
-                IntPtrConstant(kSystemPointerSize));
+  //   DCHECK_EQ(kSystemPointerSize,
+  //             ExternalReference::old_space_allocation_limit_address(isolate())
+  //                     .address() -
+  //                 ExternalReference::old_space_allocation_top_address(isolate())
+  //                     .address());
+  // #endif
 
-  if (flags & AllocationFlag::kDoubleAlignment) {
-    return AllocateRawDoubleAligned(size_in_bytes, flags,
-                                    ReinterpretCast<RawPtrT>(top_address),
-                                    ReinterpretCast<RawPtrT>(limit_address));
-  } else {
-    return AllocateRawUnaligned(size_in_bytes, flags,
-                                ReinterpretCast<RawPtrT>(top_address),
-                                ReinterpretCast<RawPtrT>(limit_address));
-  }
+  //   TNode<IntPtrT> limit_address =
+  //       IntPtrAdd(ReinterpretCast<IntPtrT>(top_address),
+  //                 IntPtrConstant(kSystemPointerSize));
+
+  //   if (flags & AllocationFlag::kDoubleAligned) {
+  //     return AllocateRawDoubleAligned(size_in_bytes, flags,
+  //                                     ReinterpretCast<RawPtrT>(top_address),
+  //                                     ReinterpretCast<RawPtrT>(limit_address));
+  //   } else {
+  //     return AllocateRawUnaligned(size_in_bytes, flags,
+  //                                 ReinterpretCast<RawPtrT>(top_address),
+  //                                 ReinterpretCast<RawPtrT>(limit_address));
+  //   }
 }
 
 TNode<HeapObject> CodeStubAssembler::AllocateInNewSpace(int size_in_bytes,
                                                         AllocationFlags flags) {
   CHECK(flags == AllocationFlag::kNone ||
-        flags == AllocationFlag::kDoubleAlignment);
+        flags == AllocationFlag::kDoubleAligned);
   DCHECK_LE(size_in_bytes, kMaxRegularHeapObjectSize);
   return CodeStubAssembler::Allocate(IntPtrConstant(size_in_bytes), flags);
 }
@@ -3336,7 +3205,8 @@ void CodeStubAssembler::StoreCellValue(TNode<Cell> cell, TNode<Object> value,
 }
 
 TNode<HeapNumber> CodeStubAssembler::AllocateHeapNumber() {
-  TNode<HeapObject> result = Allocate(HeapNumber::kSize, AllocationFlag::kNone);
+  TNode<HeapObject> result =
+      Allocate(HeapNumber::kSize, AllocationFlag::kDoubleUnaligned);
   RootIndex heap_map_index = RootIndex::kHeapNumberMap;
   StoreMapNoWriteBarrier(result, heap_map_index);
   return UncheckedCast<HeapNumber>(result);
@@ -4062,7 +3932,6 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
       GotoIf(IsRegularHeapObjectSize(size), &next);
 
       CSA_CHECK(this, IsValidFastJSArrayCapacity(capacity));
-
       // Allocate and initialize the elements first. Full initialization is
       // needed because the upcoming JSArray allocation could trigger GC.
       elements = AllocateFixedArray(kind, capacity, allocation_flags);
@@ -4084,8 +3953,17 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
       BIND(&next);
     }
     // Fold all objects into a single new space allocation.
-    array =
-        AllocateUninitializedJSArray(array_map, length, allocation_site, size);
+    if (IsDoubleElementsKind(kind)) {
+      // The size of the JSArray and optional memento must not break double
+      // alignment of the elements.
+      DCHECK(IsAligned(elements_offset, kDoubleSize));
+      allocation_flags = AllocationFlag::kDoubleAligned;
+    } else {
+      allocation_flags = AllocationFlag::kNone;
+    }
+
+    array = AllocateUninitializedJSArray(array_map, length, allocation_site,
+                                         size, allocation_flags);
     elements = InnerAllocateElements(this, array.value(), elements_offset);
 
     StoreObjectFieldNoWriteBarrier(array.value(), JSObject::kElementsOffset,
@@ -4113,11 +3991,11 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
 TNode<JSArray> CodeStubAssembler::AllocateUninitializedJSArray(
     TNode<Map> array_map, TNode<Smi> length,
     base::Optional<TNode<AllocationSite>> allocation_site,
-    TNode<IntPtrT> size_in_bytes) {
+    TNode<IntPtrT> size_in_bytes, AllocationFlags allocation_flags) {
   CSA_SLOW_DCHECK(this, TaggedIsPositiveSmi(length));
 
   // Allocate space for the JSArray and the elements FixedArray in one go.
-  TNode<HeapObject> array = AllocateInNewSpace(size_in_bytes);
+  TNode<HeapObject> array = AllocateInNewSpace(size_in_bytes, allocation_flags);
 
   StoreMapNoWriteBarrier(array, array_map);
   StoreObjectFieldNoWriteBarrier(array, JSArray::kLengthOffset, length);
@@ -4297,7 +4175,7 @@ TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
 
   TNode<IntPtrT> total_size = GetFixedArrayAllocationSize(capacity, kind);
 
-  if (IsDoubleElementsKind(kind)) flags |= AllocationFlag::kDoubleAlignment;
+  if (IsDoubleElementsKind(kind)) flags |= AllocationFlag::kDoubleAligned;
   // Allocate both array and elements object, and initialize the JSArray.
   TNode<HeapObject> array = Allocate(total_size, flags);
   if (fixed_array_map) {

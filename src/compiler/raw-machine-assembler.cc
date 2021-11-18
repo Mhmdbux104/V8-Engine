@@ -79,11 +79,11 @@ Node* RawMachineAssembler::RelocatableIntPtrConstant(intptr_t value,
 }
 
 Node* RawMachineAssembler::OptimizedAllocate(
-    Node* size, AllocationType allocation,
+    Node* size, AllocationType allocation, AllocationAlignment alignment,
     AllowLargeObjects allow_large_objects) {
-  return AddNode(
-      simplified()->AllocateRaw(Type::Any(), allocation, allow_large_objects),
-      size);
+  return AddNode(simplified()->AllocateRaw(Type::Any(), allocation, alignment,
+                                           allow_large_objects),
+                 size);
 }
 
 Schedule* RawMachineAssembler::ExportForTest() {

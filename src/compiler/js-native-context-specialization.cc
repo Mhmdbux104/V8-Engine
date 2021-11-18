@@ -2463,6 +2463,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
           // Allocate a HeapNumber for the new property.
           AllocationBuilder a(jsgraph(), effect, control);
           a.Allocate(HeapNumber::kSize, AllocationType::kYoung,
+                     AllocationAlignment::kDoubleUnaligned,
                      Type::OtherInternal());
           a.Store(AccessBuilder::ForMap(),
                   MakeRef(broker(), factory()->heap_number_map()));
@@ -3384,7 +3385,7 @@ Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
   // Allocate and initialize the new properties.
   AllocationBuilder a(jsgraph(), effect, control);
   a.Allocate(PropertyArray::SizeFor(new_length), AllocationType::kYoung,
-             Type::OtherInternal());
+             AllocationAlignment::kTaggedAligned, Type::OtherInternal());
   a.Store(AccessBuilder::ForMap(), jsgraph()->PropertyArrayMapConstant());
   a.Store(AccessBuilder::ForPropertyArrayLengthAndHash(), new_length_and_hash);
   for (int i = 0; i < new_length; ++i) {

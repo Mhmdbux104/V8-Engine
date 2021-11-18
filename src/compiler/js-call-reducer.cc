@@ -1135,7 +1135,8 @@ TNode<JSArray> JSCallReducerAssembler::AllocateEmptyJSArray(
   MapRef map = native_context.GetInitialJSArrayMap(kind);
 
   AllocationBuilder ab(jsgraph(), effect(), control());
-  ab.Allocate(map.instance_size(), AllocationType::kYoung, Type::Array());
+  ab.Allocate(map.instance_size(), AllocationType::kYoung,
+              AllocationAlignment::kTaggedAligned, Type::Array());
   ab.Store(AccessBuilder::ForMap(), map);
   Node* empty_fixed_array = jsgraph()->EmptyFixedArrayConstant();
   ab.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),

@@ -14,6 +14,7 @@
 #include "src/objects/oddball.h"
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {
@@ -390,6 +391,10 @@ Node* GraphAssembler::Uint64Constant(uint64_t value) {
   return AddClonedNode(mcgraph()->Uint64Constant(value));
 }
 
+Node* GraphAssembler::UniqueInt32Constant(int32_t value) {
+  return AddNode(graph()->NewNode(common()->Int32Constant(value)));
+}
+
 Node* GraphAssembler::UniqueIntPtrConstant(intptr_t value) {
   return AddNode(graph()->NewNode(
       machine()->Is64()
@@ -408,6 +413,12 @@ Node* GraphAssembler::Float64Constant(double value) {
 TNode<HeapObject> JSGraphAssembler::HeapConstant(Handle<HeapObject> object) {
   return TNode<HeapObject>::UncheckedCast(
       AddClonedNode(jsgraph()->HeapConstant(object)));
+}
+
+TNode<HeapObject> JSGraphAssembler::UniqueHeapConstant(
+    Handle<HeapObject> object) {
+  return TNode<HeapObject>::UncheckedCast(
+      AddNode(graph()->NewNode(jsgraph()->common()->HeapConstant(object))));
 }
 
 TNode<Object> JSGraphAssembler::Constant(const ObjectRef& ref) {
@@ -528,10 +539,11 @@ Node* GraphAssembler::Projection(int index, Node* value) {
       graph()->NewNode(common()->Projection(index), value, control()));
 }
 
-Node* JSGraphAssembler::Allocate(AllocationType allocation, Node* size) {
-  return AddNode(
-      graph()->NewNode(simplified()->AllocateRaw(Type::Any(), allocation), size,
-                       effect(), control()));
+Node* JSGraphAssembler::Allocate(AllocationType allocation,
+                                 AllocationAlignment alignment, Node* size) {
+  return AddNode(graph()->NewNode(
+      simplified()->AllocateRaw(Type::Any(), allocation, alignment), size,
+      effect(), control()));
 }
 
 Node* JSGraphAssembler::LoadField(FieldAccess const& access, Node* object) {
@@ -710,6 +722,16 @@ Node* GraphAssembler::TypeGuard(Type type, Node* value) {
 Node* GraphAssembler::Checkpoint(FrameState frame_state) {
   return AddNode(graph()->NewNode(common()->Checkpoint(), frame_state, effect(),
                                   control()));
+}
+
+Node* GraphAssembler::Comment(const std::string& msg) {
+  if (!FLAG_code_comments) return nullptr;
+  size_t length = msg.length() + 1;
+  //  char* zone_buffer = graph()->zone()->NewArray<char>(length);
+  char* zone_buffer = reinterpret_cast<char*>(malloc(length));
+  MemCopy(zone_buffer, msg.c_str(), length);
+  return AddNode(
+      graph()->NewNode(machine()->Comment(zone_buffer), effect(), control()));
 }
 
 Node* GraphAssembler::DebugBreak() {

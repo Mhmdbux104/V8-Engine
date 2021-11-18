@@ -751,7 +751,7 @@ Reduction JSCreateLowering::ReduceJSCreateArrayIterator(Node* node) {
   // Create the JSArrayIterator result.
   AllocationBuilder a(jsgraph(), effect, control);
   a.Allocate(JSArrayIterator::kHeaderSize, AllocationType::kYoung,
-             Type::OtherObject());
+             AllocationAlignment::kTaggedAligned, Type::OtherObject());
   a.Store(AccessBuilder::ForMap(),
           native_context().initial_array_iterator_map());
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
@@ -862,7 +862,7 @@ Reduction JSCreateLowering::ReduceJSCreateCollectionIterator(Node* node) {
   // Create the JSCollectionIterator result.
   AllocationBuilder a(jsgraph(), effect, control);
   a.Allocate(JSCollectionIterator::kHeaderSize, AllocationType::kYoung,
-             Type::OtherObject());
+             AllocationAlignment::kTaggedAligned, Type::OtherObject());
   a.Store(AccessBuilder::ForMap(),
           MapForCollectionIterationKind(native_context(), p.collection_kind(),
                                         p.iteration_kind()));
@@ -906,7 +906,7 @@ Reduction JSCreateLowering::ReduceJSCreateBoundFunction(Node* node) {
   // Create the JSBoundFunction result.
   AllocationBuilder a(jsgraph(), effect, control);
   a.Allocate(JSBoundFunction::kHeaderSize, AllocationType::kYoung,
-             Type::BoundFunction());
+             AllocationAlignment::kTaggedAligned, Type::BoundFunction());
   a.Store(AccessBuilder::ForMap(), map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
           jsgraph()->EmptyFixedArrayConstant());
@@ -958,7 +958,8 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   // Emit code to allocate the JSFunction instance.
   STATIC_ASSERT(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   AllocationBuilder a(jsgraph(), effect, control);
-  a.Allocate(function_map.instance_size(), allocation, Type::Function());
+  a.Allocate(function_map.instance_size(), allocation,
+             AllocationAlignment::kTaggedAligned, Type::Function());
   a.Store(AccessBuilder::ForMap(), function_map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
           jsgraph()->EmptyFixedArrayConstant());
@@ -1017,7 +1018,7 @@ Reduction JSCreateLowering::ReduceJSCreateStringIterator(Node* node) {
   // Allocate new iterator and attach the iterator to this string.
   AllocationBuilder a(jsgraph(), effect, graph()->start());
   a.Allocate(JSStringIterator::kHeaderSize, AllocationType::kYoung,
-             Type::OtherObject());
+             AllocationAlignment::kTaggedAligned, Type::OtherObject());
   a.Store(AccessBuilder::ForMap(), map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
           jsgraph()->EmptyFixedArrayConstant());
@@ -1364,7 +1365,8 @@ Reduction JSCreateLowering::ReduceJSCreateObject(Node* node) {
     int size = NameDictionary::SizeFor(length);
 
     AllocationBuilder a(jsgraph(), effect, control);
-    a.Allocate(size, AllocationType::kYoung, Type::Any());
+    a.Allocate(size, AllocationType::kYoung,
+               AllocationAlignment::kTaggedAligned, Type::Any());
     a.Store(AccessBuilder::ForMap(), map);
     // Initialize FixedArray fields.
     a.Store(AccessBuilder::ForFixedArrayLength(),
@@ -1400,7 +1402,8 @@ Reduction JSCreateLowering::ReduceJSCreateObject(Node* node) {
   // Emit code to allocate the JSObject instance for the given
   // {instance_map}.
   AllocationBuilder a(jsgraph(), effect, control);
-  a.Allocate(instance_size, AllocationType::kYoung, Type::Any());
+  a.Allocate(instance_size, AllocationType::kYoung,
+             AllocationAlignment::kTaggedAligned, Type::Any());
   a.Store(AccessBuilder::ForMap(), instance_map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHash(), properties);
   a.Store(AccessBuilder::ForJSObjectElements(),
@@ -1769,7 +1772,8 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
       double number = boilerplate_value.AsHeapNumber().value();
       // Allocate a mutable HeapNumber box and store the value into it.
       AllocationBuilder builder(jsgraph(), effect, control);
-      builder.Allocate(HeapNumber::kSize, allocation);
+      builder.Allocate(HeapNumber::kSize, allocation,
+                       AllocationAlignment::kDoubleUnaligned);
       builder.Store(AccessBuilder::ForMap(),
                     MakeRef(broker(), factory()->heap_number_map()));
       builder.Store(AccessBuilder::ForHeapNumberValue(),
@@ -1810,6 +1814,7 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
   // Actually allocate and initialize the object.
   AllocationBuilder builder(jsgraph(), effect, control);
   builder.Allocate(boilerplate_map.instance_size(), allocation,
+                   AllocationAlignment::kTaggedAligned,
                    Type::For(boilerplate_map));
   builder.Store(AccessBuilder::ForMap(), boilerplate_map);
   builder.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
@@ -1909,7 +1914,7 @@ Node* JSCreateLowering::AllocateLiteralRegExp(
 
   AllocationBuilder builder(jsgraph(), effect, control);
   builder.Allocate(JSRegExp::Size(), AllocationType::kYoung,
-                   Type::For(initial_map));
+                   AllocationAlignment::kTaggedAligned, Type::For(initial_map));
   builder.Store(AccessBuilder::ForMap(), initial_map);
   builder.Store(AccessBuilder::ForJSObjectPropertiesOrHash(),
                 jsgraph()->EmptyFixedArrayConstant());

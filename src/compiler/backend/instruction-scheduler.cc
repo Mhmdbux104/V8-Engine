@@ -262,7 +262,6 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
     case kArchStackSlot:  // Despite its name this opcode will produce a
                           // reference to a frame slot, so it is not affected
                           // by the arm64 dual stack issues mentioned below.
-    case kArchComment:
     case kArchDeoptimize:
     case kArchJmp:
     case kArchBinarySearchSwitch:
@@ -311,6 +310,7 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
     case kArchAbortCSADcheck:
       return kHasSideEffect;
 
+    case kArchComment:
     case kArchDebugBreak:
       return kIsBarrier;
 

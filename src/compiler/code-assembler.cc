@@ -963,9 +963,9 @@ Node* CodeAssembler::Projection(int index, Node* value) {
 
 TNode<HeapObject> CodeAssembler::OptimizedAllocate(
     TNode<IntPtrT> size, AllocationType allocation,
-    AllowLargeObjects allow_large_objects) {
+    AllocationAlignment alignment, AllowLargeObjects allow_large_objects) {
   return UncheckedCast<HeapObject>(raw_assembler()->OptimizedAllocate(
-      size, allocation, allow_large_objects));
+      size, allocation, alignment, allow_large_objects));
 }
 
 void CodeAssembler::HandleException(Node* node) {

@@ -835,8 +835,14 @@ DebugInfo::SideEffectState BuiltinGetSideEffectState(Builtin id) {
     case Builtin::kStrictPoisonPillThrower:
     case Builtin::kAllocateInYoungGeneration:
     case Builtin::kAllocateInOldGeneration:
+    case Builtin::kAllocateDoubleAlignedInYoungGeneration:
+    case Builtin::kAllocateDoubleAlignedInOldGeneration:
     case Builtin::kAllocateRegularInYoungGeneration:
     case Builtin::kAllocateRegularInOldGeneration:
+    case Builtin::kAllocateRegularDoubleAlignedInYoungGeneration:
+    case Builtin::kAllocateRegularDoubleAlignedInOldGeneration:
+    case Builtin::kAllocateRegularDoubleUnalignedInYoungGeneration:
+    case Builtin::kAllocateRegularDoubleUnalignedInOldGeneration:
       return DebugInfo::kHasNoSideEffect;
 
 #ifdef V8_INTL_SUPPORT
