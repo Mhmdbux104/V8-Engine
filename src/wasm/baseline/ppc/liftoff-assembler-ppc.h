@@ -410,14 +410,22 @@ void LiftoffAssembler::Load(LiftoffRegister dst, Register src_addr,
       break;
     case LoadType::kF32Load:
       if (is_load_mem) {
-        LoadF32LE(dst.fp(), src_op, r0, ip);
+        // Can't use `ip`, it's use used as offset_reg.
+        Register scratch = GetRegisterThatIsNotOneOf(src_addr, offset_reg);
+        push(scratch);
+        LoadF32LE(dst.fp(), src_op, r0, scratch);
+        pop(scratch);
       } else {
         LoadF32(dst.fp(), src_op, r0);
       }
       break;
     case LoadType::kF64Load:
       if (is_load_mem) {
+        // Can't use `ip`, it's use used as offset_reg.
+        Register scratch = GetRegisterThatIsNotOneOf(src_addr, offset_reg);
+        push(scratch);
         LoadF64LE(dst.fp(), src_op, r0, ip);
+        pop(scratch);
       } else {
         LoadF64(dst.fp(), src_op, r0);
       }
