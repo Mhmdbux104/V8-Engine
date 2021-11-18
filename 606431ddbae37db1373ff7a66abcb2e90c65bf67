@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3bee84c_f6abc672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-11-18T00:36:46Z",
+      "side": 1,
+      "message": "Hi Clemens, I opened bug 12406 because we are seeing crashes probably caused by the inlining of JStoWasm calls. So I would disable this feature while we look for the root cause.",
+      "revId": "606431ddbae37db1373ff7a66abcb2e90c65bf67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
