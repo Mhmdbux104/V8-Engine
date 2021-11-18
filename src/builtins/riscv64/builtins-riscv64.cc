@@ -2351,8 +2351,11 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   // -----------------------------------
   __ AssertFunction(a1);
 
+<<<<<<< HEAD   (de1de0 Version 9.6.180.17)
   // See ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList)
   // Check that function is not a "classConstructor".
+=======
+>>>>>>> CHANGE (3e40f8 Add check for class constructor to CallFunction)
   Label class_constructor;
   __ LoadTaggedPointerField(
       a2, FieldMemOperand(a1, JSFunction::kSharedFunctionInfoOffset));
