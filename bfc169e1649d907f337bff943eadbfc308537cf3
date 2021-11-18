@@ -16,6 +16,29 @@
       "message": "PTAL. This is the first cleanup in a series to prepare the code for compaction of safepoint entries.",
       "revId": "bfc169e1649d907f337bff943eadbfc308537cf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee6c872_6151a7db",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-18T12:36:35Z",
+      "side": 1,
+      "message": "This should be -1 now, to match lines 56/57. Please update the comments (lines 180 and 193) too.",
+      "range": {
+        "startLine": 195,
+        "startChar": 36,
+        "endLine": 195,
+        "endChar": 46
+      },
+      "revId": "bfc169e1649d907f337bff943eadbfc308537cf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
