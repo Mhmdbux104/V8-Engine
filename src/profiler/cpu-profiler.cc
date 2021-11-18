@@ -222,7 +222,7 @@ void ProfilerEventsProcessor::CodeEventHandler(
       AddDeoptStack(pc, fp_to_sp_delta);
       break;
     }
-    case CodeEventRecord::NONE:
+    case CodeEventRecord::NO_EVENT:
     case CodeEventRecord::REPORT_BUILTIN:
       UNREACHABLE();
   }

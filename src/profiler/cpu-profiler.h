@@ -44,7 +44,7 @@ class Symbolizer;
 class CodeEventRecord {
  public:
 #define DECLARE_TYPE(type, ignore) type,
-  enum Type { NONE = 0, VM_EVENTS_TYPE_LIST(DECLARE_TYPE) };
+  enum Type { NO_EVENT = 0, VM_EVENTS_TYPE_LIST(DECLARE_TYPE) };
 #undef DECLARE_TYPE
 
   Type type;
@@ -135,7 +135,7 @@ class CodeDeleteEventRecord : public CodeEventRecord {
 class CodeEventsContainer {
  public:
   explicit CodeEventsContainer(
-      CodeEventRecord::Type type = CodeEventRecord::NONE) {
+      CodeEventRecord::Type type = CodeEventRecord::NO_EVENT) {
     generic.type = type;
   }
   union  {
