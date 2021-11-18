@@ -1,7 +1,7 @@
 Debugger.setInstrumentationBreakpoint
 
 Running test: testSetTwice
-set breakpoint..
+set breakpoint
 {
     breakpointId : <breakpointId>
 }

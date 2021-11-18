@@ -1,0 +1,8 @@
+Test that all 'other' reasons are explicitly encoded on a pause event
+
+Running test: testBreakpointPauseReason
+Paused with reason: instrumentation and data: {"url":"foo.js","scriptId":"3"}.
+Paused with reason: other and data: {}.
+
+Running test: testTriggeredPausePauseReason
+Paused with reason: ambiguous and data: {"reasons":[{"reason":"instrumentation","auxData":{"url":"expr.js","scriptId":"4"}},{"reason":"other"}]}.
