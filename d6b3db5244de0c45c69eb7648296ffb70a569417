@@ -33,6 +33,24 @@
       "message": "So this generator did not emit anything in Milo config?",
       "revId": "d6b3db5244de0c45c69eb7648296ffb70a569417",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f4c377b_58bfbfe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-18T08:54:27Z",
+      "side": 1,
+      "message": "Not anymore after Al removed the sanitizer builders from the original console and \"officially\" moved them to memory console. It already got obsolete with that change. But it was useful that this has populated the milo cache and its build history before that switch.",
+      "parentUuid": "98696e6a_9e05492b",
+      "revId": "d6b3db5244de0c45c69eb7648296ffb70a569417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
