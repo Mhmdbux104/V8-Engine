@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c304a862_52ec305b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-18T18:24:42Z",
+      "side": 1,
+      "message": "Camillo for src/libsampler\nMaya for src/compiler and src/objects\nPtal, thanks!",
+      "revId": "419e1f00878e8f39ea02f02130357b4f054fa44c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
