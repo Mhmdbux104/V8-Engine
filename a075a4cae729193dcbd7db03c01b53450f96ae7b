@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "a075a4cae729193dcbd7db03c01b53450f96ae7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9840112a_7df43a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-18T16:34:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a075a4cae729193dcbd7db03c01b53450f96ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "482c81be_6b02bcf7",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-18T16:34:10Z",
+      "side": 1,
+      "message": "nit: You can return after this since sweeping is atomic and sweeper_.FinishIfRunning(); will be no-op.",
+      "range": {
+        "startLine": 100,
+        "startChar": 59,
+        "endLine": 100,
+        "endChar": 66
+      },
+      "revId": "a075a4cae729193dcbd7db03c01b53450f96ae7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
