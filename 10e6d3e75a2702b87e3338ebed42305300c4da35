@@ -34,6 +34,24 @@
       "parentUuid": "74dd8f9d_4ca64db7",
       "revId": "10e6d3e75a2702b87e3338ebed42305300c4da35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af3f319_9f8abdba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-18T13:19:44Z",
+      "side": 1,
+      "message": "Discussed offline: I\u0027ll add compaction to the DependentCode growth in a followup.",
+      "parentUuid": "152df173_229c004b",
+      "revId": "10e6d3e75a2702b87e3338ebed42305300c4da35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
