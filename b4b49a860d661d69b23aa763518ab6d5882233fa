@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1249c9a4_8ecdec7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-19T19:30:44Z",
+      "side": 1,
+      "message": "LGTM still stands. ",
+      "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4c245a7_89b0fd09",
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "Yea good point, since this is a factory method it can return empty.\n\nFrom the caller\u0027s perspective, would it be better to get a crash, or get an empty result? If Wasm support was disabled, the caller would get an empty MaybeLocal, and might be harder to figure out what the issue is (maybe the bytes are malformed?), because there are no errors at all.\n\nAlthough a crash will also not point directly at the issue, it is at least louder.\n\nBut this problem is a bit made-up.",
       "parentUuid": "b4c245a7_89b0fd09",
+      "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23270de9_80b698dd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7886,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-19T19:30:44Z",
+      "side": 1,
+      "message": "Good point. An embedder who disables Wasm should never call this method. Maybe make it a FATAL with an explicit error message?",
+      "parentUuid": "2d309e69_75587163",
       "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
