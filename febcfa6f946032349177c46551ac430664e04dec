@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c8b270_79163eb4",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-19T10:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6742cc_a42a11d1",
+      "revId": "febcfa6f946032349177c46551ac430664e04dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00b13eaa_ce580e04",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "786b43aa_55ffa836",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1876,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-19T10:30:39Z",
+      "side": 1,
+      "message": "Moved it to simulator-base.h, as it has a corresponding .cc file.",
+      "parentUuid": "00b13eaa_ce580e04",
+      "revId": "febcfa6f946032349177c46551ac430664e04dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7fa145f2_f4513914",
         "filename": "src/execution/isolate.h",
         "patchSetId": 11
@@ -48,6 +84,24 @@
       "writtenOn": "2021-11-18T09:15:28Z",
       "side": 1,
       "message": "Please consistent names; I\u0027d suggest just \u0027SimulatorData/simulator_data\u0027 and rename the getter to \u0027simulator_data()\u0027 since it\u0027s a plain getter.",
+      "revId": "febcfa6f946032349177c46551ac430664e04dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba663de0_d9ffaa29",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-19T10:30:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa145f2_f4513914",
       "revId": "febcfa6f946032349177c46551ac430664e04dec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
