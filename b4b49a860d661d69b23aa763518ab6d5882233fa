@@ -121,6 +121,24 @@
       "parentUuid": "23270de9_80b698dd",
       "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006cc26d_0fe0375c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7886,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-19T22:23:24Z",
+      "side": 1,
+      "message": "Thanks! I added it before the UNREACHABLE, still need UNREACHABLE otherwise we are returning void in a non-void function.",
+      "parentUuid": "17253607_8a36dfff",
+      "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
