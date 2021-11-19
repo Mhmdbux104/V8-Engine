@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3600d0ed_5d2e9559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "lgtm. Very thorough tests, thank you for writing them.",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f17519_3db7dd4e",
+        "filename": "src/builtins/builtins-dataview.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Unfortunately the spec fix for this recheck bug invalidated all the algorithm step numbers here. Sorry!",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfc2e44_5820bc55",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Interesting, so we\u0027ve been coercing isLittleEndian before coercing value unlike what the spec says. My hunch is it\u0027ll be compatible to make this ordering change. I didn\u0027t see any test262 unexpected passes, so I guess test262 doesn\u0027t test for this.",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 64
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8314873_8bccc5f1",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 13946,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Would read clearer as SharedArrayBuffer",
+      "range": {
+        "startLine": 13946,
+        "startChar": 17,
+        "endLine": 13946,
+        "endChar": 28
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4a2e5c_27cdcf15",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "This is failing on ia32, so I guess on ia32 there needs to be padding?",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab69201b_e2e0bb44",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Nit: formatting, would be easier to read as a list with each new kind starting a new line.",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93903f7_26e568ae",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Please add a comment that says\n\n  // Each element of the following array is [getter, setter, size, isBigInt].",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37f4105_d0705455",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Typo for setter?",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91f13dd_35d25e78",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:51:14Z",
+      "side": 1,
+      "message": "Should this OOB check be checking both getters and setters?",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
