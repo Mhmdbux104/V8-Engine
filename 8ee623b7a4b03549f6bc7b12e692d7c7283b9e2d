@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b6301f_2c4d7cdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-11-19T11:50:11Z",
+      "side": 1,
+      "message": "The last build failed due to redundant blank line. Remove it.",
+      "revId": "8ee623b7a4b03549f6bc7b12e692d7c7283b9e2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
