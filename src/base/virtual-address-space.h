@@ -1,0 +1,143 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_BASE_VIRTUAL_ADDRESS_SPACE_H_
+#define V8_BASE_VIRTUAL_ADDRESS_SPACE_H_
+
+#include "include/v8-platform.h"
+#include "src/base/base-export.h"
+#include "src/base/compiler-specific.h"
+#include "src/base/platform/platform.h"
+#include "src/base/region-allocator.h"
+
+namespace v8 {
+namespace base {
+
+using Address = uintptr_t;
+constexpr Address kNullAddress = 0;
+
+/*
+ * The virtual address space of the current process. Conceptionally, there
+ * should only be one such "root" instance. However, in practice there is no
+ * issue with having multiple instances as the actual resources are managed by
+ * the OS kernel.
+ */
+class V8_BASE_EXPORT VirtualAddressSpace
+    : public NON_EXPORTED_BASE(::v8::VirtualAddressSpace) {
+ public:
+  VirtualAddressSpace();
+  ~VirtualAddressSpace() override = default;
+
+  size_t PageSize() override { return page_size_; }
+  size_t AllocationGranularity() override { return allocation_granularity_; }
+
+  Address Base() override { return kNullAddress; }
+  size_t Size() override { return std::numeric_limits<uintptr_t>::max(); }
+
+  bool IsSubspace() override { return false; }
+
+  void SetRandomSeed(int64_t seed) override;
+
+  Address RandomPageAddress() override;
+
+  Address AllocatePages(Address hint, size_t size, size_t alignment,
+                        PagePermissions access) override;
+
+  bool FreePages(Address address, size_t size) override;
+
+  bool SetPagePermissions(Address address, size_t size,
+                          PagePermissions access) override;
+
+  bool CanAllocateSubspaces() override;
+
+  std::unique_ptr<v8::VirtualAddressSpace> AllocateSubspace(
+      Address hint, size_t size, size_t alignment,
+      PagePermissions max_permissions) override;
+
+  bool DiscardSystemPages(Address address, size_t size) override;
+
+  bool DecommitPages(Address address, size_t size) override;
+
+ private:
+  const size_t page_size_;
+  const size_t allocation_granularity_;
+};
+
+/*
+ * A subspace of a parent virtual address space. This represents a reserved
+ * contiguous region of virtual address space in the current process.
+ */
+class V8_BASE_EXPORT VirtualAddressSubspace
+    : public NON_EXPORTED_BASE(::v8::VirtualAddressSpace) {
+ public:
+  ~VirtualAddressSubspace() override;
+
+  size_t PageSize() override { return parent_space_->PageSize(); }
+  size_t AllocationGranularity() override {
+    return parent_space_->AllocationGranularity();
+  }
+
+  Address Base() override {
+    return reinterpret_cast<Address>(reservation_.base());
+  }
+  size_t Size() override { return reservation_.size(); }
+
+  bool IsSubspace() override { return true; }
+
+  void SetRandomSeed(int64_t seed) override;
+
+  Address RandomPageAddress() override;
+
+  Address AllocatePages(Address hint, size_t size, size_t alignment,
+                        PagePermissions permissions) override;
+
+  bool FreePages(Address address, size_t size) override;
+
+  bool SetPagePermissions(Address address, size_t size,
+                          PagePermissions permissions) override;
+
+  bool CanAllocateSubspaces() override { return true; }
+
+  std::unique_ptr<v8::VirtualAddressSpace> AllocateSubspace(
+      Address hint, size_t size, size_t alignment,
+      PagePermissions max_permissions) override;
+
+  bool DiscardSystemPages(Address address, size_t size) override;
+
+  bool DecommitPages(Address address, size_t size) override;
+
+ private:
+  // The VirtualAddressSpace class creates instances of this class when
+  // allocating sub spaces.
+  friend class v8::base::VirtualAddressSpace;
+
+  // Called by child subspaces during destruction. Frees the allocated region in
+  // the region allocation.
+  void FreeSubspace(VirtualAddressSubspace* subspace);
+
+  VirtualAddressSubspace(OS::AddressSpaceReservation reservation,
+                         v8::VirtualAddressSpace* parent_space);
+
+  // The address space reservation backing this subspace.
+  OS::AddressSpaceReservation reservation_;
+
+  // Mutex guarding the non-threadsafe RegionAllocator and
+  // RandomNumberGenerator.
+  Mutex mutex_;
+
+  // RegionAllocator to manage the virtual address reservation and divide it
+  // into further regions as necessary.
+  RegionAllocator region_allocator_;
+
+  // Random number generator for generating random addresses.
+  RandomNumberGenerator rng_;
+
+  // Pointer to the parent space. Must be kept alive by the owner of this
+  // instance during its lifetime.
+  v8::VirtualAddressSpace* parent_space_;
+};
+
+}  // namespace base
+}  // namespace v8
+#endif  // V8_BASE_VIRTUAL_ADDRESS_SPACE_H_
