@@ -16,6 +16,24 @@
       "message": "Hi Leszek，\n\nI had done `x64.debug.check` testing and submitted my new changes yesterday. Would you please try CQ dry run for me so I can know if I\u0027m doing right? :)",
       "revId": "b5724b615e6bc2db77a4bdf2874fd9ffcb30ed0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aeac9ca_7cf48601",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522823
+      },
+      "writtenOn": "2021-11-19T13:06:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54e7400a_952210dc",
+      "revId": "b5724b615e6bc2db77a4bdf2874fd9ffcb30ed0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
