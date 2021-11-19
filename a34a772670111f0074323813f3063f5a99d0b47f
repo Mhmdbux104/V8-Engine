@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bf7963_534b6d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-19T02:56:53Z",
+      "side": 1,
+      "message": "PTAL I think I address \"most\" of the feedback you provide. Not sure about the idea of making them a \"class\"",
+      "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
