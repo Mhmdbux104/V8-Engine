@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed5e3453_fd0418f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-19T09:40:42Z",
+      "side": 1,
+      "message": "PTAL, this is the first actual improvement (by \u003e50% for Photoshop!)",
+      "revId": "70fdaf35f62083eb80f170f288e30e6e1e5082e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
