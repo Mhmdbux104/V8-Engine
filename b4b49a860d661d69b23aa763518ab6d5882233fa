@@ -103,6 +103,24 @@
       "parentUuid": "2d309e69_75587163",
       "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17253607_8a36dfff",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7886,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-11-19T19:37:23Z",
+      "side": 1,
+      "message": "You can use `Utils::ApiCheck(false, ...)` here, which either crashes or dispatches to the FatalErrorHandler installed by the embedder.",
+      "parentUuid": "23270de9_80b698dd",
+      "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
