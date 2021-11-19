@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa8c112_619088ed",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-11-19T06:47:35Z",
+      "side": 1,
+      "message": "Hi Maya,\nWhy \u0027fast_c_api.supports_fp_params\u0027 failed to check on non-simulator builds for arm64？ Isn\u0027t it set to true in src/d8/d8-test.cc?\nAnd Could you give me access to https://docs.google.com/document/d/1ZxOF3GSyNmtU0C0YJvrsydPJj35W_tTJZymeXwfDxoI/edit",
+      "revId": "098f31f49593fce4148717ccaf5f2b05b4ea9ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
