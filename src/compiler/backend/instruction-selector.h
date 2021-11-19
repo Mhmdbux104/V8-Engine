@@ -656,6 +656,9 @@ class V8_EXPORT_PRIVATE InstructionSelector final {
                             const CallDescriptor* call_descriptor, Node* node);
   void EmitPrepareResults(ZoneVector<compiler::PushParameter>* results,
                           const CallDescriptor* call_descriptor, Node* node);
+  void EmitMoveParamToFPR(Node* node, int index);
+  void EmitMoveFPRToParam(const CallDescriptor* call_descriptor,
+                          InstructionOperand* op, LinkageLocation location);
 
   bool CanProduceSignalingNaN(Node* node);
 
