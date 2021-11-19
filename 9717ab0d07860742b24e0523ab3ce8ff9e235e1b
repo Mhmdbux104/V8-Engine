@@ -50,6 +50,24 @@
       "message": "I\u0027d be more comfortable with factoring out a BUILTIN_NO_RUNTIME_CALL_STATS and using that here instead of #undef\u0027ing.\n\nAs each builtin gets implemented instead of just being UNIMPLEMENTED(), you can switch back to using BUILTIN.",
       "revId": "9717ab0d07860742b24e0523ab3ce8ff9e235e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f486dc08_131a2473",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:56:42Z",
+      "side": 1,
+      "message": "Oh hah, I reviewed this without reloading and see Clemens left the same reply.\n\n+1 to Clemens\u0027s comment.",
+      "parentUuid": "611c854c_126b9067",
+      "revId": "9717ab0d07860742b24e0523ab3ce8ff9e235e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
