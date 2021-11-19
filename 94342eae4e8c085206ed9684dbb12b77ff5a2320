@@ -16,6 +16,24 @@
       "message": "We are getting a data race here.",
       "revId": "94342eae4e8c085206ed9684dbb12b77ff5a2320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67823bb7_fefaeec5",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-19T12:01:49Z",
+      "side": 1,
+      "message": "Fixed in later patch.",
+      "parentUuid": "689a6a03_0cd4cc03",
+      "revId": "94342eae4e8c085206ed9684dbb12b77ff5a2320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

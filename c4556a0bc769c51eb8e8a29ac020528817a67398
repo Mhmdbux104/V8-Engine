@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e8d869_d08dc54a",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-19T12:01:49Z",
+      "side": 1,
+      "message": "We talked about this face-to-face and I think it is resolved.",
+      "parentUuid": "60119935_52f4191a",
+      "range": {
+        "startLine": 298,
+        "startChar": 57,
+        "endLine": 298,
+        "endChar": 62
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722f4fb2_8d993130",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "The answer is the same as in the previous comment.",
       "parentUuid": "722f4fb2_8d993130",
+      "range": {
+        "startLine": 249,
+        "startChar": 31,
+        "endLine": 249,
+        "endChar": 72
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "310fbb14_7a386969",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-19T12:01:49Z",
+      "side": 1,
+      "message": "This thread of comments is not relevant anymore.",
+      "parentUuid": "14ec055d_8c17728d",
       "range": {
         "startLine": 249,
         "startChar": 31,
@@ -189,6 +237,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "596ac0e6_ad9c33e4",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-19T12:01:49Z",
+      "side": 1,
+      "message": "This thread of comments is not relevant anymore.",
+      "parentUuid": "83470327_a65d5845",
+      "range": {
+        "startLine": 255,
+        "startChar": 18,
+        "endLine": 255,
+        "endChar": 40
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdf5959_dbe37c4c",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-19T12:01:49Z",
+      "side": 1,
+      "message": "This function\u0027s body is quite longer in latest patches. Manually inlining is therefore rather out of the question.",
+      "parentUuid": "c770a28e_b213748f",
+      "range": {
+        "startLine": 255,
+        "startChar": 7,
+        "endLine": 255,
+        "endChar": 17
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4c877b3_b942a38d",
@@ -226,6 +322,30 @@
       "side": 1,
       "message": "You may be right in this one, I\u0027ll take a closer look.",
       "parentUuid": "e4c877b3_b942a38d",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 18
+      },
+      "revId": "c4556a0bc769c51eb8e8a29ac020528817a67398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd8f0083_e7934ec9",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-19T12:01:49Z",
+      "side": 1,
+      "message": "In the new code for CreateLazy, the first thing is a test for create_new.\nI suppose this resolves it.",
+      "parentUuid": "62c3f9bb_1be77be4",
       "range": {
         "startLine": 256,
         "startChar": 8,
