@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110e7858_f875a7ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-19T11:21:09Z",
+      "side": 1,
+      "message": "PTAL! Sorry for bombarding you with small CLs. 😊 ",
+      "revId": "582d54b1f3094e32e229b828bafdf4ec12c8ee96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
