@@ -16,6 +16,40 @@
       "message": "This looks pretty ad-hoc. How about changing builtin-utils.h to have both BUILTIN_RCS and BUILTIN_NO_RCS, and making BUILTIN choose one of the two depending on V8_RUNTIME_CALL_STATS.\nIn builtins-temporal.cc we could then just explicitly use BUILTIN_NO_RCS.",
       "revId": "9717ab0d07860742b24e0523ab3ce8ff9e235e1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ae414c_0f49b9f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:56:01Z",
+      "side": 1,
+      "message": "Thanks for the CL, but I\u0027d prefer a different approach than undef\u0027ing something at the top before all includes. That might come bite us later with mysterious build breakages.",
+      "revId": "9717ab0d07860742b24e0523ab3ce8ff9e235e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "611c854c_126b9067",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-19T18:56:01Z",
+      "side": 1,
+      "message": "I\u0027d be more comfortable with factoring out a BUILTIN_NO_RUNTIME_CALL_STATS and using that here instead of #undef\u0027ing.\n\nAs each builtin gets implemented instead of just being UNIMPLEMENTED(), you can switch back to using BUILTIN.",
+      "revId": "9717ab0d07860742b24e0523ab3ce8ff9e235e1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
