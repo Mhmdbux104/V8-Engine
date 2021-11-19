@@ -16,6 +16,24 @@
       "message": "Hi Maya,\nWhy \u0027fast_c_api.supports_fp_params\u0027 failed to check on non-simulator builds for arm64？ Isn\u0027t it set to true in src/d8/d8-test.cc?\nAnd Could you give me access to https://docs.google.com/document/d/1ZxOF3GSyNmtU0C0YJvrsydPJj35W_tTJZymeXwfDxoI/edit",
       "revId": "098f31f49593fce4148717ccaf5f2b05b4ea9ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba054b29_197a21bc",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-19T10:10:51Z",
+      "side": 1,
+      "message": "My bad, I think this should say \"which is false on simulator builds\". This will change though once I manage to reland the float support for the arm64 simulator [1]. Re: doc access - done.\n\nSo supports_fp_params currently has the following values:\n- x64 and arm64 non-sim -\u003e true\n- arm64 sim, arm (both sim and non-sim) and x86 - false\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/3270541",
+      "parentUuid": "4aa8c112_619088ed",
+      "revId": "098f31f49593fce4148717ccaf5f2b05b4ea9ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
