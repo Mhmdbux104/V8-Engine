@@ -50,6 +50,24 @@
       "message": "I am a bit undecided if UNREACHABLE or \"return {}\" is the right thing to do here. The methods above which operate on a WasmModuleObject or get a CompileWasmModule as parameter are definitely unreachable, as such objects cannot be created without Wasm support. But since this is a factory method, I think it might be slightly better to return an empty MaybeLocal. WDYT?",
       "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d309e69_75587163",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7886,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-19T19:07:57Z",
+      "side": 1,
+      "message": "Yea good point, since this is a factory method it can return empty.\n\nFrom the caller\u0027s perspective, would it be better to get a crash, or get an empty result? If Wasm support was disabled, the caller would get an empty MaybeLocal, and might be harder to figure out what the issue is (maybe the bytes are malformed?), because there are no errors at all.\n\nAlthough a crash will also not point directly at the issue, it is at least louder.\n\nBut this problem is a bit made-up.",
+      "parentUuid": "b4c245a7_89b0fd09",
+      "revId": "b4b49a860d661d69b23aa763518ab6d5882233fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
