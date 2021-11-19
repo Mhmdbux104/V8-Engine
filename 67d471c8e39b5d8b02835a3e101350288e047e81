@@ -67,6 +67,24 @@
       "message": "nit: Maybe also use `context_id` here, so it does not get overlooked when being refactored later.",
       "revId": "67d471c8e39b5d8b02835a3e101350288e047e81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650cc0b3_9d9f1498",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-19T13:01:24Z",
+      "side": 1,
+      "message": "Missed this, thanks!",
+      "parentUuid": "3bd635fa_e73cb8d1",
+      "revId": "67d471c8e39b5d8b02835a3e101350288e047e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
