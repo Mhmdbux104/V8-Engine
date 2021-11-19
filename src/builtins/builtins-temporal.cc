@@ -2,6 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+// TURN OFF V8_RUNTIME_CALL_STATS for Temporal during prototype
+#undef V8_RUNTIME_CALL_STATS
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
 #include "src/objects/bigint.h"
