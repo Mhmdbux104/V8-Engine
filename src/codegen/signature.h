@@ -18,18 +18,26 @@ template <typename T>
 class Signature : public ZoneObject {
  public:
   constexpr Signature(size_t return_count, size_t parameter_count,
-                      const T* reps)
+                      const T* reps, size_t temp_count = 0)
       : return_count_(return_count),
         parameter_count_(parameter_count),
+        temp_count_(temp_count),
         reps_(reps) {
     DCHECK_EQ(kReturnCountOffset, offsetof(Signature, return_count_));
     DCHECK_EQ(kParameterCountOffset, offsetof(Signature, parameter_count_));
+    DCHECK_EQ(kTempCountOffset, offsetof(Signature, temp_count_));
     DCHECK_EQ(kRepsOffset, offsetof(Signature, reps_));
     STATIC_ASSERT(std::is_standard_layout<Signature<T>>::value);
   }
 
   size_t return_count() const { return return_count_; }
   size_t parameter_count() const { return parameter_count_; }
+  size_t temp_count() const { return temp_count_; }
+
+  T GetTemp(size_t index) const {
+    DCHECK_LT(index, temp_count_);
+    return reps_[return_count_ + parameter_count_ + index];
+  }
 
   T GetParam(size_t index) const {
     DCHECK_LT(index, parameter_count_);
@@ -49,11 +57,12 @@ class Signature : public ZoneObject {
     return {reps_, reps_ + return_count_};
   }
   base::iterator_range<const T*> all() const {
-    return {reps_, reps_ + return_count_ + parameter_count_};
+    return {reps_, reps_ + return_count_ + parameter_count_ + temp_count_};
   }
 
   bool operator==(const Signature& other) const {
     if (this == &other) return true;
+    if (temp_count() != other.temp_count()) return false;
     if (parameter_count() != other.parameter_count()) return false;
     if (return_count() != other.return_count()) return false;
     return std::equal(all().begin(), all().end(), other.all().begin());
@@ -63,17 +72,21 @@ class Signature : public ZoneObject {
   // For incrementally building signatures.
   class Builder {
    public:
-    Builder(Zone* zone, size_t return_count, size_t parameter_count)
+    Builder(Zone* zone, size_t return_count, size_t parameter_count,
+            size_t temp_count = 0)
         : return_count_(return_count),
           parameter_count_(parameter_count),
+          temp_count_(temp_count),
           zone_(zone),
           rcursor_(0),
           pcursor_(0),
+          tcursor_(0),
           buffer_(zone->NewArray<T>(
-              static_cast<int>(return_count + parameter_count))) {}
+              static_cast<int>(return_count + parameter_count + temp_count))) {}
 
     const size_t return_count_;
     const size_t parameter_count_;
+    const size_t temp_count_;
 
     void AddReturn(T val) {
       DCHECK_LT(rcursor_, return_count_);
@@ -91,35 +104,46 @@ class Signature : public ZoneObject {
       pcursor_ = std::max(pcursor_, index + 1);
     }
 
+    void AddTemp(T val) {
+      buffer_[return_count_ + parameter_count_ + tcursor_++] = val;
+    }
+
     Signature<T>* Build() {
       DCHECK_EQ(rcursor_, return_count_);
       DCHECK_EQ(pcursor_, parameter_count_);
-      return zone_->New<Signature<T>>(return_count_, parameter_count_, buffer_);
+      DCHECK_EQ(tcursor_, temp_count_);
+      return zone_->New<Signature<T>>(return_count_, parameter_count_, buffer_,
+                                      temp_count_);
     }
 
    private:
     Zone* zone_;
     size_t rcursor_;
     size_t pcursor_;
+    size_t tcursor_;
     T* buffer_;
   };
 
   static Signature<T>* Build(Zone* zone, std::initializer_list<T> returns,
-                             std::initializer_list<T> params) {
+                             std::initializer_list<T> params,
+                             std::initializer_list<T> temps = {}) {
     Builder builder(zone, returns.size(), params.size());
     for (T ret : returns) builder.AddReturn(ret);
     for (T param : params) builder.AddParam(param);
+    for (T temp : temps) builder.AddParam(temp);
     return builder.Build();
   }
 
   static constexpr size_t kReturnCountOffset = 0;
   static constexpr size_t kParameterCountOffset =
       kReturnCountOffset + kSizetSize;
-  static constexpr size_t kRepsOffset = kParameterCountOffset + kSizetSize;
+  static constexpr size_t kTempCountOffset = kParameterCountOffset + kSizetSize;
+  static constexpr size_t kRepsOffset = kTempCountOffset + kSizetSize;
 
  protected:
   size_t return_count_;
   size_t parameter_count_;
+  size_t temp_count_;
   const T* reps_;
 };
 
