@@ -223,7 +223,7 @@ deps = {
     'condition': 'checkout_fuchsia',
   },
   'third_party/google_benchmark/src': {
-    'url': Var('chromium_url') + '/external/github.com/google/benchmark.git' + '@' + '8401429e749a4b351dd7ad49bd404e7eff69f557',
+    'url': Var('chromium_url') + '/external/github.com/google/benchmark.git' + '@' + '8722d6f0144fd2706c7fd6337573b1ba5de8a2e7',
   },
   'third_party/googletest/src':
     Var('chromium_url') + '/external/github.com/google/googletest.git' + '@' + '1a3e2a265f35e604378156cd675b11ef0a184627',
