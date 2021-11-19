@@ -17,7 +17,10 @@
 // and resetting these counters.
 
 // Make sure to sync the following with src/compiler/globals.h.
-#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM64)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM64)   \
+    (defined(V8_TARGET_ARCH_MIPS64) && !defined(USE_SIMULATOR)) || \
+    (defined(V8_TARGET_ARCH_LOONG64) && !defined(USE_SIMULATOR))
+>>>>>>> 3e56ac7433... [loong64][mips64][fastcall] Enable float support on loong64 and mips64
 #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 #endif
 
