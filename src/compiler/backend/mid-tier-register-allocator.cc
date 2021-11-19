@@ -2090,8 +2090,9 @@ RegisterIndex SinglePassRegisterAllocator::ChooseRegisterToSpill(
     // Skip if register is in use, or not valid for representation.
     if (!IsValidForRep(reg, rep) || in_use.Contains(reg, rep)) continue;
 
-    VirtualRegisterData& vreg_data =
-        VirtualRegisterDataFor(VirtualRegisterForRegister(reg));
+    int vreg = VirtualRegisterForRegister(reg);
+    if (vreg == InstructionOperand::kInvalidVirtualRegister) continue;
+    VirtualRegisterData& vreg_data = VirtualRegisterDataFor(vreg);
     if ((!pending_only_use && register_state()->HasPendingUsesOnly(reg)) ||
         (!already_spilled && vreg_data.HasSpillOperand()) ||
         vreg_data.output_instr_index() < earliest_definition) {
