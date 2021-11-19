@@ -1126,6 +1126,7 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
   // as an InstructionOperand argument to the call.
   auto iter(call->inputs().begin());
   size_t pushed_count = 0;
+  size_t temp_count = 0;
   for (size_t index = 0; index < input_count; ++iter, ++index) {
     DCHECK(iter != call->inputs().end());
     DCHECK_NE(IrOpcode::kFrameState, (*iter)->op()->opcode());
@@ -1151,6 +1152,18 @@ void InstructionSelector::InitializeCallBuffer(Node* call, CallBuffer* buffer,
       buffer->pushed_nodes[stack_index] = param;
       pushed_count++;
     } else {
+#if V8_TARGET_ARCH_LOONG64
+      if (location.IsAnyRegister()) {
+        LinkageLocation temp_location =
+            buffer->descriptor->GetTempLocation(temp_count);
+        temp_count++;
+        InstructionOperand new_op = g.TempLocation(temp_location);
+        Emit(kLoong64BitcastDL, new_op, op);
+        op = new_op;
+      };
+#else
+      USE(temp_count);
+#endif
       buffer->instruction_args.push_back(op);
     }
   }
