@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600744a5_d2c7e933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-19T12:50:31Z",
+      "side": 1,
+      "message": "Note, you can just make rubber stamper a reviewer and set auto-commit.",
+      "revId": "8ef43955a589d6c6b8cb13614e327ecac1771ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
