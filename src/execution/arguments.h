@@ -145,6 +145,11 @@ double ClobberDoubleRegisters(double x1, double x2, double x3, double x4);
     DCHECK(isolate->context().is_null() || isolate->context().IsContext()); \
     CLOBBER_DOUBLE_REGISTERS();                                             \
     TEST_AND_CALL_RCS(Name)                                                 \
+    if (FLAG_stress_stack_iteration &&                                      \
+        Runtime_FunctionId::k##Name !=                                      \
+            Runtime_FunctionId::kRuntime_WasmMemoryGrow) {                  \
+      isolate->heap()->VerifyStack();                                       \
+    }                                                                       \
     RuntimeArguments args(args_length, args_object);                        \
     return Convert(__RT_impl_##Name(args, isolate));                        \
   }                                                                         \

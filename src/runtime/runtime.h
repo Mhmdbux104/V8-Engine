@@ -721,6 +721,12 @@ FOR_EACH_INTRINSIC_RETURN_OBJECT(F)
 //---------------------------------------------------------------------------
 // Runtime provides access to all C++ runtime functions.
 
+enum class Runtime_FunctionId : int32_t {
+#define F(name, nargs, ressize) kRuntime_##name,
+  FOR_EACH_INTRINSIC(F)
+#undef F
+};
+
 class Runtime : public AllStatic {
  public:
   enum FunctionId : int32_t {

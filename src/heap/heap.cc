@@ -4390,6 +4390,11 @@ bool Heap::IsValidAllocationSpace(AllocationSpace space) {
   }
 }
 
+void Heap::VerifyStack() {
+  VerifyPointersVisitor visitor(this);
+  IterateStackRoots(&visitor);
+}
+
 #ifdef VERIFY_HEAP
 void Heap::Verify() {
   CHECK(HasBeenSetUp());

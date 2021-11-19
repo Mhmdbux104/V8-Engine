@@ -1597,6 +1597,8 @@ class Heap {
   Map GcSafeMapOfCodeSpaceObject(HeapObject object);
 
 // =============================================================================
+  void VerifyStack();
+
 #ifdef VERIFY_HEAP
   // Verify the heap is in its normal state before or after a GC.
   V8_EXPORT_PRIVATE void Verify();
