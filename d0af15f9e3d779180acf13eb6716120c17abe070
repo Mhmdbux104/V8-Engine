@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb9e56c1_2975a404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-19T12:44:12Z",
+      "side": 1,
+      "message": "Can you carefully check if this is a valid fix please? I basically have no idea what I am doing :) \n\nThe bug happens when allocating input #2 on this instruction, after assigning to output to \"q2\" (on arm). v12 is already assigned to q2 from the use further down. When searching for a register to spill, \"VirtualRegisterToRegister\" for reg 2 then returns -1, and \"VirtualRegisterDataFor\" fails.\nNot sure if that\u0027s an expected state to be in, or if something is inconsistent anyway (from a bug happening earlier?)\n\n       5: gap () ()\n          [constant:18] \u003d ArchNop\n[...]\n      11: gap () ()\n          v12(R) \u003d ArmF32x4ReplaceLane v1(R) #0 v18(R)\n",
+      "revId": "d0af15f9e3d779180acf13eb6716120c17abe070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
