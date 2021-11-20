@@ -33,6 +33,23 @@
       "message": "Nice! LGTM. ",
       "revId": "703450c1fb3eb477b263cdbc6e96245012c086fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07ef326e_79935316",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-20T15:56:21Z",
+      "side": 1,
+      "message": "lgtm2, thanks for rewriting.",
+      "revId": "703450c1fb3eb477b263cdbc6e96245012c086fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
