@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aee9a5d_0b98f6a0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-11-22T19:10:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8772c86a_cc97ae1e",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2273fa94_9d4dafa0",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-11-22T07:08:20Z",
       "side": 1,
       "message": "Could you use the WasmModuleBuilder here? E.g. similar to [1], where we also re-export an imported function?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/import-function.js;l\u003d315;drc\u003da345a442d3dc26720779a5a13c7b139f591cb0bd",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03395371_ffc08174",
+        "filename": "test/mjsunit/regress/wasm/regress-1271456.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-11-22T19:10:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2273fa94_9d4dafa0",
       "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0accb628_4de1f202",
+        "filename": "test/mjsunit/regress/wasm/regress-1271456.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-11-22T19:10:01Z",
+      "side": 1,
+      "message": "Good point, the test code can be simplified.",
+      "parentUuid": "62b4898e_b4141ac1",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5e7e7f_43f97457",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-11-22T07:08:20Z",
       "side": 1,
       "message": "Do you actually need this table? Could you not just do something like\n\nconst foo \u003d convertJsFunctionToWasm(function(a1, a2) {\n  return a1 + a2;\n}, \"iii\");\n\n// Invoke the function loading it from the table\nfunction invoke_iii(index, a1, a2) {\n  return foo(a1, a2);\n}",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc310bd9_786913ab",
+        "filename": "test/mjsunit/regress/wasm/regress-1271456.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-11-22T19:10:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5e7e7f_43f97457",
       "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
