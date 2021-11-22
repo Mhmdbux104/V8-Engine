@@ -16,6 +16,92 @@
       "message": "Jakob: PTAL at wasm-compiler.cc and test/.\nNico: PTAL at the rest.",
       "revId": "80f6d781bbe29a426a35666ffa6170cf2e6fa6d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2d0910_2d0f6175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T18:34:09Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "80f6d781bbe29a426a35666ffa6170cf2e6fa6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3accecd_26def320",
+        "filename": "src/compiler/csa-load-elimination.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T18:34:09Z",
+      "side": 1,
+      "message": "formatting nit: let\u0027s order stuff as: constructors, empty line, methods, empty line, fields.\n(This struct is approaching the complexity threshold for where it should be a `class` instead, but for now I\u0027m fine with keeping it as a `struct`.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 28
+      },
+      "revId": "80f6d781bbe29a426a35666ffa6170cf2e6fa6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cb2140_4c79f1de",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1072,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T18:34:09Z",
+      "side": 1,
+      "message": "nit: underlying. Again in line 1082.",
+      "range": {
+        "startLine": 1072,
+        "startChar": 9,
+        "endLine": 1072,
+        "endChar": 18
+      },
+      "revId": "80f6d781bbe29a426a35666ffa6170cf2e6fa6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a76318f_85942a64",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T18:34:09Z",
+      "side": 1,
+      "message": "Treating Maps as immutable is safe for now (and I agree that we should do it), but it\u0027s a bit brittle towards future redesigns: for JS objects, we already have reasons to change their Maps; if we ever come up with any tricks that require doing that for Wasm objects too, then I hope we\u0027ll find this code and remember to update it. If we use {StoreMap} below, we\u0027ll get a DCHECK in the compiler; it might make sense to put a `DCHECK(!IsWasmStructMap() \u0026\u0026 !IsWasmArrayMap())` (with #if V8_ENABLE_WEBASSEMBLY, and explaining comment) into HeapObject::set_map() as well.",
+      "range": {
+        "startLine": 312,
+        "startChar": 8,
+        "endLine": 312,
+        "endChar": 31
+      },
+      "revId": "80f6d781bbe29a426a35666ffa6170cf2e6fa6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
