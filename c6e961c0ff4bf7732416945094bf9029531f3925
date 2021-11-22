@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a113239_2dec48d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "Amazing find!",
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8b77e79_373043fd",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "Here and below: I would find it a little clearer if these would take (and return) HeapObjectHeader and we would use the CagedHeap ops in here.\n\nI see that this would require the compiler to optimize the getter nicely (hoist the cage base load out of a loop), so I am not sure it\u0027s doable.",
+      "range": {
+        "startLine": 303,
+        "startChar": 42,
+        "endLine": 303,
+        "endChar": 50
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ad7ddc_87f32779",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "nit: // defined(CPPGC_CAGED_HEAP)",
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6bb7bf_47ce581a",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "nit: here and below \"// !defined(CPPGC_CAGED_HEAP)\"",
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7e4b4c_d53d4492",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "DCHECK_IS_NULL",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2e7d63_c79a270f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "Can we templatize the delta return type and have a static assert that the return type can hold the cage size?",
+      "range": {
+        "startLine": 247,
+        "startChar": 45,
+        "endLine": 247,
+        "endChar": 62
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5d820f4_a34315d4",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T14:34:59Z",
+      "side": 1,
+      "message": "Can this be refactored into 2 defines blocks that just invoke a lambda like\n\n  auto op \u003d [](HeapObjectHeader\u0026 header) {\n    const size_t size \u003d unfinalized_header-\u003eAllocatedSize();\n    unfinalized_header-\u003eFinalize();\n    SetMemoryInaccessible(unfinalized_header, size);\n  };",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 11
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
