@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "294719c0_8e2b17db",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-22T17:53:53Z",
+      "side": 1,
+      "message": "Quite right, silly me.",
+      "parentUuid": "aa6f6ba7_43f6ef89",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 64
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8314873_8bccc5f1",
