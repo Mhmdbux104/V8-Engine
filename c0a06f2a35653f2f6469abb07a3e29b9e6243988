@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75372fd3_35a188ec",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-22T09:21:21Z",
+      "side": 1,
+      "message": "No copy ctors because of the mutex?",
+      "range": {
+        "startLine": 231,
+        "startChar": 32,
+        "endLine": 231,
+        "endChar": 38
+      },
+      "revId": "c0a06f2a35653f2f6469abb07a3e29b9e6243988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6688642c_6d533e47",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-22T09:21:21Z",
+      "side": 1,
+      "message": "Did you need to refactor this from a ctor to a method or is it a design choice?",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 17
+      },
+      "revId": "c0a06f2a35653f2f6469abb07a3e29b9e6243988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7855614_53e4d63f",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-22T09:21:21Z",
+      "side": 1,
+      "message": "nit: EnsureCreated instead of CreateLazy since what you want here is to make sure you have a histogram (we have similar naming elsewhere in V8).",
+      "range": {
+        "startLine": 563,
+        "startChar": 12,
+        "endLine": 563,
+        "endChar": 22
+      },
+      "revId": "c0a06f2a35653f2f6469abb07a3e29b9e6243988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
