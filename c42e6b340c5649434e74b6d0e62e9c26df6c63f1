@@ -16,6 +16,97 @@
       "message": "I think I might have found the root cause for https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1271456.",
       "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b999d747_c04c2004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-22T07:08:20Z",
+      "side": 1,
+      "message": "Great that you found the issue already, and that the fix is so small.\n\nI guess you took the regression test from a fuzzer, or something similar. I think if you re-write the test with the WasmModuleBuilder, it will be much shorter and more readable. For example, in [1] we re-export an imported function, which is what you want to do with the hand-written wasm in the beginning. \n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/import-function.js;l\u003d315;drc\u003da345a442d3dc26720779a5a13c7b139f591cb0bd",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8772c86a_cc97ae1e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 927,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-22T07:08:20Z",
+      "side": 1,
+      "message": "I think it would be better to do this change in a separate CL.",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2273fa94_9d4dafa0",
+        "filename": "test/mjsunit/regress/wasm/regress-1271456.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-22T07:08:20Z",
+      "side": 1,
+      "message": "Could you use the WasmModuleBuilder here? E.g. similar to [1], where we also re-export an imported function?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/import-function.js;l\u003d315;drc\u003da345a442d3dc26720779a5a13c7b139f591cb0bd",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b4898e_b4141ac1",
+        "filename": "test/mjsunit/regress/wasm/regress-1271456.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-22T07:08:20Z",
+      "side": 1,
+      "message": "These parts of the module are not needed, are they?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5e7e7f_43f97457",
+        "filename": "test/mjsunit/regress/wasm/regress-1271456.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-22T07:08:20Z",
+      "side": 1,
+      "message": "Do you actually need this table? Could you not just do something like\n\nconst foo \u003d convertJsFunctionToWasm(function(a1, a2) {\n  return a1 + a2;\n}, \"iii\");\n\n// Invoke the function loading it from the table\nfunction invoke_iii(index, a1, a2) {\n  return foo(a1, a2);\n}",
+      "revId": "c42e6b340c5649434e74b6d0e62e9c26df6c63f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
