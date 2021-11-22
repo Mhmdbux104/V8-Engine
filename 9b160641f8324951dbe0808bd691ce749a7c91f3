@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b283ec0f_9e519a0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-22T15:45:43Z",
+      "side": 1,
+      "message": "LGTM % nit and a need to rebase. Thanks!",
+      "revId": "9b160641f8324951dbe0808bd691ce749a7c91f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb927046_daef5e70",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-22T15:45:43Z",
+      "side": 1,
+      "message": "Nice, good to know. Could you add a link to some documentation about the calling convention in the comment? Thanks!",
+      "range": {
+        "startLine": 181,
+        "startChar": 3,
+        "endLine": 181,
+        "endChar": 19
+      },
+      "revId": "9b160641f8324951dbe0808bd691ce749a7c91f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22dd844_160384ce",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-22T15:45:43Z",
+      "side": 1,
+      "message": "nit: \"|| defined(...\" (so that we know the full condition from above.",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 17
+      },
+      "revId": "9b160641f8324951dbe0808bd691ce749a7c91f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45dfa7bc_2d9c3952",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-22T15:45:43Z",
+      "side": 1,
+      "message": "I\u0027ve just relanded the arm64 simulator float support, so this will slightly change. Please make sure to rebase on https://chromium-review.googlesource.com/c/v8/v8/+/3270541/17/src/compiler/globals.h.",
+      "range": {
+        "startLine": 96,
+        "startChar": 38,
+        "endLine": 96,
+        "endChar": 61
+      },
+      "revId": "9b160641f8324951dbe0808bd691ce749a7c91f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
