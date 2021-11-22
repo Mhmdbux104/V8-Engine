@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebbd8cb3_b23b6085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8b77e79_373043fd",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-11-22T14:34:59Z",
       "side": 1,
       "message": "Here and below: I would find it a little clearer if these would take (and return) HeapObjectHeader and we would use the CagedHeap ops in here.\n\nI see that this would require the compiler to optimize the getter nicely (hoist the cage base load out of a loop), so I am not sure it\u0027s doable.",
+      "range": {
+        "startLine": 303,
+        "startChar": 42,
+        "endLine": 303,
+        "endChar": 50
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f4ecc2_e55f012b",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "I thought about it. I think we could pass cage_base into the function and the compiler would be able to generate optimized code. I was mostly concerned about bringing the dependency on cage-base into heap-object-header. However, since 1) we anyway mention the caged heap in #if directives, 2) cage-heap doesn\u0027t depend on heap-object-header, maybe it\u0027s not an issue..",
+      "parentUuid": "f8b77e79_373043fd",
       "range": {
         "startLine": 303,
         "startChar": 42,
@@ -58,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e272d20b_660ac8b1",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ad7ddc_87f32779",
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab6bb7bf_47ce581a",
@@ -75,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fda4ac_5d1af75d",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6bb7bf_47ce581a",
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec7e4b4c_d53d4492",
@@ -88,6 +165,30 @@
       "writtenOn": "2021-11-22T14:34:59Z",
       "side": 1,
       "message": "DCHECK_IS_NULL",
+      "range": {
+        "startLine": 242,
+        "startChar": 8,
+        "endLine": 242,
+        "endChar": 14
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64d42d2f_17fc7882",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7e4b4c_d53d4492",
       "range": {
         "startLine": 242,
         "startChar": 8,
@@ -121,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f63bbea_7d4eaf10",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "2e2e7d63_c79a270f",
+      "range": {
+        "startLine": 247,
+        "startChar": 45,
+        "endLine": 247,
+        "endChar": 62
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d820f4_a34315d4",
@@ -134,6 +259,30 @@
       "writtenOn": "2021-11-22T14:34:59Z",
       "side": 1,
       "message": "Can this be refactored into 2 defines blocks that just invoke a lambda like\n\n  auto op \u003d [](HeapObjectHeader\u0026 header) {\n    const size_t size \u003d unfinalized_header-\u003eAllocatedSize();\n    unfinalized_header-\u003eFinalize();\n    SetMemoryInaccessible(unfinalized_header, size);\n  };",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 11
+      },
+      "revId": "c6e961c0ff4bf7732416945094bf9029531f3925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240c0594_c62a5838",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-22T22:29:33Z",
+      "side": 1,
+      "message": "Good idea! Much clearer now.",
+      "parentUuid": "e5d820f4_a34315d4",
       "range": {
         "startLine": 392,
         "startChar": 4,
