@@ -50,6 +50,23 @@
       "message": "lgtm2, thanks for rewriting.",
       "revId": "703450c1fb3eb477b263cdbc6e96245012c086fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95462d46_3d856322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1126674
+      },
+      "writtenOn": "2021-11-22T15:18:08Z",
+      "side": 1,
+      "message": "I don\u0027t have review perms, but have nothing to offer either. I\u0027ll just hang out on CC.",
+      "revId": "703450c1fb3eb477b263cdbc6e96245012c086fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
