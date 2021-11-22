@@ -684,6 +684,14 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
       Isolate* isolate, Handle<Map> map, Descriptor* descriptor,
       TransitionFlag flag);
 
+  // Creates a copy of given function constructor root map and sets given
+  // instance type. Must not be applied for non-root maps - this simplifies
+  // managing of descriptor array sharing.
+  // This function is used for those builtin object constructors that have
+  // respective protector cell that guards constructor function modifications.
+  V8_EXPORT_PRIVATE static Handle<Map> CopyFunctionRootMap(
+      Isolate* isolate, Handle<Map> map, InstanceType constructor_type);
+
   static MaybeObjectHandle WrapFieldType(Isolate* isolate,
                                          Handle<FieldType> type);
   V8_EXPORT_PRIVATE static FieldType UnwrapFieldType(MaybeObject wrapped_type);
