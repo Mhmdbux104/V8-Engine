@@ -542,7 +542,6 @@ StepResult IncrementalMarking::EmbedderStep(double expected_duration_ms,
   const double deadline = start + expected_duration_ms;
   bool empty_worklist = true;
   if (heap_->cpp_heap()) {
-    local_marking_worklists()->PublishToCppHeap();
     DCHECK(local_marking_worklists()->IsEmbedderEmpty());
   } else {
     LocalEmbedderHeapTracer::ProcessingScope scope(local_tracer);

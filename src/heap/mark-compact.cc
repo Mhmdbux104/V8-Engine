@@ -561,7 +561,8 @@ void MarkCompactCollector::StartMarking() {
   code_flush_mode_ = Heap::GetCodeFlushMode(isolate());
   marking_worklists()->CreateContextWorklists(contexts);
   local_marking_worklists_ = std::make_unique<MarkingWorklists::Local>(
-      marking_worklists(), CppHeap::From(heap_->cpp_heap()));
+      marking_worklists(), CppHeap::From(heap_->cpp_heap()),
+      true /* is_mutator_thread*/);
   marking_visitor_ = std::make_unique<MarkingVisitor>(
       marking_state(), local_marking_worklists(), weak_objects(), heap_,
       epoch(), code_flush_mode(), heap_->local_embedder_heap_tracer()->InUse(),
@@ -1954,7 +1955,6 @@ void MarkCompactCollector::PerformWrapperTracing() {
   if (heap_->local_embedder_heap_tracer()->InUse()) {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_TRACING);
     if (heap_->cpp_heap()) {
-      local_marking_worklists()->PublishToCppHeap();
       DCHECK(local_marking_worklists()->IsEmbedderEmpty());
     } else {
       LocalEmbedderHeapTracer::ProcessingScope scope(

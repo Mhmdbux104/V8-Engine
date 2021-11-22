@@ -128,7 +128,8 @@ class V8_EXPORT_PRIVATE CppHeap final
     return wrapper_descriptor_;
   }
 
-  std::unique_ptr<CppMarkingState> CreateCppMarkingState();
+  std::unique_ptr<CppMarkingState> CreateCppMarkingState(
+      bool is_mutator_thread);
 
  private:
   void FinalizeIncrementalGarbageCollectionIfNeeded(

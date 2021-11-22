@@ -145,7 +145,8 @@ class V8_EXPORT_PRIVATE MarkingWorklists::Local {
   static const Address kOtherContext = MarkingWorklists::kOtherContext;
 
   explicit Local(MarkingWorklists* global);
-  Local(MarkingWorklists* global, CppHeap* cpp_heap);
+  // |is_mutator_thread| is only used if |cpp_heap| is not null.
+  Local(MarkingWorklists* global, CppHeap* cpp_heap, bool is_mutator_thread);
   ~Local();
 
   inline void Push(HeapObject object);
