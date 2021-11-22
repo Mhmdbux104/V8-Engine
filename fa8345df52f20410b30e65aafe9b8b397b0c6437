@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94cd573b_5deb4f52",
+        "filename": "src/api/api.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-22T07:15:35Z",
+      "side": 1,
+      "message": "Thanks! Just a quick q, why not pass the `const GlobalSafepointScope\u0026` into  Snapshot::Create instead of adding an assert in there? That\u0027d be a static vs. dynamic guarantee.\n\nAnd for my understanding, a GlobalSafepointScope implies DisallowGarbageCollection after setup?",
+      "revId": "fa8345df52f20410b30e65aafe9b8b397b0c6437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
