@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd9cbd_049f02a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-11-22T07:59:41Z",
+      "side": 1,
+      "message": "Patchset 18 splits internal API from public API.\nI renamed the public interface into EmbedderStateScope which stays stack allocated and manages an EmbedderState on the isolate.",
+      "revId": "c28123a52210cdfe5f40fc481bebf0a234ed51c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18be3b70_0cc84e0d",
+        "filename": "include/v8-embedder-state.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-11-22T07:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b89ae76_7f466ee8",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "e553b290f7fe08bb6cc17ae068c53d5c551abf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f50361f_14ecb798",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-18T14:40:26Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 10331,
+        "startChar": 0,
+        "endLine": 10331,
+        "endChar": 49
+      },
+      "revId": "e553b290f7fe08bb6cc17ae068c53d5c551abf80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64574ef_6e2736b7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10331,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-11-22T07:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f50361f_14ecb798",
       "range": {
         "startLine": 10331,
         "startChar": 0,
