@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35b7d63_f63c54c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-11-22T17:53:10Z",
+      "side": 1,
+      "message": "Ignore this comment, commenting to update stale Gerrit index.",
+      "revId": "b2dee3510fd47635cc9687fd36ac20f4a9c92bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
