@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa6f6ba7_43f6ef89",
+        "filename": "src/builtins/data-view.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Hmm, I don\u0027t think ToBoolean is observable, e.g., for objects it returns true, doesn\u0027t call valueOf or such. https://tc39.es/ecma262/#sec-toboolean \n\nSo this should be fine.",
+      "parentUuid": "2bfc2e44_5820bc55",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 703,
+        "endChar": 64
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8314873_8bccc5f1",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-11-19T18:51:14Z",
       "side": 1,
       "message": "Would read clearer as SharedArrayBuffer",
+      "range": {
+        "startLine": 13946,
+        "startChar": 17,
+        "endLine": 13946,
+        "endChar": 28
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca851316_4c8a2997",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 13946,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8314873_8bccc5f1",
       "range": {
         "startLine": 13946,
         "startChar": 17,
@@ -133,6 +181,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6437959c_cf5cdb33",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f67610f0_d32f3e1d",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab69201b_e2e0bb44",
@@ -150,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3edd2f_566f63e0",
+        "filename": "src/objects/js-array-buffer.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab69201b_e2e0bb44",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79d555c5_076a98ba",
@@ -163,6 +247,30 @@
       "writtenOn": "2021-11-22T16:07:02Z",
       "side": 1,
       "message": "nit: fits on previous line (like in 65)",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4088344f_f44d5ad9",
+        "filename": "test/mjsunit/dataview-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79d555c5_076a98ba",
       "range": {
         "startLine": 58,
         "startChar": 15,
@@ -219,6 +327,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0b55c0_7734009f",
+        "filename": "test/mjsunit/dataview-resizablearraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b86392e_78b234ec",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a93903f7_26e568ae",
@@ -232,6 +364,24 @@
       "writtenOn": "2021-11-19T18:51:14Z",
       "side": 1,
       "message": "Please add a comment that says\n\n  // Each element of the following array is [getter, setter, size, isBigInt].",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7490a05a_ec2fc3bc",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a93903f7_26e568ae",
       "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -259,6 +409,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a92d161_1003922b",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a37f4105_d0705455",
+      "range": {
+        "startLine": 147,
+        "startChar": 25,
+        "endLine": 147,
+        "endChar": 31
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e91f13dd_35d25e78",
@@ -272,6 +446,24 @@
       "writtenOn": "2021-11-19T18:51:14Z",
       "side": 1,
       "message": "Should this OOB check be checking both getters and setters?",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09e8a6c_0c45f196",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-22T17:51:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91f13dd_35d25e78",
       "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
