@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9af1684_f94f05fa",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-22T09:04:17Z",
+      "side": 0,
+      "message": "Please keep the comment to explain the presence of the global_safepoint arg.",
+      "revId": "7e62e2aa6075624e1520f78bcfdd682ea8368eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
