@@ -158,6 +158,11 @@ class ThreadSafeStack {
     return vector_.empty();
   }
 
+  void ShrinkBacking() {
+    v8::base::LockGuard<v8::base::Mutex> lock(&mutex_);
+    vector_.shrink_to_fit();
+  }
+
  private:
   std::vector<T> vector_;
   mutable v8::base::Mutex mutex_;
@@ -341,6 +346,8 @@ class SweepFinalizer final {
     while (auto page_state = space_state->swept_unfinalized_pages.Pop()) {
       FinalizePage(&*page_state);
     }
+    // Free up space taken by swept_unfinalized_pages.
+    space_state->swept_unfinalized_pages.ShrinkBacking();
   }
 
   bool FinalizeSpaceWithDeadline(SpaceState* space_state,
