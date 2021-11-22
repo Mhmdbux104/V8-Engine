@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "074d19319bdf24273cd2b67ff89e9b561f45d769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e36980_4b337504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-22T14:46:01Z",
+      "side": 1,
+      "message": "I\u0027m adding Camillo to review this, as it will probably affect most V8 metrics.\n\nBrief summary: We have prepared two alternative fixes for this bug. This is the first alternative, that creates counter histograms lazily, the first time they are used.\n\nThere are two possible drawbacks with this approach:\n- Time and memory overhead.\n- If a counter is used too early, before PHA is set up, then we\u0027re going to create the histogram anyway, and this histogram is going to lose samples, just like they are all losing samples now.",
+      "revId": "074d19319bdf24273cd2b67ff89e9b561f45d769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
