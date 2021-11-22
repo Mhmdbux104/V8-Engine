@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50293a84_f7c12611",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-22T09:45:25Z",
+      "side": 1,
+      "message": "nit: might be cleaner to do an enum class directly while we\u0027re at it? (LGTM anyway since I don\u0027t want to block your efforts here :P)",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "e5883906c712b2e5934a7dedf8d992c71db062f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
