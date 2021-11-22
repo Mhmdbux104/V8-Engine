@@ -22,6 +22,30 @@
       },
       "revId": "8b787b4771169d5b1ce50cd79138763720e76983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4976e5b_a1790c1d",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-22T11:04:52Z",
+      "side": 1,
+      "message": "\u003e Not sure if it\u0027s clearer, but we could actually simply do\n\u003e space_state-\u003eswept_unfinalized_pages \u003d ThreadSafeStack\u003cSweptPageState\u003e();\n\u003e Let me know if you find this clearer.\n\nI found \"space_state-\u003eswept_unfinalized_pages \u003d ThreadSafeStack\u003cSweptPageState\u003e();\" clearer.\n\nHowever, it took me a while to understand that FinalizeHeap() and FinalizeSpace() may be called repeatedly on the same heap/space, which is why a lock is needed.\n\nHow about finding a place where we would just do\n\n    *space_state \u003d SpaceState();\n\nafter all of sweeping is done? We only do this per space, so the extra iteration of vector\u003cSpaceState\u003e shouldn\u0027t matter. wdyt?",
+      "parentUuid": "dfafb9ed_fc96363f",
+      "range": {
+        "startLine": 350,
+        "startChar": 4,
+        "endLine": 350,
+        "endChar": 57
+      },
+      "revId": "8b787b4771169d5b1ce50cd79138763720e76983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
