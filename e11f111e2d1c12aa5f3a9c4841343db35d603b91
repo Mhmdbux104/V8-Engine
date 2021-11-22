@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b957554_efed659f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-22T12:58:58Z",
+      "side": 1,
+      "message": "Hi Jaro, Benedikt, and Clemens,\n\nthis CL forwards the information that a pause is caused by a step action. For context: We want to make sure that we always know *why* we pause. Currently, we enter v8-debugger:handleProgramBreak only knowing about some of the reasons (e.g. exception, breakpoint), but not all of them (e.g. non-async stepping). This CL forwards this information to the v8-debugger.\n\nClemens (test-debug.cc/test-wasm-breakpoints.cc): this change is part of making instrumentation breakpoints work. If we stop because: of an instrumentation breakpoint *and* stepping, currently we only report the reason \u0027instrumentation\u0027, which would be wrong. If the reason is \u0027instrumentation\u0027 only, we would automatically resume execution in the front-end, and not stop.\n\nDesign doc: https://docs.google.com/document/d/1gpZsY7yHQHxv9Cz7sRSaYXs2cii5YhfD63Glw3VBkiw/edit#bookmark\u003did.s9x3i76fnlxl \n\nPTAL!\n\n\n",
+      "revId": "e11f111e2d1c12aa5f3a9c4841343db35d603b91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
