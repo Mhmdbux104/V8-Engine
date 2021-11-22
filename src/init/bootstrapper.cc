@@ -22,6 +22,7 @@
 #include "src/extensions/statistics-extension.h"
 #include "src/extensions/trigger-failure-extension.h"
 #include "src/logging/runtime-call-stats-scope.h"
+#include "src/objects/instance-type.h"
 #include "src/objects/objects.h"
 #ifdef ENABLE_VTUNE_TRACEMARK
 #include "src/extensions/vtunedomain-support-extension.h"
@@ -394,10 +395,32 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltin(Isolate* isolate,
       .Build();
 }
 
+#ifdef DEBUG
+bool CheckBuiltinAndConstructorTypeMatch(Builtin builtin,
+                                         InstanceType constructor_type) {
+  CHECK_IMPLIES(builtin == Builtin::kArrayConstructor,
+                constructor_type == JS_ARRAY_CONSTRUCTOR_TYPE);
+  CHECK_IMPLIES(builtin == Builtin::kRegExpConstructor,
+                constructor_type == JS_REG_EXP_CONSTRUCTOR_TYPE);
+  CHECK_IMPLIES(builtin == Builtin::kPromiseConstructor,
+                constructor_type == JS_PROMISE_CONSTRUCTOR_TYPE);
+
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) \
+  constructor_type == TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE ||
+
+  CHECK_IMPLIES(builtin == Builtin::kTypedArrayConstructor,
+                TYPED_ARRAYS(TYPED_ARRAY_CASE) false);
+
+#undef TYPED_ARRAY_CASE
+  return true;
+}
+#endif  // DEBUG
+
 V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithPrototype(
     Isolate* isolate, Handle<String> name, Builtin builtin,
     Handle<HeapObject> prototype, InstanceType type, int instance_size,
-    int inobject_properties, MutableMode prototype_mutability) {
+    int inobject_properties, MutableMode prototype_mutability,
+    InstanceType constructor_type = JS_FUNCTION_TYPE) {
   Factory* factory = isolate->factory();
   Handle<NativeContext> context(isolate->native_context());
   Handle<Map> map =
@@ -405,6 +428,12 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithPrototype(
           ? isolate->strict_function_map()
           : isolate->strict_function_with_readonly_prototype_map();
   DCHECK(IsFunctionMapOrSpecialBuiltin(map, builtin, context));
+  if (constructor_type != JS_FUNCTION_TYPE) {
+    DCHECK(CheckBuiltinAndConstructorTypeMatch(builtin, constructor_type));
+
+    // Copy function's map and set proper constructor's instance type.
+    map = Map::CopyFunctionRootMap(isolate, map, constructor_type);
+  }
 
   Handle<SharedFunctionInfo> info =
       factory->NewSharedFunctionInfoForBuiltin(name, builtin);
@@ -457,12 +486,13 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithoutPrototype(
 
 V8_NOINLINE Handle<JSFunction> CreateFunction(
     Isolate* isolate, Handle<String> name, InstanceType type, int instance_size,
-    int inobject_properties, Handle<HeapObject> prototype, Builtin builtin) {
+    int inobject_properties, Handle<HeapObject> prototype, Builtin builtin,
+    InstanceType constructor_type = JS_FUNCTION_TYPE) {
   DCHECK(Builtins::HasJSLinkage(builtin));
 
   Handle<JSFunction> result = CreateFunctionForBuiltinWithPrototype(
       isolate, name, builtin, prototype, type, instance_size,
-      inobject_properties, IMMUTABLE);
+      inobject_properties, IMMUTABLE, constructor_type);
 
   // Make the JSFunction's prototype object fast.
   JSObject::MakePrototypesFast(handle(result->prototype(), isolate),
@@ -485,10 +515,12 @@ V8_NOINLINE Handle<JSFunction> CreateFunction(
 V8_NOINLINE Handle<JSFunction> InstallFunction(
     Isolate* isolate, Handle<JSObject> target, Handle<String> name,
     InstanceType type, int instance_size, int inobject_properties,
-    Handle<HeapObject> prototype, Builtin call) {
+    Handle<HeapObject> prototype, Builtin call,
+    InstanceType constructor_type = JS_FUNCTION_TYPE) {
   DCHECK(Builtins::HasJSLinkage(call));
-  Handle<JSFunction> function = CreateFunction(
-      isolate, name, type, instance_size, inobject_properties, prototype, call);
+  Handle<JSFunction> function =
+      CreateFunction(isolate, name, type, instance_size, inobject_properties,
+                     prototype, call, constructor_type);
   JSObject::AddProperty(isolate, target, name, function, DONT_ENUM);
   return function;
 }
@@ -497,9 +529,9 @@ V8_NOINLINE Handle<JSFunction> InstallFunction(
     Isolate* isolate, Handle<JSObject> target, const char* name,
     InstanceType type, int instance_size, int inobject_properties,
     Handle<HeapObject> prototype, Builtin call) {
-  return InstallFunction(isolate, target,
-                         isolate->factory()->InternalizeUtf8String(name), type,
-                         instance_size, inobject_properties, prototype, call);
+  return InstallFunction(
+      isolate, target, isolate->factory()->InternalizeUtf8String(name), type,
+      instance_size, inobject_properties, prototype, call, JS_FUNCTION_TYPE);
 }
 
 // This installs an instance type (|constructor_type|) on the constructor map
@@ -511,11 +543,11 @@ V8_NOINLINE Handle<JSFunction> InstallConstructor(
     Isolate* isolate, Handle<JSObject> target, const char* name,
     InstanceType type, int instance_size, int inobject_properties,
     Handle<HeapObject> prototype, Builtin call, InstanceType constructor_type) {
+  DCHECK(InstanceTypeChecker::IsJSFunction(constructor_type));
   Handle<JSFunction> function = InstallFunction(
       isolate, target, isolate->factory()->InternalizeUtf8String(name), type,
-      instance_size, inobject_properties, prototype, call);
-  DCHECK(InstanceTypeChecker::IsJSFunction(constructor_type));
-  function->map().set_instance_type(constructor_type);
+      instance_size, inobject_properties, prototype, call, constructor_type);
+  DCHECK_EQ(function->map().instance_type(), constructor_type);
   return function;
 }
 

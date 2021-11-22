@@ -1148,6 +1148,38 @@ Handle<Map> Map::RawCopy(Isolate* isolate, Handle<Map> map, int instance_size,
   return result;
 }
 
+// static
+Handle<Map> Map::CopyFunctionRootMap(Isolate* isolate, Handle<Map> map,
+                                     InstanceType constructor_type) {
+  // The copying is applicable only for root constructor function maps.
+  DCHECK_EQ(JS_FUNCTION_TYPE, map->instance_type());
+  DCHECK(map->is_constructor());
+  DCHECK(map->GetBackPointer().IsUndefined());
+  DCHECK(InstanceTypeChecker::IsJSFunction(constructor_type));
+  // JS_FUNCTION_TYPE constructor type doesn't require map copying.
+  DCHECK_NE(constructor_type, JS_FUNCTION_TYPE);
+
+  Handle<Map> result =
+      RawCopy(isolate, map, map->instance_size(), map->GetInObjectProperties());
+  result->set_instance_type(constructor_type);
+
+  // Note that instance_type and instance_size are set when allocated.
+  result->SetInObjectUnusedPropertyFields(map->UnusedInObjectProperties());
+
+  int number_of_own_descriptors = map->NumberOfOwnDescriptors();
+  if (number_of_own_descriptors > 0) {
+    // The copy will use the same descriptors array without ownership.
+    DescriptorArray descriptors = map->instance_descriptors(isolate);
+    result->set_owns_descriptors(false);
+    result->UpdateDescriptors(isolate, descriptors, number_of_own_descriptors);
+
+    DCHECK_EQ(result->NumberOfFields(ConcurrencyMode::kNotConcurrent),
+              result->GetInObjectProperties() - result->UnusedPropertyFields());
+  }
+
+  return result;
+}
+
 Handle<Map> Map::Normalize(Isolate* isolate, Handle<Map> fast_map,
                            ElementsKind new_elements_kind,
                            PropertyNormalizationMode mode, const char* reason) {
