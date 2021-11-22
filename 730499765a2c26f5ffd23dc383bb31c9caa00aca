@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83c140d1_6ba9f080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T16:07:02Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "43f17519_3db7dd4e",
         "filename": "src/builtins/builtins-dataview.cc",
         "patchSetId": 10
@@ -100,6 +117,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f67610f0_d32f3e1d",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T16:07:02Z",
+      "side": 1,
+      "message": "It\u0027s only failing when GCMole tries to analyze an x64 build on an ia32 bot. That makes it a variant of crbug.com/v8/9287. I believe this CL is correct. As a short-term hack to be able to land (and not block on fixing our infra), I\u0027d suggest to comment out the STATIC_ASSERT and refer to that bug for eventual reenabling.",
+      "parentUuid": "ef4a2e5c_27cdcf15",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab69201b_e2e0bb44",
         "filename": "src/objects/js-array-buffer.tq",
         "patchSetId": 10
@@ -111,6 +146,75 @@
       "writtenOn": "2021-11-19T18:51:14Z",
       "side": 1,
       "message": "Nit: formatting, would be easier to read as a list with each new kind starting a new line.",
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79d555c5_076a98ba",
+        "filename": "test/mjsunit/dataview-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T16:07:02Z",
+      "side": 1,
+      "message": "nit: fits on previous line (like in 65)",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc037bc_5eb241e0",
+        "filename": "test/mjsunit/dataview-resizablearraybuffer-detach.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T16:07:02Z",
+      "side": 1,
+      "message": "This whole section is already part of another test IIUC, so you could drop it here. (I\u0027m also fine with keeping it.)",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 44
+      },
+      "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b86392e_78b234ec",
+        "filename": "test/mjsunit/dataview-resizablearraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-22T16:07:02Z",
+      "side": 1,
+      "message": "nit: fits on previous line",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 27
+      },
       "revId": "730499765a2c26f5ffd23dc383bb31c9caa00aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
