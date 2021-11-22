@@ -2582,19 +2582,23 @@ JSNativeContextSpecialization::BuildPropertyStore(
             original_map, storage, effect, control);
 
         // Perform the actual store.
-        effect = graph()->NewNode(simplified()->StoreField(field_access),
-                                  storage, value, effect, control);
+        effect = graph()->NewNode(
+            simplified()->StoreField(
+                AccessBuilder::InitializingOrTransitioning(field_access)),
+            storage, value, effect, control);
 
         // Atomically switch to the new properties below.
-        field_access = AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer();
+        field_access = AccessBuilder::InitializingOrTransitioning(
+            AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer());
         value = storage;
         storage = receiver;
       }
       effect = graph()->NewNode(
           common()->BeginRegion(RegionObservability::kObservable), effect);
       effect = graph()->NewNode(
-          simplified()->StoreField(AccessBuilder::ForMap()), receiver,
-          jsgraph()->Constant(transition_map_ref), effect, control);
+          simplified()->StoreField(AccessBuilder::InitializingOrTransitioning(
+              AccessBuilder::ForMap())),
+          receiver, jsgraph()->Constant(transition_map_ref), effect, control);
       effect = graph()->NewNode(simplified()->StoreField(field_access), storage,
                                 value, effect, control);
       effect = graph()->NewNode(common()->FinishRegion(),

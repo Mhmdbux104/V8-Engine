@@ -346,6 +346,10 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   static FieldAccess ForFeedbackVectorFlags();
   static FieldAccess ForFeedbackVectorClosureFeedbackCellArray();
 
+  // Mark an access as initializing or transitioning (only meaningful for
+  // stores).
+  static FieldAccess InitializingOrTransitioning(FieldAccess access);
+
  private:
   DISALLOW_IMPLICIT_CONSTRUCTORS(AccessBuilder);
 };
