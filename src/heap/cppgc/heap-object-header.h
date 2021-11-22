@@ -102,6 +102,11 @@ class HeapObjectHeader {
   inline bool IsFinalizable() const;
   void Finalize();
 
+#if defined(CPPGC_CAGED_HEAP)
+  inline void SetNextUnfinalized(uint32_t next);
+  inline uint32_t GetNextUnfinalized() const;
+#endif
+
   V8_EXPORT_PRIVATE HeapObjectName GetName() const;
 
   template <AccessMode = AccessMode::kNonAtomic>
@@ -140,7 +145,13 @@ class HeapObjectHeader {
   inline void StoreEncoded(uint16_t bits, uint16_t mask);
 
 #if defined(V8_TARGET_ARCH_64_BIT)
+  // If cage is enabled, to save on space required by sweeper metadata, we store
+  // the list of to-be-finalized objects inlined in HeapObjectHeader.
+#if defined(CPPGC_CAGED_HEAP)
+  uint32_t next_unfinalized_ = 0;
+#else
   uint32_t padding_ = 0;
+#endif  // defined(CPPGC_CAGED_HEAP)
 #endif  // defined(V8_TARGET_ARCH_64_BIT)
   uint16_t encoded_high_;
   uint16_t encoded_low_;
@@ -163,9 +174,9 @@ const HeapObjectHeader& HeapObjectHeader::FromObject(const void* object) {
 }
 
 HeapObjectHeader::HeapObjectHeader(size_t size, GCInfoIndex gc_info_index) {
-#if defined(V8_TARGET_ARCH_64_BIT)
+#if defined(V8_TARGET_ARCH_64_BIT) && !defined(CPPGC_CAGED_HEAP)
   USE(padding_);
-#endif  // defined(V8_TARGET_ARCH_64_BIT)
+#endif  // defined(V8_TARGET_ARCH_64_BIT) && !defined(CPPGC_CAGED_HEAP)
   DCHECK_LT(gc_info_index, GCInfoTable::kMaxIndex);
   DCHECK_EQ(0u, size & (sizeof(HeapObjectHeader) - 1));
   DCHECK_GE(kMaxSize, size);
@@ -287,6 +298,16 @@ bool HeapObjectHeader::IsFinalizable() const {
   const GCInfo& gc_info = GlobalGCInfoTable::GCInfoFromIndex(GetGCInfoIndex());
   return gc_info.finalize;
 }
+
+#if defined(CPPGC_CAGED_HEAP)
+void HeapObjectHeader::SetNextUnfinalized(uint32_t next) {
+  next_unfinalized_ = next;
+}
+
+uint32_t HeapObjectHeader::GetNextUnfinalized() const {
+  return next_unfinalized_;
+}
+#endif
 
 template <AccessMode mode>
 void HeapObjectHeader::Trace(Visitor* visitor) const {

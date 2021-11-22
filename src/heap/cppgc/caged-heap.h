@@ -52,6 +52,8 @@ class CagedHeap final {
            reserved_area_.address();
   }
 
+  void* base() const { return reserved_area_.address(); }
+
  private:
   const VirtualMemory reserved_area_;
   std::unique_ptr<AllocatorType> bounded_allocator_;
