@@ -31,8 +31,10 @@ class AllocationBuilder final {
 
   // Primitive store into a field.
   void Store(const FieldAccess& access, Node* value) {
-    effect_ = graph()->NewNode(simplified()->StoreField(access), allocation_,
-                               value, effect_, control_);
+    effect_ = graph()->NewNode(
+        simplified()->StoreField(
+            AccessBuilder::InitializingOrTransitioning(access)),
+        allocation_, value, effect_, control_);
   }
 
   // Primitive store into an element.
