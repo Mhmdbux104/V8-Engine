@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16909175_acac0271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-22T14:15:04Z",
+      "side": 1,
+      "message": "LGTM, but let us go for an enum rather than bool, if possible.",
+      "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e40e95_738bbc49",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-11-22T14:05:33Z",
       "side": 1,
       "message": "Nit: Case is wrong, i.e. this should be `is_step_action`.",
+      "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df52dfbb_52326d4b",
+        "filename": "src/debug/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-22T14:15:04Z",
+      "side": 1,
+      "message": "Also, it might be better to make this an enum rather than a bool (also in the methods).",
+      "parentUuid": "37e40e95_738bbc49",
       "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
