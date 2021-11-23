@@ -142,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4981f1f_20da0ce1",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-23T03:14:19Z",
+      "side": 1,
+      "message": "For that you can include \"src/objects/string-inl.h\"",
+      "parentUuid": "542932f9_017903c2",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "286a7097_6ca66502",
         "filename": "src/temporal/temporal-parser.cc",
         "patchSetId": 5
@@ -523,6 +541,24 @@
       "side": 1,
       "message": "not really for every cases, what is the alternative you would suggest.",
       "parentUuid": "2b64d249_ea294142",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a3958b_96abc183",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-23T03:14:19Z",
+      "side": 1,
+      "message": "Usually the alternative is to factor out the common prefix. But in this case I don\u0027t think that\u0027s necessary if the lookahead token count is very low, like \u003c2, in all the cases here. If so, then there\u0027s no need to do the refactoring.\n\nI was asking here that for each case where you use the SCAN_EITHER_FORWARD macro, that you have a comment saying that the lookahead is N tokens, so future readers can know that it\u0027s not arbitrary lookahead and backtracking.",
+      "parentUuid": "b69aa707_80ea741e",
       "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

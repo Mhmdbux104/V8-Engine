@@ -16,6 +16,63 @@
       "message": "PTAL I think I address \"most\" of the feedback you provide. Not sure about the idea of making them a \"class\"",
       "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a92377_f8227dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-23T03:14:19Z",
+      "side": 1,
+      "message": "This is looking better, thanks for addressing most of the review.\n\nI\u0027d still like to see this refactored as a class that encapsulates the state before shipping. But I\u0027m okay with landing this now to unblock other Temporal work. If you choose that, please add a TODO to investigate refactoring before shipping.\n\n\nTo explain a more about using a class here to encapsulate the state, a big advantage of doing that is to make the bounds checking and the cursor position arithmetic easier to read. The current style makes it easier to introduce out-of-bounds bugs.\n\nRegExpParserImpl [0] is a good example of what I mean. By encapsulating the cursor position and only manipulating the current character and position with Next(), Advance(), current(), etc, it\u0027s easier to track what the parser is doing. Of course, regexps are way more complicated than this grammar, but the style would still make it nicer to read here.\n\nDoes that make sense, Frank?\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-parser.cc;l\u003d186;drc\u003dde68be3f18ba99cc01d75903e167ca09bade253c;bpv\u003d1;bpt\u003d1?q\u003dregexp-parser\u0026ss\u003dchromium",
+      "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6808f4aa_52b77db9",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-23T03:14:19Z",
+      "side": 1,
+      "message": "Nice predicates, thank you for rewriting the macros. :)",
+      "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc16edb_ad8816b1",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-23T03:14:19Z",
+      "side": 1,
+      "message": "Let\u0027s put len++ on its own line to be clearer, the expression on this line is already complex.",
+      "range": {
+        "startLine": 964,
+        "startChar": 39,
+        "endLine": 964,
+        "endChar": 44
+      },
+      "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
