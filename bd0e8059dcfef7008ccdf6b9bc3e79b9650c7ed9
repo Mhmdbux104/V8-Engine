@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "bd0e8059dcfef7008ccdf6b9bc3e79b9650c7ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5c39ad_bc6a7b9d",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-11-23T11:53:23Z",
+      "side": 1,
+      "message": "I think it\u0027s safer to just read the correct map from the Isolate here, and to drop the \n\nif (number_of_own_descriptors \u003e 0) {... below\n\n(turn it into a DCHECK)",
+      "revId": "bd0e8059dcfef7008ccdf6b9bc3e79b9650c7ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
