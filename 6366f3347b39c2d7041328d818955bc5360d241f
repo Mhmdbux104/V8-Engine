@@ -16,6 +16,24 @@
       "message": "There is only one call to this function with `doCheck` enabled.\nThat means that one of the assertion branches here is dead code and untested.\n\nMaybe we should force both branches be covered? e.g. at the end of the test we could force h() to deopt and then call it again.",
       "revId": "6366f3347b39c2d7041328d818955bc5360d241f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1df46d_07d4a01d",
+        "filename": "test/mjsunit/regress/regress-4578.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-23T17:36:32Z",
+      "side": 1,
+      "message": "Thanks for calling this out. V8\u0027s test bots run tests in a lot of different configurations. As the comment above mentions, the behavior here depends on the runtime flag --stress-incremental-marking. So neither branch is dead code, even though each individual run of this test only uses one branch or the other.",
+      "parentUuid": "51a56519_637e7b41",
+      "revId": "6366f3347b39c2d7041328d818955bc5360d241f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
