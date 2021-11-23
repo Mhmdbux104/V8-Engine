@@ -493,7 +493,7 @@ void IncrementalMarking::UpdateMarkingWorklistAfterScavenge() {
                          obj.IsFreeSpaceOrFiller());
           // Skip one word filler objects that appear on the
           // stack when we perform in place array shift.
-          if (obj.map() != filler_map) {
+          if (obj.map(heap_->cage_base()) != filler_map) {
             *out = obj;
             return true;
           }
