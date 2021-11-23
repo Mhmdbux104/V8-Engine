@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d45081_3d7d2f7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115924
+      },
+      "writtenOn": "2021-11-23T14:14:31Z",
+      "side": 1,
+      "message": "+leszeks@ as an OWNER of include/ and src/api, as well as a V8 code cache owner.\n\nAlternatively, we might want to pass the compiled module bytes via\n`Finish()` and remove the buffer arguments from `SetCompiledModuleBytes()`\nto prevent accidentally accessing the buffer that might contain invalid data.\n`SetCompiledModuleBytes()` would be something like `SuppressStreamingCompilation()` as the remaining functionality of `SetCompiledModuleBytes()` would be to make `deserializing()` true to suppress streaming compilation in streaming-decoder.cc.\nI didn\u0027t do this in the current patch set, because this needs more changes,\nmore careful coding to prevent unexpected performance characteristics changes,\nand more CLs to change the V8-Chromium API boundary, and I\u0027m not sure whether\nthis is worth doing.",
+      "revId": "00076fdfd8b0ace8cb562220ade4175fb917c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
