@@ -263,18 +263,22 @@ class ActivationsFinder : public ThreadVisitor {
         if (CodeKindCanDeoptimize(code.kind()) &&
             code.marked_for_deoptimization()) {
           codes_->erase(code);
-          // Obtain the trampoline to the deoptimizer call.
-          SafepointEntry safepoint =
-              code.GetSafepointEntry(isolate, it.frame()->pc());
-          int trampoline_pc = safepoint.trampoline_pc();
-          DCHECK_IMPLIES(code == topmost_, safe_to_deopt_);
-          STATIC_ASSERT(SafepointEntry::kNoTrampolinePC == -1);
-          CHECK_GE(trampoline_pc, 0);
-          // Replace the current pc on the stack with the trampoline.
-          // TODO(v8:10026): avoid replacing a signed pointer.
-          Address* pc_addr = it.frame()->pc_address();
-          Address new_pc = code.raw_instruction_start() + trampoline_pc;
-          PointerAuthentication::ReplacePC(pc_addr, new_pc, kSystemPointerSize);
+          if (FLAG_patch_stack_for_deopt &&
+              !base::OS::IsHardwareEnforcedShadowStacksEnabled()) {
+            // Obtain the trampoline to the deoptimizer call.
+            SafepointEntry safepoint =
+                code.GetSafepointEntry(isolate, it.frame()->pc());
+            int trampoline_pc = safepoint.trampoline_pc();
+            DCHECK_IMPLIES(code == topmost_, safe_to_deopt_);
+            STATIC_ASSERT(SafepointEntry::kNoTrampolinePC == -1);
+            CHECK_GE(trampoline_pc, 0);
+            // Replace the current pc on the stack with the trampoline.
+            // TODO(v8:10026): avoid replacing a signed pointer.
+            Address* pc_addr = it.frame()->pc_address();
+            Address new_pc = code.raw_instruction_start() + trampoline_pc;
+            PointerAuthentication::ReplacePC(pc_addr, new_pc,
+                                             kSystemPointerSize);
+          }
         }
       }
     }
