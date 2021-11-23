@@ -854,7 +854,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
       Schedule* schedule = nullptr, bool mark_loop_exits = false)
       : GraphAssembler(jsgraph, zone, node_changed_callback, schedule,
                        mark_loop_exits),
-        jsgraph_(jsgraph) {}
+        jsgraph_(jsgraph),
+        initializing_object_nesting_level_(0) {}
 
   Node* SmiConstant(int32_t value);
   TNode<HeapObject> HeapConstant(Handle<HeapObject> object);
@@ -926,12 +927,28 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
     return jsgraph()->simplified();
   }
 
+  // All stores to fields within this scope are marked as initializing stores.
+  class InitializingObjectScope {
+   public:
+    explicit InitializingObjectScope(JSGraphAssembler* gasm) : gasm_(gasm) {
+      ++gasm_->initializing_object_nesting_level_;
+    }
+    ~InitializingObjectScope() {
+      DCHECK_GT(gasm_->initializing_object_nesting_level_, 0);
+      --gasm_->initializing_object_nesting_level_;
+    }
+
+   private:
+    JSGraphAssembler* gasm_;
+  };
+
  protected:
   Operator const* PlainPrimitiveToNumberOperator();
 
  private:
   JSGraph* jsgraph_;
   SetOncePointer<Operator const> to_number_operator_;
+  int initializing_object_nesting_level_;
 };
 
 }  // namespace compiler

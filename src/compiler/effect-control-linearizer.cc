@@ -3729,10 +3729,13 @@ Node* EffectControlLinearizer::LowerNewDoubleElements(Node* node) {
 
   // Allocate the result and initialize the header.
   Node* result = __ Allocate(allocation, size);
-  __ StoreField(AccessBuilder::ForMap(), result,
-                __ FixedDoubleArrayMapConstant());
-  __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
-                ChangeIntPtrToSmi(length));
+  {
+    JSGraphAssembler::InitializingObjectScope init_object(gasm());
+    __ StoreField(AccessBuilder::ForMap(), result,
+                  __ FixedDoubleArrayMapConstant());
+    __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
+                  ChangeIntPtrToSmi(length));
+  }
 
   // Initialize the backing store with holes.
   STATIC_ASSERT_FIELD_OFFSETS_EQUAL(HeapNumber::kValueOffset,
@@ -3777,9 +3780,12 @@ Node* EffectControlLinearizer::LowerNewSmiOrObjectElements(Node* node) {
 
   // Allocate the result and initialize the header.
   Node* result = __ Allocate(allocation, size);
-  __ StoreField(AccessBuilder::ForMap(), result, __ FixedArrayMapConstant());
-  __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
-                ChangeIntPtrToSmi(length));
+  {
+    JSGraphAssembler::InitializingObjectScope init_object(gasm());
+    __ StoreField(AccessBuilder::ForMap(), result, __ FixedArrayMapConstant());
+    __ StoreField(AccessBuilder::ForFixedArrayLength(), result,
+                  ChangeIntPtrToSmi(length));
+  }
 
   // Initialize the backing store with holes.
   Node* the_hole = __ TheHoleConstant();
@@ -3873,12 +3879,15 @@ Node* EffectControlLinearizer::LowerNewConsString(Node* node) {
   // Allocate the resulting ConsString.
   Node* result =
       __ Allocate(AllocationType::kYoung, __ IntPtrConstant(ConsString::kSize));
-  __ StoreField(AccessBuilder::ForMap(), result, result_map);
-  __ StoreField(AccessBuilder::ForNameRawHashField(), result,
-                __ Int32Constant(Name::kEmptyHashField));
-  __ StoreField(AccessBuilder::ForStringLength(), result, length);
-  __ StoreField(AccessBuilder::ForConsStringFirst(), result, first);
-  __ StoreField(AccessBuilder::ForConsStringSecond(), result, second);
+  {
+    JSGraphAssembler::InitializingObjectScope init_object(gasm());
+    __ StoreField(AccessBuilder::ForMap(), result, result_map);
+    __ StoreField(AccessBuilder::ForNameRawHashField(), result,
+                  __ Int32Constant(Name::kEmptyHashField));
+    __ StoreField(AccessBuilder::ForStringLength(), result, length);
+    __ StoreField(AccessBuilder::ForConsStringFirst(), result, first);
+    __ StoreField(AccessBuilder::ForConsStringSecond(), result, second);
+  }
   return result;
 }
 
@@ -4182,18 +4191,20 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
       Node* vtrue2 =
           __ Allocate(AllocationType::kYoung,
                       __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
-      __ StoreField(AccessBuilder::ForMap(), vtrue2,
-                    __ HeapConstant(factory()->one_byte_string_map()));
-      __ StoreField(AccessBuilder::ForNameRawHashField(), vtrue2,
-                    __ Int32Constant(Name::kEmptyHashField));
-      __ StoreField(AccessBuilder::ForStringLength(), vtrue2,
-                    __ Int32Constant(1));
+      {
+        JSGraphAssembler::InitializingObjectScope init_object(gasm());
+        __ StoreField(AccessBuilder::ForMap(), vtrue2,
+                      __ HeapConstant(factory()->one_byte_string_map()));
+        __ StoreField(AccessBuilder::ForNameRawHashField(), vtrue2,
+                      __ Int32Constant(Name::kEmptyHashField));
+        __ StoreField(AccessBuilder::ForStringLength(), vtrue2,
+                      __ Int32Constant(1));
+      }
       __ Store(
           StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
           vtrue2,
           __ IntPtrConstant(SeqOneByteString::kHeaderSize - kHeapObjectTag),
           code);
-
       // Remember it in the {cache}.
       __ StoreElement(AccessBuilder::ForFixedArrayElement(), cache, index,
                       vtrue2);
@@ -4207,12 +4218,15 @@ Node* EffectControlLinearizer::LowerStringFromSingleCharCode(Node* node) {
     Node* vfalse1 =
         __ Allocate(AllocationType::kYoung,
                     __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
-    __ StoreField(AccessBuilder::ForMap(), vfalse1,
-                  __ HeapConstant(factory()->string_map()));
-    __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse1,
-                  __ Int32Constant(Name::kEmptyHashField));
-    __ StoreField(AccessBuilder::ForStringLength(), vfalse1,
-                  __ Int32Constant(1));
+    {
+      JSGraphAssembler::InitializingObjectScope init_object(gasm());
+      __ StoreField(AccessBuilder::ForMap(), vfalse1,
+                    __ HeapConstant(factory()->string_map()));
+      __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse1,
+                    __ Int32Constant(Name::kEmptyHashField));
+      __ StoreField(AccessBuilder::ForStringLength(), vfalse1,
+                    __ Int32Constant(1));
+    }
     __ Store(
         StoreRepresentation(MachineRepresentation::kWord16, kNoWriteBarrier),
         vfalse1,
@@ -4306,12 +4320,15 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
         Node* vtrue2 =
             __ Allocate(AllocationType::kYoung,
                         __ IntPtrConstant(SeqOneByteString::SizeFor(1)));
-        __ StoreField(AccessBuilder::ForMap(), vtrue2,
-                      __ HeapConstant(factory()->one_byte_string_map()));
-        __ StoreField(AccessBuilder::ForNameRawHashField(), vtrue2,
-                      __ Int32Constant(Name::kEmptyHashField));
-        __ StoreField(AccessBuilder::ForStringLength(), vtrue2,
-                      __ Int32Constant(1));
+        {
+          JSGraphAssembler::InitializingObjectScope init_object(gasm());
+          __ StoreField(AccessBuilder::ForMap(), vtrue2,
+                        __ HeapConstant(factory()->one_byte_string_map()));
+          __ StoreField(AccessBuilder::ForNameRawHashField(), vtrue2,
+                        __ Int32Constant(Name::kEmptyHashField));
+          __ StoreField(AccessBuilder::ForStringLength(), vtrue2,
+                        __ Int32Constant(1));
+        }
         __ Store(
             StoreRepresentation(MachineRepresentation::kWord8, kNoWriteBarrier),
             vtrue2,
@@ -4331,12 +4348,15 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
       Node* vfalse1 =
           __ Allocate(AllocationType::kYoung,
                       __ IntPtrConstant(SeqTwoByteString::SizeFor(1)));
-      __ StoreField(AccessBuilder::ForMap(), vfalse1,
-                    __ HeapConstant(factory()->string_map()));
-      __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse1,
-                    __ IntPtrConstant(Name::kEmptyHashField));
-      __ StoreField(AccessBuilder::ForStringLength(), vfalse1,
-                    __ Int32Constant(1));
+      {
+        JSGraphAssembler::InitializingObjectScope init_object(gasm());
+        __ StoreField(AccessBuilder::ForMap(), vfalse1,
+                      __ HeapConstant(factory()->string_map()));
+        __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse1,
+                      __ IntPtrConstant(Name::kEmptyHashField));
+        __ StoreField(AccessBuilder::ForStringLength(), vfalse1,
+                      __ Int32Constant(1));
+      }
       __ Store(
           StoreRepresentation(MachineRepresentation::kWord16, kNoWriteBarrier),
           vfalse1,
@@ -4371,12 +4391,15 @@ Node* EffectControlLinearizer::LowerStringFromSingleCodePoint(Node* node) {
     Node* vfalse0 =
         __ Allocate(AllocationType::kYoung,
                     __ IntPtrConstant(SeqTwoByteString::SizeFor(2)));
-    __ StoreField(AccessBuilder::ForMap(), vfalse0,
-                  __ HeapConstant(factory()->string_map()));
-    __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse0,
-                  __ Int32Constant(Name::kEmptyHashField));
-    __ StoreField(AccessBuilder::ForStringLength(), vfalse0,
-                  __ Int32Constant(2));
+    {
+      JSGraphAssembler::InitializingObjectScope init_object(gasm());
+      __ StoreField(AccessBuilder::ForMap(), vfalse0,
+                    __ HeapConstant(factory()->string_map()));
+      __ StoreField(AccessBuilder::ForNameRawHashField(), vfalse0,
+                    __ Int32Constant(Name::kEmptyHashField));
+      __ StoreField(AccessBuilder::ForStringLength(), vfalse0,
+                    __ Int32Constant(2));
+    }
     __ Store(
         StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
         vfalse0,
@@ -4669,8 +4692,11 @@ void EffectControlLinearizer::LowerCheckEqualsSymbol(Node* node,
 Node* EffectControlLinearizer::AllocateHeapNumberWithValue(Node* value) {
   Node* result =
       __ Allocate(AllocationType::kYoung, __ IntPtrConstant(HeapNumber::kSize));
-  __ StoreField(AccessBuilder::ForMap(), result, __ HeapNumberMapConstant());
-  __ StoreField(AccessBuilder::ForHeapNumberValue(), result, value);
+  {
+    JSGraphAssembler::InitializingObjectScope init_object(gasm());
+    __ StoreField(AccessBuilder::ForMap(), result, __ HeapNumberMapConstant());
+    __ StoreField(AccessBuilder::ForHeapNumberValue(), result, value);
+  }
   return result;
 }
 
@@ -4939,7 +4965,9 @@ void EffectControlLinearizer::LowerTransitionElementsKind(Node* node) {
   switch (transition.mode()) {
     case ElementsTransition::kFastTransition:
       // In-place migration of {object}, just store the {target_map}.
-      __ StoreField(AccessBuilder::ForMap(), object, target_map);
+      __ StoreField(
+          AccessBuilder::InitializingOrTransitioning(AccessBuilder::ForMap()),
+          object, target_map);
       break;
     case ElementsTransition::kSlowTransition: {
       // Instance migration, call out to the runtime for {object}.
@@ -5823,7 +5851,9 @@ void EffectControlLinearizer::TransitionElementsTo(Node* node, Node* array,
   Node* target_map = __ HeapConstant(target);
 
   if (IsSimpleMapChangeTransition(from, to)) {
-    __ StoreField(AccessBuilder::ForMap(), array, target_map);
+    __ StoreField(
+        AccessBuilder::InitializingOrTransitioning(AccessBuilder::ForMap()),
+        array, target_map);
   } else {
     // Instance migration, call out to the runtime for {array}.
     Operator::Properties properties = Operator::kNoDeopt | Operator::kNoThrow;
@@ -6815,18 +6845,21 @@ Node* EffectControlLinearizer::BuildAllocateBigInt(Node* bitfield,
 
   Node* result = __ Allocate(AllocationType::kYoung,
                              __ IntPtrConstant(BigInt::SizeFor(digit ? 1 : 0)));
-  __ StoreField(AccessBuilder::ForMap(), result, map);
-  __ StoreField(AccessBuilder::ForBigIntBitfield(), result,
-                bitfield ? bitfield : __ Int32Constant(zero_bitfield));
+  {
+    JSGraphAssembler::InitializingObjectScope init_object(gasm());
+    __ StoreField(AccessBuilder::ForMap(), result, map);
+    __ StoreField(AccessBuilder::ForBigIntBitfield(), result,
+                  bitfield ? bitfield : __ Int32Constant(zero_bitfield));
 
-  // BigInts have no padding on 64 bit architectures with pointer compression.
-  if (BigInt::HasOptionalPadding()) {
-    __ StoreField(AccessBuilder::ForBigIntOptionalPadding(), result,
-                  __ IntPtrConstant(0));
-  }
-  if (digit) {
-    __ StoreField(AccessBuilder::ForBigIntLeastSignificantDigit64(), result,
-                  digit);
+    // BigInts have no padding on 64 bit architectures with pointer compression.
+    if (BigInt::HasOptionalPadding()) {
+      __ StoreField(AccessBuilder::ForBigIntOptionalPadding(), result,
+                    __ IntPtrConstant(0));
+    }
+    if (digit) {
+      __ StoreField(AccessBuilder::ForBigIntLeastSignificantDigit64(), result,
+                    digit);
+    }
   }
   return result;
 }

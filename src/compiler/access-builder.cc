@@ -1260,6 +1260,12 @@ FieldAccess AccessBuilder::ForFeedbackVectorClosureFeedbackCellArray() {
   return access;
 }
 
+// static
+FieldAccess AccessBuilder::InitializingOrTransitioning(FieldAccess access) {
+  access.is_initializing_or_transitioning_store = true;
+  return access;
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
