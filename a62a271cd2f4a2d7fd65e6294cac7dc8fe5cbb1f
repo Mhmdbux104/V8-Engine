@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba3580e_8e533ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-11-23T15:38:42Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nAnother unused method, which is also redundant with the more specific one.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "a62a271cd2f4a2d7fd65e6294cac7dc8fe5cbb1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
