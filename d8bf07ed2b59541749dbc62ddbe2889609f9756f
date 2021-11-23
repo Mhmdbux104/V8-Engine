@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285d691a_6d7321f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-23T09:28:39Z",
+      "side": 1,
+      "message": "Thanks for the reviews! I updated the code with the enum and the renaming, and added a comment on the general line up of bools in `didPause`. PTAL!",
+      "revId": "d8bf07ed2b59541749dbc62ddbe2889609f9756f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

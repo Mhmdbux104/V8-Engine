@@ -68,6 +68,24 @@
       "parentUuid": "37e40e95_738bbc49",
       "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ef7570_49ed72e8",
+        "filename": "src/debug/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-23T09:28:39Z",
+      "side": 1,
+      "message": "Both done. I have introduced \u0027StepBreak\u0027 as an enum in the debug-interface.h file. It is however not propagated to the v8 agent (since this is a detail of the delegate). To address the lining of booleans in `didPause` we could add another enum in the v8-debugger-agent which is used for communicating break reasons between the v8 debugger and the agent (break reasons which do not directly use the protocol enums). We could then simplify the `didPause` to something along the lines of:\n```\ndidPause(\n    int contextId, v8::Local\u003cv8::Value\u003e exception,\n    const std::vector\u003cv8::debug::BreakpointId\u003e\u0026 hitBreakpoints,\n    v8::debug::ExceptionType exceptionType, std::vector\u003cBreakReason\u003e breakReasons)\n```\n\nWDYT? If we want to go in this direction, I could do a follow up.",
+      "parentUuid": "df52dfbb_52326d4b",
+      "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
