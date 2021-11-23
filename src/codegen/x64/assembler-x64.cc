@@ -125,6 +125,10 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   // at runtime in builtins using an extern ref. Other callers should use
   // CpuFeatures::SupportWasmSimd128().
   CpuFeatures::supports_wasm_simd_128_ = CpuFeatures::SupportsWasmSimd128();
+
+  if (cpu.has_cetss()) SetSupported(CETSS);
+  // The static variable is used for codegen of certain CETSS instructions.
+  CpuFeatures::supports_cetss_ = IsSupported(CETSS);
 }
 
 void CpuFeatures::PrintTarget() {}
@@ -2104,6 +2108,18 @@ void Assembler::pushq_imm32(int32_t imm32) {
 void Assembler::pushfq() {
   EnsureSpace ensure_space(this);
   emit(0x9C);
+}
+
+void Assembler::incsspq(Register number_of_words) {
+#if defined(V8_OS_WIN_X64)
+  EnsureSpace ensure_space(this);
+  emit(0xF3);
+  // emit REX.W
+  emit_rex_64(number_of_words);
+  emit(0x0F);
+  emit(0xAE);
+  emit(0xE8 | src.low_bits());
+#endif  // V8_OS_WIN_X64
 }
 
 void Assembler::ret(int imm16) {
