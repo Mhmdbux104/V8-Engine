@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f24656b_bea924c5",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-23T16:21:38Z",
+      "side": 1,
+      "message": "Not a restriction that would prevent us from changing this to an instance method, but I thought it fits nicer with the common usage pattern in combination with the other (static) methods of this class. e.g.\n```\nsimplified()-\u003eStoreField(\n    AccessBuilder::InitializingOrTransitioning(AccessBuilder::ForXXX())), ...\n```\nIn my opinion this pattern is nicer than\n```\nFieldAccess access \u003d AccessBuilder::ForXXX();\naccess.InitializingOrTransitioning();\nsimplied()-\u003eStoreField(access, ...);\n```",
+      "parentUuid": "341d58bd_8fba08c3",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 8
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b169f11_b91031e0",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 3
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd2feb53_c908f85f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-23T16:21:38Z",
+      "side": 1,
+      "message": "Hmm. I like the idea, but I am not sure if there is an easy way to achieve this.\nThere might be (need to check the code), or at least could be in the future, Lowerings where not all stores are to the same object. In that case your proposed solution wouldn\u0027t work.\nI need to think about this a bit more.\n\nBut if we accidentally move an initializing store outside of the scope, we can get invalid code. So I can definitely see the upsides of such checks.",
+      "parentUuid": "8b169f11_b91031e0",
+      "range": {
+        "startLine": 3733,
+        "startChar": 22,
+        "endLine": 3733,
+        "endChar": 45
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "760efa65_2df0bf7e",
         "filename": "src/compiler/store-store-elimination.cc",
         "patchSetId": 3
@@ -94,6 +142,30 @@
       "writtenOn": "2021-11-23T15:49:45Z",
       "side": 1,
       "message": "We don\u0027t do this now, do we? Please just mention it in the comment.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7795a18_d3d87c88",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-23T16:21:38Z",
+      "side": 1,
+      "message": "That was a leftover comment from a previous iteration of this CL. It is not relevant anymore. Removed.",
+      "parentUuid": "760efa65_2df0bf7e",
       "range": {
         "startLine": 128,
         "startChar": 5,
