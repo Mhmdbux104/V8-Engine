@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6292c371_740283b3",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-23T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4981f1f_20da0ce1",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "286a7097_6ca66502",
@@ -559,6 +577,24 @@
       "side": 1,
       "message": "Usually the alternative is to factor out the common prefix. But in this case I don\u0027t think that\u0027s necessary if the lookahead token count is very low, like \u003c2, in all the cases here. If so, then there\u0027s no need to do the refactoring.\n\nI was asking here that for each case where you use the SCAN_EITHER_FORWARD macro, that you have a comment saying that the lookahead is N tokens, so future readers can know that it\u0027s not arbitrary lookahead and backtracking.",
       "parentUuid": "b69aa707_80ea741e",
+      "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "327dc173_eec088da",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-23T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a3958b_96abc183",
       "revId": "0471358b0f6684049bc7415ef16692072656c4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

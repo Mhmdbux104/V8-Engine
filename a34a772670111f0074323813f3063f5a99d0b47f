@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a675c1c_79e16f56",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-23T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6808f4aa_52b77db9",
+      "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cc16edb_ad8816b1",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-11-23T03:14:19Z",
       "side": 1,
       "message": "Let\u0027s put len++ on its own line to be clearer, the expression on this line is already complex.",
+      "range": {
+        "startLine": 964,
+        "startChar": 39,
+        "endLine": 964,
+        "endChar": 44
+      },
+      "revId": "a34a772670111f0074323813f3063f5a99d0b47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0f8230_9bf9fba4",
+        "filename": "src/temporal/temporal-parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-23T22:07:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc16edb_ad8816b1",
       "range": {
         "startLine": 964,
         "startChar": 39,
