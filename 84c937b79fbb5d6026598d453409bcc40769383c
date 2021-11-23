@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d9089e_5824f269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-23T13:26:41Z",
+      "side": 1,
+      "message": "There are many other instances of \"#if DEBUG\" in cppgc.\nDo we need to fix those as well?",
+      "revId": "84c937b79fbb5d6026598d453409bcc40769383c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
