@@ -4,6 +4,7 @@
 
 #include "src/objects/map.h"
 
+#include "src/common/globals.h"
 #include "src/execution/frames.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
@@ -598,13 +599,14 @@ void Map::ReplaceDescriptors(Isolate* isolate,
 Map Map::FindRootMap(Isolate* isolate) const {
   DisallowGarbageCollection no_gc;
   Map result = *this;
+  PtrComprCageBase cage_base(isolate);
   while (true) {
-    Object back = result.GetBackPointer(isolate);
+    Object back = result.GetBackPointer(cage_base);
     if (back.IsUndefined(isolate)) {
       // Initial map must not contain descriptors in the descriptors array
       // that do not belong to the map.
       DCHECK_LE(result.NumberOfOwnDescriptors(),
-                result.instance_descriptors(isolate, kRelaxedLoad)
+                result.instance_descriptors(cage_base, kRelaxedLoad)
                     .number_of_descriptors());
       return result;
     }

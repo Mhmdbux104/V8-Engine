@@ -241,6 +241,9 @@ Deserializer<IsolateT>::Deserializer(IsolateT* isolate,
                                      bool deserializing_user_code,
                                      bool can_rehash)
     : isolate_(isolate),
+      // #if V8_COMPRESS_POINTERS
+      //       cage_base_(isolate),
+      // #endif  // V8_COMPRESS_POINTERS
       source_(payload),
       magic_number_(magic_number),
       deserializing_user_code_(deserializing_user_code),
@@ -395,7 +398,7 @@ template <typename IsolateT>
 void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
                                                   Handle<HeapObject> obj,
                                                   SnapshotSpace space) {
-  DCHECK_EQ(*map, obj->map());
+  DCHECK_EQ(*map, obj->map(isolate_));
   DisallowGarbageCollection no_gc;
   InstanceType instance_type = map->instance_type();
 
@@ -1260,7 +1263,7 @@ HeapObject Deserializer<IsolateT>::Allocate(AllocationType allocation, int size,
   if (!previous_allocation_obj_.is_null()) {
     // Make sure that the previous object is initialized sufficiently to
     // be iterated over by the GC.
-    int object_size = previous_allocation_obj_->Size();
+    int object_size = previous_allocation_obj_->Size(isolate_);
     DCHECK_LE(object_size, previous_allocation_size_);
   }
 #endif

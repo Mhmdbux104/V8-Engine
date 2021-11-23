@@ -897,7 +897,8 @@ class Heap {
   }
 
   inline Isolate* isolate();
-  inline const Isolate* isolate() const;
+
+  inline PtrComprCageBase cage_base();
 
   MarkCompactCollector* mark_compact_collector() {
     return mark_compact_collector_.get();
