@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a56519_637e7b41",
+        "filename": "test/mjsunit/regress/regress-4578.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1203081
+      },
+      "writtenOn": "2021-11-23T08:06:06Z",
+      "side": 1,
+      "message": "There is only one call to this function with `doCheck` enabled.\nThat means that one of the assertion branches here is dead code and untested.\n\nMaybe we should force both branches be covered? e.g. at the end of the test we could force h() to deopt and then call it again.",
+      "revId": "6366f3347b39c2d7041328d818955bc5360d241f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
