@@ -16,6 +16,92 @@
       "message": "Hey Maya,\nPTAL at another go at improving store-store elimination.\nThis time initializing/transitiong is tracked in FieldAccess instead of looking at the operands of the Store in the elimination pass.\nThe previous try (https://crrev.com/c/3211585) didn\u0027t handle transitioning stores.",
       "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0025fb1e_c5066788",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-23T15:49:45Z",
+      "side": 1,
+      "message": "LGTM overall, thanks! Just a few nits and a question for possible hardening of the code (will ping Tobias if my suggestion makes sense).",
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341d58bd_8fba08c3",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-23T15:49:45Z",
+      "side": 1,
+      "message": "Is there a specific reason for this method to be static and return the modified object, instead of simply being an instance method?",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 8
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b169f11_b91031e0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-23T15:49:45Z",
+      "side": 1,
+      "message": "Not sure how we could achieve this, but it would be nice to ensure somehow that all following StoreFields are executed within the scope, even if someone changes the flow of the function (e.g. by introducing a branch), at least in debug mode.\n\nE.g. EffectControlLinearizer might initialise a field on the current GraphAssembler before calling LowerNew* from its main switch, something like \"has_scoped_stores \u003d false\". Then InitializingObjectScope could set this to true in its constructor and GraphAssembler::StoreField might check that it\u0027s still true. And then the destructor of InitializingObjectScope will set it back to false.\n\nMaybe that\u0027s too picky already, I guess if we do a __ StoreField call out of the scope, then it will just be optimised more poorly? Or is it possible to eliminate a possibly transitioning store, which will result in invalid code? (I\u0027ll ping Tobias for this)",
+      "range": {
+        "startLine": 3733,
+        "startChar": 22,
+        "endLine": 3733,
+        "endChar": 45
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760efa65_2df0bf7e",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-11-23T15:49:45Z",
+      "side": 1,
+      "message": "We don\u0027t do this now, do we? Please just mention it in the comment.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
