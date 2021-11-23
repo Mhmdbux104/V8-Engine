@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "555dd1d6_24542851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2021-11-23T23:04:54Z",
+      "side": 1,
+      "message": "I merged the metrics collection over to the beta channel, so I should be able to capture metrics on the 97 branch. In other words, no need to wait for me here anymore. Thanks!",
+      "parentUuid": "f6f4f6c1_f245d45f",
+      "revId": "1170a4588a4ecca1b2938e254a795c6b6b0c8e0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "615ab8dc_8723afc4",
