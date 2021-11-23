@@ -49,6 +49,25 @@ class ConservativeTracingVisitor {
   void TraceConservativelyIfNeeded(const void*);
   void TraceConservativelyIfNeeded(HeapObjectHeader&);
 
+  // Tells the conservative tracing visitor to not conservatively trace in
+  // construction objects. Intended for use during incremental marking where in
+  // construction objects may be fully constructed before marking is finalized.
+  // It is up to the implementation of the visitor to check the scope and act
+  // appropriately.
+  class DoNotTraceInConstructionScope {
+   public:
+    explicit DoNotTraceInConstructionScope(ConservativeTracingVisitor& visitor)
+        : visitor_(visitor) {
+      visitor_.should_trace_in_construction_objects_ = true;
+    }
+    ~DoNotTraceInConstructionScope() {
+      visitor_.should_trace_in_construction_objects_ = false;
+    }
+
+   private:
+    ConservativeTracingVisitor& visitor_;
+  };
+
  protected:
   using TraceConservativelyCallback = void(ConservativeTracingVisitor*,
                                            const HeapObjectHeader&);
@@ -60,6 +79,7 @@ class ConservativeTracingVisitor {
   HeapBase& heap_;
   PageBackend& page_backend_;
   cppgc::Visitor& visitor_;
+  bool should_trace_in_construction_objects_ = true;
 };
 
 }  // namespace internal

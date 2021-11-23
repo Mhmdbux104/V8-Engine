@@ -69,8 +69,12 @@ void ConservativeMarkingVisitor::VisitInConstructionConservatively(
   // In construction objects found through conservative can be marked if they
   // hold a reference to themselves.
   if (!marking_state_.MarkNoPush(header)) return;
-  marking_state_.AccountMarkedBytes(header);
-  callback(this, header);
+  if (should_trace_in_construction_objects_) {
+    marking_state_.AccountMarkedBytes(header);
+    callback(this, header);
+  } else {
+    marking_state_.PushInConstruction(header);
+  }
 }
 
 MutatorMarkingVisitor::MutatorMarkingVisitor(HeapBase& heap,
