@@ -77,6 +77,14 @@ BasicMemoryChunk* BasicMemoryChunk::Initialize(Heap* heap, Address base,
   return chunk;
 }
 
+void BasicMemoryChunk::Print(std::ostream& os, const char* owner_name) {
+  os << "{owner:" << owner_name << ","
+     << "address:" << this << ","
+     << "size:" << size() << ","
+     << "allocated_bytes:" << allocated_bytes() << ","
+     << "wasted_memory:" << wasted_memory() << "}" << std::endl;
+}
+
 bool BasicMemoryChunk::InOldSpace() const {
   return owner()->identity() == OLD_SPACE;
 }

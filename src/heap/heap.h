@@ -2145,6 +2145,10 @@ class Heap {
   void PrintRetainingPath(HeapObject object, RetainingPathOption option);
   void UpdateRetainersAfterScavenge();
 
+#ifdef V8_COMPRESS_POINTERS
+  void PrintHeapLayout();
+#endif
+
 #ifdef DEBUG
   V8_EXPORT_PRIVATE void IncrementObjectCounters();
 #endif  // DEBUG

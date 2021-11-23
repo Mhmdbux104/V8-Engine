@@ -868,6 +868,30 @@ void Heap::UpdateRetainersAfterScavenge() {
   retaining_root_ = std::move(updated_retaining_root);
 }
 
+#ifdef V8_COMPRESS_POINTERS
+void Heap::PrintHeapLayout() {
+  for (PageIterator it = new_space()->to_space().begin();
+       it != new_space()->to_space().end(); ++it) {
+    (*it)->Print(std::cout, "to_space");
+  }
+
+  for (PageIterator it = new_space()->from_space().begin();
+       it != new_space()->from_space().end(); ++it) {
+    (*it)->Print(std::cout, "from_space");
+  }
+
+  OldGenerationMemoryChunkIterator it(this);
+  MemoryChunk* chunk;
+  while ((chunk = it.next()) != nullptr) {
+    chunk->Print(std::cout, chunk->owner()->name());
+  }
+
+  for (ReadOnlyPage* page : read_only_space()->pages()) {
+    page->Print(std::cout, "ro_space");
+  }
+}
+#endif
+
 void Heap::AddRetainer(HeapObject retainer, HeapObject object) {
   if (retainer_.count(object)) return;
   retainer_[object] = retainer;
@@ -2175,6 +2199,14 @@ size_t Heap::PerformGarbageCollection(
   size_t start_young_generation_size =
       NewSpaceSize() + (new_lo_space() ? new_lo_space()->SizeOfObjects() : 0);
 
+  if (FLAG_trace_gc_heap_layout &&
+      (!FLAG_trace_gc_heap_layout_ignore_minor_gc ||
+       collector == GarbageCollector::MARK_COMPACTOR)) {
+    PrintF("Before GC:%d,", gc_count_);
+    PrintF("collector_name:%s\n", CollectorName(collector));
+    PrintHeapLayout();
+  }
+
   switch (collector) {
     case GarbageCollector::MARK_COMPACTOR:
       MarkCompact();
@@ -2185,6 +2217,13 @@ size_t Heap::PerformGarbageCollection(
     case GarbageCollector::SCAVENGER:
       Scavenge();
       break;
+  }
+  if (FLAG_trace_gc_heap_layout &&
+      (!FLAG_trace_gc_heap_layout_ignore_minor_gc ||
+       collector == GarbageCollector::MARK_COMPACTOR)) {
+    PrintF("After GC:%d,", gc_count_);
+    PrintF("collector_name:%s\n", CollectorName(collector));
+    PrintHeapLayout();
   }
 
   ProcessPretenuringFeedback();

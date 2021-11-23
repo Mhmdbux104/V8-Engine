@@ -189,6 +189,8 @@ class BasicMemoryChunk {
   // Return all current flags.
   MainThreadFlags GetFlags() const { return main_thread_flags_; }
 
+  void Print(std::ostream& os, const char* owner_name);
+
  private:
   bool InReadOnlySpaceRaw() const { return IsFlagSet(READ_ONLY_HEAP); }
 
