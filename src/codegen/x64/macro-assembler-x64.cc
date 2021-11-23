@@ -2370,6 +2370,17 @@ void TurboAssembler::Ret(int bytes_dropped, Register scratch) {
   }
 }
 
+void TurboAssembler::SafeIncsspq(Register number_of_words) {
+  Label not_supported;
+  ExternalReference supports_cetss =
+      ExternalReference::supports_cetss_address();
+  Operand supports_cetss_operand = ExternalReferenceAsOperand(supports_cetss);
+  cmpb(supports_cetss_operand, Immediate(0));
+  j(equal, &not_supported);
+  incsspq(number_of_words);
+  bind(&not_supported);
+}
+
 void MacroAssembler::CmpObjectType(Register heap_object, InstanceType type,
                                    Register map) {
   LoadMap(map, heap_object);
