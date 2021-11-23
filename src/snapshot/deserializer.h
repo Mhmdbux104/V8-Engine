@@ -202,6 +202,10 @@ class Deserializer : public SerializerDeserializer {
   // Cached current isolate.
   IsolateT* isolate_;
 
+  // #if V8_COMPRESS_POINTERS
+  //   const PtrComprCageBase cage_base_;
+  // #endif  // V8_COMPRESS_POINTERS
+
   // Objects from the attached object descriptions in the serialized user code.
   std::vector<Handle<HeapObject>> attached_objects_;
 

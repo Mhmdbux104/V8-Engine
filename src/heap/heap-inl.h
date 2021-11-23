@@ -114,6 +114,8 @@ base::EnumSet<CodeFlushMode> Heap::GetCodeFlushMode(Isolate* isolate) {
 
 Isolate* Heap::isolate() { return Isolate::FromHeap(this); }
 
+PtrComprCageBase Heap::cage_base() { return PtrComprCageBase{isolate()}; }
+
 int64_t Heap::external_memory() { return external_memory_.total(); }
 
 int64_t Heap::update_external_memory(int64_t delta) {
