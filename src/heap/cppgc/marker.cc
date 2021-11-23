@@ -254,9 +254,10 @@ void MarkerBase::EnterAtomicPause(MarkingConfig::StackState stack_state) {
   StatsCollector::EnabledScope stats_scope(heap().stats_collector(),
                                            StatsCollector::kMarkAtomicPrologue);
 
+  bool was_incrementally_marking = false;
   if (ExitIncrementalMarkingIfNeeded(config_, heap())) {
     // Cancel remaining concurrent/incremental tasks.
-    concurrent_marker_->Cancel();
+    was_incrementally_marking = true;
     incremental_marking_handle_.Cancel();
     heap().stats_collector()->UnregisterObserver(
         incremental_marking_allocation_observer_.get());
@@ -275,6 +276,10 @@ void MarkerBase::EnterAtomicPause(MarkingConfig::StackState stack_state) {
     } else {
       MarkNotFullyConstructedObjects();
     }
+  }
+  if (was_incrementally_marking) {
+    AdvanceMarkingWithLimits(v8::base::TimeDelta::Max(), SIZE_MAX);
+    concurrent_marker_->Cancel();
   }
 }
 
