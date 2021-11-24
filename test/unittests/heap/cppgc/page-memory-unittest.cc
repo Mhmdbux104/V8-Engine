@@ -119,7 +119,7 @@ TEST(PageMemoryRegionTest, PlatformUsesGuardPages) {
   // This tests that the testing allocator actually uses protected guard
   // regions.
   v8::base::PageAllocator allocator;
-#if defined(V8_HOST_ARCH_PPC64) && !defined(_AIX)
+#if (defined(V8_HOST_ARCH_PPC64) && !defined(_AIX)) || defined (__loongarch__)
   EXPECT_FALSE(SupportsCommittingGuardPages(allocator));
 #elif defined(V8_HOST_ARCH_ARM64)
   if (allocator.CommitPageSize() == 4096) {
