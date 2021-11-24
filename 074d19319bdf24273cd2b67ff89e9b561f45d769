@@ -33,6 +33,23 @@
       "message": "I\u0027m adding Camillo to review this, as it will probably affect most V8 metrics.\n\nBrief summary: We have prepared two alternative fixes for this bug. This is the first alternative, that creates counter histograms lazily, the first time they are used.\n\nThere are two possible drawbacks with this approach:\n- Time and memory overhead.\n- If a counter is used too early, before PHA is set up, then we\u0027re going to create the histogram anyway, and this histogram is going to lose samples, just like they are all losing samples now.",
       "revId": "074d19319bdf24273cd2b67ff89e9b561f45d769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f662e5e1_3c01a612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-24T12:11:13Z",
+      "side": 1,
+      "message": "I think this works, I double checked with the micro-benchmark below and got a worst-case regression of \u003c1%, which is acceptable:\n\ncounters.js:\n\nlet count \u003d 0;\nfor (let i \u003d 0; i \u003c 1_000_000; i++) {\n  count \u003d eval(\"1+\" + i);\n}\n\nout/x64.release/d8 --dump-counters --slow-histograms ./counters.js\n\n",
+      "revId": "074d19319bdf24273cd2b67ff89e9b561f45d769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
