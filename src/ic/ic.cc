@@ -1805,7 +1805,18 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
                       : TraceIC("StoreIC", name);
   }
 
-  MAYBE_RETURN_NULL(Object::SetProperty(&it, value, store_origin));
+  // FIXME(joyee): IsAnyStoreOwn() is true during [[DefineOwnProperty]]
+  // (from [[CreateDataProperty]]) operations during initialization
+  // of object literals and class fields. In both paths, Rename the
+  // operations properly to avoid confusion.
+  // ES #sec-definefield
+  // ES #sec-runtime-semantics-propertydefinitionevaluation
+  if (IsAnyStoreOwn()) {
+    MAYBE_RETURN_NULL(
+        JSReceiver::CreateDataProperty(&it, value, Just(kThrowOnError)));
+  } else {
+    MAYBE_RETURN_NULL(Object::SetProperty(&it, value, store_origin));
+  }
   return value;
 }
 
