@@ -16,6 +16,23 @@
       "message": "Adam and Toon: Any other comments?",
       "revId": "38d221becb226dcaca3d3d2bd0959a6dd029b7a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64918ab0_57546aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-11-24T00:24:53Z",
+      "side": 1,
+      "message": "new directory LGTM",
+      "revId": "38d221becb226dcaca3d3d2bd0959a6dd029b7a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
