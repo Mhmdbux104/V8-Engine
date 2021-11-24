@@ -52,7 +52,12 @@ class CachePage {
   static const int LINE_VALID = 0;
   static const int LINE_INVALID = 1;
 
+#if defined(__loongarch__)
+  static const int kPageShift = 14;  //The pagesize of loongarch64 is 16K
+#else
   static const int kPageShift = 12;
+#endif
+
   static const int kPageSize = 1 << kPageShift;
   static const int kPageMask = kPageSize - 1;
   static const int kLineShift = 2;  // The cache line is only 4 bytes right now.
