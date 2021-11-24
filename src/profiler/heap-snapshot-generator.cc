@@ -14,11 +14,14 @@
 #include "src/debug/debug.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/combined-heap.h"
+#include "src/heap/marking-visitor-inl.h"
+#include "src/heap/marking-worklist-inl.h"
 #include "src/heap/safepoint.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/allocation-site-inl.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/cell-inl.h"
+#include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/feedback-cell-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
@@ -41,6 +44,238 @@
 
 namespace v8 {
 namespace internal {
+
+// A class which can maintain marking state for objects and track which objects
+// retain which others according to the marking visitor, without modifying any
+// state in the actual JS heap such as the marking bits.
+class HeapGraphVerifierMarkingState {
+ public:
+  // Standard marking visitor functions:
+
+  bool IsBlackOrGrey(HeapObject obj) const {
+    return retainers_.find(obj) != retainers_.end();
+  }
+
+  bool IsWhite(HeapObject obj) const { return !IsBlackOrGrey(obj); }
+
+  bool WhiteToGrey(HeapObject obj) {
+    return retainers_
+        .insert({obj, std::unordered_map<HeapObject, bool, Object::Hasher>()})
+        .second;
+  }
+
+  bool GreyToBlack(HeapObject obj) {
+    if (retainers_.find(obj) == retainers_.end())
+      return false;  // Not grey yet.
+    return black_objects_.insert(obj).second;
+  }
+
+  // Functions for managing and checking retainer relationships:
+
+  // Adds a retaining relationship found by the marking visitor. This
+  // relationship is created in an "unchecked" state.
+  void AddRetainer(HeapObject host, HeapObject obj) {
+    retainers_[host].insert({obj, false});
+  }
+
+  // Checks whether `host` retains `target`, according to the retainers added by
+  // the marking visitor. Searches recursively for longer retaining paths up to
+  // the specified limit. If `host` retains `target` directly, without any
+  // intermediate nodes, then this function marks the edge from `host` to
+  // `target` as checked.
+  //
+  // The recursion limit is necessary because it's common for the heap snapshot
+  // to include links that bypass one or two edges, such as "__proto__" on an
+  // object pointing directly to its map's prototype.
+  bool HasRetainer(HeapObject host, HeapObject target,
+                   int recursion_limit = 3) {
+    auto it = retainers_.find(host);
+    if (it == retainers_.end()) return false;
+    auto inner_it = it->second.find(target);
+    if (inner_it != it->second.end()) {
+      if (recursion_limit == 3) {
+        // We didn't have to follow multiple edges to find the matching edge, so
+        // mark this edge as checked.
+        inner_it->second = true;
+      }
+      return true;
+    }
+
+    if (recursion_limit == 0) return false;
+    --recursion_limit;
+    for (const auto& next : it->second) {
+      if (HasRetainer(next.first, target, recursion_limit)) return true;
+    }
+    return false;
+  }
+
+  // Verifies that all edges were checked via a call to HasRetainer. This
+  // ensures that there aren't retaining relationships found by the marking
+  // visitor which were omitted from the heap snapshot.
+  void CheckAllEdgesWereChecked() const {
+    for (const auto& outer_pair : retainers_) {
+      for (const auto& inner_pair : outer_pair.second) {
+        if (BasicMemoryChunk::FromHeapObject(inner_pair.first)
+                ->InReadOnlySpace()) {
+          // Pointers to certain objects in read-only space are deliberately
+          // omitted during snapshot creation. See IsEssentialObject. Objects in
+          // read-only space can't ever retain read-write objects, so this is
+          // not a problem.
+          continue;
+        }
+        CHECK(inner_pair.second);
+      }
+    }
+  }
+
+ private:
+  // The outer map is from each object to everything it retains.
+  // The inner map represents whether each retained object has been checked with
+  // a call to HasRetainer(). Presence of an object in the outer map indicates
+  // that the object is grey or black.
+  std::unordered_map<HeapObject,
+                     std::unordered_map<HeapObject, bool, Object::Hasher>,
+                     Object::Hasher>
+      retainers_;
+
+  std::unordered_set<HeapObject, Object::Hasher> black_objects_;
+};
+
+// A marking visitor which shares as much code as possible with real marking
+// visitors but which doesn't make any changes to the JS heap. It allows us to
+// collect retainer information in a way that closely matches the real GC
+// behavior.
+class HeapGraphVerifierMarkingVisitor
+    : public MarkingVisitorBase<HeapGraphVerifierMarkingVisitor,
+                                HeapGraphVerifierMarkingState> {
+ public:
+  using MarkingState = HeapGraphVerifierMarkingState;
+
+  HeapGraphVerifierMarkingVisitor(
+      MarkingState* marking_state,
+      MarkingWorklists::Local* local_marking_worklists,
+      WeakObjects* weak_objects, Heap* heap)
+      : MarkingVisitorBase<HeapGraphVerifierMarkingVisitor, MarkingState>(
+            kMainThreadTask, local_marking_worklists, weak_objects, heap,
+            0 /*mark_compact_epoch*/, {} /*code_flush_mode*/,
+            false /*embedder_tracing_enabled*/,
+            true /*should_keep_ages_unchanged*/),
+        marking_state_(marking_state) {}
+
+ private:
+  // Functions required by MarkingVisitorBase.
+
+  template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
+  int VisitJSObjectSubclass(Map map, T object) {
+    // This should match the implementation in MainMarkingVisitor.
+    if (!this->ShouldVisit(object)) return 0;
+    this->VisitMapPointer(object);
+    int size = TBodyDescriptor::SizeOf(map, object);
+    TBodyDescriptor::IterateBody(map, object, size, this);
+    return size;
+  }
+
+  template <typename T>
+  int VisitLeftTrimmableArray(Map map, T object) {
+    // This should match the implementation in MainMarkingVisitor.
+    if (!this->ShouldVisit(object)) return 0;
+    int size = T::SizeFor(object.length());
+    this->VisitMapPointer(object);
+    T::BodyDescriptor::IterateBody(map, object, size, this);
+    return size;
+  }
+
+  template <typename TSlot>
+  void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {
+    // Nothing to do. All of these slots (and more) are handled by MarkObject.
+  }
+
+  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
+    // Nothing to do. All of these slots (and more) are handled by MarkObject.
+  }
+
+  void SynchronizePageAccess(HeapObject heap_object) {
+    // Nothing to do on the main thread.
+  }
+
+  HeapGraphVerifierMarkingState* marking_state() { return marking_state_; }
+
+  TraceRetainingPathMode retaining_path_mode() {
+    return TraceRetainingPathMode::kDisabled;
+  }
+
+  // Overrides of functions defined in super class.
+
+  void AddRetainerForHeapGraphVerifier(HeapObject host, HeapObject obj) {
+    marking_state_->AddRetainer(host, obj);
+  }
+
+  constexpr bool IsVerifyingHeapGraph() { return true; }
+  constexpr bool CanUpdateValuesInHeap() { return false; }
+
+  friend class MarkingVisitorBase<HeapGraphVerifierMarkingVisitor,
+                                  MarkingState>;
+
+  HeapGraphVerifierMarkingState* marking_state_;
+};
+
+class HeapGraphVerifier {
+ public:
+  // Runs a realistic marking visitor over every heap object, to build up
+  // information about which objects retain which others.
+  void CollectRetainers(Heap* heap) {
+    MarkingWorklists marking_worklists;
+    MarkingWorklists::Local local_marking_worklists(&marking_worklists);
+    WeakObjects weak_objects;
+    HeapGraphVerifierMarkingVisitor visitor(
+        &marking_state_, &local_marking_worklists, &weak_objects, heap);
+    // Real marking uses worklists and then has to process ephemerons, but
+    // we're only interested in the retaining relationships between objects, so
+    // it's easier to just iterate every object in the heap.
+    CombinedHeapObjectIterator iterator(heap,
+                                        HeapObjectIterator::kFilterUnreachable);
+    // Heap iteration with filtering must run to completion.
+    for (HeapObject obj = iterator.Next(); !obj.is_null();
+         obj = iterator.Next()) {
+      marking_state_.WhiteToGrey(obj);
+      visitor.Visit(obj.map(), obj);
+    }
+    weak_objects.Clear();
+    local_marking_worklists.Publish();
+    marking_worklists.Clear();
+  }
+
+  // Checks that `host` retains `target`, according to the marking visitor. This
+  // allows us to verify, when adding edges to the snapshot, that they
+  // correspond to real retaining relationships. If `host` retains `target`
+  // directly, this function also marks that relationship as checked, so that we
+  // can later verify that the snapshot includes all retaining relationships.
+  void CheckRetainer(HeapObject host, HeapObject target) {
+    CHECK(marking_state_.HasRetainer(host, target));
+  }
+
+  // If `host` retains `target` directly, this function marks that relationship
+  // as checked, so that we can later verify that the snapshot includes all
+  // retaining relationships. This function does not, however, actually check
+  // that `host` retains `target`. This is necessary because in some cases, such
+  // as ephemerons and weak references, the marking visitor may or may not
+  // register a retaining relationship, depending on the order in which objects
+  // are visited.
+  void MarkRetainerCheckedWithoutChecking(HeapObject host, HeapObject target) {
+    marking_state_.HasRetainer(host, target);
+  }
+
+  // Verifies that all edges were checked via a call to CheckRetainer or
+  // MarkRetainerCheckedWithoutChecking. This ensures that there aren't
+  // retaining relationships found by the marking visitor which were omitted
+  // from the heap snapshot.
+  void CheckAllEdgesWereChecked() const {
+    marking_state_.CheckAllEdgesWereChecked();
+  }
+
+ private:
+  HeapGraphVerifierMarkingState marking_state_;
+};
 
 HeapGraphEdge::HeapGraphEdge(Type type, const char* name, HeapEntry* from,
                              HeapEntry* to)
@@ -78,29 +313,72 @@ HeapEntry::HeapEntry(HeapSnapshot* snapshot, int index, Type type,
   DCHECK_GE(index, 0);
 }
 
-void HeapEntry::SetNamedReference(HeapGraphEdge::Type type,
-                                  const char* name,
-                                  HeapEntry* entry) {
-  ++children_count_;
-  snapshot_->edges().emplace_back(type, name, this, entry);
+void HeapEntry::VerifyReference(HeapGraphEdge::Type type, HeapEntry* entry,
+                                HeapSnapshotGenerator* generator,
+                                ReferenceVerification verification) {
+  if (verification == kOffHeapPointer || generator->verifier() == nullptr) {
+    // Off-heap pointers are outside the scope of this verification; we just
+    // trust the embedder to provide accurate data. If the verifier is null,
+    // then verification is disabled.
+    return;
+  }
+  Address from_address =
+      reinterpret_cast<Address>(generator->FindHeapThingForHeapEntry(this));
+  Address to_address =
+      reinterpret_cast<Address>(generator->FindHeapThingForHeapEntry(entry));
+  if (from_address == 0 || to_address == 0) {
+    // One of these entries doesn't correspond to a real heap object.
+    return;
+  }
+  HeapObject from_obj = HeapObject::cast(Object(from_address));
+  HeapObject to_obj = HeapObject::cast(Object(to_address));
+  if (BasicMemoryChunk::FromHeapObject(to_obj)->InReadOnlySpace()) {
+    // We can't verify pointers into read-only space, because marking visitors
+    // might not mark those. For example, every Map has a pointer to the
+    // MetaMap, but marking visitors don't bother with following that link.
+    // Read-only objects are immortal and can never point to things outside of
+    // read-only space, so ignoring these objects is safe from the perspective
+    // of ensuring accurate retaining paths for normal read-write objects.
+    return;
+  }
+  if (verification == kEphemeron || type == HeapGraphEdge::kWeak) {
+    // The marking visitor might or might not have followed this link, depending
+    // on visitation order.
+    generator->verifier()->MarkRetainerCheckedWithoutChecking(from_obj, to_obj);
+  } else {
+    generator->verifier()->CheckRetainer(from_obj, to_obj);
+  }
 }
 
-void HeapEntry::SetIndexedReference(HeapGraphEdge::Type type,
-                                    int index,
-                                    HeapEntry* entry) {
+void HeapEntry::SetNamedReference(HeapGraphEdge::Type type, const char* name,
+                                  HeapEntry* entry,
+                                  HeapSnapshotGenerator* generator,
+                                  ReferenceVerification verification) {
+  ++children_count_;
+  snapshot_->edges().emplace_back(type, name, this, entry);
+  VerifyReference(type, entry, generator, verification);
+}
+
+void HeapEntry::SetIndexedReference(HeapGraphEdge::Type type, int index,
+                                    HeapEntry* entry,
+                                    HeapSnapshotGenerator* generator,
+                                    ReferenceVerification verification) {
   ++children_count_;
   snapshot_->edges().emplace_back(type, index, this, entry);
+  VerifyReference(type, entry, generator, verification);
 }
 
 void HeapEntry::SetNamedAutoIndexReference(HeapGraphEdge::Type type,
                                            const char* description,
                                            HeapEntry* child,
-                                           StringsStorage* names) {
+                                           StringsStorage* names,
+                                           HeapSnapshotGenerator* generator,
+                                           ReferenceVerification verification) {
   int index = children_count_ + 1;
   const char* name = description
                          ? names->GetFormatted("%d / %s", index, description)
                          : names->GetName(index);
-  SetNamedReference(type, name, child);
+  SetNamedReference(type, name, child, generator, verification);
 }
 
 void HeapEntry::Print(const char* prefix, const char* edge_name, int max_depth,
@@ -1012,9 +1290,11 @@ void V8HeapExplorer::ExtractEphemeronHashTableReferences(
           key_entry->name(), key_entry->id(), value_entry->name(),
           value_entry->id(), table_entry->id());
       key_entry->SetNamedAutoIndexReference(HeapGraphEdge::kInternal, edge_name,
-                                            value_entry, names_);
-      table_entry->SetNamedAutoIndexReference(HeapGraphEdge::kInternal,
-                                              edge_name, value_entry, names_);
+                                            value_entry, names_, generator_,
+                                            HeapEntry::kEphemeron);
+      table_entry->SetNamedAutoIndexReference(
+          HeapGraphEdge::kInternal, edge_name, value_entry, names_, generator_,
+          HeapEntry::kEphemeron);
     }
   }
 }
@@ -1315,7 +1595,7 @@ void V8HeapExplorer::ExtractJSArrayBufferReferences(HeapEntry* entry,
   HeapEntry* data_entry =
       generator_->FindOrAddEntry(buffer.backing_store(), &allocator);
   entry->SetNamedReference(HeapGraphEdge::kInternal, "backing_store",
-                           data_entry);
+                           data_entry, generator_, HeapEntry::kOffHeapPointer);
 }
 
 void V8HeapExplorer::ExtractJSPromiseReferences(HeapEntry* entry,
@@ -1367,7 +1647,8 @@ void V8HeapExplorer::ExtractNumberReference(HeapEntry* entry, Object number) {
   SnapshotObjectId id = heap_object_map_->get_next_id();
   HeapEntry* child_entry =
       snapshot_->AddEntry(HeapEntry::kString, name, id, 0, 0);
-  entry->SetNamedReference(HeapGraphEdge::kInternal, "value", child_entry);
+  entry->SetNamedReference(HeapGraphEdge::kInternal, "value", child_entry,
+                           generator_);
 }
 
 void V8HeapExplorer::ExtractFeedbackVectorReferences(
@@ -1638,6 +1919,12 @@ bool V8HeapExplorer::IterateAndExtractReferences(
     HeapSnapshotGenerator* generator) {
   generator_ = generator;
 
+  HeapGraphVerifier verifier;
+  if (FLAG_heap_profiler_verify_snapshot) {
+    verifier.CollectRetainers(heap_);
+    generator->set_verifier(&verifier);
+  }
+
   // Create references to the synthetic roots.
   SetRootGcRootsReference();
   for (int root = 0; root < static_cast<int>(Root::kNumberOfRoots); root++) {
@@ -1694,6 +1981,10 @@ bool V8HeapExplorer::IterateAndExtractReferences(
   }
 
   generator_ = nullptr;
+  if (!interrupted) {
+    verifier.CheckAllEdgesWereChecked();
+  }
+  generator->set_verifier(nullptr);
   return interrupted ? false : progress_->ProgressReport(true);
 }
 
@@ -1733,7 +2024,8 @@ void V8HeapExplorer::SetContextReference(HeapEntry* parent_entry,
   HeapEntry* child_entry = GetEntry(child_obj);
   if (child_entry == nullptr) return;
   parent_entry->SetNamedReference(HeapGraphEdge::kContextVariable,
-                                  names_->GetName(reference_name), child_entry);
+                                  names_->GetName(reference_name), child_entry,
+                                  generator_);
   MarkVisitedField(field_offset);
 }
 
@@ -1750,15 +2042,15 @@ void V8HeapExplorer::SetNativeBindReference(HeapEntry* parent_entry,
   HeapEntry* child_entry = GetEntry(child_obj);
   if (child_entry == nullptr) return;
   parent_entry->SetNamedReference(HeapGraphEdge::kShortcut, reference_name,
-                                  child_entry);
+                                  child_entry, generator_);
 }
 
 void V8HeapExplorer::SetElementReference(HeapEntry* parent_entry, int index,
                                          Object child_obj) {
   HeapEntry* child_entry = GetEntry(child_obj);
   if (child_entry == nullptr) return;
-  parent_entry->SetIndexedReference(HeapGraphEdge::kElement, index,
-                                    child_entry);
+  parent_entry->SetIndexedReference(HeapGraphEdge::kElement, index, child_entry,
+                                    generator_);
 }
 
 void V8HeapExplorer::SetInternalReference(HeapEntry* parent_entry,
@@ -1770,7 +2062,7 @@ void V8HeapExplorer::SetInternalReference(HeapEntry* parent_entry,
   HeapEntry* child_entry = GetEntry(child_obj);
   DCHECK_NOT_NULL(child_entry);
   parent_entry->SetNamedReference(HeapGraphEdge::kInternal, reference_name,
-                                  child_entry);
+                                  child_entry, generator_);
   MarkVisitedField(field_offset);
 }
 
@@ -1782,7 +2074,8 @@ void V8HeapExplorer::SetInternalReference(HeapEntry* parent_entry, int index,
   HeapEntry* child_entry = GetEntry(child_obj);
   DCHECK_NOT_NULL(child_entry);
   parent_entry->SetNamedReference(HeapGraphEdge::kInternal,
-                                  names_->GetName(index), child_entry);
+                                  names_->GetName(index), child_entry,
+                                  generator_);
   MarkVisitedField(field_offset);
 }
 
@@ -1798,7 +2091,7 @@ void V8HeapExplorer::SetHiddenReference(HeapObject parent_obj,
   DCHECK_NOT_NULL(child_entry);
   if (IsEssentialHiddenReference(parent_obj, field_offset)) {
     parent_entry->SetIndexedReference(HeapGraphEdge::kHidden, index,
-                                      child_entry);
+                                      child_entry, generator_);
   }
 }
 
@@ -1811,7 +2104,7 @@ void V8HeapExplorer::SetWeakReference(HeapEntry* parent_entry,
   HeapEntry* child_entry = GetEntry(child_obj);
   DCHECK_NOT_NULL(child_entry);
   parent_entry->SetNamedReference(HeapGraphEdge::kWeak, reference_name,
-                                  child_entry);
+                                  child_entry, generator_);
   MarkVisitedField(field_offset);
 }
 
@@ -1823,8 +2116,9 @@ void V8HeapExplorer::SetWeakReference(HeapEntry* parent_entry, int index,
   }
   HeapEntry* child_entry = GetEntry(child_obj);
   DCHECK_NOT_NULL(child_entry);
-  parent_entry->SetNamedReference(
-      HeapGraphEdge::kWeak, names_->GetFormatted("%d", index), child_entry);
+  parent_entry->SetNamedReference(HeapGraphEdge::kWeak,
+                                  names_->GetFormatted("%d", index),
+                                  child_entry, generator_);
   if (field_offset.has_value()) {
     MarkVisitedField(*field_offset);
   }
@@ -1861,25 +2155,25 @@ void V8HeapExplorer::SetPropertyReference(HeapEntry* parent_entry,
                     .get())
           : names_->GetName(reference_name);
 
-  parent_entry->SetNamedReference(type, name, child_entry);
+  parent_entry->SetNamedReference(type, name, child_entry, generator_);
   MarkVisitedField(field_offset);
 }
 
 void V8HeapExplorer::SetRootGcRootsReference() {
-  snapshot_->root()->SetIndexedAutoIndexReference(HeapGraphEdge::kElement,
-                                                  snapshot_->gc_roots());
+  snapshot_->root()->SetIndexedAutoIndexReference(
+      HeapGraphEdge::kElement, snapshot_->gc_roots(), generator_);
 }
 
 void V8HeapExplorer::SetUserGlobalReference(Object child_obj) {
   HeapEntry* child_entry = GetEntry(child_obj);
   DCHECK_NOT_NULL(child_entry);
-  snapshot_->root()->SetNamedAutoIndexReference(HeapGraphEdge::kShortcut,
-                                                nullptr, child_entry, names_);
+  snapshot_->root()->SetNamedAutoIndexReference(
+      HeapGraphEdge::kShortcut, nullptr, child_entry, names_, generator_);
 }
 
 void V8HeapExplorer::SetGcRootsReference(Root root) {
   snapshot_->gc_roots()->SetIndexedAutoIndexReference(
-      HeapGraphEdge::kElement, snapshot_->gc_subroot(root));
+      HeapGraphEdge::kElement, snapshot_->gc_subroot(root), generator_);
 }
 
 void V8HeapExplorer::SetGcSubrootReference(Root root, const char* description,
@@ -1897,11 +2191,11 @@ void V8HeapExplorer::SetGcSubrootReference(Root root, const char* description,
   HeapGraphEdge::Type edge_type =
       is_weak ? HeapGraphEdge::kWeak : HeapGraphEdge::kInternal;
   if (name != nullptr) {
-    snapshot_->gc_subroot(root)->SetNamedReference(edge_type, name,
-                                                   child_entry);
+    snapshot_->gc_subroot(root)->SetNamedReference(edge_type, name, child_entry,
+                                                   generator_);
   } else {
     snapshot_->gc_subroot(root)->SetNamedAutoIndexReference(
-        edge_type, description, child_entry, names_);
+        edge_type, description, child_entry, names_, generator_);
   }
 
   // For full heap snapshots we do not emit user roots but rather rely on
@@ -2198,7 +2492,8 @@ bool NativeObjectsExplorer::IterateAndExtractReferences(
       if (auto* entry = EntryForEmbedderGraphNode(node.get())) {
         if (node->IsRootNode()) {
           snapshot_->root()->SetIndexedAutoIndexReference(
-              HeapGraphEdge::kElement, entry);
+              HeapGraphEdge::kElement, entry, generator_,
+              HeapEntry::kOffHeapPointer);
         }
         if (node->WrapperNode()) {
           MergeNodeIntoEntry(entry, node.get(), node->WrapperNode());
@@ -2214,10 +2509,13 @@ bool NativeObjectsExplorer::IterateAndExtractReferences(
       HeapEntry* to = EntryForEmbedderGraphNode(edge.to);
       if (!to) continue;
       if (edge.name == nullptr) {
-        from->SetIndexedAutoIndexReference(HeapGraphEdge::kElement, to);
+        from->SetIndexedAutoIndexReference(HeapGraphEdge::kElement, to,
+                                           generator_,
+                                           HeapEntry::kOffHeapPointer);
       } else {
         from->SetNamedReference(HeapGraphEdge::kInternal,
-                                names_->GetCopy(edge.name), to);
+                                names_->GetCopy(edge.name), to, generator_,
+                                HeapEntry::kOffHeapPointer);
       }
     }
   }

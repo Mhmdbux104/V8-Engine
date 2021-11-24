@@ -25,6 +25,21 @@ void WeakObjects::UpdateAfterScavenge() {
 #undef INVOKE_UPDATE
 }
 
+void WeakObjects::Clear() {
+  transition_arrays.Clear();
+  ephemeron_hash_tables.Clear();
+  current_ephemerons.Clear();
+  next_ephemerons.Clear();
+  discovered_ephemerons.Clear();
+  weak_references.Clear();
+  weak_objects_in_code.Clear();
+  js_weak_refs.Clear();
+  weak_cells.Clear();
+  code_flushing_candidates.Clear();
+  baseline_flushing_candidates.Clear();
+  flushed_js_functions.Clear();
+}
+
 // static
 void WeakObjects::UpdateTransitionArrays(
     WeakObjectWorklist<TransitionArray>& transition_arrays) {
