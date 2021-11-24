@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2137b261_4b7d846a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528467
+      },
+      "writtenOn": "2021-11-24T10:47:25Z",
+      "side": 1,
+      "message": "ppc64 did I guess too,because kernel pagesize is 64K\narm64 have two types kernel pagesize 4K/64K\nyes,we found crash on 3A5000 CPU,and fixed it by alter around here",
+      "parentUuid": "cccfadb5_0fbbbc0e",
+      "revId": "d216e80010e169f562ebbce38f9aac9f173f13d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a25c74a6_445e4a3e",
