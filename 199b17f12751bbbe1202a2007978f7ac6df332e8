@@ -16,6 +16,52 @@
       "message": "ping",
       "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a8a100_7381e110",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-24T11:33:34Z",
+      "side": 1,
+      "message": "High level question: Can we avoid this part as well? Code duplication should not be a worry here as we rather want to move away from EmbedderHeapTracer completely.",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ae9b9b_c2863000",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-24T11:33:34Z",
+      "side": 1,
+      "message": "What would be the other Isolate methods for getting an EmbedderHeapTracer?\n\nI don\u0027t see how we can deprecate this yet.",
+      "range": {
+        "startLine": 925,
+        "startChar": 45,
+        "endLine": 925,
+        "endChar": 67
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
