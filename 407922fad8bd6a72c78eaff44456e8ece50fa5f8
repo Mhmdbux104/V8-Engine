@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e92a55_3c99ab42",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-24T16:17:40Z",
+      "side": 0,
+      "message": "Dead code.",
+      "revId": "407922fad8bd6a72c78eaff44456e8ece50fa5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
