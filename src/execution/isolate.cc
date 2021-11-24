@@ -2981,6 +2981,8 @@ Isolate* Isolate::NewShared(const v8::Isolate::CreateParams& params) {
 
 // static
 Isolate* Isolate::Allocate(bool is_shared) {
+  // Make sure we don't accidentally mix up the shutdown order.
+  DCHECK_NOT_NULL(V8::GetCurrentPlatform());
   // IsolateAllocator allocates the memory for the Isolate object according to
   // the given allocation mode.
   std::unique_ptr<IsolateAllocator> isolate_allocator =
@@ -3004,6 +3006,8 @@ Isolate* Isolate::Allocate(bool is_shared) {
 // static
 void Isolate::Delete(Isolate* isolate) {
   DCHECK_NOT_NULL(isolate);
+  // Make sure we don't accidentally mix up the shutdown order.
+  DCHECK_NOT_NULL(V8::GetCurrentPlatform());
   // Temporarily set this isolate as current so that various parts of
   // the isolate can access it in their destructors without having a
   // direct pointer. We don't use Enter/Exit here to avoid

@@ -40,6 +40,7 @@ namespace v8 {
 namespace internal {
 
 V8_DECLARE_ONCE(init_once);
+V8_DECLARE_ONCE(teardown_once);
 
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
 V8_DECLARE_ONCE(init_natives_once);
@@ -47,34 +48,16 @@ V8_DECLARE_ONCE(init_snapshot_once);
 #endif
 
 v8::Platform* V8::platform_ = nullptr;
+bool v8_initialized = false;
 
 bool V8::Initialize() {
-  InitializeOncePerProcess();
+  base::CallOnce(&init_once, &InitializeOncePerProcess);
   return true;
 }
 
-void V8::TearDown() {
-#if V8_ENABLE_WEBASSEMBLY
-  wasm::WasmEngine::GlobalTearDown();
-#endif  // V8_ENABLE_WEBASSEMBLY
-#if defined(USE_SIMULATOR)
-  Simulator::GlobalTearDown();
-#endif
-  CallDescriptors::TearDown();
-  ElementsAccessor::TearDown();
-  RegisteredExtension::UnregisterAll();
-  FlagList::ResetAllFlags();  // Frees memory held by string arguments.
-}
-
-#define DISABLE_FLAG(flag)                                                    \
-  if (FLAG_##flag) {                                                          \
-    PrintF(stderr,                                                            \
-           "Warning: disabling flag --" #flag " due to conflicting flags\n"); \
-    FLAG_##flag = false;                                                      \
-  }
-
-void V8::InitializeOncePerProcessImpl() {
+void V8::InitializeOncePerProcess() {
   CHECK(platform_);
+  CHECK(!v8_initialized);
 
 #ifdef V8_VIRTUAL_MEMORY_CAGE
   if (!GetProcessWideVirtualMemoryCage()->is_initialized()) {
@@ -204,14 +187,39 @@ void V8::InitializeOncePerProcessImpl() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   ExternalReferenceTable::InitializeOncePerProcess();
+
+  v8_initialized = true;
 }
 
-void V8::InitializeOncePerProcess() {
-  base::CallOnce(&init_once, &InitializeOncePerProcessImpl);
+void V8::TearDown() { base::CallOnce(&teardown_once, &TearDownPerProcess); }
+
+void V8::TearDownPerProcess() {
+  CHECK(v8_initialized);
+  // Use V8::ShutdownPlatform() after V8::TearDown()
+  CHECK(platform_);
+#if V8_ENABLE_WEBASSEMBLY
+  wasm::WasmEngine::GlobalTearDown();
+#endif  // V8_ENABLE_WEBASSEMBLY
+#if defined(USE_SIMULATOR)
+  Simulator::GlobalTearDown();
+#endif
+  CallDescriptors::TearDown();
+  ElementsAccessor::TearDown();
+  RegisteredExtension::UnregisterAll();
+  FlagList::ResetAllFlags();  // Frees memory held by string arguments.
+  v8_initialized = false;
 }
 
+#define DISABLE_FLAG(flag)                                                    \
+  if (FLAG_##flag) {                                                          \
+    PrintF(stderr,                                                            \
+           "Warning: disabling flag --" #flag " due to conflicting flags\n"); \
+    FLAG_##flag = false;                                                      \
+  }
 void V8::InitializePlatform(v8::Platform* platform) {
   CHECK(!platform_);
+  // Only call V8::Initialize() after V8::InitializePlatform.
+  CHECK(!v8_initialized);
   CHECK(platform);
   platform_ = platform;
   v8::base::SetPrintStackTrace(platform_->GetStackTracePrinter());
