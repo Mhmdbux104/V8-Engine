@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68a5121e_92d69ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-11-24T11:48:29Z",
+      "side": 1,
+      "message": "leszek already lgtm, other OWNERS ptal\n\nRationale: based on my parsing-sfi-compiling-streaming work, I feel like I know this file well enough. In the near future I\u0027ll need to modify it repeatedly because of web snap.",
+      "revId": "77e1dd1bb8c2847d34a06c9c870cf35f301d5c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0890d69_5c3b96ea",
