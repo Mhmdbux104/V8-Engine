@@ -33,6 +33,24 @@
       "message": "I think this file is used when building loongarch64 simulator on x86 platform, so this macro seems never be defined here.",
       "revId": "d216e80010e169f562ebbce38f9aac9f173f13d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dc2bb1_67e85549",
+        "filename": "src/execution/loong64/simulator-loong64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1528467
+      },
+      "writtenOn": "2021-11-24T10:44:02Z",
+      "side": 1,
+      "message": "I get it, remove alter around here",
+      "parentUuid": "a25c74a6_445e4a3e",
+      "revId": "d216e80010e169f562ebbce38f9aac9f173f13d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
