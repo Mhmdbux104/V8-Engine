@@ -4,6 +4,8 @@
 
 #include "src/compiler/heap-refs.h"
 
+#include "src/common/globals.h"
+
 #ifdef ENABLE_SLOW_DCHECKS
 #include <algorithm>
 #endif
@@ -365,13 +367,14 @@ base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
   base::Optional<Object> constant;
   {
     DisallowGarbageCollection no_gc;
+    PtrComprCageBase cage_base = broker->cage_base();
 
     // This check to ensure the live map is the same as the cached map to
     // to protect us against reads outside the bounds of the heap. This could
     // happen if the Ref was created in a prior GC epoch, and the object
     // shrunk in size. It might end up at the edge of a heap boundary. If
     // we see that the map is the same in this GC epoch, we are safe.
-    Map map = holder.object()->map(kAcquireLoad);
+    Map map = holder.object()->map(cage_base, kAcquireLoad);
     if (*holder.map().object() != map) {
       TRACE_BROKER_MISSING(broker, "Map changed for " << holder);
       return {};
@@ -386,12 +389,12 @@ base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
       }
     } else {
       Object raw_properties_or_hash =
-          holder.object()->raw_properties_or_hash(kRelaxedLoad);
+          holder.object()->raw_properties_or_hash(cage_base, kRelaxedLoad);
       // Ensure that the object is safe to inspect.
       if (broker->ObjectMayBeUninitialized(raw_properties_or_hash)) {
         return {};
       }
-      if (!raw_properties_or_hash.IsPropertyArray()) {
+      if (!raw_properties_or_hash.IsPropertyArray(cage_base)) {
         TRACE_BROKER_MISSING(
             broker,
             "Expected PropertyArray for backing store in " << holder << ".");
@@ -2562,7 +2565,7 @@ OddballType GetOddballType(Isolate* isolate, Map map) {
 
 HeapObjectType HeapObjectRef::GetHeapObjectType() const {
   if (data_->should_access_heap()) {
-    Map map = Handle<HeapObject>::cast(object())->map();
+    Map map = Handle<HeapObject>::cast(object())->map(broker()->cage_base());
     HeapObjectType::Flags flags(0);
     if (map.is_undetectable()) flags |= HeapObjectType::kUndetectable;
     if (map.is_callable()) flags |= HeapObjectType::kCallable;
