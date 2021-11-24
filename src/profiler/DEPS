@@ -1,0 +1,4 @@
+include_rules = [
+  "+src/heap/marking-visitor-inl.h",
+  "+src/heap/marking-worklist-inl.h",
+]

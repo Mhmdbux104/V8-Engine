@@ -25,6 +25,7 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::MarkObject(
     HeapObject host, HeapObject object) {
   DCHECK(ReadOnlyHeap::Contains(object) || heap_->Contains(object));
   concrete_visitor()->SynchronizePageAccess(object);
+  concrete_visitor()->AddRetainerForHeapGraphVerifier(host, object);
   if (concrete_visitor()->marking_state()->WhiteToGrey(object)) {
     local_marking_worklists_->Push(object);
     if (V8_UNLIKELY(concrete_visitor()->retaining_path_mode() ==
@@ -119,6 +120,12 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitEmbeddedPointer(
     } else {
       MarkObject(host, object);
     }
+  } else if (concrete_visitor()->IsVerifyingHeapGraph() &&
+             !host.IsWeakObject(object)) {
+    // Heap graph verification requires that we establish this retaining
+    // relationship. Otherwise it is skipped, because checking IsWeakObject
+    // would be a waste of time.
+    MarkObject(host, object);
   }
   concrete_visitor()->RecordRelocSlot(host, rinfo, object);
 }
@@ -243,7 +250,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitFixedArray(
   // in the large object space.
   ProgressBar& progress_bar =
       MemoryChunk::FromHeapObject(object)->ProgressBar();
-  return progress_bar.IsEnabled()
+  return concrete_visitor()->CanUpdateValuesInHeap() && progress_bar.IsEnabled()
              ? VisitFixedArrayWithProgressBar(map, object, progress_bar)
              : concrete_visitor()->VisitLeftTrimmableArray(map, object);
 }
@@ -414,8 +421,11 @@ template <typename ConcreteVisitor, typename MarkingState>
 void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitDescriptors(
     DescriptorArray descriptor_array, int number_of_own_descriptors) {
   int16_t new_marked = static_cast<int16_t>(number_of_own_descriptors);
-  int16_t old_marked = descriptor_array.UpdateNumberOfMarkedDescriptors(
-      mark_compact_epoch_, new_marked);
+  int16_t old_marked = 0;
+  if (concrete_visitor()->CanUpdateValuesInHeap()) {
+    descriptor_array.UpdateNumberOfMarkedDescriptors(mark_compact_epoch_,
+                                                     new_marked);
+  }
   if (old_marked < new_marked) {
     VisitPointers(
         descriptor_array,
