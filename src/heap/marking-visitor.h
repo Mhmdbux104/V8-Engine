@@ -72,8 +72,11 @@ class MarkingStateBase {
     BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
     MarkBit markbit = MarkBitFrom(chunk, obj.address());
     if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
+    // TODO(v8:11880): Consider storing cage base in the MarkingStateBase
+    // object.
+    PtrComprCageBase cage_base(chunk->heap()->isolate());
     static_cast<ConcreteState*>(this)->IncrementLiveBytes(
-        MemoryChunk::cast(chunk), obj.Size());
+        MemoryChunk::cast(chunk), obj.Size(cage_base));
     return true;
   }
 
