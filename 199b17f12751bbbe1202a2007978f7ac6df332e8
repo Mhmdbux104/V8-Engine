@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2814d874_3c3b216d",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-24T22:09:43Z",
+      "side": 1,
+      "message": "If by \"move away from EmbedderHeapTracer completely\" you mean deprecate EmbedderHeapTracer, then my understanding is that that\u0027s not possible since there are other users of EmbedderHeapTracer.\n\nWe can remove this shared base and duplicate the functionality, but it won\u0027t allow us to remove the api completely as far as I know so we will always have to copies to maintain.\n\nIf we need to keep EmbedderHeapTracer, would it help if we renamed this base class to something like \"EmbedderTracingUtils\"?",
+      "parentUuid": "e4a8a100_7381e110",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52ae9b9b_c2863000",
         "filename": "include/v8-isolate.h",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-24T11:33:34Z",
       "side": 1,
       "message": "What would be the other Isolate methods for getting an EmbedderHeapTracer?\n\nI don\u0027t see how we can deprecate this yet.",
+      "range": {
+        "startLine": 925,
+        "startChar": 45,
+        "endLine": 925,
+        "endChar": 67
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21464eba_612876f5",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-24T22:09:43Z",
+      "side": 1,
+      "message": "I meant that they should get the EmbedderHeapTracer at all.\n\nThe only example in Blink was replaced in crrev.com/c/3289127.\nIn that a call to isolate-\u003eGetEmbedderHeapTracer()-\u003eGarbageCollectionForTesting is replaced with a call to isolate-\u003eRequestGarbageCollectionForTesting.\n\nThe idea is that shouldn\u0027t get the EmbedderHeapTracer but instead use an equivalent method of Isolate to achieve the same outcome.\nCan you suggest a better phrasing to make it clearer?\n\nOnce we move CppHeap away from EmbedderHeapTracer, going through EmbedderHeapTracer simply won\u0027t (always) work anymore.",
+      "parentUuid": "52ae9b9b_c2863000",
       "range": {
         "startLine": 925,
         "startChar": 45,
