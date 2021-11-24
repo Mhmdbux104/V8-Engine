@@ -549,8 +549,11 @@ Node* JSGraphAssembler::LoadElement(ElementAccess const& access, Node* object,
 
 Node* JSGraphAssembler::StoreField(FieldAccess const& access, Node* object,
                                    Node* value) {
-  return AddNode(graph()->NewNode(simplified()->StoreField(access), object,
-                                  value, effect(), control()));
+  return AddNode(graph()->NewNode(
+      simplified()->StoreField(stores_maybe_initializing_or_transitioning_
+                                   ? access.MaybeInitializingOrTransitioning()
+                                   : access),
+      object, value, effect(), control()));
 }
 
 #ifdef V8_MAP_PACKING

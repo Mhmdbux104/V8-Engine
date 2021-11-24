@@ -854,7 +854,8 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
       Schedule* schedule = nullptr, bool mark_loop_exits = false)
       : GraphAssembler(jsgraph, zone, node_changed_callback, schedule,
                        mark_loop_exits),
-        jsgraph_(jsgraph) {}
+        jsgraph_(jsgraph),
+        stores_maybe_initializing_or_transitioning_(false) {}
 
   Node* SmiConstant(int32_t value);
   TNode<HeapObject> HeapConstant(Handle<HeapObject> object);
@@ -888,6 +889,11 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
     // DCHECK(IsMachineRepresentationOf<T>(
     //     access.machine_type.representation()));
     return TNode<T>::UncheckedCast(LoadElement(access, object, index));
+  }
+  // Set whether StoreField's are treated as maybe initializing/transitioning or
+  // not.
+  void StoresMaybeInitializingOrTransitioning(bool value) {
+    stores_maybe_initializing_or_transitioning_ = value;
   }
   Node* StoreField(FieldAccess const&, Node* object, Node* value);
   Node* StoreElement(ElementAccess const&, Node* object, Node* index,
@@ -932,6 +938,7 @@ class V8_EXPORT_PRIVATE JSGraphAssembler : public GraphAssembler {
  private:
   JSGraph* jsgraph_;
   SetOncePointer<Operator const> to_number_operator_;
+  bool stores_maybe_initializing_or_transitioning_;
 };
 
 }  // namespace compiler

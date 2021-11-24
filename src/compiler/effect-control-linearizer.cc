@@ -54,7 +54,11 @@ class EffectControlLinearizer {
         node_origins_(node_origins),
         broker_(broker),
         graph_assembler_(graph_assembler),
-        frame_state_zapper_(nullptr) {}
+        frame_state_zapper_(nullptr) {
+    // Conservatively mark all StoreField's created during effect control
+    // linearization as initializing or transitioning.
+    graph_assembler_->StoresMaybeInitializingOrTransitioning(true);
+  }
 
   void Run();
 
@@ -342,6 +346,7 @@ class EffectControlLinearizer {
   Zone* temp_zone_;
   MaintainSchedule maintain_schedule_;
   RegionObservability region_observability_ = RegionObservability::kObservable;
+  bool inside_region_ = false;
   SourcePositionTable* source_positions_;
   NodeOriginTable* node_origins_;
   JSHeapBroker* broker_;
@@ -864,6 +869,7 @@ void EffectControlLinearizer::ProcessNode(Node* node, Node** frame_state) {
   if (node->opcode() == IrOpcode::kFinishRegion) {
     // Reset the current region observability.
     region_observability_ = RegionObservability::kObservable;
+    inside_region_ = false;
     // Update the value uses to the value input of the finish node and
     // the effect uses to the effect input.
     return RemoveRenameNode(node);
@@ -874,6 +880,7 @@ void EffectControlLinearizer::ProcessNode(Node* node, Node** frame_state) {
     // StoreField and other operators).
     DCHECK_NE(RegionObservability::kNotObservable, region_observability_);
     region_observability_ = RegionObservabilityOf(node->op());
+    inside_region_ = true;
     // Update the value uses to the value input of the finish node and
     // the effect uses to the effect input.
     return RemoveRenameNode(node);
@@ -889,6 +896,16 @@ void EffectControlLinearizer::ProcessNode(Node* node, Node** frame_state) {
     DCHECK_EQ(RegionObservability::kObservable, region_observability_);
     *frame_state = NodeProperties::GetFrameStateInput(node);
     return;
+  }
+
+  if (node->opcode() == IrOpcode::kStoreField) {
+    // Mark stores within a region as initializing or transitioning.
+    if (inside_region_) {
+      FieldAccess access = FieldAccessOf(node->op());
+      NodeProperties::ChangeOp(
+          node,
+          simplified()->StoreField(access.MaybeInitializingOrTransitioning()));
+    }
   }
 
   // The IfSuccess nodes should always start a basic block (and basic block

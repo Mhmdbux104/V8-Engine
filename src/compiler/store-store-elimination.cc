@@ -50,6 +50,7 @@ using StoreOffset = uint32_t;
 struct UnobservableStore {
   NodeId id_;
   StoreOffset offset_;
+  bool maybe_initializing_or_transitioning_;
 
   bool operator==(const UnobservableStore other) const {
     return (id_ == other.id_) && (offset_ == other.offset_);
@@ -113,9 +114,18 @@ class UnobservablesSet final {
   // This can probably be done better if the observations are stored first by
   // offset and then by node.
   // We are removing all nodes with offset off since different nodes may
-  // alias one another, and we currently we don't have the means to know if
+  // alias one another, and currently we don't have the means to know if
   // two nodes are definitely the same value.
   UnobservablesSet RemoveSameOffset(StoreOffset off, Zone* zone) const;
+
+  // Returns a set that it is the current one, except for all of the
+  // observations of initializing or transitioning stores. This is done by
+  // creating a new set and copying all observations of non-initializing and
+  // non-transitioning stores.
+  // Initializing stores are the first stores to an offset of a freshly
+  // allocated object. Transitioning stores are stores that are part of a map
+  // transition.
+  UnobservablesSet RemoveInitializingAndTransitioningStores(Zone* zone) const;
 
   const SetT* set() const { return set_; }
 
@@ -285,7 +295,9 @@ UnobservablesSet RedundantStoreFinder::RecomputeSet(
       const FieldAccess& access = FieldAccessOf(node->op());
       StoreOffset offset = ToOffset(access);
 
-      UnobservableStore observation = {stored_to->id(), offset};
+      UnobservableStore observation = {
+          stored_to->id(), offset,
+          access.maybe_initializing_or_transitioning_store};
       bool is_not_observable = uses.Contains(observation);
 
       if (is_not_observable) {
@@ -295,10 +307,14 @@ UnobservablesSet RedundantStoreFinder::RecomputeSet(
         to_remove().insert(node);
         return uses;
       } else {
-        TRACE("  #%d is StoreField[+%d,%s](#%d), observable, recording in set",
-              node->id(), offset,
-              MachineReprToString(access.machine_type.representation()),
-              stored_to->id());
+        TRACE(
+            "  #%d is %sStoreField[+%d,%s](#%d), observable, recording in set",
+            node->id(),
+            access.maybe_initializing_or_transitioning_store
+                ? "initializing or transitioning "
+                : "",
+            offset, MachineReprToString(access.machine_type.representation()),
+            stored_to->id());
         return uses.Add(observation, temp_zone());
       }
     }
@@ -315,6 +331,18 @@ UnobservablesSet RedundantStoreFinder::RecomputeSet(
           loaded_from->id(), offset);
 
       return uses.RemoveSameOffset(offset, temp_zone());
+    }
+    case IrOpcode::kAllocate:
+    case IrOpcode::kAllocateRaw: {
+      // Allocations can trigger a GC, therefore stores observable by allocation
+      // can not be eliminated, if they are initializing or tranisitioning
+      // stores.
+      TRACE(
+          "  #%d is Allocate or AllocateRaw, removing initalizing and "
+          "transitioning stores from "
+          "set",
+          node->id());
+      return uses.RemoveInitializingAndTransitioningStores(temp_zone());
     }
     default:
       if (CannotObserveStoreField(node)) {
@@ -479,6 +507,20 @@ UnobservablesSet UnobservablesSet::RemoveSameOffset(StoreOffset offset,
   for (auto entry : *new_set) {
     const UnobservableStore& obs = entry.first;
     if (obs.offset_ == offset) SetErase(new_set, obs);
+  }
+
+  return UnobservablesSet(new_set);
+}
+
+UnobservablesSet UnobservablesSet::RemoveInitializingAndTransitioningStores(
+    Zone* zone) const {
+  UnobservablesSet::SetT* new_set = NewSet(zone);
+  *new_set = *set();
+
+  // Remove elements that could be initializing or transitioning stores.
+  for (auto entry : *new_set) {
+    const UnobservableStore& obs = entry.first;
+    if (obs.maybe_initializing_or_transitioning_) SetErase(new_set, obs);
   }
 
   return UnobservablesSet(new_set);
