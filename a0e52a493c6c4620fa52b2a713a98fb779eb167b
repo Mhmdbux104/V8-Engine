@@ -16,6 +16,29 @@
       "message": "Thank you for the review, Maya!",
       "revId": "a0e52a493c6c4620fa52b2a713a98fb779eb167b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a73fc42d_ac1b0b75",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-11-24T10:15:22Z",
+      "side": 1,
+      "message": "I think all stores from before EffectControlLinearizer can be marked as non initializing or transitioning as long as they don\u0027t appear inside of a {Begin,End}Region block. Because otherwise we are allowed to schedule allocations in-between the stores anyway. So you could handle all of that generically in EffectControlLinearizer.",
+      "range": {
+        "startLine": 2585,
+        "startChar": 8,
+        "endLine": 2601,
+        "endChar": 78
+      },
+      "revId": "a0e52a493c6c4620fa52b2a713a98fb779eb167b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
