@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f44481_3297846c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-24T21:28:27Z",
+      "side": 1,
+      "message": "Hello Michael and Yang,\n\nWould you please provide feedback on this change? I think that verification would be beneficial to avoid new bugs where the retainers represented in the devtools snapshot don\u0027t match reality, but I\u0027m not 100% sure that this is the best approach toward that goal.\n\nThanks!",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00684f1f_b0d6e860",
+        "filename": "src/profiler/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-24T21:28:27Z",
+      "side": 1,
+      "message": "If you\u0027d prefer, I can move the new marking visitor into src/heap so that src/profiler doesn\u0027t require these files.",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
