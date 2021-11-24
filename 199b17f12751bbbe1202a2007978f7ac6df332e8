@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d57f380_ffb2b9e9",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-24T22:32:03Z",
+      "side": 1,
+      "message": "\u003e We can remove this shared base and duplicate the functionality, but it won\u0027t allow us to remove the api completely as far as I know so we will always have to copies to maintain.\n\nYes, I\u0027d just remove the shared base and leave EmbedderHeapTracer alone as is and duplicate the functionality.",
+      "parentUuid": "2814d874_3c3b216d",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52ae9b9b_c2863000",
         "filename": "include/v8-isolate.h",
         "patchSetId": 8
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I meant that they should get the EmbedderHeapTracer at all.\n\nThe only example in Blink was replaced in crrev.com/c/3289127.\nIn that a call to isolate-\u003eGetEmbedderHeapTracer()-\u003eGarbageCollectionForTesting is replaced with a call to isolate-\u003eRequestGarbageCollectionForTesting.\n\nThe idea is that shouldn\u0027t get the EmbedderHeapTracer but instead use an equivalent method of Isolate to achieve the same outcome.\nCan you suggest a better phrasing to make it clearer?\n\nOnce we move CppHeap away from EmbedderHeapTracer, going through EmbedderHeapTracer simply won\u0027t (always) work anymore.",
       "parentUuid": "52ae9b9b_c2863000",
+      "range": {
+        "startLine": 925,
+        "startChar": 45,
+        "endLine": 925,
+        "endChar": 67
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fd9ec7_546180c6",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-24T22:32:03Z",
+      "side": 1,
+      "message": "\u003e I meant that they should get the EmbedderHeapTracer at all.\n\u003e \n\nShouldn\u0027t?\n\nThere are embedder that Set/Get EmbedderHeapTracer without using CppHeap.\n\n\u003e The only example in Blink was replaced in crrev.com/c/3289127.\n\u003e In that a call to isolate-\u003eGetEmbedderHeapTracer()-\u003eGarbageCollectionForTesting is replaced with a call to isolate-\u003eRequestGarbageCollectionForTesting.\n\u003e \n\nBlink doesn\u0027t use it anymore but that doesn\u0027t always mean we can deprecate it :/ \n\n\u003e The idea is that shouldn\u0027t get the EmbedderHeapTracer but instead use an equivalent method of Isolate to achieve the same outcome.\n\u003e\n\nThe \"outcome\" may be just getting a previously set EmbedderHeapTracer.\n\n\u003e Can you suggest a better phrasing to make it clearer?\n\u003e \n\u003e Once we move CppHeap away from EmbedderHeapTracer, going through EmbedderHeapTracer simply won\u0027t (always) work anymore.",
+      "parentUuid": "21464eba_612876f5",
       "range": {
         "startLine": 925,
         "startChar": 45,
