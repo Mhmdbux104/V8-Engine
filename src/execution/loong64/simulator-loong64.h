@@ -53,6 +53,7 @@ class CachePage {
   static const int LINE_INVALID = 1;
 
   static const int kPageShift = 12;
+  
   static const int kPageSize = 1 << kPageShift;
   static const int kPageMask = kPageSize - 1;
   static const int kLineShift = 2;  // The cache line is only 4 bytes right now.
