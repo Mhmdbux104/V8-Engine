@@ -621,6 +621,10 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   void MarkRoots(RootVisitor* root_visitor,
                  ObjectVisitor* custom_root_body_visitor);
 
+  // Mark all objects that are directly referenced from one of the clients
+  // heaps.
+  void MarkObjectsReferencedInClientHeaps();
+
   // Marks object reachable from harmony weak maps and wrapper tracing.
   void ProcessEphemeronMarking();
 

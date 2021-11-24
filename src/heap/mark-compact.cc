@@ -1758,6 +1758,10 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
   }
 }
 
+void MarkCompactCollector::MarkObjectsReferencedInClientHeaps() {
+  if (!isolate()->is_shared()) return;
+}
+
 void MarkCompactCollector::VisitObject(HeapObject obj) {
   marking_visitor_->Visit(obj.map(), obj);
 }
@@ -2141,6 +2145,11 @@ void MarkCompactCollector::MarkLiveObjects() {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_ROOTS);
     CustomRootBodyMarkingVisitor custom_root_body_visitor(this);
     MarkRoots(&root_visitor, &custom_root_body_visitor);
+  }
+
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_CLIENT_HEAPS);
+    MarkObjectsReferencedInClientHeaps();
   }
 
   {

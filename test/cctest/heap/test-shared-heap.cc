@@ -171,6 +171,8 @@ void AllocateInSharedHeap(Isolate* shared_isolate, int iterations = 100) {
         HandleScope outer_scope(i_client_isolate);
         std::vector<Handle<FixedArray>> arrays;
         const int kKeptAliveArrays = 1000;
+        Handle<FixedArray> arrays2 = i_client_isolate->factory()->NewFixedArray(
+            kKeptAliveArrays, AllocationType::kYoung);
 
         for (int i = 0; i < kNumIterations * iterations; i++) {
           HandleScope scope(i_client_isolate);
@@ -179,6 +181,7 @@ void AllocateInSharedHeap(Isolate* shared_isolate, int iterations = 100) {
           if (i < kKeptAliveArrays) {
             // Keep some of those arrays alive across GCs.
             arrays.push_back(scope.CloseAndEscape(array));
+            arrays2->set(i, *array);
           }
           i_client_isolate->factory()->NewFixedArray(100,
                                                      AllocationType::kYoung);
@@ -186,6 +189,10 @@ void AllocateInSharedHeap(Isolate* shared_isolate, int iterations = 100) {
 
         for (Handle<FixedArray> array : arrays) {
           CHECK_EQ(array->length(), 100);
+        }
+
+        for (int i = 0; i < kKeptAliveArrays; i++) {
+          CHECK_EQ(FixedArray::cast(arrays2->get(i)).length(), 0);
         }
       });
 }
