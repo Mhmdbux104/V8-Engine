@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b41b3e1f_f0e2c1da",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-24T22:15:30Z",
+      "side": 1,
+      "message": "friendly",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 42
+      },
+      "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7f47d8_2a43b588",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-24T22:15:30Z",
+      "side": 1,
+      "message": "This seems like it would make the situation worse?",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
