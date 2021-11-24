@@ -45,7 +45,11 @@ constexpr size_t kPageBaseMask = ~kPageOffsetMask;
 
 // Guard pages are always put into memory. Whether they are actually protected
 // depends on the allocator provided to the garbage collector.
+#if defined(__loongarch__)
+constexpr size_t kGuardPageSize = 4096 * 4; //The pagesize of loongarch64 is 16K
+#else
 constexpr size_t kGuardPageSize = 4096;
+#endif
 
 constexpr size_t kLargeObjectSizeThreshold = kPageSize / 2;
 
