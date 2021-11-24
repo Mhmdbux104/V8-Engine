@@ -154,12 +154,6 @@ InspectorTest.runAsyncTestSuite([
         await Protocol.Debugger.resume();
       }
 
-      {
-        const {params: {reason, hitBreakpoints}} = await Protocol.Debugger.oncePaused();
-        InspectorTest.log(`paused with reason: ${reason} and breakpoints: ${hitBreakpoints}`);
-        await Protocol.Debugger.resume();
-      }
-
       await runPromise;
       await Protocol.Debugger.disable();
       await Protocol.Runtime.disable();

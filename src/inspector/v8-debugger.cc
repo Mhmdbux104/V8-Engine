@@ -434,84 +434,15 @@ void V8Debugger::handleProgramBreak(
   DCHECK(contextGroupId);
   m_pausedContextGroupId = contextGroupId;
 
-  // Collect all instrumentation breakpoints.
-  std::set<v8::debug::BreakpointId> instrumentationBreakpointIdSet;
   m_inspector->forEachSession(
-      contextGroupId, [&breakpointIds, &instrumentationBreakpointIdSet](
-                          V8InspectorSessionImpl* session) {
-        if (!session->debuggerAgent()->acceptsPause(false)) return;
-
-        const std::vector<v8::debug::BreakpointId>
-            sessionInstrumentationBreakpoints =
-                session->debuggerAgent()->instrumentationBreakpointIdsMatching(
-                    breakpointIds);
-
-        instrumentationBreakpointIdSet.insert(
-            sessionInstrumentationBreakpoints.begin(),
-            sessionInstrumentationBreakpoints.end());
-      });
-  std::vector<v8::debug::BreakpointId> instrumentationBreakpointIds(
-      instrumentationBreakpointIdSet.begin(),
-      instrumentationBreakpointIdSet.end());
-
-  const bool regularBreakpointHit =
-      instrumentationBreakpointIds.size() < breakpointIds.size();
-  const bool hasNonInstrumentationBreakReason =
-      regularBreakpointHit || hasScheduledBreakOnNextFunctionCall() ||
-      scheduledAssertBreak || scheduledOOMBreak || !exception.IsEmpty();
-
-  std::vector<v8::debug::BreakpointId> regularBreakpointIds = breakpointIds;
-  if (hasNonInstrumentationBreakReason &&
-      !instrumentationBreakpointIds.empty()) {
-    // Send out pause events for instrumentation breakpoints.
-    m_inspector->forEachSession(
-        contextGroupId, [&pausedContext, &instrumentationBreakpointIds](
-                            V8InspectorSessionImpl* session) {
-          if (!session->debuggerAgent()->acceptsPause(false)) return;
-          session->debuggerAgent()->didPause(
-              InspectedContext::contextId(pausedContext), {},
-              instrumentationBreakpointIds,
-              v8::debug::ExceptionType::kException, false, false, false);
-        });
-    {
-      v8::Context::Scope scope(pausedContext);
-      m_inspector->client()->runMessageLoopOnPause(contextGroupId);
-    }
-    m_inspector->forEachSession(contextGroupId,
-                                [](V8InspectorSessionImpl* session) {
-                                  if (session->debuggerAgent()->enabled()) {
-                                    session->debuggerAgent()->didContinue();
-                                  }
-                                });
-
-    // Remove instrumentation breakpoints from regular breakpoints, as they
-    // have already been reported.
-    for (const v8::debug::BreakpointId& breakpointId :
-         instrumentationBreakpointIds) {
-      auto iter = std::find(regularBreakpointIds.begin(),
-                            regularBreakpointIds.end(), breakpointId);
-      if (iter != regularBreakpointIds.end()) {
-        regularBreakpointIds.erase(iter);
-      }
-    }
-  }
-
-  // If instrumentation breakpoints did coincide with other known reasons, then
-  // the remaining reasons are summarized in the following pause event.
-  // If we, however, do NOT know whether instrumentation breakpoints coincided
-  // with other reasons (hasNonInstrumentationBreakReason == false), then send
-  // instrumentation breakpoints here. The reason for this is that we do not
-  // want to trigger two pause events if we only break because of an
-  // instrumentation.
-  m_inspector->forEachSession(
-      contextGroupId, [&pausedContext, &exception, &regularBreakpointIds,
+      contextGroupId, [&pausedContext, &exception, &breakpointIds,
                        &exceptionType, &isUncaught, &scheduledOOMBreak,
                        &scheduledAssertBreak](V8InspectorSessionImpl* session) {
         if (session->debuggerAgent()->acceptsPause(scheduledOOMBreak)) {
           session->debuggerAgent()->didPause(
               InspectedContext::contextId(pausedContext), exception,
-              regularBreakpointIds, exceptionType, isUncaught,
-              scheduledOOMBreak, scheduledAssertBreak);
+              breakpointIds, exceptionType, isUncaught, scheduledOOMBreak,
+              scheduledAssertBreak);
         }
       });
   {
