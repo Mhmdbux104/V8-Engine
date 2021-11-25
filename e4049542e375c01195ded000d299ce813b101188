@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c5fbd3_1ed86ddd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T08:50:36Z",
+      "side": 1,
+      "message": "Thanks for the CL! I can see the issue that the snapshot generator and the marker go out of sync which can indeed be very confusing.\n\nMy high level concern is that I am not sure we have enough test coverage of the snapshot generator in V8 to let some bots run the additional flag. Without that the flag may silently break and push the burden form the person working on the original change to the person maintaining heap or snapshot code.\n\nAside from that I think that we violate a few abstractions here as you noted on the DEPS comment. I understand that HeapVisitor is not enough to get you the right set of strong edges. We should probably provide you something like Heap::GetStrongRetainers(HeapObject) that internally sets up a MarkingVisitor for finding the retainers of a single object. You could then verify your edges against that set. I think you could even verify the basic weak edges this way (not custom weakness though).\n\n+Dominik here as we can likely even reuse the marking visitor setup for single objects for ourselves for a prototype.\n\nMore thoughts?",
+      "parentUuid": "77f44481_3297846c",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00684f1f_b0d6e860",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-24T21:28:27Z",
       "side": 1,
       "message": "If you\u0027d prefer, I can move the new marking visitor into src/heap so that src/profiler doesn\u0027t require these files.",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80e41ba_eb2e2d1b",
+        "filename": "src/profiler/DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T08:50:36Z",
+      "side": 1,
+      "message": "Yip, see other comment.",
+      "parentUuid": "00684f1f_b0d6e860",
       "revId": "e4049542e375c01195ded000d299ce813b101188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
