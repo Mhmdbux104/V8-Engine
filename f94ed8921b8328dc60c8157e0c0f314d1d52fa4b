@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7939e7_225d5748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T10:34:26Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot!",
+      "revId": "f94ed8921b8328dc60c8157e0c0f314d1d52fa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ccb4a09_c8f146fe",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T10:34:26Z",
+      "side": 1,
+      "message": "min_stack (it\u0027s not really a compile-time constant)",
+      "range": {
+        "startLine": 843,
+        "startChar": 19,
+        "endLine": 843,
+        "endChar": 28
+      },
+      "revId": "f94ed8921b8328dc60c8157e0c0f314d1d52fa4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
