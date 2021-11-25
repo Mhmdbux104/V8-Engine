@@ -62,8 +62,8 @@ namespace internal {
 
 namespace {
 
-void CheckConfig(Heap::Config config, HeapBase::MarkingType marking_support,
-                 HeapBase::SweepingType sweeping_support) {
+void CheckConfig(Heap::Config config, Heap::MarkingType marking_support,
+                 Heap::SweepingType sweeping_support) {
   CHECK_WITH_MSG(
       (config.collection_type != Heap::Config::CollectionType::kMinor) ||
           (config.stack_state == Heap::Config::StackState::kNoHeapPointers),

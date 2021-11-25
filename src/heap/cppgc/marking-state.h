@@ -34,6 +34,8 @@ class MarkingStateBase {
 
   inline void PushMarked(HeapObjectHeader&, TraceDescriptor desc);
 
+  inline void PushInConstruction(HeapObjectHeader&);
+
   inline void RegisterWeakReferenceIfNeeded(const void*, TraceDescriptor,
                                             WeakCallback, const void*);
   inline void RegisterWeakCallback(WeakCallback, const void*);
@@ -205,7 +207,7 @@ void MarkingStateBase::MarkAndPush(HeapObjectHeader& header,
   DCHECK_NOT_NULL(desc.callback);
 
   if (header.IsInConstruction<AccessMode::kAtomic>()) {
-    not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
+    PushInConstruction(header);
   } else if (MarkNoPush(header)) {
     PushMarked(header, desc);
   }
@@ -234,6 +236,10 @@ void MarkingStateBase::PushMarked(HeapObjectHeader& header,
   DCHECK_NOT_NULL(desc.callback);
 
   marking_worklist_.Push(desc);
+}
+
+void MarkingStateBase::PushInConstruction(HeapObjectHeader& header) {
+  not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
 }
 
 void MarkingStateBase::RegisterWeakReferenceIfNeeded(const void* object,

@@ -82,6 +82,11 @@ class V8_EXPORT_PRIVATE MarkerBase {
   bool AdvanceMarkingWithLimits(
       v8::base::TimeDelta = kMaximumIncrementalStepDuration,
       size_t marked_bytes_limit = 0);
+  bool AdvanceMarkingWithLimits(
+      EmbedderStackState incremental_stack_state =
+          EmbedderStackState::kMayContainHeapPointers,
+      v8::base::TimeDelta = kMaximumIncrementalStepDuration,
+      size_t marked_bytes_limit = 0);
 
   // Signals leaving the atomic marking pause. This method expects no more
   // objects to be marked and merely updates marking states if needed.
@@ -175,6 +180,9 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   bool CancelConcurrentMarkingIfNeeded();
 
+  void VisitStack();
+  bool VisitStackForIncrementalMarkingIfNeeded(MarkingConfig::StackState);
+
   HeapBase& heap_;
   MarkingConfig config_ = MarkingConfig::Default();
 
@@ -183,6 +191,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
   IncrementalMarkingTask::Handle incremental_marking_handle_;
   std::unique_ptr<IncrementalMarkingAllocationObserver>
       incremental_marking_allocation_observer_;
+  bool was_done_in_previous_incremental_step_ = false;
+  bool stack_scanned_during_incremental_marking_ = false;
 
   MarkingWorklists marking_worklists_;
   MutatorMarkingState mutator_marking_state_;
@@ -195,8 +205,6 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   bool main_marking_disabled_for_testing_{false};
   bool visited_cross_thread_persistents_in_atomic_pause_{false};
-
-  bool should_cancel_compaction_ = false;
 
   friend class MarkerFactory;
 };
