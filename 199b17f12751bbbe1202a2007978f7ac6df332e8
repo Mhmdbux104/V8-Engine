@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58d928c1_95bd72da",
+        "filename": "include/v8-embedder-heap.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T14:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d57f380_ffb2b9e9",
+      "range": {
+        "startLine": 77,
+        "startChar": 16,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52ae9b9b_c2863000",
@@ -174,6 +198,30 @@
       "side": 1,
       "message": "Yes, obviously there are embedders that use Set/GetEmbedderHeapTracer without using CppHeap.\n\nMy rationale was that there were only 2 methods in EmbedderHeapTracer that it makes sense would be called by someone other than V8, GarbageCollectionForTesting and maybe ResetHandleInNonTracingGC. I don\u0027t think other EmbedderHeapTracer methods should reasonably be called from outside V8. We already deprecated GarbageCollectionForTesting since we have an alternative for that one (RequestGarbageCollectionForTesting). Only ResetHandleInNonTracingGC is left, and we can add a method to Isolate to replace it.\n\nWe could update the documentation to explicitly state that it returns only an EmbedderHeapTracer that was set with SetEmbedderHeapTracer.\nHowever I think that, given the low number of methods I expect will be needed, it makes more sense to deprecate it and avoid the \"risk\" of someone trying to use GetEmbedderHeapTracer with CppHeap (as was the case in Blink).",
       "parentUuid": "b2fd9ec7_546180c6",
+      "range": {
+        "startLine": 925,
+        "startChar": 45,
+        "endLine": 925,
+        "endChar": 67
+      },
+      "revId": "199b17f12751bbbe1202a2007978f7ac6df332e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772f8a1d_4b01db45",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T14:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7570147c_a55b4f1b",
       "range": {
         "startLine": 925,
         "startChar": 45,
