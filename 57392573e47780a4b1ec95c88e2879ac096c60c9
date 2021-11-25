@@ -71,6 +71,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c598dd69_4cee9d30",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:36:09Z",
+      "side": 1,
+      "message": "Not sure how useful this logging is. I\u0027m probably going to remove it.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 3
+      },
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c56f2fc9_8ed84f9a",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
