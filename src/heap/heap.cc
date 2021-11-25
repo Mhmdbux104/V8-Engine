@@ -4916,7 +4916,7 @@ void Heap::IterateRootsIncludingClients(RootVisitor* v,
                                         base::EnumSet<SkipRoot> options) {
   IterateRoots(v, options);
 
-  if (isolate()->global_safepoint()) {
+  if (isolate()->is_shared()) {
     isolate()->global_safepoint()->IterateClientIsolates(
         [v, options](Isolate* client) {
           client->heap()->IterateRoots(v, options);
@@ -6499,9 +6499,11 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
 };
 
 HeapObjectIterator::HeapObjectIterator(
-    Heap* heap, HeapObjectIterator::HeapObjectsFiltering filtering)
+    Heap* heap, HeapObjectIterator::HeapObjectsFiltering filtering,
+    bool safepoint)
     : heap_(heap),
-      safepoint_scope_(std::make_unique<SafepointScope>(heap)),
+      safepoint_scope_(safepoint ? std::make_unique<SafepointScope>(heap)
+                                 : nullptr),
       filtering_(filtering),
       filter_(nullptr),
       space_iterator_(nullptr),

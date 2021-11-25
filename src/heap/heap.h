@@ -2768,7 +2768,8 @@ class V8_EXPORT_PRIVATE HeapObjectIterator {
   enum HeapObjectsFiltering { kNoFiltering, kFilterUnreachable };
 
   explicit HeapObjectIterator(Heap* heap,
-                              HeapObjectsFiltering filtering = kNoFiltering);
+                              HeapObjectsFiltering filtering = kNoFiltering,
+                              bool safepoint = true);
   ~HeapObjectIterator();
 
   HeapObject Next();

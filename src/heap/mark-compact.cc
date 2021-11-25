@@ -21,6 +21,7 @@
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/code-object-registry.h"
 #include "src/heap/gc-tracer.h"
+#include "src/heap/heap.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/index-generator.h"
 #include "src/heap/invalidated-slots-inl.h"
@@ -1145,6 +1146,69 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
   MarkCompactCollector* const collector_;
 };
 
+class MarkCompactCollector::CustomSharedHeapObjectVisitor final
+    : public ObjectVisitorWithCageBases {
+ public:
+  explicit CustomSharedHeapObjectVisitor(MarkCompactCollector* collector)
+      : ObjectVisitorWithCageBases(collector->isolate()),
+        collector_(collector) {}
+
+  void VisitPointer(HeapObject host, ObjectSlot p) final {
+    MarkObject(host, p.load(cage_base()));
+  }
+
+  void VisitMapPointer(HeapObject host) final {
+    MarkObject(host, host.map(cage_base()));
+  }
+
+  void VisitPointers(HeapObject host, ObjectSlot start, ObjectSlot end) final {
+    for (ObjectSlot p = start; p < end; ++p) {
+      // The map slot should be handled in VisitMapPointer.
+      DCHECK_NE(host.map_slot(), p);
+      DCHECK(!HasWeakHeapObjectTag(p.load(cage_base())));
+      MarkObject(host, p.load(cage_base()));
+    }
+  }
+
+  void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    // At the moment, custom roots cannot contain CodeDataContainers - the only
+    // objects that can contain Code pointers.
+    UNREACHABLE();
+  }
+
+  void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) final {
+    for (MaybeObjectSlot p = start; p < end; ++p) {
+      // The map slot should be handled in VisitMapPointer.
+      DCHECK_NE(host.map_slot(), ObjectSlot(p));
+      MaybeObject object = p.load(cage_base());
+      HeapObject heap_object;
+      if (object.GetHeapObject(&heap_object)) MarkObject(host, heap_object);
+    }
+  }
+
+  // VisitEmbedderPointer is defined by ObjectVisitor to call VisitPointers.
+  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
+    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+    MarkObject(host, target);
+  }
+  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+    MarkObject(host, rinfo->target_object(cage_base()));
+  }
+
+ private:
+  V8_INLINE void MarkObject(HeapObject host, Object object) {
+    DCHECK(!BasicMemoryChunk::FromHeapObject(host)->InSharedHeap());
+    if (!object.IsHeapObject()) return;
+    HeapObject heap_object = HeapObject::cast(object);
+    if (!BasicMemoryChunk::FromHeapObject(heap_object)->InSharedHeap()) return;
+    collector_->MarkObject(host, heap_object);
+  }
+
+  MarkCompactCollector* const collector_;
+};
+
 class InternalizedStringTableCleaner : public RootVisitor {
  public:
   explicit InternalizedStringTableCleaner(Heap* heap)
@@ -1750,12 +1814,29 @@ void MarkCompactCollector::MarkRoots(RootVisitor* root_visitor,
   // Custom marking for top optimized frame.
   ProcessTopOptimizedFrame(custom_root_body_visitor, isolate());
 
-  if (isolate()->global_safepoint()) {
+  if (isolate()->is_shared()) {
     isolate()->global_safepoint()->IterateClientIsolates(
         [this, custom_root_body_visitor](Isolate* client) {
           ProcessTopOptimizedFrame(custom_root_body_visitor, client);
         });
   }
+}
+
+void MarkCompactCollector::MarkObjectsReferencedInClientHeaps() {
+  if (!isolate()->is_shared()) return;
+
+  CustomSharedHeapObjectVisitor visitor(this);
+
+  isolate()->global_safepoint()->IterateClientIsolates([&visitor](
+                                                           Isolate* client) {
+    Heap* heap = client->heap();
+    HeapObjectIterator iterator(heap, HeapObjectIterator::kNoFiltering, false);
+    USE(visitor);
+    for (HeapObject obj = iterator.Next(); !obj.is_null();
+         obj = iterator.Next()) {
+      obj.Iterate(&visitor);
+    }
+  });
 }
 
 void MarkCompactCollector::VisitObject(HeapObject obj) {
@@ -2141,6 +2222,11 @@ void MarkCompactCollector::MarkLiveObjects() {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_ROOTS);
     CustomRootBodyMarkingVisitor custom_root_body_visitor(this);
     MarkRoots(&root_visitor, &custom_root_body_visitor);
+  }
+
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_MARK_CLIENT_HEAPS);
+    MarkObjectsReferencedInClientHeaps();
   }
 
   {
@@ -3071,12 +3157,10 @@ class PointersUpdatingVisitor : public ObjectVisitorWithCageBases,
 
   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
     // This visitor nevers visits code objects.
-    UNREACHABLE();
   }
 
   void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
     // This visitor nevers visits code objects.
-    UNREACHABLE();
   }
 
  private:
@@ -4263,6 +4347,12 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
 
   {
     TRACE_GC(heap()->tracer(),
+             GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS);
+    UpdatePointersInClientHeaps();
+  }
+
+  {
+    TRACE_GC(heap()->tracer(),
              GCTracer::Scope::MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN);
     std::vector<std::unique_ptr<UpdatingItem>> updating_items;
 
@@ -4304,6 +4394,23 @@ void MarkCompactCollector::UpdatePointersAfterEvacuation() {
     EvacuationWeakObjectRetainer evacuation_object_retainer;
     heap()->ProcessWeakListRoots(&evacuation_object_retainer);
   }
+}
+
+void MarkCompactCollector::UpdatePointersInClientHeaps() {
+  if (!isolate()->is_shared()) return;
+
+  PointersUpdatingVisitor visitor(heap());
+
+  isolate()->global_safepoint()->IterateClientIsolates([&visitor](
+                                                           Isolate* client) {
+    Heap* heap = client->heap();
+    HeapObjectIterator iterator(heap, HeapObjectIterator::kNoFiltering, false);
+    USE(visitor);
+    for (HeapObject obj = iterator.Next(); !obj.is_null();
+         obj = iterator.Next()) {
+      obj.IterateBodyFast(&visitor);
+    }
+  });
 }
 
 void MarkCompactCollector::ReportAbortedEvacuationCandidateDueToOOM(
