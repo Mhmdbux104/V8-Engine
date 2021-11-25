@@ -224,28 +224,18 @@ class Internals {
   static const int kExternalOneByteRepresentationTag = 0x0a;
 
   static const uint32_t kNumIsolateDataSlots = 4;
+  static const int kFastSlotsSize = 25 * kApiSystemPointerSize;
   static const int kStackGuardSize = 7 * kApiSystemPointerSize;
-  static const int kBuiltinTier0EntryTableSize = 13 * kApiSystemPointerSize;
-  static const int kBuiltinTier0TableSize = 13 * kApiSystemPointerSize;
 
   // IsolateData layout guarantees.
-  static const int kIsolateCageBaseOffset = 0;
-  static const int kIsolateStackGuardOffset =
-      kIsolateCageBaseOffset + kApiSystemPointerSize;
-  static const int kBuiltinTier0EntryTableOffset =
+  static const int kFastSlotsOffset = 0;
+  static const int kIsolateStackGuardOffset = kFastSlotsOffset + kFastSlotsSize;
+  static const int kIsolateCageBaseOffset =
       kIsolateStackGuardOffset + kStackGuardSize;
-  static const int kBuiltinTier0TableOffset =
-      kBuiltinTier0EntryTableOffset + kBuiltinTier0EntryTableSize;
   static const int kIsolateEmbedderDataOffset =
-      kBuiltinTier0TableOffset + kBuiltinTier0TableSize;
-  static const int kIsolateFastCCallCallerFpOffset =
-      kIsolateEmbedderDataOffset + kNumIsolateDataSlots * kApiSystemPointerSize;
-  static const int kIsolateFastCCallCallerPcOffset =
-      kIsolateFastCCallCallerFpOffset + kApiSystemPointerSize;
-  static const int kIsolateFastApiCallTargetOffset =
-      kIsolateFastCCallCallerPcOffset + kApiSystemPointerSize;
+      kIsolateCageBaseOffset + kApiSystemPointerSize;
   static const int kIsolateLongTaskStatsCounterOffset =
-      kIsolateFastApiCallTargetOffset + kApiSystemPointerSize;
+      kIsolateEmbedderDataOffset + kNumIsolateDataSlots * kApiSystemPointerSize;
   static const int kIsolateRootsOffset =
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
 
