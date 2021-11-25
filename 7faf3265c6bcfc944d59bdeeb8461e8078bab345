@@ -34,6 +34,29 @@
       "parentUuid": "b20d537f_9786250c",
       "revId": "7faf3265c6bcfc944d59bdeeb8461e8078bab345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea28fd6_69e62e25",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T09:21:31Z",
+      "side": 1,
+      "message": "Do you care about the fact that guard pages are committed? Having a one-off here that we cannot run on our bots means that it may silently break.\n\nIf you just care about passing the test suite (and can live with 8K wasted memory + unprotected area) then adjusting the test (PlatformUsesGuardPages) is likely more robust.",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "7faf3265c6bcfc944d59bdeeb8461e8078bab345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
