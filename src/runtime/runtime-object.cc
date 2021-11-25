@@ -579,7 +579,7 @@ MaybeHandle<Object> Runtime::DefineObjectOwnProperty(
   }
 
   MAYBE_RETURN_NULL(
-      Object::SetProperty(&it, value, store_origin, should_throw));
+      Object::AddDataProperty(&it, value, NONE, should_throw, store_origin));
 
   return value;
 }
