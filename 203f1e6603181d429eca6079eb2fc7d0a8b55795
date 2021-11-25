@@ -86,6 +86,24 @@
       "parentUuid": "df52dfbb_52326d4b",
       "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2def89cc_83752ee3",
+        "filename": "src/debug/wasm/gdb-server/gdb-server.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-25T13:10:41Z",
+      "side": 1,
+      "message": "I like the proposal to replace the bools (perhaps in a form of enum-flags rather than a vector). However, if we do that, let us do it separately from this CL.",
+      "parentUuid": "50ef7570_49ed72e8",
+      "revId": "203f1e6603181d429eca6079eb2fc7d0a8b55795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
