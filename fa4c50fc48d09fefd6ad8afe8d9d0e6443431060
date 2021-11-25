@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213812f4_11b38920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1223559
+      },
+      "writtenOn": "2021-11-25T12:22:32Z",
+      "side": 1,
+      "message": "For more context: https://github.com/denoland/rusty_v8/issues/839 and https://github.com/denoland/deno/pull/12889 - dealing with numbers outside the int32/uint32 range is fairly clunky and error prone at the moment.\n\n(I have a recollection of wanting to add an IsInteger() method 10 years ago. Better late than never, eh?)",
+      "revId": "fa4c50fc48d09fefd6ad8afe8d9d0e6443431060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
