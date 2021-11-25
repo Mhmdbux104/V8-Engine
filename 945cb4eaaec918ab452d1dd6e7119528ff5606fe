@@ -16,6 +16,46 @@
       "message": "ptal.\nSee https://chromium-review.googlesource.com/c/v8/v8/+/3301477/1..2 for fixes.",
       "revId": "945cb4eaaec918ab452d1dd6e7119528ff5606fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37104e49_6ff518b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T16:07:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "945cb4eaaec918ab452d1dd6e7119528ff5606fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6058f57c_e07bbd55",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T16:07:18Z",
+      "side": 1,
+      "message": "Please add a comment describing when this happens. (I assume you enter the atomic pause, wanted to cancel compaction, but had the markers still running for parallel marking.)",
+      "range": {
+        "startLine": 628,
+        "startChar": 6,
+        "endLine": 628,
+        "endChar": 32
+      },
+      "revId": "945cb4eaaec918ab452d1dd6e7119528ff5606fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
