@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce151172_e3b74bbb",
+        "filename": "src/compiler/access-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-25T09:30:23Z",
+      "side": 1,
+      "message": "Removed entirely in the current version.\nI added an overload of StoreField that takes an additional parameter for initializing_or_transitioning, overriding the default.",
+      "parentUuid": "551d1190_b532feb4",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 8
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b169f11_b91031e0",
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "I also think there is a danger in overlooking or later adding new initializing or transitioning code without adding the scope. Can we make InitializingOrTransitioning the default inside and after effect control linearizer? (Until effect control linearizer, the {Begin,End}Region blocks give us all the information we need.) That way, if we overlook something, it\u0027s just a performance issue instead of a potential security issue.\nIn this case, we should rename the property to MaybeInitializingOrTransitioning, to prevent us from assuming that the property is precise.",
       "parentUuid": "fd2feb53_c908f85f",
+      "range": {
+        "startLine": 3733,
+        "startChar": 22,
+        "endLine": 3733,
+        "endChar": 45
+      },
+      "revId": "655b897f485e60ee2f0d239fc51593ab2f30fd93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc622a7_935976cf",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3733,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-25T09:30:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd52e62c_e3d59a08",
       "range": {
         "startLine": 3733,
         "startChar": 22,
