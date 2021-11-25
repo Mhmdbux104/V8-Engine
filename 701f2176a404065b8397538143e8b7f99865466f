@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cab666e_249c1942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T14:33:33Z",
+      "side": 1,
+      "message": "ptal, wdyt?\n\nthis should fix the Android crasher without solving the underlying problem :/ ",
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f28c88c_c98f1e74",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T14:33:33Z",
+      "side": 1,
+      "message": "This is the inconsistency that we should find.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e0d92d_3f76092b",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T14:33:33Z",
+      "side": 1,
+      "message": "This should not even be needed.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 12
+      },
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
