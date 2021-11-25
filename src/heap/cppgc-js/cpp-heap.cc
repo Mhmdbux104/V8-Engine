@@ -466,8 +466,9 @@ bool CppHeap::AdvanceTracing(double deadline_in_ms) {
   DCHECK_NOT_NULL(marker_);
   // TODO(chromium:1056170): Replace when unified heap transitions to
   // bytes-based deadline.
-  marking_done_ =
-      marker_->AdvanceMarkingWithLimits(deadline, marked_bytes_limit);
+  marking_done_ = marker_->AdvanceMarkingWithLimits(
+      EmbedderStackState::kMayContainHeapPointers, deadline,
+      marked_bytes_limit);
   DCHECK_IMPLIES(in_atomic_pause_, marking_done_);
   is_in_v8_marking_step_ = false;
   return marking_done_;
