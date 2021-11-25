@@ -81,6 +81,30 @@
       },
       "revId": "7faf3265c6bcfc944d59bdeeb8461e8078bab345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2060496e_9a855321",
+        "filename": "src/heap/cppgc/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T19:49:40Z",
+      "side": 1,
+      "message": "That was more a question, as either way would have been fine :)",
+      "parentUuid": "8953cb5a_3d8a1c82",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "7faf3265c6bcfc944d59bdeeb8461e8078bab345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
