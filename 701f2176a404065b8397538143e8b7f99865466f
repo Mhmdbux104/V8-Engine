@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bbbee4_a3b8ce6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T15:10:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f28c88c_c98f1e74",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-11-25T14:33:33Z",
       "side": 1,
       "message": "This is the inconsistency that we should find.",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 18
+      },
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd49dc23_fdf88016",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T15:10:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f28c88c_c98f1e74",
       "range": {
         "startLine": 130,
         "startChar": 6,
@@ -58,6 +99,53 @@
         "startLine": 134,
         "startChar": 4,
         "endLine": 134,
+        "endChar": 12
+      },
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "926be98e_3f1ad03f",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T15:10:33Z",
+      "side": 1,
+      "message": "This also covers sentinel values which should not have a node.\nWithout it, clearing a sentinel would do nothing.",
+      "parentUuid": "06e0d92d_3f76092b",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 12
+      },
+      "revId": "701f2176a404065b8397538143e8b7f99865466f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0236021_5f717eb5",
+        "filename": "include/cppgc/persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T15:10:33Z",
+      "side": 1,
+      "message": "Alternatively you could add `CPPGC_DCHECK(!GetNode());` above this line which will cover more places and might be closer to the actual culprit.",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
         "endChar": 12
       },
       "revId": "701f2176a404065b8397538143e8b7f99865466f",
