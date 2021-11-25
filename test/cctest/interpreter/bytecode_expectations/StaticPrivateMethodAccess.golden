@@ -24,7 +24,11 @@ bytecodes: [
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(1),
                 B(JumpIfTrue), U8(16),
+<<<<<<< HEAD
                 B(Wide), B(LdaSmi), I16(279),
+=======
+                B(Wide), B(LdaSmi), I16(283),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star2),
                 B(LdaConstant), U8(0),
                 B(Star3),
@@ -55,11 +59,17 @@ frame size: 5
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
+<<<<<<< HEAD
   /*   56 S> */ B(LdaCurrentContextSlot), U8(3),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
                 B(Wide), B(LdaSmi), I16(279),
+=======
+  /*   56 S> */ B(Wide), B(LdaSmi), I16(285),
+                B(Star0),
+                B(LdaConstant), U8(0),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star1),
                 B(LdaConstant), U8(0),
                 B(Star2),
@@ -93,11 +103,17 @@ frame size: 5
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
+<<<<<<< HEAD
   /*   56 S> */ B(LdaCurrentContextSlot), U8(3),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
                 B(Wide), B(LdaSmi), I16(279),
+=======
+  /*   56 S> */ B(Wide), B(LdaSmi), I16(285),
+                B(Star0),
+                B(LdaConstant), U8(0),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star1),
                 B(LdaConstant), U8(0),
                 B(Star2),
@@ -143,7 +159,11 @@ bytecodes: [
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
+<<<<<<< HEAD
                 B(Wide), B(LdaSmi), I16(279),
+=======
+                B(Wide), B(LdaSmi), I16(283),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star2),
                 B(LdaConstant), U8(0),
                 B(Star3),
@@ -165,7 +185,11 @@ bytecodes: [
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
+<<<<<<< HEAD
                 B(Wide), B(LdaSmi), I16(279),
+=======
+                B(Wide), B(LdaSmi), I16(284),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star3),
                 B(LdaConstant), U8(0),
                 B(Star4),
@@ -180,7 +204,11 @@ bytecodes: [
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
+<<<<<<< HEAD
                 B(Wide), B(LdaSmi), I16(279),
+=======
+                B(Wide), B(LdaSmi), I16(283),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star2),
                 B(LdaConstant), U8(0),
                 B(Star3),
@@ -210,11 +238,17 @@ frame size: 5
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
+<<<<<<< HEAD
   /*   60 S> */ B(LdaCurrentContextSlot), U8(3),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
                 B(Wide), B(LdaSmi), I16(279),
+=======
+  /*   60 S> */ B(Wide), B(LdaSmi), I16(287),
+                B(Star0),
+                B(LdaConstant), U8(0),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star1),
                 B(LdaConstant), U8(0),
                 B(Star2),
@@ -247,11 +281,17 @@ frame size: 5
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
+<<<<<<< HEAD
   /*   53 S> */ B(LdaCurrentContextSlot), U8(3),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
                 B(Wide), B(LdaSmi), I16(279),
+=======
+  /*   53 S> */ B(Wide), B(LdaSmi), I16(286),
+                B(Star0),
+                B(LdaConstant), U8(0),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star1),
                 B(LdaConstant), U8(0),
                 B(Star2),
@@ -284,11 +324,17 @@ frame size: 5
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
+<<<<<<< HEAD
   /*   60 S> */ B(LdaCurrentContextSlot), U8(3),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
                 B(Wide), B(LdaSmi), I16(279),
+=======
+  /*   60 S> */ B(Wide), B(LdaSmi), I16(287),
+                B(Star0),
+                B(LdaConstant), U8(0),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star1),
                 B(LdaConstant), U8(0),
                 B(Star2),
@@ -321,9 +367,13 @@ frame size: 3
 parameter count: 1
 bytecode array length: 19
 bytecodes: [
+<<<<<<< HEAD
   /*   46 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
   /*   51 E> */ B(LdaKeyedProperty), R(this), U8(0),
                 B(Wide), B(LdaSmi), I16(286),
+=======
+  /*   46 S> */ B(Wide), B(LdaSmi), I16(286),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(Star1),
                 B(LdaConstant), U8(0),
                 B(Star2),

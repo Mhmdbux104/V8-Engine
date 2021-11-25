@@ -51,6 +51,7 @@ parameter count: 1
 bytecode array length: 28
 bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(3),
+<<<<<<< HEAD
                 B(Star0),
                 B(Ldar), R(context),
   /*   44 E> */ B(StaKeyedPropertyAsDefine), R(this), R(0), U8(0),
@@ -58,6 +59,14 @@ bytecodes: [
   /*   54 E> */ B(LdaKeyedProperty), R(this), U8(2),
                 B(Wide), B(LdaSmi), I16(285),
                 B(Star2),
+=======
+                B(Star1),
+                B(Mov), R(this), R(0),
+                B(Mov), R(context), R(2),
+  /*   44 E> */ B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(0), U8(3),
+  /*   49 S> */ B(Wide), B(LdaSmi), I16(285),
+                B(Star3),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(LdaConstant), U8(0),
                 B(Star3),
                 B(CallRuntime), U16(Runtime::kNewTypeError), R(2), U8(2),
@@ -84,6 +93,7 @@ parameter count: 1
 bytecode array length: 28
 bytecodes: [
                 B(LdaImmutableCurrentContextSlot), U8(3),
+<<<<<<< HEAD
                 B(Star0),
                 B(Ldar), R(context),
   /*   44 E> */ B(StaKeyedPropertyAsDefine), R(this), R(0), U8(0),
@@ -91,6 +101,14 @@ bytecodes: [
   /*   54 E> */ B(LdaKeyedProperty), R(this), U8(2),
                 B(Wide), B(LdaSmi), I16(285),
                 B(Star2),
+=======
+                B(Star1),
+                B(Mov), R(this), R(0),
+                B(Mov), R(context), R(2),
+  /*   44 E> */ B(CallRuntime), U16(Runtime::kAddPrivateBrand), R(0), U8(3),
+  /*   49 S> */ B(Wide), B(LdaSmi), I16(285),
+                B(Star3),
+>>>>>>> b6fc90451a ([Temporal] Prototype)
                 B(LdaConstant), U8(0),
                 B(Star3),
                 B(CallRuntime), U16(Runtime::kNewTypeError), R(2), U8(2),
