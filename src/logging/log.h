@@ -196,6 +196,9 @@ class Logger : public CodeEventListener {
     WriteApiEntryCall(name);
   }
 
+  // ==== Events logged by --log-shared-string-events. ====
+  void SharedStringEvent(const char* event_name, int64_t time_delta_us);
+
   // ==== Events logged by --log-code. ====
   V8_EXPORT_PRIVATE void AddCodeEventListener(CodeEventListener* listener);
   V8_EXPORT_PRIVATE void RemoveCodeEventListener(CodeEventListener* listener);

@@ -12,6 +12,7 @@
 #include "src/base/strings.h"
 #include "src/common/globals.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/map.h"
 #include "src/objects/name.h"
 #include "src/objects/smi.h"
 #include "src/strings/unicode-decoder.h"
@@ -23,6 +24,8 @@ namespace v8 {
 namespace internal {
 
 class SharedStringAccessGuardIfNeeded;
+class StringMapWitness;
+class ArmedStringMapWitness;
 
 enum InstanceType : uint16_t;
 
@@ -60,9 +63,11 @@ class StringShape {
   V8_INLINE bool IsSequentialTwoByte() const;
   V8_INLINE bool IsInternalized() const;
   V8_INLINE bool IsShared() const;
+  V8_INLINE bool CanMigrateInParallel() const;
   V8_INLINE StringRepresentationTag representation_tag() const;
   V8_INLINE uint32_t encoding_tag() const;
-  V8_INLINE uint32_t full_representation_tag() const;
+  V8_INLINE uint32_t representation_and_encoding_tag() const;
+  V8_INLINE uint32_t representation_encoding_and_shared_tag() const;
 #ifdef DEBUG
   inline uint32_t type() const { return type_; }
   inline void invalidate() { valid_ = false; }
@@ -178,7 +183,7 @@ class String : public TorqueGeneratedString<String, Name> {
   };
 
   template <typename IsolateT>
-  void MakeThin(IsolateT* isolate, String canonical);
+  void MakeThin(IsolateT* isolate, StringMapWitness& witness, String canonical);
 
   template <typename Char>
   V8_INLINE base::Vector<const Char> GetCharVector(
@@ -222,10 +227,16 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Get and set individual two byte chars in the string.
   inline void Set(int index, uint16_t value);
-  // Get individual two byte char in the string.  Repeated calls
-  // to this method are not efficient unless the string is flat.
+  // Get individual two byte char in the string.  Repeated calls to this method
+  // are not efficient unless the string is flat and not shared.
+  //
   // If it is called from a background thread, the LocalIsolate version should
   // be used.
+  //
+  // A witness is emplaced in witness_out if the contents come from a string
+  // whose shape is CanMigrateInParallel().
+  //
+  // Calls on IsShared() strings use relaxed ordering.
   V8_INLINE uint16_t Get(int index) const;
   V8_INLINE uint16_t Get(int index, Isolate* isolate) const;
   V8_INLINE uint16_t Get(int index, LocalIsolate* local_isolate) const;
@@ -562,6 +573,13 @@ class String : public TorqueGeneratedString<String, Name> {
       Visitor* visitor, String string, int offset,
       const SharedStringAccessGuardIfNeeded& access_guard);
 
+  // Only used for restarted operations when the input string migrated map in
+  // parallel.
+  template <class Visitor>
+  static inline ConsString VisitFlatRestarted(
+      Visitor* visitor, String string, int offset, int length,
+      const SharedStringAccessGuardIfNeeded& access_guard);
+
   template <typename IsolateT>
   static Handle<FixedArray> CalculateLineEnds(IsolateT* isolate,
                                               Handle<String> string,
@@ -700,6 +718,9 @@ class SeqOneByteString
   inline uint8_t Get(int index) const;
   inline uint8_t Get(int index, PtrComprCageBase cage_base,
                      const SharedStringAccessGuardIfNeeded& access_guard) const;
+  inline uint8_t Get(int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+                     const SharedStringAccessGuardIfNeeded& access_guard,
+                     const ArmedStringMapWitness& witness) const;
   inline void SeqOneByteStringSet(int index, uint16_t value);
   inline void SeqOneByteStringSetChars(int index, const uint8_t* string,
                                        int length);
@@ -712,10 +733,16 @@ class SeqOneByteString
   // read-only strings).
   inline uint8_t* GetChars(const DisallowGarbageCollection& no_gc) const;
 
-  // Get a pointer to the characters of the string.
+  // Get a pointer to the characters of the string. May only be called when the
+  // string's shape is !CanMigrateInParallel().
   inline uint8_t* GetChars(
       const DisallowGarbageCollection& no_gc,
       const SharedStringAccessGuardIfNeeded& access_guard) const;
+
+  // Get a pointer to the characters of the string.
+  inline uint8_t* GetChars(const DisallowGarbageCollection& no_gc,
+                           const SharedStringAccessGuardIfNeeded& access_guard,
+                           const ArmedStringMapWitness& witness) const;
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -748,6 +775,9 @@ class SeqTwoByteString
   inline uint16_t Get(
       int index, PtrComprCageBase cage_base,
       const SharedStringAccessGuardIfNeeded& access_guard) const;
+  inline uint16_t Get(int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+                      const SharedStringAccessGuardIfNeeded& access_guard,
+                      const ArmedStringMapWitness& witness) const;
   inline void SeqTwoByteStringSet(int index, uint16_t value);
 
   // Get the address of the characters in this string.
@@ -762,6 +792,11 @@ class SeqTwoByteString
   inline base::uc16* GetChars(
       const DisallowGarbageCollection& no_gc,
       const SharedStringAccessGuardIfNeeded& access_guard) const;
+
+  inline base::uc16* GetChars(
+      const DisallowGarbageCollection& no_gc,
+      const SharedStringAccessGuardIfNeeded& access_guard,
+      const ArmedStringMapWitness& witness) const;
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -1090,6 +1125,79 @@ template <>
 struct CharTraits<uint16_t> {
   using String = SeqTwoByteString;
   using ExternalString = ExternalTwoByteString;
+};
+
+class V8_NODISCARD StringMapWitness {
+ public:
+  explicit inline StringMapWitness(String str);
+  explicit inline StringMapWitness(const StringMapWitness& other) V8_NOEXCEPT;
+  inline StringMapWitness(String str, PtrComprCageBase cage_base);
+
+  String string() const { return string_; }
+
+  Map map() const {
+    DCHECK(valid());
+    return map_;
+  }
+
+  StringShape shape() const {
+    DCHECK(valid());
+    return shape_;
+  }
+
+  bool valid() const { return valid_; }
+
+  inline Map ReloadAndCheck(AcquireLoadTag tag);
+
+  V8_WARN_UNUSED_RESULT inline bool ShouldRestartStringAccess(
+      AcquireLoadTag tag);
+
+  template <typename IsolateT>
+  inline Map ComputeSentinelMap(IsolateT* isolate);
+
+ protected:
+  Map unchecked_map() const { return map_; }
+  StringShape unchecked_shape() const { return shape_; }
+
+ private:
+  friend class ThinStringMapMigrator;
+
+  void invalidate() { valid_ = false; }
+
+  DisallowGarbageCollection no_gc_;
+  // TODO(syg): Can this be DEBUG-only?
+  String string_;
+  Map map_;
+  StringShape shape_;
+  // TODO(syg): Can this be DEBUG-only?
+  bool valid_;
+};
+
+// Like a StringMapWitness, but "armed" to assert that the map did not
+// transition. Can be manually disarmed to check for restarts.
+class V8_NODISCARD ArmedStringMapWitness : public StringMapWitness {
+ public:
+  explicit inline ArmedStringMapWitness(String str);
+  explicit inline ArmedStringMapWitness(const StringMapWitness& witness);
+  inline ArmedStringMapWitness(String str, PtrComprCageBase cage_base);
+  inline ~ArmedStringMapWitness();
+
+  inline bool ShouldRestartStringAccess(AcquireLoadTag tag);
+
+  void Disarm() {
+#ifdef DEBUG
+    disarmed_ = true;
+#endif
+  }
+
+ private:
+  inline void SetSentinelIfNeeded();
+
+  Map sentinel_map_;
+
+#ifdef DEBUG
+  bool disarmed_ = false;
+#endif
 };
 
 }  // namespace internal

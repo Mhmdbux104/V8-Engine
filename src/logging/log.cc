@@ -1861,6 +1861,13 @@ void Logger::MapEvent(const char* type, Handle<Map> from, Handle<Map> to,
   msg.WriteToLogFile();
 }
 
+void Logger::SharedStringEvent(const char* event_name, int64_t time_delta_us) {
+  if (!FLAG_log_shared_string_events) return;
+  MSG_BUILDER();
+  msg << "shared-str-" << event_name << kNext << time_delta_us;
+  msg.WriteToLogFile();
+}
+
 void Logger::MapCreate(Map map) {
   if (!FLAG_log_maps) return;
   DisallowGarbageCollection no_gc;

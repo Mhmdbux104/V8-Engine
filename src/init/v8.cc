@@ -98,7 +98,8 @@ void V8::InitializeOncePerProcessImpl() {
                            &FLAG_log_internal_timer_events,
                            &FLAG_log_deopt,
                            &FLAG_log_ic,
-                           &FLAG_log_maps};
+                           &FLAG_log_maps,
+                           &FLAG_log_shared_string_events};
   if (FLAG_log_all) {
     // Enable all logging flags
     for (auto* flag : log_all_flags) {

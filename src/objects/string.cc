@@ -14,6 +14,7 @@
 #include "src/heap/local-heap-inl.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
+#include "src/logging/local-logger.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/map.h"
@@ -179,34 +180,144 @@ void MigrateExternalString(Isolate* isolate, String string,
 
 }  // namespace
 
-template <typename IsolateT>
-void String::MakeThin(IsolateT* isolate, String internalized) {
-  DisallowGarbageCollection no_gc;
-  DCHECK_NE(*this, internalized);
-  DCHECK(internalized.IsInternalizedString());
-  // TODO(v8:12007): Make this method threadsafe.
-  DCHECK(!IsShared());
-  DCHECK_IMPLIES(
-      InSharedWritableHeap(),
-      ThreadId::Current() == GetIsolateFromWritableObject(*this)->thread_id());
-
-  if (this->IsExternalString()) {
-    MigrateExternalString(isolate->AsIsolate(), *this, internalized);
+class V8_NODISCARD SharedStringEventLogger {
+ public:
+  SharedStringEventLogger() {
+    if (V8_UNLIKELY(FLAG_log_shared_string_events)) timer_.Start();
   }
 
-  bool has_pointers = StringShape(*this).IsIndirect();
+  template <typename IsolateT>
+  void LogEvent(IsolateT* isolate, const char* event_name) {
+    if (V8_UNLIKELY(FLAG_log_shared_string_events)) {
+      int64_t us = timer_.Elapsed().InMicroseconds();
+      LOG(isolate, SharedStringEvent(event_name, us));
+    }
+  }
 
-  int old_size = this->Size();
-  bool one_byte = internalized.IsOneByteRepresentation();
-  Handle<Map> map = one_byte ? isolate->factory()->thin_one_byte_string_map()
-                             : isolate->factory()->thin_string_map();
-  // Update actual first and then do release store on the map word. This ensures
-  // that the concurrent marker will read the pointer when visiting a
-  // ThinString.
-  ThinString thin = ThinString::unchecked_cast(*this);
-  thin.set_actual(internalized);
-  DCHECK_GE(old_size, ThinString::kSize);
-  this->set_map(*map, kReleaseStore);
+ private:
+  base::ElapsedTimer timer_;
+};
+
+class V8_NODISCARD ThinStringMapMigrator {
+ public:
+  template <typename IsolateT>
+  ThinStringMapMigrator(IsolateT* isolate, StringMapWitness& witness,
+                        bool migrating_to_one_byte)
+      : witness_(witness),
+        target_map_(ComputeTargetMap(isolate, migrating_to_one_byte)),
+        // Use uninitialized_map() to mean "not migrated".
+        reloaded_map_(*isolate->factory()->uninitialized_map()) {
+    DCHECK(witness.valid());
+    if (witness.shape().IsShared()) {
+      SharedStringEventLogger logger;
+
+      Map sentinel_map = witness_.ComputeSentinelMap(isolate);
+
+      // Try to acquire the migration lock. Note that it's possible that we've
+      // already witnessed a sentinel map, which has the same InstanceType as
+      // the type of string we are migrating from.
+      if (witness.map_ != sentinel_map &&
+          witness.string_.release_compare_and_swap_map_word(
+              MapWord::FromMap(witness.map_), MapWord::FromMap(sentinel_map))) {
+        printf("[%d] >>SHU lock won %p witness map=%p sentinel map=%p\n",
+               ThreadId::Current().ToInteger(),
+               reinterpret_cast<void*>(witness.string_.address()),
+               reinterpret_cast<void*>(witness.map().address()),
+               reinterpret_cast<void*>(sentinel_map.address()));
+        logger.LogEvent(isolate, "makethin-spinlock-win");
+        return;
+      }
+
+      // If the lock couldn't be acquired, another thread must be migrating this
+      // string to a thin string.
+      do {
+        reloaded_map_ = witness.string_.map(kAcquireLoad);
+      } while (reloaded_map_ == sentinel_map);
+
+      // Another thread must have migrated once the map is no longer the
+      // sentinel map.
+      witness.invalidate();
+      logger.LogEvent(isolate, "makethin-spinlock-lose");
+      DCHECK(IsMigrated());
+    }
+  }
+
+  ~ThinStringMapMigrator() { DCHECK(IsMigrated()); }
+
+  template <typename IsolateT>
+  void Migrate(IsolateT* isolate) {
+    DCHECK(!IsMigrated());
+    if (DEBUG_BOOL && witness_.shape().IsShared()) {
+      // In debug mode, check that all string migrations are using this class,
+      // which implies that to be in the migration critical section, the
+      // witnessed string's current map must be the sentinel map.
+      DCHECK_NE(witness_.map_, target_map_);
+      Map sentinel_map = witness_.ComputeSentinelMap(isolate);
+      DCHECK(witness_.string_.release_compare_and_swap_map_word(
+          MapWord::FromMap(sentinel_map), MapWord::FromMap(target_map_)));
+      reloaded_map_ = witness_.ReloadAndCheck(kAcquireLoad);
+    } else {
+      witness_.string_.set_map(target_map_, kReleaseStore);
+      reloaded_map_ = target_map_;
+      witness_.invalidate();
+    }
+  }
+
+  bool IsMigrated() const {
+    const bool result = reloaded_map_ == target_map_;
+    DCHECK_IMPLIES(
+        result,
+        !witness_.valid() && witness_.string_.map(kAcquireLoad) == target_map_);
+    return result;
+  }
+
+ private:
+  template <typename IsolateT>
+  Map ComputeTargetMap(IsolateT* isolate, bool one_byte) {
+    if (witness_.shape().IsShared()) {
+      return one_byte ? *isolate->factory()->shared_thin_one_byte_string_map()
+                      : *isolate->factory()->shared_thin_string_map();
+    }
+    return one_byte ? *isolate->factory()->thin_one_byte_string_map()
+                    : *isolate->factory()->thin_string_map();
+  }
+
+  StringMapWitness& witness_;
+  Map target_map_;
+  Map reloaded_map_;
+};
+
+template <typename IsolateT>
+void String::MakeThin(IsolateT* isolate, StringMapWitness& witness,
+                      String internalized) {
+  DCHECK_EQ(*this, witness.string());
+  DCHECK_NE(*this, internalized);
+  DCHECK(internalized.IsInternalizedString());
+
+  bool has_pointers = witness.shape().IsIndirect();
+
+  ThinString thin;
+  int old_size;
+  {
+    ThinStringMapMigrator map_migrator(isolate, witness,
+                                       internalized.IsOneByteRepresentation());
+    if (map_migrator.IsMigrated()) return;
+
+    if (witness.shape().IsExternal()) {
+      MigrateExternalString(isolate->AsIsolate(), *this, internalized);
+    }
+
+    old_size = this->SizeFromMap(witness.map());
+
+    // Update actual first and then do release store on the map word. This
+    // ensures that the concurrent marker will read the pointer when visiting a
+    // ThinString.
+    thin = ThinString::unchecked_cast(*this);
+    thin.set_actual(internalized);
+    DCHECK_GE(old_size, ThinString::kSize);
+    map_migrator.Migrate(isolate);
+  }
+
   Address thin_end = thin.address() + ThinString::kSize;
   int size_delta = old_size - ThinString::kSize;
   if (size_delta != 0) {
@@ -222,8 +333,10 @@ void String::MakeThin(IsolateT* isolate, String internalized) {
   }
 }
 
-template void String::MakeThin(Isolate* isolate, String internalized);
-template void String::MakeThin(LocalIsolate* isolate, String internalized);
+template void String::MakeThin(Isolate* isolate, StringMapWitness& witness,
+                               String internalized);
+template void String::MakeThin(LocalIsolate* isolate, StringMapWitness& witness,
+                               String internalized);
 
 bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // Disallow garbage collection to avoid possible GC vs string access deadlock.
@@ -711,7 +824,7 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
     DCHECK_LT(0, length);
     DCHECK_LE(0, start);
     DCHECK_LE(length, source.length());
-    switch (StringShape(source, cage_base).full_representation_tag()) {
+    switch (StringShape(source, cage_base).representation_and_encoding_tag()) {
       case kOneByteStringTag | kExternalStringTag:
         CopyChars(
             sink,
@@ -879,14 +992,21 @@ bool String::SlowEquals(
 
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
 
+  ArmedStringMapWitness this_witness(*this);
+  ArmedStringMapWitness other_witness(other);
+
   // Fast check: if at least one ThinString is involved, dereference it/them
   // and restart.
-  if (this->IsThinString(cage_base) || other.IsThinString(cage_base)) {
-    if (other.IsThinString(cage_base))
+  if (this_witness.shape().IsThin() || other_witness.shape().IsThin()) {
+    if (other_witness.shape().IsThin())
       other = ThinString::cast(other).actual(cage_base);
-    if (this->IsThinString(cage_base)) {
+    if (this_witness.shape().IsThin()) {
+      DCHECK(!this_witness.ShouldRestartStringAccess(kAcquireLoad));
+      DCHECK(!other_witness.ShouldRestartStringAccess(kAcquireLoad));
       return ThinString::cast(*this).actual(cage_base).Equals(other);
     } else {
+      DCHECK(!this_witness.ShouldRestartStringAccess(kAcquireLoad));
+      DCHECK(!other_witness.ShouldRestartStringAccess(kAcquireLoad));
       return this->Equals(other);
     }
   }
@@ -908,23 +1028,54 @@ bool String::SlowEquals(
       }
     }
 #endif
-    if (hash() != other.hash()) return false;
+    // Concurrent shared string migrations do not affect hash codes, so we do
+    // not need to check if we need to restart if the hash codes don't match.
+    if (hash() != other.hash()) {
+      DCHECK(!this_witness.ShouldRestartStringAccess(kAcquireLoad));
+      DCHECK(!other_witness.ShouldRestartStringAccess(kAcquireLoad));
+      return false;
+    }
   }
 
   // We know the strings are both non-empty. Compare the first chars
   // before we try to flatten the strings.
   if (this->Get(0, cage_base, access_guard) !=
-      other.Get(0, cage_base, access_guard))
+      other.Get(0, cage_base, access_guard)) {
+    // The dispatched String::Get is threadsafe and knows how to restart on a
+    // per-direct string basis, so we don't need to check for restart.
+    this_witness.Disarm();
+    other_witness.Disarm();
     return false;
-
-  if (IsSeqOneByteString() && other.IsSeqOneByteString()) {
-    const uint8_t* str1 =
-        SeqOneByteString::cast(*this).GetChars(no_gc, access_guard);
-    const uint8_t* str2 =
-        SeqOneByteString::cast(other).GetChars(no_gc, access_guard);
-    return CompareCharsEqual(str1, str2, len);
   }
 
+  if (this_witness.shape().IsSequentialOneByte() &&
+      other_witness.shape().IsSequentialOneByte()) {
+    if (!this_witness.shape().CanMigrateInParallel() &&
+        !other_witness.shape().CanMigrateInParallel()) {
+      const uint8_t* str1 =
+          SeqOneByteString::cast(*this).GetChars(no_gc, access_guard);
+      const uint8_t* str2 =
+          SeqOneByteString::cast(other).GetChars(no_gc, access_guard);
+      return CompareCharsEqual(str1, str2, len);
+    }
+
+    const uint8_t* str1 = SeqOneByteString::unchecked_cast(*this).GetChars(
+        no_gc, access_guard, this_witness);
+    const uint8_t* str2 = SeqOneByteString::unchecked_cast(other).GetChars(
+        no_gc, access_guard, other_witness);
+    bool result = CompareCharsEqualRelaxed(str1, str2, len);
+    if (this_witness.ShouldRestartStringAccess(kAcquireLoad) ||
+        other_witness.ShouldRestartStringAccess(kAcquireLoad)) {
+      printf("[%d] >>SHU restart2\n", ThreadId::Current().ToInteger());
+      return SlowEquals(other, access_guard);
+    }
+    return result;
+  }
+
+  // StringComparator is threadsafe and knows how to restart on a per-direct
+  // string basis, so we don't need to check for restart.
+  this_witness.Disarm();
+  other_witness.Disarm();
   StringComparator comparator;
   return comparator.Equals(*this, other, access_guard);
 }
@@ -1815,7 +1966,7 @@ const byte* String::AddressOfCharacterAt(
   }
   CHECK_LE(0, start_index);
   CHECK_LE(start_index, subject.length());
-  switch (shape.full_representation_tag()) {
+  switch (shape.representation_and_encoding_tag()) {
     case kOneByteStringTag | kSeqStringTag:
       return reinterpret_cast<const byte*>(
           SeqOneByteString::cast(subject).GetChars(no_gc) + start_index);

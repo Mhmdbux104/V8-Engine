@@ -29,6 +29,8 @@ class LocalLogger {
   void MapCreate(Map map);
   void MapDetails(Map map);
 
+  void SharedStringEvent(const char* event_name, int64_t time_delta_us);
+
  private:
   Logger* logger_;
   bool is_logging_;

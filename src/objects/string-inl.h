@@ -179,6 +179,19 @@ bool StringShape::IsShared() const {
          (FLAG_shared_string_table && IsInternalized());
 }
 
+bool StringShape::CanMigrateInParallel() const {
+  // TODO(syg): representation_encoding_internalized_and_shared_tag here and
+  // elsewhere. Internalized don't need relaxed reads until externalization can
+  // be in parallel?
+  switch (representation_encoding_and_shared_tag()) {
+    case kSeqOneByteStringTag | kSharedStringTag:
+    case kSeqTwoByteStringTag | kSharedStringTag:
+      return true;
+    default:
+      return false;
+  }
+}
+
 StringRepresentationTag StringShape::representation_tag() const {
   uint32_t tag = (type_ & kStringRepresentationMask);
   return static_cast<StringRepresentationTag>(tag);
@@ -188,26 +201,30 @@ uint32_t StringShape::encoding_tag() const {
   return type_ & kStringEncodingMask;
 }
 
-uint32_t StringShape::full_representation_tag() const {
+uint32_t StringShape::representation_and_encoding_tag() const {
   return (type_ & (kStringRepresentationAndEncodingMask));
 }
 
+uint32_t StringShape::representation_encoding_and_shared_tag() const {
+  return (type_ & (kStringRepresentationEncodingAndSharedMask));
+}
+
 STATIC_ASSERT((kStringRepresentationAndEncodingMask) ==
-              Internals::kFullStringRepresentationMask);
+              Internals::kStringRepresentationAndEncodingMask);
 
 STATIC_ASSERT(static_cast<uint32_t>(kStringEncodingMask) ==
               Internals::kStringEncodingMask);
 
 bool StringShape::IsSequentialOneByte() const {
-  return full_representation_tag() == kSeqOneByteStringTag;
+  return representation_and_encoding_tag() == kSeqOneByteStringTag;
 }
 
 bool StringShape::IsSequentialTwoByte() const {
-  return full_representation_tag() == kSeqTwoByteStringTag;
+  return representation_and_encoding_tag() == kSeqTwoByteStringTag;
 }
 
 bool StringShape::IsExternalOneByte() const {
-  return full_representation_tag() == kExternalOneByteStringTag;
+  return representation_and_encoding_tag() == kExternalOneByteStringTag;
 }
 
 STATIC_ASSERT(kExternalOneByteStringTag ==
@@ -216,7 +233,7 @@ STATIC_ASSERT(kExternalOneByteStringTag ==
 STATIC_ASSERT(v8::String::ONE_BYTE_ENCODING == kOneByteStringTag);
 
 bool StringShape::IsExternalTwoByte() const {
-  return full_representation_tag() == kExternalTwoByteStringTag;
+  return representation_and_encoding_tag() == kExternalTwoByteStringTag;
 }
 
 STATIC_ASSERT(kExternalTwoByteStringTag ==
@@ -226,11 +243,17 @@ STATIC_ASSERT(v8::String::TWO_BYTE_ENCODING == kTwoByteStringTag);
 
 template <typename TDispatcher, typename TResult, typename... TArgs>
 inline TResult StringShape::DispatchToSpecificTypeWithoutCast(TArgs&&... args) {
-  switch (full_representation_tag()) {
+  switch (representation_encoding_and_shared_tag()) {
     case kSeqStringTag | kOneByteStringTag:
       return TDispatcher::HandleSeqOneByteString(std::forward<TArgs>(args)...);
     case kSeqStringTag | kTwoByteStringTag:
       return TDispatcher::HandleSeqTwoByteString(std::forward<TArgs>(args)...);
+    case kSeqStringTag | kOneByteStringTag | kSharedStringTag:
+      return TDispatcher::HandleSharedSeqOneByteString(
+          std::forward<TArgs>(args)...);
+    case kSeqStringTag | kTwoByteStringTag | kSharedStringTag:
+      return TDispatcher::HandleSharedSeqTwoByteString(
+          std::forward<TArgs>(args)...);
     case kConsStringTag | kOneByteStringTag:
     case kConsStringTag | kTwoByteStringTag:
       return TDispatcher::HandleConsString(std::forward<TArgs>(args)...);
@@ -245,6 +268,11 @@ inline TResult StringShape::DispatchToSpecificTypeWithoutCast(TArgs&&... args) {
       return TDispatcher::HandleSlicedString(std::forward<TArgs>(args)...);
     case kThinStringTag | kOneByteStringTag:
     case kThinStringTag | kTwoByteStringTag:
+    case kThinStringTag | kOneByteStringTag | kSharedStringTag:
+    case kThinStringTag | kTwoByteStringTag | kSharedStringTag:
+      // Thin strings are final in their representation; they don't migrate to
+      // another representation. So shared thin strings do not need to be
+      // dispatched separately.
       return TDispatcher::HandleThinString(std::forward<TArgs>(args)...);
     default:
       return TDispatcher::HandleInvalidString(std::forward<TArgs>(args)...);
@@ -273,6 +301,17 @@ inline TResult StringShape::DispatchToSpecificType(String str,
   }
     STRING_CLASS_TYPES(DEFINE_METHOD)
 #undef DEFINE_METHOD
+    // Shared strings can be migrated to different representations in parallel,
+    // so use unchecked_cast. Users must handle such representation changes by
+    // restarting the operation.
+#define DEFINE_SHARED_METHOD(Type)                                        \
+  static inline TResult HandleShared##Type(String str, TArgs&&... args) { \
+    return TDispatcher::HandleShared##Type(Type::unchecked_cast(str),     \
+                                           std::forward<TArgs>(args)...); \
+  }
+    DEFINE_SHARED_METHOD(SeqOneByteString)
+    DEFINE_SHARED_METHOD(SeqTwoByteString)
+#undef DEFINE_SHARED_METHOD
     static inline TResult HandleInvalidString(String str, TArgs&&... args) {
       return TDispatcher::HandleInvalidString(str,
                                               std::forward<TArgs>(args)...);
@@ -655,7 +694,7 @@ base::Optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
   DCHECK_GE(offset, 0);
   DCHECK_GE(length, 0);
   DCHECK_LE(offset + length, string.length());
-  switch (StringShape{string, cage_base}.full_representation_tag()) {
+  switch (StringShape{string, cage_base}.representation_and_encoding_tag()) {
     case kSeqOneByteStringTag:
       return FlatContent(
           SeqOneByteString::cast(string).GetChars(no_gc, access_guard) + offset,
@@ -723,18 +762,18 @@ Handle<String> String::Share(Isolate* isolate, Handle<String> string) {
 
 uint16_t String::Get(int index) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
-  return GetImpl(index, GetPtrComprCageBase(*this),
-                 SharedStringAccessGuardIfNeeded::NotNeeded());
+  return Get(index, GetPtrComprCageBase(*this),
+             SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
 uint16_t String::Get(int index, Isolate* isolate) const {
   SharedStringAccessGuardIfNeeded scope(isolate);
-  return GetImpl(index, isolate, scope);
+  return Get(index, isolate, scope);
 }
 
 uint16_t String::Get(int index, LocalIsolate* local_isolate) const {
   SharedStringAccessGuardIfNeeded scope(local_isolate);
-  return GetImpl(index, local_isolate, scope);
+  return Get(index, local_isolate, scope);
 }
 
 uint16_t String::Get(
@@ -748,26 +787,55 @@ uint16_t String::GetImpl(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   DCHECK(index >= 0 && index < length());
 
+  struct Result {
+    static Result Character(uint16_t c) { return Result{c, false}; }
+    static Result Restart() { return Result{0, true}; }
+    uint16_t character;
+    bool should_restart;
+  };
+
   class StringGetDispatcher : public AllStatic {
    public:
-#define DEFINE_METHOD(Type)                                  \
-  static inline uint16_t Handle##Type(                       \
-      Type str, int index, PtrComprCageBase cage_base,       \
-      const SharedStringAccessGuardIfNeeded& access_guard) { \
-    return str.Get(index, cage_base, access_guard);          \
+#define DEFINE_METHOD(Type)                                            \
+  static inline Result Handle##Type(                                   \
+      Type str, int index, PtrComprCageBase cage_base,                 \
+      const SharedStringAccessGuardIfNeeded& access_guard,             \
+      const StringMapWitness&) {                                       \
+    return Result::Character(str.Get(index, cage_base, access_guard)); \
   }
     STRING_CLASS_TYPES(DEFINE_METHOD)
 #undef DEFINE_METHOD
-    static inline uint16_t HandleInvalidString(
+#define DEFINE_SHARED_METHOD(Type)                                            \
+  static inline Result HandleShared##Type(                                    \
+      Type str, int index, PtrComprCageBase cage_base,                        \
+      const SharedStringAccessGuardIfNeeded& access_guard,                    \
+      const StringMapWitness& witness) {                                      \
+    ArmedStringMapWitness armed_witness(witness);                             \
+    uint16_t c =                                                              \
+        str.Get(index, kRelaxedLoad, cage_base, access_guard, armed_witness); \
+    if (!armed_witness.ShouldRestartStringAccess(kAcquireLoad)) {             \
+      return Result::Character(c);                                            \
+    }                                                                         \
+    return Result::Restart();                                                 \
+  }
+    DEFINE_SHARED_METHOD(SeqOneByteString)
+    DEFINE_SHARED_METHOD(SeqTwoByteString)
+#undef DEFINE_SHARED_METHOD
+    static inline Result HandleInvalidString(
         String str, int index, PtrComprCageBase cage_base,
-        const SharedStringAccessGuardIfNeeded& access_guard) {
+        const SharedStringAccessGuardIfNeeded& access_guard,
+        const StringMapWitness&) {
       UNREACHABLE();
     }
   };
 
-  return StringShape(*this)
-      .DispatchToSpecificType<StringGetDispatcher, uint16_t>(
-          *this, index, cage_base, access_guard);
+  Result res;
+  do {
+    StringMapWitness witness(*this, cage_base);
+    res = witness.shape().DispatchToSpecificType<StringGetDispatcher, Result>(
+        *this, index, cage_base, access_guard, witness);
+  } while (res.should_restart);
+  return res.character;
 }
 
 void String::Set(int index, uint16_t value) {
@@ -824,8 +892,12 @@ ConsString String::VisitFlat(
   const int length = string.length();
   DCHECK(offset <= length);
   PtrComprCageBase cage_base = GetPtrComprCageBase(string);
+  // Below, IsShared() strings need unchecked_cast since it might have migrated
+  // representations concurrently. Callers must check if they should restart the
+  // string access with the witness.
   while (true) {
-    int32_t tag = StringShape(string, cage_base).full_representation_tag();
+    StringMapWitness witness(string, cage_base);
+    int32_t tag = witness.shape().representation_encoding_and_shared_tag();
     switch (tag) {
       case kSeqOneByteStringTag:
         visitor->VisitOneByteString(
@@ -840,6 +912,32 @@ ConsString String::VisitFlat(
                 slice_offset,
             length - offset);
         return ConsString();
+
+      case kSeqOneByteStringTag | kSharedStringTag: {
+        SeqOneByteString seq_string = SeqOneByteString::unchecked_cast(string);
+        const int string_length = length - offset;
+        auto& armed_witness =
+            visitor->EmplaceRestartInfo(witness, slice_offset, string_length);
+        visitor->VisitSharedOneByteString(
+            seq_string,
+            seq_string.GetChars(no_gc, access_guard, armed_witness) +
+                slice_offset,
+            string_length);
+        return ConsString();
+      }
+
+      case kSeqTwoByteStringTag | kSharedStringTag: {
+        SeqTwoByteString seq_string = SeqTwoByteString::unchecked_cast(string);
+        const int string_length = length - offset;
+        auto& armed_witness =
+            visitor->EmplaceRestartInfo(witness, slice_offset, string_length);
+        visitor->VisitSharedTwoByteString(
+            seq_string,
+            seq_string.GetChars(no_gc, access_guard, armed_witness) +
+                slice_offset,
+            string_length);
+        return ConsString();
+      }
 
       case kExternalOneByteStringTag:
         visitor->VisitOneByteString(
@@ -869,6 +967,52 @@ ConsString String::VisitFlat(
 
       case kThinStringTag | kOneByteStringTag:
       case kThinStringTag | kTwoByteStringTag:
+      case kThinStringTag | kOneByteStringTag | kSharedStringTag:
+      case kThinStringTag | kTwoByteStringTag | kSharedStringTag:
+        string = ThinString::cast(string).actual(cage_base);
+        continue;
+
+      default:
+        UNREACHABLE();
+    }
+  }
+}
+
+template <class Visitor>
+ConsString String::VisitFlatRestarted(
+    Visitor* visitor, String string, const int offset, const int len,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
+  DisallowGarbageCollection no_gc;
+  PtrComprCageBase cage_base = GetPtrComprCageBase(string);
+  // Below, IsShared() strings need unchecked_cast since it might have migrated
+  // representations concurrently. Callers must check if they should restart the
+  // string access with the witness.
+  while (true) {
+    StringMapWitness witness(string, cage_base);
+    int32_t tag = witness.shape().representation_encoding_and_shared_tag();
+    switch (tag) {
+      case kSeqOneByteStringTag | kSharedStringTag: {
+        SeqOneByteString seq_string = SeqOneByteString::unchecked_cast(string);
+        auto& armed_witness = visitor->EmplaceRestartInfo(witness, offset, len);
+        visitor->VisitSharedOneByteString(
+            seq_string,
+            seq_string.GetChars(no_gc, access_guard, armed_witness) + offset,
+            len);
+        return ConsString();
+      }
+
+      case kSeqTwoByteStringTag | kSharedStringTag: {
+        SeqTwoByteString seq_string = SeqTwoByteString::unchecked_cast(string);
+        auto& armed_witness = visitor->EmplaceRestartInfo(witness, offset, len);
+        visitor->VisitSharedTwoByteString(
+            seq_string,
+            seq_string.GetChars(no_gc, access_guard, armed_witness) + offset,
+            len);
+        return ConsString();
+      }
+
+      case kThinStringTag | kOneByteStringTag | kSharedStringTag:
+      case kThinStringTag | kTwoByteStringTag | kSharedStringTag:
         string = ThinString::cast(string).actual(cage_base);
         continue;
 
@@ -904,8 +1048,20 @@ uint8_t SeqOneByteString::Get(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   DCHECK(index >= 0 && index < length());
   return ReadField<byte>(kHeaderSize + index * kCharSize);
+}
+
+uint8_t SeqOneByteString::Get(
+    int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const ArmedStringMapWitness& witness) const {
+  USE(access_guard);
+  DCHECK(index >= 0 && index < length());
+  DCHECK_EQ(*this, witness.string());
+  DCHECK(witness.shape().IsSequentialOneByte());
+  return Relaxed_ReadField<byte>(kHeaderSize + index * kCharSize);
 }
 
 void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
@@ -944,6 +1100,18 @@ uint8_t* SeqOneByteString::GetChars(
   return reinterpret_cast<uint8_t*>(GetCharsAddress());
 }
 
+uint8_t* SeqOneByteString::GetChars(
+    const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const ArmedStringMapWitness& witness) const {
+  USE(no_gc);
+  USE(access_guard);
+  USE(witness);
+  DCHECK_EQ(*this, witness.string());
+  DCHECK(witness.shape().IsSequentialOneByte());
+  return reinterpret_cast<uint8_t*>(GetCharsAddress());
+}
+
 Address SeqTwoByteString::GetCharsAddress() const {
   return field_address(kHeaderSize);
 }
@@ -963,12 +1131,36 @@ base::uc16* SeqTwoByteString::GetChars(
   return reinterpret_cast<base::uc16*>(GetCharsAddress());
 }
 
+base::uc16* SeqTwoByteString::GetChars(
+    const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const ArmedStringMapWitness& witness) const {
+  USE(no_gc);
+  USE(access_guard);
+  DCHECK_EQ(*this, witness.string());
+  DCHECK(witness.shape().IsSequentialTwoByte());
+  return reinterpret_cast<base::uc16*>(GetCharsAddress());
+}
+
 uint16_t SeqTwoByteString::Get(
     int index, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   DCHECK(index >= 0 && index < length());
   return ReadField<uint16_t>(kHeaderSize + index * kShortSize);
+}
+
+uint16_t SeqTwoByteString::Get(
+    int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const ArmedStringMapWitness& witness) const {
+  USE(access_guard);
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
+  DCHECK(index >= 0 && index < length());
+  DCHECK_EQ(*this, witness.string());
+  DCHECK(witness.shape().IsSequentialTwoByte());
+  return Relaxed_ReadField<uint16_t>(kHeaderSize + index * kShortSize);
 }
 
 void SeqTwoByteString::SeqTwoByteStringSet(int index, uint16_t value) {
@@ -1252,6 +1444,22 @@ class StringCharacterStream {
   inline void VisitOneByteString(const uint8_t* chars, int length);
   inline void VisitTwoByteString(const uint16_t* chars, int length);
 
+  ArmedStringMapWitness& EmplaceRestartInfo(const StringMapWitness& witness,
+                                            int offset, int length) {
+    // TODO(syg)
+    UNIMPLEMENTED();
+  }
+  void VisitSharedOneByteString(SeqOneByteString string, const uint8_t* chars,
+                                int length) {
+    // TODO(syg)
+    UNIMPLEMENTED();
+  }
+  void VisitSharedTwoByteString(SeqTwoByteString, const uint16_t* chars,
+                                int length) {
+    // TODO(syg)
+    UNIMPLEMENTED();
+  }
+
  private:
   ConsStringIterator iter_;
   bool is_one_byte_;
@@ -1401,12 +1609,84 @@ bool String::IsInPlaceInternalizable(InstanceType instance_type) {
   switch (instance_type) {
     case STRING_TYPE:
     case ONE_BYTE_STRING_TYPE:
+    case SHARED_STRING_TYPE:
+    case SHARED_ONE_BYTE_STRING_TYPE:
     case EXTERNAL_STRING_TYPE:
     case EXTERNAL_ONE_BYTE_STRING_TYPE:
       return true;
     default:
       return false;
   }
+}
+
+StringMapWitness::StringMapWitness(String str)
+    : string_(str), map_(str.map(kAcquireLoad)), shape_(map_), valid_(true) {}
+
+StringMapWitness::StringMapWitness(const StringMapWitness& other) V8_NOEXCEPT
+    : string_(other.string_),
+      map_(other.map_),
+      shape_(other.shape_),
+      valid_(other.valid_) {}
+
+StringMapWitness::StringMapWitness(String str, PtrComprCageBase cage_base)
+    : string_(str),
+      map_(str.map(cage_base, kAcquireLoad)),
+      shape_(map_),
+      valid_(true) {}
+
+Map StringMapWitness::ReloadAndCheck(AcquireLoadTag tag) {
+  Map reloaded_map = string_.map(tag);
+  if (reloaded_map != map_) invalidate();
+  return reloaded_map;
+}
+
+template <typename IsolateT>
+Map StringMapWitness::ComputeSentinelMap(IsolateT* isolate) {
+  DCHECK(valid());
+  DCHECK(shape_.CanMigrateInParallel());
+  switch (shape_.representation_encoding_and_shared_tag()) {
+    case kSeqOneByteStringTag | kSharedStringTag:
+      return *isolate->factory()
+                  ->one_byte_seq_to_thin_string_migration_sentinel_map();
+    case kSeqTwoByteStringTag | kSharedStringTag:
+      return *isolate->factory()->seq_to_thin_string_migration_sentinel_map();
+    default:
+      UNREACHABLE();
+  }
+}
+
+ArmedStringMapWitness::ArmedStringMapWitness(String str)
+    : StringMapWitness(str) {
+  SetSentinelIfNeeded();
+}
+
+ArmedStringMapWitness::ArmedStringMapWitness(const StringMapWitness& witness)
+    : StringMapWitness(witness) {
+  SetSentinelIfNeeded();
+}
+
+ArmedStringMapWitness::ArmedStringMapWitness(String str,
+                                             PtrComprCageBase cage_base)
+    : StringMapWitness(str, cage_base) {
+  SetSentinelIfNeeded();
+}
+
+void ArmedStringMapWitness::SetSentinelIfNeeded() {
+  if (shape().CanMigrateInParallel()) {
+    // TODO(syg): Plumb isolate through instead of computing it.
+    sentinel_map_ = ComputeSentinelMap(GetIsolateFromWritableObject(string()));
+  }
+}
+
+ArmedStringMapWitness::~ArmedStringMapWitness() {
+  DCHECK_IMPLIES(!disarmed_, !ShouldRestartStringAccess(kAcquireLoad));
+}
+
+bool ArmedStringMapWitness::ShouldRestartStringAccess(AcquireLoadTag tag) {
+  if (!shape().CanMigrateInParallel()) return false;
+  Disarm();
+  Map reloaded_map = ReloadAndCheck(tag);
+  return reloaded_map != unchecked_map() || reloaded_map == sentinel_map_;
 }
 
 }  // namespace internal

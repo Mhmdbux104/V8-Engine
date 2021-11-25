@@ -5514,6 +5514,19 @@ class ContainsOnlyOneByteHelper {
     // Check result.
     if ((acc & kOneByteMask) != 0) is_one_byte_ = false;
   }
+  i::ArmedStringMapWitness& EmplaceRestartInfo(
+      const i::StringMapWitness& witness, int offset, int length) {
+    // TODO(syg)
+    UNIMPLEMENTED();
+  }
+  void VisitSharedOneByteString(i::SeqOneByteString string,
+                                const uint8_t* chars, int length) {
+    // Nothing to do.
+  }
+  void VisitSharedTwoByteString(i::SeqTwoByteString string,
+                                const uint16_t* chars, int length) {
+    UNIMPLEMENTED();
+  }
 
  private:
   bool CheckCons(i::ConsString cons_string) {
@@ -5878,7 +5891,8 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBaseSlow(
   }
 
   internal::Address string = str.ptr();
-  int type = I::GetInstanceType(string) & I::kFullStringRepresentationMask;
+  int type =
+      I::GetInstanceType(string) & I::kStringRepresentationAndEncodingMask;
   *encoding_out = static_cast<Encoding>(type & I::kStringEncodingMask);
   if (i::StringShape(str).IsExternalOneByte() ||
       i::StringShape(str).IsExternalTwoByte()) {

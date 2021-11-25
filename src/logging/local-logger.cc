@@ -34,5 +34,10 @@ void LocalLogger::MapCreate(Map map) { logger_->MapCreate(map); }
 
 void LocalLogger::MapDetails(Map map) { logger_->MapDetails(map); }
 
+void LocalLogger::SharedStringEvent(const char* event_name,
+                                    int64_t time_delta_us) {
+  logger_->SharedStringEvent(event_name, time_delta_us);
+}
+
 }  // namespace internal
 }  // namespace v8
