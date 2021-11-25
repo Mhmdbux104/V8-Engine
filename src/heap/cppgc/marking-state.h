@@ -34,6 +34,8 @@ class MarkingStateBase {
 
   inline void PushMarked(HeapObjectHeader&, TraceDescriptor desc);
 
+  inline void PushInConstruction(HeapObjectHeader&);
+
   inline void RegisterWeakReferenceIfNeeded(const void*, TraceDescriptor,
                                             WeakCallback, const void*);
   inline void RegisterWeakCallback(WeakCallback, const void*);
@@ -108,12 +110,6 @@ class MarkingStateBase {
   CompactionWorklists::MovableReferencesWorklist::Local*
   movable_slots_worklist() {
     return movable_slots_worklist_.get();
-  }
-
-  void NotifyCompactionCancelled() {
-    DCHECK(IsCompactionEnabled());
-    movable_slots_worklist_->Clear();
-    movable_slots_worklist_.reset();
   }
 
   bool DidDiscoverNewEphemeronPairs() const {
@@ -205,7 +201,7 @@ void MarkingStateBase::MarkAndPush(HeapObjectHeader& header,
   DCHECK_NOT_NULL(desc.callback);
 
   if (header.IsInConstruction<AccessMode::kAtomic>()) {
-    not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
+    PushInConstruction(header);
   } else if (MarkNoPush(header)) {
     PushMarked(header, desc);
   }
@@ -234,6 +230,10 @@ void MarkingStateBase::PushMarked(HeapObjectHeader& header,
   DCHECK_NOT_NULL(desc.callback);
 
   marking_worklist_.Push(desc);
+}
+
+void MarkingStateBase::PushInConstruction(HeapObjectHeader& header) {
+  not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
 }
 
 void MarkingStateBase::RegisterWeakReferenceIfNeeded(const void* object,
@@ -415,15 +415,17 @@ void MutatorMarkingState::InvokeWeakRootsCallbackIfNeeded(
 #if DEBUG
   const HeapObjectHeader& header =
       HeapObjectHeader::FromObject(desc.base_object_payload);
-  DCHECK_IMPLIES(header.IsInConstruction(), header.IsMarked());
+  DCHECK_IMPLIES(header.IsInConstruction(),
+                 header.IsMarked<AccessMode::kAtomic>());
 #endif  // DEBUG
   weak_callback(LivenessBrokerFactory::Create(), parameter);
 }
 
 bool MutatorMarkingState::IsMarkedWeakContainer(HeapObjectHeader& header) {
-  const bool result = weak_containers_worklist_.Contains(&header) &&
-                      !recently_retraced_weak_containers_.Contains(&header);
-  DCHECK_IMPLIES(result, header.IsMarked());
+  const bool result =
+      weak_containers_worklist_.Contains<AccessMode::kAtomic>(&header) &&
+      !recently_retraced_weak_containers_.Contains(&header);
+  DCHECK_IMPLIES(result, header.IsMarked<AccessMode::kAtomic>());
   DCHECK_IMPLIES(result, !header.IsInConstruction());
   return result;
 }
@@ -493,7 +495,7 @@ template <AccessMode mode>
 void DynamicallyTraceMarkedObject(Visitor& visitor,
                                   const HeapObjectHeader& header) {
   DCHECK(!header.IsInConstruction<mode>());
-  DCHECK(header.IsMarked<mode>());
+  DCHECK(header.IsMarked<AccessMode::kAtomic>());
   header.Trace<mode>(&visitor);
 }
 
