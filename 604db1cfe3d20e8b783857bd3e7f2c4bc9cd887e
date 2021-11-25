@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7359de4e_6e76f25c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-25T17:30:04Z",
+      "side": 1,
+      "message": "I had to revise compaction cancellation.\nBefore this CL, we would kill concurrent markers and only then cancel compaction.\nAfter this CL, we tried to cancel compaction while concurrent markers are active.\nThis is a problem since concurrent markers access compaction worklists and cancelling compaction tried to release the worklists.\nOne option would be to have a callback so that when the marker is ready for compaction to be cancelled, only then will we actually cancel compaction. I think that\u0027s an overkill.\nInstead I revised cancellation such that cancelling only marks compaction as cancelled but leaves all data structures in place. Only when we actually try to compact will we check whether compaction is cancelled and release the worklists.\nThe main diff is that atomic pause marking would still be pushing to the compaction worklists while before this CL it wouldn\u0027t. I believe that would be negligible.\n@mlippautz, ptal again.",
+      "revId": "604db1cfe3d20e8b783857bd3e7f2c4bc9cd887e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
