@@ -45,6 +45,30 @@
       },
       "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87ba3e3_d075945e",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-25T13:08:40Z",
+      "side": 1,
+      "message": "I think I\u0027d start with this approach and try to measure how addressing this TODO would affect performance.",
+      "parentUuid": "2d7f47d8_2a43b588",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
