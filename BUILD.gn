@@ -335,8 +335,9 @@ declare_args() {
   # Enable map packing & unpacking (sets -dV8_MAP_PACKING).
   v8_enable_map_packing = false
 
-  # Allow for JS promise hooks (instead of just C++).
-  v8_allow_javascript_in_promise_hooks = false
+  # Allow for JS promise hooks (instead of just C++), disabled it not
+  # explicitly enabled. Enabled by default in d8.
+  v8_enable_javascript_promise_hooks = ""
 
   # Enable allocation folding globally (sets -dV8_ALLOCATION_FOLDING).
   # When it's disabled, the --turbo-allocation-folding runtime flag will be ignored.
@@ -961,8 +962,8 @@ config("features") {
   if (v8_dict_property_const_tracking) {
     defines += [ "V8_DICT_PROPERTY_CONST_TRACKING" ]
   }
-  if (v8_allow_javascript_in_promise_hooks) {
-    defines += [ "V8_ALLOW_JAVASCRIPT_IN_PROMISE_HOOKS" ]
+  if (v8_enable_javascript_promise_hooks == true) {
+    defines += [ "V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS" ]
   }
   if (v8_enable_allocation_folding) {
     defines += [ "V8_ALLOCATION_FOLDING" ]
@@ -6096,6 +6097,10 @@ v8_executable("d8") {
 
   if (v8_enable_vtunejit) {
     deps += [ "src/third_party/vtune:v8_vtune" ]
+  }
+  if (v8_enable_javascript_promise_hooks == "" ||
+      v8_enable_javascript_promise_hooks == true) {
+    defines += [ "V8_ENABLE_JAVASCRIPT_PROMISE_HOOKS" ]
   }
 }
 
