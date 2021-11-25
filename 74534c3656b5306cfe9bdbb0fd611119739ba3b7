@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "521daf0b_8f78abd5",
+        "filename": "src/execution/isolate-utils-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-25T14:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b41b3e1f_f0e2c1da",
+      "range": {
+        "startLine": 100,
+        "startChar": 34,
+        "endLine": 100,
+        "endChar": 42
+      },
+      "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d7f47d8_2a43b588",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This is part of the core marking algorithm. We can just address the TODO right away and be fine? :)",
       "parentUuid": "c87ba3e3_d075945e",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4336f3a_575ac3e8",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-25T14:01:46Z",
+      "side": 1,
+      "message": "Tried to measure performance locally, both versions are same-ish modulo noise. So, done.",
+      "parentUuid": "e31b1f2d_7c6937ad",
       "range": {
         "startLine": 77,
         "startChar": 31,
