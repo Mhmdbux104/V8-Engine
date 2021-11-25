@@ -324,7 +324,12 @@ class Symbol;
     ConstructStubCreateDeoptPCOffset)                                          \
   V(Smi, construct_stub_invoke_deopt_pc_offset,                                \
     ConstructStubInvokeDeoptPCOffset)                                          \
-  V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)
+  V(Smi, adapt_shadow_stack_offset_to_subtract,                                \
+    AdaptShadowStackOffsetToSubtract)                                          \
+  V(Smi, deopt_helper_deopt_pc_offset, DeoptHelperDeoptPCOffset)               \
+  V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)   \
+  V(Smi, interpreter_entry_adapt_shadow_stack_pc_offset,                       \
+    InterpreterEntryAdaptShadowStackPCOffset)
 
 // Adapts one INTERNALIZED_STRING_LIST_GENERATOR entry to
 // the ROOT_LIST-compatible entry
