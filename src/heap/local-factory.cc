@@ -19,7 +19,18 @@
 namespace v8 {
 namespace internal {
 
-LocalFactory::LocalFactory(Isolate* isolate) : roots_(isolate) {}
+LocalFactory::LocalFactory(Isolate* isolate)
+    : roots_(isolate)
+#ifdef V8_HEAP_SANDBOX
+      ,
+      isolate_for_heap_sandbox_(isolate)
+#endif
+#ifdef V8_EXTERNAL_CODE_SPACE
+      ,
+      code_cage_base_(isolate->code_cage_base())
+#endif
+{
+}
 
 void LocalFactory::AddToScriptList(Handle<Script> shared) {
 // TODO(leszeks): Actually add the script to the main Isolate's script list,

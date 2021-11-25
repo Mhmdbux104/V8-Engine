@@ -30,6 +30,8 @@ namespace internal {
 ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
+Address Factory::code_cage_base() const { return isolate()->code_cage_base(); }
+
 bool Factory::CodeBuilder::CompiledWithConcurrentBaseline() const {
   return FLAG_concurrent_sparkplug && kind_ == CodeKind::BASELINE &&
          !local_isolate_->is_main_thread();
