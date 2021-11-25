@@ -16,6 +16,24 @@
       "message": "The Devtools crash issue does exist on loongarch64 platform, but it seems flaky, and I\u0027m not sure if it\u0027s related with this change.\nCould you file a bug at https://bugs.chromium.org/p/v8/issues/entry, and give more details about it? Thanks!",
       "revId": "7faf3265c6bcfc944d59bdeeb8461e8078bab345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db73c49_04f153e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528467
+      },
+      "writtenOn": "2021-11-25T07:39:09Z",
+      "side": 1,
+      "message": "ok,about several changes,I\u0027ll confirm it in more detail\nfile a bug later.",
+      "parentUuid": "b20d537f_9786250c",
+      "revId": "7faf3265c6bcfc944d59bdeeb8461e8078bab345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
