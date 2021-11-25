@@ -16,6 +16,29 @@
       "message": "For more context: https://github.com/denoland/rusty_v8/issues/839 and https://github.com/denoland/deno/pull/12889 - dealing with numbers outside the int32/uint32 range is fairly clunky and error prone at the moment.\n\n(I have a recollection of wanting to add an IsInteger() method 10 years ago. Better late than never, eh?)",
       "revId": "fa4c50fc48d09fefd6ad8afe8d9d0e6443431060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe38b65_bf3a8ba2",
+        "filename": "src/numbers/conversions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-25T12:25:35Z",
+      "side": 1,
+      "message": "I think we have to be more precise here about the difference between \"value can be stored in int64\" in the sense of (double)value \u003d\u003d (double)(int64_t)(double)value, and \"is a \u0027safe\u0027 integer\" in the sense of (double)value ± 1 \u003d\u003d (int64_t)value ± 1",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 70
+      },
+      "revId": "fa4c50fc48d09fefd6ad8afe8d9d0e6443431060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
