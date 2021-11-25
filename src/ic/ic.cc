@@ -35,6 +35,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/megadom-handler.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/property-descriptor.h"
 #include "src/objects/prototype.h"
 #include "src/objects/struct-inl.h"
 #include "src/runtime/runtime-utils.h"
@@ -1749,7 +1750,12 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
         isolate(), object, key,
         IsAnyStoreOwn() ? LookupIterator::OWN : LookupIterator::DEFAULT);
     DCHECK_IMPLIES(IsStoreOwnIC(), it.IsFound() && it.HolderIsReceiver());
-    MAYBE_RETURN_NULL(Object::SetProperty(&it, value, StoreOrigin::kNamed));
+    if (IsStoreOwnIC()) {
+      MAYBE_RETURN_NULL(
+          JSReceiver::CreateDataProperty(&it, value, Just(kThrowOnError)));
+    } else {
+      MAYBE_RETURN_NULL(Object::SetProperty(&it, value, StoreOrigin::kNamed));
+    }
     return value;
   }
 
@@ -1797,6 +1803,21 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
       use_ic = false;
     }
   }
+
+  bool is_read_only = false;
+  // We can't simply do CreateDataProperty below because we need to check
+  // the attributes before UpdateCaches update the state of the
+  // LookupIterator.
+  if (IsStoreOwnIC()) {
+    MAYBE_RETURN_NULL(JSReceiver::CheckIfCanDefine(isolate(), &it, value,
+                                                   Just(kThrowOnError)));
+    if (it.IsFound()) {
+      Maybe<PropertyAttributes> attributes =
+          JSReceiver::GetPropertyAttributes(&it);
+      DCHECK(attributes.IsJust());
+      is_read_only = (attributes.FromJust() & READ_ONLY) != 0;
+    }
+  }
   if (use_ic) {
     UpdateCaches(&it, value, store_origin);
   } else if (state() == NO_FEEDBACK) {
@@ -1805,7 +1826,31 @@ MaybeHandle<Object> StoreIC::Store(Handle<Object> object, Handle<Name> name,
                       : TraceIC("StoreIC", name);
   }
 
-  MAYBE_RETURN_NULL(Object::SetProperty(&it, value, store_origin));
+  // FIXME(joyee): IsStoreOwnIC() is true in [[DefineOwnProperty]]
+  // operations during initialization of object literals and class
+  // fields. In both paths, Rename the operations properly to avoid
+  // confusion.
+  // ES #sec-definefield
+  // ES #sec-runtime-semantics-propertydefinitionevaluation
+  if (IsStoreOwnIC() && it.IsFound() && is_read_only) {
+    // Private property should be defined via DefineOwnIC (as private names) or
+    // stored via other store ICs through private symbols.
+    DCHECK(!name->IsPrivate());
+    DCHECK(object->IsJSObject());
+    PropertyDescriptor new_desc;
+    new_desc.set_value(value);
+    new_desc.set_writable(true);
+    new_desc.set_enumerable(true);
+    new_desc.set_configurable(true);
+    Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(object);
+    // FIXME(joyee): this restarts the LookupIterator. Ideally we should have
+    // an equivalent of Object::SetPropertyInternal that does define (i.e. not
+    // throw on readonly properties, not trigger setters) and use that.
+    MAYBE_RETURN_NULL(JSReceiver::DefineOwnProperty(
+        isolate(), receiver, name, &new_desc, Just(kThrowOnError)));
+  } else {
+    MAYBE_RETURN_NULL(Object::SetProperty(&it, value, store_origin));
+  }
   return value;
 }
 
