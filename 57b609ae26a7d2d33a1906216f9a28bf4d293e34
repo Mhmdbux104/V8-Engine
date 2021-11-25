@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8141c8_fa1e8167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-11-25T07:11:04Z",
+      "side": 1,
+      "message": "Hi Toon,\nthis patch has been completed, can you help to review and submit it?",
+      "revId": "57b609ae26a7d2d33a1906216f9a28bf4d293e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
