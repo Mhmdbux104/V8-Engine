@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d039908_66747f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:17:14Z",
+      "side": 1,
+      "message": "cc cbruni@ for thoughts on the general design, will leave some comments inline.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
