@@ -16,6 +16,182 @@
       "message": "cc cbruni@ for thoughts on the general design, will leave some comments inline.",
       "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4917f0a_f7bc9c77",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "The general idea is to restart at the smallest possible granularity. This is both performant and easiest to reason about.\n\nStrings have dispatched behavior when needing to access character data, which involves dereferencing chains (e.g. getting a thin string\u0027s actual string, a sliced string\u0027s underlying string, etc). Only the leaf direct string needs an armed witness and check for restart.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e388a22_7f76fa05",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "Here, shared strings check if the map has migrated since getting the character, and restart the get if so. Restarts should take care to not blow the stack. Since getting one character is a small operation, the restart here is done iteratively.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475734dc_92c86297",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "String::VisitFlat is an example where restarting cannot be done locally. It\u0027s up to the visitor to check for restarts, so the Visitor API here is modified to emplace a RestartInfo, which encapsulates the info needed to restart the visit.\n\nNote that the restart info is emplaced in the visitor since its lifetime must outlive the string\u0027s, so making a witness passing it around doesn\u0027t work.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56f2fc9_8ed84f9a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "One annoyance in all this is the need to compute sentinel maps. Sentinel maps have the same InstanceType as the string being transitioned *from* so there are multiple sentinel maps.\n\nThe rule is: in write-write races, spinlock until the map is no longer the sentinel map; in read-write races, restart the operation if the map is the sentinel map.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b756d2df_2a6cf4e9",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "The write-write lock to protect racing MakeThins is a CAS.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74456293_4196bdc4",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "Unfortunately it\u0027s sometimes hard to avoid reloading a witness. In this case, we don\u0027t know if `this` or `other` are already direct strings. If so, then the witness created in String::Get is redundant work. But checking for directness is extra complexity.",
+      "range": {
+        "startLine": 1044,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 70
+      },
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b2d158_eb33c4f2",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1071,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "Here is an example where we manually check if we should restart.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece23625_1d0e7d2d",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "StringMapWitness is designed to be used to load a map and StringShape once, and then use it in the scope of an \"operation\", whatever that may be, like getting a character, or comparing the entire character buffer against another string\u0027s, or migrating maps.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb5e817d_87087ce9",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1173,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "These witnesses are larger than I\u0027d like. Wonder how to slim them down, or how much it matters.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c3d48a_564edf70",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1178,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-25T02:31:28Z",
+      "side": 1,
+      "message": "ArmedStringMapWitness is designed to be used when accessing string character data. It\u0027s \"armed\" by default and will assert upon destruction if the input string\u0027s map has migrated. It\u0027s disarmed by explicitly checking for map migration, and if it has, the operation should restart.",
+      "revId": "57392573e47780a4b1ec95c88e2879ac096c60c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
