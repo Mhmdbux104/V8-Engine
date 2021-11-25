@@ -140,6 +140,9 @@ inline bool DoubleToSmiInteger(double value, int* smi_int_value);
 
 inline bool IsSmiDouble(double value);
 
+// Can the double be represented as an int64 without loss of precision?
+inline bool IsInt64Double(double value);
+
 // Integer32 is an integer that can be represented as a signed 32-bit
 // integer. It has to be in the range [-2^31, 2^31 - 1].
 // We also have to check for negative 0 as it is not an Integer32.

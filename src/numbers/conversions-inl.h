@@ -151,6 +151,14 @@ bool IsSmiDouble(double value) {
          !IsMinusZero(value) && value == FastI2D(FastD2I(value));
 }
 
+bool IsInt64Double(double value) {
+  return std::isnormal(value) &&
+         value <= static_cast<double>(std::numeric_limits<int64_t>::max()) &&
+         value >= static_cast<double>(std::numeric_limits<int64_t>::min()) &&
+         !IsMinusZero(value) &&
+         value == static_cast<double>(static_cast<int64_t>(value));
+}
+
 bool IsInt32Double(double value) {
   return value >= kMinInt && value <= kMaxInt && !IsMinusZero(value) &&
          value == FastI2D(FastD2I(value));

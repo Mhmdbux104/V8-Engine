@@ -2156,6 +2156,33 @@ THREADED_TEST(IntegerValue) {
   CHECK_EQ(0, CompileRun("undefined")->IntegerValue(env.local()).FromJust());
 }
 
+THREADED_TEST(IsInteger) {
+  LocalContext env;
+  v8::Isolate* isolate = CcTest::isolate();
+  v8::HandleScope scope(isolate);
+
+  CHECK(CompileRun("0")->IsInteger());
+  CHECK(CompileRun("Number.MAX_SAFE_INTEGER")->IsInteger());
+  CHECK(CompileRun("Number.MIN_SAFE_INTEGER")->IsInteger());
+  CHECK(CompileRun("-0x8000000000000000")->IsInteger());
+
+  CHECK(!CompileRun("-0")->IsInteger());
+  CHECK(!CompileRun("0.1")->IsInteger());
+  CHECK(!CompileRun("1/0")->IsInteger());
+  CHECK(!CompileRun("null")->IsInteger());
+  CHECK(!CompileRun("false")->IsInteger());
+  CHECK(!CompileRun("undefined")->IsInteger());
+  CHECK(!CompileRun("Number.NaN")->IsInteger());
+  CHECK(!CompileRun("Number.EPSILON")->IsInteger());
+  CHECK(!CompileRun("Number.NEGATIVE_INFINITY")->IsInteger());
+  CHECK(!CompileRun("Number.POSITIVE_INFINITY")->IsInteger());
+  CHECK(!CompileRun("0x8000000000000000")->IsInteger());
+
+  // "Hop" to the next integral number, doubles this large lose precision.
+  CHECK(CompileRun("0x8000000000000000 - 513")->IsInteger());
+  CHECK(!CompileRun("-0x8000000000000000 - 1025")->IsInteger());
+}
+
 static void GetNirk(Local<String> name,
                     const v8::PropertyCallbackInfo<v8::Value>& info) {
   ApiTestFuzzer::Fuzz();

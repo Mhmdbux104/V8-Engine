@@ -3696,6 +3696,15 @@ bool Value::IsExternal() const {
   return heap_obj.IsExternal(isolate);
 }
 
+bool Value::IsInteger() const {
+  i::Object obj = *Utils::OpenHandle(this);
+  if (obj.IsSmi()) return true;
+  if (obj.IsNumber()) {
+    return i::IsInt64Double(obj.Number());
+  }
+  return false;
+}
+
 bool Value::IsInt32() const {
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) return true;
