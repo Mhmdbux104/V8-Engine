@@ -69,6 +69,30 @@
       },
       "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31b1f2d_7c6937ad",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-25T13:11:33Z",
+      "side": 1,
+      "message": "This is part of the core marking algorithm. We can just address the TODO right away and be fine? :)",
+      "parentUuid": "c87ba3e3_d075945e",
+      "range": {
+        "startLine": 77,
+        "startChar": 31,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "74534c3656b5306cfe9bdbb0fd611119739ba3b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
