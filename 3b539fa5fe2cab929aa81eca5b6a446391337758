@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3af92fd_e20ee776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-11-25T13:48:52Z",
+      "side": 1,
+      "message": "Hi Jakob, hi Tobias (and Thibaud on CC),\nHere is the 3rd CL for the shadow stack, focusing on lazy deoptimization.\nI think it would be fair to only turn this on on the x64 platform, when the shadow stack has been enabled, as there will likely be some performance/size cost even after we try to optimize the instruction sequence after calls that might initiate a lazy deoptimization.",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
