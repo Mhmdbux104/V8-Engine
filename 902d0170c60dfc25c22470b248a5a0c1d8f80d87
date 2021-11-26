@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977180d6_fb2b4987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-26T14:10:19Z",
+      "side": 1,
+      "message": "PTAL, this fix so far works with the existing tests and the tests I added, but I have a question regarding how to handle LookupIterator::TRANSITION when implementing [[DefineOwnProperty]] semantics in the slow path (the current patch might fail if more tests with e.g. interceptors or access checks are added), so I want to confirm the current approach is correct before diving deeper.",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f25728_510fbc09",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-26T14:10:19Z",
+      "side": 1,
+      "message": "I *think* it should be fine to leave this for future patches?",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d3aa9e_6d664de6",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-26T14:10:19Z",
+      "side": 1,
+      "message": "This part is incomplete and should be addressed in this patch - but I want to confirm that implementing an equivalent of JSObject::DefineOwnPropertyIgnoreAttributes() that plays well with the transition is the right way to go before diving into it. A lot of code used by JSObject::DefineOwnPropertyIgnoreAttributes() assumes that it-\u003estate() isn\u0027t TRANSITION, but as far as I can tell we do need to implement something that works with it for [[DefineOwnProperty]] semantics to work in the slow path.",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18d37d0d_a6f0b8c1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-26T14:10:19Z",
+      "side": 1,
+      "message": "This, the TODO below and the TODO in keyed-store-generic.cc all points to https://docs.google.com/document/d/1jvSEvXFHRkxg4JX-j6ho3nRqAF8vZI2Ai7RI8AY54gM/edit, I think the renaming should be done, but it can be done independently from this fix.",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb28ec2c_61938877",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-26T14:10:19Z",
+      "side": 1,
+      "message": "Is there a way to tell the test runner to run this test again with --no-lazy-feedback? (Other than copy-pasting this file and adding a // Flags: --no-lazy-feedback on top..)",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
