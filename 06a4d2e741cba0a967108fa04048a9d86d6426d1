@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a12ff0_04810851",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T11:53:15Z",
+      "side": 1,
+      "message": "When running in Chrome, we generally do not call memory APIs directly but go throuhgh an API to PartitionAlloc. I don\u0027t see support for HP in Chrome.\n\nThere\u0027s a new set of APIs being drafted that fits your use case of having an address range better (https://chromium-review.googlesource.com/c/v8/v8/+/3270540 and follow ups). We are checking whether we can incorporate HP support there.",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
