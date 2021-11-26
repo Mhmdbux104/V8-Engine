@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c32cb7_38c9f1ae",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T14:30:05Z",
+      "side": 1,
+      "message": "Sounds good now.",
+      "parentUuid": "94c890f6_d4941a87",
+      "range": {
+        "startLine": 1130,
+        "startChar": 63,
+        "endLine": 1130,
+        "endChar": 75
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31137c0b_39f72adb",
@@ -278,6 +302,30 @@
       "side": 1,
       "message": "No, only in the following CL that introduces VirtualAddressSpace. Should I remove it from this CL and add it to the next one?",
       "parentUuid": "9bf77a65_d881b1fd",
+      "range": {
+        "startLine": 150,
+        "startChar": 14,
+        "endLine": 150,
+        "endChar": 40
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43767ab7_206f30e9",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T14:30:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e725fdbb_63f70fa1",
       "range": {
         "startLine": 150,
         "startChar": 14,

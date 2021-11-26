@@ -33,6 +33,46 @@
       "message": "PTAL at platform-fuchsia.cc",
       "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d057cb7_0af6362b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T14:30:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07664e7c_4539f5cc",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T14:30:05Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 392,
+        "startChar": 54,
+        "endLine": 392,
+        "endChar": 55
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
