@@ -22,6 +22,30 @@
       },
       "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c9542b_019b98e8",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T11:56:15Z",
+      "side": 1,
+      "message": "On that note, how is that supposed to work on Windows with the sandbox?\n\nhttps://docs.microsoft.com/en-us/windows/win32/memory/large-page-support",
+      "parentUuid": "57a12ff0_04810851",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
