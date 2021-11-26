@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00e9d3c_a25c7d58",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Moving this comment over to the new CL after the split",
+      "parentUuid": "5ec79b2b_51f4285e",
+      "revId": "442948fd0d1afb06dff76f09d18ec33c89fe1eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2cba63a_0af3ed7a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-11-25T17:26:39Z",
       "side": 1,
       "message": "Presumably this can just be a const bool on the space? Probably the same for Base and Size. It\u0027s more efficient to just use fields where we can rather than virtual methods.",
+      "revId": "442948fd0d1afb06dff76f09d18ec33c89fe1eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b2370ea_63c114ea",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Moving this comment over to the new CL after the split",
+      "parentUuid": "e2cba63a_0af3ed7a",
       "revId": "442948fd0d1afb06dff76f09d18ec33c89fe1eeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

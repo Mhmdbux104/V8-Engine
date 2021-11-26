@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d25066_05691557",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Sounds good, made it a CHECK. We would otherwise probably fail because VirtualAlloc is used (not VirtualAlloc2) and doesn\u0027t understand MEM_RESERVE_PLACEHOLDER",
+      "parentUuid": "17286e18_082b6740",
+      "range": {
+        "startLine": 986,
+        "startChar": 2,
+        "endLine": 986,
+        "endChar": 8
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d38a7d9a_95099a2d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-26T12:14:23Z",
       "side": 1,
       "message": "I know that this happens in the other CL on a higher level. Can you summarize why we cannot Split() on this level?",
+      "range": {
+        "startLine": 1130,
+        "startChar": 63,
+        "endLine": 1130,
+        "endChar": 75
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c890f6_d4941a87",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "I expanded the comment in platform.h above SplitPlaceholder instead. Let me know if that now better explains why we can\u0027t do the splitting/merging here.",
+      "parentUuid": "d38a7d9a_95099a2d",
       "range": {
         "startLine": 1130,
         "startChar": 63,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9bbe0e_a685a877",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31137c0b_39f72adb",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71e69341_8d0e2c13",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1511c1_b74c40fb",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Ah I guess these should anyway only come with the next CL. I\u0027ll remove them for now",
+      "parentUuid": "71e69341_8d0e2c13",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e069e3eb_a04861c6",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-11-26T12:14:23Z",
       "side": 1,
       "message": "Should we move that up as well?",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b8a341_ce840293",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e069e3eb_a04861c6",
       "range": {
         "startLine": 133,
         "startChar": 6,
@@ -152,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e725fdbb_63f70fa1",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "No, only in the following CL that introduces VirtualAddressSpace. Should I remove it from this CL and add it to the next one?",
+      "parentUuid": "9bf77a65_d881b1fd",
+      "range": {
+        "startLine": 150,
+        "startChar": 14,
+        "endLine": 150,
+        "endChar": 40
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d70b9b9c_6e67529f",
         "filename": "src/base/platform/platform.h",
         "patchSetId": 28
@@ -163,6 +301,30 @@
       "writtenOn": "2021-11-26T12:14:23Z",
       "side": 1,
       "message": "nit: Fuchsia \u0026 Windows: Can we move those to the bottom of the public section to have the common functionality above?",
+      "range": {
+        "startLine": 405,
+        "startChar": 1,
+        "endLine": 405,
+        "endChar": 3
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc8cf64_1ff8c2bf",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d70b9b9c_6e67529f",
       "range": {
         "startLine": 405,
         "startChar": 1,
@@ -190,6 +352,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df08e6f3_65cea6ad",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Ah yeah, no we don\u0027t really need this to be public now that the APIs are instance methods. I\u0027ll remove it",
+      "parentUuid": "2ff93712_e292d985",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e0f5d5a_e733e1a2",
@@ -203,6 +383,42 @@
       "writtenOn": "2021-11-26T12:14:23Z",
       "side": 1,
       "message": "nit: // V8_OS_FUCHSIA",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95c538b_56c84159",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e0f5d5a_e733e1a2",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504214a2_e7876b35",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e0f5d5a_e733e1a2",
       "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +446,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0ee43b_6005ac81",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32dae5a_de16de17",
+      "range": {
+        "startLine": 409,
+        "startChar": 48,
+        "endLine": 409,
+        "endChar": 68
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90e9931c_a1321245",
@@ -247,6 +487,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84094291_c2ba4070",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90e9931c_a1321245",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ed91dd2_eb01f657",
@@ -260,6 +518,24 @@
       "writtenOn": "2021-11-26T12:14:23Z",
       "side": 1,
       "message": "nit: Here and below: define guards",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd0818d_02d4bfa4",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:12:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ed91dd2_eb01f657",
       "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
