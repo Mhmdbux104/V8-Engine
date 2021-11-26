@@ -16,6 +16,24 @@
       "message": "I assume this is for supporting the usecase in layout_object.cc.\nI was under the impression that it\u0027s fine for a finalizer of a dead object to call Destroy on some other live LayoutObject, and that they only need to avoid Destroy being called from the finalizer of the same LayoutObject.\nIf my understanding is correct, I don\u0027t think this helps them.",
       "revId": "eac892aeec4bec15dad929f160de8762f4d7fd1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da238f3d_3c54e910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T15:12:50Z",
+      "side": 1,
+      "message": "See the discussion on the linked CL:\n- It\u0027s fine to call it from a finalizer if a special scope has been opened.\n- It\u0027s not fine in all other cases.\n\nI think this is the API that is needed to check that.",
+      "parentUuid": "b698e90e_d1675112",
+      "revId": "eac892aeec4bec15dad929f160de8762f4d7fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
