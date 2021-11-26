@@ -590,6 +590,10 @@ class PipelineData {
     has_js_wasm_calls_ = has_js_wasm_calls;
   }
 
+  void StoresDefaultToInitializingOrTransitioning(bool value) {
+    simplified_->set_stores_default_to_initializing_or_transitioning(value);
+  }
+
  private:
   Isolate* const isolate_;
 #if V8_ENABLE_WEBASSEMBLY
@@ -2699,6 +2703,8 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
 
   data->BeginPhaseKind("V8.TFLowering");
 
+  data->StoresDefaultToInitializingOrTransitioning(false);
+
   // Trim the graph before typing to ensure all nodes are typed.
   Run<EarlyGraphTrimmingPhase>();
   RunPrintAndVerify(EarlyGraphTrimmingPhase::phase_name(), true);
@@ -2779,6 +2785,9 @@ bool PipelineImpl::OptimizeGraph(Linkage* linkage) {
   Run<EarlyOptimizationPhase>();
   RunPrintAndVerify(EarlyOptimizationPhase::phase_name(), true);
 
+  // Starting with EffectControlLinearization, assume all StoreField's are
+  // initializing or transitioning stores per default.
+  data->StoresDefaultToInitializingOrTransitioning(true);
   Run<EffectControlLinearizationPhase>();
   RunPrintAndVerify(EffectControlLinearizationPhase::phase_name(), true);
 
