@@ -141,10 +141,10 @@ int JSFunction::length() { return shared().length(); }
 ACCESSORS_RELAXED(JSFunction, raw_code, CodeT, kCodeOffset)
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, raw_code, CodeT, kCodeOffset)
 
-DEF_GETTER(JSFunction, code, Code) { return FromCodeT(raw_code(cage_base)); }
+DEF_GETTER(JSFunction, code, CodeT) { return raw_code(cage_base); }
 
-void JSFunction::set_code(Code code, WriteBarrierMode mode) {
-  set_raw_code(ToCodeT(code), mode);
+void JSFunction::set_code(CodeT code, WriteBarrierMode mode) {
+  set_raw_code(code, mode);
 }
 
 DEF_ACQUIRE_GETTER(JSFunction, code, Code) {
@@ -156,9 +156,9 @@ void JSFunction::set_code(Code code, ReleaseStoreTag, WriteBarrierMode mode) {
 }
 
 #ifdef V8_EXTERNAL_CODE_SPACE
-void JSFunction::set_code(CodeT code, WriteBarrierMode mode) {
-  set_raw_code(code, mode);
-}
+// void JSFunction::set_code(CodeT code, WriteBarrierMode mode) {
+//   set_raw_code(code, mode);
+// }
 void JSFunction::set_code(CodeT code, ReleaseStoreTag, WriteBarrierMode mode) {
   set_raw_code(code, kReleaseStore, mode);
 }
@@ -325,7 +325,7 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
 
   Object maybe_code = ACQUIRE_READ_FIELD(*this, kCodeOffset);
   if (!maybe_code.IsCodeT()) return false;
-  Code code = FromCodeT(CodeT::cast(maybe_code), kRelaxedLoad);
+  CodeT code = CodeT::cast(maybe_code);
 
   SharedFunctionInfo shared = SharedFunctionInfo::cast(maybe_shared);
   return !shared.is_compiled() && code.builtin_id() != Builtin::kCompileLazy;
@@ -348,7 +348,7 @@ void JSFunction::ResetIfCodeFlushed(
   if (kBytecodeCanFlush && NeedsResetDueToFlushedBytecode()) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    set_code(*BUILTIN_CODE(GetIsolate(), CompileLazy));
+    set_code(*BUILTIN_CODET(GetIsolate(), CompileLazy));
     raw_feedback_cell().reset_feedback_vector(gc_notify_updated_slot);
     return;
   }
@@ -356,7 +356,7 @@ void JSFunction::ResetIfCodeFlushed(
   DCHECK_IMPLIES(NeedsResetDueToFlushedBaselineCode(), kBaselineCodeCanFlush);
   if (kBaselineCodeCanFlush && NeedsResetDueToFlushedBaselineCode()) {
     // Flush baseline code from the closure if required
-    set_code(*BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
+    set_code(*BUILTIN_CODET(GetIsolate(), InterpreterEntryTrampoline));
   }
 }
 
