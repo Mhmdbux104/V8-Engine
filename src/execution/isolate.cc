@@ -38,6 +38,9 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/debug/debug-frames.h"
+#if V8_ENABLE_WEBASSEMBLY
+#include "src/debug/debug-wasm-objects.h"
+#endif  // V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/deoptimizer/materialized-object-store.h"
@@ -1255,6 +1258,15 @@ Handle<FixedArray> Isolate::GetDetailedStackTrace(
   return Handle<FixedArray>();
 }
 
+Handle<FixedArray> Isolate::GetSimpleStackTrace(
+    Handle<JSReceiver> error_object) {
+  Handle<Name> key_detailed = factory()->stack_trace_symbol();
+  Handle<Object> stack_trace =
+      JSReceiver::GetDataProperty(error_object, key_detailed);
+  if (stack_trace->IsFixedArray()) return Handle<FixedArray>::cast(stack_trace);
+  return factory()->empty_fixed_array();
+}
+
 Address Isolate::GetAbstractPC(int* line, int* column) {
   JavaScriptFrameIterator it(this);
 
@@ -1305,7 +1317,30 @@ Handle<FixedArray> Isolate::CaptureCurrentStackTrace(
           : StackTraceBuilder::CURRENT_SECURITY_CONTEXT;
   options.capture_only_frames_subject_to_debugging = true;
 
-  return CaptureStackTrace(this, factory()->undefined_value(), options);
+  // TODO(bmeurer)
+  auto stack_trace =
+      CaptureStackTrace(this, factory()->undefined_value(), options);
+  for (int i = 0; i < stack_trace->length(); ++i) {
+    auto call_site_info = handle(CallSiteInfo::cast(stack_trace->get(i)), this);
+    auto function_name = CallSiteInfo::GetFunctionName(call_site_info);
+    auto function_debug_name = function_name;
+    if (call_site_info->IsWasm()) {
+      auto instance = handle(call_site_info->GetWasmInstance(), this);
+      auto func_index = call_site_info->GetWasmFunctionIndex();
+      function_debug_name =
+          GetWasmFunctionDebugName(this, instance, func_index);
+    }
+    int flags = 0;
+    if (call_site_info->IsConstructor())
+      flags = StackFrameInfo::IsConstructorBit::update(flags, true);
+    auto stack_frame_info = factory()->NewStackFrameInfo(
+        CallSiteInfo::GetScript(this, call_site_info).ToHandleChecked(),
+        CallSiteInfo::GetLineNumber(call_site_info),
+        CallSiteInfo::GetColumnNumber(call_site_info), function_name,
+        function_debug_name, flags);
+    stack_trace->set(i, *stack_frame_info);
+  }
+  return stack_trace;
 }
 
 void Isolate::PrintStack(FILE* out, PrintStackMode mode) {

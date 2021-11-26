@@ -63,7 +63,7 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   Object GetScriptSourceMappingURL() const;
 
   static Handle<PrimitiveHeapObject> GetEvalOrigin(Handle<CallSiteInfo> info);
-  static Handle<Object> GetFunctionName(Handle<CallSiteInfo> info);
+  static Handle<PrimitiveHeapObject> GetFunctionName(Handle<CallSiteInfo> info);
   static Handle<Object> GetMethodName(Handle<CallSiteInfo> info);
   static Handle<Object> GetTypeName(Handle<CallSiteInfo> info);
 
@@ -85,6 +85,10 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   static bool ComputeLocation(Handle<CallSiteInfo> info,
                               MessageLocation* location);
 
+  // TODO(bmeurer): Make private again.
+  static MaybeHandle<Script> GetScript(Isolate* isolate,
+                                       Handle<CallSiteInfo> info);
+
  private:
   // Bit position in the flag, from least significant bit position.
   DEFINE_TORQUE_GENERATED_CALL_SITE_INFO_FLAGS()
@@ -94,9 +98,6 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
 
   base::Optional<Script> GetScript() const;
   SharedFunctionInfo GetSharedFunctionInfo() const;
-
-  static MaybeHandle<Script> GetScript(Isolate* isolate,
-                                       Handle<CallSiteInfo> info);
 
   TQ_OBJECT_CONSTRUCTORS(CallSiteInfo)
 };

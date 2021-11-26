@@ -57,9 +57,12 @@
 #include "src/objects/megadom-handler-inl.h"
 #include "src/objects/microtask-inl.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/objects.h"
+#include "src/objects/primitive-heap-object.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/property-descriptor-object-inl.h"
 #include "src/objects/scope-info.h"
+#include "src/objects/stack-frame-info-inl.h"
 #include "src/objects/string-set-inl.h"
 #include "src/objects/struct-inl.h"
 #include "src/objects/synthetic-module-inl.h"
@@ -3342,6 +3345,22 @@ Handle<CallSiteInfo> Factory::NewCallSiteInfo(
   info.set_code_offset_or_source_position(code_offset_or_source_position);
   info.set_flags(flags);
   info.set_parameters(*parameters, SKIP_WRITE_BARRIER);
+  return handle(info, isolate());
+}
+
+Handle<StackFrameInfo> Factory::NewStackFrameInfo(
+    Handle<Script> script, int line_number, int column_number,
+    Handle<PrimitiveHeapObject> function_name,
+    Handle<PrimitiveHeapObject> function_debug_name, int flags) {
+  auto info = NewStructInternal<StackFrameInfo>(STACK_FRAME_INFO_TYPE,
+                                                AllocationType::kYoung);
+  DisallowGarbageCollection no_gc;
+  info.set_script(*script, SKIP_WRITE_BARRIER);
+  info.set_line_number(line_number);
+  info.set_column_number(column_number);
+  info.set_function_name(*function_name, SKIP_WRITE_BARRIER);
+  info.set_function_debug_name(*function_debug_name, SKIP_WRITE_BARRIER);
+  info.set_flags(flags);
   return handle(info, isolate());
 }
 

@@ -15,8 +15,8 @@
 #include "src/debug/debug-type-profile.h"
 #include "src/debug/debug.h"
 #include "src/execution/vm-state-inl.h"
-#include "src/objects/call-site-info-inl.h"
 #include "src/objects/js-generator-inl.h"
+#include "src/objects/stack-frame-info-inl.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/strings/string-builder-inl.h"
 
@@ -50,17 +50,11 @@ v8_inspector::V8Inspector* GetInspector(Isolate* isolate) {
 }
 
 Local<String> GetFunctionDebugName(Local<StackFrame> frame) {
-#if V8_ENABLE_WEBASSEMBLY
   auto info = Utils::OpenHandle(*frame);
-  if (info->IsWasm()) {
-    auto isolate = info->GetIsolate();
-    auto instance = handle(info->GetWasmInstance(), isolate);
-    auto func_index = info->GetWasmFunctionIndex();
-    return Utils::ToLocal(
-        i::GetWasmFunctionDebugName(isolate, instance, func_index));
-  }
-#endif  // V8_ENABLE_WEBASSEMBLY
-  return frame->GetFunctionName();
+  auto isolate = info->GetIsolate();
+  auto function_debug_name = i::handle(info->function_debug_name(), isolate);
+  if (!function_debug_name->IsString()) return {};
+  return Utils::ToLocal(i::Handle<i::String>::cast(function_debug_name));
 }
 
 Local<String> GetFunctionDescription(Local<Function> function) {

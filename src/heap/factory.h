@@ -21,6 +21,7 @@
 #include "src/objects/dictionary.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-regexp.h"
+#include "src/objects/primitive-heap-object.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/string.h"
 
@@ -63,6 +64,7 @@ class PromiseResolveThenableJobTask;
 class RegExpMatchInfo;
 class ScriptContextTable;
 class SourceTextModule;
+class StackFrameInfo;
 class StringSet;
 class StoreHandler;
 class SyntheticModule;
@@ -401,6 +403,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                        int code_offset_or_source_position,
                                        int flags,
                                        Handle<FixedArray> parameters);
+  Handle<StackFrameInfo> NewStackFrameInfo(
+      Handle<Script> script, int line_number, int column_number,
+      Handle<PrimitiveHeapObject> function_name,
+      Handle<PrimitiveHeapObject> function_debug_name, int flags);
 
   // Allocate various microtasks.
   Handle<CallableTask> NewCallableTask(Handle<JSReceiver> callable,

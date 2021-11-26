@@ -1,0 +1,16 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+bitfield struct StackFrameInfoFlags extends uint31 {
+  is_constructor: bool: 1 bit;
+}
+
+extern class StackFrameInfo extends Struct {
+  script: Script;
+  line_number: Smi;
+  column_number: Smi;
+  function_name: String|Null;
+  function_debug_name: String|Null;
+  flags: SmiTagged<StackFrameInfoFlags>;
+}
