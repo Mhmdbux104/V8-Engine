@@ -50,6 +50,24 @@
       "message": "Why don\u0027t we use `V8_HOST_ARCH_LOONG64` here like other platform? And I think we should handle loong64 like arm64, because loongarch64 may also support 4K page size, according to https://wiki.debian.org/ArchitectureSpecificsMemo#Summary.",
       "revId": "58ab49d87af040204fa649656497dcc7a44d00bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a3f94e6_e85dbabe",
+        "filename": "test/unittests/heap/cppgc/page-memory-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1528467
+      },
+      "writtenOn": "2021-11-26T06:08:24Z",
+      "side": 1,
+      "message": "The Loongson platform supports a wide range of functions,\nGet it,thanks.",
+      "parentUuid": "eae8595c_9297ef60",
+      "revId": "58ab49d87af040204fa649656497dcc7a44d00bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
