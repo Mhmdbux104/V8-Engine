@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c01172b_136a0012",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2021-11-26T02:05:26Z",
+      "side": 1,
+      "message": "Fit -\u003e Fix? failed -\u003e failure？\nAnd I think the error log below doesn\u0027t provide much information, maybe you could refer to arm64\u0027s CL: https://chromium-review.googlesource.com/c/v8/v8/+/2485494.",
+      "revId": "58ab49d87af040204fa649656497dcc7a44d00bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b82b090_67c22151",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-11-25T19:49:40Z",
       "side": 1,
       "message": "lgtm",
+      "revId": "58ab49d87af040204fa649656497dcc7a44d00bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae8595c_9297ef60",
+        "filename": "test/unittests/heap/cppgc/page-memory-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2021-11-26T02:05:26Z",
+      "side": 1,
+      "message": "Why don\u0027t we use `V8_HOST_ARCH_LOONG64` here like other platform? And I think we should handle loong64 like arm64, because loongarch64 may also support 4K page size, according to https://wiki.debian.org/ArchitectureSpecificsMemo#Summary.",
       "revId": "58ab49d87af040204fa649656497dcc7a44d00bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
