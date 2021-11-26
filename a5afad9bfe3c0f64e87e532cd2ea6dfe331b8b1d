@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb969dc9_ef7a0f5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-26T13:13:27Z",
+      "side": 1,
+      "message": "PTAL at platform-fuchsia.cc",
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
