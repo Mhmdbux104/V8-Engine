@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b698e90e_d1675112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-26T15:07:00Z",
+      "side": 1,
+      "message": "I assume this is for supporting the usecase in layout_object.cc.\nI was under the impression that it\u0027s fine for a finalizer of a dead object to call Destroy on some other live LayoutObject, and that they only need to avoid Destroy being called from the finalizer of the same LayoutObject.\nIf my understanding is correct, I don\u0027t think this helps them.",
+      "revId": "eac892aeec4bec15dad929f160de8762f4d7fd1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
