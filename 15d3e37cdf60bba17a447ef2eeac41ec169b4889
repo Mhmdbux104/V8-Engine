@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46081d61_0bb3cb90",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 8484,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-26T16:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b03e3f01_ae75c26d",
+      "range": {
+        "startLine": 8484,
+        "startChar": 2,
+        "endLine": 8484,
+        "endChar": 13
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8222399_426a031b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-26T11:46:19Z",
       "side": 1,
       "message": "Can we use src/base/flags.h ?",
+      "range": {
+        "startLine": 145,
+        "startChar": 7,
+        "endLine": 145,
+        "endChar": 20
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "784e0bce_62e3fea4",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-26T16:02:30Z",
+      "side": 1,
+      "message": "Reverted to using an enum directly like we used to before this CL.\n(we can\u0027t change the enum to an enum class at the moment; if we change it later, we should use the Flags struct instead.)",
+      "parentUuid": "b8222399_426a031b",
       "range": {
         "startLine": 145,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c0c0ab_dd7c7f8f",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-26T16:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebaddc6f_56d1be42",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 9
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4555e1_d6c6583b",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc400a1_5bbddcf4",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-26T16:02:30Z",
+      "side": 1,
+      "message": "I tried that in a previous version and again now.\nDCHECK_NOT_NULL(isolate_) fails on unittests.",
+      "parentUuid": "9f4555e1_d6c6583b",
+      "range": {
+        "startLine": 165,
+        "startChar": 9,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386111a8_fd0c90b9",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-11-26T11:46:19Z",
       "side": 1,
       "message": "Can we add a shortcut? This seems really slow.",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 19
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f350c09_503695a8",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-26T16:02:30Z",
+      "side": 1,
+      "message": "Can you clarify what you mean? Do you want Isolate to hold a pointer to CppHeap?",
+      "parentUuid": "386111a8_fd0c90b9",
       "range": {
         "startLine": 167,
         "startChar": 11,
