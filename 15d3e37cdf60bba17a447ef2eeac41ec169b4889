@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "840bf88a_919f1704",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T17:47:13Z",
+      "side": 1,
+      "message": "LocalEmbedderHeapTracer-\u003eCppHeap reference as it\u0027s used all over the place.",
+      "parentUuid": "0b2f9154_410b7dfa",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 19
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59177329_f2ac1657",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 11
