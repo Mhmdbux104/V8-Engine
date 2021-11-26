@@ -84,6 +84,23 @@
       "message": "Is there a way to tell the test runner to run this test again with --no-lazy-feedback? (Other than copy-pasting this file and adding a // Flags: --no-lazy-feedback on top..)",
       "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b99735c_dba3421f",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-26T14:16:24Z",
+      "side": 1,
+      "message": "I had some tests that verify the content of trapCalls, but it got lost when I was tweaking the patch. Note to self to add them back.",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
