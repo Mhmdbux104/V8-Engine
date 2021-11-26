@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cfb689e_d30598a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "All just nits and smaller questions, looks good already",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17286e18_082b6740",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "This should be a CHECK?\n\nI have a hard time seeing where we would fail otherwise. I guess in VirtualAlloc as there\u0027s no VirtualAlloc2 available?",
+      "range": {
+        "startLine": 986,
+        "startChar": 2,
+        "endLine": 986,
+        "endChar": 8
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38a7d9a_95099a2d",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "I know that this happens in the other CL on a higher level. Can you summarize why we cannot Split() on this level?",
+      "range": {
+        "startLine": 1130,
+        "startChar": 63,
+        "endLine": 1130,
+        "endChar": 75
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31137c0b_39f72adb",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "nit:  // V8_OS_FUCHSIA",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71e69341_8d0e2c13",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "nit: lexical sort",
+      "range": {
+        "startLine": 124,
+        "startChar": 6,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e069e3eb_a04861c6",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "Should we move that up as well?",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 29
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf77a65_d881b1fd",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "Is this called somewhere in the CL?",
+      "range": {
+        "startLine": 150,
+        "startChar": 14,
+        "endLine": 150,
+        "endChar": 40
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70b9b9c_6e67529f",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "nit: Fuchsia \u0026 Windows: Can we move those to the bottom of the public section to have the common functionality above?",
+      "range": {
+        "startLine": 405,
+        "startChar": 1,
+        "endLine": 405,
+        "endChar": 3
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff93712_e292d985",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "Do we need this one public actually? Are we not constructing a new region from an existing one?",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e0f5d5a_e733e1a2",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "nit: // V8_OS_FUCHSIA",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32dae5a_de16de17",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "Here and below: Should we document the methods here or do you want to to that only on the API parts?",
+      "range": {
+        "startLine": 409,
+        "startChar": 48,
+        "endLine": 409,
+        "endChar": 68
+      },
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90e9931c_a1321245",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "nit: // V8_OS_WIN",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed91dd2_eb01f657",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-26T12:14:23Z",
+      "side": 1,
+      "message": "nit: Here and below: define guards",
+      "revId": "721e99ddd4fed86b07b31e6cce6292248e8902fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
