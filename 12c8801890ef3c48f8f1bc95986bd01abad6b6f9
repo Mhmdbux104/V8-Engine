@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9ec12c_acf16eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-26T09:17:48Z",
+      "side": 1,
+      "message": "Is it possible to add some more deterministic testing for this? To not be dependent on the flaky flag fuzzer?",
+      "revId": "12c8801890ef3c48f8f1bc95986bd01abad6b6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
