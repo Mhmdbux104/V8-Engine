@@ -52,6 +52,138 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5bfae58_aa13affe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-28T14:02:36Z",
+      "side": 1,
+      "message": "Great work, Samuel!",
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2790a1a7_9060daea",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-28T14:02:36Z",
+      "side": 1,
+      "message": "What is this for? Is that for debugging? I wonder if we could put around #ifdef DEBUG.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10145679_e5895e0b",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-28T14:02:36Z",
+      "side": 1,
+      "message": "Same remark as in CreateAddressSpaceReservationInternal.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "273bd362_c76e6313",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-28T14:02:36Z",
+      "side": 1,
+      "message": "This unmap business to align the pointer is pretty sad. I know it was like that before, but I wonder if we can make this better.\n\nIf we are sure we\u0027re allocating inside an AddressSpaceReservation (where vmar has ZX_VM_CAN_MAP_SPECIFIC), we should be able to calculate the output zx_vaddr_t (the variable reservation in this function). It should be something like (base of vmar) + vmar_offset. Therefore we could call vmar.map with the correct aligned offset and avoid the unnecessary unmap call.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6c4f18_0f695b3f",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-28T14:02:36Z",
+      "side": 1,
+      "message": "When do we need to do that?\n\nA SubAddressSpaceReservation will have ZX_VM_CAN_MAP_SPECIFIC, right? So it will always be possible to allocate with ZX_VM_SPECIFIC if vmar_offset !\u003d 0.\nhttps://fuchsia.dev/fuchsia-src/reference/syscalls/vmar_allocate?hl\u003den#:~:text\u003dzx_vm_can_map_specific%20the%20new%20vmar%20can%20have%20subregions%2Fmappings%20created%20with%20zx_vm_specific.%20it%20is%20not%20an%20error%20if%20the%20parent%20does%20not%20have%20zx_vm_can_map_specific%20permissions.\n\nSo, I guess this can only happen when zx::vmar::root_self() (root VMAR) does not have the ZX_VM_CAN_MAP_SPECIFIC. Am I right?\nShould we check this invariant prior to this call? Or at least, should we explain why this reply is necessary?\n\nWe could also check if status !\u003d ZX_OK and if vmar is the same as zx::vmar::root_self, then we can retry. So we don\u0027t need vmar_offset_is_hint.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64942aa1_023224eb",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-28T14:02:36Z",
+      "side": 1,
+      "message": "Nit: Why don\u0027t you return an Optional\u003cAddress...\u003e?\nThat forces the caller to always check if the AddressSpaceReservation is valid.",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07664e7c_4539f5cc",
