@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f67974a_57a9cad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T11:39:42Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "43779a867a0c82b8d5f8242ea92ae557d40bf6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bec1594_7ddaa96f",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T11:39:42Z",
+      "side": 1,
+      "message": "This is not super nice to read (C++17 will understand without \u003c\u003e) but it\u0027s in line with what we do elsewhere where default means non-atomic.",
+      "revId": "43779a867a0c82b8d5f8242ea92ae557d40bf6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c68b06d_8646fbc0",
+        "filename": "src/heap/cppgc/object-view.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T11:39:42Z",
+      "side": 1,
+      "message": "This is where the race happened as we always used a non-atomic accessor.",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "43779a867a0c82b8d5f8242ea92ae557d40bf6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
