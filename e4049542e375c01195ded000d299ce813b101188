@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bebf354_90862d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-29T16:45:52Z",
+      "side": 1,
+      "message": "Thanks for the insightful feedback!\n\n\u003e I am not sure we have enough test coverage of the snapshot generator in V8\n\nGood point. I could imagine two strategies for closing this gap: either add a bunch more cctest cases, or add a --stress-snapshots flag that interrupts execution periodically to take snapshots. Do you know of other strategies, or do you have advice on which option you\u0027d recommend?\n\n\u003e We should probably provide you something like Heap::GetStrongRetainers(HeapObject) that internally sets up a MarkingVisitor for finding the retainers of a single object.\n\nGreat idea; that sounds much cleaner.",
+      "parentUuid": "89c5fbd3_1ed86ddd",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00684f1f_b0d6e860",
         "filename": "src/profiler/DEPS",
         "patchSetId": 2
