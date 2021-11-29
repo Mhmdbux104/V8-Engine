@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84e5e67_6b86fb6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-29T13:54:12Z",
+      "side": 1,
+      "message": "machenbach@ PTAL v8.gni",
+      "revId": "a465fd7cfc8ef9acd02b0c55aae33a706b1ed357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
