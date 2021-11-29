@@ -831,6 +831,7 @@ bool FinalizeDeferredUnoptimizedCompilationJobs(
   return true;
 }
 
+// TODO(v8:11880): avoid roundtrips between cdc and code.
 V8_WARN_UNUSED_RESULT MaybeHandle<Code> GetCodeFromOptimizedCodeCache(
     Handle<JSFunction> function, BytecodeOffset osr_offset,
     CodeKind code_kind) {
@@ -1020,9 +1021,11 @@ Handle<Code> ContinuationForConcurrentOptimization(
       // into the feedback vector.
       STATIC_ASSERT(
           FeedbackVector::kFeedbackVectorMaybeOptimizedCodeIsStoreRelease);
-      function->set_code(function->feedback_vector().optimized_code());
+      // TODO(v8:11880): avoid roundtrips between cdc and code.
+      function->set_code(ToCodeT(function->feedback_vector().optimized_code()));
     }
-    return handle(function->code(), isolate);
+    // TODO(v8:11880): avoid roundtrips between cdc and code.
+    return handle(FromCodeT(function->code()), isolate);
   } else if (function->shared().HasBaselineCode()) {
     CodeT baseline_code = function->shared().baseline_code(kAcquireLoad);
     function->set_code(baseline_code);
@@ -1039,6 +1042,7 @@ enum class GetOptimizedCodeResultHandling {
   kDiscardForTesting,
 };
 
+// TODO(v8:11880): avoid roundtrips between cdc and code.
 MaybeHandle<Code> GetOptimizedCode(
     Isolate* isolate, Handle<JSFunction> function, ConcurrencyMode mode,
     CodeKind code_kind, BytecodeOffset osr_offset = BytecodeOffset::None(),
@@ -1914,7 +1918,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   }
 
   DCHECK(is_compiled_scope->is_compiled());
-  Handle<Code> code = handle(FromCodeT(shared_info->GetCode()), isolate);
+  Handle<CodeT> code = handle(shared_info->GetCode(), isolate);
 
   // Initialize the feedback cell for this JSFunction and reset the interrupt
   // budget for feedback vector allocation even if there is a closure feedback
@@ -1947,7 +1951,9 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
     Handle<Code> maybe_code;
     if (GetOptimizedCode(isolate, function, concurrency_mode, code_kind)
             .ToHandle(&maybe_code)) {
-      code = maybe_code;
+      // TODO(v8:11880): avoid roundtrips between cdc and code.
+      code = V8_EXTERNAL_CODE_SPACE_BOOL ? handle(ToCodeT(*maybe_code), isolate)
+                                         : maybe_code;
     }
   }
 
@@ -3270,17 +3276,19 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
       function->feedback_vector().EvictOptimizedCodeMarkedForDeoptimization(
           function->raw_feedback_cell(), *shared,
           "new function from shared function info");
+      // TODO(v8:11880): avoid roundtrips between cdc and code.
       Code code = function->feedback_vector().optimized_code();
       if (!code.is_null()) {
+        CodeT codet = ToCodeT(code);
         // Caching of optimized code enabled and optimized code found.
-        DCHECK(!code.marked_for_deoptimization());
+        DCHECK(!codet.marked_for_deoptimization());
         DCHECK(function->shared().is_compiled());
 
         // We don't need a release store because the optimized code was
         // stored with release semantics into the vector
         STATIC_ASSERT(
             FeedbackVector::kFeedbackVectorMaybeOptimizedCodeIsStoreRelease);
-        function->set_code(code);
+        function->set_code(codet);
       }
     }
 
