@@ -138,6 +138,30 @@
       },
       "revId": "074d19319bdf24273cd2b67ff89e9b561f45d769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26b0de7_bf1d8649",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-29T12:32:16Z",
+      "side": 1,
+      "message": "Brief answer is: The new code initializes the same fields that were initialized before. After the Counters object is created, the only uninitialized field is histogram_, which is set to nullptr and waiting for the histogram to be created.",
+      "parentUuid": "235767e3_2cdacd60",
+      "range": {
+        "startLine": 234,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 17
+      },
+      "revId": "074d19319bdf24273cd2b67ff89e9b561f45d769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
