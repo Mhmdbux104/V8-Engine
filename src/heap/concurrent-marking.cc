@@ -167,11 +167,13 @@ class ConcurrentMarkingVisitor final
 
   // HeapVisitor override.
   bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
+    return marking_state_.GreyToBlackUnaccounted(object);
   }
 
-  bool ShouldVisitUnaccounted(HeapObject object) {
-    return marking_state_.GreyToBlackUnaccounted(object);
+  void IncrementLiveBytes(HeapObject object, size_t size) {
+    if (size == 0) return;
+    marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
+                                      size);
   }
 
  private:
@@ -255,7 +257,7 @@ class ConcurrentMarkingVisitor final
     Object length = object.unchecked_length(kAcquireLoad);
     // No accounting here to avoid re-reading the length which could already
     // contain a non-SMI value when left-trimming happens concurrently.
-    if (!ShouldVisitUnaccounted(object)) return 0;
+    if (!ShouldVisit(object)) return 0;
     // The cached length must be the actual length as the array is not black.
     // Left trimming marks the array black before over-writing the length.
     DCHECK(length.IsSmi());
@@ -518,6 +520,7 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
             }
           }
           size_t visited_size = visitor.Visit(map, object);
+          visitor.IncrementLiveBytes(object, visited_size);
           if (is_per_context_mode) {
             native_context_stats.IncrementSize(
                 local_marking_worklists.Context(), map, object, visited_size);
