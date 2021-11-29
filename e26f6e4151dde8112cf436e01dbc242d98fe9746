@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38e105ff_2f049be5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-29T22:01:46Z",
+      "side": 1,
+      "message": "\"dubious\"?! That\u0027s the legend, indicating how to read the bit string!",
+      "range": {
+        "startLine": 14,
+        "startChar": 59,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "e26f6e4151dde8112cf436e01dbc242d98fe9746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2a00c7ae_f32cc8b3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,46 @@
       "writtenOn": "2021-11-29T18:52:13Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "e26f6e4151dde8112cf436e01dbc242d98fe9746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f505852a_d4b998ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-29T22:01:46Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e26f6e4151dde8112cf436e01dbc242d98fe9746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c790acd_3b6a74a4",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-11-29T22:01:46Z",
+      "side": 1,
+      "message": "You could add the legend here: \"  slots (sp-\u003efp): \", or if you don\u0027t think we need to print it every time, at least put it here as a comment so anyone wondering about how to read the printed data can look it up, maybe:\n\n  // The order of the printed bits is sp -\u003e fp.",
+      "range": {
+        "startLine": 91,
+        "startChar": 15,
+        "endLine": 91,
+        "endChar": 20
+      },
       "revId": "e26f6e4151dde8112cf436e01dbc242d98fe9746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
