@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffe6dda_35358952",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-29T13:08:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b695ee53_b541d62d",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10145679_e5895e0b",
@@ -153,6 +177,30 @@
       "side": 1,
       "message": "Updated the comment the same way as in CreateAddressSpaceReservationInternal. Let me know what you think.",
       "parentUuid": "10145679_e5895e0b",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1935b111_63fdfe94",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-29T13:08:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "37440328_234acebd",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -210,6 +258,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc77f082_b3b89951",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-29T13:08:54Z",
+      "side": 1,
+      "message": "+1 for a different CL.",
+      "parentUuid": "a86d6f6e_c9797252",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a6c4f18_0f695b3f",
@@ -247,6 +319,30 @@
       "side": 1,
       "message": "So this path is taken from OS::CreateAddressSpaceReservation (so using the root VMAR) when there is already a VMAR or a VMO mapped at the selected address (Fuchsia doesn\u0027t treat the vmar_offset as hint afaik, so will fail if there is something else there, but our OS:: API has a different contract: it treats the address as a hint and tries to find another spot elsewhere if the hint doesn\u0027t work). The root VMAR should have the ZX_VM_CAN_MAP_SPECIFIC flag set, but not 100% sure. I\u0027ll change the comment slightly to make it more clear when this path is taken.\n\nI\u0027d prefer keeping the explicit vmar_offset_is_hint parameter to express whether the offset should be treated as a hint or not instead of encoding that piece of information as `vmar \u003d\u003d vmar::root_self`. Let me know what you think!",
       "parentUuid": "0a6c4f18_0f695b3f",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290d2ae5_ccc6f9b5",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-29T13:08:54Z",
+      "side": 1,
+      "message": "lgtm!",
+      "parentUuid": "3e440d8a_fc34e033",
       "range": {
         "startLine": 154,
         "startChar": 0,
