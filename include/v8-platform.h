@@ -523,6 +523,16 @@ class ZoneBackingAllocator {
 };
 
 /**
+ * Observer used by V8 to notify the embedder about entering/leaving sections
+ * with high throughput of malloc/free operations.
+ */
+class HighAllocationThroughputObserver {
+ public:
+  virtual void EnterSection() {}
+  virtual void LeaveSection() {}
+};
+
+/**
  * V8 Platform abstraction layer.
  *
  * The embedder has to provide an implementation of this interface before
@@ -713,6 +723,16 @@ class Platform {
    */
   virtual void DumpWithoutCrashing() {}
 
+  /**
+   * Allows the embedder to observe sections with high throughput allocation
+   * operations.
+   */
+  virtual HighAllocationThroughputObserver*
+  GetHighAllocationThroughputObserver() {
+    static HighAllocationThroughputObserver default_observer;
+    return &default_observer;
+  }
+
  protected:
   /**
    * Default implementation of current wall-clock time in milliseconds
@@ -720,6 +740,27 @@ class Platform {
    * nothing special needed.
    */
   V8_EXPORT static double SystemClockTimeMillis();
+};
+
+/**
+ * Scope that notifies embedder's observer about entering sections with high
+ * throughput of malloc/free operations.
+ */
+class HighAllocationThroughputScope final {
+ public:
+  explicit HighAllocationThroughputScope(Platform* platform)
+      : observer_(platform->GetHighAllocationThroughputObserver()) {
+    observer_->LeaveSection();
+  }
+
+  HighAllocationThroughputScope(const HighAllocationThroughputScope&) = delete;
+  HighAllocationThroughputScope& operator=(
+      const HighAllocationThroughputScope&) = delete;
+
+  ~HighAllocationThroughputScope() { observer_->EnterSection(); }
+
+ private:
+  HighAllocationThroughputObserver* observer_;
 };
 
 }  // namespace v8

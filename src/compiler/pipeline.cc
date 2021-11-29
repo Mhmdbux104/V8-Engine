@@ -1136,6 +1136,8 @@ class V8_NODISCARD PipelineJobScope {
   ~PipelineJobScope() { data_->set_runtime_call_stats(nullptr); }
 
  private:
+  HighAllocationThroughputScope high_throughput_scope_{
+      V8::GetCurrentPlatform()};
   PipelineData* data_;
 };
 }  // namespace
