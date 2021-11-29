@@ -404,8 +404,11 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::MarkDescriptorArrayBlack(
     VisitMapPointer(descriptors);
     VisitPointers(descriptors, descriptors.GetFirstPointerSlot(),
                   descriptors.GetDescriptorSlot(0));
-    return DescriptorArray::BodyDescriptor::SizeOf(descriptors.map(),
-                                                   descriptors);
+    int size =
+        DescriptorArray::BodyDescriptor::SizeOf(descriptors.map(), descriptors);
+    concrete_visitor()->marking_state()->IncrementLiveBytes2(
+        MemoryChunk::FromHeapObject(descriptors), size);
+    return size;
   }
   return 0;
 }
@@ -489,7 +492,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitMap(Map meta_map,
                                                                 Map map) {
   if (!concrete_visitor()->ShouldVisit(map)) return 0;
   int size = Map::BodyDescriptor::SizeOf(meta_map, map);
-  size += VisitDescriptorsForMap(map);
+  /*size += */ VisitDescriptorsForMap(map);
 
   // Mark the pointer fields of the Map. If there is a transitions array, it has
   // been marked already, so it is fine that one of these fields contains a
