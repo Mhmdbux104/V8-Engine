@@ -219,6 +219,14 @@ try_builder(
 )
 
 try_builder(
+    name = "v8_mac64_compile_rel",
+    bucket = "try",
+    cq_properties = CQ.BLOCK,
+    dimensions = {"os": "Mac-10.15"},
+    use_goma = GOMA.DEFAULT,
+)
+
+try_builder(
     name = "v8_linux_torque_compare",
     bucket = "try",
     cq_properties = CQ.OPTIONAL,
