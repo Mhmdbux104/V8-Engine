@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b695ee53_b541d62d",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T10:02:14Z",
+      "side": 1,
+      "message": "I think this has the same purpose as e.g. this code: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/platform/platform-posix.cc;l\u003d107;drc\u003d7c90567a34c01fdddce465e57a8040ef35d6f5bd it should allow identifying memory mappings associated with V8 from e.g. a process dump or inspection tools. I think it makes sense to have that in release builds as well.",
+      "parentUuid": "2790a1a7_9060daea",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 47
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10145679_e5895e0b",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 29
@@ -105,6 +129,30 @@
       "writtenOn": "2021-11-28T14:02:36Z",
       "side": 1,
       "message": "Same remark as in CreateAddressSpaceReservationInternal.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 70
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37440328_234acebd",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T10:02:14Z",
+      "side": 1,
+      "message": "Updated the comment the same way as in CreateAddressSpaceReservationInternal. Let me know what you think.",
+      "parentUuid": "10145679_e5895e0b",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -140,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a86d6f6e_c9797252",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T10:02:14Z",
+      "side": 1,
+      "message": "Right, it\u0027s kind of sad. In practice, in case we are allocating inside an AddressSpaceReservation, we should never get here because we\u0027ll always be using a vmar_offset (the VirtualAddressSpace API in the follow-up CL ensures that), and `aligned_base \u003d\u003d base`. That is covered by `DCHECK_EQ(0, vmar_offset % alignment);` above. In any case, we still need some kind of additional logic in case we are allocating inside the root VMAR (and not using a hint). We could use the same logic as in CreateAddressSpaceReservationInternal, where we compute the correct ZX_VM_ALIGN_X value and use that. I did split that part out into a helper function now, so it\u0027d be easy to reuse here. I think that would be the best approach for handling this if we always use power-of-two alignments (I think we are). I would prefer doing that as a separate CL though, as there is some chance of unforeseen regressions with that, which I\u0027d like to avoid for this CL.",
+      "parentUuid": "273bd362_c76e6313",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 63
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a6c4f18_0f695b3f",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 29
@@ -151,6 +223,30 @@
       "writtenOn": "2021-11-28T14:02:36Z",
       "side": 1,
       "message": "When do we need to do that?\n\nA SubAddressSpaceReservation will have ZX_VM_CAN_MAP_SPECIFIC, right? So it will always be possible to allocate with ZX_VM_SPECIFIC if vmar_offset !\u003d 0.\nhttps://fuchsia.dev/fuchsia-src/reference/syscalls/vmar_allocate?hl\u003den#:~:text\u003dzx_vm_can_map_specific%20the%20new%20vmar%20can%20have%20subregions%2Fmappings%20created%20with%20zx_vm_specific.%20it%20is%20not%20an%20error%20if%20the%20parent%20does%20not%20have%20zx_vm_can_map_specific%20permissions.\n\nSo, I guess this can only happen when zx::vmar::root_self() (root VMAR) does not have the ZX_VM_CAN_MAP_SPECIFIC. Am I right?\nShould we check this invariant prior to this call? Or at least, should we explain why this reply is necessary?\n\nWe could also check if status !\u003d ZX_OK and if vmar is the same as zx::vmar::root_self, then we can retry. So we don\u0027t need vmar_offset_is_hint.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 50
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e440d8a_fc34e033",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T10:02:14Z",
+      "side": 1,
+      "message": "So this path is taken from OS::CreateAddressSpaceReservation (so using the root VMAR) when there is already a VMAR or a VMO mapped at the selected address (Fuchsia doesn\u0027t treat the vmar_offset as hint afaik, so will fail if there is something else there, but our OS:: API has a different contract: it treats the address as a hint and tries to find another spot elsewhere if the hint doesn\u0027t work). The root VMAR should have the ZX_VM_CAN_MAP_SPECIFIC flag set, but not 100% sure. I\u0027ll change the comment slightly to make it more clear when this path is taken.\n\nI\u0027d prefer keeping the explicit vmar_offset_is_hint parameter to express whether the offset should be treated as a hint or not instead of encoding that piece of information as `vmar \u003d\u003d vmar::root_self`. Let me know what you think!",
+      "parentUuid": "0a6c4f18_0f695b3f",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -184,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c636b98_bb5e3efb",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T10:02:14Z",
+      "side": 1,
+      "message": "Good idea, thanks!",
+      "parentUuid": "64942aa1_023224eb",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 56
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07664e7c_4539f5cc",
@@ -197,6 +317,30 @@
       "writtenOn": "2021-11-26T14:30:05Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 392,
+        "startChar": 54,
+        "endLine": 392,
+        "endChar": 55
+      },
+      "revId": "a5afad9bfe3c0f64e87e532cd2ea6dfe331b8b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1791af24_0f2b6746",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T10:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07664e7c_4539f5cc",
       "range": {
         "startLine": 392,
         "startChar": 54,
