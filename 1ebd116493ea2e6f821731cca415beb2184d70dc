@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "85364713_138b176d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-29T10:56:20Z",
+      "side": 1,
+      "message": "Please drop this suffix (see the comment below).",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4a470226_637215fe",
@@ -14,6 +37,46 @@
       "writtenOn": "2021-11-29T10:37:55Z",
       "side": 1,
       "message": "Torque changes LGTM",
+      "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf56f35_2c8de848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-29T10:56:20Z",
+      "side": 1,
+      "message": "lgtm once the comments are addressed",
+      "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05d6ad1_d229a875",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-29T10:56:20Z",
+      "side": 1,
+      "message": "Please drop this _BOOL suffix here, so that @if(V8_ENABLE_SWISS_NAME_DICTIONARY) would look more like #ifdef.",
+      "range": {
+        "startLine": 51,
+        "startChar": 49,
+        "endLine": 51,
+        "endChar": 54
+      },
       "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
