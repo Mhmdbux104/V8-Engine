@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "700492f9_1649976e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-29T11:45:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "43779a867a0c82b8d5f8242ea92ae557d40bf6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bec1594_7ddaa96f",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed43ccdd_426613d6",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-29T11:45:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4bec1594_7ddaa96f",
+      "revId": "43779a867a0c82b8d5f8242ea92ae557d40bf6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c68b06d_8646fbc0",
@@ -48,6 +83,30 @@
       "writtenOn": "2021-11-29T11:39:42Z",
       "side": 1,
       "message": "This is where the race happened as we always used a non-atomic accessor.",
+      "range": {
+        "startLine": 38,
+        "startChar": 31,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "43779a867a0c82b8d5f8242ea92ae557d40bf6a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccdeefd3_dddc5c9d",
+        "filename": "src/heap/cppgc/object-view.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-29T11:45:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c68b06d_8646fbc0",
       "range": {
         "startLine": 38,
         "startChar": 31,
