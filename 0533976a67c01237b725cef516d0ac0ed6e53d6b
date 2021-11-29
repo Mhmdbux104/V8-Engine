@@ -46,6 +46,30 @@
       },
       "revId": "0533976a67c01237b725cef516d0ac0ed6e53d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbba7ee_3eab5c2f",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T13:48:27Z",
+      "side": 1,
+      "message": "A separate compile-only builder is what was asked for. We don\u0027t want the tester to get triggered to not waste resources. But as commented on the other CL, please choose a proper name.",
+      "parentUuid": "2c042536_e1160fe4",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 32
+      },
+      "revId": "0533976a67c01237b725cef516d0ac0ed6e53d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
