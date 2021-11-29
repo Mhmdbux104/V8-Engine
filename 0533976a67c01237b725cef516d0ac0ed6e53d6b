@@ -94,6 +94,30 @@
       },
       "revId": "0533976a67c01237b725cef516d0ac0ed6e53d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6470c7_c8193242",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T13:58:20Z",
+      "side": 1,
+      "message": "I think we should modify the try_ng pair so that it\u0027s a triple that also includes a compile only bot. It should follow some naming convention compared to the other builder. Then we can again add a hack to our recipe that infers the name for MB and just drop all the MB entries for compile-only trybots.\n\nOne thing that get\u0027s a bit trickies then is how to specify what should block CQ. Nothing? Compile-only? builder/tester? normal vs. branch CQ? Exp or not? Need to think this through...",
+      "parentUuid": "20409de7_3f814f11",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 32
+      },
+      "revId": "0533976a67c01237b725cef516d0ac0ed6e53d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
