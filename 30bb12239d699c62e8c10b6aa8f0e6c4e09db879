@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a1b8468_a8c3d651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T14:23:30Z",
+      "side": 1,
+      "message": "Thanks. It still holds that changes like this can land with no-try",
+      "revId": "30bb12239d699c62e8c10b6aa8f0e6c4e09db879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
