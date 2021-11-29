@@ -16,6 +16,98 @@
       "message": "Hi Jaro!\n\nThis is the CL to explicitly report the breakpoints when hitting a debugger statement. PTAL!",
       "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "981794ad_3210b3c1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-29T12:55:22Z",
+      "side": 1,
+      "message": "Should not this say `has_breakpoints \u0026\u0026 checked.is_null()`?",
+      "range": {
+        "startLine": 580,
+        "startChar": 9,
+        "endLine": 580,
+        "endChar": 46
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43ccab9_fafd801f",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-29T12:55:22Z",
+      "side": 1,
+      "message": "It would be nice if the name suggested what is the return value. Would `GetHitBreakpointsAtCurrentStatement` fit?",
+      "range": {
+        "startLine": 583,
+        "startChar": 31,
+        "endLine": 583,
+        "endChar": 68
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8e1893d_0ab21e86",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-29T12:55:22Z",
+      "side": 1,
+      "message": "Nit: In the previous function, that variable\u0027s name was split differently: `has_breakpoints`. Perhaps split the same way?",
+      "range": {
+        "startLine": 584,
+        "startChar": 34,
+        "endLine": 584,
+        "endChar": 50
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f9a0d3_f4b215e6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-29T12:55:22Z",
+      "side": 1,
+      "message": "Nit: Perhaps change break_points-\u003ebreakpoints everywhere? (This variable name looks inconsistent with the line below.)",
+      "range": {
+        "startLine": 600,
+        "startChar": 6,
+        "endLine": 600,
+        "endChar": 18
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
