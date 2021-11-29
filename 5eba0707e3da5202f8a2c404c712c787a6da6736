@@ -16,6 +16,23 @@
       "message": "Hello,\n\nMichael: would you please take a look at this fix?\n\nYang: would you please take a look at src/profiler?\n\nShu-yu: just FYI, since you added this code in https://chromium-review.googlesource.com/c/v8/v8/+/2051562 .\n\nThanks all!",
       "revId": "5eba0707e3da5202f8a2c404c712c787a6da6736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d0638f_43de489e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362924
+      },
+      "writtenOn": "2021-11-29T22:07:59Z",
+      "side": 1,
+      "message": "Thanks for the FYI and good catch. Certainly wasn\u0027t intended to be dead code... is it possible to craft a test case here? It\u0027ll be brittle, but we already have other FinalizationRegistry tests that are similarly brittle.",
+      "revId": "5eba0707e3da5202f8a2c404c712c787a6da6736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
