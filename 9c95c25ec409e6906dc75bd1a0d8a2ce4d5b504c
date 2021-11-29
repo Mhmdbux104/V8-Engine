@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7f045c_880f97f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-29T15:33:08Z",
+      "side": 1,
+      "message": "Sorry if the CL description is a bit confusing (tried to clarify it a bit):\n- V8_ALLOW_JAVASCRIPT_IN_PROMISE_HOOKS is a node-only feature that should have never shipped in chrome.\n- It is currently unused in chrome, but we still ship code that dynamically checks whether the feature is used (which has needless overhead)\n- We have d8-only tests to make sure we don\u0027t let this feature bit-rod",
+      "parentUuid": "f8a5e9df_d9e4d3ed",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea1c2518_67a3009f",
