@@ -419,6 +419,9 @@ try_ng_pair(
     use_goma = GOMA.DEFAULT,
 )
 
+#TODO(almuthanna): investigate if CQ has to wait for non blocking tester
+# and if it does not consider removing this and changing the configuration
+# of 'v8_mac64_asan_rel' to only block on the compiler.
 try_ng_pair(
     name = "v8_mac64_asan_rel",
     triggered_timeout = 7200,
