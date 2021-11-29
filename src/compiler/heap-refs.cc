@@ -2770,7 +2770,9 @@ BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
 #undef JSFUNCTION_BIMODAL_ACCESSOR_WITH_DEP_C
 
 CodeRef JSFunctionRef::code() const {
-  return MakeRefAssumeMemoryFence(broker(), object()->code(kAcquireLoad));
+  // TODO(v8:11880): avoid roundtrips between cdc and code.
+  return MakeRefAssumeMemoryFence(broker(),
+                                  FromCodeT(object()->code(kAcquireLoad)));
 }
 
 NativeContextRef JSFunctionRef::native_context() const {
