@@ -1136,6 +1136,7 @@ class V8_NODISCARD PipelineJobScope {
   ~PipelineJobScope() { data_->set_runtime_call_stats(nullptr); }
 
  private:
+  StarScanQuarantineDisableScope star_scan_disabler_{V8::GetCurrentPlatform()};
   PipelineData* data_;
 };
 }  // namespace

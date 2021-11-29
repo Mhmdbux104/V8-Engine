@@ -523,6 +523,16 @@ class ZoneBackingAllocator {
 };
 
 /**
+ * Switch used by V8 to disable *Scan allocation quarantining on performance
+ * critical paths.
+ */
+class StarScanQuarantineSwitch {
+ public:
+  virtual void Enable() {}
+  virtual void Disable() {}
+};
+
+/**
  * V8 Platform abstraction layer.
  *
  * The embedder has to provide an implementation of this interface before
@@ -713,6 +723,15 @@ class Platform {
    */
   virtual void DumpWithoutCrashing() {}
 
+  /**
+   * Allows the embedder to specify hooks for enabling/disabling PCScan for
+   * performance critical paths.
+   */
+  virtual StarScanQuarantineSwitch* GetStarScanSwitch() {
+    static StarScanQuarantineSwitch default_switch;
+    return &default_switch;
+  }
+
  protected:
   /**
    * Default implementation of current wall-clock time in milliseconds
@@ -720,6 +739,24 @@ class Platform {
    * nothing special needed.
    */
   V8_EXPORT static double SystemClockTimeMillis();
+};
+
+class StarScanQuarantineDisableScope final {
+ public:
+  explicit StarScanQuarantineDisableScope(Platform* platform)
+      : star_scan_switch_(platform->GetStarScanSwitch()) {
+    star_scan_switch_->Disable();
+  }
+
+  StarScanQuarantineDisableScope(const StarScanQuarantineDisableScope&) =
+      delete;
+  StarScanQuarantineDisableScope& operator=(
+      const StarScanQuarantineDisableScope&) = delete;
+
+  ~StarScanQuarantineDisableScope() { star_scan_switch_->Enable(); }
+
+ private:
+  StarScanQuarantineSwitch* star_scan_switch_;
 };
 
 }  // namespace v8
