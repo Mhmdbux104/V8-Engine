@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "976dd25e_b2cd84bf",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-29T13:54:56Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right! Good catch, thanks! I\u0027ve changed it in patchset 5.",
+      "parentUuid": "981794ad_3210b3c1",
+      "range": {
+        "startLine": 580,
+        "startChar": 9,
+        "endLine": 580,
+        "endChar": 46
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c43ccab9_fafd801f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-29T12:55:22Z",
       "side": 1,
       "message": "It would be nice if the name suggested what is the return value. Would `GetHitBreakpointsAtCurrentStatement` fit?",
+      "range": {
+        "startLine": 583,
+        "startChar": 31,
+        "endLine": 583,
+        "endChar": 68
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a22ea4_b2ed3ee1",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-29T13:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43ccab9_fafd801f",
       "range": {
         "startLine": 583,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5cc816_a2681500",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-29T13:54:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e1893d_0ab21e86",
+      "range": {
+        "startLine": 584,
+        "startChar": 34,
+        "endLine": 584,
+        "endChar": 50
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27f9a0d3_f4b215e6",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-11-29T12:55:22Z",
       "side": 1,
       "message": "Nit: Perhaps change break_points-\u003ebreakpoints everywhere? (This variable name looks inconsistent with the line below.)",
+      "range": {
+        "startLine": 600,
+        "startChar": 6,
+        "endLine": 600,
+        "endChar": 18
+      },
+      "revId": "7124d99fd1a26fe9223b3697151b9649a1fde950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b9fae9_10fba2a6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-11-29T13:54:56Z",
+      "side": 1,
+      "message": "Good point! I checked and mostly break_points is used over breakpoints, so I opted for changing occurrences of breakpoints to break_points in my changes and in one more occurrence of the file now.",
+      "parentUuid": "27f9a0d3_f4b215e6",
       "range": {
         "startLine": 600,
         "startChar": 6,
