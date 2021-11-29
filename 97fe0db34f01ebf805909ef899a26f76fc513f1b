@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf96db2_46c76bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T14:00:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "97fe0db34f01ebf805909ef899a26f76fc513f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a1ce35_1e9f0cd0",
+        "filename": "include/cppgc/common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T14:00:14Z",
+      "side": 1,
+      "message": "cppgc doesn\u0027t really use those on the API, does it?\n\nLet\u0027s not expose but rather convert internally in such a case.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "97fe0db34f01ebf805909ef899a26f76fc513f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
