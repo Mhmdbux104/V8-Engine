@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74a747e_0fe6293d",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1117419
+      },
+      "writtenOn": "2021-11-29T16:32:34Z",
+      "side": 1,
+      "message": "Couldn\u0027t this be Histogram*?",
+      "range": {
+        "startLine": 269,
+        "startChar": 14,
+        "endLine": 269,
+        "endChar": 18
+      },
+      "revId": "5c47acfcae038b8d079a14c74e575471e0ae12a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
