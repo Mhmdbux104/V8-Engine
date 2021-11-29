@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c01b89a8_975d6d1b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1762,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-29T21:51:51Z",
+      "side": 1,
+      "message": "Defer to ishell@ here. Does LookupIterator call user code or do effectful things? It seems okay by my reading.",
+      "parentUuid": "03f25728_510fbc09",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3d3aa9e_6d664de6",
         "filename": "src/ic/ic.cc",
         "patchSetId": 11
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "818de2c5_f4d9790e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-29T21:51:51Z",
+      "side": 1,
+      "message": "Doesn\u0027t JSObject::DefineOwnPropertyIgnoreAttributes already handle NOT_FOUND and TRANSITION at the bottom via Object::AddDataProperty? Is this case necessary?",
+      "parentUuid": "f3d3aa9e_6d664de6",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18d37d0d_a6f0b8c1",
         "filename": "src/ic/ic.cc",
         "patchSetId": 11
@@ -65,6 +101,24 @@
       "writtenOn": "2021-11-26T14:10:19Z",
       "side": 1,
       "message": "This, the TODO below and the TODO in keyed-store-generic.cc all points to https://docs.google.com/document/d/1jvSEvXFHRkxg4JX-j6ho3nRqAF8vZI2Ai7RI8AY54gM/edit, I think the renaming should be done, but it can be done independently from this fix.",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00059d08_acd7a52a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1803,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-29T21:51:51Z",
+      "side": 1,
+      "message": "+1 to keeping the rename CL separate.",
+      "parentUuid": "18d37d0d_a6f0b8c1",
       "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
