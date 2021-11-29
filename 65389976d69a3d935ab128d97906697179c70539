@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89983ab2_9cb880fe",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T13:56:14Z",
+      "side": 1,
+      "message": "High-level comment: We have been naming things very abstractly on our APIs in the past as they may not have a single purpose.\n\nIn this case, e.g., I\u0027d say it\u0027s more about informing the embedder (who takes care of malloc) that we are entering a section of high-throughput malloc/free operations. This is used for PCScan but may also be used for other things.",
+      "range": {
+        "startLine": 529,
+        "startChar": 6,
+        "endLine": 529,
+        "endChar": 30
+      },
+      "revId": "65389976d69a3d935ab128d97906697179c70539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "058575cb_5fb6a432",
         "filename": "include/v8-platform.h",
         "patchSetId": 1
