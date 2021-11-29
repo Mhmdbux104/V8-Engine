@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c78cab1_314619ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T14:15:52Z",
+      "side": 1,
+      "message": "So to ensure I understand correctly: \nThis now enables context promise hooks in D8. Before it was false everywhere, Now it\u0027s on in d8. Could we not get that flip in a separate CL? I find it a bit hidden here.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1c2518_67a3009f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T14:15:52Z",
+      "side": 1,
+      "message": "So this switches all our d8 stand-alone testing to have the new build flag on, while all of chrome testing and what we ship has it off. Is that safe?",
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
