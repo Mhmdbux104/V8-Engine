@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4746a6d6_ee4672ce",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-11-29T23:56:28Z",
+      "side": 1,
+      "message": "Done (renamed HighAllocationThroughputObserver).",
+      "parentUuid": "89983ab2_9cb880fe",
+      "range": {
+        "startLine": 529,
+        "startChar": 6,
+        "endLine": 529,
+        "endChar": 30
+      },
+      "revId": "65389976d69a3d935ab128d97906697179c70539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "058575cb_5fb6a432",
