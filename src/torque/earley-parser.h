@@ -5,6 +5,7 @@
 #ifndef V8_TORQUE_EARLEY_PARSER_H_
 #define V8_TORQUE_EARLEY_PARSER_H_
 
+#include <initializer_list>
 #include <map>
 #include <memory>
 #include <vector>
@@ -248,7 +249,7 @@ class Rule final {
 // used in the parser.
 class Symbol {
  public:
-  Symbol() : Symbol({}) {}
+  Symbol() { *this = std::initializer_list<Rule>{}; }
   Symbol(std::initializer_list<Rule> rules) { *this = rules; }
 
   // Disallow copying and moving to ensure Symbol has a stable address.
