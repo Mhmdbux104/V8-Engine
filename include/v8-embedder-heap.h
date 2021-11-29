@@ -76,11 +76,7 @@ class V8_EXPORT EmbedderHeapTracer {
  public:
   using EmbedderStackState = cppgc::EmbedderStackState;
 
-  enum TraceFlags : uint64_t {
-    kNoFlags = 0,
-    kReduceMemory = 1 << 0,
-    kForced = 1 << 2,
-  };
+  using TraceFlags = cppgc::GarbageCollectionFlags;
 
   /**
    * Interface for iterating through TracedGlobal handles.
