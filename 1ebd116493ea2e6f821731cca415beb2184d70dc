@@ -122,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad35b8ca_3b50bcea",
+        "filename": "BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-29T14:01:42Z",
+      "side": 1,
+      "message": "A new LTS version of Node (Node 18) will eventually be ported to Google3 and we will need to provide a V8 for it. But of course we can add this only to the Node specific version later. Up to you...",
+      "parentUuid": "9e080d19_15a4af5f",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e05d6ad1_d229a875",
