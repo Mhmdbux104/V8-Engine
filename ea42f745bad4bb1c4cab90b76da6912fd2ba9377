@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3593ec_7893a26e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-29T19:04:14Z",
+      "side": 1,
+      "message": "Had to implement our own thread id as the syscall was to slow to put into the hot path.",
+      "revId": "ea42f745bad4bb1c4cab90b76da6912fd2ba9377",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
