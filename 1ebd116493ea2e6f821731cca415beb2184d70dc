@@ -100,6 +100,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e080d19_15a4af5f",
+        "filename": "BUILD.bazel",
+        "patchSetId": 13
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-29T13:53:16Z",
+      "side": 1,
+      "message": "v8_enable_javascript_promise_hooks is only relevant for node (it\u0027s currently enabled in d8 only for getting some test-coverage).\n\nI don\u0027t think we\u0027ll ever need this outside node, WDYT?",
+      "parentUuid": "8040ec91_5468de5a",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e05d6ad1_d229a875",
         "filename": "src/torque/torque-parser.cc",
         "patchSetId": 13
@@ -111,6 +135,30 @@
       "writtenOn": "2021-11-29T10:56:20Z",
       "side": 1,
       "message": "Please drop this _BOOL suffix here, so that @if(V8_ENABLE_SWISS_NAME_DICTIONARY) would look more like #ifdef.",
+      "range": {
+        "startLine": 51,
+        "startChar": 49,
+        "endLine": 51,
+        "endChar": 54
+      },
+      "revId": "1ebd116493ea2e6f821731cca415beb2184d70dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2418895_62e15c79",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-29T13:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e05d6ad1_d229a875",
       "range": {
         "startLine": 51,
         "startChar": 49,
