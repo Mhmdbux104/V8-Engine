@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab821cc6_7e46e7ac",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-29T01:20:08Z",
+      "side": 1,
+      "message": "Please see patchset 13. Is that what you meant?",
+      "parentUuid": "840bf88a_919f1704",
+      "range": {
+        "startLine": 167,
+        "startChar": 11,
+        "endLine": 167,
+        "endChar": 19
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59177329_f2ac1657",
         "filename": "src/heap/embedder-tracing.h",
         "patchSetId": 11
@@ -297,6 +321,30 @@
       "writtenOn": "2021-11-26T11:46:19Z",
       "side": 1,
       "message": "Same here: Shortcut would be great",
+      "range": {
+        "startLine": 173,
+        "startChar": 11,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "15d3e37cdf60bba17a447ef2eeac41ec169b4889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a12f44_bbd90704",
+        "filename": "src/heap/embedder-tracing.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-29T01:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59177329_f2ac1657",
       "range": {
         "startLine": 173,
         "startChar": 11,
