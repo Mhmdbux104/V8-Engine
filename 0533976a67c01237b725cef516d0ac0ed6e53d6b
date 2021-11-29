@@ -70,6 +70,30 @@
       },
       "revId": "0533976a67c01237b725cef516d0ac0ed6e53d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20409de7_3f814f11",
+        "filename": "builders/try.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-29T13:54:12Z",
+      "side": 1,
+      "message": "Ack: We can modify the try_ng_pair function to have this capability but the submitted CL has to wait for the tester to finish. I have added a TODO to investigate that in the future.",
+      "parentUuid": "2c042536_e1160fe4",
+      "range": {
+        "startLine": 222,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 32
+      },
+      "revId": "0533976a67c01237b725cef516d0ac0ed6e53d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
