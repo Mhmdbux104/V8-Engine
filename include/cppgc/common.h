@@ -24,6 +24,24 @@ enum class EmbedderStackState {
   kNoHeapPointers,
 };
 
+/**
+ * Indicator of special garbage collection modes.
+ */
+enum GarbageCollectionFlags {
+  /**
+   * Normal garbage collection.
+   */
+  kNoFlags = 0,
+  /**
+   * Memory reducing garbage collection.
+   */
+  kReduceMemory = 1 << 0,
+  /**
+   * Forced garbage collection. Used for testing purposes.
+   */
+  kForced = 1 << 2,
+};
+
 }  // namespace cppgc
 
 #endif  // INCLUDE_CPPGC_COMMON_H_
