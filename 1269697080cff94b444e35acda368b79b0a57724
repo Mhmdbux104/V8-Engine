@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1841eb_095375c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T17:35:40Z",
+      "side": 1,
+      "message": "Follow-up CL as discussed :)",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "662c6415_1f45d619",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T17:35:40Z",
+      "side": 1,
+      "message": "This DCHECK is probably wrong (here and in CreateAddressSpaceReservationInternal), since `base + vmar_offset` must be aligned, but not necessarily `vmar_offset` itself. I\u0027ll remove it.",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1559da9c_046e7ca7",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-29T17:35:40Z",
+      "side": 1,
+      "message": "We could also replace this `if` here and in CreateAddressSpaceReservationInternal with a CHECK and then get rid of some of the DCHECKs. That would probably make it a bit easier to debug any issues due to the alignment requirements, and I think it\u0027s fair to consider that a bug in the caller.",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
