@@ -16,6 +16,23 @@
       "message": "Thanks for the review Jaro! ",
       "revId": "82865533c8bccdb2b952810e1016954a35edfca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77917f4a_767191b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-11-29T14:12:14Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "revId": "82865533c8bccdb2b952810e1016954a35edfca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
