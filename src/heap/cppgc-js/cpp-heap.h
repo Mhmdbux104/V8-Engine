@@ -134,7 +134,8 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   Isolate* isolate() const { return isolate_; }
 
-  std::unique_ptr<CppMarkingState> CreateCppMarkingState();
+  std::unique_ptr<CppMarkingState> CreateCppMarkingState(
+      bool is_mutator_thread);
 
  private:
   void FinalizeIncrementalGarbageCollectionIfNeeded(

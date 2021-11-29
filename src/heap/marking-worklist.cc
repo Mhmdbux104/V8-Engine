@@ -100,14 +100,16 @@ const Address MarkingWorklists::Local::kSharedContext;
 const Address MarkingWorklists::Local::kOtherContext;
 
 MarkingWorklists::Local::Local(MarkingWorklists* global)
-    : Local(global, nullptr) {}
+    : Local(global, nullptr, true) {}
 
-MarkingWorklists::Local::Local(MarkingWorklists* global, CppHeap* cpp_heap)
+MarkingWorklists::Local::Local(MarkingWorklists* global, CppHeap* cpp_heap,
+                               bool is_mutator_thread)
     : on_hold_(global->on_hold()),
       embedder_(global->embedder()),
       is_per_context_mode_(false),
-      cpp_marking_state_(cpp_heap ? cpp_heap->CreateCppMarkingState()
-                                  : nullptr) {
+      cpp_marking_state_(
+          cpp_heap ? cpp_heap->CreateCppMarkingState(is_mutator_thread)
+                   : nullptr) {
   if (global->context_worklists().empty()) {
     MarkingWorklist::Local shared(global->shared());
     active_ = std::move(shared);
@@ -178,7 +180,7 @@ bool MarkingWorklists::Local::IsEmpty() {
 bool MarkingWorklists::Local::IsEmbedderEmpty() const {
   if (cpp_marking_state_) {
     DCHECK(embedder_.IsLocalAndGlobalEmpty());
-    return cpp_marking_state_->IsLocalEmpty();
+    return true;
   }
   return embedder_.IsLocalAndGlobalEmpty();
 }
