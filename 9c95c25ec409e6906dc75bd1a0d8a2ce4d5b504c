@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02001d9_ec0e4024",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T15:39:10Z",
+      "side": 1,
+      "message": "Sg, but could we not make some builder also set the new build flag to false in d8? I\u0027d feel better if what we ship in chrome is standard on most builders and other stuff is exceptional. Could not some existing builders via MB config set this flag to false explicitly? We don\u0027t need to test the true-case on all builders, right?",
+      "parentUuid": "2c7f045c_880f97f2",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea1c2518_67a3009f",
