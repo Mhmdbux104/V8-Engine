@@ -73,6 +73,30 @@
       },
       "revId": "924af1fe5e33de105ad31cb790532e47f6e052bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4b37eb_a0d1145f",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-11-29T14:18:24Z",
+      "side": 1,
+      "message": "We will remove this TODO and rely on the one in `try.star` instead",
+      "parentUuid": "c9a5e7fd_905779ed",
+      "range": {
+        "startLine": 422,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 55
+      },
+      "revId": "924af1fe5e33de105ad31cb790532e47f6e052bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
