@@ -313,6 +313,10 @@ class MajorMarkingState final
     chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
   }
 
+  void IncrementLiveBytes2(MemoryChunk* chunk, intptr_t by) {
+    // only used by concurrent marker
+  }
+
   intptr_t live_bytes(MemoryChunk* chunk) const {
     return chunk->live_byte_count_.load(std::memory_order_relaxed);
   }

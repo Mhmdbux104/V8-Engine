@@ -33,6 +33,7 @@ class WeakObjects;
 
 struct MemoryChunkData {
   intptr_t live_bytes;
+  intptr_t live_bytes2;
   std::unique_ptr<TypedSlots> typed_slots;
 };
 

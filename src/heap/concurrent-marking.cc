@@ -53,6 +53,11 @@ class ConcurrentMarkingState final
     (*memory_chunk_data_)[chunk].live_bytes += by;
   }
 
+  void IncrementLiveBytes2(MemoryChunk* chunk, intptr_t by) {
+    size_t current = (*memory_chunk_data_)[chunk].live_bytes2 += by;
+    CHECK_EQ((*memory_chunk_data_)[chunk].live_bytes, current);
+  }
+
   // The live_bytes and SetLiveBytes methods of the marking state are
   // not used by the concurrent marker.
 
@@ -172,6 +177,12 @@ class ConcurrentMarkingVisitor final
 
   bool ShouldVisitUnaccounted(HeapObject object) {
     return marking_state_.GreyToBlackUnaccounted(object);
+  }
+
+  void IncrementLiveBytes2(HeapObject object, size_t size) {
+    if (size == 0) return;
+    marking_state_.IncrementLiveBytes2(MemoryChunk::FromHeapObject(object),
+                                       size);
   }
 
  private:
@@ -518,6 +529,7 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
             }
           }
           size_t visited_size = visitor.Visit(map, object);
+          visitor.IncrementLiveBytes2(object, visited_size);
           if (is_per_context_mode) {
             native_context_stats.IncrementSize(
                 local_marking_worklists.Context(), map, object, visited_size);
@@ -654,6 +666,7 @@ void ConcurrentMarking::FlushMemoryChunkData(
       // Pages with zero live bytes might be already unmapped.
       MemoryChunk* memory_chunk = pair.first;
       MemoryChunkData& data = pair.second;
+      CHECK_EQ(data.live_bytes, data.live_bytes2);
       if (data.live_bytes) {
         marking_state->IncrementLiveBytes(memory_chunk, data.live_bytes);
       }
@@ -674,6 +687,7 @@ void ConcurrentMarking::ClearMemoryChunkData(MemoryChunk* chunk) {
     auto it = task_state_[i].memory_chunk_data.find(chunk);
     if (it != task_state_[i].memory_chunk_data.end()) {
       it->second.live_bytes = 0;
+      it->second.live_bytes2 = 0;
       it->second.typed_slots.reset();
     }
   }
