@@ -39,6 +39,30 @@
       },
       "revId": "97fe0db34f01ebf805909ef899a26f76fc513f1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61eacda2_e760344e",
+        "filename": "include/cppgc/common.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-29T15:18:59Z",
+      "side": 1,
+      "message": "Done (ended up using src/bse/flags.h)",
+      "parentUuid": "f5a1ce35_1e9f0cd0",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 27
+      },
+      "revId": "97fe0db34f01ebf805909ef899a26f76fc513f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
