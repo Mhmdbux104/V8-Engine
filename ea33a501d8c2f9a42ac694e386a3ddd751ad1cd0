@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db229f9c_99a8bfcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-11-29T10:07:30Z",
+      "side": 1,
+      "message": "Thank you both so much for the feedback!\n\nI just realised, that my logic in store-store elimination is not correct 😞\nRight now I remove initializing or transitioning stores from the observable set that happen _after_ an allocation, instead of correctly handling initializing or transitioning stores observed by allocation.\nI will have to think about the best solution and also try to create a test-case catching this wrong behaviour.",
+      "revId": "ea33a501d8c2f9a42ac694e386a3ddd751ad1cd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
