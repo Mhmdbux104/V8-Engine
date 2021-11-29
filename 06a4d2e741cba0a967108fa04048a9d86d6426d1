@@ -46,6 +46,30 @@
       },
       "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007b5d11_244bf759",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-11-29T04:43:41Z",
+      "side": 1,
+      "message": "Thank you, we will update this patch after AddressSpaceReservation landed.\n\nAbout Windows, it seems windows haven\u0027t fully supported THP (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1119330).\nAs for now, we want enable THP on Linux and CROS.",
+      "parentUuid": "34c9542b_019b98e8",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
