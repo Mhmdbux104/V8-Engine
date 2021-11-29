@@ -22,6 +22,30 @@
       },
       "revId": "5c47acfcae038b8d079a14c74e575471e0ae12a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d75823_8c3bbd35",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-11-29T16:42:44Z",
+      "side": 1,
+      "message": "This is a field of class v8::internal::Histogram. It really points to a Blink side base::Histogram but, as I understand it, V8 does not want to know anything about this type. Blink\u0027s CreateHistogram function explicitly returns a void pointer.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/bindings/v8_per_isolate_data.h;drc\u003dfd6c57eb9f624b7e8017ff4240f7e4e901d39572;l\u003d289",
+      "parentUuid": "a74a747e_0fe6293d",
+      "range": {
+        "startLine": 269,
+        "startChar": 14,
+        "endLine": 269,
+        "endChar": 18
+      },
+      "revId": "5c47acfcae038b8d079a14c74e575471e0ae12a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
