@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd95e0d4_dc0f9eb5",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-11-29T13:45:05Z",
+      "side": 1,
+      "message": "This needs to have asan in the name, since this is an asan compile-only bot. E.g. the counterpart to the bot below v8_mac64_asan_rel_ng and not the counterpart to v8_mac64_rel_ng",
+      "range": {
+        "startLine": 283,
+        "startChar": 7,
+        "endLine": 283,
+        "endChar": 30
+      },
+      "revId": "2d9454cf5f37c9342a01390bbc819eaeef3105d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
