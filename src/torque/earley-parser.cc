@@ -54,6 +54,8 @@ base::Optional<ParseResult> Rule::RunAction(const Item* completed_item,
   MatchedInput matched_input = completed_item->GetMatchedInput(tokens);
   CurrentSourcePosition::Scope pos_scope(matched_input.pos);
   ParseResultIterator iterator(std::move(results), matched_input);
+  // Make sure the parse action consumed all the child results.
+  CHECK(!iterator.HasNext());
   return action_(&iterator);
 }
 
