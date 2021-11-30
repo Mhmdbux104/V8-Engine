@@ -356,6 +356,13 @@
   'intl402/NumberFormat/prototype/formatToParts/signDisplay-negative-ko-KR': [FAIL],
   'intl402/NumberFormat/prototype/formatToParts/signDisplay-negative-zh-TW': [FAIL],
   'intl402/NumberFormat/prototype/resolvedOptions/roundingMode': [FAIL],
+  'intl402/NumberFormat/prototype/format/useGrouping-extended-de-DE': [FAIL],
+  'intl402/NumberFormat/prototype/format/useGrouping-extended-en-IN': [FAIL],
+  'intl402/NumberFormat/prototype/format/useGrouping-extended-en-US': [FAIL],
+  'intl402/NumberFormat/test-option-useGrouping-extended': [FAIL],
+
+  # https://chromium-review.googlesource.com/c/v8/v8/+/3307685
+  'intl402/Locale/prototype/weekInfo/output-object-keys': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11989
   'built-ins/ShadowRealm/constructor': [FAIL],
