@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d6d5ef_51e36ad3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-30T16:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d08921e1_698c45f8",
+      "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e548c531_8c53f6ff",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "AstValueFactory::Internalize doesn\u0027t do anything if it\u0027s already done. ResetStrings removes all already internalized strings from the list of strings-to-internalize.",
       "parentUuid": "61ecf903_097bf3b4",
+      "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2288f92_c228f73a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-30T16:51:37Z",
+      "side": 1,
+      "message": "It turns out that we can do this the other way around - instead of looking them up from the scope info to update their indices, we can just loop through all the variables saved in the scope info and look them up from the local maps to update the indices (I guess we could also loop the hash maps too, but looking them up from the hash maps should be faster than looking them up from the ScopeInfo which is linear, so that\u0027s what I did). I also tried to get rid of the shadow scope, but then we\u0027d hit already_resolved_ checks everywhere when unresolved references are being tracked in it, so I still went with the shadow scope.",
+      "parentUuid": "b20d2b33_d3e61f02",
       "revId": "1a0184b957e9d0f6c88c5f399b54b5d27f5772f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

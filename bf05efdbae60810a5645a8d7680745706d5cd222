@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7a555a_acea7647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-30T16:51:37Z",
+      "side": 1,
+      "message": "Toon, PTAL - I think I\u0027ve finished most of the suggestions.\n\nI also discovered a typo in heap-symbols.h (so the static home object variable was declared with the name \".static_home_object\" but saved in the ScopeInfo with the name \"._static_home_object\"), not sure why this wasn\u0027t an issue before, this patch tries to restore variable information from the ScopeInfo by matching the variable names so this mismatch is exposed.",
+      "revId": "bf05efdbae60810a5645a8d7680745706d5cd222",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
