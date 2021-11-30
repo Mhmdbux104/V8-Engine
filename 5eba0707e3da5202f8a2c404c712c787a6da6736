@@ -33,6 +33,24 @@
       "message": "Thanks for the FYI and good catch. Certainly wasn\u0027t intended to be dead code... is it possible to craft a test case here? It\u0027ll be brittle, but we already have other FinalizationRegistry tests that are similarly brittle.",
       "revId": "5eba0707e3da5202f8a2c404c712c787a6da6736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5502b2_7b03d355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-30T00:08:24Z",
+      "side": 1,
+      "message": "Great point, thanks. I\u0027ve added a test that is very similar to the existing test finalizationregistry-independent-lifetime.js. That existing test verified that finalizers don\u0027t run when there is only one registry; the new one verifies that finalizers in a second registry don\u0027t run even when a first dirty registry is still alive. I don\u0027t see any guarantee that the two registries will be ordered in the dirty list in the order I want, but I did see a test failure without this fix, so maybe it\u0027s good enough.",
+      "parentUuid": "44d0638f_43de489e",
+      "revId": "5eba0707e3da5202f8a2c404c712c787a6da6736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
