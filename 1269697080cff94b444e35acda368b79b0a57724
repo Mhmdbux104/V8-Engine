@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42312462_d75c8b3b",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-30T12:43:24Z",
+      "side": 1,
+      "message": "I think that doesn\u0027t quite work because we\u0027d either have failed and returned nullptr, or succeeded, but not at vmar_offset. If we do get to the `return reinterpret_cast\u003cvoid*\u003e(address);`, then `address` is guaranteed to be correctly aligned by the kernel.\nI\u0027ve now added DCHECKs in the caller. There are only two places that need them (the callers from AddressSpaceReservation::X don\u0027t need those checks because they don\u0027t have alignment requirements)",
+      "parentUuid": "78c8c3b8_6359d5ae",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1559da9c_046e7ca7",
