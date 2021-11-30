@@ -3559,6 +3559,11 @@ void Isolate::CreateAndSetEmbeddedBlob() {
 }
 
 void Isolate::MaybeRemapEmbeddedBuiltinsIntoCodeRange() {
+#if V8_TARGET_ARCH_ARM64
+  // Temporarily disable off-heap trampoline inlining for all builtins on Arm64.
+  // Thus builtin remapping is not required.
+  if ((true)) return;
+#endif
   if (!is_short_builtin_calls_enabled() || !RequiresCodeRange()) {
     return;
   }

@@ -533,6 +533,12 @@ bool Builtins::CodeObjectIsExecutable(Builtin builtin) {
   // that they are builtins at generation time. E.g.
   //   f = Array.of;
   //   f(1, 2, 3);
+
+#if V8_TARGET_ARCH_ARM64
+  // Temporarily disable off-heap trampoline inlining for all builtins on Arm64.
+  if ((true)) return true;
+#endif
+
   // TODO(delphick): This is probably too loose but for now Wasm can call any JS
   // linkage builtin via its Code object. Once Wasm is fixed this can either be
   // tighted or removed completely.

@@ -82,6 +82,11 @@ AssemblerOptions AssemblerOptions::Default(Isolate* isolate) {
       (options.code_range_start != kNullAddress) &&
       // Serialization of RUNTIME_ENTRY reloc infos is not supported yet.
       !serializer;
+#if V8_TARGET_ARCH_ARM64
+  // Temporarily disable off-heap trampoline inlining on Arm64.
+  options.inline_offheap_trampolines = false;
+  options.short_builtin_calls = false;
+#endif
   return options;
 }
 
