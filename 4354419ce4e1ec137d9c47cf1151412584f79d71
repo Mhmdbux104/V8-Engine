@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a8abbb_54e9201a",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-30T20:13:37Z",
+      "side": 1,
+      "message": "I found this confusing and see that UCalendarDaysOfWeek is 1-based starting at UCAL_SUNDAY, thus this logic here. Does ICU guarantee those values to not change?\n\nMight be a bit clearer to have an OrdinalToUCalendarDaysOfWeek helper that does a switch() and manually returns the UCAL_XXXDAY values.",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 73
+      },
+      "revId": "4354419ce4e1ec137d9c47cf1151412584f79d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
