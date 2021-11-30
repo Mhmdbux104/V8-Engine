@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f2edd6_30ad9db9",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-30T13:55:51Z",
+      "side": 1,
+      "message": "oh nice, thanks for checking, will do in a separate CL then.",
+      "parentUuid": "cb582887_dc1e8d68",
+      "range": {
+        "startLine": 247,
+        "startChar": 22,
+        "endLine": 247,
+        "endChar": 42
+      },
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71fe111d_91f3fdf5",
