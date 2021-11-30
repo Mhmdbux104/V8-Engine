@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26d5b89f_3671dfff",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T15:02:46Z",
+      "side": 1,
+      "message": "Fair enough. lgtm!",
+      "parentUuid": "42312462_d75c8b3b",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1559da9c_046e7ca7",
