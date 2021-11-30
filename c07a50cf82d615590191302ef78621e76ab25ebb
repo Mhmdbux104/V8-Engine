@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e541674_a6726953",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-30T13:59:38Z",
+      "side": 1,
+      "message": "Yeah this is from chrome\u0027s startup cache on CNN (which has quite a few iframes).\n\nI\u0027m not 100% certain this pays of (we do get 9 instance type checks for the fall-through case otherwise).\n\nI will measure again locally.",
+      "parentUuid": "71fe111d_91f3fdf5",
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7cd69d88_4ecd8379",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 8
@@ -95,6 +113,30 @@
       "writtenOn": "2021-11-11T06:43:54Z",
       "side": 1,
       "message": "rehashing",
+      "range": {
+        "startLine": 472,
+        "startChar": 65,
+        "endLine": 472,
+        "endChar": 74
+      },
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1c8a64_3475f162",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-30T13:59:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cd69d88_4ecd8379",
       "range": {
         "startLine": 472,
         "startChar": 65,
@@ -118,6 +160,24 @@
       "writtenOn": "2021-11-11T06:43:54Z",
       "side": 1,
       "message": "If it\u0027s because of rehashing, please remove this DCHECK and let\u0027s rely on the understandable NeedsRehashing in the next line.",
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eac738b_3b4d1b69",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-30T13:59:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bcab853_d89ddc68",
       "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
