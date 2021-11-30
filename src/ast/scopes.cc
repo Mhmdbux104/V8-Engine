@@ -1874,6 +1874,8 @@ void Scope::Print(int n) {
     if (scope->needs_private_name_context_chain_recalc()) {
       Indent(n1, "// needs #-name context chain recalc\n");
     }
+    Indent(n1, "// ");
+    PrintF("%s\n", FunctionKind2String(scope->function_kind()));
   }
   if (num_stack_slots_ > 0) {
     Indent(n1, "// ");
@@ -2663,6 +2665,65 @@ bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
   }
 }
 
+void ClassScope::PrepareReparseForInitialization(
+    Isolate* isolate, AstValueFactory* ast_value_factory,
+    ClassScope* reparsed_scope) {
+  // Set a forwarding reference in the reparsed scope so that later
+  // when unresolved private names are encountered, they are stored
+  // in the deserialized scope instead.
+  reparsed_scope->forwarded_scope_ = this;
+  DCHECK(!scope_info_.is_null());
+  DCHECK(!scope_info_->IsEmpty());
+}
+
+Variable* ClassScope::UpdateReparsedVariable(Variable* reparsed_variable) {
+  const AstRawString* name = reparsed_variable->raw_name();
+  Variable* var = nullptr;
+  if (name->IsPrivateName()) {
+    var = LookupPrivateNameInScopeInfo(name);
+  } else {
+    var = LookupInScopeInfo(name, this);
+  }
+  DCHECK_NOT_NULL(var);
+  // Update the initializer position because those are not available
+  // in the ScopeInfo.
+  var->set_initializer_position(reparsed_variable->initializer_position());
+  return var;
+}
+
+void ClassScope::ReplaceReparsedClassScope(AstNodeFactory* ast_node_factory,
+                                           ClassScope* reparsed_scope) {
+  DCHECK_EQ(outer_scope_, reparsed_scope->outer_scope());
+  Scope* outer = outer_scope_;
+
+  // reparsed_scope->unresolved_list_ can be non-empty here, but that should
+  // only contain VariableProxies in the heritage position, which we don't
+  // need to care about during instance member initialization.
+  DCHECK_IMPLIES(
+      reparsed_scope->GetRareData() != nullptr,
+      reparsed_scope->GetRareData()->unresolved_private_names.is_empty());
+
+  outer->RemoveInnerScope(reparsed_scope);
+  outer->RemoveInnerScope(this);
+  outer->AddInnerScope(this);
+
+  DCHECK_NULL(inner_scope_);
+  if (reparsed_scope->inner_scope_ != nullptr) {
+    Scope* scope = reparsed_scope->inner_scope_;
+    scope->outer_scope_ = this;
+    while (scope->sibling_ != nullptr) {
+      scope = scope->sibling_;
+      scope->outer_scope_ = this;
+    }
+    scope->sibling_ = this->inner_scope_;
+    this->inner_scope_ = scope;
+  }
+
+  VariableProxy* unresolved = ResolvePrivateNamesPartially();
+  DCHECK_NULL(unresolved);
+  USE(unresolved);
+}
+
 Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
                                          VariableMode mode,
                                          IsStaticFlag is_static_flag,
@@ -2686,6 +2747,7 @@ Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
 }
 
 Variable* ClassScope::LookupLocalPrivateName(const AstRawString* name) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr) {
     return nullptr;
@@ -2694,6 +2756,7 @@ Variable* ClassScope::LookupLocalPrivateName(const AstRawString* name) {
 }
 
 UnresolvedList::Iterator ClassScope::GetUnresolvedPrivateNameTail() {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr) {
     return UnresolvedList::Iterator();
@@ -2702,6 +2765,7 @@ UnresolvedList::Iterator ClassScope::GetUnresolvedPrivateNameTail() {
 }
 
 void ClassScope::ResetUnresolvedPrivateNameTail(UnresolvedList::Iterator tail) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr ||
       rare_data->unresolved_private_names.end() == tail) {
@@ -2719,6 +2783,7 @@ void ClassScope::ResetUnresolvedPrivateNameTail(UnresolvedList::Iterator tail) {
 
 void ClassScope::MigrateUnresolvedPrivateNameTail(
     AstNodeFactory* ast_node_factory, UnresolvedList::Iterator tail) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr ||
       rare_data->unresolved_private_names.end() == tail) {
@@ -2749,6 +2814,7 @@ void ClassScope::MigrateUnresolvedPrivateNameTail(
 
 Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
   DCHECK(!scope_info_.is_null());
+  DCHECK_NULL(forwarded_scope_);
   DCHECK_NULL(LookupLocalPrivateName(name));
   DisallowGarbageCollection no_gc;
 
@@ -2775,6 +2841,7 @@ Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
 }
 
 Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
+  DCHECK_NULL(forwarded_scope_);
   DCHECK(!proxy->is_resolved());
 
   for (PrivateNameScopeIterator scope_iter(this); !scope_iter.Done();
@@ -2794,6 +2861,7 @@ Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
 }
 
 bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
+  DCHECK_NULL(forwarded_scope_);
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr || rare_data->unresolved_private_names.is_empty()) {
     return true;
@@ -2823,6 +2891,12 @@ bool ClassScope::ResolvePrivateNames(ParseInfo* info) {
 }
 
 VariableProxy* ClassScope::ResolvePrivateNamesPartially() {
+  if (forwarded_scope_) {
+    // We will do this later in ClassScope::ReplaceReparsedClassScope
+    // after the private name variables are deserialized from the ScopeInfo.
+    return nullptr;
+  }
+
   RareData* rare_data = GetRareData();
   if (rare_data == nullptr || rare_data->unresolved_private_names.is_empty()) {
     return nullptr;
