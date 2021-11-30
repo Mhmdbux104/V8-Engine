@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c3f763_5e0f4cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T10:46:19Z",
+      "side": 1,
+      "message": "Thanks for looking at this, Samuel!",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "662c6415_1f45d619",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a5af54f_a2ab55f0",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T10:46:19Z",
+      "side": 1,
+      "message": "The DCHECK was like that before. So you\u0027re saying that the bots never got this wrong, but it is technically possible to have vmar_offset that is not aligned?\n\nIf the `base` is aligned by the biggest possible alignment, then we only need to check `vmar_offset`, right?\nIf base is max-aligned, then\n(base + vmar_offset) % alignment \u003d\u003d 0 \u003c--\u003e vmar_offset % alignment \u003d\u003d 0",
+      "parentUuid": "662c6415_1f45d619",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1559da9c_046e7ca7",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 3
@@ -48,6 +83,47 @@
       "writtenOn": "2021-11-29T17:35:40Z",
       "side": 1,
       "message": "We could also replace this `if` here and in CreateAddressSpaceReservationInternal with a CHECK and then get rid of some of the DCHECKs. That would probably make it a bit easier to debug any issues due to the alignment requirements, and I think it\u0027s fair to consider that a bug in the caller.",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb1c0e2_19f97f45",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T10:46:19Z",
+      "side": 1,
+      "message": "Not sure if I understand this. If the pointer is not aligned, we return nullptr? When does this happen? If that should not happen, can we use a DCHECK(!alignment_option)?",
+      "parentUuid": "1559da9c_046e7ca7",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f2f0e71_e91e2b96",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T10:46:19Z",
+      "side": 1,
+      "message": "Nice! 😊",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 42
+      },
       "revId": "1269697080cff94b444e35acda368b79b0a57724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
