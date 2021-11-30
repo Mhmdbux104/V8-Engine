@@ -18,6 +18,7 @@
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/debug/debug-evaluate.h"
+#include "src/debug/debug-interface.h"
 #include "src/debug/liveedit.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/arguments.h"
@@ -575,13 +576,13 @@ bool Debug::IsMutedAtCurrentLocation(JavaScriptFrame* frame) {
   // an exception event on exception at this location.
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   HandleScope scope(isolate_);
-  bool has_break_points;
+  bool has_breakpoints;
   MaybeHandle<FixedArray> checked =
-      GetHitBreakpointsAtCurrentStatement(frame, &has_break_points);
-  return has_break_points && checked.is_null();
+      CheckAllBreakpointsAtCurrentStatement(frame, &has_breakpoints);
+  return has_breakpoints && checked.is_null();
 }
 
-MaybeHandle<FixedArray> Debug::GetHitBreakpointsAtCurrentStatement(
+MaybeHandle<FixedArray> Debug::CheckAllBreakpointsAtCurrentStatement(
     JavaScriptFrame* frame, bool* has_break_points) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   FrameSummary summary = FrameSummary::GetTop(frame);
@@ -599,12 +600,12 @@ MaybeHandle<FixedArray> Debug::GetHitBreakpointsAtCurrentStatement(
   Handle<FixedArray> break_points_hit = isolate_->factory()->NewFixedArray(
       debug_info->GetBreakPointCount(isolate_));
   int break_points_hit_count = 0;
-  bool has_break_points_at_all = false;
+  bool has_breakpoints_at_all = false;
   for (size_t i = 0; i < break_locations.size(); i++) {
-    bool location_has_break_points;
+    bool location_has_breakpoints;
     MaybeHandle<FixedArray> check_result = CheckBreakPoints(
-        debug_info, &break_locations[i], &location_has_break_points);
-    has_break_points_at_all |= location_has_break_points;
+        debug_info, &break_locations[i], &location_has_breakpoints);
+    has_breakpoints_at_all |= location_has_breakpoints;
     if (!check_result.is_null()) {
       Handle<FixedArray> break_points_current_hit =
           check_result.ToHandleChecked();
@@ -615,7 +616,7 @@ MaybeHandle<FixedArray> Debug::GetHitBreakpointsAtCurrentStatement(
       }
     }
   }
-  *has_break_points = has_break_points_at_all;
+  *has_break_points = has_breakpoints_at_all;
   if (break_points_hit_count == 0) return {};
 
   break_points_hit->Shrink(isolate_, break_points_hit_count);
@@ -853,17 +854,17 @@ void Debug::RemoveBreakpointForWasmScript(Handle<Script> script, int id) {
 
 void Debug::RecordWasmScriptWithBreakpoints(Handle<Script> script) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
-  if (wasm_scripts_with_break_points_.is_null()) {
+  if (wasm_scripts_with_breakpoints_.is_null()) {
     Handle<WeakArrayList> new_list = isolate_->factory()->NewWeakArrayList(4);
-    wasm_scripts_with_break_points_ =
+    wasm_scripts_with_breakpoints_ =
         isolate_->global_handles()->Create(*new_list);
   }
   {
     DisallowGarbageCollection no_gc;
-    for (int idx = wasm_scripts_with_break_points_->length() - 1; idx >= 0;
+    for (int idx = wasm_scripts_with_breakpoints_->length() - 1; idx >= 0;
          --idx) {
       HeapObject wasm_script;
-      if (wasm_scripts_with_break_points_->Get(idx).GetHeapObject(
+      if (wasm_scripts_with_breakpoints_->Get(idx).GetHeapObject(
               &wasm_script) &&
           wasm_script == *script) {
         return;
@@ -871,11 +872,11 @@ void Debug::RecordWasmScriptWithBreakpoints(Handle<Script> script) {
     }
   }
   Handle<WeakArrayList> new_list = WeakArrayList::Append(
-      isolate_, wasm_scripts_with_break_points_, MaybeObjectHandle{script});
-  if (*new_list != *wasm_scripts_with_break_points_) {
+      isolate_, wasm_scripts_with_breakpoints_, MaybeObjectHandle{script});
+  if (*new_list != *wasm_scripts_with_breakpoints_) {
     isolate_->global_handles()->Destroy(
-        wasm_scripts_with_break_points_.location());
-    wasm_scripts_with_break_points_ =
+        wasm_scripts_with_breakpoints_.location());
+    wasm_scripts_with_breakpoints_ =
         isolate_->global_handles()->Create(*new_list);
   }
 }
@@ -890,12 +891,12 @@ void Debug::ClearAllBreakPoints() {
   });
 #if V8_ENABLE_WEBASSEMBLY
   // Clear all wasm breakpoints.
-  if (!wasm_scripts_with_break_points_.is_null()) {
+  if (!wasm_scripts_with_breakpoints_.is_null()) {
     DisallowGarbageCollection no_gc;
-    for (int idx = wasm_scripts_with_break_points_->length() - 1; idx >= 0;
+    for (int idx = wasm_scripts_with_breakpoints_->length() - 1; idx >= 0;
          --idx) {
       HeapObject raw_wasm_script;
-      if (wasm_scripts_with_break_points_->Get(idx).GetHeapObject(
+      if (wasm_scripts_with_breakpoints_->Get(idx).GetHeapObject(
               &raw_wasm_script)) {
         Script wasm_script = Script::cast(raw_wasm_script);
         WasmScript::ClearAllBreakpoints(wasm_script);
@@ -903,7 +904,7 @@ void Debug::ClearAllBreakPoints() {
             isolate_);
       }
     }
-    wasm_scripts_with_break_points_ = Handle<WeakArrayList>{};
+    wasm_scripts_with_breakpoints_ = Handle<WeakArrayList>{};
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
@@ -2145,7 +2146,8 @@ void Debug::OnException(Handle<Object> exception, Handle<Object> promise,
 }
 
 void Debug::OnDebugBreak(Handle<FixedArray> break_points_hit,
-                         StepAction lastStepAction) {
+                         StepAction lastStepAction,
+                         debug::BreakReasonType reason) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK(!break_points_hit.is_null());
   // The caller provided for DebugScope.
@@ -2178,11 +2180,11 @@ void Debug::OnDebugBreak(Handle<FixedArray> break_points_hit,
   {
     RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebuggerCallback);
     Handle<Context> native_context(isolate_->native_context());
-    debug_delegate_->BreakProgramRequested(
-        v8::Utils::ToLocal(native_context), inspector_break_points_hit,
-        lastStepAction != StepAction::StepNone
-            ? debug::DebugDelegate::StepBreak::kIsStepBreak
-            : debug::DebugDelegate::StepBreak::kIsNoStepBreak);
+    uint8_t reasons = lastStepAction != StepAction::StepNone
+                          ? debug::BreakReasonType::kStepBreak | reason
+                          : reason;
+    debug_delegate_->BreakProgramRequested(v8::Utils::ToLocal(native_context),
+                                           inspector_break_points_hit, reasons);
   }
 }
 
@@ -2370,7 +2372,8 @@ void Debug::UpdateHookOnFunctionCall() {
       thread_local_.break_on_next_function_call_;
 }
 
-void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
+void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode,
+                             v8::debug::BreakReasonType reason) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   // Ignore debug break during bootstrapping.
   if (isolate_->bootstrapper()->IsActive()) return;
@@ -2383,7 +2386,8 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
   if (check.HasOverflowed()) return;
 
   HandleScope scope(isolate_);
-  MaybeHandle<FixedArray> break_points;
+  MaybeHandle<FixedArray> breakpoints;
+
   {
     JavaScriptFrameIterator it(isolate_);
     DCHECK(!it.done());
@@ -2397,10 +2401,10 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
                               : AllFramesOnStackAreBlackboxed();
       if (ignore_break) return;
       // Don't stop if the break location is muted.
-      bool has_break_points;
-      break_points =
-          GetHitBreakpointsAtCurrentStatement(it.frame(), &has_break_points);
-      bool is_muted = has_break_points && break_points.is_null();
+      bool has_breakpoints;
+      breakpoints =
+          CheckAllBreakpointsAtCurrentStatement(it.frame(), &has_breakpoints);
+      bool is_muted = has_breakpoints && breakpoints.is_null();
       if (is_muted) return;
     }
   }
@@ -2411,9 +2415,9 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode) {
   ClearStepping();
 
   DebugScope debug_scope(this);
-  OnDebugBreak(break_points.is_null() ? isolate_->factory()->empty_fixed_array()
-                                      : break_points.ToHandleChecked(),
-               lastStepAction);
+  OnDebugBreak(breakpoints.is_null() ? isolate_->factory()->empty_fixed_array()
+                                     : breakpoints.ToHandleChecked(),
+               lastStepAction, reason);
 }
 
 #ifdef DEBUG

@@ -215,7 +215,8 @@ class V8_EXPORT_PRIVATE Debug {
   Debug& operator=(const Debug&) = delete;
 
   // Debug event triggers.
-  void OnDebugBreak(Handle<FixedArray> break_points_hit, StepAction stepAction);
+  void OnDebugBreak(Handle<FixedArray> break_points_hit, StepAction stepAction,
+                    debug::BreakReasonType reason = debug::kUnknownBreak);
 
   base::Optional<Object> OnThrow(Handle<Object> exception)
       V8_WARN_UNUSED_RESULT;
@@ -223,7 +224,8 @@ class V8_EXPORT_PRIVATE Debug {
   void OnCompileError(Handle<Script> script);
   void OnAfterCompile(Handle<Script> script);
 
-  void HandleDebugBreak(IgnoreBreakMode ignore_break_mode);
+  void HandleDebugBreak(IgnoreBreakMode ignore_break_mode,
+                        debug::BreakReasonType reason = debug::kUnknownBreak);
 
   // The break target may not be the top-most frame, since we may be
   // breaking before entering a function that cannot contain break points.
@@ -448,7 +450,7 @@ class V8_EXPORT_PRIVATE Debug {
   MaybeHandle<FixedArray> CheckBreakPoints(Handle<DebugInfo> debug_info,
                                            BreakLocation* location,
                                            bool* has_break_points = nullptr);
-  MaybeHandle<FixedArray> GetHitBreakpointsAtCurrentStatement(
+  MaybeHandle<FixedArray> CheckAllBreakpointsAtCurrentStatement(
       JavaScriptFrame* frame, bool* hasBreakpoints);
 
   bool IsMutedAtCurrentLocation(JavaScriptFrame* frame);
@@ -558,7 +560,7 @@ class V8_EXPORT_PRIVATE Debug {
 
 #if V8_ENABLE_WEBASSEMBLY
   // This is a global handle, lazily initialized.
-  Handle<WeakArrayList> wasm_scripts_with_break_points_;
+  Handle<WeakArrayList> wasm_scripts_with_breakpoints_;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   Isolate* isolate_;
