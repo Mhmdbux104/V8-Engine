@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4a6320_af83c674",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-11-30T08:49:19Z",
+      "side": 1,
+      "message": "Good point. We basically need some basic coverage for this and for the rest it\u0027s probably better to test the config we ship to chrome.",
+      "parentUuid": "b02001d9_ec0e4024",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea1c2518_67a3009f",
