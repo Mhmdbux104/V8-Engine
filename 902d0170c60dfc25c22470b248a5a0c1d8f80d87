@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3bfe418_494e5999",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-11-30T08:08:46Z",
+      "side": 1,
+      "message": "Currently NOT_FOUND and TRANSITION are UNREACHABLE in the switches in JSObject::DefineOwnPropertyIgnoreAttributes (before it hits Object::AddDataProperty at the bottom), so for example with --no-lazy-feedback the globalThis tests added in this CL would crash in JSObject::DefineOwnPropertyIgnoreAttributes (because it would be updated from ACCESS_CHECK to TRANSITION). I do wonder if we could just add some code there to handle these two cases directly in JSObject::DefineOwnPropertyIgnoreAttributes instead of having a new implementation though, unless it\u0027s intentional that this shouldn\u0027t be done there.",
+      "parentUuid": "818de2c5_f4d9790e",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18d37d0d_a6f0b8c1",
         "filename": "src/ic/ic.cc",
         "patchSetId": 11
