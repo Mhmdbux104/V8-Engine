@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8fd42584_27c41bf3",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-11-30T15:29:51Z",
+      "side": 1,
+      "message": "I see. NOT_FOUND is already handled, though, since the for loop in DefineOwnPropertyIgnoreAttribute exits on !it-\u003eIsFound().",
+      "parentUuid": "c3bfe418_494e5999",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18d37d0d_a6f0b8c1",
         "filename": "src/ic/ic.cc",
         "patchSetId": 11
