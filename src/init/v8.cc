@@ -39,29 +39,68 @@
 namespace v8 {
 namespace internal {
 
-V8_DECLARE_ONCE(init_once);
+v8::Platform* V8::platform_ = nullptr;
+
+namespace {
+enum class V8StartupSequence {
+  kIdle,
+  kPlatformInitializing,
+  kPlatformInitialized,
+  kV8Initializing,
+  kV8Initialized,
+  kV8Disposing,
+  kV8Disposed,
+  kPlatformDisposing,
+  // kPlatformDisposed == kIdle
+};
+
+std::atomic<V8StartupSequence> v8_startup_state_(V8StartupSequence::kIdle);
+
+bool AdvanceStartupState(V8StartupSequence expected_next_state) {
+  // TODO(mutex this)
+  printf("current=%d next=%d\n", v8_startup_state_.load(), expected_next_state);
+  if (v8_startup_state_ == expected_next_state) return false;
+  V8StartupSequence next_state = V8StartupSequence::kIdle;
+  if (v8_startup_state_ != V8StartupSequence::kPlatformDisposing) {
+    next_state = static_cast<V8StartupSequence>(
+        static_cast<int>(v8_startup_state_.load()) + 1);
+  }
+  CHECK_EQ(next_state, expected_next_state);
+  v8_startup_state_ = next_state;
+  return true;
+}
+
+}  // namespace
 
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
-V8_DECLARE_ONCE(init_natives_once);
 V8_DECLARE_ONCE(init_snapshot_once);
 #endif
 
-v8::Platform* V8::platform_ = nullptr;
-
-void V8::Initialize() { base::CallOnce(&init_once, &InitializeOncePerProcess); }
-
-void V8::Dispose() {
-#if V8_ENABLE_WEBASSEMBLY
-  wasm::WasmEngine::GlobalTearDown();
-#endif  // V8_ENABLE_WEBASSEMBLY
-#if defined(USE_SIMULATOR)
-  Simulator::GlobalTearDown();
+void V8::InitializePlatform(v8::Platform* platform) {
+  CHECK(AdvanceStartupState(V8StartupSequence::kPlatformInitializing));
+  CHECK(!platform_);
+  CHECK_NOT_NULL(platform);
+  platform_ = platform;
+  v8::base::SetPrintStackTrace(platform_->GetStackTracePrinter());
+  v8::tracing::TracingCategoryObserver::SetUp();
+#if defined(V8_OS_WIN) && defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
+  if (FLAG_enable_system_instrumentation) {
+    // TODO(sartang@microsoft.com): Move to platform specific diagnostics object
+    v8::internal::ETWJITInterface::Register();
+  }
 #endif
-  CallDescriptors::TearDown();
-  ElementsAccessor::TearDown();
-  RegisteredExtension::UnregisterAll();
-  FlagList::ResetAllFlags();  // Frees memory held by string arguments.
+  CHECK(AdvanceStartupState(V8StartupSequence::kPlatformInitialized));
 }
+
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+bool V8::InitializeVirtualMemoryCage() {
+  // Platform must have been initialized already.
+  CHECK(platform_);
+  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
+  return GetProcessWideVirtualMemoryCage()->Initialize(page_allocator);
+}
+
+#endif
 
 #define DISABLE_FLAG(flag)                                                    \
   if (FLAG_##flag) {                                                          \
@@ -70,7 +109,8 @@ void V8::Dispose() {
     FLAG_##flag = false;                                                      \
   }
 
-void V8::InitializeOncePerProcess() {
+void V8::Initialize() {
+  CHECK(AdvanceStartupState(V8StartupSequence::kV8Initializing));
   CHECK(platform_);
 
 #ifdef V8_VIRTUAL_MEMORY_CAGE
@@ -201,32 +241,30 @@ void V8::InitializeOncePerProcess() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   ExternalReferenceTable::InitializeOncePerProcess();
+
+  CHECK(AdvanceStartupState(V8StartupSequence::kV8Initialized));
 }
 
-void V8::InitializePlatform(v8::Platform* platform) {
-  CHECK(!platform_);
-  CHECK(platform);
-  platform_ = platform;
-  v8::base::SetPrintStackTrace(platform_->GetStackTracePrinter());
-  v8::tracing::TracingCategoryObserver::SetUp();
-#if defined(V8_OS_WIN) && defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
-  if (FLAG_enable_system_instrumentation) {
-    // TODO(sartang@microsoft.com): Move to platform specific diagnostics object
-    v8::internal::ETWJITInterface::Register();
-  }
-#endif
-}
+#undef DISABLE_FLAG
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
-bool V8::InitializeVirtualMemoryCage() {
-  // Platform must have been initialized already.
+void V8::Dispose() {
+  CHECK(AdvanceStartupState(V8StartupSequence::kV8Disposing));
   CHECK(platform_);
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
-  return GetProcessWideVirtualMemoryCage()->Initialize(page_allocator);
-}
+#if V8_ENABLE_WEBASSEMBLY
+  wasm::WasmEngine::GlobalTearDown();
+#endif  // V8_ENABLE_WEBASSEMBLY
+#if defined(USE_SIMULATOR)
+  Simulator::GlobalTearDown();
 #endif
+  CallDescriptors::TearDown();
+  ElementsAccessor::TearDown();
+  RegisteredExtension::UnregisterAll();
+  FlagList::ResetAllFlags();  // Frees memory held by string arguments.
+  CHECK(AdvanceStartupState(V8StartupSequence::kV8Disposed));
+}
 
 void V8::DisposePlatform() {
+  CHECK(AdvanceStartupState(V8StartupSequence::kPlatformDisposing));
   CHECK(platform_);
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
   if (FLAG_enable_system_instrumentation) {
@@ -243,6 +281,7 @@ void V8::DisposePlatform() {
 #endif
 
   platform_ = nullptr;
+  CHECK(AdvanceStartupState(V8StartupSequence::kIdle));
 }
 
 v8::Platform* V8::GetCurrentPlatform() {
