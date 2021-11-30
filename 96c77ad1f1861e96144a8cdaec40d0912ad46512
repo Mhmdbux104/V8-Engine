@@ -16,6 +16,23 @@
       "message": "LGTM, ship it!",
       "revId": "96c77ad1f1861e96144a8cdaec40d0912ad46512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b2402c_7bf40aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-30T13:07:27Z",
+      "side": 1,
+      "message": "The fix looks good, but we should aim to understand why it\u0027s triggered in the wild (via the associated bug).",
+      "revId": "96c77ad1f1861e96144a8cdaec40d0912ad46512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
