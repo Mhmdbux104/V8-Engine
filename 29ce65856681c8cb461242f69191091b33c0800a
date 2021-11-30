@@ -16,6 +16,24 @@
       "message": "Perhaps comment that this is the main heap cage base, and we need it to access maps off code objects in external code space.",
       "revId": "29ce65856681c8cb461242f69191091b33c0800a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab18609e_1aa3e7d3",
+        "filename": "src/snapshot/serializer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-11-30T09:55:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f5728b_31302c09",
+      "revId": "29ce65856681c8cb461242f69191091b33c0800a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
