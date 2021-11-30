@@ -56,6 +56,30 @@
       },
       "revId": "b450c40f69dc388f95b40c7c007d846daa1304ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd95f4a8_03ae47e7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-30T16:25:40Z",
+      "side": 1,
+      "message": "It\u0027s called for a range [begin, end[.",
+      "parentUuid": "452ccc46_658de404",
+      "range": {
+        "startLine": 158,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 19
+      },
+      "revId": "b450c40f69dc388f95b40c7c007d846daa1304ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
