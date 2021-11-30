@@ -1316,6 +1316,8 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
                  : BuildIntConvertFloat(input, position, opcode);
     case wasm::kExprRefIsNull:
       return IsNull(input);
+    case wasm::kExprRefAsNonNull:
+      return gasm_->Int32Sub(gasm_->Int32Constant(1), IsNull(input));
     case wasm::kExprI32AsmjsLoadMem8S:
       return BuildAsmjsLoadMem(MachineType::Int8(), input);
     case wasm::kExprI32AsmjsLoadMem8U:
