@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fff414_993ed1dc",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-30T12:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830b8ed4_5c8990e9",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "f55be41d336df9e717ab3852ea7611f79702e98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a8fbabd_a99ee8cb",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-30T10:32:12Z",
       "side": 1,
       "message": "optional: I think a lambda would work equally here, code style is up to you though of course.",
+      "range": {
+        "startLine": 152,
+        "startChar": 46,
+        "endLine": 152,
+        "endChar": 69
+      },
+      "revId": "f55be41d336df9e717ab3852ea7611f79702e98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c535d534_b612fb99",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-30T12:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a8fbabd_a99ee8cb",
       "range": {
         "startLine": 152,
         "startChar": 46,
