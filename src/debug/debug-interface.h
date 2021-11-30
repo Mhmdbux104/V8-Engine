@@ -219,10 +219,17 @@ MaybeLocal<UnboundScript> CompileInspectorScript(Isolate* isolate,
 
 enum ExceptionType { kException, kPromiseRejection };
 
+enum BreakReasonType : std::uint8_t {
+  kUnknownBreak = 0u,
+  kStepBreak = 1u << 0,
+  kExceptionBreak = 1u << 1,
+  kAssertBreak = 1u << 2,
+  kDebuggerStatementBreak = 1u << 3,
+  kOOMBreak = 1u << 4
+};
+
 class DebugDelegate {
  public:
-  // Encodes whether a requested break is (also) due to a step action.
-  enum StepBreak { kIsStepBreak, kIsNoStepBreak };
   virtual ~DebugDelegate() = default;
   virtual void ScriptCompiled(v8::Local<Script> script, bool is_live_edited,
                               bool has_compile_error) {}
@@ -231,7 +238,7 @@ class DebugDelegate {
   virtual void BreakProgramRequested(
       v8::Local<v8::Context> paused_context,
       const std::vector<debug::BreakpointId>& inspector_break_points_hit,
-      StepBreak is_step_break) {}
+      uint8_t reasons = kUnknownBreak) {}
   virtual void ExceptionThrown(v8::Local<v8::Context> paused_context,
                                v8::Local<v8::Value> exception,
                                v8::Local<v8::Value> promise, bool is_uncaught,

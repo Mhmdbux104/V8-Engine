@@ -13,6 +13,7 @@
 
 #include "include/v8-inspector.h"
 #include "src/base/macros.h"
+#include "src/debug/debug-interface.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Debugger.h"
 #include "src/inspector/protocol/Forward.h"
@@ -142,7 +143,7 @@ class V8Debugger : public v8::debug::DebugDelegate,
   void handleProgramBreak(
       v8::Local<v8::Context> pausedContext, v8::Local<v8::Value> exception,
       const std::vector<v8::debug::BreakpointId>& hitBreakpoints,
-      StepBreak isStepBreak = StepBreak::kIsNoStepBreak,
+      uint8_t reasons = v8::debug::BreakReasonType::kUnknownBreak,
       v8::debug::ExceptionType exception_type = v8::debug::kException,
       bool isUncaught = false);
 
@@ -180,7 +181,7 @@ class V8Debugger : public v8::debug::DebugDelegate,
   void BreakProgramRequested(
       v8::Local<v8::Context> paused_context,
       const std::vector<v8::debug::BreakpointId>& break_points_hit,
-      StepBreak is_step_break) override;
+      uint8_t reasons) override;
   void ExceptionThrown(v8::Local<v8::Context> paused_context,
                        v8::Local<v8::Value> exception,
                        v8::Local<v8::Value> promise, bool is_uncaught,
