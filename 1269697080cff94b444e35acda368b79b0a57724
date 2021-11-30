@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102e56a1_09479d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T12:26:37Z",
+      "side": 1,
+      "message": "Thanks! LGTM % the alignment check.",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "662c6415_1f45d619",
@@ -105,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c8c3b8_6359d5ae",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T12:26:37Z",
+      "side": 1,
+      "message": "Can we not add the DCHECK before returning `address` though? To avoid a DCHECK for every caller. sgtm either way.",
+      "parentUuid": "442d31bb_86e6f2f0",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1559da9c_046e7ca7",
@@ -154,6 +189,24 @@
       "side": 1,
       "message": "Yeah, basically we now require that the alignment is a power of two and is a value between 1024 and 4GB inclusive (because only those have corresponding ZX_VM_ALIGN_X values). Instead of trying to express that with a number of DCHECKs at the start of this function and returning nullptr here if the value is outside this range, we could just (D)CHECK that alignment_option is !\u003d 0 here and cover all failure cases with a single check. I think it should be a CHECK though, since otherwise the function would succeed in release builds but would return incorrectly aligned memory, which might lead to hard-to-debug issues.",
       "parentUuid": "9bb1c0e2_19f97f45",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08b7663_ca22d327",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-11-30T12:26:37Z",
+      "side": 1,
+      "message": "+1 for the CHECK. It should be harmless perform-wise.",
+      "parentUuid": "e797ccee_be3b102f",
       "revId": "1269697080cff94b444e35acda368b79b0a57724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
