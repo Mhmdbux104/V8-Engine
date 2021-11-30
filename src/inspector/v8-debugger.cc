@@ -396,9 +396,8 @@ void V8Debugger::clearContinueToLocation() {
 
 void V8Debugger::handleProgramBreak(
     v8::Local<v8::Context> pausedContext, v8::Local<v8::Value> exception,
-    const std::vector<v8::debug::BreakpointId>& breakpointIds,
-    StepBreak isStepAction, v8::debug::ExceptionType exceptionType,
-    bool isUncaught) {
+    const std::vector<v8::debug::BreakpointId>& breakpointIds, uint8_t reasons,
+    v8::debug::ExceptionType exceptionType, bool isUncaught) {
   // Don't allow nested breaks.
   if (isPaused()) return;
 
@@ -417,6 +416,8 @@ void V8Debugger::handleProgramBreak(
   bool scheduledOOMBreak = m_scheduledOOMBreak;
   bool scheduledAssertBreak = m_scheduledAssertBreak;
   bool hasAgents = false;
+  uint8_t breakReasons = v8::debug::kUnknownBreak;
+
   m_inspector->forEachSession(
       contextGroupId,
       [&scheduledOOMBreak, &hasAgents](V8InspectorSessionImpl* session) {
@@ -472,7 +473,8 @@ void V8Debugger::handleProgramBreak(
           session->debuggerAgent()->didPause(
               InspectedContext::contextId(pausedContext), {},
               instrumentationBreakpointIds,
-              v8::debug::ExceptionType::kException, false, false, false, false);
+              v8::debug::ExceptionType::kException, false,
+              v8::debug::kUnknownBreak);
         });
     {
       v8::Context::Scope scope(pausedContext);
@@ -497,6 +499,14 @@ void V8Debugger::handleProgramBreak(
     }
   }
 
+  breakReasons = reasons;
+  if (scheduledOOMBreak)
+    breakReasons |= v8::debug::kOOMBreak;
+  else if (scheduledAssertBreak)
+    breakReasons |= v8::debug::kAssertBreak;
+  else if (!exception.IsEmpty())
+    breakReasons |= v8::debug::kExceptionBreak;
+
   // If instrumentation breakpoints did coincide with other known reasons, then
   // the remaining reasons are summarized in the following pause event.
   // If we, however, do NOT know whether instrumentation breakpoints coincided
@@ -505,16 +515,13 @@ void V8Debugger::handleProgramBreak(
   // want to trigger two pause events if we only break because of an
   // instrumentation.
   m_inspector->forEachSession(
-      contextGroupId,
-      [&pausedContext, &exception, &regularBreakpointIds, &exceptionType,
-       &isUncaught, &scheduledOOMBreak, &scheduledAssertBreak,
-       &isStepAction](V8InspectorSessionImpl* session) {
+      contextGroupId, [&pausedContext, &exception, &regularBreakpointIds,
+                       &exceptionType, &isUncaught, &scheduledOOMBreak,
+                       &breakReasons](V8InspectorSessionImpl* session) {
         if (session->debuggerAgent()->acceptsPause(scheduledOOMBreak)) {
           session->debuggerAgent()->didPause(
               InspectedContext::contextId(pausedContext), exception,
-              regularBreakpointIds, exceptionType, isUncaught,
-              scheduledOOMBreak, scheduledAssertBreak,
-              isStepAction == kIsStepBreak);
+              regularBreakpointIds, exceptionType, isUncaught, breakReasons);
         }
       });
   {
@@ -584,9 +591,9 @@ void V8Debugger::ScriptCompiled(v8::Local<v8::debug::Script> script,
 void V8Debugger::BreakProgramRequested(
     v8::Local<v8::Context> pausedContext,
     const std::vector<v8::debug::BreakpointId>& break_points_hit,
-    StepBreak is_step_break) {
+    uint8_t reasons) {
   handleProgramBreak(pausedContext, v8::Local<v8::Value>(), break_points_hit,
-                     is_step_break);
+                     reasons);
 }
 
 void V8Debugger::ExceptionThrown(v8::Local<v8::Context> pausedContext,
@@ -594,8 +601,8 @@ void V8Debugger::ExceptionThrown(v8::Local<v8::Context> pausedContext,
                                  v8::Local<v8::Value> promise, bool isUncaught,
                                  v8::debug::ExceptionType exceptionType) {
   std::vector<v8::debug::BreakpointId> break_points_hit;
-  handleProgramBreak(pausedContext, exception, break_points_hit, kIsNoStepBreak,
-                     exceptionType, isUncaught);
+  handleProgramBreak(pausedContext, exception, break_points_hit,
+                     v8::debug::kUnknownBreak, exceptionType, isUncaught);
 }
 
 bool V8Debugger::IsFunctionBlackboxed(v8::Local<v8::debug::Script> script,
