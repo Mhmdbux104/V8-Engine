@@ -16,6 +16,46 @@
       "message": "ptal, Picking this up again. Different approach here that just tries to bail out early. Maybe that\u0027s enough.",
       "revId": "b450c40f69dc388f95b40c7c007d846daa1304ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6604a256_28843992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-30T16:24:23Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "b450c40f69dc388f95b40c7c007d846daa1304ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452ccc46_658de404",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-11-30T16:24:23Z",
+      "side": 1,
+      "message": "This is called for each page during Sweeper::SweeperImpl::Start (in PrepareForSweepVisitor::ExtractPages).\nSince it\u0027s relaxed atomics it\u0027s probably won\u0027t be significant, but can we try to avoid the redundant stores?",
+      "range": {
+        "startLine": 158,
+        "startChar": 14,
+        "endLine": 158,
+        "endChar": 19
+      },
+      "revId": "b450c40f69dc388f95b40c7c007d846daa1304ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
