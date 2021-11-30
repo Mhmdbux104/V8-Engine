@@ -16,6 +16,46 @@
       "message": "src/profiler lgtm.",
       "revId": "27ab138a62ce98fa40349a42f74a0bb9dab0ff31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c43573_a1ecabdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-30T09:30:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "27ab138a62ce98fa40349a42f74a0bb9dab0ff31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bccfacd_7dba10f9",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-30T09:30:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also check against host being a JSFinalizationRegistry? \n\nSince this is not firing, I guess we need also a test without setting explicit flags that can run with our stress variants.",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 12
+      },
+      "revId": "27ab138a62ce98fa40349a42f74a0bb9dab0ff31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
