@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "cb0f701eb092fa4d5895ebed529485f2f23dc407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0613965b_f8a73e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-11-30T11:04:52Z",
+      "side": 1,
+      "message": "LGTM if it works, I vaguely recall some issues (perhaps gcc?).",
+      "revId": "cb0f701eb092fa4d5895ebed529485f2f23dc407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
