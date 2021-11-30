@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eba75c7_3c59233b",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-30T09:29:32Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll just remove it. We will hit the UNREACHABLE below in that case anyway. I also removed the DCHECK above, because we don\u0027t have that sentinel any more.",
+      "parentUuid": "fe3d049f_1d45b583",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 10
+      },
+      "revId": "5f64f06f08f7a56b067c03018cd6c950e27f6817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "329338ff_199a1809",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "379934b1_457309ce",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-30T09:29:32Z",
+      "side": 1,
+      "message": "Ack, this wasn\u0027t addressed since January 2011 when the TODO was added, so it does not seem critical :)",
+      "parentUuid": "329338ff_199a1809",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 60,
+        "endChar": 69
+      },
+      "revId": "5f64f06f08f7a56b067c03018cd6c950e27f6817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a5e219c_5fe59ca6",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-11-29T21:06:25Z",
       "side": 1,
       "message": "One increment is enough. (Funnily enough, the other is a no-op, so this won\u0027t cause OOB writes.)",
+      "range": {
+        "startLine": 224,
+        "startChar": 7,
+        "endLine": 224,
+        "endChar": 23
+      },
+      "revId": "5f64f06f08f7a56b067c03018cd6c950e27f6817",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc729ec0_2ed16c45",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-11-30T09:29:32Z",
+      "side": 1,
+      "message": "Wow, good catch. Interesting that this worked anyway.",
+      "parentUuid": "9a5e219c_5fe59ca6",
       "range": {
         "startLine": 224,
         "startChar": 7,
