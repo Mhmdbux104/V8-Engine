@@ -22,6 +22,30 @@
       },
       "revId": "4354419ce4e1ec137d9c47cf1151412584f79d71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd6e0c29_dceee98c",
+        "filename": "src/objects/js-locale.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-11-30T23:14:56Z",
+      "side": 1,
+      "message": "Does ICU guarantee those values to not change?\nWon\u0027t change for sure.",
+      "parentUuid": "78a8abbb_54e9201a",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 737,
+        "endChar": 73
+      },
+      "revId": "4354419ce4e1ec137d9c47cf1151412584f79d71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
