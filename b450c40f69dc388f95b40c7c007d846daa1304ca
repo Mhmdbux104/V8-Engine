@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510435dc_e68bb3b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-11-30T14:57:01Z",
+      "side": 1,
+      "message": "ptal, Picking this up again. Different approach here that just tries to bail out early. Maybe that\u0027s enough.",
+      "revId": "b450c40f69dc388f95b40c7c007d846daa1304ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
