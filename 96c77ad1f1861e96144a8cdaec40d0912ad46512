@@ -33,6 +33,23 @@
       "message": "The fix looks good, but we should aim to understand why it\u0027s triggered in the wild (via the associated bug).",
       "revId": "96c77ad1f1861e96144a8cdaec40d0912ad46512",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "508eb566_adfd61ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-11-30T13:32:19Z",
+      "side": 1,
+      "message": "I land the CL now, because it seems to fix the crash. I will try to figure out why it crashed in the first place.",
+      "revId": "96c77ad1f1861e96144a8cdaec40d0912ad46512",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
