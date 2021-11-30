@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "f55be41d336df9e717ab3852ea7611f79702e98f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830b8ed4_5c8990e9",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-30T10:32:12Z",
+      "side": 1,
+      "message": "nit: you could use the iterator constructor for vector:\n\n    std::vector\u003cHandleAndGroup\u003e entries(o_and_g.begin(), o_and_g.end());",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "f55be41d336df9e717ab3852ea7611f79702e98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8fbabd_a99ee8cb",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-11-30T10:32:12Z",
+      "side": 1,
+      "message": "optional: I think a lambda would work equally here, code style is up to you though of course.",
+      "range": {
+        "startLine": 152,
+        "startChar": 46,
+        "endLine": 152,
+        "endChar": 69
+      },
+      "revId": "f55be41d336df9e717ab3852ea7611f79702e98f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
