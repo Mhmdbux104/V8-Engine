@@ -56,6 +56,30 @@
       },
       "revId": "27ab138a62ce98fa40349a42f74a0bb9dab0ff31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db2338ef_a4996d2e",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-11-30T18:03:20Z",
+      "side": 1,
+      "message": "As far as I can tell, any code path that would use this visitor on JSObject or its subclasses was removed by https://chromium-review.googlesource.com/c/v8/v8/+/2732009 . Now, this SlotSnapshottingVisitor is only used for ConsString, SlicedString, and ThinString. Updating this to UNREACHABLE() accordingly, and updating the comments.",
+      "parentUuid": "0bccfacd_7dba10f9",
+      "range": {
+        "startLine": 228,
+        "startChar": 6,
+        "endLine": 228,
+        "endChar": 12
+      },
+      "revId": "27ab138a62ce98fa40349a42f74a0bb9dab0ff31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
