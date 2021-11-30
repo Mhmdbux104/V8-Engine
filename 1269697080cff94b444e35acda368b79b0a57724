@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b727adc_7dc6b068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-30T11:59:04Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "662c6415_1f45d619",
@@ -72,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "442d31bb_86e6f2f0",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-30T11:59:04Z",
+      "side": 1,
+      "message": "Yeah, exactly. Previously, this function was only ever called with the root VMAR, with a base of 0. Now, we might call it with a sub-VMAR, which might have a different alignment. So, for example\n\nres \u003d OS::CreateAddressSpaceReservation(0x420000f000, ..., 0x1000 /* alignment */);\nres.Allocate(0x4200010000, ..., 0x10000 /* alignment */, ...);\n\nshould be correct, but will end up calling this method with vmar_offset\u003d0x1000, alignment\u003d0x10000, and so fail this DCHECK. Since we don\u0027t have access to the base address of the VMAR inside this function, we can\u0027t perform this check and so have to rely on the kernel or the caller. We could add an additional requirement like \"the alignment must be smaller or equal to the alignment of the AddressSpaceReservation\", but maybe it\u0027s easier to add a `DCHECK_EQ(0, reinterpret_cast\u003cAddress\u003e(address) % alignment);` into the callers of this function instead.",
+      "parentUuid": "7a5af54f_a2ab55f0",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1559da9c_046e7ca7",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 3
@@ -101,6 +136,24 @@
       "side": 1,
       "message": "Not sure if I understand this. If the pointer is not aligned, we return nullptr? When does this happen? If that should not happen, can we use a DCHECK(!alignment_option)?",
       "parentUuid": "1559da9c_046e7ca7",
+      "revId": "1269697080cff94b444e35acda368b79b0a57724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e797ccee_be3b102f",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-11-30T11:59:04Z",
+      "side": 1,
+      "message": "Yeah, basically we now require that the alignment is a power of two and is a value between 1024 and 4GB inclusive (because only those have corresponding ZX_VM_ALIGN_X values). Instead of trying to express that with a number of DCHECKs at the start of this function and returning nullptr here if the value is outside this range, we could just (D)CHECK that alignment_option is !\u003d 0 here and cover all failure cases with a single check. I think it should be a CHECK though, since otherwise the function would succeed in release builds but would return incorrectly aligned memory, which might lead to hard-to-debug issues.",
+      "parentUuid": "9bb1c0e2_19f97f45",
       "revId": "1269697080cff94b444e35acda368b79b0a57724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
