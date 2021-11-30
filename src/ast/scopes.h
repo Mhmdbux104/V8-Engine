@@ -1472,6 +1472,21 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
     should_save_class_variable_index_ = true;
   }
 
+  // Prepare the class scope for reparsing the initializer by restoring
+  // all private names and computed field names and allocate them using
+  // its ScopeInfo.
+  void PrepareReparseForInitialization(Isolate* isolate,
+                                       AstValueFactory* ast_value_factory,
+                                       ClassScope* reparsed_scope);
+  // Called after the class is reparsed for instance member initialization.
+  Variable* UpdateReparsedVariable(Variable* reparsed_variable);
+  void ReplaceReparsedClassScope(AstNodeFactory* ast_node_factory,
+                                 ClassScope* reparsed_scope);
+  V8_INLINE void set_forwarded_scope(ClassScope* scope) {
+    forwarded_scope_ = scope;
+  }
+  V8_INLINE ClassScope* forwarded_scope() const { return forwarded_scope_; }
+
  private:
   friend class Scope;
   friend class PrivateNameScopeIterator;
@@ -1509,6 +1524,9 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
 
   PointerWithPayload<RareData, bool, 1> rare_data_and_is_parsing_heritage_;
   Variable* class_variable_ = nullptr;
+  // Used during reparsing of the ClassScope for instance member
+  // initialization.
+  ClassScope* forwarded_scope_ = nullptr;
   // These are only maintained when the scope is parsed, not when the
   // scope is deserialized.
   bool has_static_private_methods_ = false;
@@ -1533,7 +1551,9 @@ class PrivateNameScopeIterator {
 
   ClassScope* GetScope() const {
     DCHECK(!Done());
-    return current_scope_->AsClassScope();
+    ClassScope* scope = current_scope_->AsClassScope();
+    ClassScope* forwarded = scope->forwarded_scope();
+    return forwarded == nullptr ? scope : forwarded;
   }
 
  private:
