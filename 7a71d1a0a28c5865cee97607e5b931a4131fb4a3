@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54042e75_bf928008",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-01T09:11:55Z",
+      "side": 1,
+      "message": "How about making this an `enum class`, naming it `BreakReasons` and adding the | and \u0026 operators? Also remove the Break suffix from the names. For example:\n\n```\nenum class BreakReasons : uint8_t {\n  kNone \u003d 0,\n  kAgent \u003d 1 \u003c\u003c 0,\n  kStep \u003d 1 \u003c\u003c 1,\n  kException \u003d 1 \u003c\u003c 2,\n  ...\n}\n```\n\nAlso maybe go with unspecified or `kAgent` instead of unknown to make it clearer.",
+      "revId": "7a71d1a0a28c5865cee97607e5b931a4131fb4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b594964_8fe7f19c",
         "filename": "src/debug/debug.cc",
         "patchSetId": 5
@@ -65,6 +82,24 @@
       "writtenOn": "2021-12-01T08:58:46Z",
       "side": 1,
       "message": "I named this BreakType for now, since there already is a BreakReason in v8-debugger-agent-impl.cc. Maybe BreakReasonType is better than that. Let me know if you have any suggestions!",
+      "revId": "7a71d1a0a28c5865cee97607e5b931a4131fb4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f830ee9f_e3e60308",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2149,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-01T09:11:55Z",
+      "side": 1,
+      "message": "Since it\u0027s used as a set, we could go with `debug::BreakReason`.",
+      "parentUuid": "3b594964_8fe7f19c",
       "revId": "7a71d1a0a28c5865cee97607e5b931a4131fb4a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
