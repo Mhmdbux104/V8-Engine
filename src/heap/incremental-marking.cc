@@ -313,7 +313,7 @@ void IncrementalMarking::EnsureBlackAllocated(Address allocated, size_t size) {
     HeapObject object = HeapObject::FromAddress(allocated);
     if (marking_state()->IsWhite(object) && !Heap::InYoungGeneration(object)) {
       if (heap_->IsLargeObject(object)) {
-        marking_state()->WhiteToBlack(object);
+        marking_state()->WhiteToBlack(object, static_cast<int>(size));
       } else {
         Page::FromAddress(allocated)->CreateBlackArea(allocated,
                                                       allocated + size);

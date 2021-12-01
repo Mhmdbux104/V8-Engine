@@ -101,13 +101,13 @@ void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointer(
   ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit##TypeName(        \
       Map map, TypeName object) {                                              \
     ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);            \
-    if (!visitor->ShouldVisit(object)) return ResultType();                    \
+    int size = TypeName::BodyDescriptor::SizeOf(map, object);                  \
+    if (!visitor->ShouldVisit(object, size)) return ResultType();              \
     if (!visitor->AllowDefaultJSObjectVisit()) {                               \
       DCHECK_WITH_MSG(!map.IsJSObjectMap(),                                    \
                       "Implement custom visitor for new JSObject subclass in " \
                       "concurrent marker");                                    \
     }                                                                          \
-    int size = TypeName::BodyDescriptor::SizeOf(map, object);                  \
     if (visitor->ShouldVisitMapPointer()) {                                    \
       visitor->VisitMapPointer(object);                                        \
     }                                                                          \
@@ -128,8 +128,8 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitDataObject(
     Map map, HeapObject object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  if (!visitor->ShouldVisit(object)) return ResultType();
   int size = map.instance_size();
+  if (!visitor->ShouldVisit(object, size)) return ResultType();
   if (visitor->ShouldVisitMapPointer()) {
     visitor->VisitMapPointer(object);
   }
@@ -140,8 +140,8 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitJSObjectFast(
     Map map, JSObject object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  if (!visitor->ShouldVisit(object)) return ResultType();
   int size = JSObject::FastBodyDescriptor::SizeOf(map, object);
+  if (!visitor->ShouldVisit(object, size)) return ResultType();
   if (visitor->ShouldVisitMapPointer()) {
     visitor->VisitMapPointer(object);
   }
@@ -153,8 +153,8 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitJSApiObject(
     Map map, JSObject object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  if (!visitor->ShouldVisit(object)) return ResultType();
   int size = JSObject::BodyDescriptor::SizeOf(map, object);
+  if (!visitor->ShouldVisit(object, size)) return ResultType();
   if (visitor->ShouldVisitMapPointer()) {
     visitor->VisitMapPointer(object);
   }
@@ -166,8 +166,8 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitStruct(
     Map map, HeapObject object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  if (!visitor->ShouldVisit(object)) return ResultType();
   int size = map.instance_size();
+  if (!visitor->ShouldVisit(object, size)) return ResultType();
   if (visitor->ShouldVisitMapPointer()) {
     visitor->VisitMapPointer(object);
   }
@@ -179,11 +179,12 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitFreeSpace(
     Map map, FreeSpace object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  if (!visitor->ShouldVisit(object)) return ResultType();
+  int size = object.size(kRelaxedLoad);
+  if (!visitor->ShouldVisit(object, size)) return ResultType();
   if (visitor->ShouldVisitMapPointer()) {
     visitor->VisitMapPointer(object);
   }
-  return static_cast<ResultType>(object.size(kRelaxedLoad));
+  return static_cast<ResultType>(size);
 }
 
 template <typename ConcreteVisitor>

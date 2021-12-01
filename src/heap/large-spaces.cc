@@ -147,7 +147,8 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
       heap()->GCFlagsForIncrementalMarking(),
       kGCCallbackScheduleIdleGarbageCollection);
   if (heap()->incremental_marking()->black_allocation()) {
-    heap()->incremental_marking()->marking_state()->WhiteToBlack(object);
+    heap()->incremental_marking()->marking_state()->WhiteToBlack(object,
+                                                                 object_size);
   }
   DCHECK_IMPLIES(
       heap()->incremental_marking()->black_allocation(),
@@ -180,7 +181,8 @@ AllocationResult OldLargeObjectSpace::AllocateRawBackground(
   HeapObject object = page->GetObject();
   heap()->StartIncrementalMarkingIfAllocationLimitIsReachedBackground();
   if (heap()->incremental_marking()->black_allocation()) {
-    heap()->incremental_marking()->marking_state()->WhiteToBlack(object);
+    heap()->incremental_marking()->marking_state()->WhiteToBlack(object,
+                                                                 object_size);
   }
   DCHECK_IMPLIES(
       heap()->incremental_marking()->black_allocation(),

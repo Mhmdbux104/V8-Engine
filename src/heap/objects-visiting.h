@@ -97,7 +97,7 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   // A guard predicate for visiting the object.
   // If it returns false then the default implementations of the Visit*
   // functions bailout from iterating the object pointers.
-  V8_INLINE bool ShouldVisit(HeapObject object) { return true; }
+  V8_INLINE bool ShouldVisit(HeapObject object, int size) { return true; }
   // Guard predicate for visiting the objects map pointer separately.
   V8_INLINE bool ShouldVisitMapPointer() { return true; }
   // If this predicate returns false, then the heap visitor will fail
