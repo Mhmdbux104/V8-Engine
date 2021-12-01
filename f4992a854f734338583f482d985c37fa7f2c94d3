@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a36a54b_73d7d0ea",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1429,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-12-01T23:18:53Z",
+      "side": 1,
+      "message": "This is concurrent access to a non-concurrent data structure. Each Evacuator needs to own a separate one, and you can merge them in Evacuator::Finalize.",
+      "revId": "f4992a854f734338583f482d985c37fa7f2c94d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9076a6_bb3d84fa",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-12-01T23:18:53Z",
+      "side": 1,
+      "message": "No longer a mystery; bytecode is not aged strong during GC for the heap profiler. https://chromium-review.googlesource.com/c/v8/v8/+/3182885",
+      "revId": "f4992a854f734338583f482d985c37fa7f2c94d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
