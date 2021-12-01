@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f948cbe_422102bc",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1420807
+      },
+      "writtenOn": "2021-12-01T17:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df3fc66_d2cfb260",
+      "range": {
+        "startLine": 491,
+        "startChar": 28,
+        "endLine": 491,
+        "endChar": 31
+      },
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751a8f06_948ecbd5",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce068a9_3666404e",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1420807
+      },
+      "writtenOn": "2021-12-01T17:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "751a8f06_948ecbd5",
+      "range": {
+        "startLine": 496,
+        "startChar": 3,
+        "endLine": 496,
+        "endChar": 7
+      },
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7c0fc0_c193985e",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-12-01T15:15:56Z",
       "side": 1,
       "message": "nit: let\u0027s be consistent with line 542. I\u0027d inline {count} here for simplicity; if you prefer you can also introduce an explicit {count} variable in the polymorphic block below instead.",
+      "range": {
+        "startLine": 526,
+        "startChar": 32,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821863a9_a8c35912",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1420807
+      },
+      "writtenOn": "2021-12-01T17:58:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7c0fc0_c193985e",
       "range": {
         "startLine": 526,
         "startChar": 32,
