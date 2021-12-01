@@ -1420,6 +1420,7 @@ void CharacterSet::Canonicalize() {
   CharacterRange::Canonicalize(ranges_);
 }
 
+// static
 void CharacterRange::Canonicalize(ZoneList<CharacterRange>* character_ranges) {
   if (character_ranges->length() <= 1) return;
   // Check whether ranges are already canonical (increasing, non-overlapping,
@@ -1455,6 +1456,7 @@ void CharacterRange::Canonicalize(ZoneList<CharacterRange>* character_ranges) {
   DCHECK(CharacterRange::IsCanonical(character_ranges));
 }
 
+// static
 void CharacterRange::Negate(ZoneList<CharacterRange>* ranges,
                             ZoneList<CharacterRange>* negated_ranges,
                             Zone* zone) {
@@ -1476,6 +1478,23 @@ void CharacterRange::Negate(ZoneList<CharacterRange>* ranges,
   if (from < kMaxCodePoint) {
     negated_ranges->Add(CharacterRange::Range(from, kMaxCodePoint), zone);
   }
+}
+
+// static
+void CharacterRange::ClampToOneByte(ZoneList<CharacterRange>* ranges) {
+  DCHECK(IsCanonical(ranges));
+
+  static constexpr base::uc32 max_char = String::kMaxOneByteCharCodeU;
+  int n = ranges->length();
+  for (; n > 0; n--) {
+    if (ranges->at(n - 1).from() <= max_char) break;
+  }
+
+  if (n > 0) {
+    ranges->at(n - 1).to_ = std::min(ranges->at(n - 1).to_, max_char);
+  }
+
+  ranges->Rewind(n);
 }
 
 namespace {
