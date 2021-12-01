@@ -16,6 +16,235 @@
       "message": "Hi Jakob, hi Tobias,\nHere is the 2nd cl for the shadow stack, focusing on eager deoptimization.",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e42cd9_9ca48ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "Thank you! And sorry for the slow review.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf67cc51_4bc0c220",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "Perhaps I don\u0027t understand it correctly, but to me it sounds like the first and second comment contradict each other.",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 846,
+        "endChar": 20
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649e1e5d_f69a4477",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "What\u0027s the state of this code?",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1081,
+        "endChar": 6
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83bdba7_f551c337",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "Why not use Generate_CallToAdaptShadowStack here? Also below.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f86cf6_5ed72cb7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "I guess __ bind() doesn\u0027t emit code, but I still think it would be nicer to move this call to after the bind if that should ever change.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 45
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6a0aba_d3360a52",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "Why is this one not using the AdaptShadowStackOffsetToSubtract logic?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b18ecd1_41e884d6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "How is this even possible, satisfying the shadow stack while violating the return stack buffer?",
+      "range": {
+        "startLine": 1870,
+        "startChar": 24,
+        "endLine": 1872,
+        "endChar": 53
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beab6c2d_d6fb27c1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "nit: This can only adapt the shadow stack for deopt, so I\u0027d suggest a name that reflects that.",
+      "range": {
+        "startLine": 2872,
+        "startChar": 15,
+        "endLine": 2872,
+        "endChar": 40
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c40a0f9_17c071fa",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "How about adding a comment here that this is, confusingly enough, part of the loop.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d80ae54_328841a9",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4335,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "Why not just replace the\n\n__ jmp(rcx);\n\nwith\n\n__ pushq(rcx);\n__ ret(0);",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4335,
+        "endChar": 19
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "200a0ca2_31562d33",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-01T17:41:15Z",
+      "side": 1,
+      "message": "I think it would be safer to also make these CHECK\u0027s, because sometimes debug configurations add debug code. Also below.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 11
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
