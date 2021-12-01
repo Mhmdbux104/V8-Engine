@@ -403,8 +403,8 @@ class MainMarkingVisitor final
         revisiting_object_(false) {}
 
   // HeapVisitor override to allow revisiting of black objects.
-  bool ShouldVisit(HeapObject object) {
-    return marking_state_->GreyToBlack(object) ||
+  bool ShouldVisit(HeapObject object, int size = 0) {
+    return marking_state_->GreyToBlack(object, size) ||
            V8_UNLIKELY(revisiting_object_);
   }
 

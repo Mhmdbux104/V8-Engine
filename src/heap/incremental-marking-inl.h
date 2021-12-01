@@ -27,7 +27,7 @@ void IncrementalMarking::TransferColor(HeapObject from, HeapObject to) {
     DCHECK(success);
     USE(success);
   } else if (atomic_marking_state()->IsBlack(from)) {
-    bool success = atomic_marking_state()->WhiteToBlack(to);
+    bool success = atomic_marking_state()->WhiteToBlack(to, 0);
     DCHECK(success);
     USE(success);
   }

@@ -46,7 +46,7 @@ HEAP_TEST(WriteBarrier_Marking) {
   CHECK_EQ(V8_CONCURRENT_MARKING_BOOL,
            collector->marking_state()->IsGrey(value1));
   collector->marking_state()->WhiteToGrey(host);
-  collector->marking_state()->GreyToBlack(host);
+  collector->marking_state()->GreyToBlack(host, 0);
   CHECK(collector->marking_state()->IsWhite(value2));
   WriteBarrier::Marking(host, host.RawFieldOfElementAt(0), value2);
   CHECK(collector->marking_state()->IsGrey(value2));
