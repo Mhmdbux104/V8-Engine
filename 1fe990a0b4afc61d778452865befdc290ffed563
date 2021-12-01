@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a1d0a3_74981bd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-01T14:15:31Z",
+      "side": 1,
+      "message": "nit: may not?",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca960a9_b9566501",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-01T14:15:31Z",
+      "side": 1,
+      "message": "missing example?",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "99736e86_c89828e4",
@@ -14,6 +60,52 @@
       "writtenOn": "2021-12-01T14:01:53Z",
       "side": 1,
       "message": "ptal - I *hope* this is the last time we have to touch this. The relevant part that determines whether surrogates are desugared is here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-compiler-tonode.cc;l\u003d467;drc\u003d6c6a602451f8cb1ef9a618ad42a0d1046ed67d33\n\n!IsUnicode: the leading/trailing surrogates are treated as individually\none_byte: we clamp to one-byte ranges\ncontains_split_surrogate: desugared elsewhere using lookaheads/behinds and the resulting char classes contain only uint16_t ranges.",
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a25a039_876cb7f9",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-01T14:15:31Z",
+      "side": 1,
+      "message": "optional: worth commenting to say that this iteration is backwards to find the last range that can be within max_char, and that it works thanks to canonicalisation?",
+      "range": {
+        "startLine": 1489,
+        "startChar": 2,
+        "endLine": 1489,
+        "endChar": 5
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83c2f19_7dcc0c0b",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-01T14:15:31Z",
+      "side": 1,
+      "message": "optional: add a comment that this drops ranges where both start and end exceed max_char",
+      "range": {
+        "startLine": 1497,
+        "startChar": 10,
+        "endLine": 1497,
+        "endChar": 16
+      },
       "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
