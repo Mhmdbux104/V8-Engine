@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46ebb6e0_05a1e078",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-01T14:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a1d0a3_74981bd0",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca960a9_b9566501",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-01T14:15:31Z",
       "side": 1,
       "message": "missing example?",
+      "range": {
+        "startLine": 17,
+        "startChar": 31,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa38013_afa499d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-01T14:32:19Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "1ca960a9_b9566501",
       "range": {
         "startLine": 17,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049993be_db589e20",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1489,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-01T14:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a25a039_876cb7f9",
+      "range": {
+        "startLine": 1489,
+        "startChar": 2,
+        "endLine": 1489,
+        "endChar": 5
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c83c2f19_7dcc0c0b",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-12-01T14:15:31Z",
       "side": 1,
       "message": "optional: add a comment that this drops ranges where both start and end exceed max_char",
+      "range": {
+        "startLine": 1497,
+        "startChar": 10,
+        "endLine": 1497,
+        "endChar": 16
+      },
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22376d90_509dcf7d",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1497,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-01T14:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83c2f19_7dcc0c0b",
       "range": {
         "startLine": 1497,
         "startChar": 10,
