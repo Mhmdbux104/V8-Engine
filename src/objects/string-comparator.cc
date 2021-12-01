@@ -31,7 +31,6 @@ void StringComparator::State::Advance(
       buffer16_ += consumed;
     }
     length_ -= consumed;
-    return;
   }
   // Advance state.
   int offset;
@@ -64,6 +63,28 @@ bool StringComparator::Equals(
         is_equal = Equals<uint16_t, uint16_t>(&state_1_, &state_2_, to_check);
       }
     }
+    // If one of the strings migrated maps concurrently, restart the current
+    // iteration.
+    bool restart = false;
+    if (state_1_.restart_info_) {
+      auto& info = *state_1_.restart_info_;
+      if (info.armed_witness.ShouldRestartStringAccess(info.string,
+                                                       kAcquireLoad)) {
+        String::VisitFlatRestarted(&state_1_, info.string, info.offset,
+                                   info.length, access_guard);
+        restart = true;
+      }
+    }
+    if (state_2_.restart_info_) {
+      auto& info = *state_2_.restart_info_;
+      if (info.armed_witness.ShouldRestartStringAccess(info.string,
+                                                       kAcquireLoad)) {
+        String::VisitFlatRestarted(&state_2_, info.string, info.offset,
+                                   info.length, access_guard);
+        restart = true;
+      }
+    }
+    if (restart) continue;
     // Looping done.
     if (!is_equal) return false;
     length -= to_check;
