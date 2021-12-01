@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6240bd9f_259cb11e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-12-01T14:17:53Z",
+      "side": 1,
+      "message": "If this is node-only, could we not just turn it off my default and keep it on on our node integration builder? Though that doesn\u0027t run our tests, but node\u0027s.\n\nYou could pick a random experimental builder that tests some other feature (which isn\u0027t conflicting with this) and switch it on? Or e.g. the pointer-compression-off builder?\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/infra/mb/mb_config.pyl;l\u003d116?q\u003dmb_config\n\nOtherwise we can just create one more builder that tests this config.",
+      "parentUuid": "4b4a6320_af83c674",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea1c2518_67a3009f",
