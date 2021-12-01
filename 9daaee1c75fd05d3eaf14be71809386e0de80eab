@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41dd54b_83715c62",
+        "filename": "src/regexp/regexp-compiler-tonode.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1492,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-01T14:01:53Z",
+      "side": 1,
+      "message": "This line is the actual fix.",
+      "revId": "9daaee1c75fd05d3eaf14be71809386e0de80eab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

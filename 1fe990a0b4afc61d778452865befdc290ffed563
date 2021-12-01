@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99736e86_c89828e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-01T14:01:53Z",
+      "side": 1,
+      "message": "ptal - I *hope* this is the last time we have to touch this. The relevant part that determines whether surrogates are desugared is here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-compiler-tonode.cc;l\u003d467;drc\u003d6c6a602451f8cb1ef9a618ad42a0d1046ed67d33\n\n!IsUnicode: the leading/trailing surrogates are treated as individually\none_byte: we clamp to one-byte ranges\ncontains_split_surrogate: desugared elsewhere using lookaheads/behinds and the resulting char classes contain only uint16_t ranges.",
+      "revId": "1fe990a0b4afc61d778452865befdc290ffed563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
