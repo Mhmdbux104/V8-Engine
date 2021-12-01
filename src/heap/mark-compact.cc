@@ -1255,7 +1255,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
         // marking
         nested = current_site.nested_site();
         current_site.MarkZombie();
-        marking_state_->WhiteToBlack(current_site);
+        marking_state_->WhiteToBlack(current_site, 0);
       }
 
       return object;
@@ -2446,7 +2446,7 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   // Mark the uncompiled data as black, and ensure all fields have already been
   // marked.
   DCHECK(non_atomic_marking_state()->IsBlackOrGrey(inferred_name));
-  non_atomic_marking_state()->WhiteToBlack(uncompiled_data);
+  non_atomic_marking_state()->WhiteToBlack(uncompiled_data, 0);
 
   // Use the raw function data setter to avoid validity checks, since we're
   // performing the unusual task of decompiling.

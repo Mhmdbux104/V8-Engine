@@ -7068,7 +7068,7 @@ TEST(Regress978156) {
   // 6. Mark the filler black to access its two markbits. This triggers
   // an out-of-bounds access of the marking bitmap in a bad case.
   marking_state->WhiteToGrey(filler);
-  marking_state->GreyToBlack(filler);
+  marking_state->GreyToBlack(filler, 0);
 }
 
 TEST(GarbageCollectionWithLocalHeap) {

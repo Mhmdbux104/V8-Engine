@@ -81,16 +81,17 @@ class MarkingStateBase {
     return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj));
   }
 
-  V8_INLINE bool WhiteToBlack(HeapObject obj) {
-    return WhiteToGrey(obj) && GreyToBlack(obj);
+  V8_INLINE bool WhiteToBlack(HeapObject obj, int precomputed_size) {
+    return WhiteToGrey(obj) && GreyToBlack(obj, precomputed_size);
   }
 
-  V8_INLINE bool GreyToBlack(HeapObject obj) {
+  V8_INLINE bool GreyToBlack(HeapObject obj, int precomputed_size) {
     BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
     MarkBit markbit = MarkBitFrom(chunk, obj.address());
     if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
+    int size = precomputed_size ? precomputed_size : obj.Size(cage_base());
     static_cast<ConcreteState*>(this)->IncrementLiveBytes(
-        MemoryChunk::cast(chunk), obj.Size(cage_base()));
+        MemoryChunk::cast(chunk), size);
     return true;
   }
 

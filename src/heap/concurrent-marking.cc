@@ -144,15 +144,17 @@ class ConcurrentMarkingVisitor final
   }
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
-    if (!ShouldVisit(object)) return 0;
+    int size = SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+    if (!ShouldVisit(object, size)) return 0;
     VisitMapPointer(object);
-    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+    return size;
   }
 
   int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
-    if (!ShouldVisit(object)) return 0;
+    int size = SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+    if (!ShouldVisit(object, size)) return 0;
     VisitMapPointer(object);
-    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+    return size;
   }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
@@ -171,8 +173,8 @@ class ConcurrentMarkingVisitor final
   }
 
   // HeapVisitor override.
-  bool ShouldVisit(HeapObject object) {
-    return marking_state_.GreyToBlack(object);
+  bool ShouldVisit(HeapObject object, int size) {
+    return marking_state_.GreyToBlack(object, size);
   }
 
   bool ShouldVisitUnaccounted(HeapObject object) {
@@ -243,8 +245,8 @@ class ConcurrentMarkingVisitor final
 
   template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
   int VisitJSObjectSubclass(Map map, T object) {
-    if (!ShouldVisit(object)) return 0;
     int size = TBodyDescriptor::SizeOf(map, object);
+    if (!ShouldVisit(object, size)) return 0;
     int used_size = map.UsedInstanceSize();
     DCHECK_LE(used_size, size);
     DCHECK_GE(used_size, JSObject::GetHeaderSize(map));
@@ -296,7 +298,7 @@ class ConcurrentMarkingVisitor final
     int size = TBodyDescriptor::SizeOf(map, object);
     const SlotSnapshot& snapshot =
         MakeSlotSnapshot<T, TBodyDescriptor>(map, object, size);
-    if (!ShouldVisit(object)) return 0;
+    if (!ShouldVisit(object, size)) return 0;
     VisitPointersInSnapshot(object, snapshot);
     return size;
   }
