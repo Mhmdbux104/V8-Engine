@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ec43b3_0a9ccfb8",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2021-12-01T23:31:50Z",
+      "side": 1,
+      "message": "What is the typical/average size of allocations for which this will be called?\n\nThere is a tradeoff in the VMAR/VMO system, between the two extremes of:\n1. Making a single VMO mapped into the reserved region, and protecting \u0026 decommitting it to manage memory usage.\nand\n2. Making a separate VMO for each allocation.\n\nWe recently landed an optimization in Zircon that makes #1 a viable approach, where previously it had pathological performance.\n\nIt looks like this change moves V8 toward approach #2, which is fine provided that the |size| is generally of the order of multiple MBs - otherwise the system will end up swamped by huge numbers of tiny VMOs, with the associated kernel-object overheads.",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "afcd2191811adcf40f41f677225311199b9a3396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4a895d_e061fd53",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2021-12-01T23:31:50Z",
+      "side": 1,
+      "message": "unmap() will not actually release any physical pages backing the unmapped region - you\u0027ll need to explicitly de-commit those pages from the underlying VMO.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 73
+      },
+      "revId": "afcd2191811adcf40f41f677225311199b9a3396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
