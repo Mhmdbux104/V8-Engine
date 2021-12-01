@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2125be9c_4f87fc54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-01T15:15:56Z",
+      "side": 1,
+      "message": "Very nice! LGTM with minor comments.",
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df3fc66_d2cfb260",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-01T15:15:56Z",
+      "side": 1,
+      "message": "nit: please add a description of the smi\u0027s meaning, maybe as simple as s/smi/count (smi)/, or with a comment like \"The second slot is a counter for how often the funcref in the first slot has been seen\".",
+      "range": {
+        "startLine": 491,
+        "startChar": 28,
+        "endLine": 491,
+        "endChar": 31
+      },
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751a8f06_948ecbd5",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-01T15:15:56Z",
+      "side": 1,
+      "message": "nit: the convention (which should be enforced by presubmit checks, but maybe not in .tq files?) is that all TODO comments provide either a username or a bug number for more context. So usually you put your own name, which does *not* mean that you\u0027re on the hook to take care of it, just that you can be asked what the TODO is about if it isn\u0027t clear to a future reader.",
+      "range": {
+        "startLine": 496,
+        "startChar": 3,
+        "endLine": 496,
+        "endChar": 7
+      },
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e7c0fc0_c193985e",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-01T15:15:56Z",
+      "side": 1,
+      "message": "nit: let\u0027s be consistent with line 542. I\u0027d inline {count} here for simplicity; if you prefer you can also introduce an explicit {count} variable in the polymorphic block below instead.",
+      "range": {
+        "startLine": 526,
+        "startChar": 32,
+        "endLine": 526,
+        "endChar": 37
+      },
+      "revId": "e2617c4816eb4446d57970156a2fe98f0e8035c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
