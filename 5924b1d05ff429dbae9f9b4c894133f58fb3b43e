@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e53c4a12_d58b416e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-12-01T20:23:37Z",
+      "side": 1,
+      "message": "Thanks a lot for the review Benedikt! I\u0027ve found that v8 has an EnumSet for this purposes, so I changed the code to use that one. PTAL!\n",
+      "revId": "5924b1d05ff429dbae9f9b4c894133f58fb3b43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005cf41d_3bc6d23e",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-12-01T20:23:37Z",
+      "side": 1,
+      "message": "using `BreakReason` and `BreakReasons` here, but I feel that it\u0027s cleaner than writing out the whole definition for the EnumSet.",
+      "revId": "5924b1d05ff429dbae9f9b4c894133f58fb3b43e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
