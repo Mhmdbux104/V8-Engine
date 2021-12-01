@@ -81,16 +81,22 @@ class MarkingStateBase {
     return Marking::WhiteToGrey<access_mode>(MarkBitFrom(obj));
   }
 
-  V8_INLINE bool WhiteToBlack(HeapObject obj) {
-    return WhiteToGrey(obj) && GreyToBlack(obj);
+  V8_INLINE bool WhiteToBlack(HeapObject obj, int precomputed_size) {
+    return WhiteToGrey(obj) && GreyToBlack(obj, precomputed_size);
   }
 
-  V8_INLINE bool GreyToBlack(HeapObject obj) {
+  V8_INLINE bool WhiteToBlackUnaccounted(HeapObject obj) {
+    return WhiteToGrey(obj) && GreyToBlackUnaccounted(obj);
+  }
+
+  V8_INLINE bool GreyToBlack(HeapObject obj, int precomputed_size) {
     BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
     MarkBit markbit = MarkBitFrom(chunk, obj.address());
     if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
+    if (precomputed_size < 0) return true;
+    int size = precomputed_size ? precomputed_size : obj.Size(cage_base());
     static_cast<ConcreteState*>(this)->IncrementLiveBytes(
-        MemoryChunk::cast(chunk), obj.Size(cage_base()));
+        MemoryChunk::cast(chunk), size);
     return true;
   }
 
@@ -120,6 +126,7 @@ class MarkingStateBase {
 // - ConcreteVisitor::SynchronizePageAccess method,
 // - ConcreteVisitor::VisitJSObjectSubclass method,
 // - ConcreteVisitor::VisitLeftTrimmableArray method.
+// - ConcreteVisitor::IncrementLiveBytes method.
 // These methods capture the difference between the concurrent and main thread
 // marking visitors. For example, the concurrent visitor has to use the
 // snapshotting protocol to visit JSObject and left-trimmable FixedArrays.
@@ -190,6 +197,10 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
                                ObjectSlot end) final {
     // Weak list pointers should be ignored during marking. The lists are
     // reconstructed after GC.
+  }
+  void IncrementLiveBytes(HeapObject object, int size) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    concrete_visitor()->marking_state()->IncrementLiveBytes(chunk, size);
   }
 
  protected:

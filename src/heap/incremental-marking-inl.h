@@ -27,7 +27,9 @@ void IncrementalMarking::TransferColor(HeapObject from, HeapObject to) {
     DCHECK(success);
     USE(success);
   } else if (atomic_marking_state()->IsBlack(from)) {
-    bool success = atomic_marking_state()->WhiteToBlack(to);
+    bool success = atomic_marking_state()->WhiteToBlackUnaccounted(to);
+    atomic_marking_state()->IncrementLiveBytes(MemoryChunk::FromHeapObject(to),
+                                               to.Size());
     DCHECK(success);
     USE(success);
   }

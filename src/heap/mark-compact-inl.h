@@ -96,8 +96,9 @@ template <typename MarkingState>
 template <typename T, typename TBodyDescriptor>
 int MainMarkingVisitor<MarkingState>::VisitJSObjectSubclass(Map map, T object) {
   if (!this->ShouldVisit(object)) return 0;
-  this->VisitMapPointer(object);
   int size = TBodyDescriptor::SizeOf(map, object);
+  this->IncrementLiveBytes(object, size);
+  this->VisitMapPointer(object);
   TBodyDescriptor::IterateBody(map, object, size, this);
   return size;
 }
@@ -108,6 +109,7 @@ int MainMarkingVisitor<MarkingState>::VisitLeftTrimmableArray(Map map,
                                                               T object) {
   if (!this->ShouldVisit(object)) return 0;
   int size = T::SizeFor(object.length());
+  this->IncrementLiveBytes(object, size);
   this->VisitMapPointer(object);
   T::BodyDescriptor::IterateBody(map, object, size, this);
   return size;

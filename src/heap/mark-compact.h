@@ -336,7 +336,7 @@ class MajorAtomicMarkingState final
   }
 
   void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_.fetch_add(by);
+    chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
   }
 };
 
@@ -404,7 +404,7 @@ class MainMarkingVisitor final
 
   // HeapVisitor override to allow revisiting of black objects.
   bool ShouldVisit(HeapObject object) {
-    return marking_state_->GreyToBlack(object) ||
+    return marking_state_->GreyToBlackUnaccounted(object) ||
            V8_UNLIKELY(revisiting_object_);
   }
 
