@@ -388,8 +388,6 @@ class V8_EXPORT_PRIVATE TurboAssembler
   // Code object pointer out of it. Must not be used for CodeDataContainers
   // corresponding to builtins, because their entry points values point to
   // the embedded instruction stream in .text section.
-  void LoadCodeDataContainerCodeNonBuiltin(Register destination,
-                                           Register code_data_container_object);
   void CallCodeDataContainerObject(Register code_data_container_object);
   void JumpCodeDataContainerObject(Register code_data_container_object,
                                    JumpMode jump_mode = JumpMode::kJump);
