@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b394f0d_6758a589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-01T11:51:41Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7d11686b10cea4d554a95ad682992acacef785c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe699d94_af287df3",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-12-01T10:31:37Z",
       "side": 1,
       "message": "Please expand on this comment explaining in which scenario this happens. (Or eagerly finish compile in NeverOptimizeFunction or similar)",
+      "revId": "7d11686b10cea4d554a95ad682992acacef785c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bac36d_4db26e1a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1685,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-01T11:51:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe699d94_af287df3",
       "revId": "7d11686b10cea4d554a95ad682992acacef785c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
