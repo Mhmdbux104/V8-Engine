@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e92883_d1495878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115924
+      },
+      "writtenOn": "2021-12-01T05:56:24Z",
+      "side": 1,
+      "message": "PTAL for merge to M-96.",
+      "revId": "262d280e57de51f8d37dea631ce6d33b92199ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
