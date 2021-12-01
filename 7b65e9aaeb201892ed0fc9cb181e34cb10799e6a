@@ -16,6 +16,46 @@
       "message": "Hey Maya!\nI fixed the store-store elimination now and added a test.\nPleas take a (hopefully last) look at the lastest version (only store-store-elimination.cc changed and the test was added).\nThank you and sorry for the inconvenience this CL caused.",
       "revId": "7b65e9aaeb201892ed0fc9cb181e34cb10799e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd62078d_582871f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-01T15:46:38Z",
+      "side": 1,
+      "message": "LGTM, thanks again, also for the test!\n@Tobias do you want to take another look as well?",
+      "revId": "7b65e9aaeb201892ed0fc9cb181e34cb10799e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b8e0cf_addf38b5",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-01T15:46:38Z",
+      "side": 1,
+      "message": "nit: could you add a short comment on what the different param + return combinations of this function are?",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "7b65e9aaeb201892ed0fc9cb181e34cb10799e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
