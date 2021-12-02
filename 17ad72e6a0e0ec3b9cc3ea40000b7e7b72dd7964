@@ -50,6 +50,23 @@
       "message": "What the heck Gerrit removed marja@ when I added leszeks@",
       "revId": "17ad72e6a0e0ec3b9cc3ea40000b7e7b72dd7964",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99fd9e8_11e358b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-02T23:40:28Z",
+      "side": 1,
+      "message": "???",
+      "revId": "17ad72e6a0e0ec3b9cc3ea40000b7e7b72dd7964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
