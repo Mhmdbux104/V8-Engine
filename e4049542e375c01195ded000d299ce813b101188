@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "379026e2_0d6e6a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-02T15:36:24Z",
+      "side": 1,
+      "message": "I was referring to the e2e tests here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/devtools-frontend/src/test/e2e/memory/memory_test.ts?q\u003dtest%2Fe2e%2Fmemory%2Fmemory_test.ts\u0026ss\u003dchromium\n\nHowever, I don\u0027t want to block your work on having more test coverage, assuming we can improve the layering and integrate it with heap/ a bit better.",
+      "parentUuid": "d0d1da13_bafcb055",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00684f1f_b0d6e860",
         "filename": "src/profiler/DEPS",
         "patchSetId": 2
