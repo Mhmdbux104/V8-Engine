@@ -56,6 +56,30 @@
       },
       "revId": "7b65e9aaeb201892ed0fc9cb181e34cb10799e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a35c26_c9866e0f",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-02T08:56:25Z",
+      "side": 1,
+      "message": "Described the special handling required for initializing and transitioning stores.\nDescribing the combinations just felt like repeating verbally what the (short) code does.",
+      "parentUuid": "89b8e0cf_addf38b5",
+      "range": {
+        "startLine": 138,
+        "startChar": 7,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "7b65e9aaeb201892ed0fc9cb181e34cb10799e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
