@@ -43,8 +43,9 @@ class StackMemory {
     if (owned_) allocator->DecommitPages(limit_, size_);
   }
 
-  void* jslimit() { return limit_ + kJSLimitOffsetKB; }
+  void* limit() { return limit_; }
   void* base() { return limit_ + size_; }
+  JumpBuffer* jmpbuf() { return &jmpbuf_; }
 
   // Track external memory usage for Managed<StackMemory> objects.
   size_t owned_size() { return sizeof(StackMemory) + (owned_ ? size_ : 0); }
@@ -53,21 +54,19 @@ class StackMemory {
   // This constructor allocates a new stack segment.
   StackMemory() : owned_(true) {
     PageAllocator* allocator = GetPlatformPageAllocator();
-    int kJsStackSizeKB = 4;
-    size_ = (kJsStackSizeKB + kJSLimitOffsetKB) * KB;
-    limit_ = static_cast<byte*>(
-        allocator->AllocatePages(nullptr, size_, allocator->AllocatePageSize(),
-                                 PageAllocator::kReadWrite));
+    size_ = allocator->AllocatePageSize();
+    // TODO(thibaudm): Leave space for runtime functions.
+    limit_ = static_cast<byte*>(allocator->AllocatePages(
+        nullptr, size_, size_, PageAllocator::kReadWrite));
   }
 
   // Overload to represent a view of the libc stack.
   explicit StackMemory(byte* limit) : limit_(limit), size_(0), owned_(false) {}
 
-  static constexpr int kJSLimitOffsetKB = 40;
-
   byte* limit_;
   size_t size_;
   bool owned_;
+  JumpBuffer jmpbuf_;
 };
 
 }  // namespace wasm
