@@ -24,12 +24,37 @@ class StringComparator {
               const SharedStringAccessGuardIfNeeded& access_guard);
 
     inline void VisitOneByteString(const uint8_t* chars, int length) {
+      VisitOneByteStringCommon(chars, length);
+    }
+
+    inline void VisitTwoByteString(const uint16_t* chars, int length) {
+      VisitTwoByteStringCommon(chars, length);
+    }
+
+    void EmplaceRestartInfo(String str, ArmedStringMapWitness&& armed_witness,
+                            int offset, int length) {
+      restart_info_.emplace(str, std::move(armed_witness), offset, length);
+    }
+
+    SharedStringAccessRestartPolicy VisitSharedOneByteString(
+        const uint8_t* chars, int length) {
+      VisitOneByteStringCommon(chars, length);
+      return SharedStringAccessRestartPolicy::kManual;
+    }
+
+    SharedStringAccessRestartPolicy VisitSharedTwoByteString(
+        const uint16_t* chars, int length) {
+      VisitTwoByteStringCommon(chars, length);
+      return SharedStringAccessRestartPolicy::kManual;
+    }
+
+    void VisitOneByteStringCommon(const uint8_t* chars, int length) {
       is_one_byte_ = true;
       buffer8_ = chars;
       length_ = length;
     }
 
-    inline void VisitTwoByteString(const uint16_t* chars, int length) {
+    void VisitTwoByteStringCommon(const uint16_t* chars, int length) {
       is_one_byte_ = false;
       buffer16_ = chars;
       length_ = length;
@@ -38,7 +63,21 @@ class StringComparator {
     void Advance(int consumed,
                  const SharedStringAccessGuardIfNeeded& access_guard);
 
+    struct RestartInfo {
+      RestartInfo(String str, ArmedStringMapWitness&& armed_witness, int offset,
+                  int length)
+          : string(str),
+            armed_witness(std::move(armed_witness)),
+            offset(offset),
+            length(length) {}
+      String string;
+      ArmedStringMapWitness armed_witness;
+      int offset;
+      int length;
+    };
+
     ConsStringIterator iter_;
+    base::Optional<RestartInfo> restart_info_;
     bool is_one_byte_;
     int length_;
     union {
@@ -56,6 +95,9 @@ class StringComparator {
   static inline bool Equals(State* state_1, State* state_2, int to_check) {
     const Chars1* a = reinterpret_cast<const Chars1*>(state_1->buffer8_);
     const Chars2* b = reinterpret_cast<const Chars2*>(state_2->buffer8_);
+    if (V8_UNLIKELY(state_1->restart_info_ || state_2->restart_info_)) {
+      return CompareCharsEqualRelaxed(a, b, to_check);
+    }
     return CompareCharsEqual(a, b, to_check);
   }
 

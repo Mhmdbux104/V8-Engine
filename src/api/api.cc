@@ -5484,12 +5484,53 @@ class ContainsOnlyOneByteHelper {
     // Nothing to do.
   }
   void VisitTwoByteString(const uint16_t* chars, int length) {
+    VisitTwoByteStringImpl<false>(chars, length);
+  }
+  i::ArmedStringMapWitness& EmplaceRestartInfo(i::String,
+                                               i::ArmedStringMapWitness&&, int,
+                                               int) {
+    UNREACHABLE();
+  }
+  i::SharedStringAccessRestartPolicy VisitSharedOneByteString(
+      const uint8_t* chars, int length) {
+    // Nothing to do.
+    return i::SharedStringAccessRestartPolicy::kAuto;
+  }
+  i::SharedStringAccessRestartPolicy VisitSharedTwoByteString(
+      const uint16_t* chars, int length) {
+    // This may have been restarted by VisitFlat, so reset is_one_byte_ to
+    // true. If is_one_byte_ is ever set to false, the loop in CheckCons
+    // returns.
+    is_one_byte_ = true;
+    VisitTwoByteStringImpl<true>(chars, length);
+    return i::SharedStringAccessRestartPolicy::kAuto;
+  }
+
+ private:
+  template <bool UseRelaxedLoad>
+  static uint16_t LoadUint16(const uint16_t* chars) {
+    if (UseRelaxedLoad) {
+      return static_cast<uint16_t>(base::Relaxed_Load(
+          reinterpret_cast<volatile const base::Atomic16*>(chars)));
+    }
+    return *chars;
+  }
+  template <bool UseRelaxedLoad>
+  static uintptr_t LoadUintptr(const uint16_t* chars) {
+    if (UseRelaxedLoad) {
+      return static_cast<uintptr_t>(base::Relaxed_Load(
+          reinterpret_cast<volatile const base::AtomicWord*>(chars)));
+    }
+    return *reinterpret_cast<const uintptr_t*>(chars);
+  }
+  template <bool UseRelaxedLoad>
+  void VisitTwoByteStringImpl(const uint16_t* chars, int length) {
     // Accumulated bits.
     uintptr_t acc = 0;
     // Align to uintptr_t.
     const uint16_t* end = chars + length;
     while (Unaligned(chars) && chars != end) {
-      acc |= *chars++;
+      acc |= LoadUint16<UseRelaxedLoad>(chars++);
     }
     // Read word aligned in blocks,
     // checking the return value at the end of each block.
@@ -5498,7 +5539,7 @@ class ContainsOnlyOneByteHelper {
     const int inner_loops = 16;
     while (chars + inner_loops * increment < aligned_end) {
       for (int i = 0; i < inner_loops; i++) {
-        acc |= *reinterpret_cast<const uintptr_t*>(chars);
+        acc |= LoadUintptr<UseRelaxedLoad>(chars);
         chars += increment;
       }
       // Check for early return.
@@ -5509,13 +5550,11 @@ class ContainsOnlyOneByteHelper {
     }
     // Read the rest.
     while (chars != end) {
-      acc |= *chars++;
+      acc |= LoadUint16<UseRelaxedLoad>(chars++);
     }
     // Check result.
     if ((acc & kOneByteMask) != 0) is_one_byte_ = false;
   }
-
- private:
   bool CheckCons(i::ConsString cons_string) {
     while (true) {
       // Check left side if flat.
@@ -5878,7 +5917,8 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBaseSlow(
   }
 
   internal::Address string = str.ptr();
-  int type = I::GetInstanceType(string) & I::kFullStringRepresentationMask;
+  int type =
+      I::GetInstanceType(string) & I::kStringRepresentationAndEncodingMask;
   *encoding_out = static_cast<Encoding>(type & I::kStringEncodingMask);
   if (i::StringShape(str).IsExternalOneByte() ||
       i::StringShape(str).IsExternalTwoByte()) {
