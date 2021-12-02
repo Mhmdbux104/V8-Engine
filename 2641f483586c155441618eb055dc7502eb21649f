@@ -16,6 +16,69 @@
       "message": "Next one, PTAL.",
       "revId": "2641f483586c155441618eb055dc7502eb21649f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa8bd977_d9f0c627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-02T10:59:32Z",
+      "side": 1,
+      "message": "Generally looks good, but I\u0027m concerned about the ranges of supported values. Am I missing something?\n\n(Also, sorry for the review latency.)",
+      "revId": "2641f483586c155441618eb055dc7502eb21649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a23596_b22b2942",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-02T10:59:32Z",
+      "side": 1,
+      "message": "nit: it would make more sense to put this between `++bytes` and `return bytes`.",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "2641f483586c155441618eb055dc7502eb21649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c733a5e5_794d0e49",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-02T10:59:32Z",
+      "side": 1,
+      "message": "I like having this CHECK; that said I\u0027m concerned it will actually get triggered: the three *SizeFields are 2-bit integers, so the max value they can store is 3 (contrary to what the DCHECK on line 183 suggests), which is a PC range of 32 MB -- and in today\u0027s meeting, we just discussed a 200 MB function.\n\nHow often is a computed size 0? Would it make sense to have 1 as the minimum, so the two-bit encodable values would be 1..4 instead of 0..3? Maybe we\u0027d have to have a different scheme for each value: for register indexes, values 0 (\u003d!has_register_indexes), 2 (x64) and 4 (arm64) seem useful.",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 7
+      },
+      "revId": "2641f483586c155441618eb055dc7502eb21649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
