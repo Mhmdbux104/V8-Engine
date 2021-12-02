@@ -1424,11 +1424,59 @@ bool String::IsInPlaceInternalizable(InstanceType instance_type) {
   switch (instance_type) {
     case STRING_TYPE:
     case ONE_BYTE_STRING_TYPE:
+    case SHARED_STRING_TYPE:
+    case SHARED_ONE_BYTE_STRING_TYPE:
     case EXTERNAL_STRING_TYPE:
     case EXTERNAL_ONE_BYTE_STRING_TYPE:
       return true;
     default:
       return false;
+  }
+}
+
+StringMapWitness::StringMapWitness(String str)
+    : map_(str.map(kAcquireLoad)), shape_(map_) {
+#ifdef DEBUG
+  string_ = str;
+  valid_ = true;
+#endif
+}
+
+StringMapWitness::StringMapWitness(const StringMapWitness& other) V8_NOEXCEPT
+    : map_(other.map_),
+      shape_(other.shape_) {
+#ifdef DEBUG
+  string_ = other.string_;
+  valid_ = other.valid_;
+#endif
+}
+
+StringMapWitness::StringMapWitness(String str, PtrComprCageBase cage_base)
+    : map_(str.map(cage_base, kAcquireLoad)), shape_(map_) {
+#ifdef DEBUG
+  string_ = str;
+  valid_ = true;
+#endif
+}
+
+Map StringMapWitness::ReloadAndCheck(String str, AcquireLoadTag tag) {
+  DCHECK_EQ(str, string_);
+  Map reloaded_map = str.map(tag);
+  if (reloaded_map != map_) Invalidate();
+  return reloaded_map;
+}
+
+template <typename IsolateT>
+Map StringMapWitness::ComputeSentinelMap(IsolateT* isolate) const {
+  DCHECK(valid());
+  DCHECK(shape_.CanMigrateInParallel());
+  switch (shape_.representation_encoding_and_shared_tag()) {
+    case kSeqOneByteStringTag | kSharedStringTag:
+      return *isolate->factory()->one_byte_seq_string_migration_sentinel_map();
+    case kSeqTwoByteStringTag | kSharedStringTag:
+      return *isolate->factory()->seq_string_migration_sentinel_map();
+    default:
+      UNREACHABLE();
   }
 }
 

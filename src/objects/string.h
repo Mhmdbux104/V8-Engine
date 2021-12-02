@@ -12,6 +12,7 @@
 #include "src/base/strings.h"
 #include "src/common/globals.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/map.h"
 #include "src/objects/name.h"
 #include "src/objects/smi.h"
 #include "src/strings/unicode-decoder.h"
@@ -23,6 +24,7 @@ namespace v8 {
 namespace internal {
 
 class SharedStringAccessGuardIfNeeded;
+class StringMapWitness;
 
 enum InstanceType : uint16_t;
 
@@ -180,7 +182,7 @@ class String : public TorqueGeneratedString<String, Name> {
   };
 
   template <typename IsolateT>
-  void MakeThin(IsolateT* isolate, String canonical);
+  void MakeThin(IsolateT* isolate, StringMapWitness& witness, String canonical);
 
   template <typename Char>
   V8_INLINE base::Vector<const Char> GetCharVector(
@@ -1092,6 +1094,57 @@ template <>
 struct CharTraits<uint16_t> {
   using String = SeqTwoByteString;
   using ExternalString = ExternalTwoByteString;
+};
+
+// A StringMapWitness facilitates loading a String's map and checking it for
+// change at a later time. Shared strings can migrate their representation in
+// parallel from another thread. When accessing such a string, a
+// StringMapWitness helps check that the string's map did not migrate in
+// parallel during the extent of the access.
+//
+// TODO(v8:12007): Eventually this should replace
+// SharedStringAccessGuardIfNeeded.
+class V8_NODISCARD StringMapWitness {
+ public:
+  explicit inline StringMapWitness(String str);
+  explicit inline StringMapWitness(const StringMapWitness& other) V8_NOEXCEPT;
+  inline StringMapWitness(String str, PtrComprCageBase cage_base);
+
+  Map map() const {
+    DCHECK(valid());
+    return map_;
+  }
+  StringShape shape() const {
+    DCHECK(valid());
+    return shape_;
+  }
+
+  Map unchecked_map() const { return map_; }
+  StringShape unchecked_shape() const { return shape_; }
+
+#ifdef DEBUG
+  bool valid() const { return valid_; }
+#endif
+
+  void Invalidate() {
+#ifdef DEBUG
+    valid_ = false;
+#endif
+  }
+
+  inline Map ReloadAndCheck(String str, AcquireLoadTag tag);
+
+  template <typename IsolateT>
+  inline Map ComputeSentinelMap(IsolateT* isolate) const;
+
+ private:
+  DisallowGarbageCollection no_gc_;
+  Map map_;
+  StringShape shape_;
+#ifdef DEBUG
+  String string_;
+  bool valid_;
+#endif
 };
 
 }  // namespace internal
