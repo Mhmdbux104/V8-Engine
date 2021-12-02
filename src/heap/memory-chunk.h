@@ -209,6 +209,25 @@ class MemoryChunk : public BasicMemoryChunk {
     return &possibly_empty_buckets_;
   }
 
+  void IncrementLiveBytes(intptr_t by) {
+#ifdef V8_ATOMIC_MARKING_STATE
+    IncrementLiveBytesAtomic(by);
+#else
+    IncrementLiveBytesNonAtomic(by);
+#endif
+  }
+
+  void IncrementLiveBytesNonAtomic(intptr_t by) { live_byte_count_ += by; }
+
+  void IncrementLiveBytesAtomic(intptr_t by) {
+    std::atomic_fetch_add(
+        reinterpret_cast<std::atomic<intptr_t>*>(&live_byte_count_), by);
+  }
+
+  void SetLiveBytes(intptr_t value) { live_byte_count_ = value; }
+
+  intptr_t live_bytes() { return live_byte_count_; }
+
   // Release memory allocated by the chunk, except that which is needed by
   // read-only space chunks.
   void ReleaseAllocatedMemoryNeededForWritableChunk();
@@ -248,7 +267,7 @@ class MemoryChunk : public BasicMemoryChunk {
   class ProgressBar progress_bar_;
 
   // Count of bytes marked black on page.
-  std::atomic<intptr_t> live_byte_count_;
+  intptr_t live_byte_count_;
 
   // A single slot set for small pages (of size kPageSize) or an array of slot
   // set for large pages. In the latter case the number of entries in the array

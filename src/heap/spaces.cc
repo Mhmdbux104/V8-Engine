@@ -199,7 +199,7 @@ void Page::CreateBlackArea(Address start, Address end) {
       heap()->incremental_marking()->marking_state();
   marking_state->bitmap(this)->SetRange(AddressToMarkbitIndex(start),
                                         AddressToMarkbitIndex(end));
-  marking_state->IncrementLiveBytes(this, static_cast<intptr_t>(end - start));
+  IncrementLiveBytes(static_cast<intptr_t>(end - start));
 }
 
 void Page::CreateBlackAreaBackground(Address start, Address end) {
@@ -224,7 +224,7 @@ void Page::DestroyBlackArea(Address start, Address end) {
       heap()->incremental_marking()->marking_state();
   marking_state->bitmap(this)->ClearRange(AddressToMarkbitIndex(start),
                                           AddressToMarkbitIndex(end));
-  marking_state->IncrementLiveBytes(this, -static_cast<intptr_t>(end - start));
+  IncrementLiveBytes(-static_cast<intptr_t>(end - start));
 }
 
 void Page::DestroyBlackAreaBackground(Address start, Address end) {

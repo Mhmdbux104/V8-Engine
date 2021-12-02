@@ -231,18 +231,16 @@ bool PagedSpace::ContainsSlow(Address addr) const {
 
 void PagedSpace::RefineAllocatedBytesAfterSweeping(Page* page) {
   CHECK(page->SweepingDone());
-  auto marking_state =
-      heap()->incremental_marking()->non_atomic_marking_state();
   // The live_byte on the page was accounted in the space allocated
   // bytes counter. After sweeping allocated_bytes() contains the
   // accurate live byte count on the page.
-  size_t old_counter = marking_state->live_bytes(page);
+  size_t old_counter = page->live_bytes();
   size_t new_counter = page->allocated_bytes();
   DCHECK_GE(old_counter, new_counter);
   if (old_counter > new_counter) {
     DecreaseAllocatedBytes(old_counter - new_counter, page);
   }
-  marking_state->SetLiveBytes(page, 0);
+  page->SetLiveBytes(0);
 }
 
 Page* PagedSpace::RemovePageSafe(int size_in_bytes) {
@@ -476,9 +474,7 @@ void PagedSpace::FreeLinearAllocationArea() {
 }
 
 void PagedSpace::ReleasePage(Page* page) {
-  DCHECK_EQ(
-      0, heap()->incremental_marking()->non_atomic_marking_state()->live_bytes(
-             page));
+  DCHECK_EQ(0, page->live_bytes());
   DCHECK_EQ(page->owner(), this);
 
   free_list_->EvictFreeListItems(page);
@@ -843,13 +839,10 @@ void PagedSpace::VerifyCountersBeforeConcurrentSweeping() {
 
   size_t total_capacity = 0;
   size_t total_allocated = 0;
-  auto marking_state =
-      heap()->incremental_marking()->non_atomic_marking_state();
   for (Page* page : *this) {
-    size_t page_allocated =
-        page->SweepingDone()
-            ? page->allocated_bytes()
-            : static_cast<size_t>(marking_state->live_bytes(page));
+    size_t page_allocated = page->SweepingDone()
+                                ? page->allocated_bytes()
+                                : static_cast<size_t>(page->live_bytes());
     total_capacity += page->area_size();
     total_allocated += page_allocated;
     DCHECK_EQ(page_allocated, accounting_stats_.AllocatedOnPage(page));
