@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1911d6_c7e6cbc0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1319,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-02T06:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3ad693_2c29060d",
+      "range": {
+        "startLine": 1319,
+        "startChar": 15,
+        "endLine": 1319,
+        "endChar": 32
+      },
+      "revId": "34f018823d66bff9945aca637bdff200738c1312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33780e5_931c28a7",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37dd539_392b5224",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1745,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-02T06:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b33780e5_931c28a7",
+      "range": {
+        "startLine": 1745,
+        "startChar": 11,
+        "endLine": 1745,
+        "endChar": 28
+      },
+      "revId": "34f018823d66bff9945aca637bdff200738c1312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c44560e_b498289f",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-12-01T15:04:41Z",
       "side": 1,
       "message": "It\u0027s not clear to me what this combination does. How about `V8_LIKELY(!TypeCheckAlwaysFails(...))` instead?",
+      "range": {
+        "startLine": 4671,
+        "startChar": 21,
+        "endLine": 4671,
+        "endChar": 33
+      },
+      "revId": "34f018823d66bff9945aca637bdff200738c1312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f61eae55_76dcb689",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4671,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-02T06:23:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c44560e_b498289f",
       "range": {
         "startLine": 4671,
         "startChar": 21,
