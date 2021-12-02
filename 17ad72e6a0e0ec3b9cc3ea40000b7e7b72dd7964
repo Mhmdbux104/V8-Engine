@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864f3f9e_f4c96641",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-02T23:39:02Z",
+      "side": 1,
+      "message": "cbruni@ and pthier@ for main review\n\ndinfuehr@ for src/heap/\n\nmarja@ for roots.h",
+      "revId": "17ad72e6a0e0ec3b9cc3ea40000b7e7b72dd7964",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
