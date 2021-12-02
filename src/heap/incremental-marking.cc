@@ -27,6 +27,7 @@
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/hash-table-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/slots-inl.h"
 #include "src/objects/transitions-inl.h"
 #include "src/objects/visitors.h"
@@ -65,6 +66,15 @@ void IncrementalMarking::MarkBlackAndVisitObjectDueToLayoutChange(
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_INCREMENTAL_LAYOUT_CHANGE);
   marking_state()->WhiteToGrey(obj);
   collector_->VisitObject(obj);
+}
+
+void IncrementalMarking::MarkBlack(HeapObject object) {
+  marking_state()->WhiteToGrey(object);
+  if (marking_state()->GreyToBlack(object)) {
+    int size = object.Size();
+    marking_state()->IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
+                                        size);
+  }
 }
 
 void IncrementalMarking::MarkBlackBackground(HeapObject obj, int object_size) {
@@ -313,7 +323,7 @@ void IncrementalMarking::EnsureBlackAllocated(Address allocated, size_t size) {
     HeapObject object = HeapObject::FromAddress(allocated);
     if (marking_state()->IsWhite(object) && !Heap::InYoungGeneration(object)) {
       if (heap_->IsLargeObject(object)) {
-        marking_state()->WhiteToBlack(object);
+        MarkBlack(object);
       } else {
         Page::FromAddress(allocated)->CreateBlackArea(allocated,
                                                       allocated + size);
