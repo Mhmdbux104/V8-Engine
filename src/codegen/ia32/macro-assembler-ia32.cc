@@ -1921,7 +1921,8 @@ void TurboAssembler::CallBuiltin(Builtin builtin) {
 
 Operand TurboAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
   ASM_CODE_COMMENT(this);
-  return Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(builtin));
+  return Operand(kRootRegister,
+                 TurboAssembler::RootRegisterOffsetForBuiltinEntry(builtin));
 }
 
 void TurboAssembler::LoadCodeObjectEntry(Register destination,

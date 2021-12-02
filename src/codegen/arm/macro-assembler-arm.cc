@@ -182,8 +182,7 @@ void TurboAssembler::Jump(Handle<Code> code, RelocInfo::Mode rmode,
     // size s.t. pc-relative calls may be used.
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
-    int offset = IsolateData::BuiltinEntrySlotOffset(code->builtin_id());
-    ldr(scratch, MemOperand(kRootRegister, offset));
+    LoadEntryFromBuiltin(code->builtin_id(), scratch);
     Jump(scratch, cond);
     return;
   } else if (options().inline_offheap_trampolines && target_is_builtin) {
@@ -269,8 +268,7 @@ void TurboAssembler::Call(Handle<Code> code, RelocInfo::Mode rmode,
     // This branch is taken only for specific cctests, where we force isolate
     // creation at runtime. At this point, Code space isn't restricted to a
     // size s.t. pc-relative calls may be used.
-    int offset = IsolateData::BuiltinEntrySlotOffset(code->builtin_id());
-    ldr(ip, MemOperand(kRootRegister, offset));
+    LoadEntryFromBuiltin(code->builtin_id(), ip);
     Call(ip, cond);
     return;
   } else if (target_is_builtin && options().inline_offheap_trampolines) {
@@ -315,7 +313,7 @@ MemOperand TurboAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
   ASM_CODE_COMMENT(this);
   DCHECK(root_array_available());
   return MemOperand(kRootRegister,
-                    IsolateData::BuiltinEntrySlotOffset(builtin));
+                    TurboAssembler::RootRegisterOffsetForBuiltinEntry(builtin));
 }
 
 void TurboAssembler::CallBuiltin(Builtin builtin, Condition cond) {
@@ -2697,9 +2695,7 @@ void TurboAssembler::CallForDeoptimization(Builtin target, int, Label* exit,
   DCHECK(!has_pending_constants());
   BlockConstPoolScope block_const_pool(this);
 
-  CHECK_LE(target, Builtins::kLastTier0);
-  ldr(ip,
-      MemOperand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(target)));
+  LoadEntryFromBuiltin(target, ip);
   Call(ip);
   DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
             (kind == DeoptimizeKind::kLazy)
