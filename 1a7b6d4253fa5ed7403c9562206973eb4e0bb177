@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78f5c78_d711f1fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-12-02T09:10:34Z",
+      "side": 1,
+      "message": "Thanks a lot Jaro for the review! I\u0027ve added comments below :)!",
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a88b90f_a425f2d7",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ee5a151_97b4a38d",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-12-02T09:10:34Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! Technically we can remove it now,  (I planned to remove it as soon as I remove its current use, which however, is kind of useless given this state). My suggestion would be to add this line back, and then remove it with its entire use when we remove the second didPause call (CL in progress), wdyt?\n\nAs for m_scheduledOOMBreak: this cannot be removed, as the state is used elsewhere: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/inspector/v8-debugger.cc;drc\u003df1ddb2faa408f7dbf2a2c2debf57678e5d74f06f;l\u003d108\n\nAs is, there will be some redundancy between `m_scheduledOOMBreak` and the break reason. We *could* leave the break reason out here, or make it dependent on `m_scheduledOOMBreak` instead, but I felt this would be the cleanest to also pass it in as a break reason. Let me know if you think otherwise!",
+      "parentUuid": "5a88b90f_a425f2d7",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 27
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "343ce37a_e424e63d",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 9
@@ -54,6 +95,30 @@
       "writtenOn": "2021-12-02T08:35:56Z",
       "side": 1,
       "message": "Should not this be based on breakReasons (i.e., something like `breakReasons.contains(v8::debug::BreakReason::kAssert)`)?",
+      "range": {
+        "startLine": 463,
+        "startChar": 6,
+        "endLine": 463,
+        "endChar": 26
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5446c85a_8840fae3",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-12-02T09:10:34Z",
+      "side": 1,
+      "message": "Yes and no: this code will be removed entirely, see WIP: https://chromium-review.googlesource.com/c/v8/v8/+/3300134. So I didn\u0027t change its dependency here, with the plan to remove it altogether. (Note that the cited CL is not rebased to this CL yet).\n\nIf you agree to the suggestion above, I\u0027ll keep this and also the above line with setting `scheduledAssertBreak` and will remove it with the following change to remove this part of the code? If you prefer to update it now, before removing, let me know and I\u0027ll do that!",
+      "parentUuid": "343ce37a_e424e63d",
       "range": {
         "startLine": 463,
         "startChar": 6,
