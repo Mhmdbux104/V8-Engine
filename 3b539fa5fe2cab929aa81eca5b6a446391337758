@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e54e79_660261b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "nit: a less generic title",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b3af92fd_e20ee776",
@@ -14,6 +31,114 @@
       "writtenOn": "2021-11-25T13:48:52Z",
       "side": 1,
       "message": "Hi Jakob, hi Tobias (and Thibaud on CC),\nHere is the 3rd CL for the shadow stack, focusing on lazy deoptimization.\nI think it would be fair to only turn this on on the x64 platform, when the shadow stack has been enabled, as there will likely be some performance/size cost even after we try to optimize the instruction sequence after calls that might initiate a lazy deoptimization.",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0b6655_6862e014",
+        "filename": "src/compiler/backend/code-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "A comment please (returns what? when?)",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a34b969_24f8be19",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "I\u0027d check both conditions either in- or outside the function (deopt_exit !\u003d nullptr \u0026\u0026 info()-\u003eshadow_stack_compliant_lazy_deopt), and if inside rename to MaybeAssembleFoo.",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698d4a37_ad1cc658",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "Could we use the heap constant TurboAssembler::CodeObject instead of calculating it through the current pc?",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f12bf9a_89b5826f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "IIUC this whole sequence loads code.cdc.kind_specific_flags?",
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f32325f_592fe46f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "Please extract this condition to a predicate for reuse in the 2 call locations.",
+      "range": {
+        "startLine": 266,
+        "startChar": 14,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66188575_65b23eb9",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T12:16:50Z",
+      "side": 1,
+      "message": "Please explain - is this essentially reverting to previous deopt mechanisms even if CET is supported? If so, I\u0027d mention \u0027cet\u0027 or similar in the flag name. If it\u0027s TF-only, please add the turbo_ prefix.\n\nPlease also move to the section of turbo_ flags (e.g. close to turbo_inlining).",
       "revId": "3b539fa5fe2cab929aa81eca5b6a446391337758",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
