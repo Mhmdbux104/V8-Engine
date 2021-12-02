@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eb8b8e5_f7c04c33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-02T08:35:56Z",
+      "side": 1,
+      "message": "I like where this is going!\n\nHowever, now there seems to be some confusing redundancy in the V8Debugger class. Ideally, we would remove that redundancy or add a comment explaining how breakReasons parameter relates to the m_scheduled*Break fields. See the inline comments for the questions.",
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a88b90f_a425f2d7",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-02T08:35:56Z",
+      "side": 1,
+      "message": "Can you really remove the assignment to m_scheduledAssertBreak here?\n\nThe field seems to be used in handleProgramBreak...\n\nAlternatively, could we completely remove the m_scheduledAssertBreak field? If yes, could you also remove m_scheduledOOMBreak?",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 27
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "343ce37a_e424e63d",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-02T08:35:56Z",
+      "side": 1,
+      "message": "Should not this be based on breakReasons (i.e., something like `breakReasons.contains(v8::debug::BreakReason::kAssert)`)?",
+      "range": {
+        "startLine": 463,
+        "startChar": 6,
+        "endLine": 463,
+        "endChar": 26
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
