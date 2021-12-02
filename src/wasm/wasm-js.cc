@@ -2871,6 +2871,7 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
                 WebAssemblySuspenderReturnPromiseOnSuspend, 1);
     std::unique_ptr<wasm::StackMemory> stack(
         wasm::StackMemory::GetCurrentStackView(isolate));
+    isolate->wasm_stacks() = stack.get();
     auto continuation = WasmContinuationObject::New(isolate, std::move(stack));
     isolate->heap()
         ->roots_table()
