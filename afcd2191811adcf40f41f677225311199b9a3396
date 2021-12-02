@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4d48c95_444b669e",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-12-02T09:28:33Z",
+      "side": 1,
+      "message": "It\u0027ll probably be in the order of MBs or even larger.\nFor a start, we\u0027ll only have one 1TB VMAR, inside of which we\u0027ll have a 4GB VMO (for the V8 heap region) which is then further subdivided through page permissions. Later on, we might want to turn that 4GB region into a VMAR as well. If/when we do that, we can evaluate this again.\nIs a VMO generally more expensive than a VirtualAlloc/mmap mapping on other OSes?",
+      "parentUuid": "66ec43b3_0a9ccfb8",
+      "range": {
+        "startLine": 58,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "afcd2191811adcf40f41f677225311199b9a3396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e4a895d_e061fd53",
         "filename": "src/base/platform/platform-fuchsia.cc",
         "patchSetId": 34
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-01T23:31:50Z",
       "side": 1,
       "message": "unmap() will not actually release any physical pages backing the unmapped region - you\u0027ll need to explicitly de-commit those pages from the underlying VMO.",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 73
+      },
+      "revId": "afcd2191811adcf40f41f677225311199b9a3396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b4ddf9_775197dd",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 34
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-12-02T09:28:33Z",
+      "side": 1,
+      "message": "Ah interesting... This was basically just copied from the previous code. Can you elaborate a bit or point me to a piece of code that \"does the right thing\" (PA seems to do the same thing: https://source.chromium.org/chromium/chromium/src/+/main:base/allocator/partition_allocator/page_allocator_internals_fuchsia.h;l\u003d170;drc\u003d05c5e733702cf338dd3beee2c6b38a7aded042a0)?\n\nWouldn\u0027t the VMO be destroyed at this point since the mapping is the only remaining reference to it (see AllocateInternal)?",
+      "parentUuid": "5e4a895d_e061fd53",
       "range": {
         "startLine": 135,
         "startChar": 2,
