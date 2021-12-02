@@ -86,15 +86,6 @@ class MarkingStateBase {
   }
 
   V8_INLINE bool GreyToBlack(HeapObject obj) {
-    BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
-    MarkBit markbit = MarkBitFrom(chunk, obj.address());
-    if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
-    static_cast<ConcreteState*>(this)->IncrementLiveBytes(
-        MemoryChunk::cast(chunk), obj.Size(cage_base()));
-    return true;
-  }
-
-  V8_INLINE bool GreyToBlackUnaccounted(HeapObject obj) {
     return Marking::GreyToBlack<access_mode>(MarkBitFrom(obj));
   }
 
@@ -120,6 +111,7 @@ class MarkingStateBase {
 // - ConcreteVisitor::SynchronizePageAccess method,
 // - ConcreteVisitor::VisitJSObjectSubclass method,
 // - ConcreteVisitor::VisitLeftTrimmableArray method.
+// - ConcreteVisitor::IncrementLiveBytes method.
 // These methods capture the difference between the concurrent and main thread
 // marking visitors. For example, the concurrent visitor has to use the
 // snapshotting protocol to visit JSObject and left-trimmable FixedArrays.
@@ -190,6 +182,10 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
                                ObjectSlot end) final {
     // Weak list pointers should be ignored during marking. The lists are
     // reconstructed after GC.
+  }
+  void IncrementLiveBytes(HeapObject object, int size) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    concrete_visitor()->marking_state()->IncrementLiveBytes(chunk, size);
   }
 
  protected:

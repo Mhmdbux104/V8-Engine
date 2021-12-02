@@ -336,7 +336,7 @@ class MajorAtomicMarkingState final
   }
 
   void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_.fetch_add(by);
+    chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
   }
 };
 
