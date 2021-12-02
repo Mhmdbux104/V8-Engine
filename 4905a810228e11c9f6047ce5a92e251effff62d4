@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "4905a810228e11c9f6047ce5a92e251effff62d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b92ab9a_518b87b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-02T11:27:37Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4905a810228e11c9f6047ce5a92e251effff62d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c45c263c_2836dd63",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1571,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-02T11:27:37Z",
+      "side": 1,
+      "message": "nit: Why not DEFINE_UINT?",
+      "range": {
+        "startLine": 1571,
+        "startChar": 0,
+        "endLine": 1571,
+        "endChar": 10
+      },
+      "revId": "4905a810228e11c9f6047ce5a92e251effff62d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
