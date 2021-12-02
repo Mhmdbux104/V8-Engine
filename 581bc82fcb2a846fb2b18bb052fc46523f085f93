@@ -37,6 +37,125 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f70d40fb_30401365",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Later when? Why is it here if it\u0027s \u0027not necessary\u0027?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a81ff0_fea3cd86",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Suggestion: just \u0027g_cet\u0027 (we don\u0027t use \u0027_on\u0027 anywhere else) with a comment what \u0027cet\u0027 means?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf57eec_629fdecf",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 666,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "nit: UNREACHABLE() or FATAL() and remove the return. Optional, since this is copied code - if you want to keep it identical to chrome that\u0027s okay too.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d13f93_038c573d",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "optional: return MajorMinor...;",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4068b2_4aa72a17",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "q: How/why is this different from g_cet_on? For example, there we also check EnableUserShadowStackStrictMode. Here, we also check the OS version.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb78022_88265464",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "return uss_policy.EnableUserShadowStack;",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9f37ea_23e41bee",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Please extract this into a helper to avoid cluttering Initialize.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf67cc51_4bc0c220",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 5
@@ -54,6 +173,40 @@
         "endLine": 846,
         "endChar": 20
       },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db70aef_54f9f46c",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Please extract into a helper (reused by IsHardwareEnforcedShadowStacksEnabled above).",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4300aaac_85adb904",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Is this new code or taken from chromium? If new, somebody with windows platform knowledge may want to take a look.",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +236,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ac6a88e_6482f569",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Please either define an actual descriptor, or set it to the Dummy marker.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab18bff_2467e155",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Why? Please add a comment to the helper fn and call that at all related sites. It should briefly mention how the whole gadget thingy works, i.e. a \u0027normal\u0027 entry point and a \u0027deopt\u0027 entry point, etc.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b83bdba7_f551c337",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -94,6 +281,24 @@
       "writtenOn": "2021-12-01T17:41:15Z",
       "side": 1,
       "message": "Why not use Generate_CallToAdaptShadowStack here? Also below.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cee6867_7a2d67cf",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "My guess is because of SetDeoptHelperDeoptPCOffset - if so, please extract that part out of the helper and into callers.",
+      "parentUuid": "b83bdba7_f551c337",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +345,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5693cb9_6d6a831b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Please add a comment to explain how this block is reachable, how the pieces fit together, what the intent is, etc.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4b6540_64fff440",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "The generated Call instruction is constant size for a given rr offset - please define a compile-time constant for this instead of going through roots, and check that the actual emitted bytes match the constant (SizeOfCodeGeneratedSince). See also the constants defined in deoptimizer-x64.cc.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b18ecd1_41e884d6",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -157,6 +396,57 @@
         "endLine": 1872,
         "endChar": 53
       },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5c3eb1_c235fed6",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Sparkplug folks, ptal here.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcc7f33_89991ab0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "TODO :)",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f0dfbd_bc162176",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "What\u0027s the plan to deal with the performance problem?",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -203,6 +493,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3794e254_e2dd914a",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d80ae54_328841a9",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
@@ -226,6 +533,250 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3c463ee_42243c93",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4702,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "All this is just to preserve the deoptimizer until line 4766 below, no?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01cf5b4c_f19f8e65",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4766,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "q: Is all this needed if CET is disabled?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b078de55_f0c5f818",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Please move this to builtins-x64.cc (or will we need it elsewhere later?) and add a comment.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae06eeec_eac9bebb",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Add a short comment please. Is this register used only in builtins-x64.cc?  If so, I\u0027d consider it part of the Generate_AdaptShadowStack calling convention and wouldn\u0027t define a global constant for it.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2bc384_56eac53c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "I\u0027d like to avoid creating the array on each call. For example, one solution would be to use a macro list-based approach: \n\n V(Index, Builtin, BytecodeOffsetKind)\n\nwhere BytecodeOffsetKind is kAny, kConstructStubCreate, kConstructStubInvoke. \n\nFrom that, we could generate helpers:\n\nint DeoptimizationHelperEntryCount();\nBuiltin DeoptimizationHelperBuiltin(int)\nint DeoptimizationHelperOffset(int)\nint DeoptimizationHelperIndex(Builtin builtin, BytecodeOffsetKind bytecode_offset_kind);\n\nwdyt?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9bb0f2_c2b8ddab",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Is this freed somewhere? Is there a max shadow stack size to avoid the dynamic allocation?\n\nIf yes, I\u0027d suggest to fill the static shadow_stack_ids_ area in place.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973032a1_73e158d0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Since the offset doesn\u0027t depend on any args, please just set the offset at the single callsite.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a11d46a_461b26aa",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Suggestion: dispatch_builtin_id",
+      "range": {
+        "startLine": 1145,
+        "startChar": 10,
+        "endLine": 1145,
+        "endChar": 34
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee27fa4_316d1580",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Suggestion: create a DeoptimizationEntryAddress(Builtin) helper to wrap this pattern (with a comment explaining why we have the offset)",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adbae6bd_83928802",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Suggestion: construct_stub_id or something consistent with above.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2341b6a2_5327c22c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Seems worth defining a helper function for this block. It\u0027s used twice above and also below.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebd7d068_5ceca08e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Also update here. Suggest entry_address as the var name.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65defc17_7da5eb9f",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "nit: I think these _offset fns could all be marked constexpr",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7514946_21ecf060",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Since these offsets are used from builtins, it\u0027d be nice to have stronger layout protection for cross-compilation. Would you mind defining constants\n\n static constexpr kShadowStackCountOffset \u003d x * kSystemPointerSize;\n \nand adding\n\n STATIC_ASSERT(kFooOffset \u003d\u003d offsetof(Deoptimizer, foo));\n \n? Fine in a separate CL.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "200a0ca2_31562d33",
         "filename": "src/heap/heap.cc",
         "patchSetId": 5
@@ -243,6 +794,74 @@
         "endLine": 164,
         "endChar": 11
       },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1291f343_de3ae83f",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "These names are a bit unclear to me. Perhaps we can brainstorm some names offline?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bfd4543_09ef1d49",
+        "filename": "test/cctest/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Instead of conditionally compiling the file, could we #ifdef the file contents? Does enable_cet_shadow_stack set some define? The reason I ask is that I think it\u0027s a bit less magic and easier to find.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a96d39_17aa0aaa",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "nit: please remove the debug printfs.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e186e46c_e7d48c54",
+        "filename": "test/cctest/test-cet-shadow-stack.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-12-02T11:26:54Z",
+      "side": 1,
+      "message": "Also here.",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
