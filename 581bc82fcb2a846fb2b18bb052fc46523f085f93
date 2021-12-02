@@ -402,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a9ceb8c_eea47679",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-02T11:29:28Z",
+      "side": 1,
+      "message": "I\u0027m also confused by this. Keeping things balanced should actually help you?",
+      "parentUuid": "6b18ecd1_41e884d6",
+      "range": {
+        "startLine": 1870,
+        "startChar": 24,
+        "endLine": 1872,
+        "endChar": 53
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d5c3eb1_c235fed6",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 5
