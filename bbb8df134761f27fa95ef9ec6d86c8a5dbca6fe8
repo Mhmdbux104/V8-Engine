@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62684fde_de4082ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-12-02T08:25:54Z",
+      "side": 1,
+      "message": "Checking if this fixes https://crbug.com/1275889",
+      "revId": "bbb8df134761f27fa95ef9ec6d86c8a5dbca6fe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
