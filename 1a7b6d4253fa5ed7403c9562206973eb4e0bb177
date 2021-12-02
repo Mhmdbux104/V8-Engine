@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d52cdb29_449eea80",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-02T09:18:28Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s keep the assignment for now and let\u0027s introduce DCHECKs for any consistency invariants that we have (e.g., m_scheduledOOMBreak \u003d\u003d breakReasons.contains(... kOOM).",
+      "parentUuid": "6576b69e_36f5c291",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 27
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "343ce37a_e424e63d",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 9
@@ -143,6 +167,30 @@
       "side": 1,
       "message": "Yes and no: this code will be removed entirely, see WIP: https://chromium-review.googlesource.com/c/v8/v8/+/3300134. So I didn\u0027t change its dependency here, with the plan to remove it altogether. (Note that the cited CL is not rebased to this CL yet).\n\nIf you agree to the suggestion above, I\u0027ll keep this and also the above line with setting `scheduledAssertBreak` and will remove it with the following change to remove this part of the code? If you prefer to update it now, before removing, let me know and I\u0027ll do that!",
       "parentUuid": "343ce37a_e424e63d",
+      "range": {
+        "startLine": 463,
+        "startChar": 6,
+        "endLine": 463,
+        "endChar": 26
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fbd5fd_728c0177",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-02T09:18:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5446c85a_8840fae3",
       "range": {
         "startLine": 463,
         "startChar": 6,
