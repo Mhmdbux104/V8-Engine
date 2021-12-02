@@ -10,15 +10,14 @@ namespace internal {
 
 // The deopt exit sizes below depend on the following IsolateData layout
 // guarantees:
-#define ASSERT_OFFSET(BuiltinName)                                       \
-  STATIC_ASSERT(IsolateData::builtin_tier0_entry_table_offset() +        \
-                    Builtins::ToInt(BuiltinName) * kSystemPointerSize <= \
-                0x1000)
-ASSERT_OFFSET(Builtin::kDeoptimizationEntry_Eager);
-ASSERT_OFFSET(Builtin::kDeoptimizationEntry_Lazy);
-ASSERT_OFFSET(Builtin::kDeoptimizationEntry_Soft);
-ASSERT_OFFSET(Builtin::kDeoptimizationEntry_Bailout);
-#undef ASSERT_OFFSET
+STATIC_ASSERT(
+    IsolateData::HasFastBuiltinEntrySlot(Builtin::kDeoptimizationEntry_Eager));
+STATIC_ASSERT(
+    IsolateData::HasFastBuiltinEntrySlot(Builtin::kDeoptimizationEntry_Lazy));
+STATIC_ASSERT(
+    IsolateData::HasFastBuiltinEntrySlot(Builtin::kDeoptimizationEntry_Soft));
+STATIC_ASSERT(IsolateData::HasFastBuiltinEntrySlot(
+    Builtin::kDeoptimizationEntry_Bailout));
 
 const bool Deoptimizer::kSupportsFixedDeoptExitSizes = true;
 const int Deoptimizer::kNonLazyDeoptExitSize = 3 * kInstrSize;
