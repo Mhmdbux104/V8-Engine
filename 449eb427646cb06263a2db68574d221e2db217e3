@@ -16,6 +16,23 @@
       "message": "Addressed Jaro\u0027s comments.",
       "revId": "449eb427646cb06263a2db68574d221e2db217e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db61992c_6dfbbf99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-02T10:37:30Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "449eb427646cb06263a2db68574d221e2db217e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
