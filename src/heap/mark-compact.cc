@@ -1235,8 +1235,8 @@ class ExternalStringTableCleaner : public RootVisitor {
 class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
  public:
   explicit MarkCompactWeakObjectRetainer(
-      MarkCompactCollector::NonAtomicMarkingState* marking_state)
-      : marking_state_(marking_state) {}
+      Heap* heap, MarkCompactCollector::NonAtomicMarkingState* marking_state)
+      : heap_(heap), marking_state_(marking_state) {}
 
   Object RetainAs(Object object) override {
     HeapObject heap_object = HeapObject::cast(object);
@@ -1255,7 +1255,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
         // marking
         nested = current_site.nested_site();
         current_site.MarkZombie();
-        marking_state_->WhiteToBlack(current_site);
+        heap_->incremental_marking()->MarkBlack(current_site);
       }
 
       return object;
@@ -1265,6 +1265,7 @@ class MarkCompactWeakObjectRetainer : public WeakObjectRetainer {
   }
 
  private:
+  Heap* heap_;
   MarkCompactCollector::NonAtomicMarkingState* marking_state_;
 };
 
@@ -2309,7 +2310,7 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_WEAK_LISTS);
     // Process the weak references.
     MarkCompactWeakObjectRetainer mark_compact_object_retainer(
-        non_atomic_marking_state());
+        heap(), non_atomic_marking_state());
     heap()->ProcessAllWeakReferences(&mark_compact_object_retainer);
   }
 
@@ -2446,7 +2447,7 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   // Mark the uncompiled data as black, and ensure all fields have already been
   // marked.
   DCHECK(non_atomic_marking_state()->IsBlackOrGrey(inferred_name));
-  non_atomic_marking_state()->WhiteToBlack(uncompiled_data);
+  heap()->incremental_marking()->MarkBlack(uncompiled_data);
 
   // Use the raw function data setter to avoid validity checks, since we're
   // performing the unusual task of decompiling.

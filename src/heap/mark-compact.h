@@ -336,7 +336,7 @@ class MajorAtomicMarkingState final
   }
 
   void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_.fetch_add(by);
+    chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
   }
 };
 
@@ -406,6 +406,11 @@ class MainMarkingVisitor final
   bool ShouldVisit(HeapObject object) {
     return marking_state_->GreyToBlack(object) ||
            V8_UNLIKELY(revisiting_object_);
+  }
+
+  void IncrementLiveBytes(HeapObject object, int size) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    marking_state_->IncrementLiveBytes(chunk, size);
   }
 
  private:

@@ -8,6 +8,7 @@
 #include <unordered_map>
 
 #include "include/v8config.h"
+#include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/gc-tracer.h"
@@ -44,21 +45,17 @@ class ConcurrentMarkingState final
  public:
   ConcurrentMarkingState(PtrComprCageBase cage_base,
                          MemoryChunkDataMap* memory_chunk_data)
-      : MarkingStateBase(cage_base), memory_chunk_data_(memory_chunk_data) {}
+      : MarkingStateBase(cage_base) {}
 
   ConcurrentBitmap<AccessMode::ATOMIC>* bitmap(const BasicMemoryChunk* chunk) {
     return chunk->marking_bitmap<AccessMode::ATOMIC>();
   }
 
-  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    (*memory_chunk_data_)[chunk].live_bytes += by;
-  }
+  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) { UNREACHABLE(); }
 
-  // The live_bytes and SetLiveBytes methods of the marking state are
-  // not used by the concurrent marker.
+  intptr_t live_bytes(MemoryChunk* chunk) const { UNREACHABLE(); }
 
- private:
-  MemoryChunkDataMap* memory_chunk_data_;
+  void SetLiveBytes(MemoryChunk* chunk, intptr_t value) { UNREACHABLE(); }
 };
 
 // Helper class for storing in-object slot addresses and values.
@@ -145,14 +142,18 @@ class ConcurrentMarkingVisitor final
 
   int VisitSeqOneByteString(Map map, SeqOneByteString object) {
     if (!ShouldVisit(object)) return 0;
+    int size = SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+    IncrementLiveBytes(object, size);
     VisitMapPointer(object);
-    return SeqOneByteString::SizeFor(object.length(kAcquireLoad));
+    return size;
   }
 
   int VisitSeqTwoByteString(Map map, SeqTwoByteString object) {
     if (!ShouldVisit(object)) return 0;
+    int size = SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+    IncrementLiveBytes(object, size);
     VisitMapPointer(object);
-    return SeqTwoByteString::SizeFor(object.length(kAcquireLoad));
+    return size;
   }
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
@@ -175,8 +176,9 @@ class ConcurrentMarkingVisitor final
     return marking_state_.GreyToBlack(object);
   }
 
-  bool ShouldVisitUnaccounted(HeapObject object) {
-    return marking_state_.GreyToBlackUnaccounted(object);
+  void IncrementLiveBytes(HeapObject object, int size) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    (*memory_chunk_data_)[chunk].live_bytes += size;
   }
 
  private:
@@ -245,6 +247,7 @@ class ConcurrentMarkingVisitor final
   int VisitJSObjectSubclass(Map map, T object) {
     if (!ShouldVisit(object)) return 0;
     int size = TBodyDescriptor::SizeOf(map, object);
+    IncrementLiveBytes(object, size);
     int used_size = map.UsedInstanceSize();
     DCHECK_LE(used_size, size);
     DCHECK_GE(used_size, JSObject::GetHeaderSize(map));
@@ -262,13 +265,12 @@ class ConcurrentMarkingVisitor final
     Object length = object.unchecked_length(kAcquireLoad);
     // No accounting here to avoid re-reading the length which could already
     // contain a non-SMI value when left-trimming happens concurrently.
-    if (!ShouldVisitUnaccounted(object)) return 0;
+    if (!ShouldVisit(object)) return 0;
     // The cached length must be the actual length as the array is not black.
     // Left trimming marks the array black before over-writing the length.
     DCHECK(length.IsSmi());
     int size = T::SizeFor(Smi::ToInt(length));
-    marking_state_.IncrementLiveBytes(MemoryChunk::FromHeapObject(object),
-                                      size);
+    IncrementLiveBytes(object, size);
     VisitMapPointer(object);
     T::BodyDescriptor::IterateBody(map, object, size, this);
     return size;
@@ -297,6 +299,7 @@ class ConcurrentMarkingVisitor final
     const SlotSnapshot& snapshot =
         MakeSlotSnapshot<T, TBodyDescriptor>(map, object, size);
     if (!ShouldVisit(object)) return 0;
+    IncrementLiveBytes(object, size);
     VisitPointersInSnapshot(object, snapshot);
     return size;
   }

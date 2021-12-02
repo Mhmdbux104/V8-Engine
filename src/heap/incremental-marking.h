@@ -190,6 +190,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // the concurrent marker.
   void MarkBlackAndVisitObjectDueToLayoutChange(HeapObject obj);
 
+  void MarkBlack(HeapObject object);
+
+  V8_INLINE void IncrementLiveBytes(HeapObject object, int size);
+  V8_INLINE void IncrementLiveBytesAtomic(HeapObject object, int size);
+
   void MarkBlackBackground(HeapObject obj, int object_size);
 
   bool IsCompacting() { return IsMarking() && is_compacting_; }
