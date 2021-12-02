@@ -159,6 +159,12 @@ void BaselineAssembler::JumpIf(Condition cc, Register lhs, const Operand& rhs,
                                Label* target, Label::Distance) {
   __ CompareAndBranch(lhs, rhs, AsMasmCondition(cc), target);
 }
+
+void BaselineAssembler::JumpIf(Condition cc, Register lhs, Register rhs,
+                               Label* target, Label::Distance) {
+  JumpIf(cc, lhs, Operand(rhs), target);
+}
+
 void BaselineAssembler::JumpIfObjectType(Condition cc, Register object,
                                          InstanceType instance_type,
                                          Register map, Label* target,
