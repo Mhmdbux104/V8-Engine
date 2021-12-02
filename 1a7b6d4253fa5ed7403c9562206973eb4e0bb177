@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6576b69e_36f5c291",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2021-12-02T09:11:52Z",
+      "side": 1,
+      "message": "Ah, right, I just saw in the general comment that you mentioned the redundancy. I could add a comment to m_scheduledOOMBreak (not to the other, as that one will be removed).",
+      "parentUuid": "5ee5a151_97b4a38d",
+      "range": {
+        "startLine": 241,
+        "startChar": 2,
+        "endLine": 241,
+        "endChar": 27
+      },
+      "revId": "1a7b6d4253fa5ed7403c9562206973eb4e0bb177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "343ce37a_e424e63d",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 9
