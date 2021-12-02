@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d76044f_2520deda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-02T12:23:34Z",
+      "side": 1,
+      "message": "PTAL, I forgot to remove this in the previous CL after merging it in the other runtime call.",
+      "revId": "a577a8abd5d076148885d9f7aad22bdcce23eb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
