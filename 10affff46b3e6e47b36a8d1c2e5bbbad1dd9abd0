@@ -39,6 +39,30 @@
       },
       "revId": "10affff46b3e6e47b36a8d1c2e5bbbad1dd9abd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5c1966_1f9542ab",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-03T17:21:03Z",
+      "side": 1,
+      "message": "Refactored. It reads a little nicer, mostly from moving the little-endian handling out.",
+      "parentUuid": "11d4173e_ea185687",
+      "range": {
+        "startLine": 381,
+        "startChar": 11,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "10affff46b3e6e47b36a8d1c2e5bbbad1dd9abd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
