@@ -70,6 +70,30 @@
       },
       "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29986dba_0f2233b9",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T10:12:19Z",
+      "side": 1,
+      "message": "\u003e Thank you, we will update this patch after AddressSpaceReservation landed.\n\u003e \n\nI think you can rebase now.\n\n\u003e About Windows, it seems windows haven\u0027t fully supported THP (https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1119330).\n\u003e As for now, we want enable THP on Linux and CROS.\n\nSince this will \"only\" affect Linux and CROS and also requires the Scavenger that doesn\u0027t move pages, I wonder if we can make it work more generally for old space as well.\n\nWe are investigating moving away from Scavenger to a MinorMC variant, so in order to see a long-term benefit you would need the mechanism there.",
+      "parentUuid": "007b5d11_244bf759",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
