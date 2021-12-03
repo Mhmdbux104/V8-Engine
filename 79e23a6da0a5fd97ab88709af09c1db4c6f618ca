@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f558bc44_d4f175e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-03T09:52:38Z",
+      "side": 1,
+      "message": "PTAL\nAndreas for src/wasm.\nJakob for src/execution ownership\nMichael for src/heap. There\u0027s only a minor change there, but feel free to comment on the rest since it follows from our recent discussions.",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ede94c_672d5862",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3719,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-03T09:52:38Z",
+      "side": 1,
+      "message": "Andreas: I ended up re-introducing the FP in the jump buffer, because when we initialize the stack frame iterator we don\u0027t know the top frame type, so we can\u0027t deduce it from the SP.",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
