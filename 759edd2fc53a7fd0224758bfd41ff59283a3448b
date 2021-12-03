@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2b4268_1f8f342d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-03T14:29:53Z",
+      "side": 1,
+      "message": "I\u0027m adding quite some amount of trivial changes to all the sources including profiler, so being the owner should streamline reviewing process.",
+      "revId": "759edd2fc53a7fd0224758bfd41ff59283a3448b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
