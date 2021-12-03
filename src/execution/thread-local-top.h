@@ -117,7 +117,7 @@ class ThreadLocalTop {
   Address pending_handler_constant_pool_;
   Address pending_handler_fp_;
   Address pending_handler_sp_;
-  uintptr_t num_frames_above_pending_handler_;
+  uintptr_t pending_handler_skip_frames_;
 
   Address last_api_entry_;
 
