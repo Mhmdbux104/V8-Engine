@@ -60,6 +60,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4ca15d9_069e35a1",
+        "filename": "src/baseline/arm64/baseline-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-12-03T15:51:27Z",
+      "side": 1,
+      "message": "Hello Victor, thanks for the comments. I think I can make it local to s390x. x64/ia32/arm/mips/mips64 don\u0027t use this function. only arm64 uses this function implicitly down there.",
+      "parentUuid": "e03128ac_dfc61973",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 40
+      },
+      "revId": "f89840181bb146f4562f50b00a52b6e31d25534b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00fd1f71_e54c153c",
+        "filename": "src/baseline/arm64/baseline-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-12-03T15:51:27Z",
+      "side": 1,
+      "message": "here.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 33
+      },
+      "revId": "f89840181bb146f4562f50b00a52b6e31d25534b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efb114dc_fff89e4a",
         "filename": "src/baseline/baseline-assembler.h",
         "patchSetId": 2
