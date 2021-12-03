@@ -16,6 +16,23 @@
       "message": "Hi Toon, PTAL at the constructor checks and the test, huge thanks for the idea to add them!",
       "revId": "aad0314c067da6bf0fb50dd30bc3d9122382d108",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef161edc_e8fca176",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1374,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-03T14:22:11Z",
+      "side": 1,
+      "message": "Seems like this should be Util::ApiCheck.",
+      "revId": "aad0314c067da6bf0fb50dd30bc3d9122382d108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
