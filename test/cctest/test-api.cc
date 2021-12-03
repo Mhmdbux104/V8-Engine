@@ -28153,7 +28153,7 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
   Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
       isolate, BasicApiChecker<Value, Impl, Ret>::SlowCallback,
       v8::Number::New(isolate, 42), v8::Local<v8::Signature>(), 1,
-      v8::ConstructorBehavior::kAllow, v8::SideEffectType::kHasSideEffect,
+      v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect,
       &c_func);
   if (!accept_any_receiver) {
     checker_templ->SetAcceptAnyReceiver(false);
@@ -28286,6 +28286,26 @@ void CheckApiObjectArg() {
   CHECK(checker.DidCallFast());
   CHECK_EQ(embedder_obj.data, data);
   CHECK(!checker.DidCallSlow());
+}
+
+void CheckFastCallsWithConstructor() {
+  LocalContext env;
+  v8::Isolate* isolate = CcTest::isolate();
+  Local<v8::FunctionTemplate> api_obj_ctor = v8::FunctionTemplate::New(isolate);
+  ApiObjectChecker checker(*api_obj_ctor, 42);
+
+  TryCatch try_catch(isolate);
+
+  v8::CFunction c_func_ctor =
+      v8::CFunction::Make(ApiObjectChecker::FastCallback);
+  api_obj_ctor->PrototypeTemplate()->Set(
+      isolate, "c_func_ctor",
+      v8::FunctionTemplate::New(
+          isolate, ApiObjectChecker::SlowCallback, Local<v8::Value>(),
+          v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
+          v8::SideEffectType::kHasSideEffect, &c_func_ctor));
+
+  CHECK(try_catch.HasCaught());
 }
 
 template <typename T>
@@ -28997,6 +29017,7 @@ TEST(FastApiCalls) {
   CallWithUnexpectedObjectType(CompileRun("new Proxy({}, {});"));
 
   CheckApiObjectArg();
+  CheckFastCallsWithConstructor();
 
   // TODO(mslekova): Restructure the tests so that the fast optimized calls
   // are compared against the slow optimized calls.
@@ -29111,7 +29132,7 @@ TEST(FastApiSequenceOverloads) {
   Local<v8::FunctionTemplate> sequence_callback_templ =
       v8::FunctionTemplate::NewWithCFunctionOverloads(
           isolate, SequenceSlowCallback, v8::Number::New(isolate, 42),
-          v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kAllow,
+          v8::Local<v8::Signature>(), 1, v8::ConstructorBehavior::kThrow,
           v8::SideEffectType::kHasSideEffect, {sequece_overloads, 2});
 
   v8::Local<v8::ObjectTemplate> object_template =

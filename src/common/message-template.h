@@ -638,7 +638,10 @@ namespace internal {
   /* AggregateError */                                                         \
   T(AllPromisesRejected, "All promises were rejected")                         \
   /* Web snapshots */                                                          \
-  T(WebSnapshotError, "Web snapshot failed: %")
+  T(WebSnapshotError, "Web snapshot failed: %")                                \
+  /* Fast API calls */                                                         \
+  T(FastCallRequestedWithConstructor,                                          \
+    "Fast API calls are not supported for constructor functions")
 
 enum class MessageTemplate {
 #define TEMPLATE(NAME, STRING) k##NAME,
