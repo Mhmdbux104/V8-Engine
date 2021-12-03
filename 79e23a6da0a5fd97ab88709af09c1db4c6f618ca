@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00f54d0b_fab15924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-03T14:10:29Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d3ede94c_672d5862",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 9
@@ -48,6 +65,91 @@
       "writtenOn": "2021-12-03T09:52:38Z",
       "side": 1,
       "message": "Andreas: I ended up re-introducing the FP in the jump buffer, because when we initialize the stack frame iterator we don\u0027t know the top frame type, so we can\u0027t deduce it from the SP.",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f42608_e624f0f8",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-03T14:10:29Z",
+      "side": 1,
+      "message": "Nit: Don\u0027t you need {state} only later after the stack pointer validation?",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5d72c8_8821ac8d",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-03T14:10:29Z",
+      "side": 1,
+      "message": "Why don\u0027t you need a #if V8_ENABLE_WEBASSEMBLY here?",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74f54fc_a8269d24",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-03T14:10:29Z",
+      "side": 1,
+      "message": "Is there a reason why the tracing is not the first code in this function?",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cbf8015_899e958c",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-03T14:10:29Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "520c9dac_95326fda",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-03T14:10:29Z",
+      "side": 1,
+      "message": "Can you mention that this is a circular list, i.e. that the last entry points to the first one?",
       "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
