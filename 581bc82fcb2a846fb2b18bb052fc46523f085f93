@@ -251,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af3919f_d572e812",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "I\u0027ll go with Dummy for now, though it does seem like a good idea to have a real descriptor.",
+      "parentUuid": "3ac6a88e_6482f569",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ab18bff_2467e155",
@@ -303,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f3d4c9_9b75f158",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "It was indeed so (*blush*). Done.",
+      "parentUuid": "4cee6867_7a2d67cf",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f86cf6_5ed72cb7",
@@ -316,6 +352,30 @@
       "writtenOn": "2021-12-01T17:41:15Z",
       "side": 1,
       "message": "I guess __ bind() doesn\u0027t emit code, but I still think it would be nicer to move this call to after the bind if that should ever change.",
+      "range": {
+        "startLine": 243,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 45
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec47ab29_0cff1956",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f86cf6_5ed72cb7",
       "range": {
         "startLine": 243,
         "startChar": 4,
@@ -360,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11789321_a1e05153",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "You have a good point! I made it use the same kind of logic, also following up on Jakob\u0027s suggestion to use a constant in deoptimizer-x64.cc to avoid saving the value in the root table.",
+      "parentUuid": "ec6a0aba_d3360a52",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff4b6540_64fff440",
@@ -373,6 +451,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "The generated Call instruction is constant size for a given rr offset - please define a compile-time constant for this instead of going through roots, and check that the actual emitted bytes match the constant (SizeOfCodeGeneratedSince). See also the constants defined in deoptimizer-x64.cc.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06d5b88e_54785ece",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "I like that very much, done.",
+      "parentUuid": "ff4b6540_64fff440",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -498,6 +594,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a5127e_9d3c2527",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2872,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "I\u0027ll call it AdaptShadowStackForDeopt.",
+      "parentUuid": "beab6c2d_d6fb27c1",
+      "range": {
+        "startLine": 2872,
+        "startChar": 15,
+        "endLine": 2872,
+        "endChar": 40
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c40a0f9_17c071fa",
@@ -511,6 +631,24 @@
       "writtenOn": "2021-12-01T17:41:15Z",
       "side": 1,
       "message": "How about adding a comment here that this is, confusingly enough, part of the loop.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e0fb098_c7fc2865",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Done. When you say loop I think you mean the loop of work which spans several builtins, driven by the presence of these identifiers on the stack.",
+      "parentUuid": "3c40a0f9_17c071fa",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -532,6 +670,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "897f4d0c_b2411784",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2878,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3794e254_e2dd914a",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d80ae54_328841a9",
@@ -545,6 +701,30 @@
       "writtenOn": "2021-12-01T17:41:15Z",
       "side": 1,
       "message": "Why not just replace the\n\n__ jmp(rcx);\n\nwith\n\n__ pushq(rcx);\n__ ret(0);",
+      "range": {
+        "startLine": 4334,
+        "startChar": 4,
+        "endLine": 4335,
+        "endChar": 19
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d133b0_bdd2fbb1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4335,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d80ae54_328841a9",
       "range": {
         "startLine": 4334,
         "startChar": 4,
@@ -589,6 +769,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba307d6f_a2245806",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4766,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Good question, and yes. If CET is disabled then we don\u0027t have to maintain this stack discipline, we just do as we always did. I\u0027m thinking that we should do this work anyway because a better safeguard to its correctness over time is that it runs everywhere and often, including other platforms. This question belongs before my reviewers and the team, generally.",
+      "parentUuid": "01cf5b4c_f19f8e65",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b078de55_f0c5f818",
@@ -606,6 +804,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e893d6ff_bb185b94",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Done, thx, yes, I really need some comments!",
+      "parentUuid": "b078de55_f0c5f818",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae06eeec_eac9bebb",
@@ -619,6 +835,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "Add a short comment please. Is this register used only in builtins-x64.cc?  If so, I\u0027d consider it part of the Generate_AdaptShadowStack calling convention and wouldn\u0027t define a global constant for it.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a164008f_74df325a",
+        "filename": "src/codegen/x64/register-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Good idea. Moved to builtins-x64.cc along with documentation.",
+      "parentUuid": "ae06eeec_eac9bebb",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -812,6 +1046,30 @@
       "writtenOn": "2021-12-01T17:41:15Z",
       "side": 1,
       "message": "I think it would be safer to also make these CHECK\u0027s, because sometimes debug configurations add debug code. Also below.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 11
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5e5937_8c4e24e2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-03T20:39:11Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "200a0ca2_31562d33",
       "range": {
         "startLine": 164,
         "startChar": 2,
