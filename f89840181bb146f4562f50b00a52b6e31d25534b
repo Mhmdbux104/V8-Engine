@@ -33,6 +33,52 @@
       "message": "Hello Victor, could you please help me review the change in baseline-assembler.h and baseline-assembler-arm64.h? Thanks.",
       "revId": "f89840181bb146f4562f50b00a52b6e31d25534b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03128ac_dfc61973",
+        "filename": "src/baseline/arm64/baseline-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-03T15:40:17Z",
+      "side": 1,
+      "message": "If we never use this, why not UNREACHABLE?\nBtw, why only arm64? What about all the other archs?\nMaybe this JumpIf version should be local/helper only for s390x?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 40
+      },
+      "revId": "f89840181bb146f4562f50b00a52b6e31d25534b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb114dc_fff89e4a",
+        "filename": "src/baseline/baseline-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-03T15:40:17Z",
+      "side": 1,
+      "message": "Can we have JumpIf as a helper function in s390 header file?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 61
+      },
+      "revId": "f89840181bb146f4562f50b00a52b6e31d25534b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
