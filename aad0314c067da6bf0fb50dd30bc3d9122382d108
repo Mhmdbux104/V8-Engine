@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e156d14_09458b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-03T14:16:11Z",
+      "side": 1,
+      "message": "Hi Toon, PTAL at the constructor checks and the test, huge thanks for the idea to add them!",
+      "revId": "aad0314c067da6bf0fb50dd30bc3d9122382d108",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
