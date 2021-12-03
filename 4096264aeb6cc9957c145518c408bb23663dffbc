@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd93b2c7_0851d05e",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-03T16:17:28Z",
+      "side": 1,
+      "message": "Is there a scenario were we don\u0027t want to use AcquireLoad?",
+      "range": {
+        "startLine": 1462,
+        "startChar": 49,
+        "endLine": 1462,
+        "endChar": 67
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa9012cc_24d0f7e0",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
@@ -14,6 +37,30 @@
       "writtenOn": "2021-12-03T09:35:48Z",
       "side": 1,
       "message": "This definitely needs some heavy top-level usage comments.",
+      "range": {
+        "startLine": 180,
+        "startChar": 19,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ef10df_929b285b",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-03T16:17:28Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "aa9012cc_24d0f7e0",
       "range": {
         "startLine": 180,
         "startChar": 19,
@@ -43,6 +90,23 @@
         "endLine": 189,
         "endChar": 63
       },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e82b9e6d_d346372e",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-03T16:17:28Z",
+      "side": 1,
+      "message": "I don\u0027t really see a logical pattern when you should use the unchecked/checked methods of StringMapWitness.\nHere we check manually if it is valid in the line above, use the checked method in this line and the unchecked methods below, where validity can\u0027t change.\n\nIs there ever a case were we really want to use the unchecked methods? Or can we just expose the checked methods?",
       "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +222,23 @@
         "endLine": 289,
         "endChar": 42
       },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48718d22_aaed7ba1",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-03T16:17:28Z",
+      "side": 1,
+      "message": "nit: DISALLOW_GARBAGE_COLLECTION(no_gc_) hides the member in non-debug builds",
       "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
