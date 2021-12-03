@@ -147,7 +147,7 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(int object_size,
       heap()->GCFlagsForIncrementalMarking(),
       kGCCallbackScheduleIdleGarbageCollection);
   if (heap()->incremental_marking()->black_allocation()) {
-    heap()->incremental_marking()->marking_state()->WhiteToBlack(object);
+    heap()->incremental_marking()->MarkBlack(object);
   }
   DCHECK_IMPLIES(
       heap()->incremental_marking()->black_allocation(),
@@ -180,7 +180,7 @@ AllocationResult OldLargeObjectSpace::AllocateRawBackground(
   HeapObject object = page->GetObject();
   heap()->StartIncrementalMarkingIfAllocationLimitIsReachedBackground();
   if (heap()->incremental_marking()->black_allocation()) {
-    heap()->incremental_marking()->marking_state()->WhiteToBlack(object);
+    heap()->incremental_marking()->MarkBlack(object);
   }
   DCHECK_IMPLIES(
       heap()->incremental_marking()->black_allocation(),
@@ -240,7 +240,7 @@ void OldLargeObjectSpace::ClearMarkingStateOfLiveObjects() {
       MemoryChunk* chunk = MemoryChunk::FromHeapObject(obj);
       RememberedSet<OLD_TO_NEW>::FreeEmptyBuckets(chunk);
       chunk->ProgressBar().ResetIfEnabled();
-      marking_state->SetLiveBytes(chunk, 0);
+      chunk->SetLiveBytes(0);
     }
     DCHECK(marking_state->IsWhite(obj));
   }
