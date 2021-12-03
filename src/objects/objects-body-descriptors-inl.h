@@ -955,38 +955,36 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
   }
 };
 
-template <typename Op, typename ReturnType, typename T1, typename T2,
-          typename T3, typename T4>
-ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
+template <typename Op, typename ReturnType, typename... Args>
+ReturnType BodyDescriptorApply(InstanceType type, Args... args) {
   if (type < FIRST_NONSTRING_TYPE) {
     switch (type & kStringRepresentationMask) {
       case kSeqStringTag:
         return ReturnType();
       case kConsStringTag:
-        return Op::template apply<ConsString::BodyDescriptor>(p1, p2, p3, p4);
+        return Op::template apply<ConsString::BodyDescriptor>(args...);
       case kThinStringTag:
-        return Op::template apply<ThinString::BodyDescriptor>(p1, p2, p3, p4);
+        return Op::template apply<ThinString::BodyDescriptor>(args...);
       case kSlicedStringTag:
-        return Op::template apply<SlicedString::BodyDescriptor>(p1, p2, p3, p4);
+        return Op::template apply<SlicedString::BodyDescriptor>(args...);
       case kExternalStringTag:
         if ((type & kStringEncodingMask) == kOneByteStringTag) {
           return Op::template apply<ExternalOneByteString::BodyDescriptor>(
-              p1, p2, p3, p4);
+              args...);
         } else {
           return Op::template apply<ExternalTwoByteString::BodyDescriptor>(
-              p1, p2, p3, p4);
+              args...);
         }
     }
     UNREACHABLE();
   }
   if (InstanceTypeChecker::IsJSApiObject(type)) {
-    return Op::template apply<JSObject::BodyDescriptor>(p1, p2, p3, p4);
+    return Op::template apply<JSObject::BodyDescriptor>(args...);
   }
 
   switch (type) {
     case EMBEDDER_DATA_ARRAY_TYPE:
-      return Op::template apply<EmbedderDataArray::BodyDescriptor>(p1, p2, p3,
-                                                                   p4);
+      return Op::template apply<EmbedderDataArray::BodyDescriptor>(args...);
     case OBJECT_BOILERPLATE_DESCRIPTION_TYPE:
     case CLOSURE_FEEDBACK_CELL_ARRAY_TYPE:
     case HASH_TABLE_TYPE:
@@ -998,10 +996,9 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case NUMBER_DICTIONARY_TYPE:
     case SIMPLE_NUMBER_DICTIONARY_TYPE:
     case SCRIPT_CONTEXT_TABLE_TYPE:
-      return Op::template apply<FixedArray::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<FixedArray::BodyDescriptor>(args...);
     case EPHEMERON_HASH_TABLE_TYPE:
-      return Op::template apply<EphemeronHashTable::BodyDescriptor>(p1, p2, p3,
-                                                                    p4);
+      return Op::template apply<EphemeronHashTable::BodyDescriptor>(args...);
     case AWAIT_CONTEXT_TYPE:
     case BLOCK_CONTEXT_TYPE:
     case CATCH_CONTEXT_TYPE:
@@ -1011,45 +1008,39 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case MODULE_CONTEXT_TYPE:
     case SCRIPT_CONTEXT_TYPE:
     case WITH_CONTEXT_TYPE:
-      return Op::template apply<Context::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<Context::BodyDescriptor>(args...);
     case NATIVE_CONTEXT_TYPE:
-      return Op::template apply<NativeContext::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<NativeContext::BodyDescriptor>(args...);
     case FIXED_DOUBLE_ARRAY_TYPE:
       return ReturnType();
     case FEEDBACK_METADATA_TYPE:
-      return Op::template apply<FeedbackMetadata::BodyDescriptor>(p1, p2, p3,
-                                                                  p4);
+      return Op::template apply<FeedbackMetadata::BodyDescriptor>(args...);
     case PROPERTY_ARRAY_TYPE:
-      return Op::template apply<PropertyArray::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<PropertyArray::BodyDescriptor>(args...);
     case TRANSITION_ARRAY_TYPE:
-      return Op::template apply<TransitionArray::BodyDescriptor>(p1, p2, p3,
-                                                                 p4);
+      return Op::template apply<TransitionArray::BodyDescriptor>(args...);
     case FEEDBACK_CELL_TYPE:
-      return Op::template apply<FeedbackCell::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<FeedbackCell::BodyDescriptor>(args...);
     case COVERAGE_INFO_TYPE:
-      return Op::template apply<CoverageInfo::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<CoverageInfo::BodyDescriptor>(args...);
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_API_FUNCTION_REF_TYPE:
-      return Op::template apply<WasmApiFunctionRef::BodyDescriptor>(p1, p2, p3,
-                                                                    p4);
+      return Op::template apply<WasmApiFunctionRef::BodyDescriptor>(args...);
     case WASM_ARRAY_TYPE:
-      return Op::template apply<WasmArray::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<WasmArray::BodyDescriptor>(args...);
     case WASM_CAPI_FUNCTION_DATA_TYPE:
-      return Op::template apply<WasmCapiFunctionData::BodyDescriptor>(p1, p2,
-                                                                      p3, p4);
+      return Op::template apply<WasmCapiFunctionData::BodyDescriptor>(args...);
     case WASM_EXPORTED_FUNCTION_DATA_TYPE:
       return Op::template apply<WasmExportedFunctionData::BodyDescriptor>(
-          p1, p2, p3, p4);
+          args...);
     case WASM_INTERNAL_FUNCTION_TYPE:
-      return Op::template apply<WasmInternalFunction::BodyDescriptor>(p1, p2,
-                                                                      p3, p4);
+      return Op::template apply<WasmInternalFunction::BodyDescriptor>(args...);
     case WASM_JS_FUNCTION_DATA_TYPE:
-      return Op::template apply<WasmJSFunctionData::BodyDescriptor>(p1, p2, p3,
-                                                                    p4);
+      return Op::template apply<WasmJSFunctionData::BodyDescriptor>(args...);
     case WASM_STRUCT_TYPE:
-      return Op::template apply<WasmStruct::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<WasmStruct::BodyDescriptor>(args...);
     case WASM_TYPE_INFO_TYPE:
-      return Op::template apply<WasmTypeInfo::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<WasmTypeInfo::BodyDescriptor>(args...);
 #endif  // V8_ENABLE_WEBASSEMBLY
     case JS_API_OBJECT_TYPE:
     case JS_ARGUMENTS_OBJECT_TYPE:
@@ -1134,64 +1125,58 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case WASM_TAG_OBJECT_TYPE:
     case WASM_VALUE_OBJECT_TYPE:
 #endif  // V8_ENABLE_WEBASSEMBLY
-      return Op::template apply<JSObject::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<JSObject::BodyDescriptor>(args...);
 #if V8_ENABLE_WEBASSEMBLY
     case WASM_INSTANCE_OBJECT_TYPE:
-      return Op::template apply<WasmInstanceObject::BodyDescriptor>(p1, p2, p3,
-                                                                    p4);
+      return Op::template apply<WasmInstanceObject::BodyDescriptor>(args...);
 #endif  // V8_ENABLE_WEBASSEMBLY
     case JS_WEAK_MAP_TYPE:
     case JS_WEAK_SET_TYPE:
-      return Op::template apply<JSWeakCollection::BodyDescriptor>(p1, p2, p3,
-                                                                  p4);
+      return Op::template apply<JSWeakCollection::BodyDescriptor>(args...);
     case JS_ARRAY_BUFFER_TYPE:
-      return Op::template apply<JSArrayBuffer::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<JSArrayBuffer::BodyDescriptor>(args...);
     case JS_DATA_VIEW_TYPE:
-      return Op::template apply<JSDataView::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<JSDataView::BodyDescriptor>(args...);
     case JS_TYPED_ARRAY_TYPE:
-      return Op::template apply<JSTypedArray::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<JSTypedArray::BodyDescriptor>(args...);
     case WEAK_CELL_TYPE:
-      return Op::template apply<WeakCell::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<WeakCell::BodyDescriptor>(args...);
     case JS_WEAK_REF_TYPE:
-      return Op::template apply<JSWeakRef::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<JSWeakRef::BodyDescriptor>(args...);
     case JS_PROXY_TYPE:
-      return Op::template apply<JSProxy::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<JSProxy::BodyDescriptor>(args...);
     case FOREIGN_TYPE:
-      return Op::template apply<Foreign::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<Foreign::BodyDescriptor>(args...);
     case MAP_TYPE:
-      return Op::template apply<Map::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<Map::BodyDescriptor>(args...);
     case CODE_TYPE:
-      return Op::template apply<Code::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<Code::BodyDescriptor>(args...);
     case CELL_TYPE:
-      return Op::template apply<Cell::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<Cell::BodyDescriptor>(args...);
     case PROPERTY_CELL_TYPE:
-      return Op::template apply<PropertyCell::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<PropertyCell::BodyDescriptor>(args...);
     case SYMBOL_TYPE:
-      return Op::template apply<Symbol::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<Symbol::BodyDescriptor>(args...);
     case BYTECODE_ARRAY_TYPE:
-      return Op::template apply<BytecodeArray::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<BytecodeArray::BodyDescriptor>(args...);
     case SMALL_ORDERED_HASH_SET_TYPE:
       return Op::template apply<
-          SmallOrderedHashTable<SmallOrderedHashSet>::BodyDescriptor>(p1, p2,
-                                                                      p3, p4);
+          SmallOrderedHashTable<SmallOrderedHashSet>::BodyDescriptor>(args...);
     case SMALL_ORDERED_HASH_MAP_TYPE:
       return Op::template apply<
-          SmallOrderedHashTable<SmallOrderedHashMap>::BodyDescriptor>(p1, p2,
-                                                                      p3, p4);
+          SmallOrderedHashTable<SmallOrderedHashMap>::BodyDescriptor>(args...);
     case SMALL_ORDERED_NAME_DICTIONARY_TYPE:
       return Op::template apply<
           SmallOrderedHashTable<SmallOrderedNameDictionary>::BodyDescriptor>(
-          p1, p2, p3, p4);
+          args...);
 
     case SWISS_NAME_DICTIONARY_TYPE:
-      return Op::template apply<SwissNameDictionary::BodyDescriptor>(p1, p2, p3,
-                                                                     p4);
+      return Op::template apply<SwissNameDictionary::BodyDescriptor>(args...);
 
     case CODE_DATA_CONTAINER_TYPE:
-      return Op::template apply<CodeDataContainer::BodyDescriptor>(p1, p2, p3,
-                                                                   p4);
+      return Op::template apply<CodeDataContainer::BodyDescriptor>(args...);
     case PREPARSE_DATA_TYPE:
-      return Op::template apply<PreparseData::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<PreparseData::BodyDescriptor>(args...);
     case HEAP_NUMBER_TYPE:
     case FILLER_TYPE:
     case BYTE_ARRAY_TYPE:
@@ -1199,38 +1184,35 @@ ReturnType BodyDescriptorApply(InstanceType type, T1 p1, T2 p2, T3 p3, T4 p4) {
     case BIGINT_TYPE:
       return ReturnType();
     case ALLOCATION_SITE_TYPE:
-      return Op::template apply<AllocationSite::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<AllocationSite::BodyDescriptor>(args...);
 
 #define MAKE_STRUCT_CASE(TYPE, Name, name) case TYPE:
       STRUCT_LIST(MAKE_STRUCT_CASE)
 #undef MAKE_STRUCT_CASE
       if (type == PROTOTYPE_INFO_TYPE) {
-        return Op::template apply<PrototypeInfo::BodyDescriptor>(p1, p2, p3,
-                                                                 p4);
+        return Op::template apply<PrototypeInfo::BodyDescriptor>(args...);
       }
 #if V8_ENABLE_WEBASSEMBLY
       if (type == WASM_INDIRECT_FUNCTION_TABLE_TYPE) {
         return Op::template apply<WasmIndirectFunctionTable::BodyDescriptor>(
-            p1, p2, p3, p4);
+            args...);
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
-      return Op::template apply<StructBodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<StructBodyDescriptor>(args...);
     case CALL_HANDLER_INFO_TYPE:
-      return Op::template apply<StructBodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<StructBodyDescriptor>(args...);
     case LOAD_HANDLER_TYPE:
     case STORE_HANDLER_TYPE:
-      return Op::template apply<DataHandler::BodyDescriptor>(p1, p2, p3, p4);
+      return Op::template apply<DataHandler::BodyDescriptor>(args...);
     case SOURCE_TEXT_MODULE_TYPE:
-      return Op::template apply<SourceTextModule::BodyDescriptor>(p1, p2, p3,
-                                                                  p4);
+      return Op::template apply<SourceTextModule::BodyDescriptor>(args...);
     case SYNTHETIC_MODULE_TYPE:
-      return Op::template apply<SyntheticModule::BodyDescriptor>(p1, p2, p3,
-                                                                 p4);
+      return Op::template apply<SyntheticModule::BodyDescriptor>(args...);
 // TODO(turbofan): Avoid duplicated cases when the body descriptors are
 // identical.
 #define MAKE_TORQUE_BODY_DESCRIPTOR_APPLY(TYPE, TypeName) \
   case TYPE:                                              \
-    return Op::template apply<TypeName::BodyDescriptor>(p1, p2, p3, p4);
+    return Op::template apply<TypeName::BodyDescriptor>(args...);
       TORQUE_INSTANCE_TYPE_TO_BODY_DESCRIPTOR_LIST(
           MAKE_TORQUE_BODY_DESCRIPTOR_APPLY)
 #undef MAKE_TORQUE_BODY_DESCRIPTOR_APPLY
