@@ -16,6 +16,23 @@
       "message": "OK, now making JumpIf local to s390x only.",
       "revId": "a030338e2c605b65e4074d1fee8c32106806121e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01be652_ff980583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-03T16:20:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a030338e2c605b65e4074d1fee8c32106806121e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
