@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eed5089_72f15c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-03T15:41:52Z",
+      "side": 1,
+      "message": "Drive by...\nCan you delete the comment line about v8_enable_atomic_marking_state in BUILD.bazel? Thanks.",
+      "revId": "d73b5f21e6e9eea41525508003c7c30bf7c37798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32856743_e175e8f4",
