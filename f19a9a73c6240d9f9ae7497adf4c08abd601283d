@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9c8d49_1810ac11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-12-03T20:51:50Z",
+      "side": 1,
+      "message": "EmbedderStatePropagateNativeContextMove is failing with stress_incremental_marking flag. The assert failing is the one check that the context has moved as this test relies on being able to force a NativeContext\u0027s address move.\n\nThis isn\u0027t guaranteed under gc stress scenarios so disabling it in that case, I followed same pattern as https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-log.cc;l\u003d911?q\u003dstress_incremental_marking%20\u0026ss\u003dchromium%2Fchromium%2Fsrc\u0026start\u003d1",
+      "revId": "f19a9a73c6240d9f9ae7497adf4c08abd601283d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
