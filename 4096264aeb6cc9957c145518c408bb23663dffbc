@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9012cc_24d0f7e0",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "This definitely needs some heavy top-level usage comments.",
+      "range": {
+        "startLine": 180,
+        "startChar": 19,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b67a955_e7a0ec6a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "this is just used for comparison, why not init with kNullAddress? Otherwise, ReadOnlyRoots(isolate).uninitialized_map() skips the Handle and its deref.",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e24ac6c_7827cc2a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "we may want to insert a \u0027pause\u0027 here in case the other thread is a hyperthread on the same core.\n\nShould we also consider adding futex support here if we spin too long? Or do you think that\u0027s overkill?",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a9999bb_bc8aed50",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "should this be CanMigrateInParallel?",
+      "range": {
+        "startLine": 222,
+        "startChar": 39,
+        "endLine": 222,
+        "endChar": 47
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9a43f52_37e8556f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "this only accounts for migration to a specific target. What would happen if there are multiple valid racing migrations, e.g. Seq to Thin and Seq to External (I realise that the latter is hypothetical for now)? Should we not instead/also check reloaded_map_ !\u003d witness.map()?",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 53
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "630bc77a_953a2b83",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "why pass a witness into here at all? The !IsInternalized check in the string table isn\u0027t any safer by being via the witness, and the witness is anyway invalidated by the time this function exits.",
+      "range": {
+        "startLine": 266,
+        "startChar": 41,
+        "endLine": 266,
+        "endChar": 66
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730b2076_c5fd4292",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-03T09:35:48Z",
+      "side": 1,
+      "message": "this (and the call to Migrate at the very end) is something we\u0027ll probably want to do on every use of map_migrator. Maybe there should be a lambda-argument function which wraps this pattern?",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 42
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
