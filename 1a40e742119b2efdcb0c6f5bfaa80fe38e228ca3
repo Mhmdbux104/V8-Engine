@@ -16,6 +16,155 @@
       "message": "PTAL",
       "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb05261_0e006907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "I like splitting markbit + live bytes accounting apart. I am a bit unsure we should remove incrementing from MarkingState though.",
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f6d1f9_8af9dd0e",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "This non-atomic write works because the concurrent markers are using their local data, right?",
+      "range": {
+        "startLine": 75,
+        "startChar": 41,
+        "endLine": 75,
+        "endChar": 68
+      },
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ecf786_35169062",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "This is the wrong dependency here as MCWR is only used by MC.",
+      "range": {
+        "startLine": 1268,
+        "startChar": 2,
+        "endLine": 1268,
+        "endChar": 20
+      },
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189e67ce_3724b4d5",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 2450,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "Also here: We should not go through incremental marking in MC other than finalizing it it early on if it exists.",
+      "range": {
+        "startLine": 2450,
+        "startChar": 10,
+        "endLine": 2450,
+        "endChar": 29
+      },
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f194d18_36350c2d",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "This ordering assumes that the visitor is only used on the main thread, right?",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 9
+      },
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30cfea5a_201da6d4",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "Isn\u0027t MarkingState now just a wrapper around MarkBit for atomic non-atomic access?\n\nI am not sure how I feel about directly accessing MemoryChunk everywhere.\n\nI wonder if we actualyl want something like:\n- MarkingStateBase::IncrementLiveBytes() that defers to ConcreteState\n- MarkingStateBase::IncrementLiveBytesAtomically() that always uses atomics.\n\nI think this way you would have covered the regular cases for ConcreteState and could also handle the Scavenger as one-off case.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 22
+      },
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a05da40b_8099fa47",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T13:23:22Z",
+      "side": 1,
+      "message": "This now seems a little off as the state does not manage live bytes anymore.",
+      "revId": "1a40e742119b2efdcb0c6f5bfaa80fe38e228ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
