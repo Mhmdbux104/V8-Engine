@@ -306,20 +306,6 @@ class MajorMarkingState final
       const BasicMemoryChunk* chunk) const {
     return chunk->marking_bitmap<AccessMode::ATOMIC>();
   }
-
-  // Concurrent marking uses local live bytes so we may do these accesses
-  // non-atomically.
-  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
-  }
-
-  intptr_t live_bytes(MemoryChunk* chunk) const {
-    return chunk->live_byte_count_.load(std::memory_order_relaxed);
-  }
-
-  void SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
-    chunk->live_byte_count_.store(value, std::memory_order_relaxed);
-  }
 };
 
 // This is used by Scavenger and Evacuator in TransferColor.
@@ -334,10 +320,6 @@ class MajorAtomicMarkingState final
       const BasicMemoryChunk* chunk) const {
     return chunk->marking_bitmap<AccessMode::ATOMIC>();
   }
-
-  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_.fetch_add(by);
-  }
 };
 
 class MajorNonAtomicMarkingState final
@@ -350,18 +332,6 @@ class MajorNonAtomicMarkingState final
   ConcurrentBitmap<AccessMode::NON_ATOMIC>* bitmap(
       const BasicMemoryChunk* chunk) const {
     return chunk->marking_bitmap<AccessMode::NON_ATOMIC>();
-  }
-
-  void IncrementLiveBytes(MemoryChunk* chunk, intptr_t by) {
-    chunk->live_byte_count_.fetch_add(by, std::memory_order_relaxed);
-  }
-
-  intptr_t live_bytes(MemoryChunk* chunk) const {
-    return chunk->live_byte_count_.load(std::memory_order_relaxed);
-  }
-
-  void SetLiveBytes(MemoryChunk* chunk, intptr_t value) {
-    chunk->live_byte_count_.store(value, std::memory_order_relaxed);
   }
 };
 
@@ -406,6 +376,11 @@ class MainMarkingVisitor final
   bool ShouldVisit(HeapObject object) {
     return marking_state_->GreyToBlack(object) ||
            V8_UNLIKELY(revisiting_object_);
+  }
+
+  void IncrementLiveBytes(HeapObject object, int size) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    chunk->IncrementLiveBytesNonAtomic(size);
   }
 
  private:

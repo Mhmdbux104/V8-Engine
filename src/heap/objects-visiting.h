@@ -98,6 +98,8 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   // If it returns false then the default implementations of the Visit*
   // functions bailout from iterating the object pointers.
   V8_INLINE bool ShouldVisit(HeapObject object) { return true; }
+  // Reports computed object size.
+  V8_INLINE void ReportObjectSize(HeapObject object, int size) {}
   // Guard predicate for visiting the objects map pointer separately.
   V8_INLINE bool ShouldVisitMapPointer() { return true; }
   // If this predicate returns false, then the heap visitor will fail

@@ -141,6 +141,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitBytecodeArray(
     Map map, BytecodeArray object) {
   if (!concrete_visitor()->ShouldVisit(object)) return 0;
   int size = BytecodeArray::BodyDescriptor::SizeOf(map, object);
+  concrete_visitor()->IncrementLiveBytes(object, size);
   this->VisitMapPointer(object);
   BytecodeArray::BodyDescriptor::IterateBody(map, object, size, this);
   if (!should_keep_ages_unchanged_) {
@@ -175,6 +176,8 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitSharedFunctionInfo(
   if (!concrete_visitor()->ShouldVisit(shared_info)) return 0;
 
   int size = SharedFunctionInfo::BodyDescriptor::SizeOf(map, shared_info);
+  concrete_visitor()->IncrementLiveBytes(shared_info, size);
+
   this->VisitMapPointer(shared_info);
   SharedFunctionInfo::BodyDescriptor::IterateBody(map, shared_info, size, this);
 
@@ -214,8 +217,11 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
   const int kProgressBarScanningChunk = kMaxRegularHeapObjectSize;
   STATIC_ASSERT(kMaxRegularHeapObjectSize % kTaggedSize == 0);
   DCHECK(concrete_visitor()->marking_state()->IsBlackOrGrey(object));
-  concrete_visitor()->marking_state()->GreyToBlack(object);
   int size = FixedArray::BodyDescriptor::SizeOf(map, object);
+  if (concrete_visitor()->marking_state()->GreyToBlack(object)) {
+    concrete_visitor()->IncrementLiveBytes(object, size);
+  }
+
   size_t current_progress_bar = progress_bar.Value();
   int start = static_cast<int>(current_progress_bar);
   if (start == 0) {
@@ -338,7 +344,9 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitEphemeronHashTable(
       }
     }
   }
-  return table.SizeFromMap(map);
+  int size = table.SizeFromMap(map);
+  concrete_visitor()->IncrementLiveBytes(table, size);
+  return size;
 }
 
 template <typename ConcreteVisitor, typename MarkingState>
@@ -369,6 +377,8 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitWeakCell(
   if (!concrete_visitor()->ShouldVisit(weak_cell)) return 0;
 
   int size = WeakCell::BodyDescriptor::SizeOf(map, weak_cell);
+  concrete_visitor()->IncrementLiveBytes(weak_cell, size);
+
   this->VisitMapPointer(weak_cell);
   WeakCell::BodyDescriptor::IterateBody(map, weak_cell, size, this);
   HeapObject target = weak_cell.relaxed_target();
@@ -404,8 +414,10 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::MarkDescriptorArrayBlack(
     VisitMapPointer(descriptors);
     VisitPointers(descriptors, descriptors.GetFirstPointerSlot(),
                   descriptors.GetDescriptorSlot(0));
-    return DescriptorArray::BodyDescriptor::SizeOf(descriptors.map(),
-                                                   descriptors);
+    int size =
+        DescriptorArray::BodyDescriptor::SizeOf(descriptors.map(), descriptors);
+    concrete_visitor()->IncrementLiveBytes(descriptors, size);
+    return size;
   }
   return 0;
 }
@@ -429,9 +441,10 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitDescriptorArray(
     Map map, DescriptorArray array) {
   if (!concrete_visitor()->ShouldVisit(array)) return 0;
   this->VisitMapPointer(array);
-  int size = DescriptorArray::BodyDescriptor::SizeOf(map, array);
   VisitPointers(array, array.GetFirstPointerSlot(), array.GetDescriptorSlot(0));
   VisitDescriptors(array, array.number_of_descriptors());
+  int size = DescriptorArray::BodyDescriptor::SizeOf(map, array);
+  concrete_visitor()->IncrementLiveBytes(array, size);
   return size;
 }
 
@@ -488,14 +501,15 @@ template <typename ConcreteVisitor, typename MarkingState>
 int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitMap(Map meta_map,
                                                                 Map map) {
   if (!concrete_visitor()->ShouldVisit(map)) return 0;
-  int size = Map::BodyDescriptor::SizeOf(meta_map, map);
-  size += VisitDescriptorsForMap(map);
+  const int marked_descriptors = VisitDescriptorsForMap(map);
 
   // Mark the pointer fields of the Map. If there is a transitions array, it has
   // been marked already, so it is fine that one of these fields contains a
   // pointer to it.
+  const int size = Map::BodyDescriptor::SizeOf(meta_map, map);
+  concrete_visitor()->IncrementLiveBytes(map, size);
   Map::BodyDescriptor::IterateBody(meta_map, map, size, this);
-  return size;
+  return size + marked_descriptors;
 }
 
 template <typename ConcreteVisitor, typename MarkingState>
@@ -504,6 +518,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   if (!concrete_visitor()->ShouldVisit(array)) return 0;
   this->VisitMapPointer(array);
   int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
+  concrete_visitor()->IncrementLiveBytes(array, size);
   TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
   local_weak_objects_->transition_arrays_local.Push(array);
   return size;
