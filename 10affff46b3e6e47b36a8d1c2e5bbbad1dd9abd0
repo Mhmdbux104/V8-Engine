@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79755abb_0cfff752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T09:24:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "10affff46b3e6e47b36a8d1c2e5bbbad1dd9abd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d4173e_ea185687",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-03T09:24:34Z",
+      "side": 1,
+      "message": "nit: I have seen such loops many times but maybe it would still be easier to follow if we used the following helpers:\n- int MemcmpFundamental(Atomic8, Atomic8)\n- int MemcmpFundamental(AtomicWord, AtomicWord)\n\nwdyt?",
+      "range": {
+        "startLine": 381,
+        "startChar": 11,
+        "endLine": 381,
+        "endChar": 25
+      },
+      "revId": "10affff46b3e6e47b36a8d1c2e5bbbad1dd9abd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
