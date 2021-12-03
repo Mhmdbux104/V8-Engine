@@ -1891,6 +1891,12 @@ int Heap::NotifyContextDisposed(bool dependant_context) {
     event.type = MemoryReducer::kPossibleGarbage;
     event.time_ms = MonotonicallyIncreasingTimeInMs();
     memory_reducer_->NotifyPossibleGarbage(event);
+    // Ideally this would look like
+    //   WasmEngine::NotifyContextDisposed(context);
+    //
+    // This way it should be possible to get Instance->Memory and detach that
+    // one.
+    WasmMemoryObject::DetachLastRemembered();
   }
   isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
   if (!isolate()->context().is_null()) {

@@ -797,6 +797,32 @@ void SetInstanceMemory(Handle<WasmInstanceObject> instance,
 }
 }  // namespace
 
+static base::LeakyObject<std::vector<Address*>> memory_objects;
+
+void Remember(Isolate* isolate, Handle<WasmMemoryObject> wasm_memory_object) {
+  // This remembers a single memory object multiple times but for the purpose
+  // of the repro this should be okay.
+  Handle<WasmMemoryObject> gh =
+      isolate->global_handles()->Create(*wasm_memory_object);
+  memory_objects.get()->push_back(reinterpret_cast<Address*>(gh.location()));
+  GlobalHandles::MakeWeak(reinterpret_cast<Address**>(&gh));
+  fprintf(stderr, "Remembering WasmMemoryObject: buffer: %p\n",
+          wasm_memory_object->array_buffer().backing_store());
+}
+
+// static
+void WasmMemoryObject::DetachLastRemembered() {
+  if (memory_objects.get()->size() == 0) return;
+  fprintf(
+      stderr, "Detaching: %p\n",
+      reinterpret_cast<Handle<WasmMemoryObject>&>(memory_objects.get()->back())
+          ->array_buffer()
+          .backing_store());
+  reinterpret_cast<Handle<WasmMemoryObject>&>(memory_objects.get()->back())
+      ->array_buffer()
+      .Detach(true);
+}
+
 Handle<WasmMemoryObject> WasmMemoryObject::New(
     Isolate* isolate, MaybeHandle<JSArrayBuffer> maybe_buffer, int maximum) {
   Handle<JSArrayBuffer> buffer;
@@ -824,7 +850,7 @@ Handle<WasmMemoryObject> WasmMemoryObject::New(
   // to it's owning WasmMemoryObject instance.
   Handle<Symbol> symbol = isolate->factory()->array_buffer_wasm_memory_symbol();
   JSObject::SetProperty(isolate, buffer, symbol, memory_object).Check();
-
+  Remember(isolate, memory_object);
   return memory_object;
 }
 

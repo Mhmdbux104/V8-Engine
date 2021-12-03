@@ -269,6 +269,9 @@ class WasmMemoryObject
                                         uint32_t pages);
 
   TQ_OBJECT_CONSTRUCTORS(WasmMemoryObject)
+
+ public:
+  static void DetachLastRemembered();
 };
 
 // Representation of a WebAssembly.Global JavaScript-level object.
