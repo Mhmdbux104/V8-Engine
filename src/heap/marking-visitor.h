@@ -85,21 +85,12 @@ class MarkingStateBase {
   }
 
   V8_INLINE bool GreyToBlack(HeapObject obj) {
-    BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(obj);
-    MarkBit markbit = MarkBitFrom(chunk, obj.address());
-    if (!Marking::GreyToBlack<access_mode>(markbit)) return false;
-    static_cast<ConcreteState*>(this)->IncrementLiveBytes(
-        MemoryChunk::cast(chunk), obj.Size(cage_base()));
-    return true;
-  }
-
-  V8_INLINE bool GreyToBlackUnaccounted(HeapObject obj) {
     return Marking::GreyToBlack<access_mode>(MarkBitFrom(obj));
   }
 
   void ClearLiveness(MemoryChunk* chunk) {
     static_cast<ConcreteState*>(this)->bitmap(chunk)->Clear();
-    static_cast<ConcreteState*>(this)->SetLiveBytes(chunk, 0);
+    chunk->SetLiveBytes(0);
   }
 
  private:
@@ -114,6 +105,7 @@ class MarkingStateBase {
 // Derived classes are expected to provide the following:
 // - ConcreteVisitor::marking_state method,
 // - ConcreteVisitor::retaining_path_mode method,
+// - ConcreteVisitor::IncrementLiveBytes method.
 // - ConcreteVisitor::RecordSlot method,
 // - ConcreteVisitor::RecordRelocSlot method,
 // - ConcreteVisitor::SynchronizePageAccess method,
@@ -189,6 +181,10 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
                                ObjectSlot end) final {
     // Weak list pointers should be ignored during marking. The lists are
     // reconstructed after GC.
+  }
+
+  void ReportObjectSize(HeapObject object, int size) {
+    concrete_visitor()->IncrementLiveBytes(object, size);
   }
 
  protected:

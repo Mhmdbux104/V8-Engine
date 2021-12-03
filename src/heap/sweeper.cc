@@ -157,9 +157,7 @@ void Sweeper::StartSweeping() {
   sweeping_in_progress_ = true;
   iterability_in_progress_ = true;
   should_reduce_memory_ = heap_->ShouldReduceMemory();
-  MajorNonAtomicMarkingState* marking_state =
-      heap_->mark_compact_collector()->non_atomic_marking_state();
-  ForAllSweepingSpaces([this, marking_state](AllocationSpace space) {
+  ForAllSweepingSpaces([this](AllocationSpace space) {
     // Sorting is done in order to make compaction more efficient: by sweeping
     // pages with the most free bytes first, we make it more likely that when
     // evacuating a page, already swept pages will have enough free bytes to
@@ -169,11 +167,10 @@ void Sweeper::StartSweeping() {
     // before sweeping them.
     if (space != MAP_SPACE) {
       int space_index = GetSweepSpaceIndex(space);
-      std::sort(
-          sweeping_list_[space_index].begin(),
-          sweeping_list_[space_index].end(), [marking_state](Page* a, Page* b) {
-            return marking_state->live_bytes(a) > marking_state->live_bytes(b);
-          });
+      std::sort(sweeping_list_[space_index].begin(),
+                sweeping_list_[space_index].end(), [](Page* a, Page* b) {
+                  return a->live_bytes() > b->live_bytes();
+                });
     }
   });
 }
@@ -304,7 +301,7 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(
     Page* page, size_t live_bytes, FreeListRebuildingMode free_list_mode) {
   marking_state_->bitmap(page)->Clear();
   if (free_list_mode == IGNORE_FREE_LIST) {
-    marking_state_->SetLiveBytes(page, 0);
+    page->SetLiveBytes(0);
     // We did not free memory, so have to adjust allocated bytes here.
     intptr_t freed_bytes = page->area_size() - live_bytes;
     page->DecreaseAllocatedBytes(freed_bytes);
@@ -571,8 +568,7 @@ void Sweeper::AddPage(AllocationSpace space, Page* page,
 
 void Sweeper::PrepareToBeSweptPage(AllocationSpace space, Page* page) {
 #ifdef DEBUG
-  DCHECK_GE(page->area_size(),
-            static_cast<size_t>(marking_state_->live_bytes(page)));
+  DCHECK_GE(page->area_size(), static_cast<size_t>(page->live_bytes()));
   DCHECK_EQ(Page::ConcurrentSweepingState::kDone,
             page->concurrent_sweeping_state());
   page->ForAllFreeListCategories([page](FreeListCategory* category) {
@@ -581,8 +577,7 @@ void Sweeper::PrepareToBeSweptPage(AllocationSpace space, Page* page) {
 #endif  // DEBUG
   page->MoveOldToNewRememberedSetForSweeping();
   page->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kPending);
-  heap_->paged_space(space)->IncreaseAllocatedBytes(
-      marking_state_->live_bytes(page), page);
+  heap_->paged_space(space)->IncreaseAllocatedBytes(page->live_bytes(), page);
 }
 
 Page* Sweeper::GetSweepingPageSafe(AllocationSpace space) {

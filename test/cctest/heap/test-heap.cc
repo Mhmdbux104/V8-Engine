@@ -7064,11 +7064,9 @@ TEST(Regress978156) {
     SafepointScope scope(heap);
     marking->Start(i::GarbageCollectionReason::kTesting);
   }
-  IncrementalMarking::MarkingState* marking_state = marking->marking_state();
   // 6. Mark the filler black to access its two markbits. This triggers
   // an out-of-bounds access of the marking bitmap in a bad case.
-  marking_state->WhiteToGrey(filler);
-  marking_state->GreyToBlack(filler);
+  marking->MarkBlack(filler);
 }
 
 TEST(GarbageCollectionWithLocalHeap) {
