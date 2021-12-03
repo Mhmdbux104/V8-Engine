@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81350dc_4e0ddb0c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-03T15:22:31Z",
+      "side": 1,
+      "message": "Is this necessary? If so this needs a comment...",
+      "revId": "4c64a45bd23f48b8d27cd01cb83f6c0f48a50e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
