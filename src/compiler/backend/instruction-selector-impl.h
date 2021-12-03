@@ -298,6 +298,10 @@ class OperandGenerator {
     return sequence()->AddImmediate(Constant(imm));
   }
 
+  InstructionOperand TempImmediate(int64_t imm) {
+    return sequence()->AddImmediate(Constant(imm));
+  }
+
   InstructionOperand TempLocation(LinkageLocation location) {
     return ToUnallocatedOperand(location, sequence()->NextVirtualRegister());
   }
