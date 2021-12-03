@@ -16,6 +16,29 @@
       "message": "Thank you Maya!",
       "revId": "4e0939c6e6d63b529341a27dbb40a9097ee34b9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e28d2a7_6fb9a751",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-03T16:24:26Z",
+      "side": 1,
+      "message": "nit: I think for readability and future-proofing, a switch would be nicer:\n\n\n switch (state) {\n   case kUnobservable: return true;\n   case kGCObservable: return !maybe_initializing_or_transitioning;\n   case kObservable: return false;\n }",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 151,
+        "endChar": 5
+      },
+      "revId": "4e0939c6e6d63b529341a27dbb40a9097ee34b9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
