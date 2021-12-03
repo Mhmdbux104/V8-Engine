@@ -232,6 +232,8 @@ class LoadHandler final : public DataHandler {
   static void PrintHandler(Object handler, std::ostream& os);
 #endif  // defined(OBJECT_PRINT)
 
+  class BodyDescriptor;
+
   OBJECT_CONSTRUCTORS(LoadHandler, DataHandler);
 };
 
@@ -367,6 +369,8 @@ class StoreHandler final : public DataHandler {
 #if defined(OBJECT_PRINT)
   static void PrintHandler(Object handler, std::ostream& os);
 #endif  // defined(OBJECT_PRINT)
+
+  class BodyDescriptor;
 
  private:
   static inline Handle<Smi> StoreField(Isolate* isolate, Kind kind,
