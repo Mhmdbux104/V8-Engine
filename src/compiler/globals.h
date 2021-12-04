@@ -94,8 +94,7 @@ const int kMaxFastLiteralProperties = JSObject::kMaxInObjectProperties;
 // to list them here in order to enable tests of this functionality.
 // Make sure to sync the following with src/d8/d8-test.cc.
 #if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM64) || \
-    (defined(V8_TARGET_ARCH_MIPS64) && !defined(USE_SIMULATOR)) ||  \
-    (defined(V8_TARGET_ARCH_LOONG64) && !defined(USE_SIMULATOR))
+    defined(V8_TARGET_ARCH_MIPS64) || defined(V8_TARGET_ARCH_LOONG64)
 #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 #endif
 
