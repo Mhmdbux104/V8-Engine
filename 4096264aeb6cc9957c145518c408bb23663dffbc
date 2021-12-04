@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79a88d91_f6c0174b",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "I thought Objects were uninitialized, not kNullAddress-initialized. That makes it easier.",
+      "parentUuid": "8b67a955_e7a0ec6a",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e82b9e6d_d346372e",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
@@ -107,6 +131,24 @@
       "writtenOn": "2021-12-03T16:17:28Z",
       "side": 1,
       "message": "I don\u0027t really see a logical pattern when you should use the unchecked/checked methods of StringMapWitness.\nHere we check manually if it is valid in the line above, use the checked method in this line and the unchecked methods below, where validity can\u0027t change.\n\nIs there ever a case were we really want to use the unchecked methods? Or can we just expose the checked methods?",
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cde796_1ebeaf2a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "You\u0027re right. I\u0027m coming to the realization that StringMapWitness is not useful for the writer case where we\u0027re updating the map. I think I\u0027ll remove it from this CL and add it back in a subsequent CL where it\u0027s more useful for the reader case of accessing character data.\n\nHere, it\u0027s easier and clearer to just pass around a StringShape along with the snapshotted map.",
+      "parentUuid": "e82b9e6d_d346372e",
       "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f67c2b3_fa9d73fb",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "Pause is a great idea, but I do think futex support here is overkill for now. AFAIU we\u0027re all in agreement that the right thing to do here before productionizing is a ParkingLot-like primitive, so I\u0027d rather not add Linux-specific stuff for now. If it actually becomes a problem during the OT, we\u0027ll need to reassess.",
+      "parentUuid": "9e24ac6c_7827cc2a",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a9999bb_bc8aed50",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
@@ -147,6 +213,30 @@
       "writtenOn": "2021-12-03T09:35:48Z",
       "side": 1,
       "message": "should this be CanMigrateInParallel?",
+      "range": {
+        "startLine": 222,
+        "startChar": 39,
+        "endLine": 222,
+        "endChar": 47
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0b86c3_bb9ea7d8",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "7a9999bb_bc8aed50",
       "range": {
         "startLine": 222,
         "startChar": 39,
@@ -182,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b83f6d3d_9a6f6670",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "Great question.\n\nFor multiple valid racing migrations, we\u0027d want there to be a total order of the migrations, so for the Seq-\u003eThin|Seq-\u003eExternal case, we\u0027d want it to either end up being Seq-\u003eThin-\u003eExternal or Seq-\u003eExternal-\u003eThin. That is, we don\u0027t want to drop any migrations on the floor.\n\nI think that means that we still want the StringMapMigrator to check if it was successful in migrating to the specific target. If not, the migration would need to restart from the beginning like other restartable string operations.\n\nThe current code will start asserting in ~StringMapMigrator once there are multiple valid racing migrations, so we should be able to catch it. The DCHECK(IsMigrated()) locations would need be removed, and the users of StringMapMigrator will need to check if IsMigrated() or ShouldRestart().\n\nI\u0027ll add a TODO comment above about this.",
+      "parentUuid": "a9a43f52_37e8556f",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 53
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "630bc77a_953a2b83",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
@@ -193,6 +307,30 @@
       "writtenOn": "2021-12-03T09:35:48Z",
       "side": 1,
       "message": "why pass a witness into here at all? The !IsInternalized check in the string table isn\u0027t any safer by being via the witness, and the witness is anyway invalidated by the time this function exits.",
+      "range": {
+        "startLine": 266,
+        "startChar": 41,
+        "endLine": 266,
+        "endChar": 66
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414c7cc7_9d05d43e",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "Exactly right. The witness isn\u0027t useful here at all, so I\u0027ll remove it from this CL. It\u0027s more for a future CL I\u0027m splitting out that protects the readers (callers that access character data).",
+      "parentUuid": "630bc77a_953a2b83",
       "range": {
         "startLine": 266,
         "startChar": 41,
@@ -216,6 +354,30 @@
       "writtenOn": "2021-12-03T09:35:48Z",
       "side": 1,
       "message": "this (and the call to Migrate at the very end) is something we\u0027ll probably want to do on every use of map_migrator. Maybe there should be a lambda-argument function which wraps this pattern?",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 42
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d62ed88_df166e50",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:15:02Z",
+      "side": 1,
+      "message": "Yep, good idea. I reworked the entire API to be a lambda-taking function instead of a class.",
+      "parentUuid": "730b2076_c5fd4292",
       "range": {
         "startLine": 288,
         "startChar": 0,
