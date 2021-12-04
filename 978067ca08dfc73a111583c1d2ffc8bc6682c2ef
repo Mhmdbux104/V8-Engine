@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3400d8f1_aa403dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:07:50Z",
+      "side": 1,
+      "message": "Oops, still need cbruni@\u0027s STAMP for the API renames.",
+      "revId": "978067ca08dfc73a111583c1d2ffc8bc6682c2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
