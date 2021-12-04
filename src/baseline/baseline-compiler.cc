@@ -270,6 +270,7 @@ BaselineCompiler::BaselineCompiler(
       stats_(local_isolate->runtime_call_stats()),
       shared_function_info_(shared_function_info),
       bytecode_(bytecode),
+      accumulator_is_smi_(false),
       masm_(local_isolate->GetMainThreadIsolateUnsafe(),
             CodeObjectRequired::kNo, AllocateBuffer(bytecode)),
       basm_(&masm_),
@@ -311,6 +312,7 @@ void BaselineCompiler::GenerateCode() {
     RCS_BASELINE_SCOPE(Visit);
     Prologue();
     AddPosition();
+    accumulator_is_smi_ = false;
     for (; !iterator_.done(); iterator_.Advance()) {
       VisitSingleBytecode();
       AddPosition();
@@ -523,6 +525,9 @@ void BaselineCompiler::VisitSingleBytecode() {
       BYTECODE_LIST(BYTECODE_CASE)
 #undef BYTECODE_CASE
     }
+
+    accumulator_is_smi_ =
+        interpreter::Bytecodes::AccumulatorIsSmi(bytecode, accumulator_is_smi_);
   }
 
 #ifdef V8_TRACE_UNOPTIMIZED
@@ -1083,8 +1088,17 @@ void BaselineCompiler::VisitBitwiseXorSmi() {
 }
 
 void BaselineCompiler::VisitBitwiseAndSmi() {
-  CallBuiltin<Builtin::kBitwiseAndSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                                IntAsSmi(0), Index(1));
+  if (accumulator_is_smi_) {
+    __ SmiBitwiseAnd(kInterpreterAccumulatorRegister, IntAsSmi(0));
+
+    // Update FeedbackMetadata
+    FeedbackSlot slot(Index(1));
+    shared_function_info_->feedback_metadata().SetKind(
+        slot, FeedbackSlotKind::kBinarySmiOp);
+  } else {
+    CallBuiltin<Builtin::kBitwiseAndSmi_Baseline>(
+        kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
+  }
 }
 
 void BaselineCompiler::VisitShiftLeftSmi() {

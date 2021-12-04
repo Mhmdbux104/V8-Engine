@@ -234,6 +234,10 @@ void BaselineAssembler::MoveSmi(Register output, Register source) {
   __ mov_tagged(output, source);
 }
 
+void BaselineAssembler::SmiBitwiseAnd(Register output, Smi source) {
+  __ andl(output, Immediate(source));
+}
+
 namespace detail {
 inline void PushSingle(MacroAssembler* masm, RootIndex source) {
   masm->PushRoot(source);
