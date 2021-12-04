@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ded0c573_b112c594",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:17:33Z",
+      "side": 1,
+      "message": "Nope. I have AcquireLoadTag here to force users to type kAcquireLoad to be aware that it is a more expensive, atomic load.",
+      "parentUuid": "fd93b2c7_0851d05e",
+      "range": {
+        "startLine": 1462,
+        "startChar": 49,
+        "endLine": 1462,
+        "endChar": 67
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa9012cc_24d0f7e0",
         "filename": "src/objects/string.cc",
         "patchSetId": 2
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "+1",
       "parentUuid": "aa9012cc_24d0f7e0",
+      "range": {
+        "startLine": 180,
+        "startChar": 19,
+        "endLine": 180,
+        "endChar": 36
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bbf0a40_fb2fab97",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:17:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50ef10df_929b285b",
       "range": {
         "startLine": 180,
         "startChar": 19,
@@ -401,6 +449,24 @@
       "writtenOn": "2021-12-03T16:17:28Z",
       "side": 1,
       "message": "nit: DISALLOW_GARBAGE_COLLECTION(no_gc_) hides the member in non-debug builds",
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecbfe72_c2761084",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:17:33Z",
+      "side": 1,
+      "message": "Removed, so no longer relevant.",
+      "parentUuid": "48718d22_aaed7ba1",
       "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
