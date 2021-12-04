@@ -16,6 +16,23 @@
       "message": "PTAL. I\u0027ve reworked the migrator into a lambda-taking function instead of a class.",
       "revId": "891194ea02985c83805b8a6024cf4451e8e127fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "236f849b_e61fb35a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-04T00:19:10Z",
+      "side": 1,
+      "message": "mlippautz@ for yield-processor.h. This CL is adding a spinlock in MakeThin, which also has a yield per loop. I copied this from PartitionAlloc.",
+      "revId": "891194ea02985c83805b8a6024cf4451e8e127fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
