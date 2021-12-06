@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c962826_c749c64c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-06T02:09:51Z",
+      "side": 1,
+      "message": "With compressed pointer v8 will use bounded allocator to allocate pages in VM cage, those pages are roughly compact, so through visualization, we can intuitively see the layout of the entire heap. But without compressed pointer, the virtual address of pages are not predictable, pages are far away from each other, so the visualization is pointless in that case.",
+      "parentUuid": "8a67d510_91f19b49",
+      "range": {
+        "startLine": 1203,
+        "startChar": 7,
+        "endLine": 1203,
+        "endChar": 27
+      },
+      "revId": "189f7fbeb8d52d3560331239334d9d4a5cea56ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "676c0c4f_89c1ea27",
