@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed30d683_a8bcb650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-06T17:42:23Z",
+      "side": 1,
+      "message": "ptal\n\nIt\u0027s a pitty to loose some coverage but there\u0027s still plenty of configs left where this runs. ",
+      "revId": "e11af8474aea86f460924c95ca32c0dc57b4f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
