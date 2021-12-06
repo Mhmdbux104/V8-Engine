@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db935ca_8326c691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-06T10:28:53Z",
+      "side": 1,
+      "message": "Igor, PTAL.\n\nMichael, FYI, this was the within-V8 Heap -\u003e C++ pointer that I mentioned could be a candidate for internal Oilpan use.",
+      "revId": "f4740db7973822ce6638d36b20690e10cac8999a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
