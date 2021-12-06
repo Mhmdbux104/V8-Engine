@@ -1812,14 +1812,12 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   __ bind(&has_optimized_code_or_marker);
   {
     ASM_CODE_COMMENT_STRING(masm, "Optimized marker check");
-    // Drop the return address, rebalancing the return stack buffer by using
-    // JumpMode::kPushAndReturn. We can't leave the slot and overwrite it on
-    // return since we may do a runtime call along the way that requires the
-    // stack to only contain valid frames.
+    // Drop the return address, and jump to optimized code. We can't leave
+    // the slot and overwrite it on return since we may do a runtime call
+    // along the way that requires the stack to only contain valid frames.
     __ Drop(1);
-    MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(masm, optimization_state,
-                                                 feedback_vector, closure,
-                                                 JumpMode::kPushAndReturn);
+    MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
+        masm, optimization_state, feedback_vector, closure, JumpMode::kJump);
     __ Trap();
   }
 
@@ -2772,11 +2770,10 @@ void Builtins::Generate_Construct(MacroAssembler* masm) {
 namespace {
 
 void Generate_OSREntry(MacroAssembler* masm, Register entry_address) {
-  // Overwrite the return address on the stack.
-  __ movq(StackOperandForReturnAddress(0), entry_address);
-
-  // And "return" to the OSR entry point of the function.
-  __ ret(0);
+  // Drop the return address on the stack and "return" to the OSR entry point
+  // of the function.
+  __ Drop(1);
+  __ jmp(entry_address);
 }
 
 void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
