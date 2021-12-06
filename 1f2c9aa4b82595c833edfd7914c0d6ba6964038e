@@ -16,6 +16,23 @@
       "message": "Can you stamp as well?",
       "revId": "1f2c9aa4b82595c833edfd7914c0d6ba6964038e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f88f5bf_d7cbdf78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-12-06T22:30:45Z",
+      "side": 1,
+      "message": "ouch, sorry",
+      "revId": "1f2c9aa4b82595c833edfd7914c0d6ba6964038e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
