@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a66fe1_913945f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-06T08:46:16Z",
+      "side": 1,
+      "message": "Removing myself from reviewers since you\u0027ll have everything covered now that you added mlippautz",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e8674f4_11fd0036",
