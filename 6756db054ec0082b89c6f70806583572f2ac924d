@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7293a4b2_17fb8489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-06T20:49:47Z",
+      "side": 1,
+      "message": "Hi Clemens and Zhi,\nWould you please take a look when you have a chance.\n\nThe `store reverse` op is taking `input_nodes[2]` as the value and reversing it.\n`load reverse` op on the other hand is using the `result` node itself.\n\n",
+      "revId": "6756db054ec0082b89c6f70806583572f2ac924d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
