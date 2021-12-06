@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36018d1c_5d088a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-06T15:35:12Z",
+      "side": 1,
+      "message": "Michael might already be OOO (including tomorrow). Other Michael, can you take a look?",
+      "revId": "c40d8c5badb82ec90af2099d4434b407e7aca769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
