@@ -16,6 +16,40 @@
       "message": "ptal\n\nIt\u0027s a pitty to loose some coverage but there\u0027s still plenty of configs left where this runs. ",
       "revId": "e11af8474aea86f460924c95ca32c0dc57b4f037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85983424_7279a615",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-12-06T19:20:36Z",
+      "side": 1,
+      "message": "I suspect it was tricky to find the issue. LGTM!",
+      "revId": "e11af8474aea86f460924c95ca32c0dc57b4f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76dad972_e90f436c",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-12-06T19:20:36Z",
+      "side": 1,
+      "message": "nit: should the whole if-stmt be wrapped (otherwise, could potentially result in a warning)?",
+      "revId": "e11af8474aea86f460924c95ca32c0dc57b4f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
