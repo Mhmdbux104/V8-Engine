@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e80007_221c3729",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79a88d91_f6c0174b",
+      "range": {
+        "startLine": 189,
+        "startChar": 8,
+        "endLine": 189,
+        "endChar": 63
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e82b9e6d_d346372e",
@@ -290,6 +314,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da07733e_d38f57a3",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Added YIELD_PROCESSOR.",
+      "parentUuid": "0f67c2b3_fa9d73fb",
+      "range": {
+        "startLine": 207,
+        "startChar": 8,
+        "endLine": 207,
+        "endChar": 50
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a9999bb_bc8aed50",
@@ -374,6 +422,30 @@
       "side": 1,
       "message": "Great question.\n\nFor multiple valid racing migrations, we\u0027d want there to be a total order of the migrations, so for the Seq-\u003eThin|Seq-\u003eExternal case, we\u0027d want it to either end up being Seq-\u003eThin-\u003eExternal or Seq-\u003eExternal-\u003eThin. That is, we don\u0027t want to drop any migrations on the floor.\n\nI think that means that we still want the StringMapMigrator to check if it was successful in migrating to the specific target. If not, the migration would need to restart from the beginning like other restartable string operations.\n\nThe current code will start asserting in ~StringMapMigrator once there are multiple valid racing migrations, so we should be able to catch it. The DCHECK(IsMigrated()) locations would need be removed, and the users of StringMapMigrator will need to check if IsMigrated() or ShouldRestart().\n\nI\u0027ll add a TODO comment above about this.",
       "parentUuid": "a9a43f52_37e8556f",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 53
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27dae69_56ffcf0f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b83f6d3d_9a6f6670",
       "range": {
         "startLine": 239,
         "startChar": 4,

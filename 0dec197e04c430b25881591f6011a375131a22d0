@@ -109,6 +109,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffd5755_415c6786",
+        "filename": "src/base/platform/yield-processor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c52b87_b884c7ec",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 7
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cc730ed_eafefb0f",
@@ -122,6 +146,30 @@
       "writtenOn": "2021-12-06T15:59:07Z",
       "side": 1,
       "message": "performance nit: Directly return a Map since all users seem to deref it directly",
+      "range": {
+        "startLine": 1023,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 61
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d3c6f4_f09d344f",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Keeping this as a Handle\u003cMap\u003e since there\u0027s a future CL that\u0027ll be holding onto it as a Handle, to save some CL churn.\n\nIt\u0027s the StringWitness that\u0027ll need to check a reloaded map against the sentinel map, and also needs to hold onto a handle since it\u0027ll need to be able to handle can-GC contexts like String::Flatten.",
+      "parentUuid": "3cc730ed_eafefb0f",
       "range": {
         "startLine": 1023,
         "startChar": 0,
@@ -155,6 +203,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74775ed_f17e4d23",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d3e63b2_c8d7915d",
+      "range": {
+        "startLine": 189,
+        "startChar": 20,
+        "endLine": 189,
+        "endChar": 41
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d51362_c1bd0622",
@@ -168,6 +240,24 @@
       "writtenOn": "2021-12-06T09:20:11Z",
       "side": 1,
       "message": "nit: This DCHECK also only holds as long as Seq -\u003e Thin is the only possible migration. Maybe add a TODO as the one in line 313 here as well.",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc4d5f7_b79ed94a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77d51362_c1bd0622",
       "revId": "0dec197e04c430b25881591f6011a375131a22d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +285,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "624a3dc0_b4e5447c",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8674f4_11fd0036",
+      "range": {
+        "startLine": 289,
+        "startChar": 5,
+        "endLine": 289,
+        "endChar": 23
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f605e274_65a9bb5a",
@@ -212,6 +326,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7245855_117b276f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f605e274_65a9bb5a",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb61728_86e4b725",
@@ -225,6 +357,30 @@
       "writtenOn": "2021-12-06T08:36:15Z",
       "side": 1,
       "message": "is this DCHECK useful given the DCHECKed CAS from sentinel to target above?",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b62cd0e_8504edcc",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Good point, yeah, I\u0027ll move this comment up to the case where Patrick pointed out and remove this DCHECK.",
+      "parentUuid": "edb61728_86e4b725",
       "range": {
         "startLine": 313,
         "startChar": 0,
@@ -258,6 +414,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "151cfeb5_f068b71d",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "398b8c0a_2c27fcb5",
+      "range": {
+        "startLine": 350,
+        "startChar": 12,
+        "endLine": 350,
+        "endChar": 25
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28de0c57_8df02984",
@@ -271,6 +451,24 @@
       "writtenOn": "2021-12-06T10:51:30Z",
       "side": 1,
       "message": "drive-by: From this it looks like the CL does more than just \u0027Protect String::MakeThin with a spinlock\u0027?",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7721d6_f9e31595",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:21:05Z",
+      "side": 1,
+      "message": "The need to for shared ThinStrings is a fallout from making String::MakeThin threadsafe for shared strings. That\u0027s a better commit message than \"Protect with a spinlock\", so I\u0027ll update it.",
+      "parentUuid": "28de0c57_8df02984",
       "revId": "0dec197e04c430b25881591f6011a375131a22d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
