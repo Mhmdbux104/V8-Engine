@@ -1958,6 +1958,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       base::Optional<TNode<AllocationSite>> allocation_site = base::nullopt,
       int array_header_size = JSArray::kHeaderSize);
 
+  TNode<JSArray> AllocateJSArrayFilledWithUndefined(TNode<Context> context,
+                                                    TNode<Smi> length);
+
   enum class HoleConversionMode { kDontConvert, kConvertToUndefined };
   // Clone a fast JSArray |array| into a new fast JSArray.
   // |convert_holes| tells the function to convert holes into undefined or not.
@@ -2514,6 +2517,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsJSGlobalProxyMap(TNode<Map> map);
   TNode<BoolT> IsJSGlobalProxy(TNode<HeapObject> object);
   TNode<BoolT> IsJSObjectInstanceType(TNode<Int32T> instance_type);
+  // Checks for exactly JSObject, not subclasses.
+  TNode<BoolT> IsJSObjectExactInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsJSObjectMap(TNode<Map> map);
   TNode<BoolT> IsJSObject(TNode<HeapObject> object);
   TNode<BoolT> IsJSApiObjectInstanceType(TNode<Int32T> instance_type);
@@ -2546,6 +2551,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsOneByteStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsSeqOneByteStringInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsPrimitiveInstanceType(TNode<Int32T> instance_type);
+  TNode<BoolT> IsJSObjectPrototypeInstanceType(TNode<Int32T> instance_type);
   TNode<BoolT> IsPrivateName(TNode<Symbol> symbol);
   TNode<BoolT> IsPropertyArray(TNode<HeapObject> object);
   TNode<BoolT> IsPropertyCell(TNode<HeapObject> object);
