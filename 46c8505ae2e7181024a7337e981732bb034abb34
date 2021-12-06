@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed9c38b_d5f77d7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-06T14:00:15Z",
+      "side": 1,
+      "message": "ptal:\n\nsyg@: esp spec correctness\njkummerow@: esp v8 internals\n",
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4362cb_55431e87",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-06T14:00:15Z",
+      "side": 1,
+      "message": "I was a bit unsure about whether it would be better to pull the \"length updating\" upwards; now we do the final length check right after iterating the data. I think this version has the upside that it\u0027s easier to see it won\u0027t do OOB access, as the call paths leading to these funcs are a bit complicated \u0026 inconsistent (e.g., Array.p.indexOf ends up there too, not only TypedArray.p.indexOf). Let me know what you think!",
+      "range": {
+        "startLine": 3513,
+        "startChar": 0,
+        "endLine": 3513,
+        "endChar": 43
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
