@@ -49,8 +49,8 @@ class StackFrameInfo
   // Used to signal that the requested field is unknown.
   static constexpr int kUnknown = kNoSourcePosition;
 
-  static int GetLineNumber(Handle<StackFrameInfo> info);
-  static int GetColumnNumber(Handle<StackFrameInfo> info);
+  V8_EXPORT_PRIVATE static int GetLineNumber(Handle<StackFrameInfo> info);
+  V8_EXPORT_PRIVATE static int GetColumnNumber(Handle<StackFrameInfo> info);
 
   static int GetEnclosingLineNumber(Handle<StackFrameInfo> info);
   static int GetEnclosingColumnNumber(Handle<StackFrameInfo> info);
