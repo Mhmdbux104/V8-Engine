@@ -33,6 +33,29 @@
       "message": "nit, here and below:  // defined(LEAK_SANITIZER)",
       "revId": "274182b5edccdac08ec56637e4f483df0bed6ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f207fe8_230bcc3c",
+        "filename": "src/base/sanitizer/lsan-virtual-address-space.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-06T14:16:15Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "274182b5edccdac08ec56637e4f483df0bed6ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
