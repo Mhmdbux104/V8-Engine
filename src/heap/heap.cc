@@ -50,6 +50,7 @@
 #include "src/heap/gc-idle-time-handler.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-controller.h"
+#include "src/heap/heap-layout-tracer.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/incremental-marking.h"
@@ -2175,6 +2176,8 @@ size_t Heap::PerformGarbageCollection(
   size_t start_young_generation_size =
       NewSpaceSize() + (new_lo_space() ? new_lo_space()->SizeOfObjects() : 0);
 
+  HeapLayoutTracer::PrintHeapLayoutBeforeGC(std::cout, this, collector);
+
   switch (collector) {
     case GarbageCollector::MARK_COMPACTOR:
       MarkCompact();
@@ -2186,6 +2189,8 @@ size_t Heap::PerformGarbageCollection(
       Scavenge();
       break;
   }
+
+  HeapLayoutTracer::PrintHeapLayoutAfterGC(std::cout, this, collector);
 
   ProcessPretenuringFeedback();
 
