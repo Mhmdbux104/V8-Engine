@@ -16,6 +16,23 @@
       "message": "I\u0027m adding quite some amount of trivial changes to all the sources including profiler, so being the owner should streamline reviewing process.",
       "revId": "759edd2fc53a7fd0224758bfd41ff59283a3448b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78f1256_3064fb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-06T08:32:05Z",
+      "side": 1,
+      "message": "I\u0027m up for adding at least another owner within v8?",
+      "revId": "759edd2fc53a7fd0224758bfd41ff59283a3448b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
