@@ -63,10 +63,10 @@ size_t PersistentRegionBase::NodesInUse() const {
   return nodes_in_use_;
 }
 
-void PersistentRegionBase::EnsureNodeSlots() {
+void PersistentRegionBase::RefillFreeList() {
   auto node_slots = std::make_unique<PersistentNodeSlots>();
   if (!node_slots.get()) {
-    oom_handler_("Oilpan: PersistentRegionBase::EnsureNodeSlots()");
+    oom_handler_("Oilpan: PersistentRegionBase::RefillFreeList()");
   }
   nodes_.push_back(std::move(node_slots));
   for (auto& node : *nodes_.back()) {

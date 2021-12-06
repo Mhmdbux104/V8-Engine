@@ -87,16 +87,15 @@ class V8_EXPORT PersistentRegionBase {
   PersistentRegionBase(const PersistentRegionBase&) = delete;
   PersistentRegionBase& operator=(const PersistentRegionBase&) = delete;
 
-  PersistentNode* AllocateNode(void* owner, TraceCallback trace) {
-    if (!free_list_head_) {
-      EnsureNodeSlots();
-      CPPGC_DCHECK(free_list_head_);
+  PersistentNode* AllocateNodeFromFreeList(void* owner, TraceCallback trace) {
+    PersistentNode* node = nullptr;
+    if (V8_LIKELY(free_list_head_)) {
+      node = free_list_head_;
+      free_list_head_ = free_list_head_->FreeListNext();
+      CPPGC_DCHECK(!node->IsUsed());
+      node->InitializeAsUsedNode(owner, trace);
+      nodes_in_use_++;
     }
-    PersistentNode* node = free_list_head_;
-    free_list_head_ = free_list_head_->FreeListNext();
-    CPPGC_DCHECK(!node->IsUsed());
-    node->InitializeAsUsedNode(owner, trace);
-    nodes_in_use_++;
     return node;
   }
 
@@ -115,9 +114,9 @@ class V8_EXPORT PersistentRegionBase {
 
   void ClearAllUsedNodes();
 
- private:
-  void EnsureNodeSlots();
+  void RefillFreeList();
 
+ private:
   template <typename PersistentBaseClass>
   void ClearAllUsedNodes();
 
@@ -142,7 +141,14 @@ class V8_EXPORT PersistentRegion final : public PersistentRegionBase {
 
   V8_INLINE PersistentNode* AllocateNode(void* owner, TraceCallback trace) {
     CPPGC_DCHECK(IsCreationThread());
-    return PersistentRegionBase::AllocateNode(owner, trace);
+    auto* node = AllocateNodeFromFreeList(owner, trace);
+    if (V8_LIKELY(node)) return node;
+
+    CPPGC_CHECK(IsCreationThread());
+    RefillFreeList();
+    node = AllocateNodeFromFreeList(owner, trace);
+    CPPGC_DCHECK(node);
+    return node;
   }
 
   V8_INLINE void FreeNode(PersistentNode* node) {
@@ -181,7 +187,13 @@ class V8_EXPORT CrossThreadPersistentRegion final
 
   V8_INLINE PersistentNode* AllocateNode(void* owner, TraceCallback trace) {
     PersistentRegionLock::AssertLocked();
-    return PersistentRegionBase::AllocateNode(owner, trace);
+    auto* node = AllocateNodeFromFreeList(owner, trace);
+    if (V8_LIKELY(node)) return node;
+
+    RefillFreeList();
+    node = AllocateNodeFromFreeList(owner, trace);
+    CPPGC_DCHECK(node);
+    return node;
   }
 
   V8_INLINE void FreeNode(PersistentNode* node) {
