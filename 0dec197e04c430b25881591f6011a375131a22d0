@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b71b3d1_9e11466b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-06T08:36:15Z",
+      "side": 1,
+      "message": "lgtm as far as I\u0027m concerned",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8674f4_11fd0036",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-06T08:36:15Z",
+      "side": 1,
+      "message": "nit: this is only \"with the lock held\" for CanMigrateInParallel, this should probably be \"with the lock held for cases where it\u0027s needed\", \"with the lock either held or unnecessary\", or similar",
+      "range": {
+        "startLine": 289,
+        "startChar": 5,
+        "endLine": 289,
+        "endChar": 23
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f605e274_65a9bb5a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-06T08:36:15Z",
+      "side": 1,
+      "message": "although this is in a DEBUG_BOOL, so should be safe, side-effecting operations inside a DCHECK are scary and ideally we\u0027d hoist this out to assigning a local variable that is then DCHECKed",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb61728_86e4b725",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-06T08:36:15Z",
+      "side": 1,
+      "message": "is this DCHECK useful given the DCHECKed CAS from sentinel to target above?",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398b8c0a_2c27fcb5",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-06T08:36:15Z",
+      "side": 1,
+      "message": "might be worth passing initial_shape into the callback too",
+      "range": {
+        "startLine": 350,
+        "startChar": 12,
+        "endLine": 350,
+        "endChar": 25
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
