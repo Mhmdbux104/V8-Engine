@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "9a484811c3026a5ec20055abb1b92768693b1be0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dc4a60_54a87ede",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1053,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-06T17:52:46Z",
+      "side": 1,
+      "message": "Nit (ignore if you disagree): \"UseMemoryProtectionKeys\" like an active function that does something, e.g. use memory protection keys. I think \"AreMemoryProtectionKeysEnabled\" would be more clear.",
+      "range": {
+        "startLine": 1053,
+        "startChar": 7,
+        "endLine": 1053,
+        "endChar": 30
+      },
+      "revId": "9a484811c3026a5ec20055abb1b92768693b1be0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
