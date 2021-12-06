@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "383f35f1_74feb0bf",
+        "filename": "src/base/sanitizer/lsan-virtual-address-space.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-12-06T14:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70894e2f_16b9aeb7",
+      "revId": "274182b5edccdac08ec56637e4f483df0bed6ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f207fe8_230bcc3c",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-12-06T14:16:15Z",
       "side": 1,
       "message": "nit: final",
+      "range": {
+        "startLine": 20,
+        "startChar": 44,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "274182b5edccdac08ec56637e4f483df0bed6ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d532cc03_16a7b473",
+        "filename": "src/base/sanitizer/lsan-virtual-address-space.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-12-06T14:23:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f207fe8_230bcc3c",
       "range": {
         "startLine": 20,
         "startChar": 44,
