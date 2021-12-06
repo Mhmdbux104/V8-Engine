@@ -20,10 +20,12 @@ void BaselineCompiler::Prologue() {
   DCHECK_EQ(kJSFunctionRegister, kJavaScriptCallTargetRegister);
   int max_frame_size =
       bytecode_->frame_size() + max_call_args_ * kSystemPointerSize;
-  CallBuiltin<Builtin::kBaselineOutOfLinePrologue>(
+  Label after_call;
+  __ masm()->leaq(r15, Operand(&after_call, 0));
+  TailCallBuiltin<Builtin::kBaselineOutOfLinePrologue>(
       kContextRegister, kJSFunctionRegister, kJavaScriptCallArgCountRegister,
-      max_frame_size, kJavaScriptCallNewTargetRegister, bytecode_);
-
+      max_frame_size, kJavaScriptCallNewTargetRegister, bytecode_, r15);
+  __ Bind(&after_call);
   PrologueFillFrame();
 }
 

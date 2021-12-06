@@ -327,7 +327,7 @@ constexpr auto BaselineOutOfLinePrologueDescriptor::registers() {
   return RegisterArray(
       kContextRegister, kJSFunctionRegister, kJavaScriptCallArgCountRegister,
       kJavaScriptCallExtraArg1Register, kJavaScriptCallNewTargetRegister,
-      kInterpreterBytecodeArrayRegister);
+      kInterpreterBytecodeArrayRegister, r15);
 #elif V8_TARGET_ARCH_IA32
   STATIC_ASSERT(kJSFunctionRegister == kInterpreterBytecodeArrayRegister);
   return RegisterArray(

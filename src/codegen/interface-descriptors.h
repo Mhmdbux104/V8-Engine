@@ -1587,20 +1587,25 @@ class BaselineOutOfLinePrologueDescriptor
   DEFINE_PARAMETERS_NO_CONTEXT(kCalleeContext, kClosure,
                                kJavaScriptCallArgCount, kStackFrameSize,
                                kJavaScriptCallNewTarget,
-                               kInterpreterBytecodeArray)
+                               kInterpreterBytecodeArray, kPlaceToReturn)
   DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // kCalleeContext
                          MachineType::AnyTagged(),  // kClosure
                          MachineType::Int32(),      // kJavaScriptCallArgCount
                          MachineType::Int32(),      // kStackFrameSize
                          MachineType::AnyTagged(),  // kJavaScriptCallNewTarget
-                         MachineType::AnyTagged())  // kInterpreterBytecodeArray
+                         MachineType::AnyTagged(),  // kInterpreterBytecodeArray
+                         MachineType::Pointer())
   DECLARE_DESCRIPTOR(BaselineOutOfLinePrologueDescriptor)
 
   static constexpr inline auto registers();
 
   // We pass the context manually, so we have one extra register.
+  // I also want one more, and think I can have it because this method is
+  // only called in a code assembler context, right at the start of baseline
+  // code, so who cares if the last register is allocated for something.
+  // I'm done with it by that point.
   static constexpr int kMaxRegisterParams =
-      StaticCallInterfaceDescriptor::kMaxRegisterParams + 1;
+      StaticCallInterfaceDescriptor::kMaxRegisterParams + 2;
 };
 
 class BaselineLeaveFrameDescriptor
