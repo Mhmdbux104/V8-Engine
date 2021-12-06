@@ -111,6 +111,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3cc730ed_eafefb0f",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-06T15:59:07Z",
+      "side": 1,
+      "message": "performance nit: Directly return a Map since all users seem to deref it directly",
+      "range": {
+        "startLine": 1023,
+        "startChar": 0,
+        "endLine": 1023,
+        "endChar": 61
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3e63b2_c8d7915d",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-06T15:59:07Z",
+      "side": 1,
+      "message": "nit: ReadOnlyRoots(this).xxx_map() here and below",
+      "range": {
+        "startLine": 189,
+        "startChar": 20,
+        "endLine": 189,
+        "endChar": 41
+      },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77d51362_c1bd0622",
         "filename": "src/objects/string.cc",
         "patchSetId": 4
