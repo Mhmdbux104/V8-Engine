@@ -344,6 +344,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "670efa08_b17ed97e",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-06T19:41:26Z",
+      "side": 1,
+      "message": "I just made this into a CHECK instead of a variable followed by USE() and DCHECK().",
+      "parentUuid": "c7245855_117b276f",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "edb61728_86e4b725",
