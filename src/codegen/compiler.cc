@@ -1557,6 +1557,10 @@ void BackgroundCompileTask::Run() {
   if (info.literal() != nullptr) {
     Handle<SharedFunctionInfo> shared_info;
     if (toplevel_script_compilation) {
+      // The script is new, so we can mutate it here.
+      Handle<String> source = info_->character_stream()->GetString(&isolate);
+      script_->set_source(*source);
+
       shared_info = CreateTopLevelSharedFunctionInfo(&info, script_, &isolate);
     } else {
       // Clone into a placeholder SFI for storing the results.
@@ -1603,7 +1607,7 @@ MaybeHandle<SharedFunctionInfo> BackgroundCompileTask::FinalizeScript(
     maybe_result = outer_function_sfi_;
   }
 
-  script_->set_source(*source);
+  DCHECK(source->Equals(String::cast(script_->source(isolate))));
   script_->set_origin_options(origin_options);
 
   // The one post-hoc fix-up: Add the script to the script list.

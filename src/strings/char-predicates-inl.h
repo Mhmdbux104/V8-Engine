@@ -123,10 +123,7 @@ constexpr uint8_t BuildOneByteCharFlags(base::uc32 c) {
 }
 const constexpr uint8_t kOneByteCharFlags[256] = {
 #define BUILD_CHAR_FLAGS(N) BuildOneByteCharFlags(N),
-    INT_0_TO_127_LIST(BUILD_CHAR_FLAGS)
-#undef BUILD_CHAR_FLAGS
-#define BUILD_CHAR_FLAGS(N) BuildOneByteCharFlags(N + 128),
-        INT_0_TO_127_LIST(BUILD_CHAR_FLAGS)
+    INT_0_TO_255_LIST(BUILD_CHAR_FLAGS)
 #undef BUILD_CHAR_FLAGS
 };
 

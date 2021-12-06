@@ -136,6 +136,9 @@ class Utf16CharacterStream {
   // Returns true if the stream could access the V8 heap after construction.
   virtual bool can_access_heap() const = 0;
 
+  // Get an on-heap string representing the stream's data.
+  virtual Handle<String> GetString(LocalIsolate* isolate) = 0;
+
   RuntimeCallStats* runtime_call_stats() const { return runtime_call_stats_; }
   void set_runtime_call_stats(RuntimeCallStats* runtime_call_stats) {
     runtime_call_stats_ = runtime_call_stats;

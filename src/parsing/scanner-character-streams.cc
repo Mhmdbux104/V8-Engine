@@ -10,6 +10,7 @@
 #include "include/v8-callbacks.h"
 #include "include/v8-primitive.h"
 #include "src/base/strings.h"
+#include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-utils.h"
 #include "src/handles/handles.h"
@@ -17,6 +18,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/parsing/scanner.h"
 #include "src/strings/unicode-inl.h"
+#include "src/utils/memcopy.h"
 
 namespace v8 {
 namespace internal {
@@ -84,6 +86,8 @@ class OnHeapStream {
             &string_->GetChars(*no_gc)[start_offset_ + length_]};
   }
 
+  Handle<String> GetString(LocalIsolate*) const { return string_; }
+
   static const bool kCanBeCloned = false;
   static const bool kCanAccessHeap = true;
 
@@ -100,11 +104,12 @@ class ExternalStringStream {
   using ExternalString = typename CharTraits<Char>::ExternalString;
 
  public:
-  ExternalStringStream(ExternalString string, size_t start_offset,
+  ExternalStringStream(Handle<ExternalString> string, size_t start_offset,
                        size_t length)
-      : lock_(string),
-        data_(string.GetChars(GetPtrComprCageBase(string)) + start_offset),
-        length_(length) {}
+      : lock_(*string),
+        data_(string->GetChars(GetPtrComprCageBase(*string)) + start_offset),
+        length_(length),
+        string_(string) {}
 
   ExternalStringStream(const ExternalStringStream& other) V8_NOEXCEPT
       : lock_(other.lock_),
@@ -118,6 +123,8 @@ class ExternalStringStream {
     return {&data_[std::min(length_, pos)], &data_[length_]};
   }
 
+  Handle<String> GetString(LocalIsolate*) { return string_; }
+
   static const bool kCanBeCloned = true;
   static const bool kCanAccessHeap = false;
 
@@ -125,7 +132,46 @@ class ExternalStringStream {
   ScopedExternalStringLock lock_;
   const Char* const data_;
   const size_t length_;
+  Handle<ExternalString> string_;
 };
+
+namespace {
+template <typename Char>
+struct GetStringHelper;
+
+template <>
+struct GetStringHelper<uint8_t> {
+  template <typename FillFunction>
+  static Handle<String> AllocateAndFill(LocalIsolate* isolate, int length,
+                                        FillFunction&& fill) {
+    Handle<SeqOneByteString> string =
+        isolate->factory()
+            ->NewRawOneByteString(static_cast<int>(length),
+                                  AllocationType::kOld)
+            .ToHandleChecked();
+    DisallowGarbageCollection no_gc;
+    fill(string->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()));
+    return string;
+  }
+};
+
+template <>
+struct GetStringHelper<uint16_t> {
+  template <typename FillFunction>
+  static Handle<String> AllocateAndFill(LocalIsolate* isolate, int length,
+                                        FillFunction&& fill) {
+    Handle<SeqTwoByteString> string =
+        isolate->factory()
+            ->NewRawTwoByteString(static_cast<int>(length),
+                                  AllocationType::kOld)
+            .ToHandleChecked();
+    DisallowGarbageCollection no_gc;
+    fill(string->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()));
+    return string;
+  }
+};
+
+}  // namespace
 
 // A Char stream backed by a C array. Testing only.
 template <typename Char>
@@ -138,6 +184,12 @@ class TestingStream {
   Range<Char> GetDataAt(size_t pos, RuntimeCallStats* stats,
                         DisallowGarbageCollection* no_gc = nullptr) {
     return {&data_[std::min(length_, pos)], &data_[length_]};
+  }
+
+  Handle<String> GetString(LocalIsolate* isolate) const {
+    return GetStringHelper<Char>::AllocateAndFill(
+        isolate, static_cast<int>(length_),
+        [&](auto* chars) { CopyChars(chars, data_, length_); });
   }
 
   static const bool kCanBeCloned = true;
@@ -167,6 +219,24 @@ class ChunkedStream {
     size_t buffer_end = chunk.length;
     size_t buffer_pos = std::min(buffer_end, pos - chunk.position);
     return {&chunk.data.get()[buffer_pos], &chunk.data.get()[buffer_end]};
+  }
+
+  Handle<String> GetString(LocalIsolate* isolate) {
+    while (V8_UNLIKELY(chunks_->empty())) {
+      FetchChunk(size_t{0}, isolate->runtime_call_stats());
+    }
+    while (chunks_->back().length > 0) {
+      FetchChunk(chunks_->back().end_position(), isolate->runtime_call_stats());
+    }
+
+    int length = static_cast<int>(chunks_->back().end_position());
+    auto fill_func = [&](auto* chars) {
+      for (const Chunk& chunk : *chunks_) {
+        CopyChars(chars + chunk.position, chunk.data.get(), chunk.length);
+      }
+    };
+    return GetStringHelper<uint8_t>::AllocateAndFill(isolate, length,
+                                                     fill_func);
   }
 
   static const bool kCanBeCloned = true;
@@ -250,6 +320,10 @@ class BufferedCharacterStream : public Utf16CharacterStream {
         new BufferedCharacterStream<ByteStream>(*this));
   }
 
+  Handle<String> GetString(LocalIsolate* isolate) override {
+    return byte_stream_.GetString(isolate);
+  }
+
  protected:
   bool ReadBlock(size_t position) final {
     buffer_pos_ = position;
@@ -304,6 +378,10 @@ class UnbufferedCharacterStream : public Utf16CharacterStream {
   std::unique_ptr<Utf16CharacterStream> Clone() const override {
     return std::unique_ptr<Utf16CharacterStream>(
         new UnbufferedCharacterStream<ByteStream>(*this));
+  }
+
+  Handle<String> GetString(LocalIsolate* isolate) override {
+    return byte_stream_.GetString(isolate);
   }
 
  protected:
@@ -452,6 +530,12 @@ static const base::uc16 kWindows1252ToUC16[256] = {
     0x00F8, 0x00F9, 0x00FA, 0x00FB, 0x00FC, 0x00FD, 0x00FE, 0x00FF   // F8-FF
 };
 
+static const bool kWindows1252ToUC16IsOneByte[256] = {
+#define BUILD_CHAR_FLAGS(N) kWindows1252ToUC16[N] <= 0xFF,
+    INT_0_TO_255_LIST(BUILD_CHAR_FLAGS)
+#undef BUILD_CHAR_FLAGS
+};
+
 }  // namespace
 
 class Windows1252CharacterStream final : public Utf16CharacterStream {
@@ -472,6 +556,27 @@ class Windows1252CharacterStream final : public Utf16CharacterStream {
         new Windows1252CharacterStream(*this));
   }
 
+  Handle<String> GetString(LocalIsolate* isolate) override {
+    int length = static_cast<int>(pos());
+    auto fill_func = [&](auto* chars) {
+      for (int position = 0; position < length;) {
+        DisallowGarbageCollection no_gc;
+        Range<uint8_t> range =
+            byte_stream_.GetDataAt(position, runtime_call_stats(), &no_gc);
+        std::transform(range.start, range.end, &chars[position],
+                       [&](uint8_t c) { return kWindows1252ToUC16[c]; });
+        position += range.length();
+      }
+    };
+    if (is_one_byte_) {
+      return GetStringHelper<uint8_t>::AllocateAndFill(isolate, length,
+                                                       fill_func);
+    } else {
+      return GetStringHelper<uint16_t>::AllocateAndFill(isolate, length,
+                                                        fill_func);
+    }
+  }
+
  protected:
   bool ReadBlock(size_t position) final {
     buffer_pos_ = position;
@@ -488,7 +593,10 @@ class Windows1252CharacterStream final : public Utf16CharacterStream {
 
     size_t length = std::min({kBufferSize, range.length()});
     std::transform(range.start, range.start + length, &buffer_[0],
-                   [](uint8_t c) { return kWindows1252ToUC16[c]; });
+                   [&](uint8_t c) {
+                     is_one_byte_ &= kWindows1252ToUC16IsOneByte[c];
+                     return kWindows1252ToUC16[c];
+                   });
     buffer_end_ = &buffer_[length];
     return true;
   }
@@ -504,6 +612,7 @@ class Windows1252CharacterStream final : public Utf16CharacterStream {
   static const size_t kBufferSize = 512;
   base::uc16 buffer_[kBufferSize];
   ChunkedStream<uint8_t> byte_stream_;
+  bool is_one_byte_ = true;
 };
 
 // ----------------------------------------------------------------------------
@@ -535,6 +644,8 @@ class Utf8ExternalStreamingStream final : public BufferedUtf16CharacterStream {
         new Utf8ExternalStreamingStream(*this));
   }
 
+  Handle<String> GetString(LocalIsolate* isolate) override;
+
  protected:
   size_t FillBuffer(size_t position) final;
 
@@ -544,17 +655,17 @@ class Utf8ExternalStreamingStream final : public BufferedUtf16CharacterStream {
   // - the 'logical' position (# of ucs-2 characters, also within the stream),
   // - a possibly incomplete utf-8 char at the current 'physical' position.
   struct StreamPosition {
-    size_t bytes;
-    size_t chars;
-    uint32_t incomplete_char;
-    unibrow::Utf8::State state;
+    size_t bytes = 0;
+    size_t chars = 0;
+    uint32_t incomplete_char = 0;
+    unibrow::Utf8::State state = unibrow::Utf8::State::kAccept;
   };
 
   // Position contains a StreamPosition and the index of the chunk the position
   // points into. (The chunk_no could be derived from pos, but that'd be
   // an expensive search through all chunks.)
   struct Position {
-    size_t chunk_no;
+    size_t chunk_no = 0;
     StreamPosition pos;
   };
 
@@ -585,6 +696,12 @@ class Utf8ExternalStreamingStream final : public BufferedUtf16CharacterStream {
   void SearchPosition(size_t position);
 
   Chunk& GetChunk(size_t chunk_no) { return (*chunks_)[chunk_no]; }
+
+  template <typename Char>
+  static Char* FillGivenBufferFromChunk(
+      Char* buffer_start, const Char* max_buffer_end,
+      const std::vector<Chunk>& chunks,
+      v8::internal::Utf8ExternalStreamingStream::Position& position);
 
   std::shared_ptr<std::vector<Chunk>> chunks_;
   Position current_;
@@ -639,42 +756,41 @@ bool Utf8ExternalStreamingStream::SkipToPosition(size_t position) {
   return current_.pos.chars == position;
 }
 
-void Utf8ExternalStreamingStream::FillBufferFromCurrentChunk() {
-  DCHECK_LT(current_.chunk_no, chunks_->size());
-  DCHECK_EQ(buffer_start_, buffer_cursor_);
-  DCHECK_LT(buffer_end_ + 1, buffer_start_ + kBufferSize);
+// static
+template <typename Char>
+Char* Utf8ExternalStreamingStream::FillGivenBufferFromChunk(
+    Char* buffer_start, const Char* max_buffer_end,
+    const std::vector<Chunk>& chunks,
+    v8::internal::Utf8ExternalStreamingStream::Position& position) {
+  const Chunk& chunk = chunks[position.chunk_no];
+  Char* output_cursor = buffer_start;
 
-  const Chunk& chunk = GetChunk(current_.chunk_no);
-
-  // The buffer_ is writable, but buffer_*_ members are const. So we get a
-  // non-const pointer into buffer that points to the same char as buffer_end_.
-  uint16_t* output_cursor = buffer_ + (buffer_end_ - buffer_start_);
-  DCHECK_EQ(output_cursor, buffer_end_);
-
-  unibrow::Utf8::State state = current_.pos.state;
-  uint32_t incomplete_char = current_.pos.incomplete_char;
+  unibrow::Utf8::State state = position.pos.state;
+  uint32_t incomplete_char = position.pos.incomplete_char;
 
   // If the current chunk is the last (empty) chunk we'll have to process
   // any left-over, partial characters.
   if (chunk.length == 0) {
     unibrow::uchar t = unibrow::Utf8::ValueOfIncrementalFinish(&state);
     if (t != unibrow::Utf8::kBufferEmpty) {
+      DCHECK_LT(buffer_start + 1, max_buffer_end);
       DCHECK_EQ(t, unibrow::Utf8::kBadChar);
-      *output_cursor = static_cast<base::uc16>(t);
-      buffer_end_++;
-      current_.pos.chars++;
-      current_.pos.incomplete_char = 0;
-      current_.pos.state = state;
+      *(output_cursor++) = static_cast<base::uc16>(t);
+      position.pos.chars++;
+      position.pos.incomplete_char = 0;
+      position.pos.state = state;
     }
-    return;
+    return output_cursor;
   }
 
-  size_t it = current_.pos.bytes - chunk.start.bytes;
+  DCHECK_LT(buffer_start + 1, max_buffer_end);
+
+  size_t it = position.pos.bytes - chunk.start.bytes;
   const uint8_t* cursor = chunk.data.get() + it;
   const uint8_t* end = chunk.data.get() + chunk.length;
 
   // Deal with possible BOM.
-  if (V8_UNLIKELY(current_.pos.bytes < 3 && current_.pos.chars == 0)) {
+  if (V8_UNLIKELY(position.pos.bytes < 3 && position.pos.chars == 0)) {
     while (cursor < end) {
       unibrow::uchar t =
           unibrow::Utf8::ValueOfIncremental(&cursor, &state, &incomplete_char);
@@ -695,7 +811,6 @@ void Utf8ExternalStreamingStream::FillBufferFromCurrentChunk() {
     }
   }
 
-  const uint16_t* max_buffer_end = buffer_start_ + kBufferSize;
   while (cursor < end && output_cursor + 1 < max_buffer_end) {
     unibrow::uchar t =
         unibrow::Utf8::ValueOfIncremental(&cursor, &state, &incomplete_char);
@@ -719,13 +834,77 @@ void Utf8ExternalStreamingStream::FillBufferFromCurrentChunk() {
     output_cursor += ascii_length;
   }
 
-  current_.pos.bytes = chunk.start.bytes + (cursor - chunk.data.get());
-  current_.pos.chars += (output_cursor - buffer_end_);
-  current_.pos.incomplete_char = incomplete_char;
-  current_.pos.state = state;
-  current_.chunk_no += (cursor == end);
+  position.pos.bytes = chunk.start.bytes + (cursor - chunk.data.get());
+  position.pos.chars += (output_cursor - buffer_start);
+  position.pos.incomplete_char = incomplete_char;
+  position.pos.state = state;
+  position.chunk_no += (cursor == end);
+
+  return output_cursor;
+}
+
+void Utf8ExternalStreamingStream::FillBufferFromCurrentChunk() {
+  DCHECK_LT(current_.chunk_no, chunks_->size());
+  DCHECK_EQ(buffer_start_, buffer_cursor_);
+
+  // The buffer_ is writable, but buffer_*_ members are const. So we get a
+  // non-const pointer into buffer that points to the same char as buffer_end_.
+  uint16_t* output_cursor = buffer_ + (buffer_end_ - buffer_start_);
+  DCHECK_EQ(output_cursor, buffer_end_);
+
+  output_cursor = FillGivenBufferFromChunk(
+      output_cursor, buffer_start_ + kBufferSize, *chunks_, current_);
 
   buffer_end_ = output_cursor;
+}
+
+Handle<String> Utf8ExternalStreamingStream::GetString(LocalIsolate* isolate) {
+  if (chunks_->size() == 0 || chunks_->back().length != 0) {
+    bool keep_going = true;
+    while (keep_going) {
+      buffer_start_ = buffer_end_ = buffer_cursor_ = buffer_;
+      keep_going = FetchChunk();
+      FillBufferFromCurrentChunk();
+    }
+  }
+  DCHECK_GT(chunks_->size(), 0);
+  DCHECK_EQ(chunks_->back().length, 0);
+
+  int length = static_cast<int>(current_.pos.chars);
+  bool is_one_byte = current_.pos.chars == current_.pos.bytes;
+
+  auto fill_func = [&](auto* chars) {
+    auto* chars_end = chars + length;
+
+    v8::internal::Utf8ExternalStreamingStream::Position position;
+
+    // We should have at least one chunk (possibly the empty end chunk).
+    DCHECK_GT(chunks_->size(), 0);
+    // The last chunk should be the empty end chunk (otherwise we're still
+    // fetching).
+    DCHECK_EQ(chunks_->back().length, 0);
+
+    do {
+      // This is a bit of a hack -- we pass `chars_end+1` rather than
+      // `chars_end` because FillGivenBufferFromChunk requires a one-char buffer
+      // over-allocation in case the last char written is a surrogate pair.
+      // However, for this string we know that the buffer length is exactly
+      // correct, so we only pretend that we've overallocated and DCHECK
+      // afterward that we didn't actually follow the overallocation path.
+      chars =
+          FillGivenBufferFromChunk(chars, chars_end + 1, *chunks_, position);
+      DCHECK_LE(chars, chars_end);
+    } while (GetChunk(position.chunk_no).length > 0);
+
+    DCHECK_EQ(chars, chars_end);
+  };
+  if (is_one_byte) {
+    return GetStringHelper<uint8_t>::AllocateAndFill(isolate, length,
+                                                     fill_func);
+  } else {
+    return GetStringHelper<uint16_t>::AllocateAndFill(isolate, length,
+                                                      fill_func);
+  }
 }
 
 bool Utf8ExternalStreamingStream::FetchChunk() {
@@ -879,12 +1058,14 @@ Utf16CharacterStream* ScannerStream::For(Isolate* isolate, Handle<String> data,
   }
   if (data->IsExternalOneByteString()) {
     return new BufferedCharacterStream<ExternalStringStream>(
-        static_cast<size_t>(start_pos), ExternalOneByteString::cast(*data),
-        start_offset, static_cast<size_t>(end_pos));
+        static_cast<size_t>(start_pos),
+        Handle<ExternalOneByteString>::cast(data), start_offset,
+        static_cast<size_t>(end_pos));
   } else if (data->IsExternalTwoByteString()) {
     return new UnbufferedCharacterStream<ExternalStringStream>(
-        static_cast<size_t>(start_pos), ExternalTwoByteString::cast(*data),
-        start_offset, static_cast<size_t>(end_pos));
+        static_cast<size_t>(start_pos),
+        Handle<ExternalTwoByteString>::cast(data), start_offset,
+        static_cast<size_t>(end_pos));
   } else if (data->IsSeqOneByteString()) {
     return new BufferedCharacterStream<OnHeapStream>(
         static_cast<size_t>(start_pos), Handle<SeqOneByteString>::cast(data),

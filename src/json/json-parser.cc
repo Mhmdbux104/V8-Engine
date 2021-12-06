@@ -49,10 +49,7 @@ constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
 // Table of one-character tokens, by character (0x00..0xFF only).
 static const constexpr JsonToken one_char_json_tokens[256] = {
 #define CALL_GET_SCAN_FLAGS(N) GetOneCharJsonToken(N),
-    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
-#undef CALL_GET_SCAN_FLAGS
-#define CALL_GET_SCAN_FLAGS(N) GetOneCharJsonToken(128 + N),
-        INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+    INT_0_TO_255_LIST(CALL_GET_SCAN_FLAGS)
 #undef CALL_GET_SCAN_FLAGS
 };
 
@@ -111,10 +108,7 @@ constexpr uint8_t GetJsonScanFlags(uint8_t c) {
 // Table of one-character scan flags, by character (0x00..0xFF only).
 static const constexpr uint8_t character_json_scan_flags[256] = {
 #define CALL_GET_SCAN_FLAGS(N) GetJsonScanFlags(N),
-    INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
-#undef CALL_GET_SCAN_FLAGS
-#define CALL_GET_SCAN_FLAGS(N) GetJsonScanFlags(128 + N),
-        INT_0_TO_127_LIST(CALL_GET_SCAN_FLAGS)
+    INT_0_TO_255_LIST(CALL_GET_SCAN_FLAGS)
 #undef CALL_GET_SCAN_FLAGS
 };
 
