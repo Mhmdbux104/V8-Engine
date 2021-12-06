@@ -351,6 +351,16 @@ Response isValidRangeOfPositions(std::vector<std::pair<int, int>>& positions) {
   }
   return Response::Success();
 }
+
+bool hasHitOtherBreakReason(v8::debug::BreakReasons breakReasons) {
+  v8::debug::BreakReasons otherBreakReasons(
+      {v8::debug::BreakReason::kStep,
+       v8::debug::BreakReason::kDebuggerStatement,
+       v8::debug::BreakReason::kScheduled,
+       v8::debug::BreakReason::kAsyncScheduled,
+       v8::debug::BreakReason::kUnspecified});
+  return breakReasons.contains_any(otherBreakReasons);
+}
 }  // namespace
 
 V8DebuggerAgentImpl::V8DebuggerAgentImpl(
@@ -382,7 +392,8 @@ void V8DebuggerAgentImpl::enableImpl() {
 
   if (isPaused()) {
     didPause(0, v8::Local<v8::Value>(), std::vector<v8::debug::BreakpointId>(),
-             v8::debug::kException, false, {});
+             v8::debug::kException, false,
+             v8::debug::BreakReasons({v8::debug::BreakReason::kUnspecified}));
   }
 }
 
@@ -1825,18 +1836,18 @@ void V8DebuggerAgentImpl::didPause(
   const BreakReason otherHitReason =
       std::make_pair(protocol::Debugger::Paused::ReasonEnum::Other, nullptr);
   const bool otherBreakReasons =
-      hitRegularBreakpoint ||
-      breakReasons.contains(v8::debug::BreakReason::kStep) ||
-      breakReasons.contains(v8::debug::BreakReason::kDebuggerStatement) ||
-      breakReasons.contains(v8::debug::BreakReason::kScheduled);
+      hitRegularBreakpoint || hasHitOtherBreakReason(breakReasons);
   if (otherBreakReasons && std::find(hitReasons.begin(), hitReasons.end(),
                                      otherHitReason) == hitReasons.end()) {
     hitReasons.push_back(
         std::make_pair(protocol::Debugger::Paused::ReasonEnum::Other, nullptr));
   }
 
-  // TODO(kimanh): We should always know why we pause. Print a
-  // warning if we don't and fall back to Other.
+  // We should always know why we pause: either the pause relates to this agent
+  // (`hitReason` is non empty), or it relates to another agent (hit a
+  // breakpoint, or triggered a pause was scheduled by other agent).
+  DCHECK(hitReasons.size() > 0 || !hitBreakpoints.empty() ||
+         breakReasons.contains(v8::debug::BreakReason::kAgent));
   String16 breakReason = protocol::Debugger::Paused::ReasonEnum::Other;
   std::unique_ptr<protocol::DictionaryValue> breakAuxData;
   if (hitReasons.size() == 1) {
