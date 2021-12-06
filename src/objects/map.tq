@@ -95,3 +95,5 @@ macro IsSimpleObjectMap(map: Map): bool {
 }
 
 extern macro IsSpecialReceiverInstanceType(InstanceType): bool;
+extern macro IsJSObjectExactInstanceType(InstanceType): bool;
+extern macro IsJSObjectPrototypeInstanceType(InstanceType): bool;

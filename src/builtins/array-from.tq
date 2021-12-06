@@ -138,6 +138,54 @@ ArrayFrom(js-implicit context: NativeContext, receiver: JSAny)(...arguments):
     // 8. Let len be ? LengthOfArrayLike(arrayLike).
     const len = GetLengthProperty(arrayLike);
 
+    // Fast path: the most concise way to request a pre-sized array with
+    // PACKED_ELEMENTS kind is Array.from({length: n}), so we can avoid all of
+    // the iteration below and directly create a packed array if:
+    // - mapping is false
+    // - c is Array, meaning no side effects during construction or setting
+    //   the "length" property
+    // - len fits in the Smi range, indicating that we needn't worry about any
+    //   numeric properties so large that they would be represented as strings
+    //   instead of elements
+    // - arrayLike, and everything in its prototype chain, follows these rules:
+    //   - is exactly JSObject or the Object prototype (no proxies or indexed
+    //     exotics)
+    //   - has a packed or holey elements type (not dictionary elements)
+    //   - has no indexed interceptors
+    //   - the elements field is the empty fixed array
+    if (!mapping && c == GetArrayFunction() && TaggedIsSmi(len)) {
+      let currentOnPrototypeChain = arrayLike;
+      while (true) {
+        const map = currentOnPrototypeChain.map;
+        const instanceType = map.instance_type;
+        if (!IsJSObjectExactInstanceType(instanceType) &&
+            !IsJSObjectPrototypeInstanceType(instanceType))
+          break;
+        const bitField = map.bit_field;
+        // Using & instead of && enables Turbofan to merge the two checks into
+        // one.
+        if (bitField.has_indexed_interceptor | bitField.is_access_check_needed)
+          break;
+        if (!IsElementsKindLessThanOrEqual(
+                map.bit_field2.elements_kind,
+                ElementsKind::LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND))
+          break;
+        if (UnsafeCast<JSObject>(currentOnPrototypeChain).elements !=
+            kEmptyFixedArray)
+          break;
+        const nextOnPrototypeChain = map.prototype;
+        typeswitch (nextOnPrototypeChain) {
+          case (Null): {
+            // All checks passed on the prototype chain.
+            return AllocateJSArrayFilledWithUndefined(UnsafeCast<Smi>(len));
+          }
+          case (r: JSReceiver): {
+            currentOnPrototypeChain = r;
+          }
+        }
+      }
+    }
+
     let a: JSReceiver;
     // 9. If IsConstructor(C) is true, then
     typeswitch (c) {

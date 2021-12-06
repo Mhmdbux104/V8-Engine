@@ -4004,6 +4004,22 @@ TNode<JSArray> CodeStubAssembler::AllocateJSArray(
   return result;
 }
 
+TNode<JSArray> CodeStubAssembler::AllocateJSArrayFilledWithUndefined(
+    TNode<Context> context, TNode<Smi> length) {
+  CSA_SLOW_DCHECK(this, TaggedIsPositiveSmi(length));
+  const TNode<IntPtrT> length_intptr = SmiUntag(length);
+  const TNode<NativeContext> native_context = LoadNativeContext(context);
+  const TNode<Map> array_map =
+      LoadJSArrayElementsMap(PACKED_ELEMENTS, native_context);
+  TNode<JSArray> array;
+  TNode<FixedArrayBase> elements;
+  std::tie(array, elements) = AllocateUninitializedJSArrayWithElements(
+      PACKED_ELEMENTS, array_map, length, base::nullopt, length_intptr);
+  FillFixedArrayWithValue(PACKED_ELEMENTS, elements, IntPtrConstant(0),
+                          length_intptr, RootIndex::kUndefinedValue);
+  return array;
+}
+
 namespace {
 
 // To prevent GC between the array and elements allocation, the elements
@@ -6477,6 +6493,16 @@ TNode<BoolT> CodeStubAssembler::IsJSApiObjectInstanceType(
 
 TNode<BoolT> CodeStubAssembler::IsJSObjectMap(TNode<Map> map) {
   return IsJSObjectInstanceType(LoadMapInstanceType(map));
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSObjectExactInstanceType(
+    TNode<Int32T> instance_type) {
+  return InstanceTypeEqual(instance_type, JS_OBJECT_TYPE);
+}
+
+TNode<BoolT> CodeStubAssembler::IsJSObjectPrototypeInstanceType(
+    TNode<Int32T> instance_type) {
+  return InstanceTypeEqual(instance_type, JS_OBJECT_PROTOTYPE_TYPE);
 }
 
 TNode<BoolT> CodeStubAssembler::IsJSApiObjectMap(TNode<Map> map) {
