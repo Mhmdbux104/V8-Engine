@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9642ca79_6a0584cd",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-06T09:20:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ded0c573_b112c594",
+      "range": {
+        "startLine": 1462,
+        "startChar": 49,
+        "endLine": 1462,
+        "endChar": 67
+      },
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa9012cc_24d0f7e0",
@@ -197,6 +221,24 @@
       "side": 1,
       "message": "You\u0027re right. I\u0027m coming to the realization that StringMapWitness is not useful for the writer case where we\u0027re updating the map. I think I\u0027ll remove it from this CL and add it back in a subsequent CL where it\u0027s more useful for the reader case of accessing character data.\n\nHere, it\u0027s easier and clearer to just pass around a StringShape along with the snapshotted map.",
       "parentUuid": "e82b9e6d_d346372e",
+      "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336717d5_368c02e7",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-06T09:20:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92cde796_1ebeaf2a",
       "revId": "4096264aeb6cc9957c145518c408bb23663dffbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

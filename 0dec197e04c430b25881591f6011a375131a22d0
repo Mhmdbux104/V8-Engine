@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "022cd69a_6de37e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-06T09:20:11Z",
+      "side": 1,
+      "message": "LGTM, thanks Shu!",
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c52b87_b884c7ec",
@@ -88,6 +105,23 @@
         "endLine": 8,
         "endChar": 7
       },
+      "revId": "0dec197e04c430b25881591f6011a375131a22d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d51362_c1bd0622",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-06T09:20:11Z",
+      "side": 1,
+      "message": "nit: This DCHECK also only holds as long as Seq -\u003e Thin is the only possible migration. Maybe add a TODO as the one in line 313 here as well.",
       "revId": "0dec197e04c430b25881591f6011a375131a22d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
