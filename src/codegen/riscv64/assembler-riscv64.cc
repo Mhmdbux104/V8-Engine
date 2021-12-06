@@ -2562,6 +2562,10 @@ void Assembler::vwaddu_wx(VRegister vd, VRegister vs2, Register rs1,
   GenInstrV(VWADDUW_FUNCT6, OP_MVX, vd, rs1, vs2, mask);
 }
 
+void Assembler::vid_v(VRegister vd, MaskType mask) {
+  GenInstrV(VMUNARY0_FUNCT6, OP_MVV, vd, VID_V, v0, mask);
+}
+
 #define DEFINE_OPIVV(name, funct6)                                      \
   void Assembler::name##_vv(VRegister vd, VRegister vs2, VRegister vs1, \
                             MaskType mask) {                            \
@@ -2658,8 +2662,12 @@ DEFINE_OPMVV(vdivu, VDIVU_FUNCT6)
 DEFINE_OPMVV(vmul, VMUL_FUNCT6)
 DEFINE_OPMVV(vmulhu, VMULHU_FUNCT6)
 DEFINE_OPMVV(vmulhsu, VMULHSU_FUNCT6)
+DEFINE_OPMVV(vwmul, VWMUL_FUNCT6)
+DEFINE_OPMVV(vwmulu, VWMULU_FUNCT6)
 DEFINE_OPMVV(vmulh, VMULH_FUNCT6)
+DEFINE_OPMVV(vwadd, VWADD_FUNCT6)
 DEFINE_OPMVV(vwaddu, VWADDU_FUNCT6)
+DEFINE_OPMVV(vcompress, VCOMPRESS_FUNCT6)
 DEFINE_OPIVX(vsadd, VSADD_FUNCT6)
 DEFINE_OPIVV(vsadd, VSADD_FUNCT6)
 DEFINE_OPIVI(vsadd, VSADD_FUNCT6)
@@ -4043,6 +4051,26 @@ void ConstantPool::Check(Emission force_emit, Jump require_jump,
   // Since a constant pool is (now) empty, move the check offset forward by
   // the standard interval.
   SetNextCheckIn(ConstantPool::kCheckInterval);
+}
+
+LoadStoreLaneParams::LoadStoreLaneParams(MachineRepresentation rep,
+                                         uint8_t laneidx) {
+  switch (rep) {
+    case MachineRepresentation::kWord8:
+      *this = LoadStoreLaneParams(laneidx, 8, kRvvVLEN / 16);
+      break;
+    case MachineRepresentation::kWord16:
+      *this = LoadStoreLaneParams(laneidx, 16, kRvvVLEN / 8);
+      break;
+    case MachineRepresentation::kWord32:
+      *this = LoadStoreLaneParams(laneidx, 32, kRvvVLEN / 4);
+      break;
+    case MachineRepresentation::kWord64:
+      *this = LoadStoreLaneParams(laneidx, 64, kRvvVLEN / 2);
+      break;
+    default:
+      UNREACHABLE();
+  }
 }
 
 // Pool entries are accessed with pc relative load therefore this cannot be more
