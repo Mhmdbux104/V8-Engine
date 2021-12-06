@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66add995_53ca52b2",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-06T13:45:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this is sound: My understanding is that this takes the `toStringView(const std::string\u0026)`, which returns a `StringView` that points into the temporary `std::string`.\n\nHow about adding a `toStringView()` overload for static C strings? I.e.\n\n```\ntemplate\u003csize_t N\u003e\nStringView toStringView(const char s[N]) { ... }\n```",
+      "revId": "a9f06a9f25e70b48332d17030457df719ed8e8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b778d3fb_ef1463ba",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 1
@@ -14,6 +31,30 @@
       "writtenOn": "2021-12-06T12:09:23Z",
       "side": 1,
       "message": "In the spirit of go/small-cls I opted for pushing the StringView only to this level. Later we could also move the copying further into AsyncStackTrace::capture if we so choose.",
+      "range": {
+        "startLine": 1008,
+        "startChar": 12,
+        "endLine": 1008,
+        "endChar": 22
+      },
+      "revId": "a9f06a9f25e70b48332d17030457df719ed8e8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8a8e18_9bf88535",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-06T13:45:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b778d3fb_ef1463ba",
       "range": {
         "startLine": 1008,
         "startChar": 12,
