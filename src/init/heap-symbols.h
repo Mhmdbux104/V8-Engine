@@ -116,8 +116,7 @@
   V(_, useGrouping_string, "useGrouping")                           \
   V(_, unitDisplay_string, "unitDisplay")                           \
   V(_, weekday_string, "weekday")                                   \
-  V(_, weekendEnd_string, "weekendEnd")                             \
-  V(_, weekendStart_string, "weekendStart")                         \
+  V(_, weekend_string, "weekend")                                   \
   V(_, weekInfo_string, "weekInfo")                                 \
   V(_, yearName_string, "yearName")
 #else  // V8_INTL_SUPPORT
@@ -197,7 +196,7 @@
   V(_, dot_home_object_string, ".home_object")                        \
   V(_, dot_result_string, ".result")                                  \
   V(_, dot_repl_result_string, ".repl_result")                        \
-  V(_, dot_static_home_object_string, "._static_home_object")         \
+  V(_, dot_static_home_object_string, ".static_home_object")          \
   V(_, dot_string, ".")                                               \
   V(_, dot_switch_tag_string, ".switch_tag")                          \
   V(_, dotAll_string, "dotAll")                                       \
