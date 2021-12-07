@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "247ab6d3_0401b6ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T17:56:30Z",
+      "side": 1,
+      "message": "I tried to come up with some test cases for other states being transitioned, but reading StoreIC::LookupForWrite I realized that it seems only possible to transition from NOT_FOUND and ACCESS_CHECK here, so I added some UNREACHABLE checks and DCHECKs for the impossible cases instead. I think this is ready now, also updated the proxy case a bit to make sure that the defineProperty traps are called before an error is thrown. Pinging Igor for a review.",
+      "revId": "6f23cfee3e645a5edaa863e0cd41c533c55ed38e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

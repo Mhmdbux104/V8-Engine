@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76e455b_6e5b9d41",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1771,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T17:56:30Z",
+      "side": 1,
+      "message": "Ah, good point, I updated to use JSObject::DefineOwnPropertyIgnoreAttributes for NOT_FOUND too.",
+      "parentUuid": "8fd42584_27c41bf3",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18d37d0d_a6f0b8c1",
@@ -176,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ed5a77_a3d1af3a",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T17:56:30Z",
+      "side": 1,
+      "message": "I added a test that just reload this one with --no-lazy-feedback-allocation.",
+      "parentUuid": "fb28ec2c_61938877",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b99735c_dba3421f",
@@ -189,6 +225,24 @@
       "writtenOn": "2021-11-26T14:16:24Z",
       "side": 1,
       "message": "I had some tests that verify the content of trapCalls, but it got lost when I was tweaking the patch. Note to self to add them back.",
+      "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b778f7fb_2246f397",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T17:56:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b99735c_dba3421f",
       "revId": "902d0170c60dfc25c22470b248a5a0c1d8f80d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
