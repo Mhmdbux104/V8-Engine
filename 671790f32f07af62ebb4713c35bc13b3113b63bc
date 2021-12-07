@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58589760_e438bc0b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5432,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T07:19:45Z",
+      "side": 1,
+      "message": "Please split this in two lines.",
+      "revId": "671790f32f07af62ebb4713c35bc13b3113b63bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e87de902_339d5a90",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5462,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T07:19:45Z",
+      "side": 1,
+      "message": "The if-body needs braces.",
+      "revId": "671790f32f07af62ebb4713c35bc13b3113b63bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25063afc_f56dd827",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5462,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T07:19:45Z",
+      "side": 1,
+      "message": "Can\u0027t we use \"info.operator_by_atomic_store_rep\" instead of the new \"is_store\"?",
+      "revId": "671790f32f07af62ebb4713c35bc13b3113b63bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf669376_42ea5cac",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T07:19:45Z",
+      "side": 1,
+      "message": "Same here: Reuse \"info.operator_by_atomic_load_params\", and add braces.",
+      "revId": "671790f32f07af62ebb4713c35bc13b3113b63bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
