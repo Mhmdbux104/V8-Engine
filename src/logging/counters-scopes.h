@@ -113,8 +113,9 @@ class V8_NODISCARD LazyTimedHistogramScope : public BaseTimedHistogramScope {
 // Helper class for scoping a NestedHistogramTimer.
 class V8_NODISCARD NestedTimedHistogramScope : public BaseTimedHistogramScope {
  public:
-  explicit NestedTimedHistogramScope(NestedTimedHistogram* histogram)
-      : BaseTimedHistogramScope(histogram) {
+  explicit NestedTimedHistogramScope(NestedTimedHistogram* histogram,
+                                     Isolate* isolate = nullptr)
+      : BaseTimedHistogramScope(histogram), isolate_(isolate) {
     Start();
   }
   ~NestedTimedHistogramScope() { Stop(); }
@@ -124,8 +125,8 @@ class V8_NODISCARD NestedTimedHistogramScope : public BaseTimedHistogramScope {
   friend PauseNestedTimedHistogramScope;
 
   void Start() {
-    previous_scope_ = timed_histogram()->Enter(this);
     if (histogram_->Enabled()) {
+      previous_scope_ = timed_histogram()->Enter(this);
       base::TimeTicks now = base::TimeTicks::HighResolutionNow();
       if (previous_scope_) previous_scope_->Pause(now);
       timer_.Start(now);
@@ -134,11 +135,15 @@ class V8_NODISCARD NestedTimedHistogramScope : public BaseTimedHistogramScope {
   }
 
   void Stop() {
-    timed_histogram()->Leave(previous_scope_);
     if (histogram_->Enabled()) {
+      timed_histogram()->Leave(previous_scope_);
       base::TimeTicks now = base::TimeTicks::HighResolutionNow();
-      histogram_->AddTimedSample(timer_.Elapsed(now));
+      base::TimeDelta elapsed = timer_.Elapsed(now);
+      histogram_->AddTimedSample(elapsed);
+      if (isolate_) RecordLongTaskTime(elapsed);
+#ifdef DEBUG
       timer_.Stop();
+#endif
       if (previous_scope_) previous_scope_->Resume(now);
     }
     LogEnd(timed_histogram()->counters()->isolate());
@@ -154,11 +159,19 @@ class V8_NODISCARD NestedTimedHistogramScope : public BaseTimedHistogramScope {
     timer_.Resume(now);
   }
 
+  void RecordLongTaskTime(base::TimeDelta elapsed) const {
+    if (histogram_ == isolate_->counters()->execute()) {
+      isolate_->GetCurrentLongTaskStats()->v8_execute_us +=
+          elapsed.InMicroseconds();
+    }
+  }
+
   NestedTimedHistogram* timed_histogram() {
     return static_cast<NestedTimedHistogram*>(histogram_);
   }
 
   NestedTimedHistogramScope* previous_scope_;
+  Isolate* isolate_;
 };
 
 // Temporarily pause a NestedTimedHistogram when for instance leaving V8 for
