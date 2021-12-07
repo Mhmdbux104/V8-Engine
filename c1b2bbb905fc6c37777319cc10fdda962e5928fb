@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e728de30_ed7b7966",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T17:15:28Z",
+      "side": 1,
+      "message": "This comes from the user land snapshot prototype in Node.js https://github.com/nodejs/node/pull/38905, specifically with the TypeScript compiler test, which AFAICT uses a common \"setting the Error.stackTraceLimit to 0, then run something that might throw an error that we don\u0027t care about, then setting it back to the original value, to save the time used for stack trace generation\" trick.\n\nI haven\u0027t checked more deeply, but this is the error I see from the CI - there might be more after this is fixed though, I\u0027ll give it a check with the debug build - strangely enough, everything works fine in the release build with JSObject::AddProperty everywhere.",
+      "parentUuid": "f9b10aaf_1c2ddd81",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
