@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9128b821_7818eb3f",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-07T13:48:13Z",
+      "side": 0,
+      "message": "nice cleanup to remove those.",
+      "revId": "5f4a7052e6a92d57eb3619d4444736c5693d4dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

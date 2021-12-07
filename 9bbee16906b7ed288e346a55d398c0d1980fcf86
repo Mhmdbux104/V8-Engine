@@ -16,6 +16,23 @@
       "message": "Hi Michael, PTAL at these 2 small tests. (the ideas came from Austin and Paolo)\n@Austin, @Paolo - FYI, please let me know if I could make them even more extensive, thanks!",
       "revId": "9bbee16906b7ed288e346a55d398c0d1980fcf86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bef5201_2bbf162f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-07T13:48:13Z",
+      "side": 1,
+      "message": "lgtm, thx Maya.",
+      "revId": "9bbee16906b7ed288e346a55d398c0d1980fcf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
