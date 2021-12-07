@@ -45,7 +45,7 @@ class AggregatedMemoryHistogramTest : public ::testing::Test {
   MockHistogram mock_;
 };
 
-class SnapshotNativeCounterTest : public TestWithNativeContextAndCounters {
+class SnapshotNativeCounterTest : public TestWithNativeContext {
  public:
   SnapshotNativeCounterTest() {}
 
@@ -57,11 +57,8 @@ class SnapshotNativeCounterTest : public TestWithNativeContextAndCounters {
 #endif  // V8_SNAPSHOT_NATIVE_CODE_COUNTERS
   }
 
-#define SC(name, caption)                                        \
-  int name() {                                                   \
-    CHECK(isolate()->counters()->name()->Enabled());             \
-    return *isolate()->counters()->name()->GetInternalPointer(); \
-  }
+#define SC(name, caption) \
+  int name() { return *isolate()->counters()->name()->GetInternalPointer(); }
   STATS_COUNTER_NATIVE_CODE_LIST(SC)
 #undef SC
 

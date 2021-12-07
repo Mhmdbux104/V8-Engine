@@ -21,7 +21,6 @@ class DeserializeTest : public testing::Test {
    public:
     explicit IsolateAndContextScope(DeserializeTest* test)
         : test_(test),
-          isolate_wrapper_(kNoCounters),
           isolate_scope_(isolate_wrapper_.isolate()),
           handle_scope_(isolate_wrapper_.isolate()),
           context_(Context::New(isolate_wrapper_.isolate())),
