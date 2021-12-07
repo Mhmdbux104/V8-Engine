@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d334fec3_536ba6bc",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1203,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-07T07:09:36Z",
+      "side": 1,
+      "message": "We thought about it again, and decide to remove the constraint. Although the visualization depends on the tracing, the tracing itself should be independent.",
+      "parentUuid": "2c962826_c749c64c",
+      "range": {
+        "startLine": 1203,
+        "startChar": 7,
+        "endLine": 1203,
+        "endChar": 27
+      },
+      "revId": "189f7fbeb8d52d3560331239334d9d4a5cea56ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "676c0c4f_89c1ea27",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fbd651_ff129ae5",
+        "filename": "src/heap/basic-memory-chunk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-07T07:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "676c0c4f_89c1ea27",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "189f7fbeb8d52d3560331239334d9d4a5cea56ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeb47dd7_42230e45",
@@ -84,6 +132,30 @@
       "writtenOn": "2021-12-03T10:23:34Z",
       "side": 1,
       "message": "Can we structure this as follows:\n1. Add a new file in heap/heap-layout-tracer{.h,.cc} containing HeapLayoutTracer::PrintHeapLayout.\n2. Only have a single branch during setup that adds prologue and epilogue callbacks?",
+      "range": {
+        "startLine": 2202,
+        "startChar": 0,
+        "endLine": 2210,
+        "endChar": 6
+      },
+      "revId": "189f7fbeb8d52d3560331239334d9d4a5cea56ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983a13a7_59c9ea14",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2210,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-07T07:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb47dd7_42230e45",
       "range": {
         "startLine": 2202,
         "startChar": 0,
