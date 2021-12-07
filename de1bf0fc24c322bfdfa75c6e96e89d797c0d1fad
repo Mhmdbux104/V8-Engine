@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03cf3a2_5579cc2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-12-07T11:25:51Z",
+      "side": 1,
+      "message": "Sorry, I meant the first using in that line: \"being (from line 18) using\".",
+      "parentUuid": "07c74d15_6e21e700",
+      "revId": "de1bf0fc24c322bfdfa75c6e96e89d797c0d1fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "86ecc427_3083365b",
