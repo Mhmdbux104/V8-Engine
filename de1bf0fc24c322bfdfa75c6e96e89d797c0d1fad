@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c74d15_6e21e700",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T11:19:25Z",
+      "side": 1,
+      "message": "this is correct, it\u0027s \"as well as [fixing those] RCS scopes [which are] using background counters\"",
+      "parentUuid": "4d8fd035_8b8460bc",
+      "revId": "de1bf0fc24c322bfdfa75c6e96e89d797c0d1fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "86ecc427_3083365b",
