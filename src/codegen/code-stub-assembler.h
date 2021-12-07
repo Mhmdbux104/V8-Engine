@@ -17,6 +17,7 @@
 #include "src/objects/bigint.h"
 #include "src/objects/cell.h"
 #include "src/objects/feedback-vector.h"
+#include "src/objects/instruction-stream.h"
 #include "src/objects/js-function.h"
 #include "src/objects/js-generator.h"
 #include "src/objects/js-promise.h"
@@ -795,58 +796,32 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   void FastCheck(TNode<BoolT> condition);
 
-  TNode<BoolT> IsCodeTMap(TNode<Map> map) {
-    return V8_EXTERNAL_CODE_SPACE_BOOL ? IsCodeDataContainerMap(map)
-                                       : IsCodeMap(map);
-  }
+  // TODO(v8:11880): remove CodeT leftover.
+  TNode<BoolT> IsCodeTMap(TNode<Map> map) { return IsCodeMap(map); }
+  // TODO(v8:11880): remove CodeT leftover.
   TNode<BoolT> IsCodeT(TNode<HeapObject> object) {
     return IsCodeTMap(LoadMap(object));
   }
 
-  TNode<Code> FromCodeT(TNode<CodeT> code) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-#if V8_TARGET_BIG_ENDIAN
-#error "This code requires updating for big-endian architectures"
-#endif
-    // Given the fields layout we can read the Code reference as a full word.
-    STATIC_ASSERT(CodeDataContainer::kCodeCageBaseUpper32BitsOffset ==
-                  CodeDataContainer::kCodeOffset + kTaggedSize);
-    TNode<Object> o = BitcastWordToTagged(Load<RawPtrT>(
-        code, IntPtrConstant(CodeDataContainer::kCodeOffset - kHeapObjectTag)));
-    return CAST(o);
-#else
-    return code;
-#endif
-  }
+  // TODO(v8:11880): remove CodeT leftover.
+  TNode<Code> FromCodeT(TNode<Code> code) { return code; }
 
-  TNode<CodeDataContainer> CodeDataContainerFromCodeT(TNode<CodeT> code) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-    return code;
-#else
+  // TODO(v8:11880): remove CodeT leftover.
+  TNode<CodeDataContainer> CodeDataContainerFromCodeT(TNode<Code> code) {
     return LoadObjectField<CodeDataContainer>(code,
                                               Code::kCodeDataContainerOffset);
-#endif
   }
 
-  TNode<CodeT> ToCodeT(TNode<Code> code) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-    return LoadObjectField<CodeDataContainer>(code,
-                                              Code::kCodeDataContainerOffset);
-#else
+  // TODO(v8:11880): remove CodeT leftover.
+  TNode<Code> ToCodeT(TNode<Code> code) { return code; }
+
+  // TODO(v8:11880): remove CodeT leftover.
+  TNode<Code> ToCodeT(TNode<Code> code,
+                      TNode<CodeDataContainer> code_data_container) {
     return code;
-#endif
   }
 
-  TNode<CodeT> ToCodeT(TNode<Code> code,
-                       TNode<CodeDataContainer> code_data_container) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-    return code_data_container;
-#else
-    return code;
-#endif
-  }
-
-  TNode<RawPtrT> GetCodeEntry(TNode<CodeT> code);
+  TNode<RawPtrT> GetCodeEntry(TNode<Code> code);
 
   // The following Call wrappers call an object according to the semantics that
   // one finds in the EcmaScript spec, operating on an Callable (e.g. a

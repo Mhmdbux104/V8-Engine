@@ -420,7 +420,8 @@ class MainMarkingVisitor final
   template <typename TSlot>
   void RecordSlot(HeapObject object, TSlot slot, HeapObject target);
 
-  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
+  void RecordRelocSlot(InstructionStreamT host, RelocInfo* rinfo,
+                       HeapObject target);
 
   void SynchronizePageAccess(HeapObject heap_object) {
     // Nothing to do on the main thread.
@@ -511,9 +512,11 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     bool should_record;
     uint32_t offset;
   };
-  static RecordRelocSlotInfo PrepareRecordRelocSlot(Code host, RelocInfo* rinfo,
+  static RecordRelocSlotInfo PrepareRecordRelocSlot(InstructionStreamT host,
+                                                    RelocInfo* rinfo,
                                                     HeapObject target);
-  static void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
+  static void RecordRelocSlot(InstructionStreamT host, RelocInfo* rinfo,
+                              HeapObject target);
   V8_INLINE static void RecordSlot(HeapObject object, ObjectSlot slot,
                                    HeapObject target);
   V8_INLINE static void RecordSlot(HeapObject object, HeapObjectSlot slot,

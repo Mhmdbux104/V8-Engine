@@ -28,6 +28,7 @@
 #include "src/diagnostics/perf-jit.h"
 
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 
 // Only compile the {PerfJitLogger} on Linux.
 #if V8_OS_LINUX
@@ -227,7 +228,14 @@ void PerfJitLogger::LogRecordedBuffer(
   // We only support non-interpreted functions.
   if (!abstract_code->IsCode()) return;
   Handle<Code> code = Handle<Code>::cast(abstract_code);
-  DCHECK(code->raw_instruction_start() == code->address() + Code::kHeaderSize);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    DCHECK_EQ(
+        code->raw_instruction_start(),
+        code->instruction_stream().address() + InstructionStream::kHeaderSize);
+  } else {
+    DCHECK_EQ(code->raw_instruction_start(),
+              code->address() + Code::kHeaderSize);
+  }
 
   // Debug info has to be emitted first.
   Handle<SharedFunctionInfo> shared;

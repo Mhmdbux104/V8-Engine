@@ -8,6 +8,7 @@
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/common/globals.h"
 #include "src/compiler/code-assembler.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
@@ -199,9 +200,6 @@ void SetupIsolateDelegate::AddBuiltin(Builtins* builtins, Builtin builtin,
                                       Code code) {
   DCHECK_EQ(builtin, code.builtin_id());
   builtins->set_code(builtin, code);
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    builtins->set_codet(builtin, ToCodeT(code));
-  }
 }
 
 // static
@@ -233,8 +231,13 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
     Code code = builtins->code(builtin);
-    isolate->heap()->UnprotectAndRegisterMemoryChunk(
-        code, UnprotectMemoryOrigin::kMainThread);
+    if (V8_INSTRUCTION_STREAM_BOOL) {
+      isolate->heap()->UnprotectAndRegisterMemoryChunk(
+          code.instruction_stream(), UnprotectMemoryOrigin::kMainThread);
+    } else {
+      isolate->heap()->UnprotectAndRegisterMemoryChunk(
+          code, UnprotectMemoryOrigin::kMainThread);
+    }
     bool flush_icache = false;
     for (RelocIterator it(code, kRelocMask); !it.done(); it.next()) {
       RelocInfo* rinfo = it.rinfo();

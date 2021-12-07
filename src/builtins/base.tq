@@ -223,6 +223,7 @@ type ExternalPointer
     generates 'TNode<ExternalPointerT>' constexpr 'ExternalPointer_t';
 extern class Code extends HeapObject;
 type BuiltinPtr extends Smi generates 'TNode<BuiltinPtr>';
+extern class InstructionStream extends HeapObject;
 
 type Number = Smi|HeapNumber;
 type Numeric = Number|BigInt;

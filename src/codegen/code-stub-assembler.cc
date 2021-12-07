@@ -14412,13 +14412,8 @@ TNode<CodeT> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
   TNode<IntPtrT> offset =
       ElementOffsetFromIndex(SmiToBInt(builtin_id), SYSTEM_POINTER_ELEMENTS);
 
-  TNode<ExternalReference> table = ExternalConstant(
-#ifdef V8_EXTERNAL_CODE_SPACE
-      ExternalReference::builtins_code_data_container_table(isolate())
-#else
-      ExternalReference::builtins_table(isolate())
-#endif  // V8_EXTERNAL_CODE_SPACE
-  );    // NOLINT(whitespace/parens)
+  TNode<ExternalReference> table =
+      ExternalConstant(ExternalReference::builtins_table(isolate()));
 
   return CAST(BitcastWordToTagged(Load<RawPtrT>(table, offset)));
 }
@@ -14546,12 +14541,10 @@ TNode<CodeT> CodeStubAssembler::GetSharedFunctionInfoCode(
   return sfi_code.value();
 }
 
-TNode<RawPtrT> CodeStubAssembler::GetCodeEntry(TNode<CodeT> code) {
+TNode<RawPtrT> CodeStubAssembler::GetCodeEntry(TNode<Code> code) {
 #ifdef V8_EXTERNAL_CODE_SPACE
-  TNode<CodeDataContainer> cdc = CodeDataContainerFromCodeT(code);
   return LoadExternalPointerFromObject(
-      cdc, IntPtrConstant(CodeDataContainer::kCodeEntryPointOffset),
-      kCodeEntryPointTag);
+      code, IntPtrConstant(Code::kCodeEntryPointOffset), kCodeEntryPointTag);
 #else
   TNode<IntPtrT> object = BitcastTaggedToWord(code);
   return ReinterpretCast<RawPtrT>(

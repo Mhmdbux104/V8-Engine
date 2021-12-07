@@ -6081,7 +6081,7 @@ class LiftoffCompiler {
               wasm::ObjectAccess::ToTagged(
                   WasmInternalFunction::kForeignAddressOffset),
               kPointerLoadType, pinned);
-#endif
+#endif  // V8_HEAP_SANDBOX
 
       Label perform_call;
 
@@ -6094,12 +6094,21 @@ class LiftoffCompiler {
           target.gp(), func_ref.gp(), no_reg,
           wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCodeOffset),
           pinned);
-#ifdef V8_EXTERNAL_CODE_SPACE
-      __ LoadCodeDataContainerEntry(target.gp(), target.gp());
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+#ifdef V8_HEAP_SANDBOX
+        // temp.gp() still contains the IsolateRoot value loaded above.
+        __ LoadExternalPointer(target.gp(), target.gp(),
+                               Code::kCodeEntryPointOffset, kCodeEntryPointTag,
+                               temp.gp());
 #else
-      __ emit_ptrsize_addi(target.gp(), target.gp(),
-                           wasm::ObjectAccess::ToTagged(Code::kHeaderSize));
-#endif
+        __ Load(target, target.gp(), no_reg,
+                wasm::ObjectAccess::ToTagged(Code::kCodeEntryPointOffset),
+                kPointerLoadType, pinned);
+#endif  // V8_HEAP_SANDBOX
+      } else {
+        __ emit_ptrsize_addi(target.gp(), target.gp(),
+                             wasm::ObjectAccess::ToTagged(Code::kHeaderSize));
+      }
       // Fall through to {perform_call}.
 
       __ bind(&perform_call);

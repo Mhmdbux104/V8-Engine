@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_FACTORY_INL_H_
 #define V8_HEAP_FACTORY_INL_H_
 
+#include "src/common/globals.h"
 #include "src/heap/factory.h"
 
 // Clients of this interface shouldn't depend on lots of heap internals.
@@ -29,6 +30,13 @@ namespace internal {
   }
 ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
+
+Handle<Map> Factory::instruction_streamt_map() {
+  RootIndex root_index = V8_INSTRUCTION_STREAM_BOOL
+                             ? RootIndex::kInstructionStreamMap
+                             : RootIndex::kCodeMap;
+  return Handle<Map>(&isolate()->roots_table()[root_index]);
+}
 
 bool Factory::CodeBuilder::CompiledWithConcurrentBaseline() const {
   return FLAG_concurrent_sparkplug && kind_ == CodeKind::BASELINE &&

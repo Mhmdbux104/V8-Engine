@@ -122,6 +122,7 @@ class ZoneForwardList;
   V(GlobalDictionary)                          \
   V(HandlerTable)                              \
   V(HeapNumber)                                \
+  V(InstructionStream)                         \
   V(InternalizedString)                        \
   V(JSArgumentsObject)                         \
   V(JSArray)                                   \

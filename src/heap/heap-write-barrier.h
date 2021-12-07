@@ -29,19 +29,23 @@ class RelocInfo;
 // object-macros.h.
 
 // Combined write barriers.
-void WriteBarrierForCode(Code host, RelocInfo* rinfo, Object value);
-void WriteBarrierForCode(Code host, RelocInfo* rinfo, HeapObject value);
-void WriteBarrierForCode(Code host);
+void WriteBarrierForCode(InstructionStreamT host, RelocInfo* rinfo,
+                         Object value);
+void WriteBarrierForCode(InstructionStreamT host, RelocInfo* rinfo,
+                         HeapObject value);
+void WriteBarrierForCode(InstructionStreamT host);
 
 // Generational write barrier.
 void GenerationalBarrier(HeapObject object, ObjectSlot slot, Object value);
-void GenerationalBarrier(HeapObject object, ObjectSlot slot, Code value);
+void GenerationalBarrier(HeapObject object, ObjectSlot slot,
+                         InstructionStreamT value);
 void GenerationalBarrier(HeapObject object, ObjectSlot slot, HeapObject value);
 void GenerationalBarrier(HeapObject object, MaybeObjectSlot slot,
                          MaybeObject value);
 void GenerationalEphemeronKeyBarrier(EphemeronHashTable table, ObjectSlot slot,
                                      Object value);
-void GenerationalBarrierForCode(Code host, RelocInfo* rinfo, HeapObject object);
+void GenerationalBarrierForCode(InstructionStreamT host, RelocInfo* rinfo,
+                                HeapObject object);
 
 inline bool IsReadOnlyHeapObject(HeapObject object);
 
@@ -51,7 +55,8 @@ class V8_EXPORT_PRIVATE WriteBarrier {
   static inline void Marking(HeapObject host, HeapObjectSlot, HeapObject value);
   static inline void Marking(HeapObject host, MaybeObjectSlot,
                              MaybeObject value);
-  static inline void Marking(Code host, RelocInfo*, HeapObject value);
+  static inline void Marking(InstructionStreamT host, RelocInfo*,
+                             HeapObject value);
   static inline void Marking(JSArrayBuffer host, ArrayBufferExtension*);
   static inline void Marking(DescriptorArray, int number_of_own_descriptors);
   // It is invoked from generated code and has to take raw addresses.
@@ -70,7 +75,8 @@ class V8_EXPORT_PRIVATE WriteBarrier {
 
   static void MarkingSlow(Heap* heap, HeapObject host, HeapObjectSlot,
                           HeapObject value);
-  static void MarkingSlow(Heap* heap, Code host, RelocInfo*, HeapObject value);
+  static void MarkingSlow(Heap* heap, InstructionStreamT host, RelocInfo*,
+                          HeapObject value);
   static void MarkingSlow(Heap* heap, JSArrayBuffer host,
                           ArrayBufferExtension*);
   static void MarkingSlow(Heap* heap, DescriptorArray,

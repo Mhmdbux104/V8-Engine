@@ -254,15 +254,17 @@ class FullMarkingVerifier : public MarkingVerifier {
     VerifyPointersImpl(start, end);
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     VerifyHeapObjectImpl(target);
   }
 
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
     HeapObject target_object = rinfo->target_object(cage_base());
-    if (!host.IsWeakObject(target_object)) {
+    if (!FromInstructionStreamT(host).IsWeakObject(target_object)) {
       VerifyHeapObjectImpl(target_object);
     }
   }
@@ -433,11 +435,13 @@ class FullEvacuationVerifier : public EvacuationVerifier {
       VerifyHeapObjectImpl(code);
     }
   }
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     VerifyHeapObjectImpl(target);
   }
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     VerifyHeapObjectImpl(rinfo->target_object(cage_base()));
   }
   void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) override {
@@ -1050,8 +1054,9 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
     }
   }
 
-  void VisitRunningCode(FullObjectSlot p) final {
-    Code code = Code::cast(*p);
+  void VisitRunningCode(FullObjectSlot code_object_slot,
+                        FullObjectSlot instruction_stream_slot) final {
+    Code code = Code::cast(*code_object_slot);
 
     // If Code is currently executing, then we must not remove its
     // deoptimization literals, which it might need in order to successfully
@@ -1076,8 +1081,13 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
       }
     }
 
-    // And then mark the Code itself.
-    VisitRootPointer(Root::kStackRoots, nullptr, p);
+    // And then mark the Code and InstructionStream itself.
+    VisitRootPointer(Root::kStackRoots, nullptr, code_object_slot);
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      DCHECK((*instruction_stream_slot)
+                 .IsInstructionStream(collector_->heap()->isolate()));
+      VisitRootPointer(Root::kStackRoots, nullptr, instruction_stream_slot);
+    }
   }
 
  private:
@@ -1130,9 +1140,7 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
 
   void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
     CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-    // At the moment, custom roots cannot contain CodeDataContainers - the only
-    // objects that can contain Code pointers.
-    UNREACHABLE();
+    MarkObject(host, slot.load(code_cage_base()));
   }
 
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
@@ -1141,12 +1149,14 @@ class MarkCompactCollector::CustomRootBodyMarkingVisitor final
     UNREACHABLE();
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     MarkObject(host, target);
   }
 
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     MarkObject(host, rinfo->target_object(cage_base()));
   }
 
@@ -1191,9 +1201,7 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
 
   void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
     CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-    // At the moment, custom roots cannot contain CodeDataContainers - the only
-    // objects that can contain Code pointers.
-    UNREACHABLE();
+    MarkObject(host, slot.load(code_cage_base()));
   }
 
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
@@ -1205,11 +1213,14 @@ class MarkCompactCollector::SharedHeapObjectVisitor final
     }
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  // VisitEmbedderPointer is defined by ObjectVisitor to call VisitPointers.
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     MarkObject(host, target);
   }
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     MarkObject(host, rinfo->target_object(cage_base()));
   }
 
@@ -1396,17 +1407,20 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  inline void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
+  inline void VisitCodeTarget(InstructionStreamT host,
+                              RelocInfo* rinfo) override {
     DCHECK_EQ(host, rinfo->host());
     DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     // The target is always in old space, we don't have to record the slot in
     // the old-to-new remembered set.
     DCHECK(!Heap::InYoungGeneration(target));
     collector_->RecordRelocSlot(host, rinfo, target);
   }
 
-  inline void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  inline void VisitEmbeddedPointer(InstructionStreamT host,
+                                   RelocInfo* rinfo) override {
     DCHECK_EQ(host, rinfo->host());
     DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
     HeapObject object = rinfo->target_object(cage_base());
@@ -1415,10 +1429,13 @@ class RecordMigratedSlotVisitor : public ObjectVisitorWithCageBases {
   }
 
   // Entries that are skipped for recording.
-  inline void VisitExternalReference(Code host, RelocInfo* rinfo) final {}
+  inline void VisitExternalReference(InstructionStreamT host,
+                                     RelocInfo* rinfo) final {}
   inline void VisitExternalReference(Foreign host, Address* p) final {}
-  inline void VisitRuntimeEntry(Code host, RelocInfo* rinfo) final {}
-  inline void VisitInternalReference(Code host, RelocInfo* rinfo) final {}
+  inline void VisitRuntimeEntry(InstructionStreamT host,
+                                RelocInfo* rinfo) final {}
+  inline void VisitInternalReference(InstructionStreamT host,
+                                     RelocInfo* rinfo) final {}
 
   virtual void MarkArrayBufferExtensionPromoted(HeapObject object) {}
 
@@ -1471,7 +1488,17 @@ class ProfilingMigrationObserver final : public MigrationObserver {
 
   inline void Move(AllocationSpace dest, HeapObject src, HeapObject dst,
                    int size) final {
-    if (dest == CODE_SPACE || (dest == OLD_SPACE && dst.IsBytecodeArray())) {
+    if (V8_EXTERNAL_CODE_SPACE_BOOL && dest == CODE_SPACE) {
+      // TODO(v8:11880): Add CodeMoveEvent listener accepting InstructionStream
+      PtrComprCageBase cage_base(heap_->isolate());
+      Code src_code = GcSafeFromInstructionStreamT(
+          cage_base, InstructionStreamT::cast(src));
+      Code dst_code = GcSafeFromInstructionStreamT(
+          cage_base, InstructionStreamT::cast(dst));
+      PROFILE(heap_->isolate(), CodeMoveEvent(AbstractCode::cast(src_code),
+                                              AbstractCode::cast(dst_code)));
+    } else if (dest == CODE_SPACE ||
+               (dest == OLD_SPACE && dst.IsBytecodeArray())) {
       PROFILE(heap_->isolate(),
               CodeMoveEvent(AbstractCode::cast(src), AbstractCode::cast(dst)));
     }
@@ -1529,8 +1556,8 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       base->heap_->CopyBlock(dst_addr, src_addr, size);
-      Code code = Code::cast(dst);
-      code.Relocate(dst_addr - src_addr);
+      InstructionStreamT instruction_stream = InstructionStreamT::cast(dst);
+      instruction_stream.Relocate(dst_addr - src_addr);
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
       dst.IterateBodyFast(dst.map(cage_base), size, base->record_visitor_);
@@ -1861,9 +1888,9 @@ void MarkCompactCollector::MarkObjectsFromClientHeaps() {
       [&visitor](Isolate* client) {
         Heap* heap = client->heap();
         HeapObjectIterator iterator(heap, HeapObjectIterator::kNoFiltering);
+        PtrComprCageBase cage_base(client);
         for (HeapObject obj = iterator.Next(); !obj.is_null();
              obj = iterator.Next()) {
-          PtrComprCageBase cage_base = GetPtrComprCageBase(obj);
           obj.IterateFast(cage_base, &visitor);
         }
       });
@@ -2196,7 +2223,14 @@ void MarkCompactCollector::ProcessTopOptimizedFrame(ObjectVisitor* visitor,
       Code code = it.frame()->LookupCode();
       if (!code.CanDeoptAt(isolate, it.frame()->pc())) {
         PtrComprCageBase cage_base(isolate);
-        Code::BodyDescriptor::IterateBody(code.map(cage_base), code, visitor);
+        // Visit objects embedded into the code.
+        if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+          InstructionStreamT instruction_stream = ToInstructionStreamT(code);
+          InstructionStreamT::BodyDescriptor::IterateBody(
+              instruction_stream.map(cage_base), instruction_stream, visitor);
+        } else {
+          Code::BodyDescriptor::IterateBody(code.map(cage_base), code, visitor);
+        }
       }
       return;
     }
@@ -2932,7 +2966,8 @@ bool MarkCompactCollector::IsOnEvacuationCandidate(MaybeObject obj) {
 }
 
 MarkCompactCollector::RecordRelocSlotInfo
-MarkCompactCollector::PrepareRecordRelocSlot(Code host, RelocInfo* rinfo,
+MarkCompactCollector::PrepareRecordRelocSlot(InstructionStreamT host,
+                                             RelocInfo* rinfo,
                                              HeapObject target) {
   RecordRelocSlotInfo result;
   result.should_record = false;
@@ -2965,7 +3000,8 @@ MarkCompactCollector::PrepareRecordRelocSlot(Code host, RelocInfo* rinfo,
   return result;
 }
 
-void MarkCompactCollector::RecordRelocSlot(Code host, RelocInfo* rinfo,
+void MarkCompactCollector::RecordRelocSlot(InstructionStreamT host,
+                                           RelocInfo* rinfo,
                                            HeapObject target) {
   RecordRelocSlotInfo info = PrepareRecordRelocSlot(host, rinfo, target);
   if (info.should_record) {
@@ -3106,12 +3142,12 @@ static inline SlotCallbackResult UpdateStrongCodeSlot(
         UpdateSlot<access_mode, HeapObjectReferenceType::STRONG>(
             cage_base, slot, obj, heap_obj);
 
-    CodeDataContainer code_data_container =
-        CodeDataContainer::cast(HeapObject::FromAddress(
-            slot.address() - CodeDataContainer::kCodeOffset));
-    Code code = code_data_container.code(code_cage_base);
+    Code code = Code::cast(HeapObject::FromAddress(
+        slot.address() - Code::kInstructionStreamOffset));
+    InstructionStream instruction_stream =
+        code.instruction_stream(code_cage_base);
     Isolate* isolate_for_sandbox = GetIsolateForHeapSandbox(host);
-    code_data_container.UpdateCodeEntryPoint(isolate_for_sandbox, code);
+    code.UpdateCodeEntryPoint(isolate_for_sandbox, instruction_stream);
     return result;
   }
   return REMOVE_SLOT;
@@ -3187,9 +3223,10 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
     }
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
     if (in_client_heap) {
-      Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+      InstructionStreamT target =
+          InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
       CHECK_WITH_MSG(!target.InSharedHeap(),
                      "refs into shared heap not yet supported here.");
     } else {
@@ -3198,7 +3235,8 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
     }
   }
 
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     if (in_client_heap) {
       HeapObject target = rinfo->target_object(cage_base());
       CHECK_WITH_MSG(!target.InSharedHeap(),
@@ -4229,8 +4267,8 @@ class RememberedSetUpdatingItem : public UpdatingItem {
             chunk_,
             [=](MaybeObjectSlot slot) {
               HeapObject host = HeapObject::FromAddress(
-                  slot.address() - CodeDataContainer::kCodeOffset);
-              DCHECK(host.IsCodeDataContainer(cage_base));
+                  slot.address() - Code::kInstructionStreamOffset);
+              DCHECK(host.IsCode(cage_base));
               return UpdateStrongCodeSlot<AccessMode::NON_ATOMIC>(
                   host, cage_base, code_cage_base,
                   CodeObjectSlot(slot.address()));
@@ -4450,9 +4488,9 @@ void MarkCompactCollector::UpdatePointersInClientHeaps() {
       [&visitor](Isolate* client) {
         Heap* heap = client->heap();
         HeapObjectIterator iterator(heap, HeapObjectIterator::kNoFiltering);
+        PtrComprCageBase cage_base(client);
         for (HeapObject obj = iterator.Next(); !obj.is_null();
              obj = iterator.Next()) {
-          PtrComprCageBase cage_base = GetPtrComprCageBase(obj);
           obj.IterateFast(cage_base, &visitor);
         }
       });
@@ -4667,11 +4705,13 @@ class YoungGenerationMarkingVerifier : public MarkingVerifier {
     UNREACHABLE();
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     VerifyHeapObjectImpl(target);
   }
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     PtrComprCageBase cage_base = host.main_cage_base();
     VerifyHeapObjectImpl(rinfo->target_object(cage_base));
   }
@@ -4746,11 +4786,13 @@ class YoungGenerationEvacuationVerifier : public EvacuationVerifier {
       VerifyHeapObjectImpl(code);
     }
   }
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     VerifyHeapObjectImpl(target);
   }
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     VerifyHeapObjectImpl(rinfo->target_object(cage_base()));
   }
   void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) override {
@@ -4806,12 +4848,14 @@ class YoungGenerationMarkingVisitor final
     VisitPointerImpl(host, slot);
   }
 
-  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
+  V8_INLINE void VisitCodeTarget(InstructionStreamT host,
+                                 RelocInfo* rinfo) final {
     // Code objects are not expected in new space.
     UNREACHABLE();
   }
 
-  V8_INLINE void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+  V8_INLINE void VisitEmbeddedPointer(InstructionStreamT host,
+                                      RelocInfo* rinfo) final {
     // Code objects are not expected in new space.
     UNREACHABLE();
   }
@@ -4920,8 +4964,10 @@ class YoungGenerationRecordMigratedSlotVisitor final
       MarkCompactCollector* collector)
       : RecordMigratedSlotVisitor(collector, nullptr) {}
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) final { UNREACHABLE(); }
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) final {
+    UNREACHABLE();
+  }
+  void VisitEmbeddedPointer(InstructionStreamT host, RelocInfo* rinfo) final {
     UNREACHABLE();
   }
 

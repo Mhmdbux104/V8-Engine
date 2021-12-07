@@ -681,7 +681,8 @@ HeapEntry* V8HeapExplorer::AddEntry(Address address,
 }
 
 const char* V8HeapExplorer::GetSystemEntryName(HeapObject object) {
-  if (object.IsMap()) {
+  PtrComprCageBase cage_base(heap_->isolate());
+  if (object.IsMap(cage_base)) {
     switch (Map::cast(object).instance_type()) {
 #define MAKE_STRING_MAP_CASE(instance_type, size, name, Name) \
         case instance_type: return "system / Map (" #Name ")";
@@ -691,7 +692,7 @@ const char* V8HeapExplorer::GetSystemEntryName(HeapObject object) {
     }
   }
 
-  switch (object.map().instance_type()) {
+  switch (object.map(cage_base).instance_type()) {
 #define MAKE_TORQUE_CASE(Name, TYPE) \
   case TYPE:                         \
     return "system / " #Name;
@@ -760,14 +761,18 @@ class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
     VisitSlotImpl(code_cage_base(), slot);
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     VisitHeapObjectImpl(target, -1);
   }
 
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     HeapObject object = rinfo->target_object(cage_base());
-    if (host.IsWeakObject(object)) {
+    // TODO(v8:11880): review FromInstructionStreamT here.
+    Code host_code = FromInstructionStreamT(host);
+    if (host_code.IsWeakObject(object)) {
       generator_->SetWeakReference(parent_, next_index_++, object, {});
     } else {
       VisitHeapObjectImpl(object, -1);
@@ -1624,11 +1629,12 @@ class RootsReferencesExtractor : public RootVisitor {
     }
   }
 
-  void VisitRunningCode(FullObjectSlot p) override {
+  void VisitRunningCode(FullObjectSlot code_object_slot,
+                        FullObjectSlot instruction_stream_slot) override {
     // Must match behavior in
     // MarkCompactCollector::RootMarkingVisitor::VisitRunningCode, which treats
     // deoptimization literals in running code as stack roots.
-    Code code = Code::cast(*p);
+    Code code = Code::cast(*code_object_slot);
     if (code.kind() != CodeKind::BASELINE) {
       DeoptimizationData deopt_data =
           DeoptimizationData::cast(code.deoptimization_data());
@@ -1647,7 +1653,10 @@ class RootsReferencesExtractor : public RootVisitor {
     }
 
     // Finally visit the Code itself.
-    VisitRootPointer(Root::kStackRoots, nullptr, p);
+    VisitRootPointer(Root::kStackRoots, nullptr, code_object_slot);
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      VisitRootPointer(Root::kStackRoots, nullptr, instruction_stream_slot);
+    }
   }
 
  private:
