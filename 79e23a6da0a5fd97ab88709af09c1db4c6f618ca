@@ -71,6 +71,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae657964_3a0fb6ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "lgtm, didn\u0027t look at frame code\n\nI guess we can start this way and then optimize based on profiles",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d3ede94c_672d5862",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 9
@@ -139,6 +156,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e184367c_a76141e3",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "So\n  DCHECK_NE(next_, this);\nshould always hold? If so, please add it.",
+      "range": {
+        "startLine": 51,
+        "startChar": 48,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa10186_397a76e5",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ed69af_6d7d6269",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4cbf8015_899e958c",
         "filename": "src/wasm/stacks.h",
         "patchSetId": 9
@@ -150,6 +236,75 @@
       "writtenOn": "2021-12-03T14:10:29Z",
       "side": 1,
       "message": "nit: newline",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f84595_51adfa0e",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "no need for explicit",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae28e5a4_84d71887",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "You are setting those below; they should not be needed here.",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c64465_d9b5edb6",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T12:44:59Z",
+      "side": 1,
+      "message": "super nit: static decl should come first in the private section",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 18
+      },
       "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
