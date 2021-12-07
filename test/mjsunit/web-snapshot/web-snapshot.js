@@ -99,6 +99,14 @@ function takeAndUseWebSnapshot(createObjects, exports) {
   assertFalse(b);
 })();
 
+(function TestTwoByteString() {
+  function createObjects() {
+    globalThis.s = '\u{1F600}';
+  }
+  const { s } = takeAndUseWebSnapshot(createObjects, ['s']);
+  assertEquals('\u{1F600}', s);
+})();
+
 (function TestFunction() {
   function createObjects() {
     globalThis.foo = {
