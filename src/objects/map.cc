@@ -176,6 +176,9 @@ VisitorId Map::GetVisitorId(Map map) {
     case CODE_TYPE:
       return kVisitCode;
 
+    case INSTRUCTION_STREAM_TYPE:
+      return kVisitInstructionStream;
+
     case CELL_TYPE:
       return kVisitCell;
 

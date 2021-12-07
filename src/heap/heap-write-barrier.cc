@@ -58,8 +58,8 @@ void WriteBarrier::MarkingSlowFromInternalFields(Heap* heap, JSObject host) {
   scope.TracePossibleWrapper(host);
 }
 
-void WriteBarrier::MarkingSlow(Heap* heap, Code host, RelocInfo* reloc_info,
-                               HeapObject value) {
+void WriteBarrier::MarkingSlow(Heap* heap, InstructionStreamT host,
+                               RelocInfo* reloc_info, HeapObject value) {
   MarkingBarrier* marking_barrier = current_marking_barrier
                                         ? current_marking_barrier
                                         : heap->marking_barrier();

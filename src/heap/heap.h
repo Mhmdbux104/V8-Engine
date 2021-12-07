@@ -510,7 +510,8 @@ class Heap {
   V8_EXPORT_PRIVATE void WriteBarrierForRange(HeapObject object, TSlot start,
                                               TSlot end);
 
-  V8_EXPORT_PRIVATE static void WriteBarrierForCodeSlow(Code host);
+  V8_EXPORT_PRIVATE static void WriteBarrierForCodeSlow(
+      InstructionStreamT host);
 
   V8_EXPORT_PRIVATE static void GenerationalBarrierSlow(HeapObject object,
                                                         Address slot,
@@ -520,7 +521,7 @@ class Heap {
   V8_EXPORT_PRIVATE static void EphemeronKeyWriteBarrierFromCode(
       Address raw_object, Address address, Isolate* isolate);
   V8_EXPORT_PRIVATE static void GenerationalBarrierForCodeSlow(
-      Code host, RelocInfo* rinfo, HeapObject value);
+      InstructionStreamT host, RelocInfo* rinfo, HeapObject value);
   V8_EXPORT_PRIVATE static bool PageFlagsAreConsistent(HeapObject object);
 
   // Notifies the heap that is ok to start marking or other activities that
@@ -1587,7 +1588,7 @@ class Heap {
   // ===========================================================================
 
   // Returns the Code object for a given interior pointer.
-  Code GcSafeFindCodeForInnerPointer(Address inner_pointer);
+  InstructionStreamT GcSafeFindCodeForInnerPointer(Address inner_pointer);
 
   // Returns true if {addr} is contained within {code} and false otherwise.
   // Mostly useful for debugging.
@@ -1595,7 +1596,7 @@ class Heap {
 
   // Casts a heap object to a code object and checks if the inner_pointer is
   // within the object.
-  Code GcSafeCastToCode(HeapObject object, Address inner_pointer);
+  InstructionStreamT GcSafeCastToCode(HeapObject object, Address inner_pointer);
 
   // Returns the map of an object. Can be used during garbage collection, i.e.
   // it supports a forwarded map. Fails if the map is not the code map.
@@ -2692,8 +2693,8 @@ class VerifyPointersVisitor : public ObjectVisitorWithCageBases,
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) override;
   void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override;
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override;
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override;
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override;
+  void VisitEmbeddedPointer(InstructionStreamT host, RelocInfo* rinfo) override;
 
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override;

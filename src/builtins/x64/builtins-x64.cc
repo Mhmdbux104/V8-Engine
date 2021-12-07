@@ -711,12 +711,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   if (FLAG_debug_code) {
     Label not_baseline;
     __ j(not_equal, &not_baseline);
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      __ LoadCodeDataContainerCodeNonBuiltin(scratch1, sfi_data);
-      AssertCodeIsBaselineAllowClobber(masm, scratch1, scratch1);
-    } else {
-      AssertCodeIsBaseline(masm, sfi_data, scratch1);
-    }
+    AssertCodeIsBaseline(masm, sfi_data, scratch1);
     __ j(equal, is_baseline);
     __ bind(&not_baseline);
   } else {
@@ -897,7 +892,6 @@ static void ReplaceClosureCodeWithOptimizedCode(MacroAssembler* masm,
   DCHECK(!AreAliased(optimized_code, closure, scratch1, slot_address));
   DCHECK_EQ(closure, kJSFunctionRegister);
   // Store the optimized code in the closure.
-  __ AssertCodeT(optimized_code);
   __ StoreTaggedField(FieldOperand(closure, JSFunction::kCodeOffset),
                       optimized_code);
   // Write barrier clobbers scratch1 below.
@@ -1012,19 +1006,11 @@ static void TailCallOptimizedCodeSlot(MacroAssembler* masm,
 
   // Check if the optimized code is marked for deopt. If it is, call the
   // runtime to clear it.
-  __ AssertCodeT(optimized_code_entry);
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    __ testl(FieldOperand(optimized_code_entry,
-                          CodeDataContainer::kKindSpecificFlagsOffset),
-             Immediate(1 << Code::kMarkedForDeoptimizationBit));
-  } else {
-    __ LoadTaggedPointerField(
-        scratch1,
-        FieldOperand(optimized_code_entry, Code::kCodeDataContainerOffset));
-    __ testl(
-        FieldOperand(scratch1, CodeDataContainer::kKindSpecificFlagsOffset),
-        Immediate(1 << Code::kMarkedForDeoptimizationBit));
-  }
+  __ LoadTaggedPointerField(
+      scratch1,
+      FieldOperand(optimized_code_entry, Code::kCodeDataContainerOffset));
+  __ testl(FieldOperand(scratch1, CodeDataContainer::kKindSpecificFlagsOffset),
+           Immediate(1 << Code::kMarkedForDeoptimizationBit));
   __ j(not_zero, &heal_optimized_code_slot);
 
   // Optimized code is good, get it into the closure and link the closure into
@@ -2808,8 +2794,17 @@ void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
       rbx, FieldOperand(rbx, FixedArray::OffsetOfElementAt(
                                  DeoptimizationData::kOsrPcOffsetIndex)));
 
-  // Compute the target address = code_obj + header_size + osr_offset
-  __ leaq(rax, FieldOperand(rax, rbx, times_1, Code::kHeaderSize));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    // Compute the target address = code_obj's entry point + osr_offset
+    // __ LoadCodeObjectEntry(rax, rax);
+    __ LoadExternalPointerField(rax,
+                                FieldOperand(rax, Code::kCodeEntryPointOffset),
+                                kCodeEntryPointTag, kScratchRegister);
+    __ leaq(rax, Operand(rax, rbx, times_1, 0));
+  } else {
+    // Compute the target address = code_obj + header_size + osr_offset
+    __ leaq(rax, FieldOperand(rax, rbx, times_1, Code::kHeaderSize));
+  }
 
   Generate_OSREntry(masm, rax);
 }
@@ -4717,9 +4712,6 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
   }
 
   // Load baseline code from baseline data.
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    __ LoadCodeDataContainerCodeNonBuiltin(code_obj, code_obj);
-  }
   if (FLAG_debug_code) {
     AssertCodeIsBaseline(masm, code_obj, r11);
   }
@@ -4787,8 +4779,16 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     __ movq(arg_reg_3, kInterpreterBytecodeArrayRegister);
     __ CallCFunction(get_baseline_pc, 3);
   }
-  __ leaq(code_obj,
-          FieldOperand(code_obj, kReturnRegister0, times_1, Code::kHeaderSize));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    // __ LoadCodeObjectEntry(code_obj, code_obj);
+    __ LoadExternalPointerField(
+        code_obj, FieldOperand(code_obj, Code::kCodeEntryPointOffset),
+        kCodeEntryPointTag, kScratchRegister);
+    __ leaq(code_obj, Operand(code_obj, kReturnRegister0, times_1, 0));
+  } else {
+    __ leaq(code_obj, FieldOperand(code_obj, kReturnRegister0, times_1,
+                                   Code::kHeaderSize));
+  }
   __ popq(kInterpreterAccumulatorRegister);
 
   if (is_osr) {

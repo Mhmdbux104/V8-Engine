@@ -239,8 +239,10 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
                                MaybeObjectSlot end) final;
   V8_INLINE void VisitCodePointer(HeapObject host, CodeObjectSlot slot) final;
 
-  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final;
-  V8_INLINE void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final;
+  V8_INLINE void VisitCodeTarget(InstructionStreamT host,
+                                 RelocInfo* rinfo) final;
+  V8_INLINE void VisitEmbeddedPointer(InstructionStreamT host,
+                                      RelocInfo* rinfo) final;
   V8_INLINE int VisitEphemeronHashTable(Map map, EphemeronHashTable object);
   V8_INLINE int VisitJSArrayBuffer(Map map, JSArrayBuffer object);
 

@@ -16,6 +16,7 @@
 #include "src/objects/code.h"
 #include "src/objects/dictionary.h"
 #include "src/objects/instance-type-inl.h"
+#include "src/objects/instruction-stream-inl.h"
 #include "src/objects/map-inl.h"
 #include "src/objects/maybe-object-inl.h"
 #include "src/objects/oddball.h"
@@ -154,11 +155,7 @@ INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
 // main_cage_base() for computing the base.
 #define CODE_ACCESSORS_CHECKED2(name, type, offset, get_condition,  \
                                 set_condition)                      \
-  type Code::name() const {                                         \
-    PtrComprCageBase cage_base = main_cage_base();                  \
-    return Code::name(cage_base);                                   \
-  }                                                                 \
-  type Code::name(PtrComprCageBase cage_base) const {               \
+  DEF_GETTER(Code, name, type) {                                    \
     type value = TaggedField<type, offset>::load(cage_base, *this); \
     DCHECK(get_condition);                                          \
     return value;                                                   \
@@ -173,11 +170,7 @@ INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
 // using main_cage_base() for computing the base.
 #define RELEASE_ACQUIRE_CODE_ACCESSORS_CHECKED2(name, type, offset,           \
                                                 get_condition, set_condition) \
-  type Code::name(AcquireLoadTag tag) const {                                 \
-    PtrComprCageBase cage_base = main_cage_base();                            \
-    return Code::name(cage_base, tag);                                        \
-  }                                                                           \
-  type Code::name(PtrComprCageBase cage_base, AcquireLoadTag) const {         \
+  DEF_ACQUIRE_GETTER(Code, name, type) {                                      \
     type value = TaggedField<type, offset>::Acquire_Load(cage_base, *this);   \
     DCHECK(get_condition);                                                    \
     return value;                                                             \
@@ -197,6 +190,10 @@ INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
                                           !ObjectInYoungGeneration(value))
 
 CODE_ACCESSORS(relocation_info, ByteArray, kRelocationInfoOffset)
+
+// CODE_ACCESSORS_CHECKED2(instruction_stream, InstructionStream,
+//                         kInstructionStreamOffset, V8_INSTRUCTION_STREAM_BOOL,
+//                         V8_INSTRUCTION_STREAM_BOOL)
 
 CODE_ACCESSORS_CHECKED2(deoptimization_data, FixedArray,
                         kDeoptimizationDataOrInterpreterDataOffset,
@@ -227,66 +224,176 @@ RELEASE_ACQUIRE_CODE_ACCESSORS(code_data_container, CodeDataContainer,
 #undef RELEASE_ACQUIRE_CODE_ACCESSORS_CHECKED2
 
 PtrComprCageBase Code::main_cage_base() const {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  Address cage_base_hi = ReadField<Tagged_t>(kMainCageBaseUpper32BitsOffset);
-  return PtrComprCageBase(cage_base_hi << 32);
+  return GetPtrComprCageBase(*this);
+}
+
+// Helper functions for converting Code objects to CodeDataContainer and back
+// when V8_EXTERNAL_CODE_SPACE is enabled.
+// TODO(v8:11880): remove CodeT leftover.
+inline CodeT ToCodeT(Code code) { return code; }
+
+// TODO(v8:11880): remove CodeT leftover.
+inline Code FromCodeT(CodeT code) { return code; }
+
+// TODO(v8:11880): remove CodeT leftover.
+inline Code FromCodeT(CodeT code, RelaxedLoadTag) { return code; }
+
+// TODO(v8:11880): remove CodeT leftover.
+inline CodeDataContainer CodeDataContainerFromCodeT(CodeT code) {
+  return code.code_data_container(kAcquireLoad);
+}
+
+PtrComprCageBase Code::code_cage_base() const {
+#ifdef V8_INSTRUCTION_STREAM
+  // Note, when V8_INSTRUCTION_STREAM is enabled Code objects live in old space.
+  CHECK(!V8_HEAP_SANDBOX_BOOL);
+  Address code_cage_base_hi =
+      ReadField<Tagged_t>(kCodeCageBaseUpper32BitsOffset);
+  return PtrComprCageBase(code_cage_base_hi << 32);
 #else
   return GetPtrComprCageBase(*this);
 #endif
 }
 
-void Code::set_main_cage_base(Address cage_base) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  Tagged_t cage_base_hi = static_cast<Tagged_t>(cage_base >> 32);
-  WriteField<Tagged_t>(kMainCageBaseUpper32BitsOffset, cage_base_hi);
+void Code::set_code_cage_base(Address code_cage_base) {
+#ifdef V8_INSTRUCTION_STREAM
+  // Note, when V8_INSTRUCTION_STREAM is enabled Code objects live in old space.
+  CHECK(!V8_HEAP_SANDBOX_BOOL);
+  Tagged_t code_cage_base_hi = static_cast<Tagged_t>(code_cage_base >> 32);
+  WriteField<Tagged_t>(kCodeCageBaseUpper32BitsOffset, code_cage_base_hi);
 #else
   UNREACHABLE();
 #endif
 }
 
-CodeDataContainer Code::GCSafeCodeDataContainer(AcquireLoadTag) const {
-  PtrComprCageBase cage_base = main_cage_base();
-  HeapObject object =
-      TaggedField<HeapObject, kCodeDataContainerOffset>::Acquire_Load(cage_base,
-                                                                      *this);
-  DCHECK(!ObjectInYoungGeneration(object));
-  CodeDataContainer code_data_container =
-      ForwardingAddress(CodeDataContainer::unchecked_cast(object));
-  return code_data_container;
+V8_INLINE Code FromInstructionStreamT(InstructionStreamT instruction_stream) {
+#ifdef V8_INSTRUCTION_STREAM
+  return Code::cast(instruction_stream.code(kAcquireLoad));
+#else
+  return instruction_stream;
+#endif  // V8_INSTRUCTION_STREAM
 }
 
-// Helper functions for converting Code objects to CodeDataContainer and back
-// when V8_EXTERNAL_CODE_SPACE is enabled.
-inline CodeT ToCodeT(Code code) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  return code.code_data_container(kAcquireLoad);
+V8_INLINE Code GcSafeFromInstructionStreamT(
+    PtrComprCageBase cage_base, InstructionStreamT instruction_stream) {
+#ifdef V8_INSTRUCTION_STREAM
+  HeapObject maybe_code =
+      HeapObject::cast(instruction_stream.code(cage_base, kAcquireLoad));
+  MapWord map_word = maybe_code.map_word(cage_base, kRelaxedLoad);
+  if (map_word.IsForwardingAddress()) {
+    maybe_code = map_word.ToForwardingAddress();
+  }
+  return Code::unchecked_cast(maybe_code);
 #else
-  return code;
-#endif
+  return instruction_stream;
+#endif  // V8_INSTRUCTION_STREAM
 }
 
-inline Code FromCodeT(CodeT code) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  return code.code();
+V8_INLINE InstructionStreamT ToInstructionStreamT(Code code) {
+#ifdef V8_INSTRUCTION_STREAM
+  return InstructionStream::cast(code.instruction_stream());
 #else
   return code;
-#endif
+#endif  // V8_INSTRUCTION_STREAM
 }
 
-inline Code FromCodeT(CodeT code, RelaxedLoadTag) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  return code.code(kRelaxedLoad);
+V8_INLINE InstructionStreamT
+GcSafeToInstructionStreamT(PtrComprCageBase cage_base, Code code) {
+#ifdef V8_INSTRUCTION_STREAM
+  HeapObject maybe_instruction_stream = code.unchecked_instruction_stream();
+  MapWord map_word = maybe_instruction_stream.map_word(cage_base, kRelaxedLoad);
+  if (map_word.IsForwardingAddress()) {
+    maybe_instruction_stream =
+        map_word.ToForwardingAddress(code.code_cage_base());
+  }
+  return InstructionStreamT::unchecked_cast(maybe_instruction_stream);
 #else
-  return code;
-#endif
+  return instruction_stream;
+#endif  // V8_INSTRUCTION_STREAM
 }
 
-inline CodeDataContainer CodeDataContainerFromCodeT(CodeT code) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  return code;
-#else
-  return code.code_data_container(kAcquireLoad);
-#endif
+InstructionStream Code::unchecked_instruction_stream() const {
+  CHECK(V8_INSTRUCTION_STREAM_BOOL);
+  PtrComprCageBase cage_base = code_cage_base();
+  Object value =
+      TaggedField<Object, kInstructionStreamOffset>::load(cage_base, *this);
+  return InstructionStream::unchecked_cast(value);
+}
+
+InstructionStream Code::instruction_stream() const {
+  PtrComprCageBase cage_base = code_cage_base();
+  return Code::instruction_stream(cage_base);
+}
+
+InstructionStream Code::instruction_stream(PtrComprCageBase cage_base) const {
+  CHECK(V8_INSTRUCTION_STREAM_BOOL);
+  Object value =
+      TaggedField<Object, kInstructionStreamOffset>::load(cage_base, *this);
+  return InstructionStream::cast(value);
+}
+
+void Code::set_instruction_stream(Object value, WriteBarrierMode mode) {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+  // Given the fields layout we can write the Code reference as a full word
+  // (see the static asserts above).
+  Address* p = reinterpret_cast<Address*>(address() + kInstructionStreamOffset);
+  *p = value.ptr();
+  CONDITIONAL_WRITE_BARRIER(*this, kInstructionStreamOffset, value, mode);
+}
+
+// InstructionStream Code::instruction_stream(RelaxedLoadTag tag) const {
+//   CHECK(V8_INSTRUCTION_STREAM_BOOL);
+//   PtrComprCageBase cage_base = code_cage_base();
+//   return Code::instruction_stream(cage_base, tag);
+// }
+
+// InstructionStream Code::instruction_stream(PtrComprCageBase cage_base,
+//                                            RelaxedLoadTag tag) const {
+//   CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+//   Object value =
+//       TaggedField<Object, kInstructionStreamOffset>::Relaxed_Load(cage_base,
+//       *this);
+//   return InstructionStream::cast(value);
+// }
+
+void Code::AllocateExternalPointerEntries(Isolate* isolate_for_sandbox) {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+  InitExternalPointerField(kCodeEntryPointOffset, isolate_for_sandbox);
+}
+
+DEF_GETTER(Code, code_entry_point, Address) {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+  Isolate* isolate = GetIsolateForHeapSandbox(*this);
+  return ReadExternalPointerField(kCodeEntryPointOffset, isolate,
+                                  kCodeEntryPointTag);
+}
+
+void Code::set_code_entry_point(Isolate* isolate, Address value) {
+  CHECK(V8_INSTRUCTION_STREAM_BOOL);
+  WriteExternalPointerField(kCodeEntryPointOffset, isolate, value,
+                            kCodeEntryPointTag);
+}
+
+void Code::SetCodeAndEntryPoint(Isolate* isolate_for_sandbox,
+                                InstructionStream instruction_stream,
+                                WriteBarrierMode mode) {
+  CHECK(V8_INSTRUCTION_STREAM_BOOL);
+  set_instruction_stream(instruction_stream, mode);
+  Address code_entry = V8_UNLIKELY(is_off_heap_trampoline())
+                           ? OffHeapInstructionStart()
+                           : instruction_stream.entry();
+
+  set_code_entry_point(isolate_for_sandbox, code_entry);
+}
+
+void Code::UpdateCodeEntryPoint(Isolate* isolate_for_sandbox,
+                                InstructionStream instruction_stream) {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+  DCHECK_EQ(this->instruction_stream(), instruction_stream);
+  Address code_entry = V8_UNLIKELY(is_off_heap_trampoline())
+                           ? OffHeapInstructionStart()
+                           : instruction_stream.entry();
+  set_code_entry_point(isolate_for_sandbox, code_entry);
 }
 
 void Code::WipeOutHeader() {
@@ -296,7 +403,7 @@ void Code::WipeOutHeader() {
   WRITE_FIELD(*this, kPositionTableOffset, Smi::FromInt(0));
   WRITE_FIELD(*this, kCodeDataContainerOffset, Smi::FromInt(0));
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    set_main_cage_base(kNullAddress);
+    set_code_cage_base(kNullAddress);
   }
 }
 
@@ -307,10 +414,15 @@ void Code::clear_padding() {
            FIELD_SIZE(kOptionalPaddingOffset));
   }
 
-  // Clear the padding after `raw_body_end`.
-  size_t trailing_padding_size =
-      CodeSize() - Code::kHeaderSize - raw_body_size();
-  memset(reinterpret_cast<void*>(raw_body_end()), 0, trailing_padding_size);
+  if (V8_INSTRUCTION_STREAM_BOOL) {
+    // Nothing to do, this part of InstructionStream is cleared as a part of
+    // InstructionStream::clear_padding().
+  } else {
+    // Clear the padding after `raw_body_end`.
+    size_t trailing_padding_size =
+        CodeSize() - Code::kHeaderSize - raw_body_size();
+    memset(reinterpret_cast<void*>(raw_body_end()), 0, trailing_padding_size);
+  }
 }
 
 ByteArray Code::SourcePositionTable(SharedFunctionInfo sfi) const {
@@ -345,6 +457,10 @@ int Code::InstructionSize() const {
 }
 
 Address Code::raw_instruction_start() const {
+  if (V8_INSTRUCTION_STREAM_BOOL) {
+    // TODO(v8:11880): avoid the need to use unchecked version here.
+    return unchecked_instruction_stream().raw_instruction_start();
+  }
   return field_address(kHeaderSize);
 }
 
@@ -363,6 +479,9 @@ Address Code::InstructionEnd() const {
 }
 
 Address Code::raw_metadata_start() const {
+  // if (V8_INSTRUCTION_STREAM_BOOL) {
+  //   return field_address(kHeaderSize);
+  // }
   return raw_instruction_start() + raw_instruction_size();
 }
 
@@ -415,7 +534,7 @@ int Code::SizeIncludingMetadata() const {
 }
 
 ByteArray Code::unchecked_relocation_info() const {
-  PtrComprCageBase cage_base = main_cage_base();
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return ByteArray::unchecked_cast(
       TaggedField<HeapObject, kRelocationInfoOffset>::load(cage_base, *this));
 }
@@ -441,12 +560,23 @@ bool Code::contains(Isolate* isolate, Address inner_pointer) {
       return true;
     }
   }
+  if (V8_INSTRUCTION_STREAM_BOOL) {
+    // Check if the pointer belongs to the instruction stream object.
+    InstructionStreamT instruction_stream = unchecked_instruction_stream();
+    //        GcSafeToInstructionStreamT(isolate, *this);
+    Address start = instruction_stream.address();
+    Address end = start + instruction_stream.CodeSize();
+    return start <= inner_pointer && inner_pointer < end;
+  }
   return (address() <= inner_pointer) &&
          (inner_pointer < address() + CodeSize());
 }
 
+// TODO(v8:11880): this is an implementation for either InstructionStream or
+// Code class. Move to instruction-stream.cc file.
 // static
-void Code::CopyRelocInfoToByteArray(ByteArray dest, const CodeDesc& desc) {
+void InstructionStreamT::CopyRelocInfoToByteArray(ByteArray dest,
+                                                  const CodeDesc& desc) {
   DCHECK_EQ(dest.length(), desc.reloc_size);
   CopyBytes(dest.GetDataStartAddress(),
             desc.buffer + desc.buffer_size - desc.reloc_size,
@@ -791,10 +921,13 @@ Code Code::GetCodeFromTargetAddress(Address address) {
     CHECK(address < start || address >= end);
   }
 
-  HeapObject code = HeapObject::FromAddress(address - Code::kHeaderSize);
+  HeapObject instruction_stream =
+      HeapObject::FromAddress(address - InstructionStreamT::kHeaderSize);
   // Unchecked cast because we can't rely on the map currently
   // not being a forwarding pointer.
-  return Code::unchecked_cast(code);
+  Code code = FromInstructionStreamT(
+      InstructionStreamT::unchecked_cast(instruction_stream));
+  return code;
 }
 
 Code Code::GetObjectFromEntryAddress(Address location_of_address) {
@@ -809,10 +942,13 @@ bool Code::CanContainWeakObjects() {
   return is_optimized_code() && can_have_weak_objects();
 }
 
+// TODO(v8:11880): consider adding a link InstructionStream -> CDC to
+// speed up this predicate.
 bool Code::IsWeakObject(HeapObject object) {
   return (CanContainWeakObjects() && IsWeakObjectInOptimizedCode(object));
 }
 
+// static
 bool Code::IsWeakObjectInOptimizedCode(HeapObject object) {
   Map map = object.map(kAcquireLoad);
   InstanceType instance_type = map.instance_type();
@@ -824,6 +960,7 @@ bool Code::IsWeakObjectInOptimizedCode(HeapObject object) {
          InstanceTypeChecker::IsContext(instance_type);
 }
 
+// static
 bool Code::IsWeakObjectInDeoptimizationLiteralArray(Object object) {
   // Maps must be strong because they can be used as part of the description for
   // how to materialize an object upon deoptimization, in which case it is
@@ -845,161 +982,12 @@ STATIC_ASSERT(FIELD_SIZE(CodeDataContainer::kKindSpecificFlagsOffset) ==
 RELAXED_INT32_ACCESSORS(CodeDataContainer, kind_specific_flags,
                         kKindSpecificFlagsOffset)
 
-#if defined(V8_TARGET_LITTLE_ENDIAN)
-static_assert(!V8_EXTERNAL_CODE_SPACE_BOOL ||
-                  (CodeDataContainer::kCodeCageBaseUpper32BitsOffset ==
-                   CodeDataContainer::kCodeOffset + kTaggedSize),
-              "CodeDataContainer::code field layout requires updating "
-              "for little endian architectures");
-#elif defined(V8_TARGET_BIG_ENDIAN)
-static_assert(!V8_EXTERNAL_CODE_SPACE_BOOL,
-              "CodeDataContainer::code field layout requires updating "
-              "for big endian architectures");
-#endif
-
-DEF_GETTER(CodeDataContainer, raw_code, Object) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  // Given the fields layout we can write the Code reference as a full word
-  // (see the static asserts above).
-  Address* p = reinterpret_cast<Address*>(address() + kCodeOffset);
-  Object value = Object(*p);
-  return value;
-}
-
-void CodeDataContainer::set_raw_code(Object value, WriteBarrierMode mode) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  // Given the fields layout we can write the Code reference as a full word
-  // (see the static asserts above).
-  Address* p = reinterpret_cast<Address*>(address() + kCodeOffset);
-  *p = value.ptr();
-  CONDITIONAL_WRITE_BARRIER(*this, kCodeOffset, value, mode);
-}
-
-Object CodeDataContainer::raw_code(RelaxedLoadTag tag) const {
-  PtrComprCageBase cage_base = code_cage_base();
-  return CodeDataContainer::raw_code(cage_base, tag);
-}
-
-Object CodeDataContainer::raw_code(PtrComprCageBase cage_base,
-                                   RelaxedLoadTag) const {
-  Object value =
-      TaggedField<Object, kCodeOffset>::Relaxed_Load(cage_base, *this);
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  return value;
-}
-
 ACCESSORS(CodeDataContainer, next_code_link, Object, kNextCodeLinkOffset)
-
-PtrComprCageBase CodeDataContainer::code_cage_base() const {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  CHECK(!V8_HEAP_SANDBOX_BOOL);
-  Address code_cage_base_hi =
-      ReadField<Tagged_t>(kCodeCageBaseUpper32BitsOffset);
-  return PtrComprCageBase(code_cage_base_hi << 32);
-#else
-  return GetPtrComprCageBase(*this);
-#endif
-}
-
-void CodeDataContainer::set_code_cage_base(Address code_cage_base) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-  CHECK(!V8_HEAP_SANDBOX_BOOL);
-  Tagged_t code_cage_base_hi = static_cast<Tagged_t>(code_cage_base >> 32);
-  WriteField<Tagged_t>(kCodeCageBaseUpper32BitsOffset, code_cage_base_hi);
-#else
-  UNREACHABLE();
-#endif
-}
-
-void CodeDataContainer::AllocateExternalPointerEntries(Isolate* isolate) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  InitExternalPointerField(kCodeEntryPointOffset, isolate);
-}
-
-Code CodeDataContainer::code() const {
-  PtrComprCageBase cage_base = code_cage_base();
-  return CodeDataContainer::code(cage_base);
-}
-Code CodeDataContainer::code(PtrComprCageBase cage_base) const {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  return Code::cast(raw_code(cage_base));
-}
-
-Code CodeDataContainer::code(RelaxedLoadTag tag) const {
-  PtrComprCageBase cage_base = code_cage_base();
-  return CodeDataContainer::code(cage_base, tag);
-}
-
-Code CodeDataContainer::code(PtrComprCageBase cage_base,
-                             RelaxedLoadTag tag) const {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  return Code::cast(raw_code(cage_base, tag));
-}
-
-DEF_GETTER(CodeDataContainer, code_entry_point, Address) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  return ReadExternalPointerField(kCodeEntryPointOffset, isolate,
-                                  kCodeEntryPointTag);
-}
-
-void CodeDataContainer::set_code_entry_point(Isolate* isolate, Address value) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  WriteExternalPointerField(kCodeEntryPointOffset, isolate, value,
-                            kCodeEntryPointTag);
-}
-
-void CodeDataContainer::SetCodeAndEntryPoint(Isolate* isolate_for_sandbox,
-                                             Code code, WriteBarrierMode mode) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  set_raw_code(code, mode);
-  set_code_entry_point(isolate_for_sandbox, code.InstructionStart());
-}
-
-void CodeDataContainer::UpdateCodeEntryPoint(Isolate* isolate_for_sandbox,
-                                             Code code) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  DCHECK_EQ(raw_code(), code);
-  set_code_entry_point(isolate_for_sandbox, code.InstructionStart());
-}
-
-Address CodeDataContainer::InstructionStart() const {
-  return code_entry_point();
-}
 
 void CodeDataContainer::clear_padding() {
   memset(reinterpret_cast<void*>(address() + kUnalignedSize), 0,
          kSize - kUnalignedSize);
 }
-
-#ifdef V8_EXTERNAL_CODE_SPACE
-//
-// A collection of getters and predicates that forward queries to associated
-// Code object.
-//
-
-#define DEF_PRIMITIVE_FORWARDING_CDC_GETTER(name, type) \
-  type CodeDataContainer::name() const { return FromCodeT(*this).name(); }
-
-#define DEF_FORWARDING_CDC_GETTER(name, type) \
-  DEF_GETTER(CodeDataContainer, name, type) { \
-    return FromCodeT(*this).name(cage_base);  \
-  }
-
-DEF_PRIMITIVE_FORWARDING_CDC_GETTER(kind, CodeKind)
-DEF_PRIMITIVE_FORWARDING_CDC_GETTER(builtin_id, Builtin)
-DEF_PRIMITIVE_FORWARDING_CDC_GETTER(is_builtin, bool)
-DEF_PRIMITIVE_FORWARDING_CDC_GETTER(is_interpreter_trampoline_builtin, bool)
-
-DEF_FORWARDING_CDC_GETTER(deoptimization_data, FixedArray)
-DEF_FORWARDING_CDC_GETTER(bytecode_or_interpreter_data, HeapObject)
-DEF_FORWARDING_CDC_GETTER(source_position_table, ByteArray)
-DEF_FORWARDING_CDC_GETTER(bytecode_offset_table, ByteArray)
-
-#undef DEF_PRIMITIVE_FORWARDING_CDC_GETTER
-#undef DEF_FORWARDING_CDC_GETTER
-
-#endif  // V8_EXTERNAL_CODE_SPACE
 
 byte BytecodeArray::get(int index) const {
   DCHECK(index >= 0 && index < this->length());

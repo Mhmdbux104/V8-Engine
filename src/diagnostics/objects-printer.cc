@@ -206,6 +206,9 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {
     case CODE_DATA_CONTAINER_TYPE:
       CodeDataContainer::cast(*this).CodeDataContainerPrint(os);
       break;
+    case INSTRUCTION_STREAM_TYPE:
+      InstructionStream::cast(*this).InstructionStreamPrint(os);
+      break;
     case JS_SET_KEY_VALUE_ITERATOR_TYPE:
     case JS_SET_VALUE_ITERATOR_TYPE:
       JSSetIterator::cast(*this).JSSetIteratorPrint(os);
@@ -1648,6 +1651,11 @@ void Code::CodePrint(std::ostream& os) {
   PrintHeader(os, "Code");
   os << "\n - code_data_container: "
      << Brief(code_data_container(kAcquireLoad));
+  if (V8_INSTRUCTION_STREAM_BOOL) {
+    os << "\n - instruction_stream: " << Brief(instruction_stream());
+    os << "\n - code_entry_point: "
+       << reinterpret_cast<void*>(code_entry_point());
+  }
   if (is_builtin()) {
     os << "\n - builtin_id: " << Builtins::name(builtin_id());
   }
@@ -1660,11 +1668,15 @@ void Code::CodePrint(std::ostream& os) {
 void CodeDataContainer::CodeDataContainerPrint(std::ostream& os) {
   PrintHeader(os, "CodeDataContainer");
   os << "\n - kind_specific_flags: " << kind_specific_flags(kRelaxedLoad);
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    os << "\n - code: " << Brief(code());
-    os << "\n - code_entry_point: "
-       << reinterpret_cast<void*>(code_entry_point());
-  }
+  os << "\n";
+}
+
+void InstructionStream::InstructionStreamPrint(std::ostream& os) {
+  PrintHeader(os, "InstructionStream");
+  os << "\n - body_size: " << body_size();
+  os << "\n - code: " << Brief(code(kAcquireLoad));
+  os << "\n - code_data_container: "
+     << Brief(code_data_container(kAcquireLoad));
   os << "\n";
 }
 

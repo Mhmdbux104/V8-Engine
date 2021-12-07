@@ -24,6 +24,7 @@
 #include "src/objects/cell-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/hash-table.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/maybe-object.h"
@@ -453,7 +454,7 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
 
   if (InstanceTypeChecker::IsScript(instance_type)) {
     LogScriptEvents(Script::cast(*obj));
-  } else if (InstanceTypeChecker::IsCode(instance_type)) {
+  } else if (InstanceTypeChecker::IsInstructionStreamT(instance_type)) {
     // We flush all code pages after deserializing the startup snapshot.
     // Hence we only remember each individual code object when deserializing
     // user code.
@@ -461,12 +462,12 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
       new_code_objects_.push_back(Handle<Code>::cast(obj));
     }
   } else if (V8_EXTERNAL_CODE_SPACE_BOOL &&
-             InstanceTypeChecker::IsCodeDataContainer(instance_type)) {
-    auto code_data_container = Handle<CodeDataContainer>::cast(obj);
-    code_data_container->set_code_cage_base(isolate()->code_cage_base());
-    code_data_container->AllocateExternalPointerEntries(main_thread_isolate());
-    code_data_container->UpdateCodeEntryPoint(main_thread_isolate(),
-                                              code_data_container->code());
+             InstanceTypeChecker::IsCode(instance_type)) {
+    auto code = Handle<Code>::cast(obj);
+    code->set_code_cage_base(isolate()->code_cage_base());
+    code->AllocateExternalPointerEntries(main_thread_isolate());
+    code->UpdateCodeEntryPoint(main_thread_isolate(),
+                               code->instruction_stream());
   } else if (InstanceTypeChecker::IsMap(instance_type)) {
     if (FLAG_log_maps) {
       // Keep track of all seen Maps to log them later since they might be only
@@ -679,7 +680,7 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   PostProcessNewObject(map, obj, space);
 
 #ifdef DEBUG
-  if (obj->IsCode(cage_base)) {
+  if (obj->IsInstructionStreamT(cage_base)) {
     DCHECK(space == SnapshotSpace::kCode ||
            space == SnapshotSpace::kReadOnlyHeap);
   } else {
@@ -729,12 +730,12 @@ class DeserializerRelocInfoVisitor {
     DCHECK_EQ(current_object_, objects_->size());
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo);
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo);
-  void VisitRuntimeEntry(Code host, RelocInfo* rinfo);
-  void VisitExternalReference(Code host, RelocInfo* rinfo);
-  void VisitInternalReference(Code host, RelocInfo* rinfo);
-  void VisitOffHeapTarget(Code host, RelocInfo* rinfo);
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo);
+  void VisitEmbeddedPointer(InstructionStreamT host, RelocInfo* rinfo);
+  void VisitRuntimeEntry(InstructionStreamT host, RelocInfo* rinfo);
+  void VisitExternalReference(InstructionStreamT host, RelocInfo* rinfo);
+  void VisitInternalReference(InstructionStreamT host, RelocInfo* rinfo);
+  void VisitOffHeapTarget(InstructionStreamT host, RelocInfo* rinfo);
 
  private:
   Isolate* isolate() { return deserializer_->isolate(); }
@@ -745,27 +746,28 @@ class DeserializerRelocInfoVisitor {
   int current_object_;
 };
 
-void DeserializerRelocInfoVisitor::VisitCodeTarget(Code host,
+void DeserializerRelocInfoVisitor::VisitCodeTarget(InstructionStreamT host,
                                                    RelocInfo* rinfo) {
   HeapObject object = *objects_->at(current_object_++);
-  rinfo->set_target_address(Code::cast(object).raw_instruction_start());
+  rinfo->set_target_address(
+      InstructionStreamT::cast(object).raw_instruction_start());
 }
 
-void DeserializerRelocInfoVisitor::VisitEmbeddedPointer(Code host,
+void DeserializerRelocInfoVisitor::VisitEmbeddedPointer(InstructionStreamT host,
                                                         RelocInfo* rinfo) {
   HeapObject object = *objects_->at(current_object_++);
   // Embedded object reference must be a strong one.
   rinfo->set_target_object(isolate()->heap(), object);
 }
 
-void DeserializerRelocInfoVisitor::VisitRuntimeEntry(Code host,
+void DeserializerRelocInfoVisitor::VisitRuntimeEntry(InstructionStreamT host,
                                                      RelocInfo* rinfo) {
   // We no longer serialize code that contains runtime entries.
   UNREACHABLE();
 }
 
-void DeserializerRelocInfoVisitor::VisitExternalReference(Code host,
-                                                          RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitExternalReference(
+    InstructionStreamT host, RelocInfo* rinfo) {
   byte data = source().Get();
   CHECK_EQ(data, Deserializer<Isolate>::kExternalReference);
 
@@ -780,8 +782,8 @@ void DeserializerRelocInfoVisitor::VisitExternalReference(Code host,
   }
 }
 
-void DeserializerRelocInfoVisitor::VisitInternalReference(Code host,
-                                                          RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitInternalReference(
+    InstructionStreamT host, RelocInfo* rinfo) {
   byte data = source().Get();
   CHECK_EQ(data, Deserializer<Isolate>::kInternalReference);
 
@@ -798,7 +800,7 @@ void DeserializerRelocInfoVisitor::VisitInternalReference(Code host,
       rinfo->pc(), target, rinfo->rmode());
 }
 
-void DeserializerRelocInfoVisitor::VisitOffHeapTarget(Code host,
+void DeserializerRelocInfoVisitor::VisitOffHeapTarget(InstructionStreamT host,
                                                       RelocInfo* rinfo) {
   byte data = source().Get();
   CHECK_EQ(data, Deserializer<Isolate>::kOffHeapTarget);
@@ -1086,17 +1088,18 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
 
       {
         DisallowGarbageCollection no_gc;
-        Code code = Code::cast(*slot_accessor.object());
+        InstructionStreamT code =
+            InstructionStreamT::cast(*slot_accessor.object());
 
         // First deserialize the code itself.
-        source_.CopyRaw(
-            reinterpret_cast<void*>(code.address() + Code::kDataStart),
-            size_in_bytes);
+        source_.CopyRaw(reinterpret_cast<void*>(code.address() +
+                                                InstructionStreamT::kDataStart),
+                        size_in_bytes);
       }
 
       // Then deserialize the code header
       ReadData(slot_accessor.object(), HeapObject::kHeaderSize / kTaggedSize,
-               Code::kDataStart / kTaggedSize);
+               InstructionStreamT::kDataStart / kTaggedSize);
 
       // Then deserialize the pre-serialized RelocInfo objects.
       std::vector<Handle<HeapObject>> preserialized_objects;
@@ -1115,7 +1118,8 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
       {
         DisallowGarbageCollection no_gc;
 
-        Code code = Code::cast(*slot_accessor.object());
+        InstructionStreamT code =
+            InstructionStreamT::cast(*slot_accessor.object());
         if (V8_EXTERNAL_CODE_SPACE_BOOL) {
           code.set_main_cage_base(isolate()->cage_base());
         }
@@ -1127,7 +1131,8 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
       }
 
       // Advance to the end of the code object.
-      return (Code::kDataStart - HeapObject::kHeaderSize) / kTaggedSize +
+      return (InstructionStreamT::kDataStart - HeapObject::kHeaderSize) /
+                 kTaggedSize +
              size_in_tagged;
     }
 

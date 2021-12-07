@@ -8,11 +8,13 @@
 #include "src/base/bit-field.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/handler-table.h"
+#include "src/common/globals.h"
 #include "src/deoptimizer/translation-array.h"
 #include "src/objects/code-kind.h"
 #include "src/objects/contexts.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-object.h"
+#include "src/objects/instruction-stream.h"
 #include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/struct.h"
@@ -53,56 +55,6 @@ class CodeDataContainer : public HeapObject {
   // is deterministic.
   inline void clear_padding();
 
-  // Back-reference to the Code object.
-  // Available only when V8_EXTERNAL_CODE_SPACE is defined.
-  DECL_GETTER(code, Code)
-  DECL_RELAXED_GETTER(code, Code)
-
-  // When V8_EXTERNAL_CODE_SPACE is enabled, Code objects are allocated in
-  // a separate pointer compression cage instead of the cage where all the
-  // other objects are allocated.
-  // This field contains code cage base value which is used for decompressing
-  // the reference to respective Code. Basically, |code_cage_base| and |code|
-  // fields together form a full pointer. The reason why they are split is that
-  // the code field must also support atomic access and the word alignment of
-  // the full value is not guaranteed.
-  inline PtrComprCageBase code_cage_base() const;
-  inline void set_code_cage_base(Address code_cage_base);
-
-  // Cached value of code().InstructionStart().
-  // Available only when V8_EXTERNAL_CODE_SPACE is defined.
-  DECL_GETTER(code_entry_point, Address)
-
-  inline void SetCodeAndEntryPoint(
-      Isolate* isolate_for_sandbox, Code code,
-      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  // Updates the value of the code entry point. The code must be equal to
-  // the code() value.
-  inline void UpdateCodeEntryPoint(Isolate* isolate_for_sandbox, Code code);
-
-  inline void AllocateExternalPointerEntries(Isolate* isolate);
-
-  // Alias for code_entry_point to make it API compatible with Code.
-  inline Address InstructionStart() const;
-
-#ifdef V8_EXTERNAL_CODE_SPACE
-  //
-  // A collection of getters and predicates that forward queries to associated
-  // Code object.
-  //
-
-  inline CodeKind kind() const;
-  inline Builtin builtin_id() const;
-  inline bool is_builtin() const;
-  inline bool is_interpreter_trampoline_builtin() const;
-
-  DECL_GETTER(deoptimization_data, FixedArray)
-  DECL_GETTER(bytecode_or_interpreter_data, HeapObject)
-  DECL_GETTER(source_position_table, ByteArray)
-  DECL_GETTER(bytecode_offset_table, ByteArray)
-
-#endif  // V8_EXTERNAL_CODE_SPACE
-
   DECL_CAST(CodeDataContainer)
 
   // Dispatched behavior.
@@ -110,23 +62,17 @@ class CodeDataContainer : public HeapObject {
   DECL_VERIFIER(CodeDataContainer)
 
 // Layout description.
-#define CODE_DATA_FIELDS(V)                                     \
-  /* Strong pointer fields. */                                  \
-  V(kPointerFieldsStrongEndOffset, 0)                           \
-  /* Weak pointer fields. */                                    \
-  V(kNextCodeLinkOffset, kTaggedSize)                           \
-  V(kPointerFieldsWeakEndOffset, 0)                             \
-  /* Strong Code pointer fields. */                             \
-  V(kCodeOffset, V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0) \
-  V(kCodePointerFieldsStrongEndOffset, 0)                       \
-  /* Raw data fields. */                                        \
-  V(kCodeCageBaseUpper32BitsOffset,                             \
-    V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0)              \
-  V(kCodeEntryPointOffset,                                      \
-    V8_EXTERNAL_CODE_SPACE_BOOL ? kExternalPointerSize : 0)     \
-  V(kKindSpecificFlagsOffset, kInt32Size)                       \
-  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize))     \
-  /* Total size. */                                             \
+#define CODE_DATA_FIELDS(V)                                 \
+  /* Strong pointer fields. */                              \
+  V(kPointerFieldsStrongEndOffset, 0)                       \
+  /* Weak pointer fields. */                                \
+  V(kNextCodeLinkOffset, kTaggedSize)                       \
+  V(kPointerFieldsWeakEndOffset, 0)                         \
+  /* Strong Code pointer fields. */                         \
+  /* Raw data fields. */                                    \
+  V(kKindSpecificFlagsOffset, kInt32Size)                   \
+  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize)) \
+  /* Total size. */                                         \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, CODE_DATA_FIELDS)
@@ -146,7 +92,14 @@ class CodeDataContainer : public HeapObject {
   OBJECT_CONSTRUCTORS(CodeDataContainer, HeapObject);
 };
 
-// Code describes objects with on-the-fly generated machine code.
+// On a high level, Code objects describe on-the-fly generated machine code.
+// The object consists of the following logical parts:
+// * mutable state (stored in CodeDataContainer objects),
+// * read-only data (stored in the object header and in metadata section of the
+//   Code object),
+// * executable instruction stream, which could be stored in the Code object
+//   itself or in a separate InstructionStream object (when external code space
+//   is enabled).
 class Code : public HeapObject {
  public:
   NEVER_READ_ONLY_SPACE
@@ -311,6 +264,25 @@ class Code : public HeapObject {
   // [relocation_info]: Code relocation information
   DECL_ACCESSORS(relocation_info, ByteArray)
 
+  // [instruction_stream]: Code instruction stream
+  // Availble only when V8_INSTRUCTION_STREAM is enabled.
+  DECL_GETTER(instruction_stream, InstructionStream)
+
+  // Cached value of instruction_stream().entry().
+  // Available only when V8_INSTRUCTION_STREAM is defined.
+  DECL_GETTER(code_entry_point, Address)
+
+  // Availble only when V8_INSTRUCTION_STREAM is enabled.
+  inline void SetCodeAndEntryPoint(
+      Isolate* isolate_for_sandbox, InstructionStream instruction_stream,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  // Updates the value of the code entry point. The code must be equal to
+  // the code() value.
+  inline void UpdateCodeEntryPoint(Isolate* isolate_for_sandbox,
+                                   InstructionStream instruction_stream);
+
+  inline void AllocateExternalPointerEntries(Isolate* isolate_for_sandbox);
+
   // This function should be called only from GC.
   void ClearEmbeddedObjects(Heap* heap);
 
@@ -342,6 +314,7 @@ class Code : public HeapObject {
 
   // Unchecked accessors to be used during GC.
   inline ByteArray unchecked_relocation_info() const;
+  inline InstructionStream unchecked_instruction_stream() const;
 
   inline int relocation_size() const;
 
@@ -442,13 +415,18 @@ class Code : public HeapObject {
   // out the to-be-overwritten header data for reproducible snapshots.
   inline void WipeOutHeader();
 
-  // When V8_EXTERNAL_CODE_SPACE is enabled, Code objects are allocated in
-  // a separate pointer compression cage instead of the cage where all the
-  // other objects are allocated.
+  // When V8_EXTERNAL_CODE_SPACE is enabled, InstructionStream objects are
+  // allocated in a separate pointer compression cage instead of the cage where
+  // all the other objects are allocated.
   // This field contains cage base value which is used for decompressing
   // the references to non-Code objects (map, deoptimization_data, etc.).
+  inline PtrComprCageBase code_cage_base() const;
+  inline void set_code_cage_base(Address cage_base);
+
+  // It's an mirror of InstructionStream::main_cage_base(), returns pointer
+  // compression cage base value in which this Code object lives.
   inline PtrComprCageBase main_cage_base() const;
-  inline void set_main_cage_base(Address cage_base);
+  inline void set_main_cage_base(Address cage_base) {}
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
@@ -516,6 +494,9 @@ class Code : public HeapObject {
 
   // Returns the object size for a given body (used for allocation).
   static int SizeFor(int body_size) {
+    if (V8_INSTRUCTION_STREAM_BOOL) {
+      return kHeaderSize;
+    }
     return RoundUp(kHeaderSize + body_size, kCodeAlignment);
   }
 
@@ -561,12 +542,16 @@ class Code : public HeapObject {
   V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
   V(kPositionTableOffset, kTaggedSize)                                        \
   V(kCodeDataContainerOffset, kTaggedSize)                                    \
+  /* Strong Code pointer fields. */                                           \
+  V(kInstructionStreamOffset, V8_INSTRUCTION_STREAM_BOOL ? kTaggedSize : 0)   \
   /* Data or code not directly visited by GC directly starts here. */         \
   /* The serializer needs to copy bytes starting from here verbatim. */       \
   /* Objects embedded into code is visited via reloc info. */                 \
   V(kDataStart, 0)                                                            \
-  V(kMainCageBaseUpper32BitsOffset,                                           \
-    V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0)                            \
+  V(kCodeCageBaseUpper32BitsOffset,                                           \
+    V8_INSTRUCTION_STREAM_BOOL ? kTaggedSize : 0)                             \
+  V(kCodeEntryPointOffset,                                                    \
+    V8_INSTRUCTION_STREAM_BOOL ? kExternalPointerSize : 0)                    \
   V(kInstructionSizeOffset, kIntSize)                                         \
   V(kMetadataSizeOffset, kIntSize)                                            \
   V(kFlagsOffset, kInt32Size)                                                 \
@@ -581,12 +566,18 @@ class Code : public HeapObject {
   V(kUnalignedHeaderSize, 0)                                                  \
   /* Add padding to align the instruction start following right after */      \
   /* the Code object header. */                                               \
-  V(kOptionalPaddingOffset, CODE_POINTER_PADDING(kOptionalPaddingOffset))     \
+  V(kOptionalPaddingOffset,                                                   \
+    V8_EXTERNAL_CODE_SPACE_BOOL                                               \
+        ? OBJECT_POINTER_PADDING(kOptionalPaddingOffset)                      \
+        : CODE_POINTER_PADDING(kOptionalPaddingOffset))                       \
   V(kHeaderSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, CODE_FIELDS)
 #undef CODE_FIELDS
 
+// When V8_EXTERNAL_CODE_SPACE is enabled respective asserts are defined for
+// InstructionStream class.
+#if !defined(V8_EXTERNAL_CODE_SPACE)
   // This documents the amount of free space we have in each Code object header
   // due to padding for code alignment.
 #if V8_TARGET_ARCH_ARM64
@@ -617,6 +608,7 @@ class Code : public HeapObject {
 #error Unknown architecture.
 #endif
   STATIC_ASSERT(FIELD_SIZE(kOptionalPaddingOffset) == kHeaderPaddingSize);
+#endif  // V8_EXTERNAL_CODE_SPACE
 
   class BodyDescriptor;
 
@@ -661,7 +653,8 @@ class Code : public HeapObject {
   friend class RelocIterator;
   friend class EvacuateVisitorBase;
 
-  inline CodeDataContainer GCSafeCodeDataContainer(AcquireLoadTag) const;
+  inline void set_instruction_stream(Object value, WriteBarrierMode mode);
+  inline void set_code_entry_point(Isolate* isolate, Address value);
 
   bool is_promise_rejection() const;
   bool is_exception_caught() const;

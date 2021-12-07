@@ -11,7 +11,7 @@
 #include "src/deoptimizer/materialized-object-store.h"
 #include "src/deoptimizer/translation-opcode.h"
 #include "src/diagnostics/disasm.h"
-#include "src/execution/frames.h"
+#include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/arguments.h"

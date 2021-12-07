@@ -261,44 +261,56 @@ void RelocIterator::next() {
   done_ = true;
 }
 
+#ifdef V8_INSTRUCTION_STREAM
 RelocIterator::RelocIterator(Code code, int mode_mask)
-    : RelocIterator(code, code.unchecked_relocation_info(), mode_mask) {}
+    : RelocIterator(ToInstructionStreamT(code), mode_mask) {}
 
 RelocIterator::RelocIterator(Code code, ByteArray relocation_info,
+                             int mode_mask)
+    : RelocIterator(ToInstructionStreamT(code), relocation_info, mode_mask) {}
+#endif  // V8_INSTRUCTION_STREAM
+
+RelocIterator::RelocIterator(InstructionStreamT code, int mode_mask)
+    : RelocIterator(code, code.unchecked_relocation_info(), mode_mask) {}
+
+RelocIterator::RelocIterator(InstructionStreamT code, ByteArray relocation_info,
                              int mode_mask)
     : RelocIterator(code, code.raw_instruction_start(), code.constant_pool(),
                     relocation_info.GetDataEndAddress(),
                     relocation_info.GetDataStartAddress(), mode_mask) {}
 
 RelocIterator::RelocIterator(const CodeReference code_reference, int mode_mask)
-    : RelocIterator(Code(), code_reference.instruction_start(),
+    : RelocIterator(InstructionStreamT(), code_reference.instruction_start(),
                     code_reference.constant_pool(),
                     code_reference.relocation_end(),
                     code_reference.relocation_start(), mode_mask) {}
 
 RelocIterator::RelocIterator(EmbeddedData* embedded_data, Code code,
                              int mode_mask)
-    : RelocIterator(code,
+    // TODO(v8:11880): review FromInstructionStreamT() here.
+    : RelocIterator(ToInstructionStreamT(code),
                     embedded_data->InstructionStartOfBuiltin(code.builtin_id()),
                     code.constant_pool(),
                     code.relocation_start() + code.relocation_size(),
                     code.relocation_start(), mode_mask) {}
 
 RelocIterator::RelocIterator(const CodeDesc& desc, int mode_mask)
-    : RelocIterator(Code(), reinterpret_cast<Address>(desc.buffer), 0,
-                    desc.buffer + desc.buffer_size,
-                    desc.buffer + desc.buffer_size - desc.reloc_size,
-                    mode_mask) {}
+    : RelocIterator(
+          InstructionStreamT(), reinterpret_cast<Address>(desc.buffer), 0,
+          desc.buffer + desc.buffer_size,
+          desc.buffer + desc.buffer_size - desc.reloc_size, mode_mask) {}
 
 RelocIterator::RelocIterator(base::Vector<byte> instructions,
                              base::Vector<const byte> reloc_info,
                              Address const_pool, int mode_mask)
-    : RelocIterator(Code(), reinterpret_cast<Address>(instructions.begin()),
-                    const_pool, reloc_info.begin() + reloc_info.size(),
-                    reloc_info.begin(), mode_mask) {}
+    : RelocIterator(InstructionStreamT(),
+                    reinterpret_cast<Address>(instructions.begin()), const_pool,
+                    reloc_info.begin() + reloc_info.size(), reloc_info.begin(),
+                    mode_mask) {}
 
-RelocIterator::RelocIterator(Code host, Address pc, Address constant_pool,
-                             const byte* pos, const byte* end, int mode_mask)
+RelocIterator::RelocIterator(InstructionStreamT host, Address pc,
+                             Address constant_pool, const byte* pos,
+                             const byte* end, int mode_mask)
     : pos_(pos), end_(end), mode_mask_(mode_mask) {
   // Relocation info is read backwards.
   DCHECK_GE(pos_, end_);
@@ -358,7 +370,8 @@ void RelocInfo::set_target_address(Address target,
                                    icache_flush_mode);
   if (write_barrier_mode == UPDATE_WRITE_BARRIER && !host().is_null() &&
       IsCodeTargetMode(rmode_) && !FLAG_disable_write_barriers) {
-    Code target_code = Code::GetCodeFromTargetAddress(target);
+    InstructionStreamT target_code =
+        InstructionStreamT::GetCodeFromTargetAddress(target);
     WriteBarrier::Marking(host(), this, target_code);
   }
 }
@@ -386,7 +399,7 @@ bool RelocInfo::RequiresRelocationAfterCodegen(const CodeDesc& desc) {
   return !it.done();
 }
 
-bool RelocInfo::RequiresRelocation(Code code) {
+bool RelocInfo::RequiresRelocation(InstructionStreamT code) {
   RelocIterator it(code, RelocInfo::kApplyMask);
   return !it.done();
 }

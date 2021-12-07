@@ -16,6 +16,7 @@
 #include "src/execution/isolate-inl.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecodes.h"
+#include "src/objects/code-inl.h"
 #include "src/objects/contexts.h"
 #include "src/snapshot/snapshot.h"
 
@@ -1191,12 +1192,13 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
     Code code = isolate->builtins()->code(caller);
     int mode = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
                RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
-
     for (RelocIterator it(code, mode); !it.done(); it.next()) {
       RelocInfo* rinfo = it.rinfo();
       DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
-      Code callee_code = isolate->heap()->GcSafeFindCodeForInnerPointer(
-          rinfo->target_address());
+      // TODO(v8:11880): consider duplicating builtin_id() in InstructionStream.
+      Code callee_code =
+          FromInstructionStreamT(isolate->heap()->GcSafeFindCodeForInnerPointer(
+              rinfo->target_address()));
       if (!callee_code.is_builtin()) continue;
       Builtin callee = static_cast<Builtin>(callee_code.builtin_id());
       if (BuiltinGetSideEffectState(callee) == DebugInfo::kHasNoSideEffect) {

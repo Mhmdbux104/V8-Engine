@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_INSTANCE_TYPE_H_
 #define V8_OBJECTS_INSTANCE_TYPE_H_
 
+#include "src/common/globals.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/objects-definitions.h"
 
@@ -178,11 +179,10 @@ enum InstanceType : uint16_t {
   LAST_TYPE = LAST_HEAP_OBJECT_TYPE,
   BIGINT_TYPE = BIG_INT_BASE_TYPE,
 
-#ifdef V8_EXTERNAL_CODE_SPACE
-  CODET_TYPE = CODE_DATA_CONTAINER_TYPE,
-#else
+  // TODO(v8:11880): remove CodeT leftover.
   CODET_TYPE = CODE_TYPE,
-#endif
+  INSTRUCTION_STREAMT_TYPE =
+      V8_INSTRUCTION_STREAM_BOOL ? INSTRUCTION_STREAM_TYPE : CODE_TYPE,
 };
 
 // This constant is defined outside of the InstanceType enum because the

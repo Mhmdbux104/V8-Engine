@@ -2058,6 +2058,11 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
       os << ">";
       break;
     }
+    case INSTRUCTION_STREAM_TYPE: {
+      // InstructionStream instruction_stream = InstructionStream::cast(*this);
+      os << "<InstructionStream>";
+      break;
+    }
     case ODDBALL_TYPE: {
       if (IsUndefined()) {
         os << "<undefined>";
@@ -2287,6 +2292,9 @@ int HeapObject::SizeFromMap(Map map) const {
   if (instance_type == CODE_TYPE) {
     return Code::unchecked_cast(*this).CodeSize();
   }
+  if (instance_type == INSTRUCTION_STREAM_TYPE) {
+    return InstructionStream::unchecked_cast(*this).CodeSize();
+  }
   if (instance_type == COVERAGE_INFO_TYPE) {
     return CoverageInfo::SizeFor(
         CoverageInfo::unchecked_cast(*this).slot_count());
@@ -2311,7 +2319,7 @@ bool HeapObject::NeedsRehashing(PtrComprCageBase cage_base) const {
 bool HeapObject::NeedsRehashing(InstanceType instance_type) const {
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     // Use map() only when it's guaranteed that it's not a Code object.
-    DCHECK_IMPLIES(instance_type != CODE_TYPE,
+    DCHECK_IMPLIES(instance_type != INSTRUCTION_STREAMT_TYPE,
                    instance_type == map().instance_type());
   } else {
     DCHECK_EQ(instance_type, map().instance_type());

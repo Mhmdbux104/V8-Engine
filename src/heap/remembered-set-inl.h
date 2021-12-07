@@ -18,22 +18,25 @@ SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(Heap* heap,
                                                           Callback callback) {
   switch (slot_type) {
     case CODE_TARGET_SLOT: {
-      RelocInfo rinfo(addr, RelocInfo::CODE_TARGET, 0, Code());
+      RelocInfo rinfo(addr, RelocInfo::CODE_TARGET, 0, InstructionStreamT());
       return UpdateCodeTarget(&rinfo, callback);
     }
     case CODE_ENTRY_SLOT: {
       return UpdateCodeEntry(addr, callback);
     }
     case COMPRESSED_EMBEDDED_OBJECT_SLOT: {
-      RelocInfo rinfo(addr, RelocInfo::COMPRESSED_EMBEDDED_OBJECT, 0, Code());
+      RelocInfo rinfo(addr, RelocInfo::COMPRESSED_EMBEDDED_OBJECT, 0,
+                      InstructionStreamT());
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
     case FULL_EMBEDDED_OBJECT_SLOT: {
-      RelocInfo rinfo(addr, RelocInfo::FULL_EMBEDDED_OBJECT, 0, Code());
+      RelocInfo rinfo(addr, RelocInfo::FULL_EMBEDDED_OBJECT, 0,
+                      InstructionStreamT());
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
     case DATA_EMBEDDED_OBJECT_SLOT: {
-      RelocInfo rinfo(addr, RelocInfo::DATA_EMBEDDED_OBJECT, 0, Code());
+      RelocInfo rinfo(addr, RelocInfo::DATA_EMBEDDED_OBJECT, 0,
+                      InstructionStreamT());
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
     case COMPRESSED_OBJECT_SLOT: {

@@ -34,6 +34,9 @@
 
 #include "src/codegen/assembler.h"
 
+#include "src/execution/isolate-utils.h"
+#include "src/objects/code-inl.h"
+
 #ifdef V8_CODE_COMMENTS
 #include <iomanip>
 #endif

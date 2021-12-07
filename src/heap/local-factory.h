@@ -44,6 +44,10 @@ class V8_EXPORT_PRIVATE LocalFactory : public FactoryBase<LocalFactory> {
   ACCESSOR_INFO_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
+  // Alias for code_map() or instruction_stream_map() depending on whether the
+  // V8_INSTRUCTION_STREAM is enabled.
+  inline Handle<Map> instruction_streamt_map();
+
   // The parser shouldn't allow the LocalFactory to get into a state where
   // it generates errors.
   Handle<Object> NewInvalidStringLengthError() { UNREACHABLE(); }
