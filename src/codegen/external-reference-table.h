@@ -107,13 +107,6 @@ class ExternalReferenceTable {
 
   // Not bool to guarantee deterministic size.
   uint32_t is_initialized_ = 0;
-
-  // Redirect disabled stats counters to this field. This is done to make sure
-  // we can have a snapshot that includes native counters even when the embedder
-  // isn't collecting them.
-  // This field is uint32_t since the MacroAssembler and CodeStubAssembler
-  // accesses this field as a uint32_t.
-  uint32_t dummy_stats_counter_ = 0;
 };
 
 STATIC_ASSERT(ExternalReferenceTable::kSizeInBytes ==

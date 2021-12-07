@@ -29,13 +29,11 @@ static void AddCounter(v8::Isolate* isolate,
                        v8::Local<v8::Object> object,
                        StatsCounter* counter,
                        const char* name) {
-  if (counter->Enabled()) {
-    object
-        ->Set(isolate->GetCurrentContext(),
-              v8::String::NewFromUtf8(isolate, name).ToLocalChecked(),
-              v8::Number::New(isolate, *counter->GetInternalPointer()))
-        .FromJust();
-  }
+  object
+      ->Set(isolate->GetCurrentContext(),
+            v8::String::NewFromUtf8(isolate, name).ToLocalChecked(),
+            v8::Number::New(isolate, *counter->GetInternalPointer()))
+      .FromJust();
 }
 
 static void AddNumber(v8::Isolate* isolate, v8::Local<v8::Object> object,
