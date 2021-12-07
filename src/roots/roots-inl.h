@@ -90,6 +90,20 @@ ReadOnlyRoots::ReadOnlyRoots(LocalIsolate* isolate)
 READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
+Map ReadOnlyRoots::instruction_streamt_map() const {
+  DCHECK(CheckType_instruction_streamt_map());
+  return unchecked_instruction_streamt_map();
+}
+Map ReadOnlyRoots::unchecked_instruction_streamt_map() const {
+  return Map::unchecked_cast(
+      Object(*GetLocation(RootIndex::kInstructionStreamTMap)));
+}
+Handle<Map> ReadOnlyRoots::instruction_streamt_map_handle() const {
+  DCHECK(CheckType_instruction_streamt_map());
+  Address* location = GetLocation(RootIndex::kInstructionStreamTMap);
+  return Handle<Map>(location);
+}
+
 Address* ReadOnlyRoots::GetLocation(RootIndex root_index) const {
   size_t index = static_cast<size_t>(root_index);
   DCHECK_LT(index, kEntriesCount);

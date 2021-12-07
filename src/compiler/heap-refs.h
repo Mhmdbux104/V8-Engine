@@ -214,13 +214,9 @@ class TinyRef {
 HEAP_BROKER_OBJECT_LIST(V)
 #undef V
 
-#ifdef V8_EXTERNAL_CODE_SPACE
-using CodeTRef = CodeDataContainerRef;
-using CodeTTinyRef = CodeDataContainerTinyRef;
-#else
+// TODO(v8:11880): remove CodeT leftover.
 using CodeTRef = CodeRef;
 using CodeTTinyRef = CodeTinyRef;
-#endif
 
 class V8_EXPORT_PRIVATE ObjectRef {
  public:
@@ -1030,6 +1026,7 @@ class CodeRef : public HeapObjectRef {
 
 // CodeDataContainerRef doesn't appear to be used, but it is used via CodeT when
 // V8_EXTERNAL_CODE_SPACE is defined.
+// TODO(v8:11880): remove CodeT leftover.
 class CodeDataContainerRef : public HeapObjectRef {
  public:
   DEFINE_REF_CONSTRUCTOR(CodeDataContainer, HeapObjectRef)

@@ -1285,7 +1285,7 @@ static T* frame_entry_address(Address re_frame, int frame_offset) {
 int RegExpMacroAssemblerX64::CheckStackGuardState(Address* return_address,
                                                   Address raw_code,
                                                   Address re_frame) {
-  Code re_code = Code::cast(Object(raw_code));
+  InstructionStreamT re_code = InstructionStreamT::cast(Object(raw_code));
   return NativeRegExpMacroAssembler::CheckStackGuardState(
       frame_entry<Isolate*>(re_frame, kIsolate),
       frame_entry<int>(re_frame, kStartIndex),
@@ -1376,11 +1376,9 @@ void RegExpMacroAssemblerX64::FixupCodeRelativePositions() {
     // instead.
     int patch_position = position - kIntSize;
     int offset = masm_.long_at(patch_position);
-    masm_.long_at_put(patch_position,
-                       offset
-                       + position
-                       + Code::kHeaderSize
-                       - kHeapObjectTag);
+    masm_.long_at_put(
+        patch_position,
+        offset + position + InstructionStreamT::kHeaderSize - kHeapObjectTag);
   }
   code_relative_fixup_positions_.Rewind(0);
 }

@@ -466,10 +466,12 @@ void ScavengeVisitor::VisitCodePointer(HeapObject host, CodeObjectSlot slot) {
   UNREACHABLE();
 }
 
-void ScavengeVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
-  Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+void ScavengeVisitor::VisitCodeTarget(InstructionStreamT host,
+                                      RelocInfo* rinfo) {
+  InstructionStreamT target =
+      InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
 #ifdef DEBUG
-  Code old_target = target;
+  InstructionStreamT old_target = target;
 #endif
   FullObjectSlot slot(&target);
   VisitHeapObjectImpl(slot, target);
@@ -477,7 +479,8 @@ void ScavengeVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
   DCHECK_EQ(old_target, target);
 }
 
-void ScavengeVisitor::VisitEmbeddedPointer(Code host, RelocInfo* rinfo) {
+void ScavengeVisitor::VisitEmbeddedPointer(InstructionStreamT host,
+                                           RelocInfo* rinfo) {
   HeapObject heap_object = rinfo->target_object(cage_base());
 #ifdef DEBUG
   HeapObject old_heap_object = heap_object;

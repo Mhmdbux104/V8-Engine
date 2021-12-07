@@ -459,12 +459,7 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
   if (FLAG_debug_code) {
     Label not_baseline;
     __ B(ne, &not_baseline);
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      __ LoadCodeDataContainerCodeNonBuiltin(scratch1, sfi_data);
-      AssertCodeIsBaselineAllowClobber(masm, scratch1, scratch1);
-    } else {
-      AssertCodeIsBaseline(masm, sfi_data, scratch1);
-    }
+    AssertCodeIsBaseline(masm, sfi_data, scratch1);
     __ B(eq, is_baseline);
     __ Bind(&not_baseline);
   } else {
@@ -1031,7 +1026,6 @@ static void ReplaceClosureCodeWithOptimizedCode(MacroAssembler* masm,
   ASM_CODE_COMMENT(masm);
   DCHECK(!AreAliased(optimized_code, closure));
   // Store code entry in the closure.
-  __ AssertCodeT(optimized_code);
   __ StoreTaggedField(optimized_code,
                       FieldMemOperand(closure, JSFunction::kCodeOffset));
   __ RecordWriteField(closure, JSFunction::kCodeOffset, optimized_code,
@@ -1112,24 +1106,13 @@ static void TailCallOptimizedCodeSlot(MacroAssembler* masm,
 
   // Check if the optimized code is marked for deopt. If it is, call the
   // runtime to clear it.
-  __ AssertCodeT(optimized_code_entry);
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    __ Ldr(scratch.W(),
-           FieldMemOperand(optimized_code_entry,
-                           CodeDataContainer::kKindSpecificFlagsOffset));
-    __ Tbnz(scratch.W(), Code::kMarkedForDeoptimizationBit,
-            &heal_optimized_code_slot);
-
-  } else {
-    __ LoadTaggedPointerField(
-        scratch,
-        FieldMemOperand(optimized_code_entry, Code::kCodeDataContainerOffset));
-    __ Ldr(
-        scratch.W(),
-        FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
-    __ Tbnz(scratch.W(), Code::kMarkedForDeoptimizationBit,
-            &heal_optimized_code_slot);
-  }
+  __ LoadTaggedPointerField(
+      scratch,
+      FieldMemOperand(optimized_code_entry, Code::kCodeDataContainerOffset));
+  __ Ldr(scratch.W(),
+         FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
+  __ Tbnz(scratch.W(), Code::kMarkedForDeoptimizationBit,
+          &heal_optimized_code_slot);
 
   // Optimized code is good, get it into the closure and link the closure into
   // the optimized functions list, then tail call the optimized code.
@@ -2156,10 +2139,20 @@ void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
       x1, FieldMemOperand(x1, FixedArray::OffsetOfElementAt(
                                   DeoptimizationData::kOsrPcOffsetIndex)));
 
-  // Compute the target address = code_obj + header_size + osr_offset
-  // <entry_addr> = <code_obj> + #header_size + <osr_offset>
-  __ Add(x0, x0, x1);
-  Generate_OSREntry(masm, x0, Code::kHeaderSize - kHeapObjectTag);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    // Compute the target address = code_obj's entry point + osr_offset
+    // <entry_addr> = <code_obj>.code_entry_point + <osr_offset>
+    __ LoadExternalPointerField(
+        x0, FieldMemOperand(x0, Code::kCodeEntryPointOffset),
+        kCodeEntryPointTag);
+    __ Add(x0, x0, x1);
+    Generate_OSREntry(masm, x0);
+  } else {
+    // Compute the target address = code_obj + header_size + osr_offset
+    // <entry_addr> = <code_obj> + #header_size + <osr_offset>
+    __ Add(x0, x0, x1);
+    Generate_OSREntry(masm, x0, Code::kHeaderSize - kHeapObjectTag);
+  }
 }
 
 }  // namespace
@@ -4196,9 +4189,6 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     __ Assert(eq, AbortReason::kExpectedBaselineData);
   }
 
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    __ LoadCodeDataContainerCodeNonBuiltin(code_obj, code_obj);
-  }
   if (FLAG_debug_code) {
     AssertCodeIsBaseline(masm, code_obj, x3);
   }
@@ -4269,6 +4259,11 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ CallCFunction(get_baseline_pc, 3, 0);
   }
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    __ LoadExternalPointerField(
+        code_obj, FieldMemOperand(code_obj, Code::kCodeEntryPointOffset),
+        kCodeEntryPointTag);
+  }
   __ Add(code_obj, code_obj, kReturnRegister0);
   __ Pop(kInterpreterAccumulatorRegister, padreg);
 
@@ -4278,9 +4273,19 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     // Sparkplug here.
     __ Strh(wzr, FieldMemOperand(kInterpreterBytecodeArrayRegister,
                                  BytecodeArray::kOsrLoopNestingLevelOffset));
-    Generate_OSREntry(masm, code_obj, Code::kHeaderSize - kHeapObjectTag);
+
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      // No need to add any offsets to code_obj, it's already computed.
+      Generate_OSREntry(masm, code_obj);
+    } else {
+      Generate_OSREntry(masm, code_obj, Code::kHeaderSize - kHeapObjectTag);
+    }
   } else {
-    __ Add(code_obj, code_obj, Code::kHeaderSize - kHeapObjectTag);
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      // No need to add any offsets to code_obj, it's already computed.
+    } else {
+      __ Add(code_obj, code_obj, Code::kHeaderSize - kHeapObjectTag);
+    }
     __ Jump(code_obj);
   }
   __ Trap();  // Unreachable.

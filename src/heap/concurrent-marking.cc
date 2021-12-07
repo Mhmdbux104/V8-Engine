@@ -211,13 +211,13 @@ class ConcurrentMarkingVisitor final
       UNREACHABLE();
     }
 
-    void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
+    void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) final {
       // This should never happen, because snapshotting is performed only on
       // some String subclasses.
       UNREACHABLE();
     }
 
-    void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    void VisitEmbeddedPointer(InstructionStreamT host, RelocInfo* rinfo) final {
       // This should never happen, because snapshotting is performed only on
       // some String subclasses.
       UNREACHABLE();
@@ -314,7 +314,8 @@ class ConcurrentMarkingVisitor final
     MarkCompactCollector::RecordSlot(object, slot, target);
   }
 
-  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
+  void RecordRelocSlot(InstructionStreamT host, RelocInfo* rinfo,
+                       HeapObject target) {
     MarkCompactCollector::RecordRelocSlotInfo info =
         MarkCompactCollector::PrepareRecordRelocSlot(host, rinfo, target);
     if (info.should_record) {

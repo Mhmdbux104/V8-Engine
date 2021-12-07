@@ -6,9 +6,11 @@
 
 #include "include/v8-isolate.h"
 #include "src/codegen/code-desc.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/objects/code-inl.h"
 #include "test/cctest/cctest.h"
 
 namespace v8 {
@@ -76,9 +78,16 @@ TEST(Factory_CodeBuilder) {
   Handle<Code> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::WASM_FUNCTION).Build();
 
-  CHECK(isolate->heap()->InSpace(*code, CODE_LO_SPACE));
+  InstructionStreamT instruction_stream = ToInstructionStreamT(*code);
+  CHECK(isolate->heap()->InSpace(instruction_stream, CODE_LO_SPACE));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    CHECK(isolate->heap()->InSpace(*code, OLD_SPACE));
+  }
 #if VERIFY_HEAP
   code->ObjectVerify(isolate);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    instruction_stream.ObjectVerify(isolate);
+  }
 #endif
 }
 

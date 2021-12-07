@@ -56,14 +56,8 @@ class Isolate;
   ISOLATE_DATA_FIELDS_HEAP_SANDBOX(V)                                         \
   V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)
 
-#ifdef V8_EXTERNAL_CODE_SPACE
-#define ISOLATE_DATA_FIELDS_EXTERNAL_CODE_SPACE(V) \
-  V(kBuiltinCodeDataContainerTableOffset,          \
-    Builtins::kBuiltinCount* kSystemPointerSize,   \
-    builtin_code_data_container_table)
-#else
+// TODO(v8:11880): remove CodeT leftover.
 #define ISOLATE_DATA_FIELDS_EXTERNAL_CODE_SPACE(V)
-#endif  // V8_EXTERNAL_CODE_SPACE
 
 #ifdef V8_HEAP_SANDBOX
 #define ISOLATE_DATA_FIELDS_HEAP_SANDBOX(V) \
@@ -118,17 +112,6 @@ class IsolateData final {
            Builtins::ToInt(id) * kSystemPointerSize;
   }
 
-  static int BuiltinCodeDataContainerSlotOffset(Builtin id) {
-#ifdef V8_EXTERNAL_CODE_SPACE
-    // TODO(v8:11880): implement table tiering once the builtin table containing
-    // Code objects is no longer used.
-    return builtin_code_data_container_table_offset() +
-           Builtins::ToInt(id) * kSystemPointerSize;
-#else
-    UNREACHABLE();
-#endif  // V8_EXTERNAL_CODE_SPACE
-  }
-
 #define V(Offset, Size, Name) \
   Address Name##_address() { return reinterpret_cast<Address>(&Name##_); }
   ISOLATE_DATA_FIELDS(V)
@@ -151,13 +134,6 @@ class IsolateData final {
   ThreadLocalTop const& thread_local_top() const { return thread_local_top_; }
   Address* builtin_entry_table() { return builtin_entry_table_; }
   Address* builtin_table() { return builtin_table_; }
-  Address* builtin_code_data_container_table() {
-#ifdef V8_EXTERNAL_CODE_SPACE
-    return builtin_code_data_container_table_;
-#else
-    UNREACHABLE();
-#endif
-  }
   uint8_t stack_is_iterable() const { return stack_is_iterable_; }
 
   // Returns true if this address points to data stored in this instance. If
@@ -235,10 +211,6 @@ class IsolateData final {
 
   LinearAllocationArea new_allocation_info_;
   LinearAllocationArea old_allocation_info_;
-
-#ifdef V8_EXTERNAL_CODE_SPACE
-  Address builtin_code_data_container_table_[Builtins::kBuiltinCount] = {};
-#endif
 
   // Table containing pointers to external objects.
 #ifdef V8_HEAP_SANDBOX

@@ -108,14 +108,16 @@ MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCodePointerImpl(
 
 template <typename ConcreteVisitor, typename MarkingState>
 void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitEmbeddedPointer(
-    Code host, RelocInfo* rinfo) {
+    InstructionStreamT host, RelocInfo* rinfo) {
   DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
   HeapObject object =
       rinfo->target_object(ObjectVisitorWithCageBases::cage_base());
   if (!concrete_visitor()->marking_state()->IsBlackOrGrey(object)) {
-    if (host.IsWeakObject(object)) {
+    // TODO(v8:11880): review FromInstructionStreamT here.
+    Code host_code = FromInstructionStreamT(host);
+    if (host_code.IsWeakObject(object)) {
       local_weak_objects_->weak_objects_in_code_local.Push(
-          std::make_pair(object, host));
+          std::make_pair(object, host_code));
     } else {
       MarkObject(host, object);
     }
@@ -125,9 +127,10 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitEmbeddedPointer(
 
 template <typename ConcreteVisitor, typename MarkingState>
 void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCodeTarget(
-    Code host, RelocInfo* rinfo) {
+    InstructionStreamT host, RelocInfo* rinfo) {
   DCHECK(RelocInfo::IsCodeTargetMode(rinfo->rmode()));
-  Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  InstructionStreamT target =
+      InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
   MarkObject(host, target);
   concrete_visitor()->RecordRelocSlot(host, rinfo, target);
 }

@@ -301,6 +301,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   IS_TYPE_FUNCTION_DECL(HashTableBase)
   IS_TYPE_FUNCTION_DECL(SmallOrderedHashTable)
   IS_TYPE_FUNCTION_DECL(CodeT)
+  IS_TYPE_FUNCTION_DECL(InstructionStreamT)
 #undef IS_TYPE_FUNCTION_DECL
   V8_INLINE bool IsNumber(ReadOnlyRoots roots) const;
 

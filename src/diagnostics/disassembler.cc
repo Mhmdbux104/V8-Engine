@@ -24,6 +24,7 @@
 #include "src/diagnostics/disasm.h"
 #include "src/execution/isolate-data.h"
 #include "src/ic/ic.h"
+#include "src/objects/code-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/strings/string-stream.h"
@@ -257,8 +258,11 @@ static void PrintRelocInfo(std::ostringstream& out, Isolate* isolate,
     out << "    ;; external reference (" << reference_name << ")";
   } else if (RelocInfo::IsCodeTargetMode(rmode)) {
     out << "    ;; code:";
-    Code code = isolate->heap()->GcSafeFindCodeForInnerPointer(
-        relocinfo->target_address());
+    InstructionStreamT instruction_stream =
+        isolate->heap()->GcSafeFindCodeForInnerPointer(
+            relocinfo->target_address());
+    // TODO(v8:11880): consider duplicating kind field in InstructionStream.
+    Code code = FromInstructionStreamT(instruction_stream);
     CodeKind kind = code.kind();
     if (code.is_builtin()) {
       out << " Builtin::" << Builtins::name(code.builtin_id());
@@ -400,9 +404,10 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
       const CodeReference& host = code;
       Address constant_pool =
           host.is_null() ? kNullAddress : host.constant_pool();
-      Code code_pointer;
+      InstructionStreamT code_pointer;
       if (!host.is_null() && host.is_js()) {
-        code_pointer = *host.as_js_code();
+        // TODO(v8:11880): review FromInstructionStreamT() here.
+        code_pointer = ToInstructionStreamT(*host.as_js_code());
       }
 
       RelocInfo relocinfo(pcs[i], rmodes[i], datas[i], code_pointer,
@@ -422,7 +427,7 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
     // by IsInConstantPool() below.
     if (pcs.empty() && !code.is_null() && !decoding_constant_pool) {
       RelocInfo dummy_rinfo(reinterpret_cast<Address>(prev_pc),
-                            RelocInfo::NO_INFO, 0, Code());
+                            RelocInfo::NO_INFO, 0, InstructionStreamT());
       if (dummy_rinfo.IsInConstantPool()) {
         Address constant_pool_entry_address =
             dummy_rinfo.constant_pool_entry_address();

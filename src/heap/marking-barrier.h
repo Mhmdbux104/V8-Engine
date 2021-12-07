@@ -33,7 +33,7 @@ class MarkingBarrier {
   static void PublishAll(Heap* heap);
 
   void Write(HeapObject host, HeapObjectSlot, HeapObject value);
-  void Write(Code host, RelocInfo*, HeapObject value);
+  void Write(InstructionStreamT host, RelocInfo*, HeapObject value);
   void Write(JSArrayBuffer host, ArrayBufferExtension*);
   void Write(DescriptorArray, int number_of_own_descriptors);
   // Only usable when there's no valid JS host object for this write, e.g., when
@@ -48,7 +48,8 @@ class MarkingBarrier {
 
   inline bool WhiteToGreyAndPush(HeapObject value);
 
-  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
+  void RecordRelocSlot(InstructionStreamT host, RelocInfo* rinfo,
+                       HeapObject target);
 
   void ActivateSpace(PagedSpace*);
   void ActivateSpace(NewSpace*);
