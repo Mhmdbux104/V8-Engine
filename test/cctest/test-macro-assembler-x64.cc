@@ -487,6 +487,7 @@ TEST(EmbeddedObj) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsCompressedEmbeddedObject(mode)) {
       CHECK_EQ(*my_array, it.rinfo()->target_object(cage_base));
+      // TODO(v8:11880): wat??
       if (!V8_EXTERNAL_CODE_SPACE_BOOL) {
         CHECK_EQ(*my_array, it.rinfo()->target_object(cage_base));
       }

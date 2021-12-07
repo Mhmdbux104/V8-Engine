@@ -6094,12 +6094,20 @@ class LiftoffCompiler {
           target.gp(), func_ref.gp(), no_reg,
           wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCodeOffset),
           pinned);
-#ifdef V8_EXTERNAL_CODE_SPACE
-      __ LoadCodeDataContainerEntry(target.gp(), target.gp());
-#else
-      __ emit_ptrsize_addi(target.gp(), target.gp(),
-                           wasm::ObjectAccess::ToTagged(Code::kHeaderSize));
-#endif
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        // __ LoadCodeObjectEntry(target.gp(), target.gp());
+        // __ LoadExternalPointerField(
+        //     target.gp(),
+        //     FieldOperand(target.gp(),Code::kCodeEntryPointOffset),
+        //     kCodeEntryPointTag, kScratchRegister);
+        __ LoadExternalPointer(target.gp(), target.gp(),
+                               Code::kCodeEntryPointOffset, kCodeEntryPointTag,
+                               temp.gp());
+
+      } else {
+        __ emit_ptrsize_addi(target.gp(), target.gp(),
+                             wasm::ObjectAccess::ToTagged(Code::kHeaderSize));
+      }
       // Fall through to {perform_call}.
 
       __ bind(&perform_call);

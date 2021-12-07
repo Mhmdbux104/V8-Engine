@@ -1164,9 +1164,19 @@ void CodeGenerator::AssembleCodeStartRegisterCheck() {
 //    2. test kMarkedForDeoptimizationBit in those flags; and
 //    3. if it is not zero then it jumps to the builtin.
 void CodeGenerator::BailoutIfDeoptimized() {
-  int offset = Code::kCodeDataContainerOffset - Code::kHeaderSize;
-  __ LoadTaggedPointerField(rbx,
-                            Operand(kJavaScriptCallCodeStartRegister, offset));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    // TODO(v8:11880): load CDC from InstructionStream to avoid additional hop.
+    int offset =
+        InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
+    __ LoadTaggedPointerField(
+        rbx, Operand(kJavaScriptCallCodeStartRegister, offset));
+    __ LoadTaggedPointerField(
+        rbx, FieldOperand(rbx, Code::kCodeDataContainerOffset));
+  } else {
+    int offset = Code::kCodeDataContainerOffset - Code::kHeaderSize;
+    __ LoadTaggedPointerField(
+        rbx, Operand(kJavaScriptCallCodeStartRegister, offset));
+  }
   __ testl(FieldOperand(rbx, CodeDataContainer::kKindSpecificFlagsOffset),
            Immediate(1 << Code::kMarkedForDeoptimizationBit));
   __ Jump(BUILTIN_CODE(isolate(), CompileLazyDeoptimizedCode),

@@ -28,6 +28,7 @@
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-utils-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/execution/microtask-queue.h"
 #include "src/execution/runtime-profiler.h"
 #include "src/execution/v8threads.h"
@@ -146,12 +147,12 @@ void Heap_GenerationalBarrierSlow(HeapObject object, Address slot,
   Heap::GenerationalBarrierSlow(object, slot, value);
 }
 
-void Heap_WriteBarrierForCodeSlow(Code host) {
+void Heap_WriteBarrierForCodeSlow(InstructionStreamT host) {
   Heap::WriteBarrierForCodeSlow(host);
 }
 
-void Heap_GenerationalBarrierForCodeSlow(Code host, RelocInfo* rinfo,
-                                         HeapObject object) {
+void Heap_GenerationalBarrierForCodeSlow(InstructionStreamT host,
+                                         RelocInfo* rinfo, HeapObject object) {
   Heap::GenerationalBarrierForCodeSlow(host, rinfo, object);
 }
 
@@ -3844,9 +3845,12 @@ class SlotCollectingVisitor final : public ObjectVisitor {
 #endif
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) final { UNREACHABLE(); }
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) final {
+    UNREACHABLE();
+  }
 
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     UNREACHABLE();
   }
 
@@ -4512,8 +4516,9 @@ class SlotVerifyingVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
-    Object target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) override {
+    Object target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     if (ShouldHaveBeenRecorded(host, MaybeObject::FromObject(target))) {
       CHECK(
           InTypedSet(CODE_TARGET_SLOT, rinfo->pc()) ||
@@ -4522,7 +4527,8 @@ class SlotVerifyingVisitor : public ObjectVisitorWithCageBases {
     }
   }
 
-  void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* rinfo) override {
     Object target = rinfo->target_object(cage_base());
     if (ShouldHaveBeenRecorded(host, MaybeObject::FromObject(target))) {
       CHECK(
@@ -4960,10 +4966,6 @@ void Heap::IterateBuiltins(RootVisitor* v) {
        ++builtin) {
     const char* name = Builtins::name(builtin);
     v->VisitRootPointer(Root::kBuiltins, name, builtins->builtin_slot(builtin));
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      v->VisitRootPointer(Root::kBuiltins, name,
-                          builtins->builtin_code_data_container_slot(builtin));
-    }
   }
 
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLastTier0;
@@ -6460,11 +6462,12 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
       MarkHeapObject(code);
     }
 
-    void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
-      Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+    void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) final {
+      InstructionStreamT target =
+          InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
       MarkHeapObject(target);
     }
-    void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+    void VisitEmbeddedPointer(InstructionStreamT host, RelocInfo* rinfo) final {
       MarkHeapObject(rinfo->target_object(cage_base()));
     }
 
@@ -6967,7 +6970,8 @@ void VerifyPointersVisitor::VerifyCodeObjectImpl(HeapObject heap_object) {
   CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
   CHECK(IsValidCodeObject(heap_, heap_object));
   CHECK(heap_object.map(cage_base()).IsMap());
-  CHECK(heap_object.map(cage_base()).instance_type() == CODE_TYPE);
+  CHECK_EQ(heap_object.map(cage_base()).instance_type(),
+           INSTRUCTION_STREAMT_TYPE);
 }
 
 template <typename TSlot>
@@ -6995,12 +6999,15 @@ void VerifyPointersVisitor::VerifyPointers(HeapObject host,
   VerifyPointersImpl(start, end);
 }
 
-void VerifyPointersVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
-  Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+void VerifyPointersVisitor::VisitCodeTarget(InstructionStreamT host,
+                                            RelocInfo* rinfo) {
+  InstructionStreamT target =
+      InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
   VerifyHeapObjectImpl(target);
 }
 
-void VerifyPointersVisitor::VisitEmbeddedPointer(Code host, RelocInfo* rinfo) {
+void VerifyPointersVisitor::VisitEmbeddedPointer(InstructionStreamT host,
+                                                 RelocInfo* rinfo) {
   VerifyHeapObjectImpl(rinfo->target_object(cage_base()));
 }
 
@@ -7035,7 +7042,7 @@ bool Heap::AllowedToBeMigrated(Map map, HeapObject obj, AllocationSpace dst) {
     case OLD_SPACE:
       return dst == OLD_SPACE;
     case CODE_SPACE:
-      return dst == CODE_SPACE && type == CODE_TYPE;
+      return dst == CODE_SPACE && type == INSTRUCTION_STREAMT_TYPE;
     case MAP_SPACE:
     case LO_SPACE:
     case CODE_LO_SPACE:
@@ -7067,41 +7074,55 @@ Map Heap::GcSafeMapOfCodeSpaceObject(HeapObject object) {
   MapWord map_word = object.map_word(cage_base, kRelaxedLoad);
   if (map_word.IsForwardingAddress()) {
 #ifdef V8_EXTERNAL_CODE_SPACE
-    PtrComprCageBase code_cage_base(isolate()->code_cage_base());
+    PtrComprCageBase object_cage_base = GetPtrComprCageBase(object);
 #else
-    PtrComprCageBase code_cage_base = cage_base;
+    PtrComprCageBase object_cage_base = cage_base;
 #endif
-    return map_word.ToForwardingAddress(code_cage_base).map(cage_base);
+    return map_word.ToForwardingAddress(object_cage_base).map(cage_base);
   }
   return map_word.ToMap();
 }
 
-Code Heap::GcSafeCastToCode(HeapObject object, Address inner_pointer) {
-  Code code = Code::unchecked_cast(object);
-  DCHECK(!code.is_null());
+InstructionStreamT Heap::GcSafeCastToCode(HeapObject object,
+                                          Address inner_pointer) {
+#ifdef DEBUG
+  Map map = GcSafeMapOfCodeSpaceObject(object);
+  DCHECK(map == ReadOnlyRoots(this).instruction_streamt_map());
+#endif  // DEBUG
+  InstructionStreamT instruction_stream =
+      InstructionStreamT::unchecked_cast(object);
+#ifdef DEBUG
+  DCHECK(!instruction_stream.is_null());
+  Code code = GcSafeFromInstructionStreamT(isolate(), instruction_stream);
   DCHECK(GcSafeCodeContains(code, inner_pointer));
-  return code;
+#endif
+  return instruction_stream;
 }
 
 bool Heap::GcSafeCodeContains(Code code, Address addr) {
+#ifdef DEBUG
   Map map = GcSafeMapOfCodeSpaceObject(code);
   DCHECK(map == ReadOnlyRoots(this).code_map());
-  Builtin maybe_builtin =
-      OffHeapInstructionStream::TryLookupCode(isolate(), addr);
-  if (Builtins::IsBuiltinId(maybe_builtin) &&
-      code.builtin_id() == maybe_builtin) {
-    return true;
-  }
-  Address start = code.address();
-  Address end = code.address() + code.SizeFromMap(map);
-  return start <= addr && addr < end;
+#endif  // DEBUG
+  return code.contains(isolate(), addr);
+  // // When V8_INSTRUCTION_STREAM is enabled there are no InstructionStream
+  // // objects for off-heap instruction stream.
+  // Builtin maybe_builtin =
+  //     OffHeapInstructionStream::TryLookupCode(isolate(), addr);
+  // if (Builtins::IsBuiltinId(maybe_builtin) &&
+  //     code.builtin_id() == maybe_builtin) {
+  //   return true;
+  // }
+  // Address start = code.address();
+  // Address end = code.address() + code.SizeFromMap(map);
+  // return start <= addr && addr < end;
 }
 
-Code Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
+InstructionStreamT Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
   Builtin maybe_builtin =
       OffHeapInstructionStream::TryLookupCode(isolate(), inner_pointer);
   if (Builtins::IsBuiltinId(maybe_builtin)) {
-    return isolate()->builtins()->code(maybe_builtin);
+    return ToInstructionStreamT(isolate()->builtins()->code(maybe_builtin));
   }
 
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
@@ -7138,8 +7159,8 @@ Code Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
   ReadOnlyHeapObjectIterator iterator(isolate()->read_only_heap());
   for (HeapObject object = iterator.Next(); !object.is_null();
        object = iterator.Next()) {
-    if (!object.IsCode()) continue;
-    Code code = Code::cast(object);
+    if (!object.IsInstructionStreamT()) continue;
+    InstructionStreamT code = InstructionStreamT::cast(object);
     if (inner_pointer >= code.address() &&
         inner_pointer < code.address() + code.Size()) {
       return code;
@@ -7155,7 +7176,7 @@ Code Heap::GcSafeFindCodeForInnerPointer(Address inner_pointer) {
   UNREACHABLE();
 }
 
-void Heap::WriteBarrierForCodeSlow(Code code) {
+void Heap::WriteBarrierForCodeSlow(InstructionStreamT code) {
   PtrComprCageBase cage_base = code.main_cage_base();
   for (RelocIterator it(code, RelocInfo::EmbeddedObjectModeMask()); !it.done();
        it.next()) {
@@ -7299,8 +7320,8 @@ void Heap::WriteBarrierForRange(HeapObject object, TSlot start_slot,
   }
 }
 
-void Heap::GenerationalBarrierForCodeSlow(Code host, RelocInfo* rinfo,
-                                          HeapObject object) {
+void Heap::GenerationalBarrierForCodeSlow(InstructionStreamT host,
+                                          RelocInfo* rinfo, HeapObject object) {
   DCHECK(InYoungGeneration(object));
   Page* source_page = Page::FromHeapObject(host);
   RelocInfo::Mode rmode = rinfo->rmode();

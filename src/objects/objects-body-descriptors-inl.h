@@ -18,6 +18,7 @@
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/instruction-stream-inl.h"
 #include "src/objects/js-collection.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/literal-objects.h"
@@ -820,10 +821,17 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   STATIC_ASSERT(kDeoptimizationDataOrInterpreterDataOffset + kTaggedSize ==
                 kPositionTableOffset);
   STATIC_ASSERT(kPositionTableOffset + kTaggedSize == kCodeDataContainerOffset);
+#ifdef V8_EXTERNAL_CODE_SPACE
+  STATIC_ASSERT(kCodeDataContainerOffset + kTaggedSize ==
+                kInstructionStreamOffset);
+  STATIC_ASSERT(kInstructionStreamOffset + kTaggedSize == kDataStart);
+#else
   STATIC_ASSERT(kCodeDataContainerOffset + kTaggedSize == kDataStart);
+#endif  // V8_EXTERNAL_CODE_SPACE
 
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
     // Slots in code can't be invalid because we never trim code objects.
+    // TODO(v8:11880): update once Code objects are moved out of code space.
     return true;
   }
 
@@ -842,10 +850,19 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
     // GC does not visit data/code in the header and in the body directly.
-    IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
+    if (V8_INSTRUCTION_STREAM_BOOL) {
+      IteratePointers(obj, kRelocationInfoOffset, kInstructionStreamOffset, v);
+      v->VisitCodePointer(obj, obj.RawCodeField(kInstructionStreamOffset));
+    } else {
+      IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
+    }
 
+#ifndef V8_INSTRUCTION_STREAM
+    // The reloc infor entries will be processed as a part of visitation of
+    // respective InstructionStream.
     RelocIterator it(Code::cast(obj), kRelocModeMask);
     v->VisitRelocInfo(&it);
+#endif  // V8_INSTRUCTION_STREAM
   }
 
   template <typename ObjectVisitor>
@@ -938,14 +955,43 @@ class CodeDataContainer::BodyDescriptor final : public BodyDescriptorBase {
     IterateCustomWeakPointers(
         obj, CodeDataContainer::kPointerFieldsStrongEndOffset,
         CodeDataContainer::kPointerFieldsWeakEndOffset, v);
-
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      v->VisitCodePointer(obj, obj.RawCodeField(kCodeOffset));
-    }
   }
 
   static inline int SizeOf(Map map, HeapObject object) {
     return CodeDataContainer::kSize;
+  }
+};
+
+class InstructionStream::BodyDescriptor final : public BodyDescriptorBase {
+ public:
+  // TODO(v8:11880): move the mask definition here from Code::BodyDescriptor.
+  static constexpr int kRelocModeMask = Code::BodyDescriptor::kRelocModeMask;
+
+  static bool IsValidSlot(Map map, HeapObject obj, int offset) {
+    // Slots can't be invalid because we never trim objects in code space.
+    return true;
+  }
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
+    // GC does not visit data/code in the header and in the body directly.
+    IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
+
+#ifdef V8_INSTRUCTION_STREAM
+    RelocIterator it(InstructionStream::cast(obj),
+                     Code::BodyDescriptor::kRelocModeMask);
+    v->VisitRelocInfo(&it);
+#endif  // V8_INSTRUCTION_STREAM
+  }
+
+  template <typename ObjectVisitor>
+  static inline void IterateBody(Map map, HeapObject obj, int object_size,
+                                 ObjectVisitor* v) {
+    IterateBody(map, obj, v);
+  }
+
+  static inline int SizeOf(Map map, HeapObject object) {
+    return InstructionStream::unchecked_cast(object).CodeSize();
   }
 };
 
@@ -1191,6 +1237,8 @@ auto BodyDescriptorApply(InstanceType type, Args&&... args) {
       return CALL_APPLY(Map);
     case CODE_TYPE:
       return CALL_APPLY(Code);
+    case INSTRUCTION_STREAM_TYPE:
+      return CALL_APPLY(InstructionStream);
     case CELL_TYPE:
       return CALL_APPLY(Cell);
     case PROPERTY_CELL_TYPE:

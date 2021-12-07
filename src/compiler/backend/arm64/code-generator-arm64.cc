@@ -660,9 +660,19 @@ void CodeGenerator::AssembleCodeStartRegisterCheck() {
 void CodeGenerator::BailoutIfDeoptimized() {
   UseScratchRegisterScope temps(tasm());
   Register scratch = temps.AcquireX();
-  int offset = Code::kCodeDataContainerOffset - Code::kHeaderSize;
-  __ LoadTaggedPointerField(
-      scratch, MemOperand(kJavaScriptCallCodeStartRegister, offset));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    // TODO(v8:11880): load CDC from InstructionStream to avoid additional hop.
+    int offset =
+        InstructionStream::kCodeOffset - InstructionStream::kHeaderSize;
+    __ LoadTaggedPointerField(
+        scratch, MemOperand(kJavaScriptCallCodeStartRegister, offset));
+    __ LoadTaggedPointerField(
+        scratch, FieldMemOperand(scratch, Code::kCodeDataContainerOffset));
+  } else {
+    int offset = Code::kCodeDataContainerOffset - Code::kHeaderSize;
+    __ LoadTaggedPointerField(
+        scratch, MemOperand(kJavaScriptCallCodeStartRegister, offset));
+  }
   __ Ldr(scratch.W(),
          FieldMemOperand(scratch, CodeDataContainer::kKindSpecificFlagsOffset));
   Label not_deoptimized;

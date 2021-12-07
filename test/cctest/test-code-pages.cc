@@ -12,6 +12,7 @@
 #include "src/heap/memory-allocator.h"
 #include "src/heap/spaces.h"
 #include "src/libsampler/sampler.h"
+#include "src/objects/code-inl.h"
 #include "test/cctest/cctest.h"
 
 namespace v8 {
@@ -144,6 +145,7 @@ TEST(OptimizedCodeWithCodeRange) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  Heap* heap = i_isolate->heap();
   if (!i_isolate->RequiresCodeRange()) return;
 
   HandleScope scope(i_isolate);
@@ -161,10 +163,13 @@ TEST(OptimizedCodeWithCodeRange) {
   CHECK(abstract_code.IsCode());
   Code foo_code = abstract_code.GetCode();
 
-  CHECK(i_isolate->heap()->InSpace(foo_code, CODE_SPACE));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    CHECK(heap->InSpace(foo_code, OLD_SPACE));
+  }
+  CHECK(heap->InSpace(ToInstructionStreamT(foo_code), CODE_SPACE));
 
   std::vector<MemoryRange>* pages = i_isolate->GetCodePages();
-  CHECK(PagesContainsAddress(pages, foo_code.address()));
+  CHECK(PagesContainsAddress(pages, ToInstructionStreamT(foo_code).address()));
 }
 
 TEST(OptimizedCodeWithCodePages) {
@@ -176,6 +181,7 @@ TEST(OptimizedCodeWithCodePages) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  Heap* heap = i_isolate->heap();
 
   const void* created_page = nullptr;
   int num_foos_created = 0;
@@ -214,7 +220,10 @@ TEST(OptimizedCodeWithCodePages) {
       CHECK(abstract_code.IsCode());
       Code foo_code = abstract_code.GetCode();
 
-      CHECK(i_isolate->heap()->InSpace(foo_code, CODE_SPACE));
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        CHECK(heap->InSpace(foo_code, OLD_SPACE));
+      }
+      CHECK(heap->InSpace(ToInstructionStreamT(foo_code), CODE_SPACE));
 
       // Check that the generated code ended up in one of the code pages
       // returned by GetCodePages().
@@ -281,6 +290,7 @@ TEST(LargeCodeObject) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  Heap* heap = i_isolate->heap();
   if (!i_isolate->RequiresCodeRange() && !kHaveCodePages) return;
 
   // Create a big function that ends up in CODE_LO_SPACE.
@@ -305,22 +315,27 @@ TEST(LargeCodeObject) {
     Handle<Code> foo_code =
         Factory::CodeBuilder(i_isolate, desc, CodeKind::WASM_FUNCTION).Build();
 
-    CHECK(i_isolate->heap()->InSpace(*foo_code, CODE_LO_SPACE));
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      CHECK(heap->InSpace(*foo_code, OLD_SPACE));
+    }
+    CHECK(heap->InSpace(ToInstructionStreamT(*foo_code), CODE_LO_SPACE));
 
     std::vector<MemoryRange>* pages = i_isolate->GetCodePages();
 
     if (i_isolate->RequiresCodeRange()) {
-      CHECK(PagesContainsAddress(pages, foo_code->address()));
+      CHECK(PagesContainsAddress(pages,
+                                 ToInstructionStreamT(*foo_code).address()));
     } else {
-      CHECK(PagesHasExactPage(pages, foo_code->address()));
+      CHECK(
+          PagesHasExactPage(pages, ToInstructionStreamT(*foo_code).address()));
     }
 
-    stale_code_address = foo_code->address();
+    stale_code_address = ToInstructionStreamT(*foo_code).address();
   }
 
   // Delete the large code object.
   CcTest::CollectGarbage(CODE_LO_SPACE);
-  CHECK(!i_isolate->heap()->InSpaceSlow(stale_code_address, CODE_LO_SPACE));
+  CHECK(!heap->InSpaceSlow(stale_code_address, CODE_LO_SPACE));
 
   // Check that it was removed from CodePages.
   std::vector<MemoryRange>* pages = i_isolate->GetCodePages();
@@ -397,6 +412,7 @@ TEST(LargeCodeObjectWithSignalHandler) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  Heap* heap = i_isolate->heap();
   if (!i_isolate->RequiresCodeRange() && !kHaveCodePages) return;
 
   // Create a big function that ends up in CODE_LO_SPACE.
@@ -430,7 +446,7 @@ TEST(LargeCodeObjectWithSignalHandler) {
     Handle<Code> foo_code =
         Factory::CodeBuilder(i_isolate, desc, CodeKind::WASM_FUNCTION).Build();
 
-    CHECK(i_isolate->heap()->InSpace(*foo_code, CODE_LO_SPACE));
+    CHECK(heap->InSpace(ToInstructionStreamT(*foo_code), CODE_LO_SPACE));
 
     // Do a synchronous sample to ensure that we capture the state with the
     // extra code page.
@@ -441,12 +457,14 @@ TEST(LargeCodeObjectWithSignalHandler) {
     std::vector<MemoryRange> pages =
         SamplingThread::DoSynchronousSample(isolate);
     if (i_isolate->RequiresCodeRange()) {
-      CHECK(PagesContainsAddress(&pages, foo_code->address()));
+      CHECK(PagesContainsAddress(&pages,
+                                 ToInstructionStreamT(*foo_code).address()));
     } else {
-      CHECK(PagesHasExactPage(&pages, foo_code->address()));
+      CHECK(
+          PagesHasExactPage(&pages, ToInstructionStreamT(*foo_code).address()));
     }
 
-    stale_code_address = foo_code->address();
+    stale_code_address = ToInstructionStreamT(*foo_code).address();
   }
 
   // Start async sampling again to detect threading issues.
@@ -454,7 +472,7 @@ TEST(LargeCodeObjectWithSignalHandler) {
 
   // Delete the large code object.
   CcTest::CollectGarbage(CODE_LO_SPACE);
-  CHECK(!i_isolate->heap()->InSpaceSlow(stale_code_address, CODE_LO_SPACE));
+  CHECK(!heap->InSpaceSlow(stale_code_address, CODE_LO_SPACE));
 
   sampling_thread.Stop();
   sampling_thread.Join();
@@ -473,6 +491,7 @@ TEST(Sorted) {
   LocalContext env;
   v8::Isolate* isolate = env->GetIsolate();
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  Heap* heap = i_isolate->heap();
   if (!i_isolate->RequiresCodeRange() && !kHaveCodePages) return;
 
   // Create a big function that ends up in CODE_LO_SPACE.
@@ -505,7 +524,11 @@ TEST(Sorted) {
 
     code1 =
         Factory::CodeBuilder(i_isolate, desc, CodeKind::WASM_FUNCTION).Build();
-    CHECK(i_isolate->heap()->InSpace(*code1, CODE_LO_SPACE));
+
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      CHECK(heap->InSpace(*code1, OLD_SPACE));
+    }
+    CHECK(heap->InSpace(ToInstructionStreamT(*code1), CODE_LO_SPACE));
 
     {
       HandleScope scope(i_isolate);
@@ -515,15 +538,23 @@ TEST(Sorted) {
       Handle<Code> code2 =
           Factory::CodeBuilder(i_isolate, desc, CodeKind::WASM_FUNCTION)
               .Build();
-      CHECK(i_isolate->heap()->InSpace(*code2, CODE_LO_SPACE));
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        CHECK(heap->InSpace(*code2, OLD_SPACE));
+      }
+      CHECK(heap->InSpace(ToInstructionStreamT(*code2), CODE_LO_SPACE));
       code3 = Factory::CodeBuilder(i_isolate, desc, CodeKind::WASM_FUNCTION)
                   .Build();
-      CHECK(i_isolate->heap()->InSpace(*code3, CODE_LO_SPACE));
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        CHECK(heap->InSpace(*code3, OLD_SPACE));
+      }
+      CHECK(heap->InSpace(ToInstructionStreamT(*code3), CODE_LO_SPACE));
 
-      code2_address = code2->address();
-      CHECK(i_isolate->heap()->InSpaceSlow(code1->address(), CODE_LO_SPACE));
-      CHECK(i_isolate->heap()->InSpaceSlow(code2->address(), CODE_LO_SPACE));
-      CHECK(i_isolate->heap()->InSpaceSlow(code3->address(), CODE_LO_SPACE));
+      code2_address = ToInstructionStreamT(*code2).address();
+      CHECK(heap->InSpaceSlow(ToInstructionStreamT(*code1).address(),
+                              CODE_LO_SPACE));
+      CHECK(heap->InSpaceSlow(code2_address, CODE_LO_SPACE));
+      CHECK(heap->InSpaceSlow(ToInstructionStreamT(*code3).address(),
+                              CODE_LO_SPACE));
 
       // Check that the pages were added.
       std::vector<MemoryRange> pages =
@@ -538,14 +569,18 @@ TEST(Sorted) {
 
       code3 = scope.CloseAndEscape(code3);
     }
-    CHECK(i_isolate->heap()->InSpaceSlow(code1->address(), CODE_LO_SPACE));
-    CHECK(i_isolate->heap()->InSpaceSlow(code2_address, CODE_LO_SPACE));
-    CHECK(i_isolate->heap()->InSpaceSlow(code3->address(), CODE_LO_SPACE));
+    CHECK(heap->InSpaceSlow(ToInstructionStreamT(*code1).address(),
+                            CODE_LO_SPACE));
+    CHECK(heap->InSpaceSlow(code2_address, CODE_LO_SPACE));
+    CHECK(heap->InSpaceSlow(ToInstructionStreamT(*code3).address(),
+                            CODE_LO_SPACE));
     // Delete code2.
     CcTest::CollectGarbage(CODE_LO_SPACE);
-    CHECK(i_isolate->heap()->InSpaceSlow(code1->address(), CODE_LO_SPACE));
-    CHECK(!i_isolate->heap()->InSpaceSlow(code2_address, CODE_LO_SPACE));
-    CHECK(i_isolate->heap()->InSpaceSlow(code3->address(), CODE_LO_SPACE));
+    CHECK(heap->InSpaceSlow(ToInstructionStreamT(*code1).address(),
+                            CODE_LO_SPACE));
+    CHECK(!heap->InSpaceSlow(code2_address, CODE_LO_SPACE));
+    CHECK(heap->InSpaceSlow(ToInstructionStreamT(*code3).address(),
+                            CODE_LO_SPACE));
 
     std::vector<MemoryRange> pages =
         SamplingThread::DoSynchronousSample(isolate);

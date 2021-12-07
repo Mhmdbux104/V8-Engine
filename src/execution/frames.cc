@@ -8,6 +8,7 @@
 #include <sstream>
 
 #include "src/base/bits.h"
+#include "src/base/logging.h"
 #include "src/base/platform/wrappers.h"
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/macro-assembler.h"
@@ -19,6 +20,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/ic/ic-stats.h"
 #include "src/logging/counters.h"
+#include "src/objects/code-inl.h"
 #include "src/objects/code.h"
 #include "src/objects/slots.h"
 #include "src/objects/smi.h"
@@ -169,7 +171,8 @@ StackFrame* StackFrameIteratorBase::SingletonFor(StackFrame::Type type) {
 
 void TypedFrameWithJSLinkage::Iterate(RootVisitor* v) const {
   IterateExpressions(v);
-  IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
+  IteratePc(v, pc_address(), constant_pool_address(),
+            LookupInstructionStream());
 }
 
 // -------------------------------------------------------------------------
@@ -272,8 +275,10 @@ bool IsInterpreterFramePc(Isolate* isolate, Address pc,
     } else if (!isolate->heap()->InSpaceSlow(pc, CODE_SPACE)) {
       return false;
     }
-    Code interpreter_entry_trampoline =
-        isolate->heap()->GcSafeFindCodeForInnerPointer(pc);
+    // TODO(v8:11880): consider duplicating builtin_id() and
+    // is_interpreter_trampoline_builtin() in InstructionStream.
+    Code interpreter_entry_trampoline = GcSafeFromInstructionStreamT(
+        isolate, isolate->heap()->GcSafeFindCodeForInnerPointer(pc));
     return interpreter_entry_trampoline.is_interpreter_trampoline_builtin();
   } else {
     return false;
@@ -524,29 +529,49 @@ void SafeStackFrameIterator::Advance() {
 // -------------------------------------------------------------------------
 
 namespace {
-Code GetContainingCode(Isolate* isolate, Address pc) {
+V8_INLINE InstructionStreamT GetContainingInstructionStream(Isolate* isolate,
+                                                            Address pc) {
   return isolate->inner_pointer_to_code_cache()->GetCacheEntry(pc)->code;
+}
+V8_INLINE Code GetContainingCode(Isolate* isolate, Address pc) {
+  return GcSafeFromInstructionStreamT(
+      isolate, GetContainingInstructionStream(isolate, pc));
 }
 }  // namespace
 
-Code StackFrame::LookupCode() const {
-  Code result = GetContainingCode(isolate(), pc());
-  DCHECK_GE(pc(), result.InstructionStart(isolate(), pc()));
-  DCHECK_LT(pc(), result.InstructionEnd(isolate(), pc()));
+InstructionStreamT StackFrame::LookupInstructionStream() const {
+  InstructionStreamT result = GetContainingInstructionStream(isolate(), pc());
+  //  DCHECK_GE(pc(), result.InstructionStart(isolate(), pc()));
+  //  DCHECK_LT(pc(), result.InstructionEnd(isolate(), pc()));
   return result;
 }
 
 void StackFrame::IteratePc(RootVisitor* v, Address* pc_address,
-                           Address* constant_pool_address, Code holder) const {
+                           Address* constant_pool_address,
+                           InstructionStreamT holder_instr) const {
   Address old_pc = ReadPC(pc_address);
+  Code holder = GcSafeFromInstructionStreamT(isolate_, holder_instr);
+  // #ifdef V8_EXTERNAL_CODE_SPACE
+  //   Code holder = holder_instr.unchecked_code();
+  // #else
+  //   Code holder = holder_instr;
+  // #endif
+
   DCHECK(ReadOnlyHeap::Contains(holder) ||
-         holder.GetHeap()->GcSafeCodeContains(holder, old_pc));
+         isolate_->heap()->GcSafeCodeContains(holder, old_pc));
   unsigned pc_offset = holder.GetOffsetFromInstructionStart(isolate_, old_pc);
+
+  // Update both Code and InstructionStream that correspond to the pc if
+  // necessary.
   Object code = holder;
-  v->VisitRunningCode(FullObjectSlot(&code));
-  if (code == holder) return;
+  Object instr = holder_instr;
+  v->VisitRunningCode(FullObjectSlot(&code), FullObjectSlot(&instr));
+  if (code == holder && instr == holder_instr) return;
+
   holder = Code::unchecked_cast(code);
-  Address pc = holder.InstructionStart(isolate_, old_pc) + pc_offset;
+  holder_instr = InstructionStreamT::unchecked_cast(instr);
+
+  Address pc = holder_instr.InstructionStart(isolate_, old_pc) + pc_offset;
   // TODO(v8:10026): avoid replacing a signed pointer.
   PointerAuthentication::ReplacePC(pc_address, pc, kSystemPointerSize);
   if (FLAG_enable_embedded_constant_pool && constant_pool_address) {
@@ -760,7 +785,8 @@ void ExitFrame::ComputeCallerState(State* state) const {
 void ExitFrame::Iterate(RootVisitor* v) const {
   // The arguments are traversed as part of the expression stack of
   // the calling frame.
-  IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
+  IteratePc(v, pc_address(), constant_pool_address(),
+            LookupInstructionStream());
 }
 
 StackFrame::Type ExitFrame::GetStateForFramePointer(Address fp, State* state) {
@@ -964,6 +990,7 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
   SafepointEntry safepoint_entry;
   uint32_t stack_slots = 0;
   Code code;
+  InstructionStreamT instruction_stream;
   bool has_tagged_outgoing_params = false;
   uint16_t first_tagged_parameter_slot = 0;
   uint16_t num_tagged_parameter_slots = 0;
@@ -990,18 +1017,19 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
   if (!is_wasm) {
     InnerPointerToCodeCache::InnerPointerToCodeCacheEntry* entry =
         isolate()->inner_pointer_to_code_cache()->GetCacheEntry(inner_pointer);
+
+    instruction_stream = entry->code;
+    code = GcSafeFromInstructionStreamT(isolate(), instruction_stream);
+    stack_slots = code.stack_slots();
+
     if (!entry->safepoint_entry.is_valid()) {
-      entry->safepoint_entry =
-          entry->code.GetSafepointEntry(isolate(), inner_pointer);
+      entry->safepoint_entry = code.GetSafepointEntry(isolate(), inner_pointer);
       DCHECK(entry->safepoint_entry.is_valid());
     } else {
       DCHECK_EQ(entry->safepoint_entry,
-                entry->code.GetSafepointEntry(isolate(), inner_pointer));
+                code.GetSafepointEntry(isolate(), inner_pointer));
     }
-
-    code = entry->code;
     safepoint_entry = entry->safepoint_entry;
-    stack_slots = code.stack_slots();
 
     has_tagged_outgoing_params = code.has_tagged_outgoing_params();
 
@@ -1166,9 +1194,9 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
   }
 
   // For the off-heap code cases, we can skip this.
-  if (!code.is_null()) {
+  if (!instruction_stream.is_null()) {
     // Visit the return address in the callee and incoming arguments.
-    IteratePc(v, pc_address(), constant_pool_address(), code);
+    IteratePc(v, pc_address(), constant_pool_address(), instruction_stream);
   }
 
   // If this frame has JavaScript ABI, visit the context (in stub and JS
@@ -1744,7 +1772,8 @@ DeoptimizationData OptimizedFrame::GetDeoptimizationData(
   // back to a slow search in this case to find the original optimized
   // code object.
   if (!code.contains(isolate(), pc())) {
-    code = isolate()->heap()->GcSafeFindCodeForInnerPointer(pc());
+    code = GcSafeFromInstructionStreamT(
+        isolate(), isolate()->heap()->GcSafeFindCodeForInnerPointer(pc()));
   }
   DCHECK(!code.is_null());
   DCHECK(CodeKindCanDeoptimize(code.kind()));
@@ -2264,7 +2293,8 @@ void JavaScriptFrame::Print(StringStream* accumulator, PrintMode mode,
 }
 
 void EntryFrame::Iterate(RootVisitor* v) const {
-  IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
+  IteratePc(v, pc_address(), constant_pool_address(),
+            LookupInstructionStream());
 }
 
 void CommonFrame::IterateExpressions(RootVisitor* v) const {
@@ -2287,18 +2317,20 @@ void CommonFrame::IterateExpressions(RootVisitor* v) const {
 
 void JavaScriptFrame::Iterate(RootVisitor* v) const {
   IterateExpressions(v);
-  IteratePc(v, pc_address(), constant_pool_address(), LookupCode());
+  IteratePc(v, pc_address(), constant_pool_address(),
+            LookupInstructionStream());
 }
 
 void InternalFrame::Iterate(RootVisitor* v) const {
-  Code code = LookupCode();
-  IteratePc(v, pc_address(), constant_pool_address(), code);
+  InstructionStreamT instruction_stream = LookupInstructionStream();
+  IteratePc(v, pc_address(), constant_pool_address(), instruction_stream);
   // Internal frames typically do not receive any arguments, hence their stack
   // only contains tagged pointers.
   // We are misusing the has_tagged_outgoing_params flag here to tell us whether
   // the full stack frame contains only tagged pointers or only raw values.
   // This is used for the WasmCompileLazy builtin, where we actually pass
   // untagged arguments and also store untagged values on the stack.
+  Code code = GcSafeFromInstructionStreamT(isolate(), instruction_stream);
   if (code.has_tagged_outgoing_params()) IterateExpressions(v);
 }
 

@@ -29,6 +29,7 @@
 #include "src/objects/function-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/instance-type.h"
+#include "src/objects/instruction-stream-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/objects-inl.h"
@@ -234,6 +235,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
     case CODE_TYPE:
       Code::cast(*this).CodeVerify(isolate);
       break;
+    case INSTRUCTION_STREAM_TYPE:
+      InstructionStream::cast(*this).InstructionStreamVerify(isolate);
+      break;
     case JS_API_OBJECT_TYPE:
     case JS_ARRAY_ITERATOR_PROTOTYPE_TYPE:
     case JS_CONTEXT_EXTENSION_OBJECT_TYPE:
@@ -318,7 +322,9 @@ void HeapObject::HeapObjectVerify(Isolate* isolate) {
 void HeapObject::VerifyHeapPointer(Isolate* isolate, Object p) {
   CHECK(p.IsHeapObject());
   CHECK(IsValidHeapObject(isolate->heap(), HeapObject::cast(p)));
-  CHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !p.IsCode());
+  PtrComprCageBase cage_base(isolate);
+  CHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,
+                !p.IsInstructionStreamT(cage_base));
 }
 
 // static
@@ -326,7 +332,7 @@ void HeapObject::VerifyCodePointer(Isolate* isolate, Object p) {
   CHECK(p.IsHeapObject());
   CHECK(IsValidCodeObject(isolate->heap(), HeapObject::cast(p)));
   PtrComprCageBase cage_base(isolate);
-  CHECK(HeapObject::cast(p).IsCode(cage_base));
+  CHECK(HeapObject::cast(p).IsInstructionStreamT(cage_base));
 }
 
 void Symbol::SymbolVerify(Isolate* isolate) {
@@ -1011,12 +1017,6 @@ void CodeDataContainer::CodeDataContainerVerify(Isolate* isolate) {
   CHECK(IsCodeDataContainer());
   VerifyObjectField(isolate, kNextCodeLinkOffset);
   CHECK(next_code_link().IsCodeT() || next_code_link().IsUndefined(isolate));
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    if (raw_code() != Smi::zero()) {
-      CHECK_EQ(code().InstructionStart(), code_entry_point());
-      CHECK_EQ(code().code_data_container(kAcquireLoad), *this);
-    }
-  }
 }
 
 void Code::CodeVerify(Isolate* isolate) {
@@ -1035,15 +1035,16 @@ void Code::CodeVerify(Isolate* isolate) {
 #endif  // !defined(_MSC_VER) || defined(__clang__)
   CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
                 IsAligned(raw_instruction_start(), kCodeAlignment));
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    CHECK_EQ(*this, code_data_container(kAcquireLoad).code());
-  }
-  // TODO(delphick): Refactor Factory::CodeBuilder::BuildInternal, so that the
-  // following CHECK works builtin trampolines. It currently fails because
+  // TODO(ishell): Refactor Factory::CodeBuilder::BuildInternal, so that the
+  // following CHECK works for builtin trampolines. It currently fails because
   // CodeVerify is called halfway through constructing the trampoline and so not
   // everything is set up.
   // CHECK_EQ(ReadOnlyHeap::Contains(*this), !IsExecutable());
   relocation_info().ObjectVerify(isolate);
+
+  // The following checks make sense only when Code objects contain instruction
+  // stream.
+#ifndef V8_INSTRUCTION_STREAM
   CHECK(V8_ENABLE_THIRD_PARTY_HEAP_BOOL ||
         CodeSize() <= MemoryChunkLayout::MaxRegularCodeObjectSize() ||
         isolate->heap()->InSpace(*this, CODE_LO_SPACE));
@@ -1057,6 +1058,48 @@ void Code::CodeVerify(Isolate* isolate) {
       last_gc_pc = it.rinfo()->pc();
     }
   }
+#endif  // V8_INSTRUCTION_STREAM
+}
+
+void InstructionStream::InstructionStreamVerify(Isolate* isolate) {
+  CHECK(IsAligned(instruction_size(),
+                  static_cast<unsigned>(Code::kMetadataAlignment)));
+  // CHECK_EQ(safepoint_table_offset(), 0);
+  // CHECK_LE(safepoint_table_offset(), handler_table_offset());
+  // CHECK_LE(handler_table_offset(), constant_pool_offset());
+  CHECK_LE(constant_pool_offset(), code_comments_offset());
+  CHECK_LE(code_comments_offset(), metadata_size());
+  // CHECK_LE(code_comments_offset(), unwinding_info_offset());
+  // CHECK_LE(unwinding_info_offset(), metadata_size());
+  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
+                IsAligned(instruction_start(), kCodeAlignment));
+  CHECK_EQ(*this, Code::cast(code(kAcquireLoad)).instruction_stream());
+  // TODO(ishell): Refactor Factory::CodeBuilder::BuildInternal, so that the
+  // following CHECK works for builtin trampolines. It currently fails because
+  // CodeVerify is called halfway through constructing the trampoline and so not
+  // everything is set up.
+  // CHECK_EQ(ReadOnlyHeap::Contains(*this), !IsExecutable());
+
+  relocation_info().ObjectVerify(isolate);
+  code(kAcquireLoad).ObjectVerify(isolate);
+
+  CHECK(V8_ENABLE_THIRD_PARTY_HEAP_BOOL ||
+        CodeSize() <= MemoryChunkLayout::MaxRegularCodeObjectSize() ||
+        isolate->heap()->InSpace(*this, CODE_LO_SPACE));
+
+  // The following checks make sense only when V8_INSTRUCTION_STREAM is
+  // enabled.
+#ifdef V8_INSTRUCTION_STREAM
+  Address last_gc_pc = kNullAddress;
+  for (RelocIterator it(*this); !it.done(); it.next()) {
+    it.rinfo()->Verify(isolate);
+    // Ensure that GC will not iterate twice over the same pointer.
+    if (RelocInfo::IsGCRelocMode(it.rinfo()->rmode())) {
+      CHECK(it.rinfo()->pc() != last_gc_pc);
+      last_gc_pc = it.rinfo()->pc();
+    }
+  }
+#endif  // V8_INSTRUCTION_STREAM
 }
 
 void JSArray::JSArrayVerify(Isolate* isolate) {

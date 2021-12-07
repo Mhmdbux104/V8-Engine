@@ -273,7 +273,7 @@ class Serializer : public SerializerDeserializer {
   // of the serializer.  Initialize it on demand.
   void InitializeCodeAddressMap();
 
-  Code CopyCode(Code code);
+  InstructionStreamT CopyCode(InstructionStreamT code);
 
   void QueueDeferredObject(Handle<HeapObject> obj) {
     DCHECK_NULL(reference_map_.LookupReference(obj));
@@ -443,13 +443,16 @@ class Serializer::ObjectSerializer : public ObjectVisitor {
   void VisitPointers(HeapObject host, MaybeObjectSlot start,
                      MaybeObjectSlot end) override;
   void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override;
-  void VisitEmbeddedPointer(Code host, RelocInfo* target) override;
+  void VisitEmbeddedPointer(InstructionStreamT host,
+                            RelocInfo* target) override;
   void VisitExternalReference(Foreign host, Address* p) override;
-  void VisitExternalReference(Code host, RelocInfo* rinfo) override;
-  void VisitInternalReference(Code host, RelocInfo* rinfo) override;
-  void VisitCodeTarget(Code host, RelocInfo* target) override;
-  void VisitRuntimeEntry(Code host, RelocInfo* reloc) override;
-  void VisitOffHeapTarget(Code host, RelocInfo* target) override;
+  void VisitExternalReference(InstructionStreamT host,
+                              RelocInfo* rinfo) override;
+  void VisitInternalReference(InstructionStreamT host,
+                              RelocInfo* rinfo) override;
+  void VisitCodeTarget(InstructionStreamT host, RelocInfo* target) override;
+  void VisitRuntimeEntry(InstructionStreamT host, RelocInfo* reloc) override;
+  void VisitOffHeapTarget(InstructionStreamT host, RelocInfo* target) override;
 
   Isolate* isolate() { return isolate_; }
 

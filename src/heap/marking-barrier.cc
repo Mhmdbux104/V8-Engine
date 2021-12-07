@@ -63,7 +63,8 @@ void MarkingBarrier::WriteWithoutHost(HeapObject value) {
   }
 }
 
-void MarkingBarrier::Write(Code host, RelocInfo* reloc_info, HeapObject value) {
+void MarkingBarrier::Write(InstructionStreamT host, RelocInfo* reloc_info,
+                           HeapObject value) {
   DCHECK(IsCurrentMarkingBarrier());
   if (MarkValue(host, value)) {
     if (is_compacting_) {
@@ -118,7 +119,7 @@ void MarkingBarrier::Write(DescriptorArray descriptor_array,
   }
 }
 
-void MarkingBarrier::RecordRelocSlot(Code host, RelocInfo* rinfo,
+void MarkingBarrier::RecordRelocSlot(InstructionStreamT host, RelocInfo* rinfo,
                                      HeapObject target) {
   DCHECK(IsCurrentMarkingBarrier());
   MarkCompactCollector::RecordRelocSlotInfo info =

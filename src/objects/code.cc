@@ -11,6 +11,7 @@
 #include "src/codegen/reloc-info.h"
 #include "src/codegen/safepoint-table.h"
 #include "src/codegen/source-position.h"
+#include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-utils.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -81,19 +82,25 @@ void Code::ClearEmbeddedObjects(Heap* heap) {
   set_embedded_objects_cleared(true);
 }
 
-void Code::Relocate(intptr_t delta) {
+// TODO(v8:11880): this is an implementation for either InstructionStream or
+// Code class. Move to instruction-stream.cc file.
+void InstructionStreamT::Relocate(intptr_t delta) {
   for (RelocIterator it(*this, RelocInfo::kApplyMask); !it.done(); it.next()) {
     it.rinfo()->apply(delta);
   }
   FlushICache();
 }
 
-void Code::FlushICache() const {
+// TODO(v8:11880): this is an implementation for either InstructionStream or
+// Code class. Move to instruction-stream.cc file.
+void InstructionStreamT::FlushICache() const {
   FlushInstructionCache(raw_instruction_start(), raw_instruction_size());
 }
 
-void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
-                           const CodeDesc& desc) {
+// TODO(v8:11880): this is an implementation for either InstructionStream or
+// Code class. Move to instruction-stream.cc file.
+void InstructionStreamT::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
+                                         const CodeDesc& desc) {
   // Copy code.
   STATIC_ASSERT(kOnHeapBodyIsContiguous);
   CopyBytes(reinterpret_cast<byte*>(raw_instruction_start()), desc.buffer,
@@ -109,8 +116,10 @@ void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
   RelocateFromDesc(reloc_info, heap, desc);
 }
 
-void Code::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
-                            const CodeDesc& desc) {
+// TODO(v8:11880): this is an implementation for either InstructionStream or
+// Code class. Move to instruction-stream.cc file.
+void InstructionStreamT::RelocateFromDesc(ByteArray reloc_info, Heap* heap,
+                                          const CodeDesc& desc) {
   // Unbox handles and relocate.
   Assembler* origin = desc.origin;
   const int mode_mask = RelocInfo::PostCodegenRelocationMask();
@@ -325,6 +334,7 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
     defined(V8_TARGET_ARCH_ARM) || defined(V8_TARGET_ARCH_MIPS) ||    \
     defined(V8_TARGET_ARCH_S390) || defined(V8_TARGET_ARCH_IA32) ||   \
     defined(V8_TARGET_ARCH_RISCV64) || defined(V8_TARGET_ARCH_LOONG64)
+  PtrComprCageBase cage_base(isolate);
   for (RelocIterator it(*this, kModeMask); !it.done(); it.next()) {
     // On these platforms we emit relative builtin-to-builtin
     // jumps for isolate independent builtins in the snapshot. They are later
@@ -335,9 +345,11 @@ bool Code::IsIsolateIndependent(Isolate* isolate) {
       if (OffHeapInstructionStream::PcIsOffHeap(isolate, target_address))
         continue;
 
-      Code target = Code::GetCodeFromTargetAddress(target_address);
-      CHECK(target.IsCode());
-      if (Builtins::IsIsolateIndependentBuiltin(target)) continue;
+      InstructionStreamT target =
+          InstructionStreamT::GetCodeFromTargetAddress(target_address);
+      CHECK(target.IsInstructionStreamT(cage_base));
+      Code target_code = FromInstructionStreamT(target);
+      if (Builtins::IsIsolateIndependentBuiltin(target_code)) continue;
     }
     return false;
   }

@@ -39,12 +39,14 @@
 #include "src/objects/arguments-inl.h"
 #include "src/objects/bigint.h"
 #include "src/objects/cell-inl.h"
+#include "src/objects/code-inl.h"
 #include "src/objects/debug-objects-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/feedback-cell-inl.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/instance-type-inl.h"
+#include "src/objects/instruction-stream-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-collection-inl.h"
@@ -56,6 +58,7 @@
 #include "src/objects/megadom-handler-inl.h"
 #include "src/objects/microtask-inl.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/property-descriptor-object-inl.h"
 #include "src/objects/scope-info.h"
@@ -151,14 +154,92 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
   Heap* heap = isolate_->heap();
   CodePageCollectionMemoryModificationScope code_allocation(heap);
 
-  Handle<Code> code;
+  Handle<InstructionStreamT> instruction_stream;
   if (CompiledWithConcurrentBaseline()) {
     if (!AllocateConcurrentSparkplugCode(retry_allocation_or_fail)
-             .ToHandle(&code)) {
+             .ToHandle(&instruction_stream)) {
       return MaybeHandle<Code>();
     }
-  } else if (!AllocateCode(retry_allocation_or_fail).ToHandle(&code)) {
+  } else if (!AllocateCode(retry_allocation_or_fail)
+                  .ToHandle(&instruction_stream)) {
     return MaybeHandle<Code>();
+  }
+
+#ifdef V8_INSTRUCTION_STREAM
+  {
+    InstructionStreamT raw_instruction_stream = *instruction_stream;
+    DisallowGarbageCollection no_gc;
+
+    raw_instruction_stream.set_relocation_info(*reloc_info);
+    raw_instruction_stream.set_code(Smi::zero(), kReleaseStore,
+                                    SKIP_WRITE_BARRIER);
+    raw_instruction_stream.set_instruction_size(code_desc_.instruction_size());
+    raw_instruction_stream.set_metadata_size(code_desc_.metadata_size());
+
+    raw_instruction_stream.set_main_cage_base(isolate_->cage_base());
+
+    raw_instruction_stream.set_constant_pool_offset(
+        code_desc_.constant_pool_offset_relative());
+    raw_instruction_stream.set_code_comments_offset(
+        code_desc_.code_comments_offset_relative());
+
+    raw_instruction_stream.clear_padding();
+
+#if 1
+    // Allow self references to created code object by patching the handle to
+    // point to the newly allocated Code object.
+    Handle<Object> self_reference;
+    if (self_reference_.ToHandle(&self_reference)) {
+      DCHECK(self_reference->IsOddball());
+      DCHECK_EQ(Oddball::cast(*self_reference).kind(),
+                Oddball::kSelfReferenceMarker);
+      DCHECK_NE(kind_, CodeKind::BASELINE);
+      if (isolate_->IsGeneratingEmbeddedBuiltins()) {
+        // isolate_->builtins_constants_table_builder()->PatchSelfReference(
+        //     self_reference, instruction_stream);
+      }
+      self_reference.PatchValue(*instruction_stream);
+    }
+
+    // Likewise, any references to the basic block counters marker need to be
+    // updated to point to the newly-allocated counters array.
+    if (!on_heap_profiler_data.is_null()) {
+      isolate_->builtins_constants_table_builder()
+          ->PatchBasicBlockCountersReference(
+              handle(on_heap_profiler_data->counts(), isolate_));
+    }
+
+    // Migrate generated code.
+    // The generated code can contain embedded objects (typically from
+    // handles) in a pointer-to-tagged-value format (i.e. with indirection
+    // like a handle) that are dereferenced during the copy to point directly
+    // to the actual heap objects. These pointers can include references to
+    // the code object itself, through the self_reference parameter.
+    raw_instruction_stream.CopyFromNoFlush(*reloc_info, heap, code_desc_);
+
+    // Flush the instruction cache before changing the permissions.
+    // Note: we do this before setting permissions to ReadExecute because on
+    // some older ARM kernels there is a bug which causes an access error on
+    // cache flush instructions to trigger access error on non-writable memory.
+    // See https://bugs.chromium.org/p/v8/issues/detail?id=8157
+    raw_instruction_stream.FlushICache();
+#endif  // 0
+  }
+#endif  // V8_INSTRUCTION_STREAM
+
+  Handle<Code> code;
+  if (V8_INSTRUCTION_STREAM_BOOL) {
+    // When V8_INSTRUCTION_STREAM mode is enabled, the Code object will be
+    // allocated in old space and InstructionStream in the code space.
+    if (CompiledWithConcurrentBaseline()) {
+      code = local_isolate_->factory()->NewCodeHeader();
+    } else {
+      code = factory->NewCodeHeader();
+    }
+  } else {
+    // When V8_INSTRUCTION_STREAM mode is NOT enabled, the instruction stream
+    // IS the Code object, which is already allocated above.
+    code = Handle<Code>::cast(instruction_stream);
   }
 
   {
@@ -169,6 +250,12 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     raw_code.set_raw_instruction_size(code_desc_.instruction_size());
     raw_code.set_raw_metadata_size(code_desc_.metadata_size());
     raw_code.set_relocation_info(*reloc_info);
+#ifdef V8_INSTRUCTION_STREAM
+    instruction_stream->set_code(raw_code, kReleaseStore);
+    raw_code.set_code_cage_base(isolate_->code_cage_base());
+    raw_code.SetCodeAndEntryPoint(isolate_ /* for heap sandbox */,
+                                  *instruction_stream, UPDATE_WRITE_BARRIER);
+#endif  // V8_INSTRUCTION_STREAM
     raw_code.initialize_flags(kind_, is_turbofanned_, stack_slots_,
                               kIsNotOffHeapTrampoline);
     raw_code.set_builtin_id(builtin_);
@@ -193,6 +280,9 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     raw_code.set_unwinding_info_offset(
         code_desc_.unwinding_info_offset_relative());
 
+    raw_code.clear_padding();
+
+#ifndef V8_INSTRUCTION_STREAM
     // Allow self references to created code object by patching the handle to
     // point to the newly allocated Code object.
     Handle<Object> self_reference;
@@ -224,22 +314,24 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     // the code object itself, through the self_reference parameter.
     raw_code.CopyFromNoFlush(*reloc_info, heap, code_desc_);
 
-    raw_code.clear_padding();
-
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      raw_code.set_main_cage_base(isolate_->cage_base());
-      data_container->SetCodeAndEntryPoint(isolate_, raw_code);
-    }
-#ifdef VERIFY_HEAP
-    if (FLAG_verify_heap) HeapObject::VerifyCodePointer(isolate_, raw_code);
-#endif
-
     // Flush the instruction cache before changing the permissions.
     // Note: we do this before setting permissions to ReadExecute because on
     // some older ARM kernels there is a bug which causes an access error on
     // cache flush instructions to trigger access error on non-writable memory.
     // See https://bugs.chromium.org/p/v8/issues/detail?id=8157
     raw_code.FlushICache();
+
+#endif  // !V8_INSTRUCTION_STREAM
+
+#ifdef VERIFY_HEAP
+    if (FLAG_verify_heap) {
+      if (V8_INSTRUCTION_STREAM_BOOL) {
+        HeapObject::VerifyCodePointer(isolate_, *instruction_stream);
+      } else {
+        HeapObject::VerifyCodePointer(isolate_, raw_code);
+      }
+    }
+#endif
   }
 
   if (profiler_data_ && FLAG_turbo_profiling_verbose) {
@@ -261,14 +353,14 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
 }
 
 // TODO(victorgomes): Unify the two AllocateCodes
-MaybeHandle<Code> Factory::CodeBuilder::AllocateCode(
+MaybeHandle<InstructionStreamT> Factory::CodeBuilder::AllocateCode(
     bool retry_allocation_or_fail) {
   Heap* heap = isolate_->heap();
   HeapObject result;
   AllocationType allocation_type = V8_EXTERNAL_CODE_SPACE_BOOL || is_executable_
                                        ? AllocationType::kCode
                                        : AllocationType::kReadOnly;
-  const int object_size = Code::SizeFor(code_desc_.body_size());
+  const int object_size = InstructionStreamT::SizeFor(code_desc_.body_size());
   if (retry_allocation_or_fail) {
     result = heap->AllocateRawWith<Heap::kRetryOrFail>(
         object_size, allocation_type, AllocationOrigin::kRuntime);
@@ -276,15 +368,16 @@ MaybeHandle<Code> Factory::CodeBuilder::AllocateCode(
     result = heap->AllocateRawWith<Heap::kLightRetry>(
         object_size, allocation_type, AllocationOrigin::kRuntime);
     // Return an empty handle if we cannot allocate the code object.
-    if (result.is_null()) return MaybeHandle<Code>();
+    if (result.is_null()) return MaybeHandle<InstructionStreamT>();
   }
 
   // The code object has not been fully initialized yet.  We rely on the
   // fact that no allocation will happen from this point on.
   DisallowGarbageCollection no_gc;
-  result.set_map_after_allocation(*isolate_->factory()->code_map(),
-                                  SKIP_WRITE_BARRIER);
-  Handle<Code> code = handle(Code::cast(result), isolate_);
+  result.set_map_after_allocation(
+      *isolate_->factory()->instruction_streamt_map(), SKIP_WRITE_BARRIER);
+  Handle<InstructionStreamT> code =
+      handle(InstructionStreamT::cast(result), isolate_);
   if (is_executable_) {
     DCHECK(IsAligned(code->address(), kCodeAlignment));
     DCHECK_IMPLIES(
@@ -294,25 +387,28 @@ MaybeHandle<Code> Factory::CodeBuilder::AllocateCode(
   return code;
 }
 
-MaybeHandle<Code> Factory::CodeBuilder::AllocateConcurrentSparkplugCode(
+MaybeHandle<InstructionStreamT>
+Factory::CodeBuilder::AllocateConcurrentSparkplugCode(
     bool retry_allocation_or_fail) {
   LocalHeap* heap = local_isolate_->heap();
   AllocationType allocation_type = V8_EXTERNAL_CODE_SPACE_BOOL || is_executable_
                                        ? AllocationType::kCode
                                        : AllocationType::kReadOnly;
-  const int object_size = Code::SizeFor(code_desc_.body_size());
+  const int object_size = InstructionStreamT::SizeFor(code_desc_.body_size());
   HeapObject result;
   if (!heap->AllocateRaw(object_size, allocation_type).To(&result)) {
-    return MaybeHandle<Code>();
+    return MaybeHandle<InstructionStreamT>();
   }
   CHECK(!result.is_null());
 
   // The code object has not been fully initialized yet.  We rely on the
   // fact that no allocation will happen from this point on.
   DisallowGarbageCollection no_gc;
-  result.set_map_after_allocation(*local_isolate_->factory()->code_map(),
-                                  SKIP_WRITE_BARRIER);
-  Handle<Code> code = handle(Code::cast(result), local_isolate_);
+  result.set_map_after_allocation(
+      *local_isolate_->factory()->instruction_streamt_map(),
+      SKIP_WRITE_BARRIER);
+  Handle<InstructionStreamT> code =
+      handle(InstructionStreamT::cast(result), local_isolate_);
   DCHECK_IMPLIES(is_executable_, IsAligned(code->address(), kCodeAlignment));
   return code;
 }
@@ -2260,11 +2356,12 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
     }
 #endif
     raw_result.set_relocation_info(canonical_reloc_info);
+    // TODO(v8:11880): do we need this?
     if (V8_EXTERNAL_CODE_SPACE_BOOL) {
       // Updating flags (in particular is_off_heap_trampoline one) might change
       // the value of the instruction start, so update it here.
-      raw_result.code_data_container(kAcquireLoad)
-          .UpdateCodeEntryPoint(isolate(), raw_result);
+      // raw_result.UpdateCodeEntryPoint(isolate(),
+      //                                 raw_result.instruction_stream());
     }
   }
 
@@ -2277,42 +2374,96 @@ Handle<Code> Factory::CopyCode(Handle<Code> code) {
       AllocationType::kOld);
 
   Heap* heap = isolate()->heap();
+
+  // Copy instruction stream.
+  Handle<InstructionStreamT> new_instruction_stream;
+#ifdef V8_INSTRUCTION_STREAM
+  Handle<InstructionStreamT> instruction_stream(ToInstructionStreamT(*code),
+                                                isolate());
+#else
+  Handle<InstructionStreamT> instruction_stream =
+      Handle<InstructionStreamT>::cast(code);
+#endif
   Handle<Code> new_code;
   {
-    int obj_size = code->Size();
     CodePageCollectionMemoryModificationScope code_allocation(heap);
-    HeapObject result = heap->AllocateRawWith<Heap::kRetryOrFail>(
-        obj_size, AllocationType::kCode, AllocationOrigin::kRuntime);
+    {
+      int obj_size = instruction_stream->CodeSize();
+      HeapObject result = heap->AllocateRawWith<Heap::kRetryOrFail>(
+          obj_size, AllocationType::kCode, AllocationOrigin::kRuntime);
 
-    // Copy code object.
-    Address old_addr = code->address();
-    Address new_addr = result.address();
-    Heap::CopyBlock(new_addr, old_addr, obj_size);
-    new_code = handle(Code::cast(result), isolate());
+      // Copy code object.
+      Address old_addr = instruction_stream->address();
+      Address new_addr = result.address();
+      Heap::CopyBlock(new_addr, old_addr, obj_size);
+      new_instruction_stream =
+          handle(InstructionStreamT::cast(result), isolate());
 
-    // Set the {CodeDataContainer}, it cannot be shared.
-    new_code->set_code_data_container(*data_container, kReleaseStore);
+#ifdef V8_INSTRUCTION_STREAM
+      // Clear the code field for now, until the new Code object is created in
+      // order to make GC verifier happy.
+      new_instruction_stream->set_code(Smi::zero(), kReleaseStore,
+                                       SKIP_WRITE_BARRIER);
 
-    new_code->Relocate(new_addr - old_addr);
-    // We have to iterate over the object and process its pointers when black
-    // allocation is on.
-    heap->incremental_marking()->ProcessBlackAllocatedObject(*new_code);
-    // Record all references to embedded objects in the new code object.
+#else
+      // TODO(v8:11880): add CodeDataContainer field to InstructionStream class.
+      // Set the {CodeDataContainer}, it cannot be shared.
+      new_instruction_stream->set_code_data_container(*data_container,
+                                                      kReleaseStore);
+#endif  // V8_INSTRUCTION_STREAM
+
+      new_instruction_stream->Relocate(new_addr - old_addr);
+      // We have to iterate over the object and process its pointers when black
+      // allocation is on.
+      heap->incremental_marking()->ProcessBlackAllocatedObject(
+          *new_instruction_stream);
+      // Record all references to embedded objects in the new code object.
 #ifndef V8_DISABLE_WRITE_BARRIERS
-    WriteBarrierForCode(*new_code);
+      WriteBarrierForCode(*new_instruction_stream);
 #endif
-  }
-  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-    data_container->SetCodeAndEntryPoint(isolate(), *new_code);
+    }
+#ifdef V8_INSTRUCTION_STREAM
+    // Copy Code object while still being inside the code_allocation scope.
+    {
+      int obj_size = code->CodeSize();
+      HeapObject result = heap->AllocateRawWith<Heap::kRetryOrFail>(
+          obj_size, AllocationType::kOld, AllocationOrigin::kRuntime);
+
+      // Copy code object.
+      Address old_addr = code->address();
+      Address new_addr = result.address();
+      Heap::CopyBlock(new_addr, old_addr, obj_size);
+      new_code = handle(Code::cast(result), isolate());
+
+      // Set the CodeDataContainer and InstructionStream, they cannot be shared.
+      new_code->set_code_data_container(*data_container, kReleaseStore);
+      new_code->AllocateExternalPointerEntries(isolate());
+      new_code->SetCodeAndEntryPoint(isolate(), *new_instruction_stream);
+
+      new_instruction_stream->set_code(*new_code, kReleaseStore);
+
+      // We have to iterate over the object and process its pointers when black
+      // allocation is on.
+      heap->incremental_marking()->ProcessBlackAllocatedObject(*new_code);
+    }
+#else
+    new_code = Handle<Code>::cast(new_instruction_stream);
+#endif  // V8_INSTRUCTION_STREAM
   }
 
 #ifdef VERIFY_HEAP
-  if (FLAG_verify_heap) new_code->ObjectVerify(isolate());
+  if (FLAG_verify_heap) {
+    new_code->ObjectVerify(isolate());
+    if (V8_INSTRUCTION_STREAM_BOOL) {
+      new_instruction_stream->ObjectVerify(isolate());
+    }
+  }
 #endif
-  DCHECK(IsAligned(new_code->address(), kCodeAlignment));
+  DCHECK(IsAligned(new_instruction_stream->address(), kCodeAlignment));
   DCHECK_IMPLIES(
       !V8_ENABLE_THIRD_PARTY_HEAP_BOOL && !heap->code_region().is_empty(),
-      heap->code_region().contains(new_code->address()));
+      heap->code_region().contains(new_instruction_stream->address()));
+
   return new_code;
 }
 

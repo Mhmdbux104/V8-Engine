@@ -55,6 +55,7 @@
 #include "src/heap/safepoint.h"
 #include "src/ic/ic.h"
 #include "src/numbers/hash-seed-inl.h"
+#include "src/objects/code-inl.h"
 #include "src/objects/elements.h"
 #include "src/objects/field-type.h"
 #include "src/objects/heap-number-inl.h"
@@ -246,8 +247,9 @@ static void CheckFindCodeObject(Isolate* isolate) {
   Handle<Code> code =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
   CHECK(code->IsCode(cage_base));
+  Handle<InstructionStreamT> code_instr(ToInstructionStreamT(*code), isolate);
 
-  HeapObject obj = HeapObject::cast(*code);
+  HeapObject obj = HeapObject::cast(*code_instr);
   Address obj_addr = obj.address();
 
   for (int i = 0; i < obj.Size(cage_base); i += kTaggedSize) {
@@ -257,10 +259,11 @@ static void CheckFindCodeObject(Isolate* isolate) {
 
   Handle<Code> copy =
       Factory::CodeBuilder(isolate, desc, CodeKind::FOR_TESTING).Build();
-  HeapObject obj_copy = HeapObject::cast(*copy);
+  Handle<InstructionStreamT> copy_instr(ToInstructionStreamT(*copy), isolate);
+  HeapObject obj_copy = HeapObject::cast(*copy_instr);
   Object not_right = isolate->FindCodeObject(obj_copy.address() +
                                              obj_copy.Size(cage_base) / 2);
-  CHECK(not_right != *code);
+  CHECK(not_right != *code_instr);
 }
 
 

@@ -35,6 +35,7 @@ void ReadOnlyRoots::Iterate(RootVisitor* visitor) {
   }
 
 READ_ONLY_ROOT_LIST(ROOT_TYPE_CHECK)
+ROOT_TYPE_CHECK(Map, instruction_streamt_map, /* unused */)
 #undef ROOT_TYPE_CHECK
 #endif
 

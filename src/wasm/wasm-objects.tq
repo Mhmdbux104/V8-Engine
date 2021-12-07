@@ -38,8 +38,7 @@ extern class WasmInternalFunction extends Foreign {
   // The external (JS) representation of this function reference.
   external: JSFunction|Undefined;
   // This field is used when the call target is null.
-  @if(V8_EXTERNAL_CODE_SPACE) code: CodeDataContainer;
-  @ifnot(V8_EXTERNAL_CODE_SPACE) code: Code;
+  code: Code;
 }
 // WasmInternalFunction is safely comparable for pointer equality.
 extern operator '==' macro TaggedEqual(WasmInternalFunction, Object): bool;
@@ -49,8 +48,7 @@ extern class WasmFunctionData extends HeapObject {
   // The wasm-internal representation of this function object.
   internal: WasmInternalFunction;
   // Used for calling this function from JavaScript.
-  @if(V8_EXTERNAL_CODE_SPACE) wrapper_code: CodeDataContainer;
-  @ifnot(V8_EXTERNAL_CODE_SPACE) wrapper_code: Code;
+  wrapper_code: Code;
 }
 
 extern class WasmExportedFunctionData extends WasmFunctionData {
@@ -63,8 +61,7 @@ extern class WasmExportedFunctionData extends WasmFunctionData {
   wrapper_budget: Smi;
   // The remaining fields are for fast calling from C++. The contract is
   // that they are lazily populated, and either all will be present or none.
-  @if(V8_EXTERNAL_CODE_SPACE) c_wrapper_code: CodeDataContainer;
-  @ifnot(V8_EXTERNAL_CODE_SPACE) c_wrapper_code: Code;
+  c_wrapper_code: Code;
   packed_args_size: Smi;
 }
 
