@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f5ed986_94970a70",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T13:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6f90d85_a13c4cec",
+      "range": {
+        "startLine": 98,
+        "startChar": 18,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "acb5c08c572d8109337f7b7d571c942ea049f91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34cf0787_30f6d19f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-07T13:04:40Z",
       "side": 1,
       "message": "random thought: maybe \"Oilpan: \" __PRETTY_FUNCTION__?",
+      "range": {
+        "startLine": 69,
+        "startChar": 17,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "revId": "acb5c08c572d8109337f7b7d571c942ea049f91d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b01baad_c5a558a7",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T13:49:23Z",
+      "side": 1,
+      "message": "Not sure that\u0027s portable to e.g. MSVC and will compile everywhere. Keeping as is for now.",
+      "parentUuid": "34cf0787_30f6d19f",
       "range": {
         "startLine": 69,
         "startChar": 17,
