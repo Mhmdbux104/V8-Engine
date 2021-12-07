@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2593e361_543dba9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-07T11:56:51Z",
+      "side": 1,
+      "message": "Andreas: PTAL.\n\nClemens: FYI.\n\nWe could consider devising some sort of hardening against this issue, such as somehow disallowing GetUnusedRegister calls in certain places, or by beefing up the registers tracking system to be able to handle this; however for both approaches I don\u0027t have any immediate ideas how that could work.",
+      "revId": "f63abc69c56c4db9a4acae7041a0f6e39cf122d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
