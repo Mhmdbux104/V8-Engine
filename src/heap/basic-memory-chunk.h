@@ -104,6 +104,9 @@ class BasicMemoryChunk {
 
     // This page belongs to a shared heap.
     IN_SHARED_HEAP = 1u << 23,
+
+    // This page allocate in a reserved range.
+    IN_RESERVERED_RANGE = 1u << 24
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -239,6 +242,8 @@ class BasicMemoryChunk {
   V8_EXPORT_PRIVATE bool InLargeObjectSpace() const;
 
   bool InSharedHeap() const { return IsFlagSet(IN_SHARED_HEAP); }
+
+  bool InReservedRange() const { return IsFlagSet(IN_RESERVERED_RANGE); }
 
   bool IsWritable() const {
     // If this is a read-only space chunk but heap_ is non-null, it has not yet
