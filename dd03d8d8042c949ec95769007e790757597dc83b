@@ -39,6 +39,30 @@
       },
       "revId": "dd03d8d8042c949ec95769007e790757597dc83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a83665_59d6cbde",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T16:29:16Z",
+      "side": 1,
+      "message": "I think ptr_.load (line 157) needs to have acquire semantics to synchronize with the ptr_.store in line 161. Otherwise it\u0027s not guaranteed that e.g. the effect of calling \"FindLocationInStatsTable\" is visible to the thread, and it could use uninitialized memory.\n\nBut \"Reset\" also needs to reset \"ptr_\" now, otherwise it won\u0027t have the desired effect.\n\n\"lookup_done_\" is only there for the case that \"FindLocationInStatsTable\" returns a nullptr. It avoids calling it on every counter access then. Maybe not worth it though? Happy to remove it if you agree.",
+      "parentUuid": "7e5955f4_e10cc016",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "dd03d8d8042c949ec95769007e790757597dc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
