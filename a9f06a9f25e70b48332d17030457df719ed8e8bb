@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "471125c7_4eda7aea",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-12-07T06:07:13Z",
+      "side": 1,
+      "message": "You are right of course. Introduced the templatized version and moved the constants to an anonymous namespace.",
+      "parentUuid": "66add995_53ca52b2",
+      "revId": "a9f06a9f25e70b48332d17030457df719ed8e8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b778d3fb_ef1463ba",
