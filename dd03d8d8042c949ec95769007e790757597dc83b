@@ -63,6 +63,30 @@
       },
       "revId": "dd03d8d8042c949ec95769007e790757597dc83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6762c555_2bdeb3e2",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T16:48:43Z",
+      "side": 1,
+      "message": "Let\u0027s try to eliminate lookup_done_ in a follow up.\n\nThanks for explaining the publishing store. I thought FindLocationInStatsTable() is not doing any initialization.",
+      "parentUuid": "81a83665_59d6cbde",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "dd03d8d8042c949ec95769007e790757597dc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
