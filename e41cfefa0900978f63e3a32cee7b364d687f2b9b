@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c477fc1b_da3f14dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-07T09:23:59Z",
+      "side": 1,
+      "message": "Looks great, thank you!",
+      "revId": "e41cfefa0900978f63e3a32cee7b364d687f2b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02e2c79d_a337be49",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-12-06T13:02:09Z",
       "side": 1,
       "message": "Removing this test, as this is by now a duplicate of a test in other-pause-reasons.",
+      "revId": "e41cfefa0900978f63e3a32cee7b364d687f2b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37053b9_acb9db19",
+        "filename": "test/inspector/debugger/set-instrumentation-breakpoint.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-12-07T09:23:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "02e2c79d_a337be49",
       "revId": "e41cfefa0900978f63e3a32cee7b364d687f2b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
