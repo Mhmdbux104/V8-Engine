@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "780432f2_c225b56b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T14:27:00Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693d7ca9_fe0203b2",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4462,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T14:27:00Z",
+      "side": 1,
+      "message": "Not sure if this is the best option, I chose this behavior because:\n\n1. There doesn\u0027t seem to be a way to tell if --stack-trace-limit has been set. If we always override the limit with FLAG_stack_trace_limit, then it just defaults to 10 even when the flag isn\u0027t set, and Error.stackTraceLimit configured in the snapshot won\u0027t be preserved.\n2. Currently trying to override properties on the deserialized global object with the global object template is a noop too, so this follows that convention.",
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
