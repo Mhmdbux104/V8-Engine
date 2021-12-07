@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "dd03d8d8042c949ec95769007e790757597dc83b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5955f4_e10cc016",
+        "filename": "src/logging/counters.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T16:24:25Z",
+      "side": 1,
+      "message": "This section doesn\u0027t guarantee exclusivity,i.e., multiple threads may still reset the pointer. In that spirit\n\na. ptr_.load/store could be relaxed, no?\nb. Why do we need lookup_done_ at all? Wouldn\u0027t it be sufficient to just have\n\n  void Reset() { ptr_.store(nullptr, relaxed); }\n  \n  \nThe only reason I would see that we would need to have proper acq/rel semantics is if some calling code would use counters to synchronize their operations, which I hope is not the case.\n\nThoughts?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 5
+      },
+      "revId": "dd03d8d8042c949ec95769007e790757597dc83b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
