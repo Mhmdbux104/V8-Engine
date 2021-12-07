@@ -15,8 +15,15 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+int* DefaultCounterLookup(const char* /* name */) {
+  static int unused_counter = 0;
+  return &unused_counter;
+}
+}  // namespace
+
 StatsTable::StatsTable(Counters* counters)
-    : lookup_function_(nullptr),
+    : lookup_function_(DefaultCounterLookup),
       create_histogram_function_(nullptr),
       add_histogram_sample_function_(nullptr) {}
 

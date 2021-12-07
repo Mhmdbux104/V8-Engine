@@ -51,18 +51,13 @@ class StatsTable {
     add_histogram_sample_function_ = f;
   }
 
-  bool HasCounterFunction() const { return lookup_function_ != nullptr; }
-
   // Lookup the location of a counter by name.  If the lookup
   // is successful, returns a non-nullptr pointer for writing the
   // value of the counter.  Each thread calling this function
   // may receive a different location to store it's counter.
   // The return value must not be cached and re-used across
   // threads, although a single thread is free to cache it.
-  int* FindLocation(const char* name) {
-    if (!lookup_function_) return nullptr;
-    return lookup_function_(name);
-  }
+  int* FindLocation(const char* name) { return lookup_function_(name); }
 
   // Create a histogram by name. If the create is successful,
   // returns a non-nullptr pointer for use with AddHistogramSample
@@ -101,36 +96,20 @@ class StatsTable {
 // This class is thread-safe.
 class StatsCounter {
  public:
-  void Set(int value) {
-    if (std::atomic<int>* loc = GetPtr()) {
-      loc->store(value, std::memory_order_relaxed);
-    }
-  }
+  void Set(int value) { GetPtr()->store(value, std::memory_order_relaxed); }
 
   void Increment(int value = 1) {
-    if (std::atomic<int>* loc = GetPtr()) {
-      loc->fetch_add(value, std::memory_order_relaxed);
-    }
+    GetPtr()->fetch_add(value, std::memory_order_relaxed);
   }
 
   void Decrement(int value = 1) {
-    if (std::atomic<int>* loc = GetPtr()) {
-      loc->fetch_sub(value, std::memory_order_relaxed);
-    }
+    GetPtr()->fetch_sub(value, std::memory_order_relaxed);
   }
-
-  // Is this counter enabled?
-  // Returns false if table is full.
-  bool Enabled() { return GetPtr() != nullptr; }
 
   // Get the internal pointer to the counter. This is used
   // by the code generator to emit code that manipulates a
   // given counter without calling the runtime system.
-  std::atomic<int>* GetInternalPointer() {
-    std::atomic<int>* loc = GetPtr();
-    DCHECK_NOT_NULL(loc);
-    return loc;
-  }
+  std::atomic<int>* GetInternalPointer() { return GetPtr(); }
 
  private:
   friend class Counters;
@@ -147,10 +126,7 @@ class StatsCounter {
   V8_EXPORT_PRIVATE int* FindLocationInStatsTable() const;
 
   // Reset the cached internal pointer.
-  void Reset() {
-    lookup_done_.store(false, std::memory_order_release);
-    ptr_.store(nullptr, std::memory_order_release);
-  }
+  void Reset() { ptr_.store(nullptr, std::memory_order_relaxed); }
 
   // Returns the cached address of this counter location.
   std::atomic<int>* GetPtr() {
@@ -159,13 +135,10 @@ class StatsCounter {
     DCHECK_NOT_NULL(name_);
     auto* ptr = ptr_.load(std::memory_order_acquire);
     if (V8_LIKELY(ptr)) return ptr;
-    if (!lookup_done_.load(std::memory_order_acquire)) {
-      ptr = base::AsAtomicPtr(FindLocationInStatsTable());
-      ptr_.store(ptr, std::memory_order_release);
-      lookup_done_.store(true, std::memory_order_release);
-    }
-    // Re-load after checking {lookup_done_}.
-    return ptr_.load(std::memory_order_acquire);
+    ptr = base::AsAtomicPtr(FindLocationInStatsTable());
+    CHECK_NOT_NULL(ptr);
+    ptr_.store(ptr, std::memory_order_release);
+    return ptr;
   }
 
   Counters* counters_ = nullptr;

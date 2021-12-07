@@ -290,9 +290,6 @@ void ExternalReferenceTable::AddStubCache(Isolate* isolate, int* index) {
 }
 
 Address ExternalReferenceTable::GetStatsCounterAddress(StatsCounter* counter) {
-  if (!counter->Enabled()) {
-    return reinterpret_cast<Address>(&dummy_stats_counter_);
-  }
   std::atomic<int>* address = counter->GetInternalPointer();
   STATIC_ASSERT(sizeof(address) == sizeof(Address));
   return reinterpret_cast<Address>(address);

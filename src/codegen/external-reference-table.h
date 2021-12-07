@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "src/base/macros.h"
 #include "src/builtins/accessors.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/external-reference.h"
@@ -54,7 +55,8 @@ class ExternalReferenceTable {
       kStatsCountersReferenceCount;
   static constexpr uint32_t kEntrySize =
       static_cast<uint32_t>(kSystemPointerSize);
-  static constexpr uint32_t kSizeInBytes = kSize * kEntrySize + 2 * kUInt32Size;
+  static constexpr uint32_t kSizeInBytes =
+      RoundUp<kSystemPointerSize>(kSize * kEntrySize + kUInt32Size);
 
   Address address(uint32_t i) const { return ref_addr_[i]; }
   const char* name(uint32_t i) const { return ref_name_[i]; }
@@ -107,13 +109,6 @@ class ExternalReferenceTable {
 
   // Not bool to guarantee deterministic size.
   uint32_t is_initialized_ = 0;
-
-  // Redirect disabled stats counters to this field. This is done to make sure
-  // we can have a snapshot that includes native counters even when the embedder
-  // isn't collecting them.
-  // This field is uint32_t since the MacroAssembler and CodeStubAssembler
-  // accesses this field as a uint32_t.
-  uint32_t dummy_stats_counter_ = 0;
 };
 
 STATIC_ASSERT(ExternalReferenceTable::kSizeInBytes ==
