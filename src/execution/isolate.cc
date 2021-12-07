@@ -430,9 +430,11 @@ size_t Isolate::HashIsolateForEmbeddedBlob() {
     // they change when creating the off-heap trampolines. Other data fields
     // must remain the same.
 #ifdef V8_EXTERNAL_CODE_SPACE
-    STATIC_ASSERT(Code::kMainCageBaseUpper32BitsOffset == Code::kDataStart);
+    STATIC_ASSERT(Code::kCodeCageBaseUpper32BitsOffset == Code::kDataStart);
+    STATIC_ASSERT(Code::kCodeEntryPointOffset ==
+                  Code::kCodeCageBaseUpper32BitsOffsetEnd + 1);
     STATIC_ASSERT(Code::kInstructionSizeOffset ==
-                  Code::kMainCageBaseUpper32BitsOffsetEnd + 1);
+                  Code::kCodeEntryPointOffsetEnd + 1);
 #else
     STATIC_ASSERT(Code::kInstructionSizeOffset == Code::kDataStart);
 #endif  // V8_EXTERNAL_CODE_SPACE
@@ -3494,9 +3496,6 @@ void CreateOffHeapTrampolines(Isolate* isolate) {
     // From this point onwards, the old builtin code object is unreachable and
     // will be collected by the next GC.
     builtins->set_code(builtin, *trampoline);
-    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      builtins->set_codet(builtin, ToCodeT(*trampoline));
-    }
   }
 }
 
@@ -4315,7 +4314,7 @@ int Isolate::GenerateIdentityHash(uint32_t mask) {
 }
 
 Code Isolate::FindCodeObject(Address a) {
-  return heap()->GcSafeFindCodeForInnerPointer(a);
+  return FromInstructionStreamT(heap()->GcSafeFindCodeForInnerPointer(a));
 }
 
 #ifdef DEBUG

@@ -19,6 +19,12 @@ namespace internal {
 READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
+Handle<Map> LocalFactory::instruction_streamt_map() {
+  return V8_INSTRUCTION_STREAM_BOOL
+             ? read_only_roots().instruction_stream_map_handle()
+             : read_only_roots().code_map_handle();
+}
+
 #define ACCESSOR_INFO_ACCESSOR(Type, name, CamelName)                          \
   Handle<Type> LocalFactory::name() {                                          \
     /* Do a bit of handle location magic to cast the Handle without having */  \

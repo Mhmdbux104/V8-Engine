@@ -454,8 +454,9 @@ class ReadOnlySpaceObjectIterator : public ObjectIterator {
       cur_addr_ += obj_size;
       DCHECK_LE(cur_addr_, cur_end_);
       if (!obj.IsFreeSpaceOrFiller()) {
-        if (obj.IsCode()) {
-          DCHECK(Code::cast(obj).is_builtin());
+        if (obj.IsInstructionStreamT()) {
+          DCHECK(FromInstructionStreamT(InstructionStreamT::cast(obj))
+                     .is_builtin());
           DCHECK_CODEOBJECT_SIZE(obj_size, space_);
         } else {
           DCHECK_OBJECT_SIZE(obj_size);

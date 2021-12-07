@@ -9,6 +9,7 @@
 #include "src/objects/code.h"
 #include "src/objects/compressed-slots.h"
 #include "src/objects/foreign.h"
+#include "src/objects/instruction-stream.h"
 #include "src/objects/slots.h"
 
 namespace v8 {
@@ -89,11 +90,16 @@ class RootVisitor {
     UNREACHABLE();
   }
 
-  // Visits a single pointer which is Code from the execution stack.
-  virtual void VisitRunningCode(FullObjectSlot p) {
+  // Visits Code and InstructionStream pointers which correspond to a code from
+  // the execution stack.
+  virtual void VisitRunningCode(FullObjectSlot code_object_slot,
+                                FullObjectSlot instruction_stream_slot) {
     // For most visitors, currently running Code is no different than any other
     // on-stack pointer.
-    VisitRootPointer(Root::kStackRoots, nullptr, p);
+    VisitRootPointer(Root::kStackRoots, nullptr, code_object_slot);
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      VisitRootPointer(Root::kStackRoots, nullptr, instruction_stream_slot);
+    }
   }
 
   // Intended for serialization/deserialization checking: insert, or
@@ -155,25 +161,28 @@ class ObjectVisitor {
   // a rich interface for iterating over Code objects ...
 
   // Visits a code target in the instruction stream.
-  virtual void VisitCodeTarget(Code host, RelocInfo* rinfo) = 0;
+  virtual void VisitCodeTarget(InstructionStreamT host, RelocInfo* rinfo) = 0;
 
   // Visit pointer embedded into a code object.
-  virtual void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) = 0;
+  virtual void VisitEmbeddedPointer(InstructionStreamT host,
+                                    RelocInfo* rinfo) = 0;
 
   // Visits a runtime entry in the instruction stream.
-  virtual void VisitRuntimeEntry(Code host, RelocInfo* rinfo) {}
+  virtual void VisitRuntimeEntry(InstructionStreamT host, RelocInfo* rinfo) {}
 
   // Visits an external reference embedded into a code object.
-  virtual void VisitExternalReference(Code host, RelocInfo* rinfo) {}
+  virtual void VisitExternalReference(InstructionStreamT host,
+                                      RelocInfo* rinfo) {}
 
   // Visits an external reference.
   virtual void VisitExternalReference(Foreign host, Address* p) {}
 
   // Visits an (encoded) internal reference.
-  virtual void VisitInternalReference(Code host, RelocInfo* rinfo) {}
+  virtual void VisitInternalReference(InstructionStreamT host,
+                                      RelocInfo* rinfo) {}
 
   // Visits an off-heap target in the instruction stream.
-  virtual void VisitOffHeapTarget(Code host, RelocInfo* rinfo) {}
+  virtual void VisitOffHeapTarget(InstructionStreamT host, RelocInfo* rinfo) {}
 
   // Visits the relocation info using the given iterator.
   void VisitRelocInfo(RelocIterator* it);

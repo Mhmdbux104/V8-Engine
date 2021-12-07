@@ -92,6 +92,7 @@ HEAP_OBJECT_TYPE_LIST(IS_TYPE_FUNCTION_DEF)
 IS_TYPE_FUNCTION_DEF(HashTableBase)
 IS_TYPE_FUNCTION_DEF(SmallOrderedHashTable)
 IS_TYPE_FUNCTION_DEF(CodeT)
+IS_TYPE_FUNCTION_DEF(InstructionStreamT)
 #undef IS_TYPE_FUNCTION_DEF
 
 #define IS_TYPE_FUNCTION_DEF(Type, Value)                        \
@@ -166,9 +167,12 @@ bool HeapObject::IsNullOrUndefined() const {
   return IsNullOrUndefined(GetReadOnlyRoots());
 }
 
-DEF_GETTER(HeapObject, IsCodeT, bool) {
-  return V8_EXTERNAL_CODE_SPACE_BOOL ? IsCodeDataContainer(cage_base)
-                                     : IsCode(cage_base);
+// TODO(v8:11880): remove CodeT leftover.
+DEF_GETTER(HeapObject, IsCodeT, bool) { return IsCode(cage_base); }
+
+DEF_GETTER(HeapObject, IsInstructionStreamT, bool) {
+  // TODO(v8:11880): Ensure that cage_base passed here is correct and use it.
+  return V8_INSTRUCTION_STREAM_BOOL ? IsInstructionStream() : IsCode();
 }
 
 DEF_GETTER(HeapObject, IsUniqueName, bool) {
@@ -707,7 +711,7 @@ HeapObject MapWord::ToForwardingAddress() {
   HeapObject obj = HeapObject::FromAddress(value_);
   // For objects allocated outside of the main pointer compression cage the
   // variant with explicit cage base must be used.
-  DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !obj.IsCode());
+  DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !obj.IsInstructionStreamT());
   return obj;
 }
 

@@ -194,37 +194,12 @@ Handle<Code> Builtins::code_handle(Builtin builtin) {
   return Handle<Code>(location);
 }
 
-FullObjectSlot Builtins::builtin_code_data_container_slot(Builtin builtin) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  Address* location =
-      &isolate_->builtin_code_data_container_table()[Builtins::ToInt(builtin)];
-  return FullObjectSlot(location);
-}
+// TODO(v8:11880): remove CodeT leftover.
+CodeT Builtins::codet(Builtin builtin) { return code(builtin); }
 
-void Builtins::set_codet(Builtin builtin, CodeT code) {
-  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
-  // TODO(v8:11880): add DCHECK_EQ(builtin, code.builtin_id()); once CodeT
-  // has respective field.
-  DCHECK(Internals::HasHeapObjectTag(code.ptr()));
-  // The given builtin may be uninitialized thus we cannot check its type here.
-  isolate_->builtin_code_data_container_table()[Builtins::ToInt(builtin)] =
-      code.ptr();
-}
-
-CodeT Builtins::codet(Builtin builtin) {
-  Address* table = V8_EXTERNAL_CODE_SPACE_BOOL
-                       ? isolate_->builtin_code_data_container_table()
-                       : isolate_->builtin_table();
-  Address ptr = table[Builtins::ToInt(builtin)];
-  return CodeT::cast(Object(ptr));
-}
-
+// TODO(v8:11880): remove CodeT leftover.
 Handle<CodeT> Builtins::codet_handle(Builtin builtin) {
-  Address* table = V8_EXTERNAL_CODE_SPACE_BOOL
-                       ? isolate_->builtin_code_data_container_table()
-                       : isolate_->builtin_table();
-  Address* location = &table[Builtins::ToInt(builtin)];
-  return Handle<CodeT>(location);
+  return code_handle(builtin);
 }
 
 // static
@@ -322,17 +297,6 @@ bool Builtins::IsBuiltinHandle(Handle<HeapObject> maybe_code,
                                Builtin* builtin) const {
   Address* handle_location = maybe_code.location();
   Address* builtins_table = isolate_->builtin_table();
-  if (handle_location < builtins_table) return false;
-  Address* builtins_table_end = &builtins_table[Builtins::kBuiltinCount];
-  if (handle_location >= builtins_table_end) return false;
-  *builtin = FromInt(static_cast<int>(handle_location - builtins_table));
-  return true;
-}
-
-bool Builtins::IsBuiltinCodeDataContainerHandle(Handle<HeapObject> maybe_code,
-                                                Builtin* builtin) const {
-  Address* handle_location = maybe_code.location();
-  Address* builtins_table = isolate_->builtin_code_data_container_table();
   if (handle_location < builtins_table) return false;
   Address* builtins_table_end = &builtins_table[Builtins::kBuiltinCount];
   if (handle_location >= builtins_table_end) return false;
@@ -459,6 +423,7 @@ Handle<Code> Builtins::GenerateOffHeapTrampolineFor(
 
   return Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
       .set_kind_specific_flags(kind_specfic_flags)
+      // TODO(v8:11880): set flag to true.
       .set_read_only_data_container(!V8_EXTERNAL_CODE_SPACE_BOOL)
       .set_self_reference(generator.CodeObject())
       .set_is_executable(generate_jump_to_instruction_stream)
@@ -475,7 +440,7 @@ Handle<ByteArray> Builtins::GenerateOffHeapTrampolineRelocInfo(
 
   Handle<ByteArray> reloc_info = isolate->factory()->NewByteArray(
       desc.reloc_size, AllocationType::kReadOnly);
-  Code::CopyRelocInfoToByteArray(*reloc_info, desc);
+  InstructionStreamT::CopyRelocInfoToByteArray(*reloc_info, desc);
 
   return reloc_info;
 }

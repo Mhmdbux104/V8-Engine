@@ -84,6 +84,7 @@ class Symbol;
   V(Map, object_boilerplate_description_map, ObjectBoilerplateDescriptionMap)  \
   V(Map, bytecode_array_map, BytecodeArrayMap)                                 \
   V(Map, code_data_container_map, CodeDataContainerMap)                        \
+  V(Map, instruction_stream_map, InstructionStreamMap)                         \
   V(Map, coverage_info_map, CoverageInfoMap)                                   \
   V(Map, fixed_double_array_map, FixedDoubleArrayMap)                          \
   V(Map, global_dictionary_map, GlobalDictionaryMap)                           \
@@ -412,6 +413,9 @@ enum class RootIndex : uint16_t {
   kFirstStrongRoot = kLastReadOnlyRoot + 1,
   kLastStrongRoot = kFirstStrongRoot + kMutableRootsCount - 1,
 
+  kInstructionStreamTMap =
+      V8_INSTRUCTION_STREAM_BOOL ? kInstructionStreamMap : kCodeMap,
+
   // All of the strong roots plus the read-only roots.
   kFirstStrongOrReadOnlyRoot = kFirstRoot,
   kLastStrongOrReadOnlyRoot = kLastStrongRoot,
@@ -563,6 +567,7 @@ class ReadOnlyRoots {
   V8_INLINE Handle<Type> name##_handle() const;
 
   READ_ONLY_ROOT_LIST(ROOT_ACCESSOR)
+  ROOT_ACCESSOR(Map, instruction_streamt_map, /* unused */)
 #undef ROOT_ACCESSOR
 
   // Get the address of a given read-only root index, without type checks.
@@ -579,6 +584,7 @@ class ReadOnlyRoots {
   V8_EXPORT_PRIVATE bool CheckType_##name() const;
 
   READ_ONLY_ROOT_LIST(ROOT_TYPE_CHECK)
+  ROOT_TYPE_CHECK(Map, instruction_streamt_map, /* unused */)
 #undef ROOT_TYPE_CHECK
 #endif
 

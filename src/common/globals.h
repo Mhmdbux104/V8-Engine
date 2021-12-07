@@ -146,13 +146,35 @@ const size_t kShortBuiltinCallsOldSpaceSizeThreshold = size_t{2} * GB;
 
 #ifdef V8_EXTERNAL_CODE_SPACE
 #define V8_EXTERNAL_CODE_SPACE_BOOL true
-class CodeDataContainer;
-using CodeT = CodeDataContainer;
+#define V8_INSTRUCTION_STREAM
 #else
 #define V8_EXTERNAL_CODE_SPACE_BOOL false
+#endif  // V8_EXTERNAL_CODE_SPACE
+// TODO(v8:11880): remove CodeT leftover.
 class Code;
 using CodeT = Code;
-#endif
+
+//
+// Define InstructionStreamT and CodeHeaderT aliases.
+//
+// InstructionStreamT represent and object containing actual executable
+// instructions, the one that's allocated in the code space.
+//
+// CodeHeaderT represents read-only meta data associated with an instruction
+// stream (code kind, flags, safepoint table, deoptimization info, etc.).
+// When external code space is enabled the
+//
+#ifdef V8_INSTRUCTION_STREAM
+#define V8_INSTRUCTION_STREAM_BOOL true
+class InstructionStream;
+class Code;
+using InstructionStreamT = InstructionStream;
+// using CodeHeaderT = Code;
+#else
+#define V8_INSTRUCTION_STREAM_BOOL false
+using InstructionStreamT = Code;
+// using CodeHeaderT = Code;
+#endif  // V8_INSTRUCTION_STREAM
 
 // Determine whether tagged pointers are 8 bytes (used in Torque layouts for
 // choosing where to insert padding).

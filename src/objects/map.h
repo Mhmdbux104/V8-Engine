@@ -43,6 +43,7 @@ enum InstanceType : uint16_t;
   V(EphemeronHashTable)                 \
   V(FeedbackCell)                       \
   V(FreeSpace)                          \
+  V(InstructionStream)                  \
   V(JSApiObject)                        \
   V(JSArrayBuffer)                      \
   V(JSDataView)                         \

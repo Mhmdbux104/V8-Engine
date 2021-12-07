@@ -19,7 +19,7 @@ class InnerPointerToCodeCache {
  public:
   struct InnerPointerToCodeCacheEntry {
     Address inner_pointer;
-    Code code;
+    InstructionStreamT code;
     SafepointEntry safepoint_entry;
   };
 
@@ -80,6 +80,10 @@ inline Address StackFrame::unauthenticated_pc() const {
 
 inline Address StackFrame::ReadPC(Address* pc_address) {
   return PointerAuthentication::AuthenticatePC(pc_address, kSystemPointerSize);
+}
+
+Code StackFrame::LookupCode() const {
+  return FromInstructionStreamT(LookupInstructionStream());
 }
 
 inline Address* StackFrame::ResolveReturnAddressLocation(Address* pc_address) {

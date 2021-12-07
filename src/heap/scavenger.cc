@@ -50,11 +50,14 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     UNREACHABLE();
   }
 
-  V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
-    Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
+  V8_INLINE void VisitCodeTarget(InstructionStreamT host,
+                                 RelocInfo* rinfo) final {
+    InstructionStreamT target =
+        InstructionStreamT::GetCodeFromTargetAddress(rinfo->target_address());
     HandleSlot(host, FullHeapObjectSlot(&target), target);
   }
-  V8_INLINE void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) final {
+  V8_INLINE void VisitEmbeddedPointer(InstructionStreamT host,
+                                      RelocInfo* rinfo) final {
     PtrComprCageBase cage_base = host.main_cage_base();
     HeapObject heap_object = rinfo->target_object(cage_base);
     HandleSlot(host, FullHeapObjectSlot(&heap_object), heap_object);

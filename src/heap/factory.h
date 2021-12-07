@@ -19,6 +19,7 @@
 #include "src/heap/heap.h"
 #include "src/objects/code.h"
 #include "src/objects/dictionary.h"
+#include "src/objects/instruction-stream.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-regexp.h"
 #include "src/objects/shared-function-info.h"
@@ -735,6 +736,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
+  // Alias for code_map() or instruction_stream_map() depending on whether the
+  // V8_INSTRUCTION_STREAM is enabled.
+  inline Handle<Map> instruction_streamt_map();
+
   // Allocates a new SharedFunctionInfo object.
   Handle<SharedFunctionInfo> NewSharedFunctionInfoForApiFunction(
       MaybeHandle<String> maybe_name,
@@ -960,8 +965,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
    private:
     MaybeHandle<Code> BuildInternal(bool retry_allocation_or_fail);
-    MaybeHandle<Code> AllocateCode(bool retry_allocation_or_fail);
-    MaybeHandle<Code> AllocateConcurrentSparkplugCode(
+    MaybeHandle<InstructionStreamT> AllocateCode(bool retry_allocation_or_fail);
+    MaybeHandle<InstructionStreamT> AllocateConcurrentSparkplugCode(
         bool retry_allocation_or_fail);
 
     Isolate* const isolate_;

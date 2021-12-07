@@ -28,6 +28,7 @@ namespace internal {
   V(FeedbackCell)                       \
   V(FeedbackMetadata)                   \
   V(FixedDoubleArray)                   \
+  V(InstructionStream)                  \
   V(JSArrayBuffer)                      \
   V(JSDataView)                         \
   V(JSFinalizationRegistry)             \

@@ -98,6 +98,11 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase
   Handle<CodeDataContainer> NewCodeDataContainer(int flags,
                                                  AllocationType allocation);
 
+  // When V8_INSTRUCTION_STREAM is enabled creates new read-only part of the
+  // Code object in old space. The instructions will be stored in a separate
+  // InstructionStream object.
+  Handle<Code> NewCodeHeader();
+
   // Allocates a fixed array initialized with undefined values.
   Handle<FixedArray> NewFixedArray(
       int length, AllocationType allocation = AllocationType::kYoung);
