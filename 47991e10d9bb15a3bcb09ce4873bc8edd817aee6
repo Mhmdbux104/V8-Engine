@@ -16,6 +16,144 @@
       "message": "Hi Leszek and Tobias,\nHere is the (standalone) CL that purports to clear the way for shadow stack compliance in regard to discovery of higher-tier code objects. It\u0027s not ready, though the BaselineOutOfLinePrologue code is functional. Handling the case in the interpreter is rather the tricky one atm.",
       "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "326c66dc_ec2b1e75",
+        "filename": "src/baseline/x64/baseline-compiler-x64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T13:41:14Z",
+      "side": 1,
+      "message": "nit: use BaselineOutOfLinePrologueDescriptor::GetRegisterParameter(BaselineOutOfLinePrologueDescriptor::kPlaceToReturn) instead of r15",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f88748_50505a0d",
+        "filename": "src/baseline/x64/baseline-compiler-x64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T13:41:14Z",
+      "side": 1,
+      "message": "nit: 0 is implicit.",
+      "range": {
+        "startLine": 24,
+        "startChar": 42,
+        "endLine": 24,
+        "endChar": 45
+      },
+      "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b642e8e_b90696ed",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1715,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T13:41:14Z",
+      "side": 1,
+      "message": "It\u0027d be fine to just load\n\n    Register return_address \u003d descriptor.GetRegisterParameter(\n                BaselineOutOfLinePrologueDescriptor::kPlaceToReturn)\n\nsame as we do for \u0027closure\u0027 below.",
+      "range": {
+        "startLine": 1714,
+        "startChar": 12,
+        "endLine": 1715,
+        "endChar": 68
+      },
+      "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c7fd95_c9ad7cdf",
+        "filename": "src/codegen/interface-descriptors-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T13:41:14Z",
+      "side": 1,
+      "message": "nit: this is only used on x64, right? We need to make that explicit in the #if else it won\u0027t compile on these other platforms",
+      "range": {
+        "startLine": 330,
+        "startChar": 39,
+        "endLine": 330,
+        "endChar": 44
+      },
+      "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e785118f_cfd73d44",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T13:41:14Z",
+      "side": 1,
+      "message": "make this (and below) conditional on #if X64",
+      "range": {
+        "startLine": 1590,
+        "startChar": 57,
+        "endLine": 1590,
+        "endChar": 72
+      },
+      "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c706d67d_90554223",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T13:41:14Z",
+      "side": 1,
+      "message": "also this should be x64 conditional",
+      "range": {
+        "startLine": 1603,
+        "startChar": 0,
+        "endLine": 1606,
+        "endChar": 36
+      },
+      "revId": "47991e10d9bb15a3bcb09ce4873bc8edd817aee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
