@@ -15,36 +15,11 @@
 
 namespace v8 {
 
-namespace {
-// counter_lookup_callback doesn't pass through any state information about
-// the current Isolate, so we have to store the current counter map somewhere.
-// Fortunately tests run serially, so we can just store it in a static global.
-CounterMap* kCurrentCounterMap = nullptr;
-}  // namespace
-
-IsolateWrapper::IsolateWrapper(CountersMode counters_mode)
+IsolateWrapper::IsolateWrapper()
     : array_buffer_allocator_(
           v8::ArrayBuffer::Allocator::NewDefaultAllocator()) {
-  CHECK_NULL(kCurrentCounterMap);
-
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = array_buffer_allocator_.get();
-
-  if (counters_mode == kEnableCounters) {
-    counter_map_ = std::make_unique<CounterMap>();
-    kCurrentCounterMap = counter_map_.get();
-
-    create_params.counter_lookup_callback = [](const char* name) {
-      CHECK_NOT_NULL(kCurrentCounterMap);
-      // If the name doesn't exist in the counter map, operator[] will default
-      // initialize it to zero.
-      return &(*kCurrentCounterMap)[name];
-    };
-  } else {
-    create_params.counter_lookup_callback = [](const char* name) -> int* {
-      return nullptr;
-    };
-  }
 
   isolate_ = v8::Isolate::New(create_params);
   CHECK_NOT_NULL(isolate());
@@ -55,12 +30,6 @@ IsolateWrapper::~IsolateWrapper() {
   CHECK_NOT_NULL(platform);
   while (platform::PumpMessageLoop(platform, isolate())) continue;
   isolate_->Dispose();
-  if (counter_map_) {
-    CHECK_EQ(kCurrentCounterMap, counter_map_.get());
-    kCurrentCounterMap = nullptr;
-  } else {
-    CHECK_NULL(kCurrentCounterMap);
-  }
 }
 
 namespace internal {

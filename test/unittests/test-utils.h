@@ -28,12 +28,10 @@ class ArrayBufferAllocator;
 
 using CounterMap = std::map<std::string, int>;
 
-enum CountersMode { kNoCounters, kEnableCounters };
-
 // RAII-like Isolate instance wrapper.
 class IsolateWrapper final {
  public:
-  explicit IsolateWrapper(CountersMode counters_mode);
+  IsolateWrapper();
   ~IsolateWrapper();
   IsolateWrapper(const IsolateWrapper&) = delete;
   IsolateWrapper& operator=(const IsolateWrapper&) = delete;
@@ -49,11 +47,9 @@ class IsolateWrapper final {
 //
 // A set of mixins from which the test fixtures will be constructed.
 //
-template <typename TMixin, CountersMode kCountersMode = kNoCounters>
+template <typename TMixin>
 class WithIsolateMixin : public TMixin {
  public:
-  WithIsolateMixin() : isolate_wrapper_(kCountersMode) {}
-
   v8::Isolate* v8_isolate() const { return isolate_wrapper_.isolate(); }
 
  private:
@@ -217,13 +213,6 @@ using TestWithNativeContext =       //
             WithIsolateScopeMixin<  //
                 WithIsolateMixin<   //
                     ::testing::Test>>>>;
-
-using TestWithNativeContextAndCounters =  //
-    WithInternalIsolateMixin<             //
-        WithContextMixin<                 //
-            WithIsolateScopeMixin<        //
-                WithIsolateMixin<         //
-                    ::testing::Test, kEnableCounters>>>>;
 
 using TestWithNativeContextAndZone =    //
     WithZoneMixin<                      //
