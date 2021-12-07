@@ -670,6 +670,7 @@ static ObjectStats::VirtualInstanceType GetFeedbackSlotType(
       return ObjectStats::FEEDBACK_VECTOR_SLOT_STORE_TYPE;
 
     case FeedbackSlotKind::kBinaryOp:
+    case FeedbackSlotKind::kBinarySmiOp:
     case FeedbackSlotKind::kCompareOp:
       return ObjectStats::FEEDBACK_VECTOR_SLOT_ENUM_TYPE;
 

@@ -54,6 +54,7 @@ enum class FeedbackSlotKind : uint8_t {
   kStoreKeyedStrict,
   kStoreInArrayLiteral,
   kBinaryOp,
+  kBinarySmiOp,
   kCompareOp,
   kStoreDataPropertyInLiteral,
   kTypeProfile,
@@ -465,6 +466,10 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
     return AddSlot(FeedbackSlotKind::kBinaryOp);
   }
 
+  FeedbackSlot AddBinaryOpStableSmiICSlot() {
+    return AddSlot(FeedbackSlotKind::kBinaryOp);
+  }
+
   FeedbackSlot AddCompareICSlot() {
     return AddSlot(FeedbackSlotKind::kCompareOp);
   }
@@ -554,6 +559,7 @@ class FeedbackMetadata : public HeapObject {
 
   // Returns slot kind for given slot.
   V8_EXPORT_PRIVATE FeedbackSlotKind GetKind(FeedbackSlot slot) const;
+  V8_EXPORT_PRIVATE void SetKind(FeedbackSlot slot, FeedbackSlotKind kind);
 
   // If {spec} is null, then it is considered empty.
   template <typename IsolateT>
@@ -600,8 +606,6 @@ class FeedbackMetadata : public HeapObject {
   static const int kFeedbackSlotKindBits = 5;
   STATIC_ASSERT(static_cast<int>(FeedbackSlotKind::kKindsNumber) <
                 (1 << kFeedbackSlotKindBits));
-
-  void SetKind(FeedbackSlot slot, FeedbackSlotKind kind);
 
   using VectorICComputer =
       base::BitSetComputer<FeedbackSlotKind, kFeedbackSlotKindBits,

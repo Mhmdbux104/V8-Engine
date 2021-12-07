@@ -163,6 +163,7 @@ class BaselineCompiler {
   Handle<SharedFunctionInfo> shared_function_info_;
   Handle<HeapObject> interpreter_data_;
   Handle<BytecodeArray> bytecode_;
+  bool accumulator_is_smi_;
   MacroAssembler masm_;
   BaselineAssembler basm_;
   interpreter::BytecodeArrayIterator iterator_;
@@ -188,6 +189,8 @@ class BaselineCompiler {
     }
     return labels_[i];
   }
+
+  void ClearBaselineTypeFeedback() { accumulator_is_smi_ = false; }
 
   BaselineLabels** labels_;
 };

@@ -650,6 +650,23 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
            bytecode <= Bytecode::kLdaImmutableCurrentContextSlot;
   }
 
+  static constexpr bool IsBitwiseSmi(Bytecode bytecode) {
+    // return bytecode >= Bytecode::kBitwiseOrSmi && bytecode <=
+    // Bytecode::kBitwiseAndSmi;
+    return bytecode == Bytecode::kBitwiseAndSmi;
+  }
+
+  static constexpr bool AccumulatorIsSmi(Bytecode bytecode,
+                                         bool accumulator_is_smi) {
+    if (bytecode == Bytecode::kLdaSmi) {
+      return true;
+    } else if (IsBitwiseSmi(bytecode) || !WritesAccumulator(bytecode)) {
+      return accumulator_is_smi;
+    } else {
+      return false;
+    }
+  }
+
   // Returns true if |bytecode| is a compare operation without external effects
   // (e.g., Type cooersion).
   static constexpr bool IsCompareWithoutEffects(Bytecode bytecode) {

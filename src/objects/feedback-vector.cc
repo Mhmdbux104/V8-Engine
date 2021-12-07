@@ -178,6 +178,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "StoreInArrayLiteral";
     case FeedbackSlotKind::kBinaryOp:
       return "BinaryOp";
+    case FeedbackSlotKind::kBinarySmiOp:
+      return "BinarySmiOp";
     case FeedbackSlotKind::kCompareOp:
       return "CompareOp";
     case FeedbackSlotKind::kStoreDataPropertyInLiteral:
@@ -291,6 +293,10 @@ Handle<FeedbackVector> FeedbackVector::New(
       case FeedbackSlotKind::kCompareOp:
       case FeedbackSlotKind::kBinaryOp:
         vector->Set(slot, Smi::zero(), SKIP_WRITE_BARRIER);
+        break;
+      case FeedbackSlotKind::kBinarySmiOp:
+        vector->Set(slot, Smi::FromInt(BinaryOperationFeedback::kSignedSmall),
+                    SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kLiteral:
         vector->Set(slot, Smi::zero(), SKIP_WRITE_BARRIER);
@@ -636,6 +642,7 @@ bool FeedbackNexus::Clear() {
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kForIn:
     case FeedbackSlotKind::kBinaryOp:
+    case FeedbackSlotKind::kBinarySmiOp:
       // We don't clear these, either.
       break;
 
@@ -803,7 +810,8 @@ InlineCacheState FeedbackNexus::ic_state() const {
       CHECK_EQ(feedback, UninitializedSentinel());
       return InlineCacheState::UNINITIALIZED;
     }
-    case FeedbackSlotKind::kBinaryOp: {
+    case FeedbackSlotKind::kBinaryOp:
+    case FeedbackSlotKind::kBinarySmiOp: {
       BinaryOperationHint hint = GetBinaryOperationFeedback();
       if (hint == BinaryOperationHint::kNone) {
         return InlineCacheState::UNINITIALIZED;
@@ -1316,9 +1324,15 @@ IcCheckType FeedbackNexus::GetKeyType() const {
 }
 
 BinaryOperationHint FeedbackNexus::GetBinaryOperationFeedback() const {
-  DCHECK_EQ(kind(), FeedbackSlotKind::kBinaryOp);
-  int feedback = GetFeedback().ToSmi().value();
-  return BinaryOperationHintFromFeedback(feedback);
+  DCHECK(kind() == FeedbackSlotKind::kBinaryOp ||
+         kind() == FeedbackSlotKind::kBinarySmiOp);
+  if (kind() == FeedbackSlotKind::kBinarySmiOp) {
+    return BinaryOperationHintFromFeedback(
+        BinaryOperationFeedback::kSignedSmall);
+  } else {
+    int feedback = GetFeedback().ToSmi().value();
+    return BinaryOperationHintFromFeedback(feedback);
+  }
 }
 
 CompareOperationHint FeedbackNexus::GetCompareOperationFeedback() const {

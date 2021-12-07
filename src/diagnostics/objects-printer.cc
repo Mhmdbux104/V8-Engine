@@ -1245,6 +1245,10 @@ void FeedbackNexus::Print(std::ostream& os) {
       os << "BinaryOp:" << GetBinaryOperationFeedback();
       break;
     }
+    case FeedbackSlotKind::kBinarySmiOp: {
+      os << "BinarySmiOp:" << GetBinaryOperationFeedback();
+      break;
+    }
     case FeedbackSlotKind::kCompareOp: {
       os << "CompareOp:" << GetCompareOperationFeedback();
       break;

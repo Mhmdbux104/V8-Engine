@@ -270,6 +270,7 @@ BaselineCompiler::BaselineCompiler(
       stats_(local_isolate->runtime_call_stats()),
       shared_function_info_(shared_function_info),
       bytecode_(bytecode),
+      accumulator_is_smi_(false),
       masm_(local_isolate->GetMainThreadIsolateUnsafe(),
             CodeObjectRequired::kNo, AllocateBuffer(bytecode)),
       basm_(&masm_),
@@ -311,6 +312,7 @@ void BaselineCompiler::GenerateCode() {
     RCS_BASELINE_SCOPE(Visit);
     Prologue();
     AddPosition();
+    ClearBaselineTypeFeedback();
     for (; !iterator_.done(); iterator_.Advance()) {
       VisitSingleBytecode();
       AddPosition();
@@ -478,6 +480,9 @@ void BaselineCompiler::VisitSingleBytecode() {
     labels_[offset]->linked.Clear();
 #endif
     __ BindWithoutJumpTarget(&labels_[offset]->unlinked);
+
+    // Clear type feedback at the begining of basic block.
+    ClearBaselineTypeFeedback();
   }
 
   // Mark position as valid jump target. This is required for the deoptimizer
@@ -522,6 +527,15 @@ void BaselineCompiler::VisitSingleBytecode() {
     break;
       BYTECODE_LIST(BYTECODE_CASE)
 #undef BYTECODE_CASE
+    }
+
+    if (interpreter::Bytecodes::IsJump(bytecode) ||
+        interpreter::Bytecodes::IsSwitch(bytecode)) {
+      // Clear type feedback at the end of basic block.
+      ClearBaselineTypeFeedback();
+    } else {
+      accumulator_is_smi_ = interpreter::Bytecodes::AccumulatorIsSmi(
+          bytecode, accumulator_is_smi_);
     }
   }
 
@@ -1083,8 +1097,17 @@ void BaselineCompiler::VisitBitwiseXorSmi() {
 }
 
 void BaselineCompiler::VisitBitwiseAndSmi() {
-  CallBuiltin<Builtin::kBitwiseAndSmi_Baseline>(kInterpreterAccumulatorRegister,
-                                                IntAsSmi(0), Index(1));
+  if (accumulator_is_smi_) {
+    __ SmiBitwiseAnd(kInterpreterAccumulatorRegister, IntAsSmi(0));
+
+    // Update FeedbackMetadata
+    FeedbackSlot slot(Index(1));
+    shared_function_info_->feedback_metadata().SetKind(
+        slot, FeedbackSlotKind::kBinarySmiOp);
+  } else {
+    CallBuiltin<Builtin::kBitwiseAndSmi_Baseline>(
+        kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
+  }
 }
 
 void BaselineCompiler::VisitShiftLeftSmi() {

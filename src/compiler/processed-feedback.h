@@ -223,7 +223,9 @@ class SingleValueFeedback : public ProcessedFeedback {
   explicit SingleValueFeedback(T value, FeedbackSlotKind slot_kind)
       : ProcessedFeedback(K, slot_kind), value_(value) {
     DCHECK(
-        (K == kBinaryOperation && slot_kind == FeedbackSlotKind::kBinaryOp) ||
+        (K == kBinaryOperation &&
+         (slot_kind == FeedbackSlotKind::kBinaryOp ||
+          slot_kind == FeedbackSlotKind::kBinarySmiOp)) ||
         (K == kCompareOperation && slot_kind == FeedbackSlotKind::kCompareOp) ||
         (K == kForIn && slot_kind == FeedbackSlotKind::kForIn) ||
         (K == kInstanceOf && slot_kind == FeedbackSlotKind::kInstanceOf) ||
