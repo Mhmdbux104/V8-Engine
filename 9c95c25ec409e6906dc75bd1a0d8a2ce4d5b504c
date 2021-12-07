@@ -146,6 +146,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "44c14ca7_c44aa77e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-07T12:30:07Z",
+      "side": 1,
+      "message": "Thanks, filing separate bug for this.",
+      "parentUuid": "6240bd9f_259cb11e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 56
+      },
+      "revId": "9c95c25ec409e6906dc75bd1a0d8a2ce4d5b504c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea1c2518_67a3009f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 17
