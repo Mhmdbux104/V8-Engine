@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b10aaf_1c2ddd81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T16:42:44Z",
+      "side": 1,
+      "message": "This seems like it would happen with a lot of other things bootstrapped outside of the snapshot -- e.g. the in-progress --harmony flags also call JSObject::AddProperty on the global directly, without checking for existence (afaict).\n\nIs this solving an explicit issue someone had? I don\u0027t fully understand why a snapshot would have Error.stackTraceLimit assigned. If it does, then I could imagine it also having, say, Atomics or SharedArrayBuffer assigned, in which case we should guard those too (and likely create a helper that checks for existence + assigns)",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
