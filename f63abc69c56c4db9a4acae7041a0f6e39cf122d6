@@ -16,6 +16,46 @@
       "message": "Andreas: PTAL.\n\nClemens: FYI.\n\nWe could consider devising some sort of hardening against this issue, such as somehow disallowing GetUnusedRegister calls in certain places, or by beefing up the registers tracking system to be able to handle this; however for both approaches I don\u0027t have any immediate ideas how that could work.",
       "revId": "f63abc69c56c4db9a4acae7041a0f6e39cf122d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168b2de1_c3ef40e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T12:03:09Z",
+      "side": 1,
+      "message": "Oh, good catch! I was looking for something like this, since we had the same problem before on wasmGC code. But I failed to find it :/ \n\nWe should add a regression test as soon as we have one. Good to land in the meantime!",
+      "revId": "f63abc69c56c4db9a4acae7041a0f6e39cf122d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c85f31_c43bf2c7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2634,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-07T12:03:09Z",
+      "side": 1,
+      "message": "nit: could be one line",
+      "range": {
+        "startLine": 2633,
+        "startChar": 0,
+        "endLine": 2634,
+        "endChar": 33
+      },
+      "revId": "f63abc69c56c4db9a4acae7041a0f6e39cf122d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
