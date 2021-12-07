@@ -33,6 +33,24 @@
       "message": "Is there a particular reason to not just leave the string literals in place?",
       "revId": "3b6508751f769a46f260ee4cd3eb2257ced7f34f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e0c334_3aebc68b",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-12-07T07:35:07Z",
+      "side": 1,
+      "message": "Until recently we used the same approach e.g. for DevTools histogram names. Even though the literals had a single use site, we had them in constants.\n\nBut given that the literals here weren\u0027t constants before, I inlined the literals now as well.",
+      "parentUuid": "78889444_aaae10e7",
+      "revId": "3b6508751f769a46f260ee4cd3eb2257ced7f34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
