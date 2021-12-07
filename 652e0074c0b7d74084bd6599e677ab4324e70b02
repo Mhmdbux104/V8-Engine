@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5086451e_ba12f762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T09:28:40Z",
+      "side": 1,
+      "message": "Thanks, I think this is almost good to land.",
+      "revId": "652e0074c0b7d74084bd6599e677ab4324e70b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9105d73_30f992c9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-07T09:28:40Z",
+      "side": 1,
+      "message": "Sorry for not being clear, when I said prologue and epilogue callbacks in the other comment I meant using\n- Heap:AddPrologueCallback\n- Heap::AddEpilogueCallback\n\nYou can add the callbacks somewhere in Heap::SetUp().\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.h;drc\u003d15fc570ec23e16389c5349f9d0bd405a9af95575;bpv\u003d1;bpt\u003d1;l\u003d1479",
+      "range": {
+        "startLine": 2179,
+        "startChar": 20,
+        "endLine": 2179,
+        "endChar": 43
+      },
+      "revId": "652e0074c0b7d74084bd6599e677ab4324e70b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
