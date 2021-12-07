@@ -2549,10 +2549,7 @@ void Shell::WorkerTerminate(const v8::FunctionCallbackInfo<v8::Value>& args) {
   HandleScope handle_scope(isolate);
   std::shared_ptr<Worker> worker =
       GetWorkerFromInternalField(isolate, args.Holder());
-  if (!worker.get()) {
-    return;
-  }
-
+  if (!worker.get()) return;
   worker->Terminate();
 }
 
@@ -4002,7 +3999,7 @@ void SerializationDataQueue::Clear() {
 }
 
 Worker::Worker(const char* script) : script_(i::StrDup(script)) {
-  running_.store(false);
+  state_.store(State::kReady);
 }
 
 Worker::~Worker() {
@@ -4014,8 +4011,11 @@ Worker::~Worker() {
   script_ = nullptr;
 }
 
+bool Worker::is_running() const { return state_.load() == State::kRunning; }
+
 bool Worker::StartWorkerThread(std::shared_ptr<Worker> worker) {
-  worker->running_.store(true);
+  auto expected = State::kReady;
+  CHECK(worker->state_.compare_exchange_strong(expected, State::kRunning));
   auto thread = new WorkerThread(worker);
   worker->thread_ = thread;
   if (thread->Start()) {
@@ -4056,12 +4056,10 @@ class ProcessMessageTask : public i::CancelableTask {
 };
 
 void Worker::PostMessage(std::unique_ptr<SerializationData> data) {
+  if (!is_running()) return;
   // Hold the worker_mutex_ so that the worker thread can't delete task_runner_
   // after we've checked running_.
   base::MutexGuard lock_guard(&worker_mutex_);
-  if (!running_.load()) {
-    return;
-  }
   std::unique_ptr<v8::Task> task(new ProcessMessageTask(
       task_manager_, shared_from_this(), std::move(data)));
   task_runner_->PostNonNestableTask(std::move(task));
@@ -4074,9 +4072,9 @@ class TerminateTask : public i::CancelableTask {
       : i::CancelableTask(task_manager), worker_(worker) {}
 
   void RunInternal() override {
-    // Make sure the worker doesn't enter the task loop after processing this
-    // task.
-    worker_->running_.store(false);
+    auto expected = Worker::State::kTerminating;
+    CHECK(worker_->state_.compare_exchange_strong(expected,
+                                                  Worker::State::kTerminated));
   }
 
  private:
@@ -4088,37 +4086,40 @@ std::unique_ptr<SerializationData> Worker::GetMessage() {
   while (!out_queue_.Dequeue(&result)) {
     // If the worker is no longer running, and there are no messages in the
     // queue, don't expect any more messages from it.
-    if (!running_.load()) {
-      break;
-    }
+    if (!is_running()) break;
     out_semaphore_.Wait();
   }
   return result;
 }
 
 void Worker::Terminate() {
+  auto expected = State::kRunning;
+  if (state_.compare_exchange_strong(expected, State::kTerminating)) {
+    TerminateInternal();
+  }
+}
+
+void Worker::TerminateAndWaitForThread() {
+  auto expected = State::kRunning;
+  if (state_.compare_exchange_strong(expected, State::kTerminating)) {
+    TerminateInternal();
+    thread_->Join();
+  }
+}
+
+void Worker::TerminateInternal() {
   // Hold the worker_mutex_ so that the worker thread can't delete task_runner_
   // after we've checked running_.
   base::MutexGuard lock_guard(&worker_mutex_);
-  if (!running_.load()) {
-    return;
-  }
+  CHECK_EQ(state_.load(), State::kTerminating);
   // Post a task to wake up the worker thread.
   std::unique_ptr<v8::Task> task(
       new TerminateTask(task_manager_, shared_from_this()));
   task_runner_->PostTask(std::move(task));
 }
 
-void Worker::TerminateAndWaitForThread() {
-  Terminate();
-  thread_->Join();
-}
-
 void Worker::ProcessMessage(std::unique_ptr<SerializationData> data) {
-  if (!running_.load()) {
-    return;
-  }
-
+  if (!is_running()) return;
   DCHECK_NOT_NULL(isolate_);
   HandleScope scope(isolate_);
   Local<Context> context = context_.Get(isolate_);
@@ -4149,10 +4150,10 @@ void Worker::ProcessMessages() {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
   i::SaveAndSwitchContext saved_context(i_isolate, i::Context());
   SealHandleScope shs(isolate_);
-  while (running_.load() && v8::platform::PumpMessageLoop(
-                                g_default_platform, isolate_,
-                                platform::MessageLoopBehavior::kWaitForWork)) {
-    if (running_.load()) {
+  while (is_running() && v8::platform::PumpMessageLoop(
+                             g_default_platform, isolate_,
+                             platform::MessageLoopBehavior::kWaitForWork)) {
+    if (is_running()) {
       MicrotasksScope::PerformCheckpoint(isolate_);
     }
   }
@@ -4230,7 +4231,9 @@ void Worker::ExecuteInThread() {
     // Hold the mutex to ensure running_ and task_runner_ change state
     // atomically (see Worker::PostMessage which reads them).
     base::MutexGuard lock_guard(&worker_mutex_);
-    running_.store(false);
+    // Mark worker as terminated if it's still running.
+    auto expected = State::kRunning;
+    state_.compare_exchange_strong(expected, State::kTerminated);
     task_runner_.reset();
     task_manager_ = nullptr;
   }
