@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d4ddcd_277b19a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-07T09:34:19Z",
+      "side": 1,
+      "message": "Camillo, PTAL overall\nIgor, PTAL src/execution\nDominik, PTAL src/handles (I had to add CloseAndEscape to LocalHandleScope that works on the main thread)",
+      "revId": "d2e32505a185521fb2667589927efdf0e1538a5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
