@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9135bb70_3a9eb267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2021-12-07T08:38:56Z",
+      "side": 1,
+      "message": "Hi Camillo, Dominik, Igor !\nThis CL is the reland tentative for https://chromium-review.googlesource.com/c/v8/v8/+/3188072 I\u0027ve detailed the changes for the 2 issues in the commit message.\n\nThanks !",
+      "revId": "91e43d96eb5e14331aa954281239d3f82571b99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
