@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a3011e_60e187e7",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T04:23:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b81237_9ab3ce58",
+      "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7736aace_02debbf7",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bb2b850_00a297c6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2818,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T04:23:07Z",
+      "side": 1,
+      "message": "Before this patch, the source range of the initializer function scope spans from the first initializer to the last initializer, so when there was an re-initialization error, without setting the position of the statement, the source position would already be at where the first initializer starts, which was what we want. Something like this:\n\nclass B {\n  func() {}\n  /* initializer range starts below */\n  #x \u003d 1;\n  /* initializer range ends above */\n  func2() {}\n}\nclass C {\n  constructor(arg) { super(arg); }\n}\n\nconst c \u003d new C();\nnew C(c);  // throws with the source position at the `#x \u003d 1` the\n\nWith this patch we use the the class body as the source range of the initializer function scope (so that when we reparse it will just rewind the parser from there):\n\n/* initializer range starts here */ class B {\n  func() {}\n  #x \u003d 1;\n  func2() {}\n} /* initializer range ends here */\n\nThen we need to explicitly tell the bytecode generator that the initialization statement starts at the property key position (#x here) to point the errors there.",
+      "parentUuid": "7736aace_02debbf7",
+      "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91d53836_bd243fec",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 29
@@ -65,6 +101,24 @@
       "writtenOn": "2021-12-03T15:22:31Z",
       "side": 1,
       "message": "why not just use the original scope here? It shouldn\u0027t contain anything; although the scope_info could be dropped presumably.",
+      "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd4ca5d_68cae5c3",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T04:23:07Z",
+      "side": 1,
+      "message": "Because the original_scope has already_resolved_ set during deserialization and the parser won\u0027t be able to call all the Declare variable methods on it (unless we flip this bit after deserialization, or use a already_resolved() that knows about this)",
+      "parentUuid": "91d53836_bd243fec",
       "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

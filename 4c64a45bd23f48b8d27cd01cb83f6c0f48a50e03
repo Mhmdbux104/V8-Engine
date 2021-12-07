@@ -16,6 +16,24 @@
       "message": "Is this necessary? If so this needs a comment...",
       "revId": "4c64a45bd23f48b8d27cd01cb83f6c0f48a50e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "407d8ada_0644ac60",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-07T04:23:07Z",
+      "side": 1,
+      "message": "Yeah it\u0027s probably unnecessary. I replaced this with\n\n  DCHECK_EQ(outer-\u003einner_scope_, this);\n  DCHECK_NULL(sibling_);\n\n(I assume that during the deserialization of the scope chain is of the initializer scope and the subsequent reparsing of it, no sibling scopes of the class scope would be generated? These were done to make sure that if any sibling scope exists they are updated properly too)",
+      "parentUuid": "d81350dc_4e0ddb0c",
+      "revId": "4c64a45bd23f48b8d27cd01cb83f6c0f48a50e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
