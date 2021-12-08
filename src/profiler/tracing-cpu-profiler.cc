@@ -60,7 +60,7 @@ void TracingCpuProfilerImpl::StartProfiling() {
 void TracingCpuProfilerImpl::StopProfiling() {
   base::MutexGuard lock(&mutex_);
   if (!profiler_) return;
-  profiler_->StopProfiling("");
+  profiler_->StopProfiling("", 0);
   profiler_.reset();
 }
 

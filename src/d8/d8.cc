@@ -5275,7 +5275,7 @@ int Shell::Main(int argc, char* argv[]) {
 
       if (options.cpu_profiler) {
         CpuProfile* profile =
-            cpu_profiler->StopProfiling(String::Empty(isolate));
+            cpu_profiler->StopProfiling(String::Empty(isolate), 0);
         if (options.cpu_profiler_print) {
           const internal::ProfileNode* root =
               reinterpret_cast<const internal::ProfileNode*>(

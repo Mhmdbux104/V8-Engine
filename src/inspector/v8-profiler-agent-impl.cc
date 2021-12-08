@@ -551,7 +551,7 @@ std::unique_ptr<protocol::Profiler::Profile> V8ProfilerAgentImpl::stopProfiling(
     const String16& title, bool serialize) {
   v8::HandleScope handleScope(m_isolate);
   v8::CpuProfile* profile =
-      m_profiler->StopProfiling(toV8String(m_isolate, title));
+      m_profiler->StopProfiling(toV8String(m_isolate, title), 0);
   std::unique_ptr<protocol::Profiler::Profile> result;
   if (profile) {
     if (serialize) result = createCPUProfile(m_session->inspector(), profile);
