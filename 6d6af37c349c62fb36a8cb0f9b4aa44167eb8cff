@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a85dccc6_388ba6ee",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T14:10:50Z",
+      "side": 1,
+      "message": "I was discussing this field with Sam, we were wondering if we could make the entire compile job be in-cage (I assume this would be the case if the job became Oilpanned too?)",
+      "parentUuid": "8150a2e3_34654224",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 13
+      },
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f76f63e_af16108b",
         "filename": "src/objects/shared-function-info.tq",
         "patchSetId": 7
