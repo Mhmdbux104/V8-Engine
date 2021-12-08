@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf5abc2_146eb2ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T09:03:10Z",
+      "side": 1,
+      "message": "Probably in the release build it just clobbers the existing value.\n\nIf we want to support a context snapshot that has Error.stackTraceLimit, then it\u0027s  not clear what should happen in other edge cases, e.g.\n\n  * stackTraceLimit setter / Proxy / interceptor / literally anything other than a data property\n  * stackTraceLimit in Error\u0027s prototype chain.\n  * Any other conflict with other late-installed properties that the snapshot decided to \"polyfill\", like the aforementioned --harmony-foo fields\n  \nWould Node.js be able to instead delete Error.stackTraceLimit before creating the snapshot?",
+      "parentUuid": "e728de30_ed7b7966",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
