@@ -33,6 +33,22 @@ using base::Memory;
 
 namespace internal {
 
+// These static asserts are to guard against a potential offset mismatch
+// on cross-compilation.
+static constexpr int kInputOffset = 7 * kSystemPointerSize;
+static constexpr int kOutputCountOffset = 8 * kSystemPointerSize;
+static constexpr int kOutputOffset = 9 * kSystemPointerSize;
+static constexpr int kShadowStackIdsOffset = 10 * kSystemPointerSize;
+static constexpr int kShadowStackCountOffset = 11 * kSystemPointerSize;
+static constexpr int kCallFrameTopOffset = 12 * kSystemPointerSize;
+STATIC_ASSERT(kInputOffset == Deoptimizer::input_offset());
+STATIC_ASSERT(kOutputCountOffset == Deoptimizer::output_count_offset());
+STATIC_ASSERT(kOutputOffset == Deoptimizer::output_offset());
+STATIC_ASSERT(kShadowStackIdsOffset == Deoptimizer::shadow_stack_ids_offset());
+STATIC_ASSERT(kShadowStackCountOffset ==
+              Deoptimizer::shadow_stack_count_offset());
+STATIC_ASSERT(kCallFrameTopOffset == Deoptimizer::caller_frame_top_offset());
+
 // {FrameWriter} offers a stack writer abstraction for writing
 // FrameDescriptions. The main service the class provides is managing
 // {top_offset_}, i.e. the offset of the next slot to write to.
@@ -492,6 +508,8 @@ Deoptimizer::Deoptimizer(Isolate* isolate, JSFunction function,
       input_(nullptr),
       output_count_(0),
       output_(nullptr),
+      shadow_stack_ids_(nullptr),
+      shadow_stack_count_(0),
       caller_frame_top_(0),
       caller_fp_(0),
       caller_pc_(0),
@@ -605,7 +623,8 @@ bool Deoptimizer::should_reuse_code() const {
 }
 
 Deoptimizer::~Deoptimizer() {
-  DCHECK(input_ == nullptr && output_ == nullptr);
+  DCHECK(input_ == nullptr && output_ == nullptr &&
+         shadow_stack_ids_ == nullptr);
   DCHECK_NULL(disallow_garbage_collection_);
 }
 
@@ -615,8 +634,10 @@ void Deoptimizer::DeleteFrameDescriptions() {
     if (output_[i] != input_) delete output_[i];
   }
   delete[] output_;
+  delete[] shadow_stack_ids_;
   input_ = nullptr;
   output_ = nullptr;
+  shadow_stack_ids_ = nullptr;
 #ifdef DEBUG
   DCHECK(!AllowGarbageCollection::IsAllowed());
   DCHECK_NOT_NULL(disallow_garbage_collection_);
@@ -653,6 +674,64 @@ Builtin Deoptimizer::GetDeoptimizationEntry(DeoptimizeKind kind) {
       UNREACHABLE();
   }
 }
+
+const std::array<std::pair<Builtin, int>, Deoptimizer::kNumberOfHelperEntries>
+Deoptimizer::GetDeoptimizationHelperEntries(Heap* heap) {
+  const int create_offset =
+      heap->construct_stub_create_deopt_pc_offset().value() -
+      kAdaptShadowStackOffsetToSubtract;
+  const int invoke_offset =
+      heap->construct_stub_invoke_deopt_pc_offset().value() -
+      kAdaptShadowStackOffsetToSubtract;
+  const int standard_offset = heap->deopt_helper_deopt_pc_offset().value() -
+                              kAdaptShadowStackOffsetToSubtract;
+  const int entry_trampoline_deopt_offset =
+      heap->interpreter_entry_return_pc_offset().value() -
+      kInterpreterEntryAdaptShadowStackOffsetToSubtract;
+  return std::array<std::pair<Builtin, int>,
+                    Deoptimizer::kNumberOfHelperEntries>{
+      std::make_pair(Builtin::kInterpreterEnterAtNextBytecode, standard_offset),
+      std::make_pair(Builtin::kInterpreterEnterAtBytecode, standard_offset),
+      std::make_pair(Builtin::kBaselineOrInterpreterEnterAtNextBytecode,
+                     standard_offset),
+      std::make_pair(Builtin::kBaselineOrInterpreterEnterAtBytecode,
+                     standard_offset),
+      std::make_pair(Builtin::kInterpreterEntryTrampoline,
+                     entry_trampoline_deopt_offset),
+      std::make_pair(Builtin::kJSConstructStubGeneric,
+                     create_offset),  // create sub-location.
+      std::make_pair(Builtin::kJSConstructStubGeneric,
+                     invoke_offset),  // invoke sub-location.
+      std::make_pair(Builtin::kContinueToCodeStubBuiltinWithResult,
+                     standard_offset),
+      std::make_pair(Builtin::kContinueToCodeStubBuiltin, standard_offset),
+      std::make_pair(Builtin::kContinueToJavaScriptBuiltinWithResult,
+                     standard_offset),
+      std::make_pair(Builtin::kContinueToJavaScriptBuiltin, standard_offset)};
+}
+
+namespace {
+
+unsigned GetIdForDeoptimizerHelperEntry(
+    const std::array<std::pair<Builtin, int>,
+                     Deoptimizer::kNumberOfHelperEntries>& entries,
+    Builtin builtin, bool isConstructStubInvokeLocation = false) {
+  for (unsigned i = 0; i < entries.size(); i++) {
+    if (isConstructStubInvokeLocation) {
+      CHECK_EQ(builtin, Builtin::kJSConstructStubGeneric);
+      if (entries[i].first == builtin) {
+        // The invoke sub-location is the second of the two.
+        CHECK(i < (entries.size() - 1));
+        CHECK_EQ(entries[i + 1].first, builtin);
+        return i + 1;
+      }
+    }
+    if (entries[i].first == builtin) return i;
+  }
+  UNREACHABLE();
+}
+
+}  // namespace
 
 bool Deoptimizer::IsDeoptimizationEntry(Isolate* isolate, Address addr,
                                         DeoptimizeKind* type_out) {
@@ -924,6 +1003,8 @@ void Deoptimizer::DoComputeOutputFrames() {
   }
   output_count_ = static_cast<int>(count);
 
+  std::stack<unsigned> shadow_stack;
+
   // Translate each output frame.
   int frame_index = 0;
   size_t total_output_frame_size = 0;
@@ -933,31 +1014,35 @@ void Deoptimizer::DoComputeOutputFrames() {
     switch (translated_frame->kind()) {
       case TranslatedFrame::kUnoptimizedFunction:
         DoComputeUnoptimizedFrame(translated_frame, frame_index,
-                                  handle_exception);
+                                  handle_exception, shadow_stack);
         break;
       case TranslatedFrame::kArgumentsAdaptor:
         DoComputeArgumentsAdaptorFrame(translated_frame, frame_index);
         break;
       case TranslatedFrame::kConstructStub:
-        DoComputeConstructStubFrame(translated_frame, frame_index);
+        DoComputeConstructStubFrame(translated_frame, frame_index,
+                                    shadow_stack);
         break;
       case TranslatedFrame::kBuiltinContinuation:
 #if V8_ENABLE_WEBASSEMBLY
       case TranslatedFrame::kJSToWasmBuiltinContinuation:
 #endif  // V8_ENABLE_WEBASSEMBLY
         DoComputeBuiltinContinuation(translated_frame, frame_index,
-                                     BuiltinContinuationMode::STUB);
+                                     BuiltinContinuationMode::STUB,
+                                     shadow_stack);
         break;
       case TranslatedFrame::kJavaScriptBuiltinContinuation:
         DoComputeBuiltinContinuation(translated_frame, frame_index,
-                                     BuiltinContinuationMode::JAVASCRIPT);
+                                     BuiltinContinuationMode::JAVASCRIPT,
+                                     shadow_stack);
         break;
       case TranslatedFrame::kJavaScriptBuiltinContinuationWithCatch:
         DoComputeBuiltinContinuation(
             translated_frame, frame_index,
             handle_exception
                 ? BuiltinContinuationMode::JAVASCRIPT_HANDLE_EXCEPTION
-                : BuiltinContinuationMode::JAVASCRIPT_WITH_CATCH);
+                : BuiltinContinuationMode::JAVASCRIPT_WITH_CATCH,
+            shadow_stack);
         break;
       case TranslatedFrame::kInvalid:
         FATAL("invalid frame");
@@ -972,6 +1057,16 @@ void Deoptimizer::DoComputeOutputFrames() {
   topmost->GetRegisterValues()->SetRegister(kPtrComprCageBaseRegister.code(),
                                             isolate()->cage_base());
 #endif
+
+  shadow_stack_count_ = shadow_stack.size();
+  shadow_stack_ids_ = new uintptr_t[shadow_stack_count_];
+  {
+    size_t i = 0;
+    while (!shadow_stack.empty()) {
+      shadow_stack_ids_[i++] = shadow_stack.top();
+      shadow_stack.pop();
+    }
+  }
 
   // Print some helpful diagnostic information.
   if (verbose_tracing_enabled()) {
@@ -994,7 +1089,7 @@ void Deoptimizer::DoComputeOutputFrames() {
 namespace {
 
 // Get the dispatch builtin for unoptimized frames.
-Builtin DispatchBuiltinFor(bool is_baseline, bool advance_bc) {
+Builtin DispatchBuiltinFor(Heap* heap, bool is_baseline, bool advance_bc) {
   if (is_baseline) {
     return advance_bc ? Builtin::kBaselineOrInterpreterEnterAtNextBytecode
                       : Builtin::kBaselineOrInterpreterEnterAtBytecode;
@@ -1006,9 +1101,9 @@ Builtin DispatchBuiltinFor(bool is_baseline, bool advance_bc) {
 
 }  // namespace
 
-void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
-                                            int frame_index,
-                                            bool goto_catch_handler) {
+void Deoptimizer::DoComputeUnoptimizedFrame(
+    TranslatedFrame* translated_frame, int frame_index, bool goto_catch_handler,
+    std::stack<unsigned>& shadow_stack) {
   SharedFunctionInfo shared = translated_frame->raw_shared_info();
   TranslatedFrame::iterator value_iterator = translated_frame->begin();
   const bool is_bottommost = (0 == frame_index);
@@ -1062,9 +1157,11 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
       (!is_topmost || (deopt_kind_ == DeoptimizeKind::kLazy)) &&
       !goto_catch_handler;
   const bool is_baseline = shared.HasBaselineCode();
-  Code dispatch_builtin =
-      builtins->code(DispatchBuiltinFor(is_baseline, advance_bc));
-
+  Builtin dispatch_builtin_id =
+      DispatchBuiltinFor(isolate_->heap(), is_baseline, advance_bc);
+  int pc_offset = isolate_->heap()->deopt_helper_deopt_pc_offset().value();
+  Code dispatch_builtin = builtins->code(dispatch_builtin_id);
+  CHECK_GT(pc_offset, 0);
   if (verbose_tracing_enabled()) {
     PrintF(trace_scope()->file(), "  translating %s frame ",
            is_baseline ? "baseline" : "interpreted");
@@ -1275,7 +1372,7 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   CHECK_EQ(0u, frame_writer.top_offset());
 
   const intptr_t pc =
-      static_cast<intptr_t>(dispatch_builtin.InstructionStart());
+      static_cast<intptr_t>(dispatch_builtin.InstructionStart() + pc_offset);
   if (is_topmost) {
     // Only the pc of the topmost frame needs to be signed since it is
     // authenticated at the end of the DeoptimizationEntry builtin.
@@ -1284,6 +1381,30 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
     output_frame->SetPc(top_most_pc);
   } else {
     output_frame->SetPc(pc);
+  }
+
+  {
+    const auto entries = GetDeoptimizationHelperEntries(isolate_->heap());
+
+    // We first push the special address in the entry trampoline
+    // referenced by the dispatch builtin.
+    const unsigned trampoline_shadow_stack_id = GetIdForDeoptimizerHelperEntry(
+        entries, Builtin::kInterpreterEntryTrampoline);
+    shadow_stack.push(trampoline_shadow_stack_id);
+
+    const unsigned shadow_stack_id =
+        GetIdForDeoptimizerHelperEntry(entries, dispatch_builtin_id);
+    shadow_stack.push(shadow_stack_id);
+
+    if (verbose_tracing_enabled()) {
+      PrintF(trace_scope()->file(), "Shadow stack: %u  %s + %d\n",
+             trampoline_shadow_stack_id,
+             Builtins::name(entries[trampoline_shadow_stack_id].first),
+             entries[trampoline_shadow_stack_id].second);
+      PrintF(trace_scope()->file(), "Shadow stack: %u  %s + %d\n",
+             shadow_stack_id, Builtins::name(entries[shadow_stack_id].first),
+             entries[shadow_stack_id].second);
+    }
   }
 
   // Update constant pool.
@@ -1377,8 +1498,9 @@ void Deoptimizer::DoComputeArgumentsAdaptorFrame(
   }
 }
 
-void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
-                                              int frame_index) {
+void Deoptimizer::DoComputeConstructStubFrame(
+    TranslatedFrame* translated_frame, int frame_index,
+    std::stack<unsigned>& shadow_stack) {
   TranslatedFrame::iterator value_iterator = translated_frame->begin();
   const bool is_topmost = (output_count_ - 1 == frame_index);
   // The construct frame could become topmost only if we inlined a constructor
@@ -1387,7 +1509,8 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
   CHECK(!is_topmost || deopt_kind_ == DeoptimizeKind::kLazy);
 
   Builtins* builtins = isolate_->builtins();
-  Code construct_stub = builtins->code(Builtin::kJSConstructStubGeneric);
+  Builtin construct_stub_id = Builtin::kJSConstructStubGeneric;
+  Code construct_stub = builtins->code(construct_stub_id);
   BytecodeOffset bytecode_offset = translated_frame->bytecode_offset();
 
   const int parameters_count = translated_frame->height();
@@ -1515,6 +1638,20 @@ void Deoptimizer::DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
         pc_value, frame_writer.frame()->GetTop()));
   } else {
     output_frame->SetPc(pc_value);
+  }
+
+  {
+    const auto entries = GetDeoptimizationHelperEntries(isolate_->heap());
+    const unsigned shadow_stack_id = GetIdForDeoptimizerHelperEntry(
+        entries, construct_stub_id,
+        bytecode_offset != BytecodeOffset::ConstructStubCreate());
+    shadow_stack.push(shadow_stack_id);
+
+    if (verbose_tracing_enabled()) {
+      PrintF(trace_scope()->file(), "Shadow stack: %u  %s + %d\n",
+             shadow_stack_id, Builtins::name(entries[shadow_stack_id].first),
+             entries[shadow_stack_id].second);
+    }
   }
 
   // Update constant pool.
@@ -1686,7 +1823,7 @@ TranslatedValue Deoptimizer::TranslatedValueForWasmReturnKind(
 //
 void Deoptimizer::DoComputeBuiltinContinuation(
     TranslatedFrame* translated_frame, int frame_index,
-    BuiltinContinuationMode mode) {
+    BuiltinContinuationMode mode, std::stack<unsigned>& shadow_stack) {
   TranslatedFrame::iterator result_iterator = translated_frame->end();
 
   bool is_js_to_wasm_builtin_continuation = false;
@@ -1965,20 +2102,35 @@ void Deoptimizer::DoComputeBuiltinContinuation(
   // For JSToWasmBuiltinContinuations use ContinueToCodeStubBuiltin, and not
   // ContinueToCodeStubBuiltinWithResult because we don't want to overwrite the
   // return value that we have already set.
-  Code continue_to_builtin =
-      isolate()->builtins()->code(TrampolineForBuiltinContinuation(
-          mode, frame_info.frame_has_result_stack_slot() &&
-                    !is_js_to_wasm_builtin_continuation));
+  Builtin trampoline_builtin = TrampolineForBuiltinContinuation(
+      mode, frame_info.frame_has_result_stack_slot() &&
+                !is_js_to_wasm_builtin_continuation);
+  Code continue_to_builtin = isolate()->builtins()->code(trampoline_builtin);
+  const int pc_offset =
+      isolate_->heap()->deopt_helper_deopt_pc_offset().value();
+  intptr_t pc_value =
+      static_cast<intptr_t>(continue_to_builtin.InstructionStart() + pc_offset);
   if (is_topmost) {
     // Only the pc of the topmost frame needs to be signed since it is
     // authenticated at the end of the DeoptimizationEntry builtin.
     const intptr_t top_most_pc = PointerAuthentication::SignAndCheckPC(
-        static_cast<intptr_t>(continue_to_builtin.InstructionStart()),
-        frame_writer.frame()->GetTop());
+        pc_value, frame_writer.frame()->GetTop());
     output_frame->SetPc(top_most_pc);
   } else {
-    output_frame->SetPc(
-        static_cast<intptr_t>(continue_to_builtin.InstructionStart()));
+    output_frame->SetPc(pc_value);
+  }
+
+  {
+    const auto entries = GetDeoptimizationHelperEntries(isolate_->heap());
+    const unsigned shadow_stack_id =
+        GetIdForDeoptimizerHelperEntry(entries, trampoline_builtin);
+    shadow_stack.push(shadow_stack_id);
+
+    if (verbose_tracing_enabled()) {
+      PrintF(trace_scope()->file(), "Shadow stack: %u  %s + %d\n",
+             shadow_stack_id, Builtins::name(entries[shadow_stack_id].first),
+             entries[shadow_stack_id].second);
+    }
   }
 
   Code continuation = isolate()->builtins()->code(Builtin::kNotifyDeoptimized);
