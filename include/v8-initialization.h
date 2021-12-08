@@ -99,8 +99,10 @@ class V8_EXPORT V8 {
     const int kBuildConfiguration =
         (internal::PointerCompressionIsEnabled() ? kPointerCompression : 0) |
         (internal::SmiValuesAre31Bits() ? k31BitSmis : 0) |
-        (internal::HeapSandboxIsEnabled() ? kHeapSandbox : 0) |
-        (internal::VirtualMemoryCageIsEnabled() ? kVirtualMemoryCage : 0);
+        (internal::SandboxedExternalPointersAreEnabled()
+             ? kSandboxedExternalPointers
+             : 0) |
+        (internal::SandboxIsEnabled() ? kSandbox : 0);
     return Initialize(kBuildConfiguration);
   }
 
@@ -184,7 +186,7 @@ class V8_EXPORT V8 {
   V8_DEPRECATE_SOON("Use DisposePlatform()")
   static void ShutdownPlatform() { DisposePlatform(); }
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
   //
   // Virtual Memory Cage related API.
   //
@@ -199,11 +201,13 @@ class V8_EXPORT V8 {
    * Returns true on success, false otherwise.
    *
    * TODO(saelo) Once it is no longer optional to create the virtual memory
-   * cage when compiling with V8_VIRTUAL_MEMORY_CAGE, the cage initialization
+   * cage when compiling with V8_SANDBOX, the cage initialization
    * will likely happen as part of V8::Initialize, at which point this function
    * should be removed.
    */
+  V8_DEPRECATE_SOON("Use InitializeSandbox()")
   static bool InitializeVirtualMemoryCage();
+  static bool InitializeSandbox();
 
   /**
    * Provides access to the virtual memory cage page allocator.
@@ -274,8 +278,8 @@ class V8_EXPORT V8 {
   enum BuildConfigurationFeatures {
     kPointerCompression = 1 << 0,
     k31BitSmis = 1 << 1,
-    kHeapSandbox = 1 << 2,
-    kVirtualMemoryCage = 1 << 3,
+    kSandboxedExternalPointers = 1 << 2,
+    kSandbox = 1 << 3,
   };
 
   /**

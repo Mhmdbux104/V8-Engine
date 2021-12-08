@@ -8,7 +8,7 @@
 #include "src/security/vm-cage.h"
 #include "test/unittests/test-utils.h"
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE
+#ifdef V8_SANDBOX_IS_AVAILABLE
 
 namespace v8 {
 namespace internal {
@@ -149,4 +149,4 @@ TEST(VirtualMemoryCageTest, FakeCagePageAllocation) {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE
+#endif  // V8_SANDBOX_IS_AVAILABLE

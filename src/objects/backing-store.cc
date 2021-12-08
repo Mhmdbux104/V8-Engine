@@ -113,7 +113,7 @@ void RecordStatus(Isolate* isolate, AllocationStatus status) {
 // indicates that the memory could not be allocated at all.
 void RecordCagedMemoryAllocationResult(Isolate* isolate, void* result) {
   // This metric is only meaningful when the virtual memory cage is active.
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
   if (GetProcessWideVirtualMemoryCage()->is_initialized()) {
     CagedMemoryAllocationOutcome outcome;
     if (result) {
@@ -210,7 +210,7 @@ BackingStore::~BackingStore() {
   // TODO(saelo) here and elsewhere in this file, replace with
   // GetArrayBufferPageAllocator once the fallback to the platform page
   // allocator is no longer allowed.
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
   if (GetProcessWideVirtualMemoryCage()->Contains(buffer_start_)) {
     page_allocator = GetVirtualMemoryCagePageAllocator();
   } else {
@@ -428,7 +428,7 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
   void* allocation_base = nullptr;
   PageAllocator* page_allocator = GetPlatformPageAllocator();
   auto allocate_pages = [&] {
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
     page_allocator = GetVirtualMemoryCagePageAllocator();
     allocation_base = AllocatePages(page_allocator, nullptr, reservation_size,
                                     page_size, PageAllocator::kNoAccess);

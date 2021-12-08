@@ -16,7 +16,7 @@ V8_INLINE Address ReadCagedPointerField(Address field_address,
                                         PtrComprCageBase cage_base) {
 #ifdef V8_CAGED_POINTERS
   // Caged pointers are currently only used if the sandbox is enabled.
-  DCHECK(V8_HEAP_SANDBOX_BOOL);
+  DCHECK(V8_SANDBOXED_EXTERNAL_POINTERS_BOOL);
 
   CagedPointer_t caged_pointer =
       base::ReadUnalignedValue<CagedPointer_t>(field_address);
@@ -34,7 +34,7 @@ V8_INLINE void WriteCagedPointerField(Address field_address,
                                       Address pointer) {
 #ifdef V8_CAGED_POINTERS
   // Caged pointers are currently only used if the sandbox is enabled.
-  DCHECK(V8_HEAP_SANDBOX_BOOL);
+  DCHECK(V8_SANDBOXED_EXTERNAL_POINTERS_BOOL);
 
   // The pointer must point into the virtual memory cage.
   DCHECK(GetProcessWideVirtualMemoryCage()->Contains(pointer));

@@ -242,7 +242,7 @@ ExternalReference ExternalReference::empty_backing_store_buffer() {
 }
 #endif  // V8_CAGED_POINTERS
 
-#ifdef V8_HEAP_SANDBOX
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
 ExternalReference ExternalReference::external_pointer_table_address(
     Isolate* isolate) {
   return ExternalReference(isolate->external_pointer_table_address());
@@ -1377,7 +1377,7 @@ FUNCTION_REFERENCE(
     js_finalization_registry_remove_cell_from_unregister_token_map,
     JSFinalizationRegistry::RemoveCellFromUnregisterTokenMap)
 
-#ifdef V8_HEAP_SANDBOX
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
 FUNCTION_REFERENCE(external_pointer_table_grow_table_function,
                    ExternalPointerTable::GrowTable)
 #endif

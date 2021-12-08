@@ -115,8 +115,8 @@ static int DumpHeapConstants(FILE* out, const char* argv0) {
   // Start up V8.
   std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform.get());
-#ifdef V8_VIRTUAL_MEMORY_CAGE
-  if (!v8::V8::InitializeVirtualMemoryCage()) {
+#ifdef V8_SANDBOX
+  if (!v8::V8::InitializeSandbox()) {
     FATAL("Could not initialize the virtual memory cage");
   }
 #endif
