@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae5ebc8_f549fee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T09:25:02Z",
+      "side": 1,
+      "message": "Is this ready for review? In any case it already looks good with a few nits",
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38213094_46027c73",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T09:25:02Z",
+      "side": 1,
+      "message": ": int",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e38722_2b953443",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T09:25:02Z",
+      "side": 1,
+      "message": "I\u0027d restructure this as follow\n\n  kBackgroundAllocationFailure \u003d 25,\n  kLastReason \u003d kBackgroundAllocationFailure\n  \nThen below\n\n  static_assert(\n    kGarbageCollectionReasonMaxValue \u003d\u003d\n        static_cast\u003cint\u003e(GarbageCollectionReason::kLastReason),\n    \"The value of kGarbageCollectionReasonMaxValue is inconsistent.\")",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 30
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4922fa9d_c14f1a4c",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T09:25:02Z",
+      "side": 1,
+      "message": "Those should probably refer to kGarbageCollectionReasonMaxValue which allows us to remove this sentence.",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 69
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c2738cf_96d613be",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T09:25:02Z",
+      "side": 1,
+      "message": "That\u0027s what the static_assert says. No need to repeat it here.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 62
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
