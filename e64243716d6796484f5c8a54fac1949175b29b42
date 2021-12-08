@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64048aa1_cbb18777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396536
+      },
+      "writtenOn": "2021-12-08T12:40:29Z",
+      "side": 1,
+      "message": "Before adding 3P libs / tools please check out https://chromium.googlesource.com/chromium/src/+/HEAD/docs/adding_to_third_party.md and follow the process",
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf506fd5_697a0e4a",
