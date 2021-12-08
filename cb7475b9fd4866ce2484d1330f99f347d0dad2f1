@@ -16,6 +16,41 @@
       "message": "mlippautz@ I don\u0027t want to overload you with all of the memory order reviews. Is there another good reviewer for these?",
       "revId": "cb7475b9fd4866ce2484d1330f99f347d0dad2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72f1f9c0_a5968587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T19:50:40Z",
+      "side": 1,
+      "message": "I don\u0027t mind to review those changes, but I will be OOO starting next week. Maybe Dominik, Igor, Leszek, or Toon could help out; not sure who is around actually.",
+      "parentUuid": "677f0aaa_73c74394",
+      "revId": "cb7475b9fd4866ce2484d1330f99f347d0dad2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c210b1ce_cabf0c57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T19:50:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cb7475b9fd4866ce2484d1330f99f347d0dad2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
