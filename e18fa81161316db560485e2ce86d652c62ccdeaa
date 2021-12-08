@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "e18fa81161316db560485e2ce86d652c62ccdeaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0b3670_59040022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T12:37:15Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot",
+      "revId": "e18fa81161316db560485e2ce86d652c62ccdeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0507ce08_4cc51611",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T12:37:15Z",
+      "side": 1,
+      "message": "Stop() is not necessary as we only call this on destruction and the effect of Stop() is not actually used anywhere? \n\nShould this be a comment?",
+      "revId": "e18fa81161316db560485e2ce86d652c62ccdeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
