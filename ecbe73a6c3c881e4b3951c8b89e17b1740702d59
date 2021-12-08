@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030a79e0_d18da5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-08T10:37:53Z",
+      "side": 1,
+      "message": "PTAL\n\nJust FYI: I don\u0027t plan to land this before the branch-cut",
+      "revId": "ecbe73a6c3c881e4b3951c8b89e17b1740702d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
