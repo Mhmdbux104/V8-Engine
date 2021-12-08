@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4fcf0e_6765a516",
+        "filename": "src/compiler-dispatcher/lazy-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T15:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5099cbf7_5ab9eafe",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8150a2e3_34654224",
@@ -106,6 +124,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea77796_9cc63b01",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T15:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a85dccc6_388ba6ee",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 13
+      },
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f76f63e_af16108b",
@@ -123,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fce8028_0666df80",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T15:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f76f63e_af16108b",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec7947cd_b74f9972",
@@ -136,6 +196,24 @@
       "writtenOn": "2021-12-08T13:46:07Z",
       "side": 1,
       "message": "Here and below, does it make sense to also check the sizes of pending_background_jobs_/finalizable_jobs_?",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96068e46_5c0bbb08",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T15:04:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec7947cd_b74f9972",
       "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
