@@ -33,6 +33,23 @@
       "message": "LGTM, thanks!\nLeaving to Liviu to +2 though, as I\u0027m only sheriffing.",
       "revId": "ef84c52cc76c2f476cb5047294eca051546441d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c4522c_fdf6fad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-12-08T10:44:15Z",
+      "side": 1,
+      "message": "I think it\u0027s fine for V8 sheriffs to control these configs, as it defines what blocks V8 CQ...",
+      "revId": "ef84c52cc76c2f476cb5047294eca051546441d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
