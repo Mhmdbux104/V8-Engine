@@ -50,6 +50,24 @@
       "message": "Stop() is not necessary as we only call this on destruction and the effect of Stop() is not actually used anywhere? \n\nShould this be a comment?",
       "revId": "e18fa81161316db560485e2ce86d652c62ccdeaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8907722_3cbfaf0a",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T15:54:35Z",
+      "side": 1,
+      "message": "yeah, let me add a comment since it\u0027s weird code.",
+      "parentUuid": "0507ce08_4cc51611",
+      "revId": "e18fa81161316db560485e2ce86d652c62ccdeaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
