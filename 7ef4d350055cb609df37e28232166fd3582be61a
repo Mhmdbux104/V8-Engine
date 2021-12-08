@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c47edc3_4b4d86d7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-08T09:09:34Z",
+      "side": 1,
+      "message": "Sorry for misreading, this is \"ignore_minor_gc\"not \"ignore_minor_mc\".",
+      "parentUuid": "3bd8bc05_8d0036fe",
+      "range": {
+        "startLine": 1205,
+        "startChar": 12,
+        "endLine": 1205,
+        "endChar": 48
+      },
+      "revId": "7ef4d350055cb609df37e28232166fd3582be61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5432c58_ad2ab039",
