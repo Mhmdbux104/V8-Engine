@@ -39,6 +39,30 @@
       },
       "revId": "652e0074c0b7d74084bd6599e677ab4324e70b02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca473a42_b0faf0ac",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-08T03:03:39Z",
+      "side": 1,
+      "message": "Done, I added kGCTypeMinorMarkCompact into v8::GCType by the way.",
+      "parentUuid": "a9105d73_30f992c9",
+      "range": {
+        "startLine": 2179,
+        "startChar": 20,
+        "endLine": 2179,
+        "endChar": 43
+      },
+      "revId": "652e0074c0b7d74084bd6599e677ab4324e70b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
