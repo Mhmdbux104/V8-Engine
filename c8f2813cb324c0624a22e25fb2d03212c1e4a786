@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2c6cd6_97450f18",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-08T17:39:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure if an #include \"include/v8-internal.h\" is necessary.\nThere are other constants (e.g. KB, GB) already used here.",
+      "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

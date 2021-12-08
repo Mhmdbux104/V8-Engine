@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e8e03f_e49a2363",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-08T17:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38213094_46027c73",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 35
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28e38722_2b953443",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-08T09:25:02Z",
       "side": 1,
       "message": "I\u0027d restructure this as follow\n\n  kBackgroundAllocationFailure \u003d 25,\n  kLastReason \u003d kBackgroundAllocationFailure\n  \nThen below\n\n  static_assert(\n    kGarbageCollectionReasonMaxValue \u003d\u003d\n        static_cast\u003cint\u003e(GarbageCollectionReason::kLastReason),\n    \"The value of kGarbageCollectionReasonMaxValue is inconsistent.\")",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 30
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec35049_aeb3b9e8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-08T17:39:28Z",
+      "side": 1,
+      "message": "Done.\n\nTo be consistent with the histogram enumeration nomenclature, maybe kMaxValue would have been better. https://chromium.googlesource.com/chromium/src.git/+/HEAD/tools/metrics/histograms/README.md#Enum-Histograms\n\nBut I see that kLast is used in V8 sort-of consistently. In some places, it\u0027s an element of the enum, in others it\u0027s a separate constexpr.",
+      "parentUuid": "28e38722_2b953443",
       "range": {
         "startLine": 166,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2235f1f_09645e36",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-08T17:39:28Z",
+      "side": 1,
+      "message": "Done, although these counters will probably be eliminated soon.\nIt wasn\u0027t even in counters.h anymore, it was in counters-definitions.h.\nWhat remained from the comment was moved above the definition.",
+      "parentUuid": "4922fa9d_c14f1a4c",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 69
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c2738cf_96d613be",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-12-08T09:25:02Z",
       "side": 1,
       "message": "That\u0027s what the static_assert says. No need to repeat it here.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 62
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1919c0_5b4c23b5",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-08T17:39:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2738cf_96d613be",
       "range": {
         "startLine": 169,
         "startChar": 2,
