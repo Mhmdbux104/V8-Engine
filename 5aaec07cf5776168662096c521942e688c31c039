@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5aaec07cf5776168662096c521942e688c31c039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7158a706_df424e72",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-12-08T18:54:36Z",
+      "side": 1,
+      "message": "This is a bit controversial I think. Should we make first_page() virtual instead? Space::first_page() isn\u0027t super useful with NewSpace, since the SemiSpace stores first/last pages.",
+      "revId": "5aaec07cf5776168662096c521942e688c31c039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
