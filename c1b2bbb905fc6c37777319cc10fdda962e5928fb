@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f67aa7_9a0a0722",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T14:06:28Z",
+      "side": 1,
+      "message": "I guess I\u0027m concerned about making context snapshots have general out-of-control fields, and e.g. someone breaking it by installing an Error.stackTraceLimit accessor that throws, and breaks the rest of the Genesis (which doesn\u0027t check for pending exceptions). Even the global object set-up is a bit inconsistent, it\u0027s a bit of a dark corner of the bootstrapping that I\u0027m not sure is a pattern we want to spread further.",
+      "parentUuid": "eb0b9def_c5a6277f",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
