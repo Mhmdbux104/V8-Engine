@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0b9def_c5a6277f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-08T12:49:55Z",
+      "side": 1,
+      "message": "\u003e I expect this to be a problem for embedders that also provide user land snapshots e.g. Deno too\n\n(Actually, I remember being told by someone from the Deno team about troubles with SharedArrayBuffer in the snapshot, maybe this was what they were talking about..)",
+      "parentUuid": "c8881695_91162204",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
