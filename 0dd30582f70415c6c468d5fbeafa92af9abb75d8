@@ -33,6 +33,24 @@
       "message": "do we need a +1 for NULL termination?",
       "revId": "0dd30582f70415c6c468d5fbeafa92af9abb75d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2420cf_323a1e2b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-08T08:45:52Z",
+      "side": 1,
+      "message": "No, I don\u0027t think so? NULL-terminating is so 1980s, we have the string length now.\n\nI don\u0027t think we should have the terminating NULL, since we already have the string length and write it. If we include the NULL in the length, then we accidentally create a string with ends with the zero character (ValueSerialier does the reading and I don\u0027t want to modify it, as there\u0027s no good reason to). If we don\u0027t include the NULL in the length, then we have one unnecessary byte we then need to read after we\u0027ve read the string.\n\nAlso we can\u0027t rely on the NULL to avoid the length, since then we wouldn\u0027t be able to serialize / deserialize strings which have the NULL character in them.\n\nWriteUtf8 writes the terminating NULL only if there is space, so it\u0027s okay to not have space for it here.\n\n-\u003e Added tests for NULLs inside strings.",
+      "parentUuid": "fc88ef26_48fda3f3",
+      "revId": "0dd30582f70415c6c468d5fbeafa92af9abb75d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
