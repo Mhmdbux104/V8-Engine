@@ -16,6 +16,23 @@
       "message": "Just a minor cleanup.",
       "revId": "b555b468cdf170c200d950ed84f3b3a754d14ec3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe56998a_91190e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T08:41:21Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b555b468cdf170c200d950ed84f3b3a754d14ec3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
