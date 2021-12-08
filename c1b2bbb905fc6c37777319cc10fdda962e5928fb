@@ -144,6 +144,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6306b16_4433d08e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-08T14:08:22Z",
+      "side": 1,
+      "message": "Like the conflicting comments in Genesis::TransferNamedProperties\n\n  // The global template must not create properties that already exist\n  // in the snapshotted global object.\n  \nand\n\n  // If the property is already there we skip it.\n\nor the inconsistency between transferring named properties (which does this check) and indexed properties (which doesn\u0027t).",
+      "parentUuid": "e7f67aa7_9a0a0722",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
