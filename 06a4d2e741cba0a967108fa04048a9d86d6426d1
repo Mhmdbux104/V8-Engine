@@ -94,6 +94,30 @@
       },
       "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a25127_335ff3a8",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-08T07:05:44Z",
+      "side": 1,
+      "message": "\u003e I think you can rebase now.\nWe have rebased and took a look at AddressSpaceReservation. Should the HugePageRange inherit from AddressSpaceReservation? And add a Wrapper API of madvise in AddressSpaceReservation?\n\n\u003e Since this will \"only\" affect Linux and CROS and also requires the Scavenger that doesn\u0027t move pages, I wonder if we can make it work more generally for old space as well.\nYes, our final goal is to enable THP on both young and old generation (at that time we don\u0027t need to prevent page moving) without introduce physical memory fragmentation. But we want do this step by step. Enabling huge page only on new space first makes minor changes to the existing code. And we still get about 1% improvement on Speedometer2(If you have concerns about this, we can keep the flag be false by default). We hope to polish the current common code to meet your requirements first, then extend to old generation. We will send you a design doc after we make a progress.",
+      "parentUuid": "29986dba_0f2233b9",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
