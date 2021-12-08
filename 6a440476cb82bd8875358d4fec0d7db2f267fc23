@@ -33,6 +33,24 @@
       "message": "Might not be a good idea to assign TODOs to people who don\u0027t work on the project anymore :)",
       "revId": "6a440476cb82bd8875358d4fec0d7db2f267fc23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "698500b9_2f8b9607",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 2547,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-08T13:58:28Z",
+      "side": 1,
+      "message": "This was copy-pasted from somewhere else, wasn\u0027t sure if I should do something about it - I\u0027ll assign this to myself instead.",
+      "parentUuid": "98a781d0_922bd501",
+      "revId": "6a440476cb82bd8875358d4fec0d7db2f267fc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
