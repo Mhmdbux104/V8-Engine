@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e44771f1_2fa68cd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-08T19:00:07Z",
+      "side": 1,
+      "message": "LGTM.\n\nWe might want to consider more significant changes to (some of) those tests in the future, but for now this is good enough.",
+      "revId": "eaf4bc73b49663b5cb5e2694897ec215b5e11db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
