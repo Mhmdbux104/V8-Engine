@@ -11,6 +11,7 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/graph.h"
 #include "src/compiler/machine-operator.h"
+#include "src/compiler/simd256-operator.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
@@ -23,8 +24,13 @@ namespace compiler {
 class V8_EXPORT_PRIVATE MachineGraph : public NON_EXPORTED_BASE(ZoneObject) {
  public:
   MachineGraph(Graph* graph, CommonOperatorBuilder* common,
-               MachineOperatorBuilder* machine)
-      : graph_(graph), common_(common), machine_(machine), cache_(zone()) {}
+               MachineOperatorBuilder* machine,
+               Simd256OperatorBuilder* simd256 = nullptr)
+      : graph_(graph),
+        common_(common),
+        machine_(machine),
+        simd256_(simd256),
+        cache_(zone()) {}
   MachineGraph(const MachineGraph&) = delete;
   MachineGraph& operator=(const MachineGraph&) = delete;
 
@@ -77,6 +83,7 @@ class V8_EXPORT_PRIVATE MachineGraph : public NON_EXPORTED_BASE(ZoneObject) {
 
   CommonOperatorBuilder* common() const { return common_; }
   MachineOperatorBuilder* machine() const { return machine_; }
+  Simd256OperatorBuilder* simd256() const { return simd256_; }
   Graph* graph() const { return graph_; }
   Zone* zone() const { return graph()->zone(); }
 
@@ -84,6 +91,7 @@ class V8_EXPORT_PRIVATE MachineGraph : public NON_EXPORTED_BASE(ZoneObject) {
   Graph* graph_;
   CommonOperatorBuilder* common_;
   MachineOperatorBuilder* machine_;
+  Simd256OperatorBuilder* simd256_;
   CommonNodeCache cache_;
   Node* Dead_ = nullptr;
 };
