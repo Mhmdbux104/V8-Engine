@@ -88,6 +88,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b9471093_3c56ca95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-08T10:01:41Z",
+      "side": 1,
+      "message": "src/execution/ LGTM with minor comments.",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d3ede94c_672d5862",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 9
@@ -99,6 +116,29 @@
       "writtenOn": "2021-12-03T09:52:38Z",
       "side": 1,
       "message": "Andreas: I ended up re-introducing the FP in the jump buffer, because when we initialize the stack frame iterator we don\u0027t know the top frame type, so we can\u0027t deduce it from the SP.",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9c2216_1027ad5e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-08T10:01:41Z",
+      "side": 1,
+      "message": "Where did the `!done() ||` part go?",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 22
+      },
       "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +162,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10a93175_cc99c295",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-08T10:01:41Z",
+      "side": 1,
+      "message": "Why is this needed? The existing forward declaration should be enough, no?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c5d72c8_8821ac8d",
         "filename": "src/execution/frames.h",
         "patchSetId": 9
@@ -133,6 +196,52 @@
       "writtenOn": "2021-12-03T14:10:29Z",
       "side": 1,
       "message": "Why don\u0027t you need a #if V8_ENABLE_WEBASSEMBLY here?",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68fc744_f8291db1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-08T10:01:41Z",
+      "side": 1,
+      "message": "nit: please spell out types.",
+      "range": {
+        "startLine": 572,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 8
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bccf506_40c6c108",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4033,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-08T10:01:41Z",
+      "side": 1,
+      "message": "nit: here too. The fact that this is a Handle\u003c...\u003e is relevant information and should be stated explicitly.",
+      "range": {
+        "startLine": 4033,
+        "startChar": 4,
+        "endLine": 4033,
+        "endChar": 8
+      },
       "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
