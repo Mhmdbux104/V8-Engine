@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8881695_91162204",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-08T12:45:02Z",
+      "side": 1,
+      "message": "\u003e Would Node.js be able to instead delete Error.stackTraceLimit before creating the snapshot?\n\nTechnically yes, but this would also apply to other properties, then it feels somewhat weird that this cleanup is done in Node.js - Node.js itself doesn\u0027t necessarily touch any of these, but the users of user land snapshot might, so seems more appropriate for V8 to handle this as part of the startup snapshot feature. I expect this to be a problem for embedders that also provide user land snapshots e.g. Deno too.\n\n\u003e it\u0027s  not clear what should happen in other edge cases\n\nFor now, since the snapshot already handle some of these globals by simply skipping the installation when they already exist in the snapshot (see the comments in Genesis::TransferNamedProperties https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc?q\u003dGenesis::TransferNamedProperties\u0026ss\u003dchromium), I think the behavior that makes the most sense is to follow this convention for other properties. If it turns out that there are any use cases where an overwrite (back to default) is necessary, maybe this can be made configurable. I imagine that if any user wants an overwrite, they can always try saving the default themselves and restoring later though.",
+      "parentUuid": "caf5abc2_146eb2ad",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
