@@ -76,15 +76,15 @@ void IsolateAllocator::InitializeOncePerProcess() {
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   PtrComprCageReservationParams params;
   base::AddressRegion existing_reservation;
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
   // TODO(chromium:1218005) avoid the name collision with
   // v8::internal::VirtualMemoryCage and ideally figure out a clear naming
   // scheme for the different types of virtual memory cages.
 
   // For now, we allow the virtual memory cage to be disabled even when
-  // compiling with v8_enable_virtual_memory_cage. This fallback will be
-  // disallowed in the future, at the latest once ArrayBuffers are referenced
-  // through an offset rather than a raw pointer.
+  // compiling with v8_enable_sandbox. This fallback will be disallowed in the
+  // future, at the latest once ArrayBuffers are referenced through an offset
+  // rather than a raw pointer.
   if (GetProcessWideVirtualMemoryCage()->is_disabled()) {
     CHECK(kAllowBackingStoresOutsideCage);
   } else {

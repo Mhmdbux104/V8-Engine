@@ -26,7 +26,7 @@
 namespace v8 {
 namespace internal {
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE
+#ifdef V8_SANDBOX_IS_AVAILABLE
 
 // Best-effort helper function to determine the size of the userspace virtual
 // address space. Used to determine appropriate cage size and placement.
@@ -311,9 +311,9 @@ void V8VirtualMemoryCage::TearDown() {
   disabled_ = false;
 }
 
-#endif  // V8_VIRTUAL_MEMORY_CAGE_IS_AVAILABLE
+#endif  // V8_SANDBOX_IS_AVAILABLE
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(V8VirtualMemoryCage,
                                 GetProcessWideVirtualMemoryCage)
 #endif

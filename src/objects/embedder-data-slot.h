@@ -46,8 +46,8 @@ class EmbedderDataSlot
   // The raw payload is located in the other "tagged" part of the full pointer
   // and cotains the upper part of aligned address. The raw part is not expected
   // to look like a tagged value.
-  // When V8_HEAP_SANDBOX is defined the raw payload contains an index into the
-  // external pointer table.
+  // When V8_SANDBOXED_EXTERNAL_POINTERS is defined the raw payload contains an
+  // index into the external pointer table.
   static constexpr int kRawPayloadOffset = kTaggedSize - kTaggedPayloadOffset;
 #endif
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;

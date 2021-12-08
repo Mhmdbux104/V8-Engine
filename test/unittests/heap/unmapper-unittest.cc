@@ -235,7 +235,7 @@ class TrackingPageAllocator : public ::v8::PageAllocator {
 
 // This test is currently incompatible with the VirtualMemoryCage. Enable it
 // once the VirtualMemorySpace interface is stable.
-#if !V8_OS_FUCHSIA && !V8_VIRTUAL_MEMORY_CAGE
+#if !V8_OS_FUCHSIA && !V8_SANDBOX
 class SequentialUnmapperTest : public TestWithIsolate {
  public:
   SequentialUnmapperTest() = default;
@@ -257,7 +257,7 @@ class SequentialUnmapperTest : public TestWithIsolate {
     // TrackingPageAllocator.
     // The pointer cage must be destroyed before the virtual memory cage.
     IsolateAllocator::FreeProcessWidePtrComprCageForTesting();
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
     // Reinitialze the virtual memory cage so it uses the TrackingPageAllocator.
     GetProcessWideVirtualMemoryCage()->TearDown();
     constexpr bool use_guard_regions = false;
@@ -277,7 +277,7 @@ class SequentialUnmapperTest : public TestWithIsolate {
     // freed until process teardown.
     IsolateAllocator::FreeProcessWidePtrComprCageForTesting();
 #endif
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
     GetProcessWideVirtualMemoryCage()->TearDown();
 #endif
     i::FLAG_concurrent_sweeping = old_flag_;
@@ -364,7 +364,7 @@ TEST_F(SequentialUnmapperTest, UnmapOnTeardown) {
   tracking_page_allocator()->CheckIsFree(page->address(), page_size);
 #endif  // V8_COMPRESS_POINTERS
 }
-#endif  // !V8_OS_FUCHSIA && !V8_VIRTUAL_MEMORY_CAGE
+#endif  // !V8_OS_FUCHSIA && !V8_SANDBOX
 
 }  // namespace internal
 }  // namespace v8

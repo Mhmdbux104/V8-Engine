@@ -96,7 +96,7 @@ v8::VirtualAddressSpace* GetPlatformVirtualAddressSpace() {
   return vas.get();
 }
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
 v8::PageAllocator* GetVirtualMemoryCagePageAllocator() {
   // TODO(chromium:1218005) remove this code once the cage is no longer
   // optional.
