@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf28f895_07e85062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T14:38:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8d2b7e7353cc29e66e38b5f4a9eebc8f6a7d0f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95c28375_2f332125",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T14:38:52Z",
+      "side": 1,
+      "message": "Should we rename this to SetupStatsTable()?\n\nWhen glancing over the header I was actually wondering where ptr_ is set up.",
+      "range": {
+        "startLine": 33,
+        "startChar": 32,
+        "endLine": 33,
+        "endChar": 56
+      },
+      "revId": "8d2b7e7353cc29e66e38b5f4a9eebc8f6a7d0f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17c081a7_8a6ae012",
+        "filename": "src/logging/counters.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T14:38:52Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES(old_ptr, old_ptr \u003d\u003d ptr) ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "8d2b7e7353cc29e66e38b5f4a9eebc8f6a7d0f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
