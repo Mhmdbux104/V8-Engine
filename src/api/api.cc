@@ -9691,13 +9691,14 @@ DEFINE_ERROR(Error, error)
 #undef DEFINE_ERROR
 
 Local<Message> Exception::CreateMessage(Isolate* isolate,
-                                        Local<Value> exception) {
+                                        Local<Value> exception,
+                                        InspectJsStack inspect_stack) {
   i::Handle<i::Object> obj = Utils::OpenHandle(*exception);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i::HandleScope scope(i_isolate);
-  return Utils::MessageToLocal(
-      scope.CloseAndEscape(i_isolate->CreateMessage(obj, nullptr)));
+  return Utils::MessageToLocal(scope.CloseAndEscape(
+      i_isolate->CreateMessage(obj, nullptr, inspect_stack)));
 }
 
 Local<StackTrace> Exception::GetStackTrace(Local<Value> exception) {

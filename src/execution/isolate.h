@@ -992,8 +992,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool ComputeLocationFromStackTrace(MessageLocation* target,
                                      Handle<Object> exception);
 
-  Handle<JSMessageObject> CreateMessage(Handle<Object> exception,
-                                        MessageLocation* location);
+  Handle<JSMessageObject> CreateMessage(
+      Handle<Object> exception, MessageLocation* location,
+      Exception::InspectJsStack inspect_stack =
+          Exception::InspectJsStack::kYes);
   Handle<JSMessageObject> CreateMessageOrAbort(Handle<Object> exception,
                                                MessageLocation* location);
 

@@ -39,12 +39,21 @@ class V8_EXPORT Exception {
   static Local<Value> WasmRuntimeError(Local<String> message);
   static Local<Value> Error(Local<String> message);
 
+  enum class InspectJsStack {
+    kYes,
+    kNo,
+  };
+
   /**
    * Creates an error message for the given exception.
-   * Will try to reconstruct the original stack trace from the exception value,
-   * or capture the current stack trace if not available.
+   * Will try to reconstruct the original stack trace and source location from
+   * the exception value.
+   * If reconstruction fails and InspectJsStack::kYes was passed, will capture
+   * a new stack trace instead.
    */
-  static Local<Message> CreateMessage(Isolate* isolate, Local<Value> exception);
+  static Local<Message> CreateMessage(
+      Isolate* isolate, Local<Value> exception,
+      InspectJsStack inspect_stack = InspectJsStack::kYes);
 
   /**
    * Returns the original stack trace that was captured at the creation time

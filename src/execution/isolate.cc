@@ -2303,30 +2303,37 @@ bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
   return false;
 }
 
-Handle<JSMessageObject> Isolate::CreateMessage(Handle<Object> exception,
-                                               MessageLocation* location) {
+Handle<JSMessageObject> Isolate::CreateMessage(
+    Handle<Object> exception, MessageLocation* location,
+    Exception::InspectJsStack inspect_stack) {
   Handle<FixedArray> stack_trace_object;
-  if (capture_stack_trace_for_uncaught_exceptions_) {
-    if (exception->IsJSError()) {
-      // We fetch the stack trace that corresponds to this error object.
-      // If the lookup fails, the exception is probably not a valid Error
-      // object. In that case, we fall through and capture the stack trace
-      // at this throw site.
-      stack_trace_object =
-          GetDetailedStackTrace(Handle<JSObject>::cast(exception));
-    }
-    if (stack_trace_object.is_null()) {
-      // Not an error object, we capture stack and location at throw site.
-      stack_trace_object = CaptureCurrentStackTrace(
-          stack_trace_for_uncaught_exceptions_frame_limit_,
-          stack_trace_for_uncaught_exceptions_options_);
-    }
+  if (exception->IsJSError()) {
+    // We fetch the stack trace that corresponds to this error object.
+    // If the lookup fails, the exception is probably not a valid Error
+    // object. In that case, we will capture the stack trace
+    // if we are allowed to look at the stack.
+    stack_trace_object =
+        GetDetailedStackTrace(Handle<JSObject>::cast(exception));
   }
+  if (stack_trace_object.is_null() &&
+      capture_stack_trace_for_uncaught_exceptions_ &&
+      inspect_stack == Exception::InspectJsStack::kYes) {
+    // Not an error object, we capture stack and location at throw site.
+    stack_trace_object = CaptureCurrentStackTrace(
+        stack_trace_for_uncaught_exceptions_frame_limit_,
+        stack_trace_for_uncaught_exceptions_options_);
+  }
+
   MessageLocation computed_location;
   if (location == nullptr &&
       (ComputeLocationFromException(&computed_location, exception) ||
-       ComputeLocationFromStackTrace(&computed_location, exception) ||
-       ComputeLocation(&computed_location))) {
+       ComputeLocationFromStackTrace(&computed_location, exception))) {
+    location = &computed_location;
+  } else if (location == nullptr &&
+             inspect_stack == Exception::InspectJsStack::kYes &&
+             ComputeLocation(&computed_location)) {
+    // Only try to compute the location from the stack if we are allowed to do
+    // so and if reconstruction from the exception/stacktrace failed.
     location = &computed_location;
   }
 
