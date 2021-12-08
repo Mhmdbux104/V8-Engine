@@ -34,6 +34,24 @@
       "parentUuid": "d81350dc_4e0ddb0c",
       "revId": "4c64a45bd23f48b8d27cd01cb83f6c0f48a50e03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25016f8_3181fdc3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 2686,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-08T10:21:40Z",
+      "side": 1,
+      "message": "That makes sense to me.",
+      "parentUuid": "407d8ada_0644ac60",
+      "revId": "4c64a45bd23f48b8d27cd01cb83f6c0f48a50e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

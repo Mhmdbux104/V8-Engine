@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5961c6b_f031d4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-08T10:21:40Z",
+      "side": 1,
+      "message": "Lgtm, thanks Joyee! I have last one comment about reusing the class scope instead of creating a new one; but I also don\u0027t feel _super_ strongly about it. Just please look at what works best and make a judgment call.",
+      "revId": "6a440476cb82bd8875358d4fec0d7db2f267fc23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

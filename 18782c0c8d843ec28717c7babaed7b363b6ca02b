@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e227c5e1_f2960477",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 2818,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-08T10:21:40Z",
+      "side": 1,
+      "message": "Mh, I guess that means that before this cl code like\n  class A { a\u003d1; #b\u003d2 }\n  \nwould have invalidly failed at the \"a\" rather than \"#b\" even though a is perfectly fine?\n  \nEither way, sounds good that you\u0027re fixing it :)",
+      "parentUuid": "1bb2b850_00a297c6",
+      "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91d53836_bd243fec",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 29
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Because the original_scope has already_resolved_ set during deserialization and the parser won\u0027t be able to call all the Declare variable methods on it (unless we flip this bit after deserialization, or use a already_resolved() that knows about this)",
       "parentUuid": "91d53836_bd243fec",
+      "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfca7bb9_685eeba8",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 1103,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-08T10:21:40Z",
+      "side": 1,
+      "message": "Reopening the scope doesn\u0027t seem like a worse hack to me than creating a new one and swapping. We ResetAfterPreparsing elsewhere too, so you could do something equivalent (ReopenForInitializerParsing or something)",
+      "parentUuid": "3cd4ca5d_68cae5c3",
       "revId": "18782c0c8d843ec28717c7babaed7b363b6ca02b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
