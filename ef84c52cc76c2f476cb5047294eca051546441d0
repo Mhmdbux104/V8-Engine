@@ -16,6 +16,23 @@
       "message": "PTAL. Need to watch this right after it lands, not that someone breaks MSVC right before.",
       "revId": "ef84c52cc76c2f476cb5047294eca051546441d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a03ee48_f2fc7126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-08T09:25:48Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nLeaving to Liviu to +2 though, as I\u0027m only sheriffing.",
+      "revId": "ef84c52cc76c2f476cb5047294eca051546441d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
