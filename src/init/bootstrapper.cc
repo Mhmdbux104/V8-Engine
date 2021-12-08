@@ -534,7 +534,8 @@ V8_NOINLINE Handle<JSFunction> SimpleCreateFunction(Isolate* isolate,
                                                     Builtin call, int len,
                                                     bool adapt) {
   DCHECK(Builtins::HasJSLinkage(call));
-  name = String::Flatten(isolate, name, AllocationType::kOld);
+  name = String::Flatten(isolate, name, String::kAssertCannotMigrateInParallel,
+                         AllocationType::kOld);
   Handle<JSFunction> fun =
       CreateFunctionForBuiltinWithoutPrototype(isolate, name, call);
   // Make the resulting JSFunction object fast.

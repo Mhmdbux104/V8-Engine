@@ -64,6 +64,20 @@ bool StringComparator::Equals(
         is_equal = Equals<uint16_t, uint16_t>(&state_1_, &state_2_, to_check);
       }
     }
+    // If one of the strings migrated maps concurrently, restart the current
+    // iteration.
+    bool revisited = false;
+    if (state_1_.revisit_info_ &&
+        state_1_.revisit_info_->ShouldRevisit(kAcquireLoad)) {
+      state_1_.revisit_info_->Revisit(&state_1_, access_guard);
+      revisited = true;
+    }
+    if (state_2_.revisit_info_ &&
+        state_2_.revisit_info_->ShouldRevisit(kAcquireLoad)) {
+      state_2_.revisit_info_->Revisit(&state_2_, access_guard);
+      revisited = true;
+    }
+    if (revisited) continue;
     // Looping done.
     if (!is_equal) return false;
     length -= to_check;

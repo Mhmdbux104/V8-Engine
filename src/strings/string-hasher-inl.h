@@ -49,6 +49,24 @@ uint32_t StringHasher::GetTrivialHash(int length) {
 template <typename char_t>
 uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
                                             uint64_t seed) {
+  constexpr bool kDoNotUseRelaxedLoad = false;
+  return HashSequentialStringImpl<kDoNotUseRelaxedLoad>(chars_raw, length,
+                                                        seed);
+}
+
+template <typename char_t>
+uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
+                                            uint64_t seed, RelaxedLoadTag) {
+  constexpr bool kUseRelaxedLoad = true;
+  return HashSequentialStringImpl<kUseRelaxedLoad>(chars_raw, length, seed);
+}
+
+template <bool use_relaxed_load, typename char_t>
+uint32_t StringHasher::HashSequentialStringImpl(const char_t* chars_raw,
+                                                int length, uint64_t seed) {
+#define LOAD_MAYBE_RELAXED(x) \
+  CharTraits<uchar>::template LoadMaybeRelaxed<use_relaxed_load>(x)
+
   STATIC_ASSERT(std::is_integral<char_t>::value);
   STATIC_ASSERT(sizeof(char_t) <= 2);
   using uchar = typename std::make_unsigned<char_t>::type;
@@ -56,16 +74,17 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
   DCHECK_LE(0, length);
   DCHECK_IMPLIES(0 < length, chars != nullptr);
   if (length >= 1) {
-    if (IsDecimalDigit(chars[0]) && (length == 1 || chars[0] != '0')) {
+    uchar char0 = LOAD_MAYBE_RELAXED(chars);
+    if (IsDecimalDigit(char0) && (length == 1 || char0 != '0')) {
       if (length <= String::kMaxArrayIndexSize) {
         // Possible array index; try to compute the array index hash.
-        uint32_t index = chars[0] - '0';
+        uint32_t index = char0 - '0';
         int i = 1;
         do {
           if (i == length) {
             return MakeArrayIndexHash(index, length);
           }
-        } while (TryAddArrayIndexChar(&index, chars[i++]));
+        } while (TryAddArrayIndexChar(&index, LOAD_MAYBE_RELAXED(&chars[i++])));
       }
       // The following block wouldn't do anything on 32-bit platforms,
       // because kMaxArrayIndexSize == kMaxIntegerIndexSize there, and
@@ -85,10 +104,11 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
         const uchar* end = &chars[length];
         while (chars != end) {
           if (is_integer_index == 0 &&
-              !TryAddIntegerIndexChar(&index_big, *chars)) {
+              !TryAddIntegerIndexChar(&index_big, LOAD_MAYBE_RELAXED(chars))) {
             is_integer_index = String::kIsNotIntegerIndexMask;
           }
-          running_hash = AddCharacterCore(running_hash, *chars++);
+          running_hash =
+              AddCharacterCore(running_hash, LOAD_MAYBE_RELAXED(chars++));
         }
         uint32_t hash = (GetHashCore(running_hash) << String::kHashShift) |
                         is_integer_index;
@@ -115,11 +135,12 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
   uint32_t running_hash = static_cast<uint32_t>(seed);
   const uchar* end = &chars[length];
   while (chars != end) {
-    running_hash = AddCharacterCore(running_hash, *chars++);
+    running_hash = AddCharacterCore(running_hash, LOAD_MAYBE_RELAXED(chars++));
   }
-
   return (GetHashCore(running_hash) << String::kHashShift) |
          String::kIsNotIntegerIndexMask;
+
+#undef LOAD_MAYBE_RELAXED
 }
 
 std::size_t SeededStringHasher::operator()(const char* name) const {
