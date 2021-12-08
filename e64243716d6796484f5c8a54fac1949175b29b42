@@ -16,6 +16,207 @@
       "message": "Camillo, is this something you could have a look at as well?",
       "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8beed1_ed806234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "Thanks for the contribution, looks nice!",
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf506fd5_697a0e4a",
+        "filename": "tools/heap-layout/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "I think we can drop the readme and include the information directly in the index.html. \n- The tools will be automatically hosted on http://v8.dev/tools\n- Please add a link to your tool in tools/index.html",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf05be3b_04738ac6",
+        "filename": "tools/heap-layout/heap-layout-viewer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "Please convert all .js files into moduels ending in .mjs and import dependencies (and you can drop the the \u0027use strict\u0027 in that case as well)",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2973e60_53240819",
+        "filename": "tools/heap-layout/helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "Let\u0027s avoid some duplication:\n- convert everything to js modules \n- let\u0027s create a separate tools/js folder maybe and put common helpers in there so we can share code between various tools",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e51f4fd_7b9b516b",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "please update copyright dates in all newly created files.",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081e6498_c52cc5ec",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "While stylish :) I\u0027d prefer dropping non-essential dependencies so we can keep these tools as self-hosted as possible.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 79
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a9a22a_fd279026",
+        "filename": "tools/heap-layout/trace-file-reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "nit: maybe put this into a separate helper class (within trace-file-reader.mjs) and avoid inner functions.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a346d68d_77aaeb03",
+        "filename": "tools/heap-layout/trace-file-reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "nit: please initialize regexps only once (here and below)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 40
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a677c6_b5ba8e31",
+        "filename": "tools/heap-layout/trace-file-reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-08T12:17:06Z",
+      "side": 1,
+      "message": "nit: console.error",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
