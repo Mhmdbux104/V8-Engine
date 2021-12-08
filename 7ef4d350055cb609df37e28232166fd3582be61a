@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd8bc05_8d0036fe",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1205,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-08T09:07:53Z",
+      "side": 1,
+      "message": "We believe that before a major gc, the layout of the heap is relatively compact. Only after the major gc, the locality of the heap will be greatly affected. \nSo we think that the layout changes in the minor gc process do not need too much attention.",
+      "parentUuid": "76819207_2d8406dc",
+      "range": {
+        "startLine": 1205,
+        "startChar": 12,
+        "endLine": 1205,
+        "endChar": 48
+      },
+      "revId": "7ef4d350055cb609df37e28232166fd3582be61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5432c58_ad2ab039",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-12-08T08:49:18Z",
       "side": 1,
       "message": "nit: #include \u003ciostream\u003e",
+      "revId": "7ef4d350055cb609df37e28232166fd3582be61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d9c932_3e5eb42c",
+        "filename": "src/heap/heap-layout-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-08T09:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5432c58_ad2ab039",
       "revId": "7ef4d350055cb609df37e28232166fd3582be61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
