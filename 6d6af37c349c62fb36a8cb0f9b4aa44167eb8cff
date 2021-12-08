@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d7da08_1654643e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-08T13:46:07Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5099cbf7_5ab9eafe",
+        "filename": "src/compiler-dispatcher/lazy-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-08T13:46:07Z",
+      "side": 1,
+      "message": "if (DEBUG_BOOL) { or #ifdef DEBUG",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8150a2e3_34654224",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-08T13:46:07Z",
+      "side": 1,
+      "message": "Currently this field is not sandbox friendly. Please add a TODO(v8:10391): define the field as ExternalPointer",
+      "range": {
+        "startLine": 143,
+        "startChar": 7,
+        "endLine": 143,
+        "endChar": 13
+      },
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f76f63e_af16108b",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-08T13:46:07Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7947cd_b74f9972",
+        "filename": "test/unittests/compiler-dispatcher/compiler-dispatcher-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-08T13:46:07Z",
+      "side": 1,
+      "message": "Here and below, does it make sense to also check the sizes of pending_background_jobs_/finalizable_jobs_?",
+      "revId": "6d6af37c349c62fb36a8cb0f9b4aa44167eb8cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
