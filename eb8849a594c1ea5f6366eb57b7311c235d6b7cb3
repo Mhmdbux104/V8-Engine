@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044b8549_3f0ef67d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1171339
+      },
+      "writtenOn": "2021-12-08T08:48:10Z",
+      "side": 1,
+      "message": "triggering manual reindex",
+      "revId": "eb8849a594c1ea5f6366eb57b7311c235d6b7cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
