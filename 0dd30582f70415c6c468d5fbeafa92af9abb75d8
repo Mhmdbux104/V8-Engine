@@ -51,6 +51,24 @@
       "parentUuid": "fc88ef26_48fda3f3",
       "revId": "0dd30582f70415c6c468d5fbeafa92af9abb75d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799e8e4c_c445a236",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-08T11:51:05Z",
+      "side": 1,
+      "message": "Blergh, and of course it was defaulting to \"sure there is space\". So I need to pass the length explicitly to avoid the illegal write asan was complaining about.",
+      "parentUuid": "ac2420cf_323a1e2b",
+      "revId": "0dd30582f70415c6c468d5fbeafa92af9abb75d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
