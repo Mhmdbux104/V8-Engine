@@ -118,6 +118,30 @@
       },
       "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140f835c_661c36e2",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-08T09:01:46Z",
+      "side": 1,
+      "message": "\u003e \u003e I think you can rebase now.\n\u003e We have rebased and took a look at AddressSpaceReservation. Should the HugePageRange inherit from AddressSpaceReservation? And add a Wrapper API of madvise in AddressSpaceReservation?\n\u003e \n\nYes, I think it should be integrated in \n- v8::VirtualAddressSpace\n- v8::base::AddressSpace\n\nGoing forward we will establish and use these abstractions instead of PageAllocator and friends.\n\nIt may still take a while until they are fully used but implementing them there means your changes will automatically work.\n\n\u003e \u003e Since this will \"only\" affect Linux and CROS and also requires the Scavenger that doesn\u0027t move pages, I wonder if we can make it work more generally for old space as well.\n\u003e Yes, our final goal is to enable THP on both young and old generation (at that time we don\u0027t need to prevent page moving) without introduce physical memory fragmentation. But we want do this step by step. Enabling huge page only on new space first makes minor changes to the existing code. And we still get about 1% improvement on Speedometer2(If you have concerns about this, we can keep the flag be false by default). We hope to polish the current common code to meet your requirements first, then extend to old generation. We will send you a design doc after we make a progress.\n\nThe concern is that we will try to remove Scavenge in 2022. We have a hard time justfiying the added complexity for something that we actively want to get rid of soon and is only supported for a narrow range of platforms.\n\nThat\u0027s why I asked whether you can lookd at the old generation: I think if it worked there as well, then we would have a general path forward, independent of Scavenger.",
+      "parentUuid": "92a25127_335ff3a8",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
