@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbc981a_b4537d07",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9c2216_1027ad5e",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 22
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f42608_e624f0f8",
@@ -156,6 +180,24 @@
       "writtenOn": "2021-12-03T14:10:29Z",
       "side": 1,
       "message": "Nit: Don\u0027t you need {state} only later after the stack pointer validation?",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5ac7719_f25a552f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f42608_e624f0f8",
       "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2536fef_f6a4e058",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10a93175_cc99c295",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 34
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c5d72c8_8821ac8d",
@@ -200,6 +266,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c8882b_d91ef0c0",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c5d72c8_8821ac8d",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b68fc744_f8291db1",
@@ -213,6 +297,30 @@
       "writtenOn": "2021-12-08T10:01:41Z",
       "side": 1,
       "message": "nit: please spell out types.",
+      "range": {
+        "startLine": 572,
+        "startChar": 4,
+        "endLine": 572,
+        "endChar": 8
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8390d11_b76e2b3f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b68fc744_f8291db1",
       "range": {
         "startLine": 572,
         "startChar": 4,
@@ -246,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e49590_dd635315",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4033,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bccf506_40c6c108",
+      "range": {
+        "startLine": 4033,
+        "startChar": 4,
+        "endLine": 4033,
+        "endChar": 8
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b74f54fc_a8269d24",
@@ -263,6 +395,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf6a345_d12a8b41",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b74f54fc_a8269d24",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e184367c_a76141e3",
@@ -276,6 +426,30 @@
       "writtenOn": "2021-12-07T12:44:59Z",
       "side": 1,
       "message": "So\n  DCHECK_NE(next_, this);\nshould always hold? If so, please add it.",
+      "range": {
+        "startLine": 51,
+        "startChar": 48,
+        "endLine": 51,
+        "endChar": 53
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67a9afd_2290ddf1",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "The DCHECK wouldn\u0027t hold on tear down. What I meant is that when this happens the three lines below are not correct in the sense that they don\u0027t remove the last element from the list, but this is ok since we are tearing down the isolate anyway.",
+      "parentUuid": "e184367c_a76141e3",
       "range": {
         "startLine": 51,
         "startChar": 48,
@@ -309,6 +483,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c096dba_baf3515b",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa10186_397a76e5",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15ed69af_6d7d6269",
@@ -322,6 +520,30 @@
       "writtenOn": "2021-12-07T12:44:59Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 58,
+        "endChar": 17
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aee65ad_6adc0307",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ed69af_6d7d6269",
       "range": {
         "startLine": 58,
         "startChar": 16,
@@ -349,6 +571,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8966f2d9_78bb4e94",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cbf8015_899e958c",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79f84595_51adfa0e",
@@ -362,6 +602,30 @@
       "writtenOn": "2021-12-07T12:44:59Z",
       "side": 1,
       "message": "no need for explicit",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddf8eea_f8368178",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f84595_51adfa0e",
       "range": {
         "startLine": 93,
         "startChar": 2,
@@ -395,6 +659,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3cd3807_433c3ec7",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae28e5a4_84d71887",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c64465_d9b5edb6",
@@ -418,6 +706,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b49979_947bfca0",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c64465_d9b5edb6",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "520c9dac_95326fda",
@@ -431,6 +743,24 @@
       "writtenOn": "2021-12-03T14:10:29Z",
       "side": 1,
       "message": "Can you mention that this is a circular list, i.e. that the last entry points to the first one?",
+      "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a8e593_b86ba516",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-08T10:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "520c9dac_95326fda",
       "revId": "79e23a6da0a5fd97ab88709af09c1db4c6f618ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
