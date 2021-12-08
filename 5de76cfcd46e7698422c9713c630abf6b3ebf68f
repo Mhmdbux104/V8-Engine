@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2891b96d_32f2dd97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-08T18:23:23Z",
+      "side": 1,
+      "message": "Leszek, Jakob: This came out of recent investigations with Simon and Jaro, where we concluded that nowadays we won\u0027t need to hold on to code objects anymore from stack frames, but can just stick to bytecode offsets (also for Wasm).\nPlease take a look.\n\nthanks,\nBenedikt\n\n",
+      "revId": "5de76cfcd46e7698422c9713c630abf6b3ebf68f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
