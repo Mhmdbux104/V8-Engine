@@ -347,17 +347,6 @@ declare_args() {
   # temporary object, if enabled it will be kept alive by the parent Script.
   # This is only used by nodejs.
   v8_scriptormodule_legacy_lifetime = false
-
-  # If enabled, the receiver is always included in the actual and formal
-  # parameter count of function with JS linkage.
-  # TODO(v8:11112): Remove once all architectures support the flag and it is
-  # enabled unconditionally.
-  v8_include_receiver_in_argc =
-      v8_current_cpu == "x86" || v8_current_cpu == "x64" ||
-      v8_current_cpu == "arm" || v8_current_cpu == "arm64" ||
-      v8_current_cpu == "mips64el" || v8_current_cpu == "mipsel" ||
-      v8_current_cpu == "loong64" || v8_current_cpu == "riscv64" ||
-      v8_current_cpu == "ppc64" || v8_current_cpu == "s390x"
 }
 
 # Derived defaults.
@@ -964,9 +953,6 @@ config("features") {
   }
   if (v8_advanced_bigint_algorithms) {
     defines += [ "V8_ADVANCED_BIGINT_ALGORITHMS" ]
-  }
-  if (v8_include_receiver_in_argc) {
-    defines += [ "V8_INCLUDE_RECEIVER_IN_ARGC" ]
   }
 }
 
