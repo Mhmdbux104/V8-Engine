@@ -136,6 +136,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63af6a94_024b51cb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-09T12:24:38Z",
+      "side": 1,
+      "message": "I\u0027m leaving it as it is. We\u0027re not using kMaxValue for enumerations in V8.",
+      "parentUuid": "37b07c78_5225565a",
+      "range": {
+        "startLine": 166,
+        "startChar": 2,
+        "endLine": 166,
+        "endChar": 30
+      },
+      "revId": "b7f7b5517370f84a8bdbb68f0a2823e501cdc0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4922fa9d_c14f1a4c",

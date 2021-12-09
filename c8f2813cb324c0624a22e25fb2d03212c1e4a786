@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a957f40c_766f70ca",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-09T12:24:38Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "b0da60c8_83e38b01",
+      "range": {
+        "startLine": 1466,
+        "startChar": 10,
+        "endLine": 1466,
+        "endChar": 18
+      },
+      "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc2c6cd6_97450f18",
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "That\u0027s probably an oversight. I think we can add the include.",
       "parentUuid": "bc2c6cd6_97450f18",
+      "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1fe6fc_d53682ec",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-09T12:24:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02bbc49b_11a9ab06",
       "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
