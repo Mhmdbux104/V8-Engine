@@ -44,6 +44,7 @@ class JSSegmenter : public TorqueGeneratedJSSegmenter<JSSegmenter, JSObject> {
   V8_EXPORT_PRIVATE static const std::set<std::string>& GetAvailableLocales();
 
   Handle<String> GranularityAsString(Isolate* isolate) const;
+  Handle<String> LineBreakStyleAsString(Isolate* isolate) const;
 
   // Segmenter accessors.
   DECL_ACCESSORS(icu_break_iterator, Managed<icu::BreakIterator>)
@@ -54,7 +55,8 @@ class JSSegmenter : public TorqueGeneratedJSSegmenter<JSSegmenter, JSObject> {
   enum class Granularity {
     GRAPHEME,  // for character-breaks
     WORD,      // for word-breaks
-    SENTENCE   // for sentence-breaks
+    SENTENCE,  // for sentence-breaks
+    LINE       // for line-breaks
   };
   inline void set_granularity(Granularity granularity);
   inline Granularity granularity() const;
@@ -62,12 +64,28 @@ class JSSegmenter : public TorqueGeneratedJSSegmenter<JSSegmenter, JSObject> {
   Handle<String> static GetGranularityString(Isolate* isolate,
                                              Granularity granularity);
 
+  enum class LineBreakStyle {
+    STRICT,  // for strict
+    NORMAL,  // for normal
+    LOOSE    // for loose
+  };
+  inline void set_line_break_style(LineBreakStyle line_break_style);
+  inline LineBreakStyle line_break_style() const;
+
+  Handle<String> static GetLineBreakStyleString(
+      Isolate* isolate, LineBreakStyle line_break_style);
+
   // Bit positions in |flags|.
   DEFINE_TORQUE_GENERATED_JS_SEGMENTER_FLAGS()
 
   STATIC_ASSERT(Granularity::GRAPHEME <= GranularityBits::kMax);
   STATIC_ASSERT(Granularity::WORD <= GranularityBits::kMax);
   STATIC_ASSERT(Granularity::SENTENCE <= GranularityBits::kMax);
+  STATIC_ASSERT(Granularity::LINE <= GranularityBits::kMax);
+
+  STATIC_ASSERT(LineBreakStyle::STRICT <= LineBreakStyleBits::kMax);
+  STATIC_ASSERT(LineBreakStyle::NORMAL <= LineBreakStyleBits::kMax);
+  STATIC_ASSERT(LineBreakStyle::LOOSE <= LineBreakStyleBits::kMax);
 
   DECL_PRINTER(JSSegmenter)
 

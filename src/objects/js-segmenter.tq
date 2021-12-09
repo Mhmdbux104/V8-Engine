@@ -6,8 +6,11 @@
 
 type JSSegmenterGranularity extends int32
 constexpr 'JSSegmenter::Granularity';
+type JSSegmenterLineBreakStyle extends int32
+constexpr 'JSSegmenter::LineBreakStyle';
 bitfield struct JSSegmenterFlags extends uint31 {
   granularity: JSSegmenterGranularity: 2 bit;
+  line_break_style: JSSegmenterLineBreakStyle: 2 bit;
 }
 
 extern class JSSegmenter extends JSObject {

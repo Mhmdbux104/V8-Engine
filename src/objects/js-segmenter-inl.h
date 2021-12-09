@@ -36,6 +36,17 @@ inline JSSegmenter::Granularity JSSegmenter::granularity() const {
   return GranularityBits::decode(flags());
 }
 
+inline void JSSegmenter::set_line_break_style(LineBreakStyle line_break_style) {
+  DCHECK_GE(LineBreakStyleBits::kMax, line_break_style);
+  int hints = flags();
+  hints = LineBreakStyleBits::update(hints, line_break_style);
+  set_flags(hints);
+}
+
+inline JSSegmenter::LineBreakStyle JSSegmenter::line_break_style() const {
+  return LineBreakStyleBits::decode(flags());
+}
+
 }  // namespace internal
 }  // namespace v8
 

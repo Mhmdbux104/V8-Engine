@@ -90,6 +90,11 @@ MaybeHandle<Object> JSSegments::Containing(Isolate* isolate,
 
 namespace {
 
+bool CurrentSegmentIsHardBreak(icu::BreakIterator* break_iterator) {
+  int32_t rule_status = break_iterator->getRuleStatus();
+  return rule_status >= UBRK_LINE_HARD && rule_status < UBRK_LINE_HARD_LIMIT;
+}
+
 bool CurrentSegmentIsWordLike(icu::BreakIterator* break_iterator) {
   int32_t rule_status = break_iterator->getRuleStatus();
   return (rule_status >= UBRK_WORD_NUMBER &&
@@ -151,22 +156,39 @@ MaybeHandle<Object> JSSegments::CreateSegmentDataObject(
   DCHECK(maybe_create_input.FromJust());
   USE(maybe_create_input);
 
-  Handle<Object> is_word_like;
   // 10. Let granularity be segmenter.[[SegmenterGranularity]].
   // 11. If granularity is "word", then
   if (granularity == JSSegmenter::Granularity::WORD) {
     // a. Let isWordLike be a Boolean value indicating whether the word segment
     //    segment in string is "word-like" according to locale
     //    segmenter.[[Locale]].
-    is_word_like = CurrentSegmentIsWordLike(break_iterator)
-                       ? factory->true_value()
-                       : factory->false_value();
+    Handle<Object> is_word_like = CurrentSegmentIsWordLike(break_iterator)
+                                      ? factory->true_value()
+                                      : factory->false_value();
     // b. Perform ! CreateDataPropertyOrThrow(result, "isWordLike", isWordLike).
     Maybe<bool> maybe_create_is_word_like = JSReceiver::CreateDataProperty(
         isolate, result, factory->isWordLike_string(), is_word_like,
         Just(kDontThrow));
     DCHECK(maybe_create_is_word_like.FromJust());
     USE(maybe_create_is_word_like);
+  }
+  // x. If granularity is "line", then
+  if (granularity == JSSegmenter::Granularity::LINE) {
+    // a. Let isHardBreak be a Boolean value indicating whether the position
+    // after the segment in string is a hard, or mandatory, line break, but not
+    // a soft line breaks at which a line break is acceptable but not required,
+    // according to locale segmenter.[[Locale]] and
+    // segmenter.[[SegmenterLineBreakStyle]].
+    Handle<Object> is_hard_break = CurrentSegmentIsHardBreak(break_iterator)
+                                       ? factory->true_value()
+                                       : factory->false_value();
+    // b. Perform ! CreateDataPropertyOrThrow(result, "isHardBreak",
+    // isHardBreak).
+    Maybe<bool> maybe_create_is_hard_break = JSReceiver::CreateDataProperty(
+        isolate, result, factory->isHardBreak_string(), is_hard_break,
+        Just(kDontThrow));
+    DCHECK(maybe_create_is_hard_break.FromJust());
+    USE(maybe_create_is_hard_break);
   }
   return result;
 }

@@ -58,11 +58,13 @@
   V(_, ignorePunctuation_string, "ignorePunctuation")               \
   V(_, Invalid_Date_string, "Invalid Date")                         \
   V(_, integer_string, "integer")                                   \
+  V(_, isHardBreak_string, "isHardBreak")                           \
   V(_, isWordLike_string, "isWordLike")                             \
   V(_, kana_string, "kana")                                         \
   V(_, language_string, "language")                                 \
   V(_, languageDisplay_string, "languageDisplay")                   \
   V(_, letter_string, "letter")                                     \
+  V(_, lineBreakStyle_string, "lineBreakStyle")                     \
   V(_, list_string, "list")                                         \
   V(_, literal_string, "literal")                                   \
   V(_, locale_string, "locale")                                     \
