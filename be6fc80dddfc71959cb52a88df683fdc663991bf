@@ -52,6 +52,24 @@
       "parentUuid": "97c259a1_73b04e95",
       "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f874be7_a67ae873",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2021-12-09T14:13:14Z",
+      "side": 1,
+      "message": "LoongArch\u0027s calling convention is a bit like RISC-V, maybe you could see chapter 18.2 of https://riscv.org/wp-content/uploads/2015/01/riscv-calling.pdf.\nThe problem is when there are more than eight floating-point parameters, LoongArch and RISC-V will try to pass the others in integer parameter registers, but other platforms will pass them on the stack.",
+      "parentUuid": "5e14b001_b55a86d7",
+      "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
