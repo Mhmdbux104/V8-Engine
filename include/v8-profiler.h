@@ -261,6 +261,11 @@ enum class CpuProfilingStatus {
   kErrorTooManyProfilers
 };
 
+struct CpuProfilingResult {
+  uint32_t id;
+  CpuProfilingStatus status;
+};
+
 /**
  * Delegate for when max samples reached and samples are discarded.
  */
@@ -368,6 +373,10 @@ class V8_EXPORT CpuProfiler {
       Local<String> title, CpuProfilingOptions options,
       std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
 
+  CpuProfilingResult StartProfiling(
+      CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
   /**
    * Starts profiling with the same semantics as above, except with expanded
    * parameters.
@@ -394,7 +403,7 @@ class V8_EXPORT CpuProfiler {
    * Stops collecting CPU profile with a given title and returns it.
    * If the title given is empty, finishes the last profile started.
    */
-  CpuProfile* StopProfiling(Local<String> title);
+  CpuProfile* StopProfiling(Local<String> title, uint32_t id = 0);
 
   /**
    * Generate more detailed source positions to code objects. This results in
