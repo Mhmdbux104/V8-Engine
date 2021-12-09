@@ -260,6 +260,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fb5de5f_7ac9d010",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-09T16:12:46Z",
+      "side": 1,
+      "message": "Oh man I\u0027m so sorry. I was confused myself between the String version of indexOf, which does the clamping, and the Array version of indexOf, which does handle relative indexing.\n\nSorry to send you on a wild goose chase. :(",
+      "parentUuid": "de3924f0_d37c9823",
+      "range": {
+        "startLine": 2410,
+        "startChar": 23,
+        "endLine": 2410,
+        "endChar": 73
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a87bb7a3_a4a00c02",
         "filename": "test/mjsunit/typedarray-helpers.js",
         "patchSetId": 2
