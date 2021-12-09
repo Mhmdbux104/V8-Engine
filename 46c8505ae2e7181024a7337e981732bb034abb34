@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4e9e39_11d4b176",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3455,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c64437d_7b0d8ec0",
+      "range": {
+        "startLine": 3455,
+        "startChar": 4,
+        "endLine": 3455,
+        "endChar": 8
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c4362cb_55431e87",
@@ -129,6 +153,30 @@
       "side": 1,
       "message": "I agree with your choice here and the \"easier to see it won\u0027t do OOB\" reason.\n\nWould you please also add a comment on that this can happen if the TA got resized when doing ToInteger on the 2nd parameter of lastIndexOf.",
       "parentUuid": "8c4362cb_55431e87",
+      "range": {
+        "startLine": 3513,
+        "startChar": 0,
+        "endLine": 3513,
+        "endChar": 43
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e7002f_a08f5d2e",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "Done; in addition I noticed the length \u0026 oob computation is a bit more complicated than it has to be (we were computing almost-the-same-thing twice), so I moved this code up \u0026 simplified it.",
+      "parentUuid": "b47b9a45_ddde89fe",
       "range": {
         "startLine": 3513,
         "startChar": 0,
@@ -188,6 +236,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de3924f0_d37c9823",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "Ah, I\u0027m messing up with this test. I didn\u0027t mean to test the index conversion here (that test is below). But I accidentally ended up testing it, since now that lastIndexOf iterates from the given index *downwards*, the concepts are very tangled...\n\nSo I\u0027m fix this by making evil.valueOf return -1 here, it\u0027s not a very fancy test unfortunately, but maybe the best we can do.\n\nShu: re \"lastIndexOf clamps negative indices to 0\", hmm? (The actual test for that is below, so even if I made this -1 instead of -4, this is still relevant.)\n\nSpec:\n5. If fromIndex is present, let n be ? ToIntegerOrInfinity(fromIndex); else let n be len - 1.\n\n-\u003e Let\u0027s assume fromIndex is now -1\n\n6. If n is -∞, return -1𝔽.\n\n-\u003e It\u0027s not\n\n7. If n ≥ 0, then\n  a. Let k be min(n, len - 1).\n8. Else,\n  a. Let k be len + n.\n  \n-\u003e Taking the else branch here, k is len - 1.\n\nAnd then we iterate from k downwards.",
+      "parentUuid": "186e1874_9b023de9",
+      "range": {
+        "startLine": 2410,
+        "startChar": 23,
+        "endLine": 2410,
+        "endChar": 73
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a87bb7a3_a4a00c02",
         "filename": "test/mjsunit/typedarray-helpers.js",
         "patchSetId": 2
@@ -199,6 +271,30 @@
       "writtenOn": "2021-12-08T18:32:33Z",
       "side": 1,
       "message": "I think you could simplify this to:\n\n  if (typeof n \u003d\u003d \u0027number\u0027 \u0026\u0026\n      (array instanceof BigInt64Array || array instanceof BigUint64Array)) {\n    n \u003d BigInt(n);\n  }\n  return array.indexOf(n, fromIndex);",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 37
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d32869_4b5b6429",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "I could do that here (but not in lastIndexOf, which would convert the explicitly-passed undefined to 0 which is not the right \"default\" idnex).\n\nHowever, I think it\u0027s cleaner to do the same thing in both, and I get more code coverage this ways (with the simplification, I\u0027d only exercise the \"start index parameter exists\" code path).",
+      "parentUuid": "a87bb7a3_a4a00c02",
       "range": {
         "startLine": 141,
         "startChar": 2,
@@ -232,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "202ad7be_728c3088",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 839,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d3feef_7be0309d",
+      "range": {
+        "startLine": 839,
+        "startChar": 40,
+        "endLine": 839,
+        "endChar": 47
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05814c3_26d28b86",
@@ -255,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e60838f_286884f4",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "Ooops!",
+      "parentUuid": "b05814c3_26d28b86",
+      "range": {
+        "startLine": 860,
+        "startChar": 6,
+        "endLine": 860,
+        "endChar": 45
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "448a5060_24684f00",
@@ -268,6 +412,30 @@
       "writtenOn": "2021-12-08T18:32:33Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 4368,
+        "startChar": 13,
+        "endLine": 4368,
+        "endChar": 15
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad643f3b_298de23b",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4368,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448a5060_24684f00",
       "range": {
         "startLine": 4368,
         "startChar": 13,

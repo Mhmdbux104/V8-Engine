@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d242d77c_aa7edb35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T10:44:34Z",
+      "side": 1,
+      "message": "thanks for reviewing!\n\nThe relative indexing thing is still open, I discussed this with Jakob \u0026 we both think neg indices shouldn\u0027t be capped to 0, so I\u0027m landing this now, let\u0027s resolve that discussion thread as a follow up.",
+      "revId": "e8a03d8341dd31cfce27b57954b35e06adbe3a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
