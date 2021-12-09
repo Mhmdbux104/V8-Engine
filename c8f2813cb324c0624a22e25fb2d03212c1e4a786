@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed1c407_e9a708f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-09T11:48:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0da60c8_83e38b01",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-09T11:48:04Z",
+      "side": 1,
+      "message": "Let\u0027s use this with a bug# as we should assign to projects/bugs rather than individuals.",
+      "range": {
+        "startLine": 1466,
+        "startChar": 10,
+        "endLine": 1466,
+        "endChar": 18
+      },
+      "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc2c6cd6_97450f18",
@@ -14,6 +54,24 @@
       "writtenOn": "2021-12-08T17:39:28Z",
       "side": 1,
       "message": "I\u0027m not sure if an #include \"include/v8-internal.h\" is necessary.\nThere are other constants (e.g. KB, GB) already used here.",
+      "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bbc49b_11a9ab06",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-12-09T11:48:04Z",
+      "side": 1,
+      "message": "That\u0027s probably an oversight. I think we can add the include.",
+      "parentUuid": "bc2c6cd6_97450f18",
       "revId": "c8f2813cb324c0624a22e25fb2d03212c1e4a786",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
