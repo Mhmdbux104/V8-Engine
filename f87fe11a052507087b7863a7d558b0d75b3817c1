@@ -69,6 +69,24 @@
       "parentUuid": "a0256dc1_c5b37381",
       "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499305a1_5b121810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-09T07:58:15Z",
+      "side": 1,
+      "message": "Thanks, it seems I still need an approval for the interpreter, let\u0027s wait for leszek\u0027s thoughts.",
+      "parentUuid": "1b8665fa_1e351559",
+      "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
