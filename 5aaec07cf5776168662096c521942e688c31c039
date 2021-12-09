@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "333d531c_3b023b10",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-12-09T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5c7ebd_447779ad",
+      "revId": "5aaec07cf5776168662096c521942e688c31c039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7158a706_df424e72",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "I\u0027d suggest a virtual call which would also play nicely with a LO space if we unified the Page abstraction at some point.",
       "parentUuid": "7158a706_df424e72",
+      "revId": "5aaec07cf5776168662096c521942e688c31c039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db348be_3cef660f",
+        "filename": "src/heap/spaces-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-12-09T15:17:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51036a0_0d1ede93",
       "revId": "5aaec07cf5776168662096c521942e688c31c039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
