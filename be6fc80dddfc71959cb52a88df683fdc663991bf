@@ -34,6 +34,24 @@
       "parentUuid": "47559f27_717d4551",
       "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e14b001_b55a86d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-09T13:06:50Z",
+      "side": 1,
+      "message": "Thank you for the explanation in the CL description! Does it mean that the approach I\u0027ve used for arm64 isn\u0027t compatible with loong64 at all? Should we have a discussion on how to create a model that fits all important platforms? If so, any pointers to user documentation for allocating params to hardware registers on loong64 will be super useful, thanks!",
+      "parentUuid": "97c259a1_73b04e95",
+      "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
