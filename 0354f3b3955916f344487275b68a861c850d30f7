@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb0d41b8_70f743f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-09T11:19:09Z",
+      "side": 1,
+      "message": "lgtm with a Q",
+      "revId": "0354f3b3955916f344487275b68a861c850d30f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07d4b1c_c1b2dcdf",
+        "filename": "src/logging/log.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-09T11:19:09Z",
+      "side": 1,
+      "message": "Did you mean V8_NOINLINE here? Otherwise with two V8_INLINES here and below the generated code should be the same.",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 11
+      },
+      "revId": "0354f3b3955916f344487275b68a861c850d30f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
