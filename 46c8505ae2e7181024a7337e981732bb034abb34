@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d829bc22_bf4d6b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-09T02:15:43Z",
+      "side": 1,
+      "message": "lgtm modulo question about relative indexing.",
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c64437d_7b0d8ec0",
@@ -100,6 +117,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b47b9a45_ddde89fe",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3513,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-09T02:15:43Z",
+      "side": 1,
+      "message": "I agree with your choice here and the \"easier to see it won\u0027t do OOB\" reason.\n\nWould you please also add a comment on that this can happen if the TA got resized when doing ToInteger on the 2nd parameter of lastIndexOf.",
+      "parentUuid": "8c4362cb_55431e87",
+      "range": {
+        "startLine": 3513,
+        "startChar": 0,
+        "endLine": 3513,
+        "endChar": 43
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "558405ea_c0174a12",
         "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
         "patchSetId": 2
@@ -111,6 +152,30 @@
       "writtenOn": "2021-12-08T18:32:33Z",
       "side": 1,
       "message": "Shouldn\u0027t evil.valueOf return -1 to make sure that the test actually asserts this? Hypothetically, if we did have the bug this comment talks about, then subtracting 4 from the new length and scanning backwards from there would still mean that we don\u0027t find `0` and return `-1`, satisfying the assertion.",
+      "range": {
+        "startLine": 2410,
+        "startChar": 23,
+        "endLine": 2410,
+        "endChar": 73
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186e1874_9b023de9",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-09T02:15:43Z",
+      "side": 1,
+      "message": "lastIndexOf, unlike at or slice, clamps negative indices to 0 instead treating them as relative to the end. Were you intending to test relative indexing here?",
+      "parentUuid": "558405ea_c0174a12",
       "range": {
         "startLine": 2410,
         "startChar": 23,
