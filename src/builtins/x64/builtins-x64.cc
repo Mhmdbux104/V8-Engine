@@ -175,6 +175,26 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   }
 }
 
+// This code needs to be present in all continuations pushed onto the
+// stack during the deoptimization process. It is part of a scheme to ensure
+// that the return address immediately after the call to
+// Builtin::kAdaptShadowStackForDeopt is present on the hardware shadow stack.
+// Below, you'll see that this call is unconditionally jumped over. However,
+// during deoptimization, the address of the call is jumped to directly
+// and executed. The end result being that later, returning to that address
+// after the call will be successful because the user stack and the
+// shadow stack will be found to match perfectly.
+void Generate_CallToAdaptShadowStackForDeopt(MacroAssembler* masm) {
+  Label post_adapt_shadow_stack;
+  __ jmp(&post_adapt_shadow_stack);
+  const auto saved_pc_offset = masm->pc_offset();
+  __ Call(Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(
+                                     Builtin::kAdaptShadowStackForDeopt)));
+  CHECK_EQ(Deoptimizer::kAdaptShadowStackOffsetToSubtract,
+           masm->pc_offset() - saved_pc_offset);
+  __ bind(&post_adapt_shadow_stack);
+}
+
 }  // namespace
 
 // The construct stub for ES5 constructor functions and ES6 class constructors.
@@ -232,6 +252,11 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   //  -- Slot 1 / sp[3*kSystemPointerSize]  number of arguments (tagged)
   //  -- Slot 0 / sp[4*kSystemPointerSize]  context
   // -----------------------------------
+
+  // Since the address below (at label {post_instantiation_deopt_entry}) is
+  // returned into instead of being called directly, special code to get that
+  // address on the shadow stack is necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
   // Deoptimizer enters here.
   masm->isolate()->heap()->SetConstructStubCreateDeoptPCOffset(
       masm->pc_offset());
@@ -288,6 +313,12 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   //  -- sp[4*kSystemPointerSize]  context
   // -----------------------------------
 
+  // The AdaptShadowStackForDeopt gadget needs to be here.
+  // Since the address below (at the offset recorded as
+  // ConstructStubInvokeDeoptPCOffset) is returned into instead of being called
+  // directly, special code to get that address on the shadow stack is necessary
+  // to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
   // Store offset of return address for deoptimizer.
   masm->isolate()->heap()->SetConstructStubInvokeDeoptPCOffset(
       masm->pc_offset());
@@ -1307,7 +1338,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
 
   // Load the dispatch table into a register and dispatch to the bytecode
   // handler at the current bytecode offset.
-  Label do_dispatch;
+  Label do_dispatch, time_for_call;
   __ bind(&do_dispatch);
   __ Move(
       kInterpreterDispatchTableRegister,
@@ -1318,7 +1349,23 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ movq(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister, kScratchRegister,
                   times_system_pointer_size, 0));
+
+  // The code below looks strange because it's embedding the means by which
+  // the deoptimization process gets the interpreter entry return pc offset
+  // on the shadow stack, so when we "return" to that location, the shadow
+  // stack also contains this address (and a security violation is thereby
+  // avoided). In normal operation, we unconditionally jump over the loading
+  // of the code start register with the address of
+  // Builtin::kAdaptShadowStackForDeopt.
+  __ jmp(&time_for_call);
+  const auto saved_pc_offset = masm->pc_offset();
+  __ movq(kJavaScriptCallCodeStartRegister,
+          Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(
+                                     Builtin::kAdaptShadowStackForDeopt)));
+  __ bind(&time_for_call);
   __ call(kJavaScriptCallCodeStartRegister);
+  CHECK_EQ(masm->pc_offset() - saved_pc_offset,
+           Deoptimizer::kInterpreterEntryAdaptShadowStackOffsetToSubtract);
   masm->isolate()->heap()->SetInterpreterEntryReturnPCOffset(masm->pc_offset());
 
   // Any returns to the entry trampoline are either due to the return bytecode
@@ -1651,6 +1698,12 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   // Get bytecode array and bytecode offset from the stack frame.
   __ movq(kInterpreterBytecodeArrayRegister,
           Operand(rbp, InterpreterFrameConstants::kBytecodeArrayFromFp));
@@ -1696,6 +1749,12 @@ void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_InterpreterEnterBytecode(masm);
 }
 
@@ -1810,14 +1869,18 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
   __ bind(&has_optimized_code_or_marker);
   {
     ASM_CODE_COMMENT_STRING(masm, "Optimized marker check");
-    // Drop the return address, rebalancing the return stack buffer by using
-    // JumpMode::kPushAndReturn. We can't leave the slot and overwrite it on
+    // Drop the return address, and jump to optimized code with
+    // JumpMode::kJump. We can't leave the slot and overwrite it on
     // return since we may do a runtime call along the way that requires the
     // stack to only contain valid frames.
+    //
+    // Drop the return address from the shadow stack as well (if the hardware
+    // supports it).
     __ Drop(1);
-    MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(masm, optimization_state,
-                                                 feedback_vector, closure,
-                                                 JumpMode::kPushAndReturn);
+    __ movq(r11, Immediate(1));
+    __ SafeIncsspq(r11, kScratchRegister);
+    MaybeOptimizeCodeOrTailCallOptimizedCodeSlot(
+        masm, optimization_state, feedback_vector, closure, JumpMode::kJump);
     __ Trap();
   }
 
@@ -1889,33 +1952,55 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   __ popq(Operand(rsp, offsetToPC));
   __ Drop(offsetToPC / kSystemPointerSize);
 
-  // Replace the builtin index Smi on the stack with the instruction start
-  // address of the builtin from the builtins table, and then Ret to this
-  // address
-  __ movq(kScratchRegister, Operand(rsp, 0));
+  // We jump to the entry instead of pushing the address and returning to it
+  // because a hardware shadow stack won't accept returning to an address
+  // that we didn't call into.
+  __ popq(kScratchRegister);
   __ movq(kScratchRegister,
           __ EntryFromBuiltinIndexAsOperand(kScratchRegister));
-  __ movq(Operand(rsp, 0), kScratchRegister);
-
-  __ Ret();
+  __ jmp(kScratchRegister);
 }
 }  // namespace
 
 void Builtins::Generate_ContinueToCodeStubBuiltin(MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_ContinueToBuiltinHelper(masm, false, false);
 }
 
 void Builtins::Generate_ContinueToCodeStubBuiltinWithResult(
     MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_ContinueToBuiltinHelper(masm, false, true);
 }
 
 void Builtins::Generate_ContinueToJavaScriptBuiltin(MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_ContinueToBuiltinHelper(masm, true, false);
 }
 
 void Builtins::Generate_ContinueToJavaScriptBuiltinWithResult(
     MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_ContinueToBuiltinHelper(masm, true, true);
 }
 
@@ -2757,12 +2842,14 @@ void Builtins::Generate_Construct(MacroAssembler* masm) {
 
 namespace {
 
-void Generate_OSREntry(MacroAssembler* masm, Register entry_address) {
-  // Overwrite the return address on the stack.
-  __ movq(StackOperandForReturnAddress(0), entry_address);
-
-  // And "return" to the OSR entry point of the function.
-  __ ret(0);
+void Generate_OSREntry(MacroAssembler* masm, Register entry_address,
+                       Register scratch1, Register scratch2) {
+  // We need to drop the return address from the user stack and the shadow
+  // stack (if we have the hardware).
+  __ Drop(1);
+  __ movq(scratch1, Immediate(1));
+  __ SafeIncsspq(scratch1, scratch2);
+  __ jmp(entry_address);
 }
 
 void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
@@ -2797,7 +2884,7 @@ void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
   // Compute the target address = code_obj + header_size + osr_offset
   __ leaq(rax, FieldOperand(rax, rbx, times_1, Code::kHeaderSize));
 
-  Generate_OSREntry(masm, rax);
+  Generate_OSREntry(masm, rax, rbx, kScratchRegister);
 }
 
 }  // namespace
@@ -2810,6 +2897,106 @@ void Builtins::Generate_BaselineOnStackReplacement(MacroAssembler* masm) {
   __ movq(kContextRegister,
           MemOperand(rbp, BaselineFrameConstants::kContextOffset));
   return OnStackReplacement(masm, false);
+}
+
+// AdaptShadowStackForDeopt assists the deoptimizer in getting continuation
+// addresses placed on the shadow stack. This can only be done with a call
+// instruction. Earlier in the deoptimization process, the user stack was
+// seeded with return addresses into the continuations. At this stage, we
+// make calls into the continuations such that the shadow stack contains
+// precisely those necessary return addresses back into those continuations,
+// and in the appropriate order that the shadow stack and the user stack
+// perfectly match up at the points where return instructions are executed.
+//
+// The stack layout on entry to AdaptShadowStackForDeopt is as follows:
+//
+// Identifier_1
+// Identifier_2
+// ...
+// Identifier_N
+// saved kAdaptShadowStackCountRegister
+// saved kScratchRegister
+//
+// Identifier_1, Identifier_2 and so on are synthetic IDs that map to
+// addresses in builtin code that represent the point at which we need to
+// call that code, with the goal, as mentioned above, of getting the
+// necessary return address onto the shadow stack.
+//
+// kAdaptShadowStackCountRegister, on entry, has the value N, matching the
+// number of identifiers to pop from the stack above. It is decremented each
+// time AdaptShadowStackForDeopt pops an identifier from the stack. This
+// happens once per invocation of AdaptShadowStackForDeopt. When the value
+// is 0, the function calls NotifyDeoptimized and will not be called again
+// for this deoptimization process.
+//
+// The other cpu registers have already been populated with the required values
+// to kick off execution running the builtin continuation associated with
+// Identifier_N on the stack above. AdaptShadowStackForDeopt uses
+// kScratchRegister and kAdaptShadowStackRegister for its own work, and
+// that is why those registers are additionaly saved on the stack, to be
+// restored at the end of the process.
+//
+// kAdaptShadowStackDispatchPCOffset marks the "kick-off" location in
+// AdaptShadowStackForDeopt for the process.
+static const int kAdaptShadowStackDispatchPCOffset = 5;
+//
+// kAdaptShadowStackCountRegister contains the number of identifiers on
+// the stack to be consumed via repeated calls into AdaptShadowStackForDeopt.
+constexpr Register kAdaptShadowStackCountRegister = r11;
+void Builtins::Generate_AdaptShadowStackForDeopt(MacroAssembler* masm) {
+  Register count_reg = kAdaptShadowStackCountRegister;
+  Label keep_going;
+
+  // Retrieve the next identifier from the stack for the code we want to jump
+  // to.
+  __ popq(kScratchRegister);
+  __ decl(count_reg);
+
+  // DeoptimizationEntry enters here.
+  CHECK_EQ(masm->pc_offset(), kAdaptShadowStackDispatchPCOffset);
+  __ cmpl(count_reg, Immediate(0));
+  __ j(not_equal, &keep_going);
+
+  // All identifiers have been popped from the stack and handled. Cleanup
+  // and proceed to call NotifyDeoptimized.
+  __ popq(kAdaptShadowStackCountRegister);
+  __ popq(kScratchRegister);
+
+  // Eliminate the NotifyDeoptimized address sitting on top of
+  // the stack.
+  __ addq(rsp, Immediate(kPCOnStackSize));
+
+  // TODO(mvstanton): Is the stack really iterable at this point?
+  __ movb(__ ExternalReferenceAsOperand(
+              ExternalReference::stack_is_iterable_address(masm->isolate())),
+          Immediate(1));
+
+  __ jmp(Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(
+                                    Builtin::kNotifyDeoptimized)));
+  __ int3();  // Should never reach here.
+
+  __ bind(&keep_going);
+  Register id = kScratchRegister;
+  __ popq(id);
+  // we jump to different builtins based on the identifier found.
+  unsigned int entry_count = Deoptimizer::DeoptimizationHelperEntryCount();
+  // If the number of builtins gets too big, our approach is a poor one.
+  CHECK_LT(entry_count, 25);
+  for (unsigned int i = 0; i < entry_count; i++) {
+    Label next;
+    __ cmpl(id, Immediate(static_cast<int>(i)));
+    __ j(not_equal, &next);
+    Builtin entry_builtin = Deoptimizer::DeoptimizationHelperBuiltin(i);
+    int offset = IsolateData::BuiltinEntrySlotOffset(entry_builtin);
+    __ movq(id, Operand(kRootRegister, offset));
+    int offset_within_builtin =
+        Deoptimizer::DeoptimizationHelperOffset(masm->isolate()->heap(), i);
+    __ addq(id, Immediate(offset_within_builtin));
+    __ jmp(id);
+    __ bind(&next);
+  }
+
+  __ int3();  // Should not reach this point.
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -3974,10 +4161,9 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
       IsolateAddressId::kPendingHandlerFPAddress, masm->isolate());
   ExternalReference pending_handler_sp_address = ExternalReference::Create(
       IsolateAddressId::kPendingHandlerSPAddress, masm->isolate());
-  ExternalReference num_frames_above_pending_handler_address =
+  ExternalReference pending_handler_skip_frames_address =
       ExternalReference::Create(
-          IsolateAddressId::kNumFramesAbovePendingHandlerAddress,
-          masm->isolate());
+          IsolateAddressId::kPendingHandlerSkipFramesAddress, masm->isolate());
 
   // Ask the runtime for help to determine the handler. This will set rax to
   // contain the current pending exception, don't clobber it.
@@ -3994,7 +4180,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
   // Drop frames from the shadow stack.
   __ movq(rcx, masm->ExternalReferenceAsOperand(
-                   num_frames_above_pending_handler_address));
+                   pending_handler_skip_frames_address));
   __ SafeIncsspq(rcx, kScratchRegister);
 
   // Retrieve the handler context, SP and FP.
@@ -4226,7 +4412,8 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
     DCHECK_EQ(stack_space, 0);
     __ PopReturnAddressTo(rcx);
     __ addq(rsp, rbx);
-    __ jmp(rcx);
+    __ pushq(rcx);
+    __ ret(0);
   }
 
   // Re-throw by promoting a scheduled exception.
@@ -4588,6 +4775,7 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   }
   __ popq(rax);
 
+  __ movq(r8, rax);
   __ movq(rsp, Operand(rax, Deoptimizer::caller_frame_top_offset()));
 
   // Replace the current (input) frame with the output frames.
@@ -4625,6 +4813,9 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   __ PushQuad(Operand(rbx, FrameDescription::pc_offset()));
   __ PushQuad(Operand(rbx, FrameDescription::continuation_offset()));
 
+  // Push things the shadow stack needs.
+  __ pushq(r8);  // The deoptimizer.
+
   // Push the registers from the last output frame.
   for (int i = 0; i < kNumberOfRegisters; i++) {
     int offset =
@@ -4644,12 +4835,53 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
     __ popq(r);
   }
 
-  __ movb(__ ExternalReferenceAsOperand(
-              ExternalReference::stack_is_iterable_address(isolate)),
-          Immediate(1));
+  // Now, we need to push the IDs onto the stack for the
+  // AdaptShadowStackForDeopt gadget to transform into valid return addresses
+  // brought into alignment with the return addresses as copied to the stack in
+  // the output frames above.
+  __ popq(rax);  // Pop the deoptimizer into rax.
 
-  // Return to the continuation point.
-  __ ret(0);
+  // Save things that will be restored at the end.
+  __ pushq(kScratchRegister);
+  __ pushq(kAdaptShadowStackCountRegister);
+
+  __ movl(kAdaptShadowStackCountRegister,
+          Operand(rax, Deoptimizer::shadow_stack_count_offset()));
+  __ movq(rax, Operand(rax, Deoptimizer::shadow_stack_ids_offset()));
+
+  Label start_pushes, end_pushes;
+  // rax now points to the start of the stack ids array.
+  __ movl(kScratchRegister, Immediate(0));
+  __ bind(&start_pushes);
+  __ cmpl(kScratchRegister, kAdaptShadowStackCountRegister);
+  __ j(equal, &end_pushes);
+  __ pushq(Operand(rax, kScratchRegister, times_system_pointer_size, 0));
+  __ addl(kScratchRegister, Immediate(1));
+  __ jmp(&start_pushes);
+  __ bind(&end_pushes);
+
+  // We have to drop 1 word from the shadow stack. It contains the return
+  // address from DeoptimizationEntry.
+  __ movq(rax, Immediate(1));
+  __ SafeIncsspq(rax, kScratchRegister);
+
+  // Now, kick off the process of getting our continuations onto the shadow
+  // stack. Note that the stack has 3 extra words to be popped at the end
+  // of the process:
+  // 1) the kAdaptShadowStackCountRegister
+  // 2) kScratchRegister
+  // 3) the NotifyDeoptimized builtin code start address.
+  __ movq(kScratchRegister,
+          Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(
+                                     Builtin::kAdaptShadowStackForDeopt)));
+  // We don't enter at the start of AdaptShadowStackForDeopt, because that
+  // is designed to be called by builtin continuations in order to get
+  // return addresses into those continuations on the stack. Therefore, we
+  // have to make a special entry at kAdaptShadowStackDispatchPCOffset.
+  __ addq(kScratchRegister, Immediate(kAdaptShadowStackDispatchPCOffset));
+  __ jmp(kScratchRegister);
+
+  __ int3();
 }
 
 }  // namespace
@@ -4797,7 +5029,7 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     __ movw(FieldOperand(kInterpreterBytecodeArrayRegister,
                          BytecodeArray::kOsrLoopNestingLevelOffset),
             Immediate(0));
-    Generate_OSREntry(masm, code_obj);
+    Generate_OSREntry(masm, code_obj, r11, kScratchRegister);
   } else {
     __ jmp(code_obj);
   }
@@ -4831,11 +5063,23 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
 
 void Builtins::Generate_BaselineOrInterpreterEnterAtBytecode(
     MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_BaselineOrInterpreterEntry(masm, false);
 }
 
 void Builtins::Generate_BaselineOrInterpreterEnterAtNextBytecode(
     MacroAssembler* masm) {
+  // Since this function is returned into instead of being called directly,
+  // special code to get the true start address on the shadow stack is
+  // necessary to avoid a security exception.
+  Generate_CallToAdaptShadowStackForDeopt(masm);
+  masm->isolate()->heap()->SetDeoptHelperDeoptPCOffset(masm->pc_offset());
+
   Generate_BaselineOrInterpreterEntry(masm, true);
 }
 

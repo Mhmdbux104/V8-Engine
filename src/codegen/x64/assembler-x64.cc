@@ -2113,6 +2113,7 @@ void Assembler::pushfq() {
 void Assembler::incsspq(Register number_of_words) {
   EnsureSpace ensure_space(this);
   emit(0xF3);
+  // emit REX.W
   emit_rex_64(number_of_words);
   emit(0x0F);
   emit(0xAE);
