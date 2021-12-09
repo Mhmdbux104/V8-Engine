@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d66dd07_7fd226c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-09T21:23:07Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "416f2eb9d0550ea2674097721e25a9c84313face",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3f6361_ddf66a84",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-09T21:23:07Z",
+      "side": 1,
+      "message": "Drive-by fix for better error messages. Previously:\n\n  d8\u003e var memory \u003d new WebAssembly.Memory({initial: 32767});\n  d8\u003e var v \u003d new Int32Array(memory.buffer);\n  d8\u003e v.byteLength\n  2147418112\n  d8\u003e var b \u003d new Uint8Array(memory.buffer)\n  (d8):1: RangeError: Start offset undefined is outside the bounds of the buffer\n  var b \u003d new Uint8Array(memory.buffer)\n          ^\n  RangeError: Start offset undefined is outside the bounds of the buffer\n      at new Uint8Array (\u003canonymous\u003e)\n      at (d8):1:9\n\nNow:\n\n  RangeError: Invalid typed array length: undefined\n\nand while \"undefined\" sounds a bit weird, it is factually correct because the \"length\" parameter to \"new Uint8Array(...)\" was not set.",
+      "range": {
+        "startLine": 295,
+        "startChar": 20,
+        "endLine": 295,
+        "endChar": 35
+      },
+      "revId": "416f2eb9d0550ea2674097721e25a9c84313face",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ffc138_a4f28517",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-09T21:23:07Z",
+      "side": 1,
+      "message": "Defense in depth: better to crash if we get this wrong elsewhere.",
+      "range": {
+        "startLine": 94,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 59
+      },
+      "revId": "416f2eb9d0550ea2674097721e25a9c84313face",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d15ea47f_775ff684",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-09T21:23:07Z",
+      "side": 1,
+      "message": "This is the invariant we must ensure...",
+      "range": {
+        "startLine": 1653,
+        "startChar": 6,
+        "endLine": 1653,
+        "endChar": 76
+      },
+      "revId": "416f2eb9d0550ea2674097721e25a9c84313face",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8461b670_b45c33f8",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-09T21:23:07Z",
+      "side": 1,
+      "message": "...and this is how we are ensuring it.",
+      "range": {
+        "startLine": 43,
+        "startChar": 47,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "416f2eb9d0550ea2674097721e25a9c84313face",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
