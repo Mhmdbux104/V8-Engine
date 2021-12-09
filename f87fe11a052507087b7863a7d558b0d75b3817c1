@@ -33,6 +33,24 @@
       "message": "The branch candidate was created: https://chromium.googlesource.com/v8/v8/+/refs/tags/9.8.160 \n\nI don\u0027t think the broken CL is in it? (Just checked the time stamps, didn\u0027t check the content.)",
       "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0256dc1_c5b37381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-09T07:50:46Z",
+      "side": 1,
+      "message": "Indeed, I checked the contents of 9.8.160 and it seems the CL wasn\u0027t in it (I thought it did because one of the clusterfuzz bug was labeled FoundIn-98, not sure why the bot did that?)",
+      "parentUuid": "519625e5_a28ae104",
+      "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
