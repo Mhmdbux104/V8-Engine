@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d07dfc_ca84dcab",
+        "filename": "gni/v8.gni",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Yes, removing. Sorry, there was a lot of debugging to figure out what was going on in gni/gn files!",
+      "parentUuid": "f70d40fb_30401365",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a81ff0_fea3cd86",
@@ -286,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59f302c_f9582228",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "I\u0027ve really updated documentation a lot, this should be done.",
+      "parentUuid": "5ab18bff_2467e155",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b83bdba7_f551c337",
@@ -438,6 +474,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d197f4c8_dbcf7400",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1347,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done, a lengthy comment a few lines above beginning with \"The code below looks strange because...\"",
+      "parentUuid": "b5693cb9_6d6a831b",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff4b6540_64fff440",
@@ -520,6 +574,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9668854f_47166fb4",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "I was talking about achieving optimum performance with a balanced set of call/ret, call/ret, ... instruction pairs which is friendly to the return stack buffer. I looked into it, and found that here we really should drop the word on the stack and jump instead of \"returning\" into the optimized code because:\n\na) the shadow stack requires it, and\nb) trying to change this behavior upstream, by jumping to this builtin instead of calling it, ultimately creates a different kind of performance issue, and this one in the common case that we didn\u0027t find optimized code, because we\u0027ll have to return to the caller via jmp(register).\n\nBy making this code do a jump to the optimized code, we preserve the nice call/ret pattern that the out of line prologue builtin supports in the common case.\n\nUnrelated: I need to drop a word from the shadow stack as well, doing that now.",
+      "parentUuid": "3a9ceb8c_eea47679",
+      "range": {
+        "startLine": 1870,
+        "startChar": 24,
+        "endLine": 1872,
+        "endChar": 53
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d5c3eb1_c235fed6",
@@ -533,6 +611,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "Sparkplug folks, ptal here.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6876afbc_456678c1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Since Leszek will have a look at this as reviewer, I\u0027ll resolve the comment.",
+      "parentUuid": "1d5c3eb1_c235fed6",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -554,6 +650,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9e5c55_1494b3a0",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adcc7f33_89991ab0",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81f0dfbd_bc162176",
@@ -567,6 +681,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "What\u0027s the plan to deal with the performance problem?",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18951816_ea105752",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "After much back and forth, the best thing to do here is just add to this code the drop of the return address on the shadow stack (to match the drop from the user stack).\n\nThe performance problem is that the rsb (return stack buffer) can\u0027t offer optimum performance if the call/ret, call/ret, ... pattern is broken. However we need to break it in order to satisfy the shadow stack. I don\u0027t yet know to what extent dropping words from the shadow stack affects the RSB...it may reset it somehow. I have a question for Intel on that.\n\nMy answer at this point is that since it\u0027s not the common case, we can afford some decrease in performance at the moment we install tiered-up code, as it will be made up by that subsequent execution. Comment removed.",
+      "parentUuid": "81f0dfbd_bc162176",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -752,6 +884,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f242a6b0_42c02c81",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4702,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Yes. I\u0027m painfully aware that I\u0027m working in a context where the registers for the next frame have been restored.",
+      "parentUuid": "f3c463ee_42243c93",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01cf5b4c_f19f8e65",
@@ -874,6 +1024,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b59870_73b55bf8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "That is a *fantastic* idea. I\u0027ve implemented it precisely as you suggest.",
+      "parentUuid": "3c2bc384_56eac53c",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9bb0f2_c2b8ddab",
@@ -891,6 +1059,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0bb21d_8ded2d31",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Good point! It seems best to make this follow the pattern of input_ and output_, also dynamically allocated, but freed at NotifyDeoptimization time. I\u0027ve updated the code to do that. The max size would be the max number of frames that we might have to process. Since the other variables that depend on that size are dynamically allocated, I think it\u0027s okay to do the same for shadow_stack_ids_ (but cleaning it up is important!) 😊",
+      "parentUuid": "bc9bb0f2_c2b8ddab",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973032a1_73e158d0",
@@ -904,6 +1090,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "Since the offset doesn\u0027t depend on any args, please just set the offset at the single callsite.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077c093d_fc30570e",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973032a1_73e158d0",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -931,6 +1135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf0dc2e_e503232d",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a11d46a_461b26aa",
+      "range": {
+        "startLine": 1145,
+        "startChar": 10,
+        "endLine": 1145,
+        "endChar": 34
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee27fa4_316d1580",
@@ -944,6 +1172,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "Suggestion: create a DeoptimizationEntryAddress(Builtin) helper to wrap this pattern (with a comment explaining why we have the offset)",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48acbb91_682fd311",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "That is a good idea, done.",
+      "parentUuid": "9ee27fa4_316d1580",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -965,6 +1211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a0d0fa_c0613486",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1496,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adbae6bd_83928802",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2341b6a2_5327c22c",
@@ -978,6 +1242,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "Seems worth defining a helper function for this block. It\u0027s used twice above and also below.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472d1803_4ecb10cc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2341b6a2_5327c22c",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -999,6 +1281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff552f30_852eb684",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebd7d068_5ceca08e",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65defc17_7da5eb9f",
@@ -1016,6 +1316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "476027dd_36f563e1",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65defc17_7da5eb9f",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7514946_21ecf060",
@@ -1029,6 +1347,24 @@
       "writtenOn": "2021-12-02T11:26:54Z",
       "side": 1,
       "message": "Since these offsets are used from builtins, it\u0027d be nice to have stronger layout protection for cross-compilation. Would you mind defining constants\n\n static constexpr kShadowStackCountOffset \u003d x * kSystemPointerSize;\n \nand adding\n\n STATIC_ASSERT(kFooOffset \u003d\u003d offsetof(Deoptimizer, foo));\n \n? Fine in a separate CL.",
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af350fc_b0ce885d",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-09T18:54:27Z",
+      "side": 1,
+      "message": "Sure thing, done.",
+      "parentUuid": "d7514946_21ecf060",
       "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
