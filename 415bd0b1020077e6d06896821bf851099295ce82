@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee1d557_4de14422",
+        "filename": "tools/heap-layout/heap-layout-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f765db59_277bb438",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 20
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef08705b_e6c2fb57",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-09T08:17:05Z",
       "side": 1,
       "message": "here and below: no function keyword in literals",
+      "range": {
+        "startLine": 154,
+        "startChar": 21,
+        "endLine": 154,
+        "endChar": 29
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d680c2da_a00b2810",
+        "filename": "tools/heap-layout/heap-layout-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef08705b_e6c2fb57",
       "range": {
         "startLine": 154,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad17d691_0bf3631e",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f04a968_791fc7a9",
+      "range": {
+        "startLine": 93,
+        "startChar": 35,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf893fc_1fe7f655",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-09T08:17:05Z",
       "side": 1,
       "message": "console.error or console.warn",
+      "range": {
+        "startLine": 170,
+        "startChar": 16,
+        "endLine": 170,
+        "endChar": 19
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "862c705c_63f2e108",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf893fc_1fe7f655",
       "range": {
         "startLine": 170,
         "startChar": 16,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a2ac7a_753e031f",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "809a69e0_1591a12b",
+      "range": {
+        "startLine": 201,
+        "startChar": 20,
+        "endLine": 201,
+        "endChar": 28
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ab9dac3_85cfa385",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-12-09T08:17:05Z",
       "side": 1,
       "message": "arrow function is not needed here since you don\u0027t access \u0027this\u0027",
+      "range": {
+        "startLine": 208,
+        "startChar": 19,
+        "endLine": 208,
+        "endChar": 32
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2770ca7_28ec31da",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ab9dac3_85cfa385",
       "range": {
         "startLine": 208,
         "startChar": 19,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3457aa_51c6da28",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62abb96c_81afcbb8",
+      "range": {
+        "startLine": 234,
+        "startChar": 23,
+        "endLine": 234,
+        "endChar": 31
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f25dde88_2a884b60",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ce6632_e82032ab",
+        "filename": "tools/heap-layout/trace-file-reader.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Yes, it make sense, heap-stats also have the same TraceFileReader. And I think some html template (like trace-file-reader-template.html) can be factor out too.\n\nBut I prefer to do those refactor in a new CL, this CL is only for the heap-layout. I don\u0027t want add changes from other tools into this CL.",
+      "parentUuid": "f25dde88_2a884b60",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e6fb2a_2708507d",
@@ -198,6 +390,30 @@
       "writtenOn": "2021-12-09T08:17:05Z",
       "side": 1,
       "message": "please update the existing users in tools/system-analyzer as well",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81327ad_ceab3ec3",
+        "filename": "tools/js/helper.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T09:01:02Z",
+      "side": 1,
+      "message": "Same as above， I prefer to do those refactor in a new CL.",
+      "parentUuid": "13e6fb2a_2708507d",
       "range": {
         "startLine": 8,
         "startChar": 0,
