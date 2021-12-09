@@ -192,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba82cca_50ec5d45",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-09T09:11:31Z",
+      "side": 1,
+      "message": "That\u0027s a nice idea actually, then we could also print warnings that the value was removed and it moves the cost to snapshotting (i.e. build time).",
+      "parentUuid": "2bd984e2_c2deb8c9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
