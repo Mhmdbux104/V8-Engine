@@ -51,6 +51,24 @@
       "parentUuid": "519625e5_a28ae104",
       "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b8665fa_1e351559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-09T07:54:19Z",
+      "side": 1,
+      "message": "The milestone numbers in the bug reporting system aren\u0027t accurate, unfortunately. I\u0027m going to LGTM this revert though in case you want to land it and have a bit more time to make sure you got all the fuzz bugs.\n\nMaybe it\u0027s good to revert anyway to be on the safe side. As an additional bonus, if we do need to revert because of some new bugs, it\u0027s going to be easier if we only revert the relanded version, not this one plus the fix.",
+      "parentUuid": "a0256dc1_c5b37381",
+      "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
