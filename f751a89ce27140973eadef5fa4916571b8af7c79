@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7b4f348_200333d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-09T14:17:05Z",
+      "side": 1,
+      "message": "Hey Jakob,\n\nHere\u0027s a small refactoring to reduce the special casing necessary to support BuiltinExitFrame\u0027s in the stack trace capturing logic. This is preliminary work to eventually parameterize the CaptureStackTrace with an accumulator that consumes the stack frame summaries.\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "f751a89ce27140973eadef5fa4916571b8af7c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
