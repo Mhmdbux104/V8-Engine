@@ -278,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a348ec21_da18c061",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-09T08:17:05Z",
+      "side": 1,
+      "message": "I don\u0027t think we need a license for that since the chart library is not checked-in.",
+      "parentUuid": "5106f810_a2d67b99",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "081e6498_c52cc5ec",
         "filename": "tools/heap-layout/index.html",
         "patchSetId": 2
