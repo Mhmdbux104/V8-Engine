@@ -111,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1308d859_e51cf391",
+        "filename": "tools/heap-layout/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf506fd5_697a0e4a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf05be3b_04738ac6",
@@ -134,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95a7cfa_0dc6527f",
+        "filename": "tools/heap-layout/heap-layout-viewer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf05be3b_04738ac6",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2973e60_53240819",
@@ -147,6 +195,30 @@
       "writtenOn": "2021-12-08T12:17:06Z",
       "side": 1,
       "message": "Let\u0027s avoid some duplication:\n- convert everything to js modules \n- let\u0027s create a separate tools/js folder maybe and put common helpers in there so we can share code between various tools",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 33
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f43f70_7cfa860d",
+        "filename": "tools/heap-layout/helper.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done, I will update heap-stat too after this patch landed.",
+      "parentUuid": "b2973e60_53240819",
       "range": {
         "startLine": 4,
         "startChar": 0,
@@ -182,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5106f810_a2d67b99",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done.\nAnother question: Because the layout chart is not supported from google chart, we have to use an open source lib echarts under apache2.0 license.（This is the only third-party lib used in this tool）\n\u003e \u003cscript src\u003d\"https://cdnjs.cloudflare.com/ajax/libs/echarts/5.2.2/echarts.min.js\"\u003e\u003c/script\u003e\n\nWhere should I add the relevant license info?",
+      "parentUuid": "0e51f4fd_7b9b516b",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "081e6498_c52cc5ec",
         "filename": "tools/heap-layout/index.html",
         "patchSetId": 2
@@ -193,6 +289,30 @@
       "writtenOn": "2021-12-08T12:17:06Z",
       "side": 1,
       "message": "While stylish :) I\u0027d prefer dropping non-essential dependencies so we can keep these tools as self-hosted as possible.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 79
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f121cfaa_e98d532f",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081e6498_c52cc5ec",
       "range": {
         "startLine": 11,
         "startChar": 0,
@@ -226,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da23d00_a0aa7c12",
+        "filename": "tools/heap-layout/trace-file-reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a9a22a_fd279026",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a346d68d_77aaeb03",
@@ -249,6 +393,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "131b5a9f_3b347048",
+        "filename": "tools/heap-layout/trace-file-reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a346d68d_77aaeb03",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 40
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a677c6_b5ba8e31",
@@ -262,6 +430,30 @@
       "writtenOn": "2021-12-08T12:17:06Z",
       "side": 1,
       "message": "nit: console.error",
+      "range": {
+        "startLine": 137,
+        "startChar": 20,
+        "endLine": 137,
+        "endChar": 23
+      },
+      "revId": "e64243716d6796484f5c8a54fac1949175b29b42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0878208b_96eccb57",
+        "filename": "tools/heap-layout/trace-file-reader.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-09T03:21:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85a677c6_b5ba8e31",
       "range": {
         "startLine": 137,
         "startChar": 20,
