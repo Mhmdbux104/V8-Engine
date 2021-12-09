@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5768d44_1a092bb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-09T05:08:57Z",
+      "side": 1,
+      "message": "Hi all,\n\nIt seems I need approval of code owners to land this revert. I created this revert because I forgot that it was approaching M98 branch point when I landed it (sorry!) and the cluserfuzz found some regressions which should be fixed by https://chromium-review.googlesource.com/c/v8/v8/+/3325330. Do you think it\u0027s best to just land that fix in time for the branch point, or land this revert first and then reland with that patch just to be safe?\n\nAgain, sorry for the hassle, should\u0027ve waited until the branch point passes before I pushed the button :(",
+      "revId": "f87fe11a052507087b7863a7d558b0d75b3817c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
