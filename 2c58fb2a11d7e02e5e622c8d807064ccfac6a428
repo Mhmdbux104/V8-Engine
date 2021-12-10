@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f81a253e_b02c7a8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-10T17:20:15Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "2c58fb2a11d7e02e5e622c8d807064ccfac6a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cb83543_d2f3b63f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-10T17:20:15Z",
+      "side": 1,
+      "message": "nit: please spell out types; they are useful documentation for understanding how this code behaves, and for verifying that it is correct (e.g. whether `AbstractCode::cast(code)` is necessary and safe; or whether everything is handlified that needs to be, especially considering that there is a mix of handlified/allocating and non-handlified code in this function).",
+      "range": {
+        "startLine": 874,
+        "startChar": 2,
+        "endLine": 874,
+        "endChar": 6
+      },
+      "revId": "2c58fb2a11d7e02e5e622c8d807064ccfac6a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cb6071_8454493b",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-10T17:20:15Z",
+      "side": 1,
+      "message": "nit: this comment doesn\u0027t really add any information, and neither do those in lines 762 and 774. I\u0027d suggest to either make them more useful (e.g., someone might wonder whether ComputeParametersCount() includes the receiver or not), or just drop them.",
+      "range": {
+        "startLine": 759,
+        "startChar": 2,
+        "endLine": 759,
+        "endChar": 15
+      },
+      "revId": "2c58fb2a11d7e02e5e622c8d807064ccfac6a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
