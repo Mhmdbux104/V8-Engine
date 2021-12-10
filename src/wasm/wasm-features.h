@@ -15,7 +15,12 @@
 #include "src/wasm/wasm-feature-flags.h"
 
 // All features, including features that do not have flags.
-#define FOREACH_WASM_FEATURE FOREACH_WASM_FEATURE_FLAG
+#define FOREACH_WASM_FEATURE(V) \
+  FOREACH_WASM_FEATURE_FLAG(V)  \
+  FOREACH_WASM_NON_FLAG_FEATURE(V)
+
+#define FOREACH_WASM_NON_FLAG_FEATURE(V) \
+  V(reftypes, "reference type opcodes", true)
 
 namespace v8 {
 namespace internal {
@@ -58,6 +63,8 @@ class WasmFeatures : public base::EnumSet<WasmFeature> {
   static inline constexpr WasmFeatures All();
   static inline constexpr WasmFeatures None();
   static inline constexpr WasmFeatures ForAsmjs();
+  // Retuns optional features that are enabled by flags, plus features that are
+  // not enabled by a flag and are always on.
   static WasmFeatures FromFlags();
   static V8_EXPORT_PRIVATE WasmFeatures FromIsolate(Isolate*);
   static V8_EXPORT_PRIVATE WasmFeatures FromContext(Isolate*,
