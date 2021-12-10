@@ -180,15 +180,14 @@ class V8_EXPORT_PRIVATE LoopFinder {
   static bool HasMarkedExits(LoopTree* loop_tree_, const LoopTree::Loop* loop);
 
 #if V8_ENABLE_WEBASSEMBLY
-  // Find all nodes of a loop given headed by {loop_header}. Returns {nullptr}
-  // if the loop size in Nodes exceeds {max_size}. In that context, function
-  // calls are considered to have unbounded size, so if the loop contains a
-  // function call, {nullptr} is always returned.
-  // This is a very restricted version of BuildLoopTree and makes the following
-  // assumptions:
-  // 1) All loop exits of the loop are marked with LoopExit, LoopExitEffect,
-  //    and LoopExitValue nodes.
-  // 2) There are no nested loops within this loop.
+  // Find all nodes of the loop headed by {loop_header}.
+  // Assumption: all loop exits of the loop are marked with LoopExit,
+  // LoopExitEffect, and LoopExitValue nodes.
+  // Returns {nullptr} if
+  // 1) the loop size (in graph nodes) exceeds {max_size},
+  // 2) a function call is found in the loop, excluding calls to a set of wasm
+  //    builtins,
+  // 3) a nested loop is found in the loop.
   static ZoneUnorderedSet<Node*>* FindSmallUnnestedLoopFromHeader(
       Node* loop_header, Zone* zone, size_t max_size);
 #endif
