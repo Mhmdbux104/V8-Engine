@@ -3400,7 +3400,6 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           array_prototype_to_string_fun, DONT_ENUM);
   }
 
-  {// -- T y p e d A r r a y s
 #define INSTALL_TYPED_ARRAY(Type, type, TYPE, ctype)                         \
   {                                                                          \
     Handle<JSFunction> fun = InstallTypedArray(                              \
@@ -3409,9 +3408,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallWithIntrinsicDefaultProto(isolate_, fun,                          \
                                      Context::TYPE##_ARRAY_FUN_INDEX);       \
   }
-  TYPED_ARRAYS(INSTALL_TYPED_ARRAY)
-#undef INSTALL_TYPED_ARRAY
+
+  {  // -- T y p e d A r r a y s
+    TYPED_ARRAYS(INSTALL_TYPED_ARRAY)
   }
+#undef INSTALL_TYPED_ARRAY
 
   {  // -- D a t a V i e w
     Handle<JSFunction> data_view_fun = InstallFunction(
@@ -4585,6 +4586,7 @@ void Genesis::InitializeGlobal_harmony_temporal() {
     Handle<JSObject> now = factory()->NewJSObject(isolate_->object_function(),
                                                   AllocationType::kOld);
     JSObject::AddProperty(isolate_, temporal, "Now", now, DONT_ENUM);
+    InstallToStringTag(isolate_, now, "Temporal.Now");
 
     // Note: There are NO Temporal.Now.plainTime
     // See https://github.com/tc39/proposal-temporal/issues/1540
