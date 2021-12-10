@@ -225,7 +225,6 @@ class V8_EXPORT_PRIVATE LazyCompileDispatcher {
   Job* main_thread_blocking_on_job_;
   base::ConditionVariable main_thread_blocking_signal_;
 
-  mutable base::Mutex job_dispose_mutex_;
   std::vector<Job*> jobs_to_dispose_;
 
   // Test support.

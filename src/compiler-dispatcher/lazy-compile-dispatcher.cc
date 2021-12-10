@@ -358,6 +358,9 @@ void LazyCompileDispatcher::AbortAll() {
     }
     finalizable_jobs_.clear();
     for (Job* job : jobs_to_dispose_) {
+      if (trace_compiler_dispatcher_) {
+        PrintF("LazyCompileDispatcher: abort deleting %p\n", job);
+      }
       delete job;
     }
     jobs_to_dispose_.clear();
@@ -459,13 +462,17 @@ void LazyCompileDispatcher::DoBackgroundWork(JobDelegate* delegate) {
   while (!delegate->ShouldYield()) {
     Job* job = nullptr;
     {
-      base::MutexGuard lock(&job_dispose_mutex_);
+      base::MutexGuard lock(&mutex_);
       if (jobs_to_dispose_.empty()) break;
       job = jobs_to_dispose_.back();
       jobs_to_dispose_.pop_back();
       if (jobs_to_dispose_.empty()) {
         num_jobs_for_background_--;
       }
+    }
+
+    if (trace_compiler_dispatcher_) {
+      PrintF("LazyCompileDispatcher: bg deleting %p\n", job);
     }
     delete job;
   }
@@ -541,13 +548,8 @@ void LazyCompileDispatcher::DoIdleWork(double deadline_in_seconds) {
 
 void LazyCompileDispatcher::DeleteJob(Job* job) {
   DCHECK(job->state == Job::State::kFinalized);
-#ifdef DEBUG
-  {
-    base::MutexGuard lock(&mutex_);
-    all_jobs_.erase(job);
-  }
-#endif
-  delete job;
+  base::MutexGuard lock(&mutex_);
+  DeleteJob(job, lock);
 }
 
 void LazyCompileDispatcher::DeleteJob(Job* job, const base::MutexGuard&) {
@@ -555,7 +557,6 @@ void LazyCompileDispatcher::DeleteJob(Job* job, const base::MutexGuard&) {
 #ifdef DEBUG
   all_jobs_.erase(job);
 #endif
-  base::MutexGuard lock(&job_dispose_mutex_);
   jobs_to_dispose_.push_back(job);
   if (jobs_to_dispose_.size() == 1) {
     num_jobs_for_background_++;
