@@ -598,6 +598,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78a6d55_46527b30",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-12-10T12:07:30Z",
+      "side": 1,
+      "message": "Ah right I remember now how this code works. The thing we push/return is actually mispredicted because we\u0027d normally return to the parent baseline code; but this push/return will cause us to go to optimised code instead. That keeps the rest of the stack aligned. With incsspq you drop the matching value from the shadow stack; and jump instead. Since you manually adjust the shadow stack, perhaps this should hint to the CPU that the RSB should be adjusted as well.\n\nPushAndReturn was introduced for this usecase. If you drop it here you can probably easily remove it.",
+      "parentUuid": "9668854f_47166fb4",
+      "range": {
+        "startLine": 1870,
+        "startChar": 24,
+        "endLine": 1872,
+        "endChar": 53
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d5c3eb1_c235fed6",
