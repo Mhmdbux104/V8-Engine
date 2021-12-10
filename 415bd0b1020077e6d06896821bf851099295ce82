@@ -377,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a51a8be_ea52e92e",
+        "filename": "tools/heap-layout/trace-file-reader.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-10T02:27:50Z",
+      "side": 1,
+      "message": "I take a look at tools, and find some duplicate code in followed files:\n {heap-stats,zone-stats,system-analyzer}/helper.js\n {heap-stats,zone-stats,system-analyzer}/trace-file-reader(log-file-reader)\n \nIf you think refactor them just in this CL is OK, I\u0027ll upload the patch.\nBut I think do this in a new CL is better, because from the perspective of version management, the responsibilities of each commit should be independent.",
+      "parentUuid": "87ce6632_e82032ab",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "415bd0b1020077e6d06896821bf851099295ce82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e6fb2a_2708507d",
