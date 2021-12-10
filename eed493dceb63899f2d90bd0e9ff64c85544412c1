@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c100079_502d2076",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-12-10T09:52:26Z",
+      "side": 1,
+      "message": "I think we can remove this.",
+      "revId": "eed493dceb63899f2d90bd0e9ff64c85544412c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c01b6b2_1fe32e6c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9793,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-12-10T09:52:26Z",
+      "side": 1,
+      "message": "Likewise, we should only be adding an implementation here for the following signature:\n\n    CpuProfile* CpuProfiler::StopProfiling(uint32_t id)",
+      "revId": "eed493dceb63899f2d90bd0e9ff64c85544412c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5934b3_f82edc5f",
+        "filename": "src/profiler/cpu-profiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-12-10T09:52:26Z",
+      "side": 1,
+      "message": "Let\u0027s remove this too.",
+      "revId": "eed493dceb63899f2d90bd0e9ff64c85544412c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
