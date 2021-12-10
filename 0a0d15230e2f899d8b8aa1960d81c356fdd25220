@@ -16,6 +16,23 @@
       "message": "Igor, PTAL, I mildly screwed up the previous iteration of this CL.",
       "revId": "0a0d15230e2f899d8b8aa1960d81c356fdd25220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0da91c_c9eae890",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-10T12:04:26Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0a0d15230e2f899d8b8aa1960d81c356fdd25220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
