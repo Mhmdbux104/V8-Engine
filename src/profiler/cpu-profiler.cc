@@ -578,25 +578,31 @@ void CpuProfiler::CollectSample() {
   }
 }
 
-CpuProfilingStatus CpuProfiler::StartProfiling(
+CpuProfilingResult CpuProfiler::StartProfiling(
+    CpuProfilingOptions options,
+    std::unique_ptr<DiscardedSamplesDelegate> delegate) {
+  return StartProfiling(nullptr, options, std::move(delegate));
+}
+
+CpuProfilingResult CpuProfiler::StartProfiling(
     const char* title, CpuProfilingOptions options,
     std::unique_ptr<DiscardedSamplesDelegate> delegate) {
-  StartProfilingStatus status =
+  CpuProfilingResult result =
       profiles_->StartProfiling(title, options, std::move(delegate));
 
   // TODO(nicodubus): Revisit logic for if we want to do anything different for
   // kAlreadyStarted
-  if (status == CpuProfilingStatus::kStarted ||
-      status == CpuProfilingStatus::kAlreadyStarted) {
+  if (result.status == CpuProfilingStatus::kStarted ||
+      result.status == CpuProfilingStatus::kAlreadyStarted) {
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
     AdjustSamplingInterval();
     StartProcessorIfNotStarted();
   }
 
-  return status;
+  return result;
 }
 
-CpuProfilingStatus CpuProfiler::StartProfiling(
+CpuProfilingResult CpuProfiler::StartProfiling(
     String title, CpuProfilingOptions options,
     std::unique_ptr<DiscardedSamplesDelegate> delegate) {
   return StartProfiling(profiles_->GetName(title), options,
@@ -629,11 +635,12 @@ void CpuProfiler::StartProcessorIfNotStarted() {
   processor_->StartSynchronously();
 }
 
-CpuProfile* CpuProfiler::StopProfiling(const char* title) {
+CpuProfile* CpuProfiler::StopProfiling(const char* title, uint32_t id) {
   if (!is_profiling_) return nullptr;
   const bool last_profile = profiles_->IsLastProfile(title);
   if (last_profile) StopProcessor();
-  CpuProfile* result = profiles_->StopProfiling(title);
+
+  CpuProfile* profile = profiles_->StopProfiling(title, id);
 
   AdjustSamplingInterval();
 
@@ -642,11 +649,15 @@ CpuProfile* CpuProfiler::StopProfiling(const char* title) {
     DisableLogging();
   }
 
-  return result;
+  return profile;
 }
 
-CpuProfile* CpuProfiler::StopProfiling(String title) {
-  return StopProfiling(profiles_->GetName(title));
+CpuProfile* CpuProfiler::StopProfiling(uint32_t id) {
+  return StopProfiling(nullptr, id);
+}
+
+CpuProfile* CpuProfiler::StopProfiling(String title, uint32_t id) {
+  return StopProfiling(profiles_->GetName(title), id);
 }
 
 void CpuProfiler::StopProcessor() {

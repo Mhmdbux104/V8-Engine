@@ -262,6 +262,15 @@ enum class CpuProfilingStatus {
 };
 
 /**
+ * Result from StartProfiling returning the Profiling Status, and
+ * id of the started profiler, or 0 if profiler is not started
+ */
+struct CpuProfilingResult {
+  uint32_t id;
+  CpuProfilingStatus status;
+};
+
+/**
  * Delegate for when max samples reached and samples are discarded.
  */
 class V8_EXPORT DiscardedSamplesDelegate {
@@ -364,8 +373,12 @@ class V8_EXPORT CpuProfiler {
    * profiles may be collected at once. Attempts to start collecting several
    * profiles with the same title are silently ignored.
    */
-  CpuProfilingStatus StartProfiling(
+  CpuProfilingResult StartProfiling(
       Local<String> title, CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
+  CpuProfilingResult StartProfiling(
+      CpuProfilingOptions options,
       std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
 
   /**
@@ -379,7 +392,7 @@ class V8_EXPORT CpuProfiler {
    * recorded by the profiler. Samples obtained after this limit will be
    * discarded.
    */
-  CpuProfilingStatus StartProfiling(
+  CpuProfilingResult StartProfiling(
       Local<String> title, CpuProfilingMode mode, bool record_samples = false,
       unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
   /**
@@ -387,14 +400,16 @@ class V8_EXPORT CpuProfiler {
    * kLeafNodeLineNumbers mode, which was the previous default behavior of the
    * profiler.
    */
-  CpuProfilingStatus StartProfiling(Local<String> title,
+  CpuProfilingResult StartProfiling(Local<String> title,
                                     bool record_samples = false);
 
   /**
-   * Stops collecting CPU profile with a given title and returns it.
-   * If the title given is empty, finishes the last profile started.
+   * Stops collecting CPU profile with a given title or id and returns it.
+   * If the title given is empty, finishes the last profile started, or the
+   * passed in id.
    */
-  CpuProfile* StopProfiling(Local<String> title);
+  CpuProfile* StopProfiling(Local<String> title, uint32_t id = 0);
+  CpuProfile* StopProfiling(uint32_t id);
 
   /**
    * Generate more detailed source positions to code objects. This results in
