@@ -204,6 +204,13 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   // Marks the object grey and pushes it on the marking work list.
   V8_INLINE void MarkObject(HeapObject host, HeapObject obj);
 
+  V8_INLINE void AddRetainerForReferenceSummarizer(HeapObject host,
+                                                   HeapObject obj) {
+    // Do nothing.
+  }
+
+  constexpr bool CanUpdateValuesInHeap() { return true; }
+
   MarkingWorklists::Local* const local_marking_worklists_;
   WeakObjects* const weak_objects_;
   Heap* const heap_;

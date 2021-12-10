@@ -71,6 +71,7 @@ class WeakObjects {
 #undef DECLARE_WORKLIST
 
   void UpdateAfterScavenge();
+  void Clear();
 
  private:
 #define DECLARE_UPDATE_METHODS(Type, _, Name) \

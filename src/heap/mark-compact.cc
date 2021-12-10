@@ -2805,20 +2805,7 @@ void MarkCompactCollector::ClearJSWeakRefs() {
   heap()->PostFinalizationRegistryCleanupTaskIfNeeded();
 }
 
-void MarkCompactCollector::AbortWeakObjects() {
-  weak_objects_.transition_arrays.Clear();
-  weak_objects_.ephemeron_hash_tables.Clear();
-  weak_objects_.current_ephemerons.Clear();
-  weak_objects_.next_ephemerons.Clear();
-  weak_objects_.discovered_ephemerons.Clear();
-  weak_objects_.weak_references.Clear();
-  weak_objects_.weak_objects_in_code.Clear();
-  weak_objects_.js_weak_refs.Clear();
-  weak_objects_.weak_cells.Clear();
-  weak_objects_.code_flushing_candidates.Clear();
-  weak_objects_.baseline_flushing_candidates.Clear();
-  weak_objects_.flushed_js_functions.Clear();
-}
+void MarkCompactCollector::AbortWeakObjects() { weak_objects_.Clear(); }
 
 bool MarkCompactCollector::IsOnEvacuationCandidate(MaybeObject obj) {
   return Page::FromAddress(obj.ptr())->IsEvacuationCandidate();
