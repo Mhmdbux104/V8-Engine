@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23163ae_ffcb73f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-12-10T08:57:45Z",
+      "side": 1,
+      "message": "PTAL. Patchset 1 is the original CL that already got reviewed, Patchset 2 are the new changes.",
+      "revId": "343b26d6250caa5a64b67cd261fdb0ae75ceb4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
