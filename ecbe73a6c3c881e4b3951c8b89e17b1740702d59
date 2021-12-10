@@ -16,6 +16,23 @@
       "message": "PTAL\n\nJust FYI: I don\u0027t plan to land this before the branch-cut",
       "revId": "ecbe73a6c3c881e4b3951c8b89e17b1740702d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4a2f3d_2281ba99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-10T10:37:37Z",
+      "side": 1,
+      "message": "LGTM for the fix, but please try to check if the test is reliable in its current state.\nThanks for the patience with this fix and for waiting for my review!",
+      "revId": "ecbe73a6c3c881e4b3951c8b89e17b1740702d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

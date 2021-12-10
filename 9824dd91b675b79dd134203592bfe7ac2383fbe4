@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7994b958_89e7b09d",
+        "filename": "src/compiler/store-store-elimination.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-10T10:37:37Z",
+      "side": 1,
+      "message": "Good for adding a picture, thanks!",
+      "range": {
+        "startLine": 337,
+        "startChar": 43,
+        "endLine": 337,
+        "endChar": 50
+      },
+      "revId": "9824dd91b675b79dd134203592bfe7ac2383fbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471e7a75_0bf540a8",
+        "filename": "test/mjsunit/regress/regress-crbug-1276923.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-10T10:37:37Z",
+      "side": 1,
+      "message": "If there\u0027s a specific moment in the test that we\u0027d like to trigger the GC, isn\u0027t it better to call `gc()` explicitly? It\u0027s available through the `--expose-gc` flag.\nAlso, please try running the gc_stress bots on the CL, I\u0027m not sure the test will reliably succeed.",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "9824dd91b675b79dd134203592bfe7ac2383fbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
