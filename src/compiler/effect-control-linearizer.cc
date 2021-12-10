@@ -3622,7 +3622,7 @@ void EffectControlLinearizer::LowerTierUpCheck(Node* node) {
   // TODO(jgruber,v8:8888): Consider a dedicated builtin instead.
 
   TNode<HeapObject> code =
-      __ HeapConstant(BUILTIN_CODE(isolate(), InterpreterEntryTrampoline));
+      __ HeapConstant(BUILTIN_CODET(isolate(), InterpreterEntryTrampoline));
 
   JSTrampolineDescriptor descriptor;
   CallDescriptor::Flags flags = CallDescriptor::kFixedTargetRegister |

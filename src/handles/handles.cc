@@ -44,6 +44,7 @@ bool HandleBase::IsDereferenceAllowed() const {
     return true;
   }
   if (isolate->IsBuiltinTableHandleLocation(location_)) return true;
+  if (isolate->IsBuiltinTableHandleLocation(location_)) return true;
   if (!AllowHandleDereference::IsAllowed()) return false;
 
   // Allocations in the shared heap may be dereferenced by multiple threads.

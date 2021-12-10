@@ -33,13 +33,17 @@ static constexpr T FirstFromVarArgs(T x, ...) noexcept {
 }
 
 // Convenience macro to avoid generating named accessors for all builtins.
-#define BUILTIN_CODE(isolate, name) \
+#define BUILTIN_CODE0(isolate, name) \
   (isolate)->builtins()->code_handle(i::Builtin::k##name)
 
 #ifdef V8_EXTERNAL_CODE_SPACE
+#define BUILTIN_CODE(isolate, name) \
+  (isolate)->builtins()->code_handle(i::Builtin::k##name)
 #define BUILTIN_CODET(isolate, name) \
   (isolate)->builtins()->codet_handle(i::Builtin::k##name)
 #else
+#define BUILTIN_CODE(isolate, name) \
+  (isolate)->builtins()->code_handle(i::Builtin::k##name)
 #define BUILTIN_CODET(isolate, name) BUILTIN_CODE(isolate, name)
 #endif  // V8_EXTERNAL_CODE_SPACE
 
@@ -156,12 +160,12 @@ class Builtins {
   }
 
   // Convenience wrappers.
-  Handle<Code> CallFunction(ConvertReceiverMode = ConvertReceiverMode::kAny);
-  Handle<Code> Call(ConvertReceiverMode = ConvertReceiverMode::kAny);
-  Handle<Code> NonPrimitiveToPrimitive(
+  Handle<CodeT> CallFunction(ConvertReceiverMode = ConvertReceiverMode::kAny);
+  Handle<CodeT> Call(ConvertReceiverMode = ConvertReceiverMode::kAny);
+  Handle<CodeT> NonPrimitiveToPrimitive(
       ToPrimitiveHint hint = ToPrimitiveHint::kDefault);
-  Handle<Code> OrdinaryToPrimitive(OrdinaryToPrimitiveHint hint);
-  Handle<Code> JSConstructStubGeneric();
+  Handle<CodeT> OrdinaryToPrimitive(OrdinaryToPrimitiveHint hint);
+  Handle<CodeT> JSConstructStubGeneric();
 
   // Used by CreateOffHeapTrampolines in isolate.cc.
   void set_code(Builtin builtin, Code code);
@@ -210,6 +214,9 @@ class Builtins {
 
   // True, iff the given code object is a builtin with off-heap embedded code.
   static bool IsIsolateIndependentBuiltin(const Code code);
+#ifdef V8_EXTERNAL_CODE_SPACE
+  // static bool IsIsolateIndependentBuiltin(const CodeT code);
+#endif  // V8_EXTERNAL_CODE_SPACE
 
   // True, iff the given builtin contains no isolate-specific code and can be
   // embedded into the binary.
@@ -309,10 +316,10 @@ class Builtins {
 
   enum class CallOrConstructMode { kCall, kConstruct };
   static void Generate_CallOrConstructVarargs(MacroAssembler* masm,
-                                              Handle<Code> code);
+                                              Handle<CodeT> code);
   static void Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
                                                      CallOrConstructMode mode,
-                                                     Handle<Code> code);
+                                                     Handle<CodeT> code);
 
   static void Generate_InterpreterPushArgsThenCallImpl(
       MacroAssembler* masm, ConvertReceiverMode receiver_mode,
@@ -323,7 +330,7 @@ class Builtins {
 
   template <class Descriptor>
   static void Generate_DynamicCheckMapsTrampoline(MacroAssembler* masm,
-                                                  Handle<Code> builtin_target);
+                                                  Handle<CodeT> builtin_target);
 
 #define DECLARE_ASM(Name, ...) \
   static void Generate_##Name(MacroAssembler* masm);
@@ -346,6 +353,24 @@ class Builtins {
 
   friend class SetupIsolateDelegate;
 };
+
+V8_INLINE constexpr bool IsInterpreterTrampolineBuiltin(Builtin builtin_id) {
+  // Check for kNoBuiltinId first to abort early when the current Code object
+  // is not a builtin.
+  return builtin_id != Builtin::kNoBuiltinId &&
+         (builtin_id == Builtin::kInterpreterEntryTrampoline ||
+          builtin_id == Builtin::kInterpreterEnterAtBytecode ||
+          builtin_id == Builtin::kInterpreterEnterAtNextBytecode);
+}
+
+V8_INLINE constexpr bool IsBaselineTrampolineBuiltin(Builtin builtin_id) {
+  // Check for kNoBuiltinId first to abort early when the current Code object
+  // is not a builtin.
+  return builtin_id != Builtin::kNoBuiltinId &&
+         (builtin_id == Builtin::kBaselineOutOfLinePrologue ||
+          builtin_id == Builtin::kBaselineOrInterpreterEnterAtBytecode ||
+          builtin_id == Builtin::kBaselineOrInterpreterEnterAtNextBytecode);
+}
 
 Builtin ExampleBuiltinForTorqueFunctionPointerType(
     size_t function_pointer_type_id);

@@ -1524,14 +1524,14 @@ void PrepareFunctionData(i::Isolate* isolate,
                          const i::wasm::WasmModule* module) {
   // If the data is already populated, return immediately.
   // TODO(v8:11880): avoid roundtrips between cdc and code.
-  if (function_data->c_wrapper_code() !=
-      ToCodeT(*BUILTIN_CODE(isolate, Illegal))) {
+  if (function_data->c_wrapper_code() != *BUILTIN_CODET(isolate, Illegal)) {
     return;
   }
   // Compile wrapper code.
-  i::Handle<i::CodeT> wrapper_code =
+  i::Handle<i::Code> wrapper_code =
       i::compiler::CompileCWasmEntry(isolate, sig, module);
-  function_data->set_c_wrapper_code(*wrapper_code);
+  // TODO(v8:11880): avoid roundtrips between cdc and code.
+  function_data->set_c_wrapper_code(ToCodeT(*wrapper_code));
   // Compute packed args size.
   function_data->set_packed_args_size(
       i::wasm::CWasmArgumentsPacker::TotalSize(sig));
@@ -1668,8 +1668,8 @@ auto Func::call(const Val args[], Val results[]) const -> own<Trap> {
       instance->module()->functions[function_index].sig;
   PrepareFunctionData(isolate, function_data, sig, instance->module());
   // TODO(v8:11880): avoid roundtrips between cdc and code.
-  i::Handle<i::CodeT> wrapper_code = i::Handle<i::CodeT>(
-      i::CodeT::cast(function_data->c_wrapper_code()), isolate);
+  i::Handle<i::Code> wrapper_code = i::Handle<i::Code>(
+      i::FromCodeT(function_data->c_wrapper_code()), isolate);
   i::Address call_target = function_data->internal().foreign_address();
 
   i::wasm::CWasmArgumentsPacker packer(function_data->packed_args_size());

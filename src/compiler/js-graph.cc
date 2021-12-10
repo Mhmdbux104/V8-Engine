@@ -4,7 +4,9 @@
 
 #include "src/compiler/js-graph.h"
 
+#include "src/base/logging.h"
 #include "src/codegen/code-factory.h"
+#include "src/common/globals.h"
 #include "src/compiler/node-properties.h"
 #include "src/compiler/typer.h"
 #include "src/objects/objects-inl.h"
@@ -108,31 +110,31 @@ void JSGraph::GetCachedNodes(NodeVector* nodes) {
 }
 
 DEFINE_GETTER(AllocateInYoungGenerationStubConstant,
-              HeapConstant(BUILTIN_CODE(isolate(), AllocateInYoungGeneration)))
+              HeapConstant(BUILTIN_CODET(isolate(), AllocateInYoungGeneration)))
 
 DEFINE_GETTER(AllocateRegularInYoungGenerationStubConstant,
-              HeapConstant(BUILTIN_CODE(isolate(),
-                                        AllocateRegularInYoungGeneration)))
+              HeapConstant(BUILTIN_CODET(isolate(),
+                                         AllocateRegularInYoungGeneration)))
 
 DEFINE_GETTER(AllocateInOldGenerationStubConstant,
-              HeapConstant(BUILTIN_CODE(isolate(), AllocateInOldGeneration)))
+              HeapConstant(BUILTIN_CODET(isolate(), AllocateInOldGeneration)))
 
 DEFINE_GETTER(AllocateRegularInOldGenerationStubConstant,
-              HeapConstant(BUILTIN_CODE(isolate(),
-                                        AllocateRegularInOldGeneration)))
+              HeapConstant(BUILTIN_CODET(isolate(),
+                                         AllocateRegularInOldGeneration)))
 
 DEFINE_GETTER(ArrayConstructorStubConstant,
-              HeapConstant(BUILTIN_CODE(isolate(), ArrayConstructorImpl)))
+              HeapConstant(BUILTIN_CODET(isolate(), ArrayConstructorImpl)))
 
 DEFINE_GETTER(BigIntMapConstant, HeapConstant(factory()->bigint_map()))
 
 DEFINE_GETTER(BooleanMapConstant, HeapConstant(factory()->boolean_map()))
 
 DEFINE_GETTER(ToNumberBuiltinConstant,
-              HeapConstant(BUILTIN_CODE(isolate(), ToNumber)))
+              HeapConstant(BUILTIN_CODET(isolate(), ToNumber)))
 
 DEFINE_GETTER(PlainPrimitiveToNumberBuiltinConstant,
-              HeapConstant(BUILTIN_CODE(isolate(), PlainPrimitiveToNumber)))
+              HeapConstant(BUILTIN_CODET(isolate(), PlainPrimitiveToNumber)))
 
 DEFINE_GETTER(EmptyFixedArrayConstant,
               HeapConstant(factory()->empty_fixed_array()))

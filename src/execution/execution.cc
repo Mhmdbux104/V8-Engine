@@ -169,17 +169,17 @@ InvokeParams InvokeParams::SetUpForRunMicrotasks(
   return params;
 }
 
-Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
-                     bool is_construct) {
+Handle<CodeT> JSEntry(Isolate* isolate, Execution::Target execution_target,
+                      bool is_construct) {
   if (is_construct) {
     DCHECK_EQ(Execution::Target::kCallable, execution_target);
-    return BUILTIN_CODE(isolate, JSConstructEntry);
+    return BUILTIN_CODET(isolate, JSConstructEntry);
   } else if (execution_target == Execution::Target::kCallable) {
     DCHECK(!is_construct);
-    return BUILTIN_CODE(isolate, JSEntry);
+    return BUILTIN_CODET(isolate, JSEntry);
   } else if (execution_target == Execution::Target::kRunMicrotasks) {
     DCHECK(!is_construct);
-    return BUILTIN_CODE(isolate, JSRunMicrotasksEntry);
+    return BUILTIN_CODET(isolate, JSRunMicrotasksEntry);
   }
   UNREACHABLE();
 }
@@ -390,7 +390,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
 
   // Placeholder for return value.
   Object value;
-  Handle<Code> code =
+  Handle<CodeT> code =
       JSEntry(isolate, params.execution_target, params.is_construct);
   {
     // Save and restore context around invocation and block the
@@ -603,7 +603,7 @@ STATIC_ASSERT(offsetof(StackHandlerMarker, padding) ==
 STATIC_ASSERT(sizeof(StackHandlerMarker) == StackHandlerConstants::kSize);
 
 #if V8_ENABLE_WEBASSEMBLY
-void Execution::CallWasm(Isolate* isolate, Handle<CodeT> wrapper_code,
+void Execution::CallWasm(Isolate* isolate, Handle<Code> wrapper_code,
                          Address wasm_call_target, Handle<Object> object_ref,
                          Address packed_args) {
   using WasmEntryStub = GeneratedCode<Address(

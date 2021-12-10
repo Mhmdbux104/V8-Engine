@@ -6,6 +6,7 @@
 #define V8_INIT_SETUP_ISOLATE_H_
 
 #include "src/base/macros.h"
+#include "src/common/globals.h"  // For CodeT
 
 namespace v8 {
 namespace internal {

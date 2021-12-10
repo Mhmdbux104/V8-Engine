@@ -216,7 +216,7 @@ class WasmGCTester {
     WasmCode* code = native_module->GetCode(function_index);
     Address wasm_call_target = code->instruction_start();
     Handle<Object> object_ref = instance_;
-    Handle<CodeT> c_wasm_entry =
+    Handle<Code> c_wasm_entry =
         compiler::CompileCWasmEntry(isolate_, sig, native_module->module());
     Execution::CallWasm(isolate_, c_wasm_entry, wasm_call_target, object_ref,
                         packer->argv());
@@ -1823,8 +1823,8 @@ WASM_COMPILED_EXEC_TEST(FunctionRefs) {
       Handle<WasmInternalFunction>::cast(result_cast_reference)->external(),
       tester.isolate()));
 
-  CHECK_EQ(cast_function->code().raw_instruction_start(),
-           cast_function_reference->code().raw_instruction_start());
+  CHECK_EQ(FromCodeT(cast_function->code()).raw_instruction_start(),
+           FromCodeT(cast_function_reference->code()).raw_instruction_start());
 
   tester.CheckResult(test, 1);
   tester.CheckResult(test_fail_1, 0);

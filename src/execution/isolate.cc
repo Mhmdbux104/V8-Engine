@@ -33,6 +33,7 @@
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/flush-instruction-cache.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/common/ptr-compr-inl.h"
 #include "src/compiler-dispatcher/lazy-compile-dispatcher.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
@@ -736,7 +737,8 @@ class StackTraceBuilder {
 
     Handle<Object> receiver(combinator->native_context().promise_function(),
                             isolate_);
-    Handle<Code> code(combinator->code(), isolate_);
+    // TODO(v8:11880): avoid roundtrips between cdc and code.
+    Handle<Code> code(FromCodeT(combinator->code()), isolate_);
 
     // TODO(mmarchini) save Promises list from the Promise combinator
     Handle<FixedArray> parameters = isolate_->factory()->empty_fixed_array();
@@ -937,7 +939,7 @@ namespace {
 bool IsBuiltinFunction(Isolate* isolate, HeapObject object, Builtin builtin) {
   if (!object.IsJSFunction()) return false;
   JSFunction const function = JSFunction::cast(object);
-  return function.code() == isolate->builtins()->code(builtin);
+  return function.code() == isolate->builtins()->codet(builtin);
 }
 
 void CaptureAsyncStackTrace(Isolate* isolate, Handle<JSPromise> promise,
@@ -2778,11 +2780,18 @@ void Isolate::ReleaseSharedPtrs() {
 
 bool Isolate::IsBuiltinTableHandleLocation(Address* handle_location) {
   FullObjectSlot location(handle_location);
-  FullObjectSlot first_root(builtin_table());
-  FullObjectSlot last_root(builtin_table() + Builtins::kBuiltinCount);
-  if (location >= last_root) return false;
-  if (location < first_root) return false;
-  return true;
+  {
+    FullObjectSlot first_root(builtin_table());
+    FullObjectSlot last_root(builtin_table() + Builtins::kBuiltinCount);
+    if (location >= first_root && location < last_root) return true;
+  }
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    FullObjectSlot first_root(builtin_code_data_container_table());
+    FullObjectSlot last_root(builtin_code_data_container_table() +
+                             Builtins::kBuiltinCount);
+    if (location >= first_root && location < last_root) return true;
+  }
+  return false;
 }
 
 void Isolate::RegisterManagedPtrDestructor(ManagedPtrDestructor* destructor) {

@@ -1626,10 +1626,10 @@ Reduction JSTypedLowering::ReduceJSConstruct(Node* node) {
 
     // Patch {node} to an indirect call via the {function}s construct stub.
     bool use_builtin_construct_stub = function.shared().construct_as_builtin();
-    CodeRef code = MakeRef(
+    CodeTRef code = MakeRef(
         broker(), use_builtin_construct_stub
-                      ? BUILTIN_CODE(isolate(), JSBuiltinsConstructStub)
-                      : BUILTIN_CODE(isolate(), JSConstructStubGeneric));
+                      ? BUILTIN_CODET(isolate(), JSBuiltinsConstructStub)
+                      : BUILTIN_CODET(isolate(), JSConstructStubGeneric));
     STATIC_ASSERT(JSConstructNode::TargetIndex() == 0);
     STATIC_ASSERT(JSConstructNode::NewTargetIndex() == 1);
     node->RemoveInput(n.FeedbackVectorIndex());
