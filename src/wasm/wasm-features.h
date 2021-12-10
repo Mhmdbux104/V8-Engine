@@ -15,7 +15,9 @@
 #include "src/wasm/wasm-feature-flags.h"
 
 // All features, including features that do not have flags.
-#define FOREACH_WASM_FEATURE FOREACH_WASM_FEATURE_FLAG
+#define FOREACH_WASM_FEATURE(V) \
+  FOREACH_WASM_FEATURE_FLAG(V)  \
+  V(reftypes, "reference type opcodes", true)
 
 namespace v8 {
 namespace internal {
