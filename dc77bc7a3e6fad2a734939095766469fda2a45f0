@@ -16,6 +16,23 @@
       "message": "Andreas, PTAL.",
       "revId": "dc77bc7a3e6fad2a734939095766469fda2a45f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f3e22d_45e4ed0b",
+        "filename": "src/wasm/wasm-features.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-10T19:43:31Z",
+      "side": 1,
+      "message": "Should FOREACH_WASM_NON_FLAG_FEATURE not be defined before FOREACH_WASM_FEATURE?",
+      "revId": "dc77bc7a3e6fad2a734939095766469fda2a45f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
