@@ -16,6 +16,98 @@
       "message": "Hi folks,\nI\u0027ve addressed all comments in deoptimizer and builtins. I have yet to address the win32 platform comments and the cet test. If you\u0027d like to take a look, I think I\u0027ve cleared up questions in the deoptimizer and the builtins file.\nBest,\n--Michael",
       "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79369feb_07b279a1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-10T09:09:39Z",
+      "side": 1,
+      "message": "is there a way we could make this conditional on the shadow stack existing?",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38541c53_72f1c113",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-10T09:09:39Z",
+      "side": 1,
+      "message": "Could this be \"deferred\" to the end of the builtin, with a jmp to the bound time_for_call after the movq, to move this out of the way of the common path?",
+      "range": {
+        "startLine": 1352,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 75
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9950bc21_894d758c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-10T09:09:39Z",
+      "side": 1,
+      "message": "is there a way we could preserve the kPushAndReturn by, e.g. pushing a fake shadow stack frame?",
+      "range": {
+        "startLine": 1876,
+        "startChar": 0,
+        "endLine": 1877,
+        "endChar": 20
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fa18e0_b427c801",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4415,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-10T09:09:39Z",
+      "side": 1,
+      "message": "was this previously unbalanced and we never noticed?",
+      "range": {
+        "startLine": 4414,
+        "startChar": 0,
+        "endLine": 4415,
+        "endChar": 14
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
