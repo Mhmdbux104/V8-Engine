@@ -61,6 +61,7 @@
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-barrier-inl.h"
 #include "src/heap/marking-barrier.h"
+#include "src/heap/marking-visitor-inl.h"
 #include "src/heap/memory-chunk-inl.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-measurement.h"
@@ -85,6 +86,7 @@
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/data-handler.h"
+#include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/free-space-inl.h"
 #include "src/objects/hash-table-inl.h"
@@ -905,6 +907,232 @@ void Heap::AddRetainingRoot(Root root, HeapObject object) {
   if (IsRetainingPathTarget(object, &option)) {
     PrintRetainingPath(object, option);
   }
+}
+
+namespace {
+
+// A class which can maintain marking state for objects and track which objects
+// are retained by the primary object according to the marking visitor, without
+// modifying any state in the actual JS heap such as the marking bits.
+class ReferenceSummarizerMarkingState {
+ public:
+  // Factory functions:
+
+  static ReferenceSummarizerMarkingState ForStrongReferences(
+      HeapObject object) {
+    // To find strong references, all objects except the primary start as white.
+    return ReferenceSummarizerMarkingState(object, kWhite);
+  }
+
+  static ReferenceSummarizerMarkingState ForStrongAndWeakReferences(
+      HeapObject object) {
+    // To find both strong and weak references, all objects except the primary
+    // start as black.
+    return ReferenceSummarizerMarkingState(object, kBlack);
+  }
+
+  // Standard marking visitor functions:
+
+  bool IsWhite(HeapObject obj) const { return GetState(obj) == kWhite; }
+
+  bool IsBlackOrGrey(HeapObject obj) const { return !IsWhite(obj); }
+
+  bool WhiteToGrey(HeapObject obj) {
+    if (IsWhite(obj)) {
+      marking_states_[obj] = kGrey;
+      return true;
+    }
+    return false;
+  }
+
+  bool GreyToBlack(HeapObject obj) {
+    if (GetState(obj) == kGrey) {
+      marking_states_[obj] = kBlack;
+      return true;
+    }
+    return false;
+  }
+
+  // Functions for managing retainer relationships:
+
+  // Adds a retaining relationship found by the marking visitor.
+  void AddRetainer(HeapObject host, HeapObject obj) {
+    // It's possible that the marking visitor handles multiple objects at once,
+    // such as a Map and its DescriptorArray, but we're only interested in
+    // references from the primary object.
+    if (host == primary_object_) {
+      references_.insert(obj);
+    }
+  }
+
+  // Adds a reference found by the marking visitor, where the visitor doesn't
+  // clearly specify whether the reference is strong.
+  void AddPossiblyWeakReference(HeapObject host, HeapObject obj) {
+    // If we're collecting weak references, then keep this one.
+    if (default_state_ == kBlack) {
+      AddRetainer(host, obj);
+    }
+  }
+
+  // Retrieves the references that were collected by this marker. This operation
+  // transfers ownership of the set, so calling it again would yield an empty
+  // result.
+  std::unordered_set<HeapObject, Object::Hasher>
+  DestructivelyRetrieveReferences() {
+    return std::move(references_);
+  }
+
+ private:
+  enum State {
+    kWhite,
+    kGrey,
+    kBlack,
+  };
+
+  ReferenceSummarizerMarkingState(HeapObject object, State default_state)
+      : primary_object_(object), default_state_(default_state) {
+    // We're about to visit the primary object, so it should be grey.
+    marking_states_[primary_object_] = kGrey;
+  }
+
+  State GetState(HeapObject object) const {
+    auto it = marking_states_.find(object);
+    return it == marking_states_.end() ? default_state_ : it->second;
+  }
+
+  std::unordered_map<HeapObject, State, Object::Hasher> marking_states_;
+
+  std::unordered_set<HeapObject, Object::Hasher> references_;
+
+  HeapObject primary_object_;
+
+  State default_state_;
+};
+
+// A marking visitor which shares as much code as possible with real marking
+// visitors but which doesn't make any changes to the JS heap. It allows us to
+// collect retainer information in a way that closely matches the real GC
+// behavior.
+class ReferenceSummarizerMarkingVisitor
+    : public MarkingVisitorBase<ReferenceSummarizerMarkingVisitor,
+                                ReferenceSummarizerMarkingState> {
+ public:
+  using MarkingState = ReferenceSummarizerMarkingState;
+
+  ReferenceSummarizerMarkingVisitor(
+      MarkingState* marking_state,
+      MarkingWorklists::Local* local_marking_worklists,
+      WeakObjects::Local* local_weak_objects, Heap* heap)
+      : MarkingVisitorBase<ReferenceSummarizerMarkingVisitor, MarkingState>(
+            local_marking_worklists, local_weak_objects, heap,
+            0 /*mark_compact_epoch*/, {} /*code_flush_mode*/,
+            false /*embedder_tracing_enabled*/,
+            true /*should_keep_ages_unchanged*/),
+        marking_state_(marking_state) {}
+
+ private:
+  // Functions required by MarkingVisitorBase.
+
+  template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
+  int VisitJSObjectSubclass(Map map, T object) {
+    // This should match the implementation in MainMarkingVisitor.
+    if (!this->ShouldVisit(object)) return 0;
+    this->VisitMapPointer(object);
+    int size = TBodyDescriptor::SizeOf(map, object);
+    TBodyDescriptor::IterateBody(map, object, size, this);
+    return size;
+  }
+
+  template <typename T>
+  int VisitLeftTrimmableArray(Map map, T object) {
+    // This should match the implementation in MainMarkingVisitor.
+    if (!this->ShouldVisit(object)) return 0;
+    int size = T::SizeFor(object.length());
+    this->VisitMapPointer(object);
+    T::BodyDescriptor::IterateBody(map, object, size, this);
+    return size;
+  }
+
+  template <typename TSlot>
+  void RecordSlot(HeapObject object, TSlot slot, HeapObject target) {
+    marking_state_->AddPossiblyWeakReference(object, target);
+  }
+
+  void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target) {
+    marking_state_->AddPossiblyWeakReference(host, target);
+  }
+
+  void SynchronizePageAccess(HeapObject heap_object) {
+    // Nothing to do on the main thread.
+  }
+
+  ReferenceSummarizerMarkingState* marking_state() { return marking_state_; }
+
+  TraceRetainingPathMode retaining_path_mode() {
+    return TraceRetainingPathMode::kDisabled;
+  }
+
+  // Overrides of functions defined in super class.
+
+  void AddRetainerForReferenceSummarizer(HeapObject host, HeapObject obj) {
+    marking_state_->AddRetainer(host, obj);
+  }
+
+  constexpr bool CanUpdateValuesInHeap() { return false; }
+
+  friend class MarkingVisitorBase<ReferenceSummarizerMarkingVisitor,
+                                  MarkingState>;
+
+  ReferenceSummarizerMarkingState* marking_state_;
+};
+
+// Visits the given object using a ReferenceSummarizerMarkingVisitor and updates
+// the marking state accordingly.
+void CollectReferencesFrom(HeapObject obj,
+                           ReferenceSummarizerMarkingState* marking_state,
+                           Heap* heap, WeakObjects* weak_objects) {
+  MarkingWorklists marking_worklists;
+  MarkingWorklists::Local local_marking_worklists(&marking_worklists);
+  WeakObjects::Local local_weak_objects(weak_objects);
+
+  ReferenceSummarizerMarkingVisitor visitor(
+      marking_state, &local_marking_worklists, &local_weak_objects, heap);
+  visitor.Visit(obj.map(), obj);
+
+  // Clean up temporary state.
+  local_weak_objects.Publish();
+  weak_objects->Clear();
+  local_marking_worklists.Publish();
+  marking_worklists.Clear();
+}
+
+}  // namespace
+
+Heap::ReferenceSummary Heap::SummarizeReferencesFrom(
+    HeapObject obj, ReferenceSummary::Type type) {
+  ReferenceSummary summary;
+  ReferenceSummarizerMarkingState marking_state =
+      ReferenceSummarizerMarkingState::ForStrongReferences(obj);
+  if (weak_objects_for_summarizing_references_ == nullptr) {
+    weak_objects_for_summarizing_references_ = std::make_unique<WeakObjects>();
+  }
+  CollectReferencesFrom(obj, &marking_state, this,
+                        weak_objects_for_summarizing_references_.get());
+  summary.strong_references = marking_state.DestructivelyRetrieveReferences();
+  if (type == ReferenceSummary::kAll) {
+    marking_state =
+        ReferenceSummarizerMarkingState::ForStrongAndWeakReferences(obj);
+    CollectReferencesFrom(obj, &marking_state, this,
+                          weak_objects_for_summarizing_references_.get());
+    summary.weak_references = marking_state.DestructivelyRetrieveReferences();
+
+    // Remove the duplicated items from the weak references set.
+    for (HeapObject strong : summary.strong_references) {
+      summary.weak_references.erase(strong);
+    }
+  }
+
+  return summary;
 }
 
 void Heap::IncrementDeferredCount(v8::Isolate::UseCounterFeature feature) {
