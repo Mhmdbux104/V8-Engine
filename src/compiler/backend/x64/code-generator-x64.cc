@@ -1173,6 +1173,21 @@ void CodeGenerator::BailoutIfDeoptimized() {
           RelocInfo::CODE_TARGET, not_zero);
 }
 
+void CodeGenerator::AssembleLazyToEagerBailout(DeoptimizationExit* deopt_exit) {
+  // We only need the codegen below if we aren't patching the stack to
+  // effect lazy deoptimization.
+  if (info()->shadow_stack_compliant_lazy_deopt()) {
+    static_assert(kJavaScriptCallCodeStartRegister == rcx, "ABI mismatch");
+    int offset = Code::kCodeDataContainerOffset - Code::kHeaderSize;
+    __ ComputeCodeStartAddress(rcx);
+    __ LoadTaggedPointerField(
+        rcx, Operand(kJavaScriptCallCodeStartRegister, offset));
+    __ testl(FieldOperand(rcx, CodeDataContainer::kKindSpecificFlagsOffset),
+             Immediate(1 << Code::kMarkedForDeoptimizationBit));
+    __ j(not_zero, deopt_exit->label());
+  }
+}
+
 // Assembles an instruction after register allocation, producing machine code.
 CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     Instruction* instr) {
@@ -1192,7 +1207,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ LoadCodeObjectEntry(reg, reg);
         __ call(reg);
       }
-      RecordCallPosition(instr);
+      DeoptimizationExit* deopt_exit = RecordCallPosition(instr);
+      if (deopt_exit != nullptr) {
+        AssembleLazyToEagerBailout(deopt_exit);
+      }
       frame_access_state()->ClearSPDelta();
       break;
     }
@@ -1200,7 +1218,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       DCHECK(!HasImmediateInput(instr, 0));
       Register builtin_index = i.InputRegister(0);
       __ CallBuiltinByIndex(builtin_index);
-      RecordCallPosition(instr);
+      DeoptimizationExit* deopt_exit = RecordCallPosition(instr);
+      if (deopt_exit != nullptr) {
+        AssembleLazyToEagerBailout(deopt_exit);
+      }
       frame_access_state()->ClearSPDelta();
       break;
     }
@@ -1217,7 +1238,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       } else {
         __ call(i.InputRegister(0));
       }
-      RecordCallPosition(instr);
+      DeoptimizationExit* deopt_exit = RecordCallPosition(instr);
+      if (deopt_exit != nullptr) {
+        AssembleLazyToEagerBailout(deopt_exit);
+      }
       frame_access_state()->ClearSPDelta();
       break;
     }
@@ -1281,7 +1305,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
                                 FieldOperand(func, JSFunction::kCodeOffset));
       __ CallCodeTObject(rcx);
       frame_access_state()->ClearSPDelta();
-      RecordCallPosition(instr);
+      DeoptimizationExit* deopt_exit = RecordCallPosition(instr);
+      if (deopt_exit != nullptr) {
+        AssembleLazyToEagerBailout(deopt_exit);
+      }
       break;
     }
     case kArchPrepareCallCFunction: {
