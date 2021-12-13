@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66adb6d4_5490d89b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-12-13T18:55:06Z",
+      "side": 1,
+      "message": "GN/testing parts LG. I also suggest to flip this in this CL to not break the bot:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/infra/mb/mb_config.pyl;l\u003d926;drc\u003d95645bd381569fe090fd7695bedbd50def78af6a\n\nRenaming of the bot could/should come separately as it requires to sync 2 CLs.",
+      "revId": "a357ff2f7b0bc765f7fca79c1bd2465964cebd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
