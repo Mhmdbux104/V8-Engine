@@ -16,6 +16,24 @@
       "message": "Jakob, here\u0027s another little step to be more consistent (and correct) wrt. \"simple\" vs \"detailed\" stack trace. Please take a look.\n\nMaya, Thibaud, please rubberstamp (why is Jakob not an owner for the wasm c-api?)",
       "revId": "f7f8f66880bd8b248ec3474d123e09a67c5bfab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70decdef_d729baf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-13T22:26:44Z",
+      "side": 1,
+      "message": "He is AFAICT, if you need an additional reviewer that sounds like a bug.",
+      "parentUuid": "900d1ef0_b5794c84",
+      "revId": "f7f8f66880bd8b248ec3474d123e09a67c5bfab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
