@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3bc792_cc3f5583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-12-13T11:31:41Z",
+      "side": 1,
+      "message": "There might also be some bug in SmiShift operation if the inputs are not properly restricted.",
+      "revId": "e15c0739524b58e6e46b9ce929acd38e67e19af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74bf19d1_20d29ff8",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-12-13T11:31:41Z",
+      "side": 1,
+      "message": "For BitwiseOp, we might want to fast path both Smi and Number operands. So not using the below optimization in this function.",
+      "revId": "e15c0739524b58e6e46b9ce929acd38e67e19af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
