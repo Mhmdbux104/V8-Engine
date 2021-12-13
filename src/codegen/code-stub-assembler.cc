@@ -13815,6 +13815,48 @@ TNode<Number> CodeStubAssembler::BitwiseOp(TNode<Word32T> left32,
   UNREACHABLE();
 }
 
+TNode<Number> CodeStubAssembler::BitwiseSmiOp(TNode<Smi> left, TNode<Smi> right,
+                                              Operation bitwise_op) {
+  switch (bitwise_op) {
+    case Operation::kBitwiseAnd:
+      return SmiAnd(left, right);
+    case Operation::kBitwiseOr:
+      return SmiOr(left, right);
+    case Operation::kBitwiseXor:
+      return SmiXor(left, right);
+    case Operation::kShiftLeft:
+      if (!Word32ShiftIsSafe()) {
+        TNode<Word32T> right32 =
+            Word32And(SmiToInt32(right), Int32Constant(0x1F));
+        return ChangeInt32ToTagged(
+            Signed(Word32Shl(SmiToInt32(left), right32)));
+      } else {
+        return SmiShl(left, SmiToInt32(right));
+      }
+    case Operation::kShiftRight:
+      if (!Word32ShiftIsSafe()) {
+        TNode<Word32T> right32 =
+            Word32And(SmiToInt32(right), Int32Constant(0x1F));
+        return ChangeInt32ToTagged(
+            Signed(Word32Sar(SmiToInt32(left), right32)));
+      } else {
+        return SmiSar(left, SmiToInt32(right));
+      }
+    case Operation::kShiftRightLogical:
+      if (!Word32ShiftIsSafe()) {
+        TNode<Word32T> right32 =
+            Word32And(SmiToInt32(right), Int32Constant(0x1F));
+        return ChangeUint32ToTagged(
+            Unsigned(Word32Shr(SmiToInt32(left), right32)));
+      } else {
+        return SmiShr(left, SmiToInt32(right));
+      }
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
 TNode<JSObject> CodeStubAssembler::AllocateJSIteratorResult(
     TNode<Context> context, TNode<Object> value, TNode<Oddball> done) {
   CSA_DCHECK(this, IsBoolean(done));
