@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a911001a_cb94adbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-13T05:17:39Z",
+      "side": 1,
+      "message": "FWIW, we can use \"//...\" instead of \"@v8//...\" here, but there is a precedent with \"@v8//...\" in the load statement, so I wanted to be consistent with it.\n\nLet me know if you want me to change that.",
+      "revId": "761a49882e87df0fef3c74fab90dc38be5fcb977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
