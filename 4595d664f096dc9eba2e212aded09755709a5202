@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac85430a_c40ad062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-13T14:12:30Z",
+      "side": 1,
+      "message": "Dominik, PTAL @ heap\nLeszek, PTAL @ all",
+      "revId": "4595d664f096dc9eba2e212aded09755709a5202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0792cc_7d61a41c",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-13T14:12:30Z",
+      "side": 1,
+      "message": "This is the TSAN fix.",
+      "revId": "4595d664f096dc9eba2e212aded09755709a5202",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
