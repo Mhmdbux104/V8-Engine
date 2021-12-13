@@ -110,6 +110,7 @@ class Space;
 class StressScavengeObserver;
 class TimedHistogram;
 class WeakObjectRetainer;
+class WeakObjects;
 
 enum ArrayStorageAllocationMode {
   DONT_INITIALIZE_ARRAY_ELEMENTS,
@@ -1676,6 +1677,21 @@ class Heap {
   // over all objects.
   void MakeHeapIterable();
 
+  struct ReferenceSummary {
+    enum Type {
+      kAll,
+      kOnlyStrong,
+    };
+    std::unordered_set<HeapObject, Object::Hasher> strong_references;
+    std::unordered_set<HeapObject, Object::Hasher> weak_references;
+  };
+
+  // Produces a set of objects referred to by the object. This function uses a
+  // realistic marking visitor, so its results are likely to match real GC
+  // behavior. Intended only for verification.
+  ReferenceSummary SummarizeReferencesFrom(
+      HeapObject obj, ReferenceSummary::Type type = ReferenceSummary::kAll);
+
  private:
   using ExternalStringTableUpdaterCallback = String (*)(Heap* heap,
                                                         FullObjectSlot pointer);
@@ -2454,6 +2470,10 @@ class Heap {
       GCCallbackFlags::kNoGCCallbackFlags;
 
   std::unique_ptr<IsolateSafepoint> safepoint_;
+
+  // The WeakObjects constructor is very slow in debug builds, so this allows
+  // for resuing a single instance across all calls to SummarizeReferencesFrom.
+  std::unique_ptr<WeakObjects> weak_objects_for_summarizing_references_;
 
   bool is_current_gc_forced_ = false;
   bool is_current_gc_for_heap_profiler_ = false;
