@@ -142,6 +142,30 @@
       },
       "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a0ce01_611fe785",
+        "filename": "src/heap/huge-page-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-13T05:36:37Z",
+      "side": 1,
+      "message": "\u003e Yes, I think it should be integrated in\n\u003e -   v8::VirtualAddressSpace\n\u003e -   v8::base::AddressSpace\nDone.\n\n\u003e That\u0027s why I asked whether you can lookd at the old generation: I\n\u003e think if it worked there as well, then we would have a general path\n\u003e forward, independent of Scavenger.\nThank you for letting us know that. We are working on enabling THP on old generation now, most code in this CL will be reused to implement it.",
+      "parentUuid": "140f835c_661c36e2",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "06a4d2e741cba0a967108fa04048a9d86d6426d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
