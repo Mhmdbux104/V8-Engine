@@ -23,13 +23,23 @@ new_local_repository(
 )
 
 new_local_repository(
-    name = "zlib",
+    name = "third_party_zlib",
     path = "third_party/zlib",
     build_file = "bazel/BUILD.zlib",
 )
 
+bind(
+    name = "zlib",
+    actual = "@third_party_zlib//:zlib",
+)
+
 new_local_repository(
-    name = "icu",
+    name = "third_party_icu",
     path = "third_party/icu",
     build_file = "bazel/BUILD.icu",
+)
+
+bind(
+    name = "icu",
+    actual = "@third_party_icu//:icu",
 )

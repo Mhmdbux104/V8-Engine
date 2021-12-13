@@ -3234,7 +3234,7 @@ v8_library(
     ],
     icu_deps = [
         ":icu/generated_torque_headers",
-        "@icu",
+        "//external:icu",
     ],
     icu_srcs = [
         ":generated_regexp_special_case",
@@ -3249,7 +3249,7 @@ v8_library(
     ],
     deps = [
         ":v8_libbase",
-        "@zlib",
+        "//external:zlib",
     ],
 )
 
@@ -3312,7 +3312,7 @@ v8_binary(
         "UNISTR_FROM_CHAR_EXPLICIT=",
     ],
     deps = [
-        "@icu",
+        "//external:icu",
     ],
 )
 
