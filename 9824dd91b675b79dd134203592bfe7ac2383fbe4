@@ -69,6 +69,30 @@
       },
       "revId": "9824dd91b675b79dd134203592bfe7ac2383fbe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585604d4_f4e0b6bd",
+        "filename": "test/mjsunit/regress/regress-crbug-1276923.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-13T11:50:11Z",
+      "side": 1,
+      "message": "Not really, I agree with you that handling it differently would add unnecessary complexity and reduce the readability of the code. Ack about the fuzzers input, that\u0027s good.\nLGTM still.",
+      "parentUuid": "527ee6f1_9a4b5020",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 29
+      },
+      "revId": "9824dd91b675b79dd134203592bfe7ac2383fbe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
