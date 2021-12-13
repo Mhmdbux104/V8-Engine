@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8986f96b_9a7370f5",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-13T05:21:25Z",
+      "side": 1,
+      "message": "Ack. Also added `DisallowGarbageCollection` scope to assert that the raw pointer usage is safe.",
+      "parentUuid": "0cb83543_d2f3b63f",
+      "range": {
+        "startLine": 874,
+        "startChar": 2,
+        "endLine": 874,
+        "endChar": 6
+      },
+      "revId": "2c58fb2a11d7e02e5e622c8d807064ccfac6a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2cb6071_8454493b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-10T17:20:15Z",
       "side": 1,
       "message": "nit: this comment doesn\u0027t really add any information, and neither do those in lines 762 and 774. I\u0027d suggest to either make them more useful (e.g., someone might wonder whether ComputeParametersCount() includes the receiver or not), or just drop them.",
+      "range": {
+        "startLine": 759,
+        "startChar": 2,
+        "endLine": 759,
+        "endChar": 15
+      },
+      "revId": "2c58fb2a11d7e02e5e622c8d807064ccfac6a428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c61d5d7_efe7967a",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-13T05:21:25Z",
+      "side": 1,
+      "message": "Ack. I was mostly following `JavaScriptFrame` declaration here.",
+      "parentUuid": "b2cb6071_8454493b",
       "range": {
         "startLine": 759,
         "startChar": 2,
