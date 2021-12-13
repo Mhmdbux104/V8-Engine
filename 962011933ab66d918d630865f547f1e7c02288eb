@@ -16,6 +16,24 @@
       "message": "This CL assumes that ICU and zlib from //third_party are swappable with the official releases. However, if that\u0027s not the case and we always want to link against the internal versions, then I have an alternative CL that I can submit.\n\nLet me know what you think.",
       "revId": "962011933ab66d918d630865f547f1e7c02288eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2f9437e_734d7d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-13T23:36:49Z",
+      "side": 1,
+      "message": "See the alternative: https://chromium-review.googlesource.com/c/v8/v8/+/3336501",
+      "parentUuid": "49d3a558_e87ca954",
+      "revId": "962011933ab66d918d630865f547f1e7c02288eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
