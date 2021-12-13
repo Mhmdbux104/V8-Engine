@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb372f2_31cc7c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-12-13T02:23:27Z",
+      "side": 1,
+      "message": "Hi, folks. Thanks for reviewing the design doc! I\u0027ve resolved the conflicts and updated the CL to reflect the host hooks design doc (https://docs.google.com/document/d/1k9OZxtbKmzENOMzahmm2C0uBNRc_pVLXMSoKsrkJJBw/edit). For the testing completeness of this CL, I\u0027ve removed the WrappedFunction definition in this CL since it is not reachable in anyways from the current implementation and is not feasible to get tested. I\u0027ll submit a follow-up CL for ShadowRealm.prototype.evaluate and the WrappedFunction once this large CL gets landed. Please take a look, thanks a lot :)",
+      "revId": "8a09bbf39e89d1adb27c87cf082a780845e20b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
