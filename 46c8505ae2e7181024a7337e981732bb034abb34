@@ -282,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3802ae_c2e07fbe",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-13T17:36:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fb5de5f_7ac9d010",
+      "range": {
+        "startLine": 2410,
+        "startChar": 23,
+        "endLine": 2410,
+        "endChar": 73
+      },
+      "revId": "46c8505ae2e7181024a7337e981732bb034abb34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a87bb7a3_a4a00c02",
