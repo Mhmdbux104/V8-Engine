@@ -70,6 +70,24 @@
       "parentUuid": "5e14b001_b55a86d7",
       "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cbc0726_a85bc3ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-13T11:42:41Z",
+      "side": 1,
+      "message": "The logic that governs this is in src/compiler/c-linkage.cc - could we add a new #ifdef-ed section there, which implements the calling convention of LoongArch and RISC-V as you\u0027ve described it? Then the simulator will also need to know about that, but the simulators are per-platform anyway, and also they can be landed separately than the hardware support.",
+      "parentUuid": "0f874be7_a67ae873",
+      "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
