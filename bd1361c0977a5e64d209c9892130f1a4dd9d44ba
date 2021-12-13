@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d97d821_a0d24c41",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-12-13T16:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a49e241_d75d2cd0",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 43
+      },
+      "revId": "bd1361c0977a5e64d209c9892130f1a4dd9d44ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3d798c0_3b259a77",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec049e3a_a994df69",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-12-13T16:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d798c0_3b259a77",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 64
+      },
+      "revId": "bd1361c0977a5e64d209c9892130f1a4dd9d44ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90f772a1_366328bb",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-12-13T15:53:52Z",
       "side": 1,
       "message": "These two lines are useless: DCHECK is on exactly when DEBUG is on.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "bd1361c0977a5e64d209c9892130f1a4dd9d44ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfbc2ca5_132211a4",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1365394
+      },
+      "writtenOn": "2021-12-13T16:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f772a1_366328bb",
       "range": {
         "startLine": 137,
         "startChar": 0,
