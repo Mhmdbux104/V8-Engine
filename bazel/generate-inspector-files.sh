@@ -8,7 +8,7 @@ BAZEL_OUT=$1
 gn gen out/inspector
 
 # Generate inspector files
-autoninja -C out/inspector src/inspector:inspector
+autoninja -C out/inspector src/inspector:protocol_generated_sources
 
 # Create directories in bazel output folder
 mkdir -p $BAZEL_OUT/include/inspector
