@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b98981c_a4e66825",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-14T14:12:06Z",
+      "side": 1,
+      "message": "Hey Jakob,\n\nHere\u0027s the fourth CL for the stack trace refactoring. Again, no semantic changes, but just an immediate step to make the final CL smaller.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "46a58cf20db5f1c5fd2fdc0e6e1e8602fd2d2401",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
