@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dee1b3b_9ebc92d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-14T14:02:55Z",
+      "side": 1,
+      "message": "General LGTM on the code.\n\nBut I think it\u0027d be good to file a dedicated tracking bug for the particular issue we\u0027re addressing here, and also have a short design doc outlining the problem and the steps towards addressing it. Problem being:\n\nParsing `error.stack` output might lead to stack frames pointing to the wrong scripts (ideally there should be a regression layout test).\n\nSteps being:\n\n(a) Introduce a way to get to the structured stack trace for any given JSError object [this CL].\n(b) Add the CDP support.\n(c) Hook that up in the frontend with appropriate fallbacks.",
+      "revId": "efca02d9aa756448a2c12d34ecd8ffd3908bf92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6725c8_164e02d0",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-14T14:02:55Z",
+      "side": 1,
+      "message": "This will need to be split up again after the StackFrameInfo vs. CallSiteInfo CL lands, since the simple stack trace will include CallSiteInfo objects while the detailed stack trace will be composed of StackFrameInfo objects.",
+      "revId": "efca02d9aa756448a2c12d34ecd8ffd3908bf92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
