@@ -113,7 +113,10 @@ Local<Object> AsyncHooks::CreateHook(
   SET_HOOK_FN(promiseResolve);
 #undef SET_HOOK_FN
 
-  async_wraps_.push_back(wrap);
+  {
+    base::RecursiveMutexGuard lock_guard(&async_wraps_mutex_);
+    async_wraps_.push_back(wrap);
+  }
 
   Local<Object> obj = async_hooks_templ.Get(isolate)
                           ->NewInstance(currentContext)
@@ -184,6 +187,7 @@ void AsyncHooks::ShellPromiseHook(PromiseHookType type, Local<Promise> promise,
       hooks->asyncContexts.pop();
     }
     if (!i::StackLimitCheck{i_isolate}.HasOverflowed()) {
+      base::RecursiveMutexGuard lock_guard(&hooks->async_wraps_mutex_);
       for (AsyncHooksWrap* wrap : hooks->async_wraps_) {
         PromiseHookDispatch(type, promise, parent, wrap, hooks);
         if (try_catch.HasCaught()) break;
@@ -219,6 +223,7 @@ void AsyncHooks::Initialize() {
 
 void AsyncHooks::Deinitialize() {
   isolate_->SetPromiseHook(nullptr);
+  base::RecursiveMutexGuard lock_guard(&async_wraps_mutex_);
   for (AsyncHooksWrap* wrap : async_wraps_) {
     delete wrap;
   }
