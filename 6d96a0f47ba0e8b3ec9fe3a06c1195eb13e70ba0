@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41b215a_14c5a71c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-14T09:44:07Z",
+      "side": 1,
+      "message": "doesn\u0027t this corrupt the tag bit?",
+      "range": {
+        "startLine": 619,
+        "startChar": 2,
+        "endLine": 619,
+        "endChar": 50
+      },
+      "revId": "6d96a0f47ba0e8b3ec9fe3a06c1195eb13e70ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
