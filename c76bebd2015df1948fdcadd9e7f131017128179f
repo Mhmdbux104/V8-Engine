@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d8de30_3a21c0b4",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-14T07:43:46Z",
+      "side": 1,
+      "message": "nit: let\u0027s get rid of \"var\" everywhere",
+      "range": {
+        "startLine": 235,
+        "startChar": 14,
+        "endLine": 235,
+        "endChar": 17
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0bd09d_803e29b8",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-14T07:43:46Z",
+      "side": 1,
+      "message": "nit: rez \u003d\u003e result",
+      "range": {
+        "startLine": 239,
+        "startChar": 18,
+        "endLine": 239,
+        "endChar": 21
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4641e94_5526e40f",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-14T07:43:46Z",
+      "side": 1,
+      "message": "Please add tools/heap-layout and tools/js to the JSLintProcessor[1] for auto-formatting on submit.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/v8_presubmit.py;l\u003d444?q\u003dtools%2Fv8_presubmit.py",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 25
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da84f0ab_997aa415",
+        "filename": "tools/heap-layout/trace-file-reader.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-14T07:43:46Z",
+      "side": 1,
+      "message": "This would benefit from merging with the file-loader from the system-analyzer which uses the streaming api which helps with very large files (\u003e500MiB)",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 53
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
