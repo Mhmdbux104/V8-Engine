@@ -286,6 +286,8 @@ V8_EXPORT_PRIVATE void SetConsoleDelegate(Isolate* isolate,
 
 v8::Local<v8::StackTrace> GetDetailedStackTrace(Isolate* isolate,
                                                 v8::Local<v8::Object> error);
+V8_EXPORT_PRIVATE v8::Local<v8::Message> CreateMessageFromException(
+    Isolate* isolate, v8::Local<v8::Value> error);
 
 /**
  * Native wrapper around v8::internal::JSGeneratorObject object.

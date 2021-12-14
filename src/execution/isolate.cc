@@ -2267,16 +2267,33 @@ bool Isolate::ComputeLocationFromException(MessageLocation* target,
   return true;
 }
 
-bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
-                                            Handle<Object> exception) {
+bool Isolate::ComputeLocationFromSimpleStackTrace(MessageLocation* target,
+                                                  Handle<Object> exception) {
   if (!exception->IsJSObject()) return false;
   Handle<Name> key = factory()->stack_trace_symbol();
   Handle<Object> property =
       JSReceiver::GetDataProperty(Handle<JSObject>::cast(exception), key);
   if (!property->IsFixedArray()) return false;
-  Handle<FixedArray> stack = Handle<FixedArray>::cast(property);
-  for (int i = 0; i < stack->length(); i++) {
-    Handle<StackFrameInfo> frame(StackFrameInfo::cast(stack->get(i)), this);
+  return ComputeLocationFromStackTrace(target,
+                                       Handle<FixedArray>::cast(property));
+}
+
+bool Isolate::ComputeLocationFromDetailedStackTrace(MessageLocation* target,
+                                                    Handle<Object> exception) {
+  if (!exception->IsJSObject()) return false;
+  Handle<Name> key = factory()->detailed_stack_trace_symbol();
+  Handle<Object> property =
+      JSReceiver::GetDataProperty(Handle<JSObject>::cast(exception), key);
+  if (!property->IsFixedArray()) return false;
+  return ComputeLocationFromStackTrace(target,
+                                       Handle<FixedArray>::cast(property));
+}
+
+bool Isolate::ComputeLocationFromStackTrace(MessageLocation* target,
+                                            Handle<FixedArray> stack_trace) {
+  for (int i = 0; i < stack_trace->length(); i++) {
+    Handle<StackFrameInfo> frame(StackFrameInfo::cast(stack_trace->get(i)),
+                                 this);
     if (StackFrameInfo::ComputeLocation(frame, target)) return true;
   }
   return false;
@@ -2304,8 +2321,28 @@ Handle<JSMessageObject> Isolate::CreateMessage(Handle<Object> exception,
   MessageLocation computed_location;
   if (location == nullptr &&
       (ComputeLocationFromException(&computed_location, exception) ||
-       ComputeLocationFromStackTrace(&computed_location, exception) ||
+       ComputeLocationFromSimpleStackTrace(&computed_location, exception) ||
        ComputeLocation(&computed_location))) {
+    location = &computed_location;
+  }
+
+  return MessageHandler::MakeMessageObject(
+      this, MessageTemplate::kUncaughtException, location, exception,
+      stack_trace_object);
+}
+
+Handle<JSMessageObject> Isolate::CreateMessageFromException(
+    Handle<Object> exception) {
+  Handle<FixedArray> stack_trace_object;
+  if (exception->IsJSError()) {
+    stack_trace_object =
+        GetDetailedStackTrace(Handle<JSObject>::cast(exception));
+  }
+
+  MessageLocation* location = nullptr;
+  MessageLocation computed_location;
+  if (ComputeLocationFromException(&computed_location, exception) ||
+      ComputeLocationFromDetailedStackTrace(&computed_location, exception)) {
     location = &computed_location;
   }
 
