@@ -25,6 +25,12 @@ class V8_EXPORT_PRIVATE StringHasher final {
   static inline uint32_t HashSequentialString(const char_t* chars, int length,
                                               uint64_t seed);
 
+  // Behaves as HashSequentialString but uses relaxed instead of non-atomic
+  // ordering to load chars.
+  template <typename char_t>
+  static inline uint32_t HashSequentialString(const char_t* chars, int length,
+                                              uint64_t seed, RelaxedLoadTag);
+
   // Calculated hash value for a string consisting of 1 to
   // String::kMaxArrayIndexSize digits with no leading zeros (except "0").
   // value is represented decimal value.
@@ -40,6 +46,11 @@ class V8_EXPORT_PRIVATE StringHasher final {
   V8_INLINE static uint32_t GetHashCore(uint32_t running_hash);
 
   static inline uint32_t GetTrivialHash(int length);
+
+ private:
+  template <bool use_relaxed_load, typename char_t>
+  static inline uint32_t HashSequentialStringImpl(const char_t* chars,
+                                                  int length, uint64_t seed);
 };
 
 // Useful for std containers that require something ()'able.
