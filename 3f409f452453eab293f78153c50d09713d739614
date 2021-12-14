@@ -33,6 +33,52 @@
       "message": "src/compiler LGTM",
       "revId": "3f409f452453eab293f78153c50d09713d739614",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea60517_6d894f04",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-14T10:30:09Z",
+      "side": 1,
+      "message": "I\u0027m assuming long-term we\u0027d want AbstractCode to also hold a CodeT?",
+      "range": {
+        "startLine": 135,
+        "startChar": 30,
+        "endLine": 135,
+        "endChar": 39
+      },
+      "revId": "3f409f452453eab293f78153c50d09713d739614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766360d3_2251069f",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4151,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-14T10:30:09Z",
+      "side": 1,
+      "message": "maybe worth adding a FromCodeT(Handle\u003cCodeT\u003e, Isolate*) overload?",
+      "range": {
+        "startLine": 4151,
+        "startChar": 18,
+        "endLine": 4151,
+        "endChar": 27
+      },
+      "revId": "3f409f452453eab293f78153c50d09713d739614",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
