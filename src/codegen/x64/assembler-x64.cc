@@ -2112,12 +2112,14 @@ void Assembler::pushfq() {
 }
 
 void Assembler::incsspq(Register number_of_words) {
+  /*
   EnsureSpace ensure_space(this);
   emit(0xF3);
   emit_rex_64(number_of_words);
   emit(0x0F);
   emit(0xAE);
   emit(0xE8 | number_of_words.low_bits());
+  */
 }
 
 void Assembler::ret(int imm16) {
