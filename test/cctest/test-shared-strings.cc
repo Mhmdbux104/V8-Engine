@@ -264,20 +264,14 @@ class ConcurrentInternalizationThread final : public v8::base::Thread {
 
     HandleScope scope(i_isolate);
 
-    Handle<String> manual_thin_actual =
-        factory->InternalizeString(factory->NewStringFromAsciiChecked("TODO"));
-
     for (int i = 0; i < shared_strings_->length(); i++) {
       Handle<String> input_string(String::cast(shared_strings_->get(i)),
                                   i_isolate);
       CHECK(input_string->IsShared());
+      Handle<String> interned = factory->InternalizeString(input_string);
       if (hit_or_miss_ == kTestMiss) {
-        Handle<String> interned = factory->InternalizeString(input_string);
         CHECK_EQ(*input_string, *interned);
       } else {
-        // TODO(v8:12007): Make this branch also test InternalizeString. But
-        // LookupString needs to be made threadsafe first and restart-aware.
-        input_string->MakeThin(i_isolate, *manual_thin_actual);
         CHECK(input_string->IsThinString());
       }
     }
@@ -328,6 +322,7 @@ void TestConcurrentInternalization(TestHitOrMiss hit_or_miss) {
         i_isolate,
         factory->NewStringFromAsciiChecked(ascii, AllocationType::kOld));
     CHECK(string->IsShared());
+    // TODO(syg): Make this threadsafe.
     string->EnsureHash();
     shared_strings->set(i, *string);
     delete[] ascii;

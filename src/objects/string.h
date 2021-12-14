@@ -24,6 +24,7 @@ namespace v8 {
 namespace internal {
 
 class SharedStringAccessGuardIfNeeded;
+class StringMapWitness;
 
 enum InstanceType : uint16_t;
 
@@ -66,8 +67,10 @@ class StringShape {
   V8_INLINE uint32_t encoding_tag() const;
   V8_INLINE uint32_t representation_and_encoding_tag() const;
   V8_INLINE uint32_t representation_encoding_and_shared_tag() const;
+  V8_INLINE InstanceType type() const {
+    return static_cast<InstanceType>(type_);
+  }
 #ifdef DEBUG
-  inline uint32_t type() const { return type_; }
   inline void invalidate() { valid_ = false; }
   inline bool valid() const { return valid_; }
 #else
@@ -82,6 +85,10 @@ class StringShape {
   inline TResult DispatchToSpecificType(String str, TArgs&&... args);
 
  private:
+  friend class StringMapWitness;
+  // Private default constructor used by StringMapWitness.
+  StringShape() { invalidate(); }
+
   uint32_t type_;
 #ifdef DEBUG
   inline void set_valid() { valid_ = true; }
@@ -190,16 +197,24 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Get chars from sequential or external strings. May only be called when a
   // SharedStringAccessGuard is not needed (i.e. on the main thread or on
-  // read-only strings).
+  // read-only strings) and the string cannot migrate in parallel.
   template <typename Char>
   inline const Char* GetChars(PtrComprCageBase cage_base,
                               const DisallowGarbageCollection& no_gc) const;
 
-  // Get chars from sequential or external strings.
+  // Get chars from sequential or external strings. May only be called when the
+  // string cannot migrate in parallel.
   template <typename Char>
   inline const Char* GetChars(
       PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
       const SharedStringAccessGuardIfNeeded& access_guard) const;
+
+  // Get a pointer to the characters of the string.
+  template <typename Char>
+  inline const Char* GetChars(
+      PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
+      const SharedStringAccessGuardIfNeeded& access_guard,
+      const StringMapWitness& witness) const;
 
   // Returns the address of the character at an offset into this string.
   // Requires: this->IsFlat()
@@ -243,24 +258,38 @@ class String : public TorqueGeneratedString<String, Name> {
   // ES6 section 7.1.3.1 ToNumber Applied to the String Type
   static Handle<Object> ToNumber(Isolate* isolate, Handle<String> subject);
 
-  // Flattens the string.  Checks first inline to see if it is
-  // necessary.  Does nothing if the string is not a cons string.
-  // Flattening allocates a sequential string with the same data as
-  // the given string and mutates the cons string to a degenerate
-  // form, where the first component is the new sequential string and
-  // the second component is the empty string.  If allocation fails,
-  // this function returns a failure.  If flattening succeeds, this
-  // function returns the sequential string that is now the first
-  // component of the cons string.
+  // Flattens the string. Checks first inline to see if it is necessary. If the
+  // string is not a cons string, behavior depends on the value of
+  // copy_if_shared (see comments for the enum below). Flattening allocates a
+  // sequential string with the same data as the given string and mutates the
+  // cons string to a degenerate form, where the first component is the new
+  // sequential string and the second component is the empty string. If
+  // allocation fails, this function returns a failure.  If flattening succeeds,
+  // this function returns the sequential string that is now the first component
+  // of the cons string.
   //
   // Degenerate cons strings are handled specially by the garbage
   // collector (see IsShortcutCandidate).
 
+  enum CopyIfCanMigrateInParallelFlag {
+    // The non-cons string is asserted to not be able to migrate in parallel.
+    kAssertCannotMigrateInParallel,
+    // The non-cons string is returned as is. It is the caller's responsibility
+    // to handle it in a threadsafe manner (e.g. use a StringMapWitness and
+    // check for restarts).
+    kDoNotCopyIfCanMigrateInParallel,
+    // The non-cons string is copied into the thread-local heap and the copy is
+    // returned.
+    kCopyIfCanMigrateInParallel
+  };
+
   static V8_INLINE Handle<String> Flatten(
       Isolate* isolate, Handle<String> string,
+      CopyIfCanMigrateInParallelFlag copy_flag = kAssertCannotMigrateInParallel,
       AllocationType allocation = AllocationType::kYoung);
   static V8_INLINE Handle<String> Flatten(
       LocalIsolate* isolate, Handle<String> string,
+      CopyIfCanMigrateInParallelFlag copy_flag = kAssertCannotMigrateInParallel,
       AllocationType allocation = AllocationType::kYoung);
 
   // Tries to return the content of a flat string as a structure holding either
@@ -555,6 +584,18 @@ class String : public TorqueGeneratedString<String, Name> {
     return NonOneByteStart(chars, length) >= length;
   }
 
+  // The Visitor passed to VisitFlat must define a static const
+  // kStringAccessRestartPolicy that decides whether VisitFlat automatically
+  // restarts visits for strings that have migrated in parallel.
+  //
+  // If the value is kManual, Visitor must also define an EmplaceRevisitInfo
+  // method that takes ownership of a VisitFlatRevisitInfo.
+  //
+  // kAuto is preferred, as automatic restarting is simpler. In some cases the
+  // visitor keeps state externally and does work outside of the visit methods
+  // (StringCompartor), and it is more natural to use kManual.
+  class VisitFlatRevisitInfo;
+
   // May only be called when a SharedStringAccessGuard is not needed (i.e. on
   // the main thread or on read-only strings).
   template <class Visitor>
@@ -564,6 +605,11 @@ class String : public TorqueGeneratedString<String, Name> {
   template <class Visitor>
   static inline ConsString VisitFlat(
       Visitor* visitor, String string, int offset,
+      const SharedStringAccessGuardIfNeeded& access_guard);
+
+  template <class Visitor>
+  static inline ConsString VisitFlat(
+      Visitor* visitor, String string, int offset, int length,
       const SharedStringAccessGuardIfNeeded& access_guard);
 
   template <typename IsolateT>
@@ -602,7 +648,8 @@ class String : public TorqueGeneratedString<String, Name> {
       const SharedStringAccessGuardIfNeeded& access_guard);
 
   V8_EXPORT_PRIVATE static Handle<String> SlowFlatten(
-      Isolate* isolate, Handle<ConsString> cons, AllocationType allocation);
+      Isolate* isolate, Handle<ConsString> cons,
+      CopyIfCanMigrateInParallelFlag copy_flag, AllocationType allocation);
 
   V8_EXPORT_PRIVATE V8_INLINE static base::Optional<FlatContent>
   TryGetFlatContentFromDirectString(PtrComprCageBase cage_base,
@@ -615,6 +662,10 @@ class String : public TorqueGeneratedString<String, Name> {
 
   V8_EXPORT_PRIVATE static Handle<String> SlowShare(Isolate* isolate,
                                                     Handle<String> source);
+
+  template <bool copy_is_shared>
+  static Handle<String> SlowCopy(Isolate* isolate, Handle<String> source,
+                                 AllocationType allocation);
 
   // Slow case of String::Equals.  This implementation works on any strings
   // but it is most efficient on strings that are almost flat.
@@ -701,6 +752,9 @@ class SeqOneByteString
   inline uint8_t Get(int index) const;
   inline uint8_t Get(int index, PtrComprCageBase cage_base,
                      const SharedStringAccessGuardIfNeeded& access_guard) const;
+  inline uint8_t Get(int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+                     const SharedStringAccessGuardIfNeeded& access_guard,
+                     const StringMapWitness& witness) const;
   inline void SeqOneByteStringSet(int index, uint16_t value);
   inline void SeqOneByteStringSetChars(int index, const uint8_t* string,
                                        int length);
@@ -710,13 +764,19 @@ class SeqOneByteString
 
   // Get a pointer to the characters of the string. May only be called when a
   // SharedStringAccessGuard is not needed (i.e. on the main thread or on
-  // read-only strings).
+  // read-only strings) and the string cannot migrate in parallel.
   inline uint8_t* GetChars(const DisallowGarbageCollection& no_gc) const;
 
-  // Get a pointer to the characters of the string.
+  // Get a pointer to the characters of the string. May only be called when the
+  // string cannot migrate in parallel.
   inline uint8_t* GetChars(
       const DisallowGarbageCollection& no_gc,
       const SharedStringAccessGuardIfNeeded& access_guard) const;
+
+  // Get a pointer to the characters of the string.
+  inline uint8_t* GetChars(const DisallowGarbageCollection& no_gc,
+                           const SharedStringAccessGuardIfNeeded& access_guard,
+                           const StringMapWitness& witness) const;
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -749,6 +809,9 @@ class SeqTwoByteString
   inline uint16_t Get(
       int index, PtrComprCageBase cage_base,
       const SharedStringAccessGuardIfNeeded& access_guard) const;
+  inline uint16_t Get(int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+                      const SharedStringAccessGuardIfNeeded& access_guard,
+                      const StringMapWitness& witness) const;
   inline void SeqTwoByteStringSet(int index, uint16_t value);
 
   // Get the address of the characters in this string.
@@ -756,13 +819,20 @@ class SeqTwoByteString
 
   // Get a pointer to the characters of the string. May only be called when a
   // SharedStringAccessGuard is not needed (i.e. on the main thread or on
-  // read-only strings).
+  // read-only strings) and the string cannot migrate in parallel.
   inline base::uc16* GetChars(const DisallowGarbageCollection& no_gc) const;
+
+  // Get a pointer to the characters of the string. May only be called when the
+  // string cannot migrate in parallel.
+  inline base::uc16* GetChars(
+      const DisallowGarbageCollection& no_gc,
+      const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // Get a pointer to the characters of the string.
   inline base::uc16* GetChars(
       const DisallowGarbageCollection& no_gc,
-      const SharedStringAccessGuardIfNeeded& access_guard) const;
+      const SharedStringAccessGuardIfNeeded& access_guard,
+      const StringMapWitness& witness) const;
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
@@ -1085,12 +1155,130 @@ template <>
 struct CharTraits<uint8_t> {
   using String = SeqOneByteString;
   using ExternalString = ExternalOneByteString;
+
+  static uint8_t Load(const uint8_t* src, RelaxedLoadTag) {
+    return static_cast<uint8_t>(base::Relaxed_Load(
+        reinterpret_cast<volatile const base::Atomic8*>(src)));
+  }
+  template <bool use_relaxed_load>
+  static uint8_t LoadMaybeRelaxed(const uint8_t* src) {
+    if (use_relaxed_load) return Load(src, kRelaxedLoad);
+    return *src;
+  }
 };
 
 template <>
 struct CharTraits<uint16_t> {
   using String = SeqTwoByteString;
   using ExternalString = ExternalTwoByteString;
+
+  static uint16_t Load(const uint16_t* src, RelaxedLoadTag) {
+    return static_cast<uint16_t>(base::Relaxed_Load(
+        reinterpret_cast<volatile const base::Atomic16*>(src)));
+  }
+  template <bool use_relaxed_load>
+  static uint16_t LoadMaybeRelaxed(const uint16_t* src) {
+    if (use_relaxed_load) return Load(src, kRelaxedLoad);
+    return *src;
+  }
+};
+
+// A StringMapWitness is a helper class that checks that a string's map is not
+// migrated in parallel during the duration of character data access.
+//
+// Initially it is armed and will assert if, during destruction, the string's
+// map was migrated. It is disarmed by checking for restart via
+// ShouldRestartStringAccess().
+class V8_NODISCARD StringMapWitness {
+ public:
+  inline StringMapWitness(String str, const DisallowGarbageCollection& no_gc);
+  inline StringMapWitness(String str, PtrComprCageBase cage_base,
+                          const DisallowGarbageCollection& no_gc);
+  StringMapWitness(StringMapWitness&& other) V8_NOEXCEPT
+      : map_(other.map_),
+        shape_(other.shape_),
+        sentinel_map_(other.sentinel_map_) {
+#ifdef DEBUG
+    string_ = other.string_;
+    disarmed_ = other.disarmed_;
+#endif
+    other.Disarm();
+  }
+
+  ~StringMapWitness();
+
+  inline void Reset(String str, const DisallowGarbageCollection& no_gc);
+  inline void Reset(String str, PtrComprCageBase cage_base,
+                    const DisallowGarbageCollection& no_gc);
+
+  StringShape shape() const { return shape_; }
+
+  void Disarm() {
+#ifdef DEBUG
+    disarmed_ = true;
+#endif
+  }
+
+  V8_WARN_UNUSED_RESULT inline bool ShouldRestartStringAccess(
+      String string, AcquireLoadTag tag);
+
+ private:
+  inline void SetSentinelIfNeeded(String str);
+
+  Map map_;
+  StringShape shape_;
+  Map sentinel_map_;
+
+#ifdef DEBUG
+  String string_;
+  bool disarmed_;
+#endif
+};
+
+// Some visitor, notably the one used in String::VisitFlat, when visiting
+// strings that can be migrated in parallel, have a choice of having the
+// iterating function (e.g. String::VisitFlat) automatically restart if needed,
+// or manually restarting.
+enum class StringAccessRestartPolicy { kAuto, kManual };
+
+// The VisitFlatRevisitInfo class is used for revisiting strings when using
+// String::VisitFlat with a visitor that has kManual
+// StringAccessRestartPolicy.
+//
+// When the visitor has a manual restart policy, visitor->EmplaceRevisitInfo is
+// called after visiting a shared string. It is the responsibility of the
+// visitor to check if the string access should be restarted using the
+// VisitFlatRevisitInfo.
+//
+// See also comments above String::VisitFlat.
+class String::VisitFlatRevisitInfo {
+ public:
+  VisitFlatRevisitInfo(VisitFlatRevisitInfo&& other) V8_NOEXCEPT
+      : string_(other.string_),
+        witness_(std::move(other.witness_)),
+        offset_(other.offset_),
+        length_(other.length_) {}
+
+  template <class Visitor>
+  inline ConsString Revisit(
+      Visitor* visitor, const SharedStringAccessGuardIfNeeded& access_guard);
+
+  V8_WARN_UNUSED_RESULT inline bool ShouldRevisit(AcquireLoadTag tag);
+
+ private:
+  friend class String;
+
+  VisitFlatRevisitInfo(String string, StringMapWitness&& witness, int offset,
+                       int length)
+      : string_(string),
+        witness_(std::move(witness)),
+        offset_(offset),
+        length_(length) {}
+
+  String string_;
+  StringMapWitness witness_;
+  int offset_;
+  int length_;
 };
 
 }  // namespace internal

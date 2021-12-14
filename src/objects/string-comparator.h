@@ -35,10 +35,25 @@ class StringComparator {
       length_ = length;
     }
 
+    inline void VisitSharedOneByteString(const uint8_t* chars, int length) {
+      VisitOneByteString(chars, length);
+    }
+
+    inline void VisitSharedTwoByteString(const uint16_t* chars, int length) {
+      VisitTwoByteString(chars, length);
+    }
+
+    static const StringAccessRestartPolicy kRestartPolicy =
+        StringAccessRestartPolicy::kManual;
+    void EmplaceRevisitInfo(String::VisitFlatRevisitInfo&& revisit_info) {
+      revisit_info_.emplace(std::move(revisit_info));
+    }
+
     void Advance(int consumed,
                  const SharedStringAccessGuardIfNeeded& access_guard);
 
     ConsStringIterator iter_;
+    base::Optional<String::VisitFlatRevisitInfo> revisit_info_;
     bool is_one_byte_;
     int length_;
     union {
@@ -56,7 +71,10 @@ class StringComparator {
   static inline bool Equals(State* state_1, State* state_2, int to_check) {
     const Chars1* a = reinterpret_cast<const Chars1*>(state_1->buffer8_);
     const Chars2* b = reinterpret_cast<const Chars2*>(state_2->buffer8_);
-    return CompareCharsEqual(a, b, to_check);
+    if (!state_1->revisit_info_ && !state_2->revisit_info_) {
+      return CompareCharsEqual(a, b, to_check);
+    }
+    return CompareCharsEqualRelaxed(a, b, to_check);
   }
 
   bool Equals(String string_1, String string_2,

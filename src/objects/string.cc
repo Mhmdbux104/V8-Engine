@@ -33,6 +33,7 @@ namespace v8 {
 namespace internal {
 
 Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
+                                   CopyIfCanMigrateInParallelFlag copy_flag,
                                    AllocationType allocation) {
   DCHECK_NE(cons->second().length(), 0);
   DCHECK(!cons->InSharedHeap());
@@ -46,7 +47,7 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
       cons = handle(ConsString::cast(cons->second()), isolate);
     } else {
       return String::Flatten(isolate, handle(cons->second(), isolate),
-                             allocation);
+                             copy_flag, allocation);
     }
   }
 
@@ -82,15 +83,20 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
 
 Handle<String> String::SlowShare(Isolate* isolate, Handle<String> source) {
   DCHECK(FLAG_shared_string_table);
-  Handle<String> flat = Flatten(isolate, source, AllocationType::kSharedOld);
+  Handle<String> flat =
+      Flatten(isolate, source, String::kDoNotCopyIfCanMigrateInParallel,
+              AllocationType::kSharedOld);
 
   // Do not recursively call Share, so directly compute the sharing strategy for
   // the flat string, which could already be a copy or an existing string from
   // e.g. a shortcut ConsString.
   MaybeHandle<Map> new_map;
   switch (isolate->factory()->ComputeSharingStrategyForString(flat, &new_map)) {
-    case StringTransitionStrategy::kCopy:
-      break;
+    case StringTransitionStrategy::kCopy: {
+      constexpr bool kCopyIsShared = true;
+      return SlowCopy<kCopyIsShared>(isolate, source,
+                                     AllocationType::kSharedOld);
+    }
     case StringTransitionStrategy::kInPlace:
       // A relaxed write is sufficient here, because at this point the string
       // has not yet escaped the current thread.
@@ -100,21 +106,51 @@ Handle<String> String::SlowShare(Isolate* isolate, Handle<String> source) {
     case StringTransitionStrategy::kAlreadyTransitioned:
       return flat;
   }
+}
 
-  int length = flat->length();
-  if (flat->IsOneByteRepresentation()) {
+template <bool copy_is_shared>
+Handle<String> String::SlowCopy(Isolate* isolate, Handle<String> source,
+                                AllocationType allocation) {
+  DCHECK_IMPLIES(copy_is_shared, allocation == AllocationType::kSharedOld);
+  const int length = source->length();
+
+  // If copy_is_shared is true, allocate a non-shared copy and set its map to be
+  // shared after performing the copy. Accessing the copy does not need to be
+  // threadsafe (i.e. via GetChars) until it escapes this function, and
+  // allocating the copy with the shared string map will require witnesses to
+  // avoid DCHECKs, which aren't actually needed.
+
+  if (source->IsOneByteRepresentation()) {
     Handle<SeqOneByteString> copy =
-        isolate->factory()->NewRawSharedOneByteString(length).ToHandleChecked();
+        isolate->factory()
+            ->NewRawOneByteString(length, allocation)
+            .ToHandleChecked();
     DisallowGarbageCollection no_gc;
-    WriteToFlat(*flat, copy->GetChars(no_gc), 0, length);
+    WriteToFlat(*source, copy->GetChars(no_gc), 0, length);
+    if (copy_is_shared) {
+      copy->set_map_no_write_barrier(
+          ReadOnlyRoots(isolate).shared_one_byte_string_map());
+    }
     return copy;
   }
-  Handle<SeqTwoByteString> copy =
-      isolate->factory()->NewRawSharedTwoByteString(length).ToHandleChecked();
+
+  Handle<SeqTwoByteString> copy = isolate->factory()
+                                      ->NewRawTwoByteString(length, allocation)
+                                      .ToHandleChecked();
   DisallowGarbageCollection no_gc;
-  WriteToFlat(*flat, copy->GetChars(no_gc), 0, length);
+  WriteToFlat(*source, copy->GetChars(no_gc), 0, length);
+  if (copy_is_shared) {
+    copy->set_map_no_write_barrier(ReadOnlyRoots(isolate).shared_string_map());
+  }
   return copy;
 }
+
+template Handle<String> String::SlowCopy<true>(Isolate* isolate,
+                                               Handle<String> source,
+                                               AllocationType allocation);
+template Handle<String> String::SlowCopy<false>(Isolate* isolate,
+                                                Handle<String> source,
+                                                AllocationType allocation);
 
 namespace {
 
@@ -234,7 +270,7 @@ StringMigrationResult MigrateStringMapUnderLockIfNeeded(
     // section for being migrated to a different map. There are multiple
     // sentinel maps: one for each InstanceType that may be migrated from.
     Map sentinel_map =
-        *isolate->factory()->GetStringMigrationSentinelMap(initial_type);
+        isolate->factory()->GetStringMigrationSentinelMap(initial_type);
 
     // Try to acquire the migration lock by setting the string's map to the
     // sentinel map. Note that it's possible that we've already witnessed a
@@ -284,7 +320,7 @@ StringMigrationResult MigrateStringMapUnderLockIfNeeded(
   if (DEBUG_BOOL && initial_shape.CanMigrateInParallel()) {
     DCHECK_NE(initial_map, target_map);
     Map sentinel_map =
-        *isolate->factory()->GetStringMigrationSentinelMap(initial_type);
+        isolate->factory()->GetStringMigrationSentinelMap(initial_type);
     CHECK(string.release_compare_and_swap_map_word(
         MapWord::FromMap(sentinel_map), MapWord::FromMap(target_map)));
   } else {
@@ -846,7 +882,8 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
     DCHECK_LT(0, length);
     DCHECK_LE(0, start);
     DCHECK_LE(length, source.length());
-    switch (StringShape(source, cage_base).representation_and_encoding_tag()) {
+    StringMapWitness witness(source, cage_base, no_gc);
+    switch (witness.shape().representation_encoding_and_shared_tag()) {
       case kOneByteStringTag | kExternalStringTag:
         CopyChars(
             sink,
@@ -870,6 +907,26 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
                   SeqTwoByteString::cast(source).GetChars(no_gc, access_guard) +
                       start,
                   length);
+        return;
+      case kOneByteStringTag | kSeqStringTag | kSharedStringTag:
+        Relaxed_CopyChars(sink,
+                          SeqOneByteString::cast(source).GetChars(
+                              no_gc, access_guard, witness) +
+                              start,
+                          length);
+        if (witness.ShouldRestartStringAccess(source, kAcquireLoad)) {
+          continue;
+        }
+        return;
+      case kTwoByteStringTag | kSeqStringTag | kSharedStringTag:
+        Relaxed_CopyChars(sink,
+                          SeqTwoByteString::cast(source).GetChars(
+                              no_gc, access_guard, witness) +
+                              start,
+                          length);
+        if (witness.ShouldRestartStringAccess(source, kAcquireLoad)) {
+          continue;
+        }
         return;
       case kOneByteStringTag | kConsStringTag:
       case kTwoByteStringTag | kConsStringTag: {
@@ -930,6 +987,8 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
       }
       case kOneByteStringTag | kThinStringTag:
       case kTwoByteStringTag | kThinStringTag:
+      case kOneByteStringTag | kThinStringTag | kSharedStringTag:
+      case kTwoByteStringTag | kThinStringTag | kSharedStringTag:
         source = ThinString::cast(source).actual(cage_base);
         continue;
     }
@@ -1013,13 +1072,15 @@ bool String::SlowEquals(
   if (len == 0) return true;
 
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  StringMapWitness this_witness(*this, cage_base, no_gc);
+  StringMapWitness other_witness(other, cage_base, no_gc);
 
   // Fast check: if at least one ThinString is involved, dereference it/them
   // and restart.
-  if (this->IsThinString(cage_base) || other.IsThinString(cage_base)) {
-    if (other.IsThinString(cage_base))
+  if (this_witness.shape().IsThin() || other_witness.shape().IsThin()) {
+    if (other_witness.shape().IsThin())
       other = ThinString::cast(other).actual(cage_base);
-    if (this->IsThinString(cage_base)) {
+    if (this_witness.shape().IsThin()) {
       return ThinString::cast(*this).actual(cage_base).Equals(other);
     } else {
       return this->Equals(other);
@@ -1049,17 +1110,40 @@ bool String::SlowEquals(
   // We know the strings are both non-empty. Compare the first chars
   // before we try to flatten the strings.
   if (this->Get(0, cage_base, access_guard) !=
-      other.Get(0, cage_base, access_guard))
+      other.Get(0, cage_base, access_guard)) {
+    // The dispatched String::Get is threadsafe and knows how to restart on a
+    // per-direct string basis, so we don't need to check for restart.
+    this_witness.Disarm();
+    other_witness.Disarm();
     return false;
-
-  if (IsSeqOneByteString() && other.IsSeqOneByteString()) {
-    const uint8_t* str1 =
-        SeqOneByteString::cast(*this).GetChars(no_gc, access_guard);
-    const uint8_t* str2 =
-        SeqOneByteString::cast(other).GetChars(no_gc, access_guard);
-    return CompareCharsEqual(str1, str2, len);
   }
 
+  if (IsSeqOneByteString() && other.IsSeqOneByteString()) {
+    if (!this_witness.shape().CanMigrateInParallel() &&
+        !other_witness.shape().CanMigrateInParallel()) {
+      const uint8_t* str1 =
+          SeqOneByteString::cast(*this).GetChars(no_gc, access_guard);
+      const uint8_t* str2 =
+          SeqOneByteString::cast(other).GetChars(no_gc, access_guard);
+      return CompareCharsEqual(str1, str2, len);
+    }
+
+    const uint8_t* str1 = SeqOneByteString::unchecked_cast(*this).GetChars(
+        no_gc, access_guard, this_witness);
+    const uint8_t* str2 = SeqOneByteString::unchecked_cast(other).GetChars(
+        no_gc, access_guard, other_witness);
+    bool result = CompareCharsEqualRelaxed(str1, str2, len);
+    if (this_witness.ShouldRestartStringAccess(*this, kAcquireLoad) ||
+        other_witness.ShouldRestartStringAccess(other, kAcquireLoad)) {
+      return this->SlowEquals(other, access_guard);
+    }
+    return result;
+  }
+
+  // StringComparator is threadsafe and knows how to restart on a per-direct
+  // string basis, so we don't need to check for restart.
+  this_witness.Disarm();
+  other_witness.Disarm();
   StringComparator comparator;
   return comparator.Equals(*this, other, access_guard);
 }
@@ -1561,21 +1645,48 @@ uint32_t HashString(String string, size_t start, int length, uint64_t seed,
     return StringHasher::GetTrivialHash(length);
   }
 
-  std::unique_ptr<Char[]> buffer;
-  const Char* chars;
+  while (true) {
+    StringMapWitness witness(string, cage_base, no_gc);
 
-  if (string.IsConsString(cage_base)) {
-    DCHECK_EQ(0, start);
-    DCHECK(!string.IsFlat());
-    buffer.reset(new Char[length]);
-    String::WriteToFlat(string, buffer.get(), 0, length, cage_base,
-                        access_guard);
-    chars = buffer.get();
-  } else {
-    chars = string.GetChars<Char>(cage_base, no_gc, access_guard) + start;
+    // Copy when hashing a cons string. WriteToFlat is threadsafe, and the copy
+    // is thread-local, so relaxed reads are not necessary.
+    if (witness.shape().IsCons()) {
+      DCHECK_EQ(0, start);
+      DCHECK(!string.IsFlat());
+      std::unique_ptr<Char[]> buffer(new Char[length]);
+      String::WriteToFlat(string, buffer.get(), 0, length, cage_base,
+                          access_guard);
+      return StringHasher::HashSequentialString<Char>(buffer.get(), length,
+                                                      seed);
+    }
+
+    if (!witness.shape().CanMigrateInParallel()) {
+      return StringHasher::HashSequentialString<Char>(
+          string.GetChars<Char>(cage_base, no_gc, access_guard) + start, length,
+          seed);
+    }
+
+    switch (witness.shape().representation_encoding_and_shared_tag()) {
+      case kSeqOneByteStringTag | kSharedStringTag:
+      case kSeqTwoByteStringTag | kSharedStringTag: {
+        uint32_t hash = StringHasher::HashSequentialString<Char>(
+            string.GetChars<Char>(cage_base, no_gc, access_guard, witness) +
+                start,
+            length, seed, kRelaxedLoad);
+        if (witness.ShouldRestartStringAccess(string, kAcquireLoad)) {
+          continue;
+        }
+        return hash;
+      }
+      case kOneByteStringTag | kThinStringTag | kSharedStringTag:
+      case kTwoByteStringTag | kThinStringTag | kSharedStringTag:
+        string = ThinString::cast(string).actual(cage_base);
+        continue;
+      default:
+        // Must have been handled above.
+        UNREACHABLE();
+    }
   }
-
-  return StringHasher::HashSequentialString<Char>(chars, length, seed);
 }
 
 }  // namespace
@@ -1600,27 +1711,27 @@ uint32_t String::ComputeAndSetHash(
   size_t start = 0;
   String string = *this;
   PtrComprCageBase cage_base = GetPtrComprCageBase(string);
-  StringShape shape(string, cage_base);
-  if (shape.IsSliced()) {
+  StringMapWitness witness(string, cage_base, no_gc);
+  if (witness.shape().IsSliced()) {
     SlicedString sliced = SlicedString::cast(string);
     start = sliced.offset();
     string = sliced.parent(cage_base);
-    shape = StringShape(string, cage_base);
+    witness.Reset(string, cage_base, no_gc);
   }
-  if (shape.IsCons() && string.IsFlat(cage_base)) {
+  if (witness.shape().IsCons() && string.IsFlat(cage_base)) {
     string = ConsString::cast(string).first(cage_base);
-    shape = StringShape(string, cage_base);
+    witness.Reset(string, cage_base, no_gc);
   }
-  if (shape.IsThin()) {
+  if (witness.shape().IsThin()) {
     string = ThinString::cast(string).actual(cage_base);
-    shape = StringShape(string, cage_base);
+    witness.Reset(string, cage_base, no_gc);
     if (length() == string.length()) {
       set_raw_hash_field(string.raw_hash_field());
       return hash();
     }
   }
   uint32_t raw_hash_field =
-      shape.encoding_tag() == kOneByteStringTag
+      witness.shape().encoding_tag() == kOneByteStringTag
           ? HashString<uint8_t>(string, start, length(), seed, cage_base,
                                 access_guard)
           : HashString<uint16_t>(string, start, length(), seed, cage_base,
@@ -1980,6 +2091,10 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     String source, uint8_t* sink, int from, int to, PtrComprCageBase cage_base,
     const SharedStringAccessGuardIfNeeded&);
+
+StringMapWitness::~StringMapWitness() {
+  DCHECK_IMPLIES(!disarmed_, !ShouldRestartStringAccess(string_, kAcquireLoad));
+}
 
 namespace {
 // Check that the constants defined in src/objects/instance-type.h coincides
