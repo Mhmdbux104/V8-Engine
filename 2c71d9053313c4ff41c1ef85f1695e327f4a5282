@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "2c71d9053313c4ff41c1ef85f1695e327f4a5282",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfb2ad6_8e3ea55c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-14T10:13:40Z",
+      "side": 1,
+      "message": "lgtm with a side nit",
+      "revId": "2c71d9053313c4ff41c1ef85f1695e327f4a5282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cead47be_e472e497",
+        "filename": "src/d8/async-hooks-wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-12-14T10:13:40Z",
+      "side": 1,
+      "message": "A comment about code not in this CL: Can we make these smart pointers and clear the data structure here?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 229,
+        "endChar": 3
+      },
+      "revId": "2c71d9053313c4ff41c1ef85f1695e327f4a5282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
