@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f774e6d_055ba391",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-14T10:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d8de30_3a21c0b4",
+      "range": {
+        "startLine": 235,
+        "startChar": 14,
+        "endLine": 235,
+        "endChar": 17
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0bd09d_803e29b8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-14T07:43:46Z",
       "side": 1,
       "message": "nit: rez \u003d\u003e result",
+      "range": {
+        "startLine": 239,
+        "startChar": 18,
+        "endLine": 239,
+        "endChar": 21
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c839bcb_4062757e",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-14T10:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb0bd09d_803e29b8",
       "range": {
         "startLine": 239,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6b9642f_606bb9b6",
+        "filename": "tools/heap-layout/heap-size-trend-viewer.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-14T10:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4641e94_5526e40f",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 25
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da84f0ab_997aa415",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-14T07:43:46Z",
       "side": 1,
       "message": "This would benefit from merging with the file-loader from the system-analyzer which uses the streaming api which helps with very large files (\u003e500MiB)",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 53
+      },
+      "revId": "c76bebd2015df1948fdcadd9e7f131017128179f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c05400a_7888d9fd",
+        "filename": "tools/heap-layout/trace-file-reader.mjs",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-14T10:01:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da84f0ab_997aa415",
       "range": {
         "startLine": 115,
         "startChar": 0,
