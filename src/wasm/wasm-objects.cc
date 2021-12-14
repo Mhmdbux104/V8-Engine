@@ -1386,8 +1386,8 @@ WasmInstanceObject::GetOrCreateWasmInternalFunction(
       FixedArray::get(module_object->export_wrappers(), wrapper_index, isolate);
 
   Handle<Code> wrapper;
-  if (entry->IsCode()) {
-    wrapper = Handle<Code>::cast(entry);
+  if (entry->IsCodeT()) {
+    wrapper = FromCodeT(Handle<CodeT>::cast(entry), isolate);
   } else {
     // The wrapper may not exist yet if no function in the exports section has
     // this signature. We compile it and store the wrapper in the module for

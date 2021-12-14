@@ -47,7 +47,7 @@ class BaselineCompilerTask {
         compiler.Build(local_isolate));
     Handle<Code> code;
     if (maybe_code_.ToHandle(&code)) {
-      local_isolate->heap()->RegisterCodeObject(code);
+      local_isolate->heap()->RegisterCodeObject(*code);
     }
   }
 
