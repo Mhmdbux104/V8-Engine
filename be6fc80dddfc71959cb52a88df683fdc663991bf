@@ -88,6 +88,24 @@
       "parentUuid": "0f874be7_a67ae873",
       "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04cc61d_aa462b9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-12-14T03:44:47Z",
+      "side": 1,
+      "message": "I tried it. When I passed the floating-point parameter to a integer parameter register, I used\n \"out_locations-\u003eAddParam(LinkageLocation::ForRegister(\n    kParamRegisters[num_params].code(), MachineType::Int64()));\",\n\nbut this caused a DCHECK error in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/register-allocator.cc;l\u003d1587 \nI don\u0027t know why rep is floating-point type now.",
+      "parentUuid": "5cbc0726_a85bc3ad",
+      "revId": "be6fc80dddfc71959cb52a88df683fdc663991bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
