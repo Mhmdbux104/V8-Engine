@@ -16,6 +16,23 @@
       "message": "Hi Leszek, Tobias,\nI\u0027m still catching up with prior comments but this update has:\n* V8_ENABLE_CET_SHADOW_STACK define to allow conditional compilation of cet code.\n* It\u0027s used in builtins-x64.cc to stub out the AdaptShadowStackForDeoptimization builtin and calls to it, as well as in cctest/test-cet-shadow-stack.cc.\n* cctest.status needs to recognize expected failures on cet platforms, so some run-test.py magic was performed (Tamer, could you look at the build/test infra changes?).\n* platform-win32.cc organization improved.\n\nAll the best,\n--Michael\n\n",
       "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40d3f9d_7f673dd4",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1348395
+      },
+      "writtenOn": "2021-12-14T11:48:47Z",
+      "side": 1,
+      "message": "It looks like you are holding this right - my main observation is that this is quite aggressive and affects all code in the process - we can also launch the renderer in strict mode externally.",
+      "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
