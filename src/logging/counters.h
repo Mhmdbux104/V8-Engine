@@ -279,14 +279,18 @@ class NestedTimedHistogram : public TimedHistogram {
   friend class PauseNestedTimedHistogramScope;
 
   inline NestedTimedHistogramScope* Enter(NestedTimedHistogramScope* next) {
+    log("enter", next);
     NestedTimedHistogramScope* previous = current_;
     current_ = next;
     return previous;
   }
 
   inline void Leave(NestedTimedHistogramScope* previous) {
+    log("leave", previous);
     current_ = previous;
   }
+
+  void log(const char* name, NestedTimedHistogramScope* next);
 
   NestedTimedHistogramScope* current_ = nullptr;
 
