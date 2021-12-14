@@ -51,6 +51,24 @@
       "parentUuid": "74bf19d1_20d29ff8",
       "revId": "e15c0739524b58e6e46b9ce929acd38e67e19af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03060417_4231d1c9",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-12-14T13:34:11Z",
+      "side": 1,
+      "message": "I refer to the comments for Add/AddSmi https://source.chromium.org/chromium/chromium/src/+/master:v8/src/ic/binary-op-assembler.cc;l\u003d27\n\nWhen rhs is known to be Smi, we want to fast path Smi operation. But when both operands types are unknown we might need to fast path both Smi and Number operation. So I\u0027m not sure whether the Smi fast path (BitwiseSmiOp) should be used in this function.",
+      "parentUuid": "a828e55b_5147ff7a",
+      "revId": "e15c0739524b58e6e46b9ce929acd38e67e19af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
