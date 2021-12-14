@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d16971b_9311a07f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T15:39:57Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "116a0ba45fe135ca4facdc286ebef921b9239a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d5bbbd_7def2275",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T15:39:57Z",
+      "side": 1,
+      "message": "nit: here...",
+      "range": {
+        "startLine": 1104,
+        "startChar": 4,
+        "endLine": 1104,
+        "endChar": 8
+      },
+      "revId": "116a0ba45fe135ca4facdc286ebef921b9239a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d332571_0bf52689",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T15:39:57Z",
+      "side": 1,
+      "message": "...and here it\u0027d be nice to see what the type is. (For the iterator in the line above, using `auto` is fine.)",
+      "range": {
+        "startLine": 1122,
+        "startChar": 10,
+        "endLine": 1122,
+        "endChar": 14
+      },
+      "revId": "116a0ba45fe135ca4facdc286ebef921b9239a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
