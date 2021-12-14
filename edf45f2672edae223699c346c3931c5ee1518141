@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "243a20c2_758b7eb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T10:38:15Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "edf45f2672edae223699c346c3931c5ee1518141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e519e0e5_cafe6952",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T10:38:15Z",
+      "side": 1,
+      "message": "naming nit: key_simple or something like that?",
+      "range": {
+        "startLine": 1241,
+        "startChar": 15,
+        "endLine": 1241,
+        "endChar": 27
+      },
+      "revId": "edf45f2672edae223699c346c3931c5ee1518141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
