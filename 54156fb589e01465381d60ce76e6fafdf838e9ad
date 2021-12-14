@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd1491fe_96e40503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-14T11:15:24Z",
+      "side": 1,
+      "message": "one last bit :) thanks!",
+      "revId": "54156fb589e01465381d60ce76e6fafdf838e9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59d9a60_6eab5619",
+        "filename": "tools/heap-layout/trace-file-reader.mjs",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-12-14T11:15:24Z",
+      "side": 1,
+      "message": "Sorry, another nit :) \nCould you use (or add a todo for it) the template from the system-analyzer (or pull it up in tools/js as well?)\n\n defineCustomElement(\u0027../js/trace-file-reader\u0027, \u0027trace-file-reader\u0027, (templateText) \u003d\u003e ... )",
+      "range": {
+        "startLine": 85,
+        "startChar": 19,
+        "endLine": 85,
+        "endChar": 39
+      },
+      "revId": "54156fb589e01465381d60ce76e6fafdf838e9ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
