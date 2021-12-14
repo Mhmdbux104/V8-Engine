@@ -4883,6 +4883,7 @@ v8_source_set("torque_base") {
   ]
 
   deps = [
+    ":v8_bigint",
     ":v8_flags",
     ":v8_shared_internal_headers",
   ]
