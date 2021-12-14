@@ -50,6 +50,23 @@
       "message": "jkummerow@ PTAL isolate.h",
       "revId": "6c1f930047050e421bee565a216bf8243061faa0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb019516_08dfd8a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T15:31:59Z",
+      "side": 1,
+      "message": "isolate.h LGTM.\n\nOut of curiosity: are the `const` annotations serving a particular purpose, or just \"because we can\"?",
+      "revId": "6c1f930047050e421bee565a216bf8243061faa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
