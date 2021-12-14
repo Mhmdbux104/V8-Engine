@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a07c2de6380a4700171f6bbeb3a26a04dbcb289c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfbebdb_c1659c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T14:02:32Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "a07c2de6380a4700171f6bbeb3a26a04dbcb289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06558990_a8e608ab",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-14T14:02:32Z",
+      "side": 1,
+      "message": "nit: Please add a comment summarizing why we\u0027re turning off these two behaviors for now. \n(In fact, I\u0027m not sure why we set expose_gc\u003dtrue, but that\u0027s a topic for another CL.)",
+      "range": {
+        "startLine": 407,
+        "startChar": 5,
+        "endLine": 407,
+        "endChar": 30
+      },
+      "revId": "a07c2de6380a4700171f6bbeb3a26a04dbcb289c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
