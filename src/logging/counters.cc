@@ -9,6 +9,7 @@
 #include "src/base/platform/time.h"
 #include "src/builtins/builtins-definitions.h"
 #include "src/execution/isolate.h"
+#include "src/logging/counters-scopes.h"
 #include "src/logging/log-inl.h"
 #include "src/logging/log.h"
 
@@ -296,6 +297,13 @@ void Counters::ResetCreateHistogramFunction(CreateHistogramCallback f) {
 #define HM(name, caption) name##_.Reset();
   HISTOGRAM_LEGACY_MEMORY_LIST(HM)
 #undef HM
+}
+
+void NestedTimedHistogram::log(const char* name,
+                               NestedTimedHistogramScope* next) {
+  printf("NestedTimedHistogram::%s current=%s next=%s\n", name,
+         current_ ? current_->name() : "nullptr",
+         next ? next->name() : "nullptr");
 }
 
 }  // namespace internal

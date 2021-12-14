@@ -48,6 +48,7 @@ BUILTIN(ObjectDefineProperties) {
 
 // ES6 section 19.1.2.4 Object.defineProperty
 BUILTIN(ObjectDefineProperty) {
+  printf("BUILTIN(ObjectDefineProperty)\n");
   HandleScope scope(isolate);
   DCHECK_LE(4, args.length());
   Handle<Object> target = args.at(1);
