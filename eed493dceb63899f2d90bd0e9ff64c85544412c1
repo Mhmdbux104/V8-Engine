@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e169068_57577680",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2021-12-14T11:05:54Z",
+      "side": 1,
+      "message": "Problem is it gets called from d8.cc, as well as from blink iirc. I set it up like this for backwards compatibility.",
+      "parentUuid": "4c100079_502d2076",
+      "revId": "eed493dceb63899f2d90bd0e9ff64c85544412c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c01b6b2_1fe32e6c",
         "filename": "src/api/api.cc",
         "patchSetId": 7
