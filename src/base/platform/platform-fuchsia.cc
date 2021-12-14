@@ -86,7 +86,7 @@ void* AllocateInternal(const zx::vmar& vmar, size_t page_size,
   CHECK_NE(0, alignment_option);  // Invalid alignment specified
   options |= alignment_option;
 
-  if (vmar_offset != 0) {
+  if (vmar_offset != 0 || !vmar_offset_is_hint) {
     options |= ZX_VM_SPECIFIC;
   }
 
@@ -151,7 +151,7 @@ zx_status_t CreateAddressSpaceReservationInternal(
   CHECK_NE(0, alignment_option);  // Invalid alignment specified
   options |= alignment_option;
 
-  if (vmar_offset != 0) {
+  if (vmar_offset != 0 || !vmar_offset_is_hint) {
     options |= ZX_VM_SPECIFIC;
   }
 

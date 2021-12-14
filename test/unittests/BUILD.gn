@@ -12,6 +12,7 @@ if (is_fuchsia) {
     binary = ":unittests"
     manifest = "../../gni/v8.cmx"
     package_name_override = "v8_unittests"
+    manifest = "//v8/gni/v8.cmx"
   }
 
   fuchsia_package_runner("v8_unittests_fuchsia") {
