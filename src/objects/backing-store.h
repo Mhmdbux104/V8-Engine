@@ -44,6 +44,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
  public:
   ~BackingStore();
 
+  // Deallocates the memory owned by this backing store.
+  void Dispose();
+
   // Allocate an array buffer backing store using the default method,
   // which currently is the embedder-provided array buffer allocator.
   static std::unique_ptr<BackingStore> Allocate(Isolate* isolate,

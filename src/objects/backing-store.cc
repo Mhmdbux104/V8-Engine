@@ -198,7 +198,9 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
   DCHECK_GE(byte_capacity_, max_byte_length_);
 }
 
-BackingStore::~BackingStore() {
+BackingStore::~BackingStore() { Dispose(); }
+
+void BackingStore::Dispose() {
   GlobalBackingStoreRegistry::Unregister(this);
 
   if (buffer_start_ == nullptr) {
@@ -891,27 +893,47 @@ void GlobalBackingStoreRegistry::Unregister(BackingStore* backing_store) {
 }
 
 void GlobalBackingStoreRegistry::Purge(Isolate* isolate) {
-  // We need to keep a reference to all backing stores that are inspected
-  // in the purging loop below. Otherwise, we might get a deadlock
-  // if the temporary backing store reference created in the loop is
-  // the last reference. In that case the destructor of the backing store
-  // may try to take the &impl()->mutex_ in order to unregister itself.
-  std::vector<std::shared_ptr<BackingStore>> prevent_destruction_under_lock;
-  base::MutexGuard scope_lock(&impl()->mutex_);
-  // Purge all entries in the map that refer to the given isolate.
-  for (auto& entry : impl()->map_) {
-    auto backing_store = entry.second.lock();
-    prevent_destruction_under_lock.emplace_back(backing_store);
-    if (!backing_store) continue;  // skip entries where weak ptr is null
-    CHECK(backing_store->is_wasm_memory());
-    if (!backing_store->is_shared()) continue;       // skip non-shared memory
-    SharedWasmMemoryData* shared_data =
-        backing_store->get_shared_wasm_memory_data();
-    // Remove this isolate from the isolates list.
-    auto& isolates = shared_data->isolates_;
-    for (size_t i = 0; i < isolates.size(); i++) {
-      if (isolates[i] == isolate) isolates[i] = nullptr;
+  // We remember the backing stores whose last owner {isolate}. We dispose these
+  // backing stores eagerly here to avoid OOMs that can be caused when the
+  // memory is not deallocated fast enough.
+  std::vector<std::shared_ptr<BackingStore>> dead_backing_stores;
+  {
+    // We need to keep a reference to all backing stores that are inspected
+    // in the purging loop below. Otherwise, we might get a deadlock
+    // if the temporary backing store reference created in the loop is
+    // the last reference. In that case the destructor of the backing store
+    // may try to take the &impl()->mutex_ in order to unregister itself.
+    std::vector<std::shared_ptr<BackingStore>> prevent_destruction_under_lock;
+    base::MutexGuard scope_lock(&impl()->mutex_);
+    // Purge all entries in the map that refer to the given isolate.
+    for (auto& entry : impl()->map_) {
+      auto backing_store = entry.second.lock();
+      prevent_destruction_under_lock.emplace_back(backing_store);
+      if (!backing_store) continue;  // skip entries where weak ptr is null
+      CHECK(backing_store->is_wasm_memory());
+      if (!backing_store->is_shared()) continue;  // skip non-shared memory
+      SharedWasmMemoryData* shared_data =
+          backing_store->get_shared_wasm_memory_data();
+      // Remove this isolate from the isolates list.
+      auto& isolates = shared_data->isolates_;
+      // We count the number of other isolates that still have access to this
+      // backing store. If this is the last isolate, then we deallocate the
+      // memory of the backing store eagerly.
+      int num_other_isolates = 0;
+      for (size_t i = 0; i < isolates.size(); i++) {
+        if (isolates[i] == isolate) {
+          isolates[i] = nullptr;
+        } else if (isolates[i] != nullptr) {
+          ++num_other_isolates;
+        }
+      }
+      if (!num_other_isolates) {
+        dead_backing_stores.emplace_back(backing_store);
+      }
     }
+  }
+  for (auto& backing_store : dead_backing_stores) {
+    backing_store->Dispose();
   }
 }
 
