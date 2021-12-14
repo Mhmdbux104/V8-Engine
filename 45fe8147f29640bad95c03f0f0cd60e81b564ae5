@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89589f72_5b1fd566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-14T14:37:25Z",
+      "side": 1,
+      "message": "Jakob, here\u0027s the final piece of the v8::StackFrame refactoring puzzle. It adds the v8::internal::StackFrameInfo type as outlined in the design document and hooks it up in the appropriate places.\n\nDominik, can you please rubberstamp src/heap changes.",
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
