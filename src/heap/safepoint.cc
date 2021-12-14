@@ -225,6 +225,8 @@ void IsolateSafepoint::Iterate(RootVisitor* visitor) {
   }
 }
 
+void IsolateSafepoint::NotifyShutdownRequested() { shutdown_requested_ = true; }
+
 void IsolateSafepoint::AssertMainThreadIsOnlyThread() {
   DCHECK_EQ(local_heaps_head_, heap_->main_thread_local_heap());
   DCHECK_NULL(heap_->main_thread_local_heap()->next_);

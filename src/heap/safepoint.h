@@ -45,6 +45,8 @@ class IsolateSafepoint final {
 
   void AssertMainThreadIsOnlyThread();
 
+  void NotifyShutdownRequested();
+
  private:
   class Barrier {
     base::Mutex mutex_;
@@ -94,6 +96,8 @@ class IsolateSafepoint final {
 
   template <typename Callback>
   void AddLocalHeap(LocalHeap* local_heap, Callback callback) {
+    CHECK(!shutdown_requested_);
+
     // Safepoint holds this lock in order to stop threads from starting or
     // stopping.
     base::RecursiveMutexGuard guard(&local_heaps_mutex_);
@@ -132,6 +136,9 @@ class IsolateSafepoint final {
   LocalHeap* local_heaps_head_;
 
   int active_safepoint_scopes_;
+
+  // Will be set when all background threads are stopped.
+  bool shutdown_requested_ = false;
 
   friend class Heap;
   friend class GlobalSafepoint;

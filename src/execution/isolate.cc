@@ -3228,6 +3228,7 @@ void Isolate::Deinit() {
   }
 
   // At this point there are no more background threads left in this isolate.
+  heap_.safepoint()->NotifyShutdownRequested();
   heap_.safepoint()->AssertMainThreadIsOnlyThread();
 
   {
