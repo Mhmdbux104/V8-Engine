@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7014659_3fe005f6",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1465837
+      },
+      "writtenOn": "2021-12-14T14:12:49Z",
+      "side": 1,
+      "message": "(nit: s/Enumberation/Enumeration/)",
+      "revId": "07c728cc8b72c64c90f6b0283f699c49402edfa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
