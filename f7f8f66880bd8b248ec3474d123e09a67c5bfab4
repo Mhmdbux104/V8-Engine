@@ -34,6 +34,24 @@
       "parentUuid": "900d1ef0_b5794c84",
       "revId": "f7f8f66880bd8b248ec3474d123e09a67c5bfab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312c46e6_ec75eae8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-14T05:28:15Z",
+      "side": 1,
+      "message": "Ah, sorry, you\u0027re right. I was confused by Gerrit\u0027s UI 😂",
+      "parentUuid": "70decdef_d729baf3",
+      "revId": "f7f8f66880bd8b248ec3474d123e09a67c5bfab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
