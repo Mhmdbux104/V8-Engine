@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be94a152_5f1da712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:48:02Z",
+      "side": 1,
+      "message": "LGTM. Thanks Piotr. My plan was to eventually generate these files using bazel.\nI hadn\u0027t had time though.",
+      "revId": "78fe32e5fdd026c21eb9ca9f2879f5f9c32f6244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
