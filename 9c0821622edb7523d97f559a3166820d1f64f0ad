@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af30326_b06aec86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:42:14Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9c0821622edb7523d97f559a3166820d1f64f0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fde035e_e18241d4",
+        "filename": "bazel/config/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:42:14Z",
+      "side": 1,
+      "message": "Interesting... I thought \"arm\" was always arm64.\nShould we use @platforms//cpu:arm64 though? It seems aarch64 is just an alias.\nhttps://github.com/bazelbuild/platforms/blob/e658a6af526089406d0057160542597501ba65d7/cpu/BUILD#L19",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "9c0821622edb7523d97f559a3166820d1f64f0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
