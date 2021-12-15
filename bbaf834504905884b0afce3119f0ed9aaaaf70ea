@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72614277_0db812fc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5501,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-15T11:48:29Z",
+      "side": 1,
+      "message": "I find this quite confusing, but I guess it\u0027s a fundamental limitation of VisitFlat calling its Visitor an unknowable(?) number of times for auto revisits. Maybe this should implement a manual revisit policy, which resets is_one_byte_ on revisit?",
+      "range": {
+        "startLine": 5498,
+        "startChar": 0,
+        "endLine": 5501,
+        "endChar": 24
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df2a203_f75a70f3",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 4
@@ -14,6 +37,29 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "Can we add a DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel()) to all the GetChar/GetChars methods?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35c28ce_b84c2efd",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-15T11:48:29Z",
+      "side": 1,
+      "message": "could we make this more similar to kAuto by having, e.g. an \"OnRevisit\" callback that is called before the revisit to allow us to reset state? If we had a Revisit callback, would we still need manual revisiting?",
+      "range": {
+        "startLine": 1001,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 32
+      },
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +345,75 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "IIUC this is currently only used within DisallowGarbageCollection scopes, but can you add DISALLOW_GARBAGE_COLLECTION(no_gc_)?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35ccd92e_15b11993",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-15T11:48:29Z",
+      "side": 1,
+      "message": "optional: LoadMaybeRelaxed may be unnecessary template complexity, this could equally well be\n\n  use_relaxed_load ? CharTraits\u003cuchar\u003e::Load((x), kRelaxedLoad) : *(x)\n\nand we\u0027ll still guarantee that \"x\" is executed only once",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cdb21d_f85a2221",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-15T11:48:29Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 374,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 22
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfec7d09_523e8144",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-15T11:48:29Z",
+      "side": 1,
+      "message": "optional: worth adding an AsAtomic helper to atomicops.h (both for the type and the cast)?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 69
+      },
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
