@@ -2738,11 +2738,17 @@ void Isolate::ReleaseSharedPtrs() {
 
 bool Isolate::IsBuiltinTableHandleLocation(Address* handle_location) {
   FullObjectSlot location(handle_location);
-  FullObjectSlot first_root(builtin_table());
-  FullObjectSlot last_root(builtin_table() + Builtins::kBuiltinCount);
-  if (location >= last_root) return false;
-  if (location < first_root) return false;
-  return true;
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    FullObjectSlot first_root(builtin_code_data_container_table());
+    FullObjectSlot last_root(builtin_code_data_container_table() +
+                             Builtins::kBuiltinCount);
+    if (location >= first_root && location < last_root) return true;
+  } else {
+    FullObjectSlot first_root(builtin_table());
+    FullObjectSlot last_root(builtin_table() + Builtins::kBuiltinCount);
+    if (location >= first_root && location < last_root) return true;
+  }
+  return false;
 }
 
 void Isolate::RegisterManagedPtrDestructor(ManagedPtrDestructor* destructor) {
