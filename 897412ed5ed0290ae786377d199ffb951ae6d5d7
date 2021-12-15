@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fefdb1_3185ec85",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-15T01:23:13Z",
+      "side": 1,
+      "message": "Note to self: update this if we merge CL that replaces @config.",
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd81e4a_f63907f1",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-15T01:23:13Z",
+      "side": 1,
+      "message": "Should this be also included in the Clang builds? It\u0027s always included in the GN builds.",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
