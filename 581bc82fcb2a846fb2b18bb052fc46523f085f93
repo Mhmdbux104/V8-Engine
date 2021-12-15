@@ -327,6 +327,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a41435_c418e055",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2021-12-15T15:19:19Z",
+      "side": 1,
+      "message": "The new comment is very clear, thanks!",
+      "parentUuid": "127d2a47_34361315",
+      "range": {
+        "startLine": 840,
+        "startChar": 4,
+        "endLine": 846,
+        "endChar": 20
+      },
+      "revId": "581bc82fcb2a846fb2b18bb052fc46523f085f93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0db70aef_54f9f46c",
