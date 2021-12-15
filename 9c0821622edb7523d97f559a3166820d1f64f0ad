@@ -39,6 +39,30 @@
       },
       "revId": "9c0821622edb7523d97f559a3166820d1f64f0ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245f57f2_9c26f901",
+        "filename": "bazel/config/BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-15T18:50:50Z",
+      "side": 1,
+      "message": "\"arm\" is arm64 internally, but not in Bazel.\n\nBazel vendors in @platforms, and the latest non-preview release (4.2.2) doesn\u0027t have \"arm64\" yet, only \"aarch64\": https://github.com/bazelbuild/bazel/blob/4.2.2/tools/platforms/BUILD",
+      "parentUuid": "8fde035e_e18241d4",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "9c0821622edb7523d97f559a3166820d1f64f0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
