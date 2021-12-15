@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fca2d84_319d9c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-15T16:26:20Z",
+      "side": 1,
+      "message": "I finally understood this issue, and adapted the fix to make it easier to understand. Also, it\u0027s only needed for non-simple FP aliasing.\nPTAL.",
+      "revId": "d54788f19609b90e61aaff30adbf543df1442a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
