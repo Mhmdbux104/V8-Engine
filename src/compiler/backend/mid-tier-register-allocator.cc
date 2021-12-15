@@ -1347,10 +1347,8 @@ class SinglePassRegisterAllocator final {
   void AllocateInput(UnallocatedOperand* operand, VirtualRegisterData& vreg,
                      int instr_index);
   void AllocateSameInputOutput(UnallocatedOperand* output,
-                               UnallocatedOperand* input,
                                VirtualRegisterData& output_vreg,
-                               VirtualRegisterData& input_vreg,
-                               int instr_index);
+                               Instruction* instr, int instr_index);
   void AllocateGapMoveInput(UnallocatedOperand* operand,
                             VirtualRegisterData& vreg, int instr_index);
   void AllocateTemp(UnallocatedOperand* operand, int virtual_register,
@@ -2406,10 +2404,14 @@ RegisterIndex SinglePassRegisterAllocator::AllocateOutput(
 }
 
 void SinglePassRegisterAllocator::AllocateSameInputOutput(
-    UnallocatedOperand* output, UnallocatedOperand* input,
-    VirtualRegisterData& output_vreg_data, VirtualRegisterData& input_vreg_data,
-    int instr_index) {
+    UnallocatedOperand* output, VirtualRegisterData& output_vreg_data,
+    Instruction* instr, int instr_index) {
   EnsureRegisterState();
+  UnallocatedOperand* input =
+      UnallocatedOperand::cast(instr->InputAt(output->input_index()));
+  VirtualRegisterData& input_vreg_data =
+      VirtualRegisterDataFor(input->virtual_register());
+
   int input_vreg = input_vreg_data.vreg();
   int output_vreg = output_vreg_data.vreg();
 
@@ -2421,15 +2423,22 @@ void SinglePassRegisterAllocator::AllocateSameInputOutput(
       AllocateOutput(output, output_vreg_data, instr_index, UsePosition::kAll);
 
   if (reg.is_valid()) {
-    // Replace the input operand with an unallocated fixed register policy for
-    // the same register.
+    // Replace all input operands for the same vreg with an unallocated fixed
+    // register policy for the same register.
     UnallocatedOperand::ExtendedPolicy policy =
         kind() == RegisterKind::kGeneral
             ? UnallocatedOperand::FIXED_REGISTER
             : UnallocatedOperand::FIXED_FP_REGISTER;
     MachineRepresentation rep = input_vreg_data.rep();
     UnallocatedOperand fixed_input(policy, ToRegCode(reg, rep), input_vreg);
-    InstructionOperand::ReplaceWith(input, &fixed_input);
+    for (size_t i = 0; i < instr->InputCount(); i++) {
+      if (!instr->InputAt(i)->IsUnallocated()) continue;
+      UnallocatedOperand* other_input =
+          UnallocatedOperand::cast(instr->InputAt(i));
+      if (other_input->virtual_register() == input_vreg) {
+        InstructionOperand::ReplaceWith(other_input, &fixed_input);
+      }
+    }
     same_input_output_registers_bits_.Add(reg, rep);
   } else {
     // Output was spilled. Due to the SameAsInput allocation policy, we need to
@@ -2888,16 +2897,9 @@ void MidTierRegisterAllocator::AllocateRegisters(
 
         if (unallocated_output->HasSameAsInputPolicy()) {
           DCHECK_EQ(i, 0);
-          UnallocatedOperand* unallocated_input = UnallocatedOperand::cast(
-              instr->InputAt(unallocated_output->input_index()));
-          VirtualRegisterData& input_vreg_data =
-              VirtualRegisterDataFor(unallocated_input->virtual_register());
-          DCHECK_EQ(AllocatorFor(output_vreg_data.rep()).kind(),
-                    AllocatorFor(input_vreg_data.rep()).kind());
           AllocatorFor(output_vreg_data.rep())
-              .AllocateSameInputOutput(unallocated_output, unallocated_input,
-                                       output_vreg_data, input_vreg_data,
-                                       instr_index);
+              .AllocateSameInputOutput(unallocated_output, output_vreg_data,
+                                       instr, instr_index);
         } else {
           AllocatorFor(output_vreg_data.rep())
               .AllocateOutput(unallocated_output, output_vreg_data,

@@ -173,7 +173,7 @@ class OperandGenerator {
   }
 
   // Use a unique register for the node that does not alias any temporary or
-  // output registers.
+  // output registers (except for "SameAsInput" outputs).
   InstructionOperand UseUniqueRegister(Node* node) {
     return Use(node, UnallocatedOperand(UnallocatedOperand::MUST_HAVE_REGISTER,
                                         GetVReg(node)));
