@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6c51e9_1f8087f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:37:16Z",
+      "side": 1,
+      "message": "Nice CL! Thanks.",
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86fefdb1_3185ec85",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-12-15T01:23:13Z",
       "side": 1,
       "message": "Note to self: update this if we merge CL that replaces @config.",
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0ca5662_25791093",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:37:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86fefdb1_3185ec85",
       "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +71,53 @@
         "startChar": 29,
         "endLine": 118,
         "endChar": 37
+      },
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "829c6455_49447073",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:37:16Z",
+      "side": 1,
+      "message": "I guess so. Can you move this up?",
+      "parentUuid": "2bd81e4a_f63907f1",
+      "range": {
+        "startLine": 118,
+        "startChar": 29,
+        "endLine": 118,
+        "endChar": 37
+      },
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5967514_721ef6ff",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-12-15T17:37:16Z",
+      "side": 1,
+      "message": "What if one wants to compile with --compilation_mode dbg?\nCan we silent these warnings if --compilation_mode is debug? And compile with -O2 otherwise?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 22
       },
       "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
