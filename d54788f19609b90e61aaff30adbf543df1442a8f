@@ -16,6 +16,46 @@
       "message": "I finally understood this issue, and adapted the fix to make it easier to understand. Also, it\u0027s only needed for non-simple FP aliasing.\nPTAL.",
       "revId": "d54788f19609b90e61aaff30adbf543df1442a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faba52aa_957f774a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-15T17:03:45Z",
+      "side": 1,
+      "message": "Thanks for investigating further, LGTM with a nit.",
+      "revId": "d54788f19609b90e61aaff30adbf543df1442a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6d7a01_6e3d86dd",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-12-15T17:03:45Z",
+      "side": 1,
+      "message": "This is implied by the rhs (according to the DCHECK), so this could just be removed from the condition, right?",
+      "range": {
+        "startLine": 2104,
+        "startChar": 8,
+        "endLine": 2104,
+        "endChar": 26
+      },
+      "revId": "d54788f19609b90e61aaff30adbf543df1442a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
