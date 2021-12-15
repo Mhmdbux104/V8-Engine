@@ -283,9 +283,11 @@ i::Handle<i::JSFunction> Optimize(
   i::Handle<i::Code> code =
       i::compiler::Pipeline::GenerateCodeForTesting(&info, isolate, out_broker)
           .ToHandleChecked();
-  info.native_context().AddOptimizedCode(*code);
-  function->set_code(*code, v8::kReleaseStore);
-
+  {
+    i::CodeT codet = i::ToCodeT(*code);
+    info.native_context().AddOptimizedCode(codet);
+    function->set_code(codet, v8::kReleaseStore);
+  }
   return function;
 }
 
