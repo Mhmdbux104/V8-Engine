@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "038bd877_12278397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2021-12-15T12:54:43Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40d3f9d_7f673dd4",
@@ -31,6 +48,23 @@
       "writtenOn": "2021-12-14T11:48:47Z",
       "side": 1,
       "message": "It looks like you are holding this right - my main observation is that this is quite aggressive and affects all code in the process - we can also launch the renderer in strict mode externally.",
+      "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a74a21_8bd18b00",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2021-12-15T12:54:43Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
