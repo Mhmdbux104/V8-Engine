@@ -1,0 +1,306 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df2a203_f75a70f3",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "Can we add a DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel()) to all the GetChar/GetChars methods?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b88e380_63f0dbbb",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "nit: Could pass cage_base here",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d9824d_a0f09652",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "nit: Could pass cage_base",
+      "range": {
+        "startLine": 1177,
+        "startChar": 27,
+        "endLine": 1177,
+        "endChar": 28
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761a1dee_309cbfeb",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "is_copied_ \u003d false?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9ff4f3_7ad885e8",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "Does it make sense to spinlock here if the map is the sentinel, since we would discard any operations afterwards and restart anyways?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30eb95f5_f69478ed",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "I assume the string is passed as parameter so we don\u0027t need to store the string in release builds?\nMaybe we could add a DCHECK_EQ(string, string_)",
+      "range": {
+        "startLine": 1731,
+        "startChar": 49,
+        "endLine": 1731,
+        "endChar": 63
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f15164_b446648f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "flat?",
+      "range": {
+        "startLine": 97,
+        "startChar": 46,
+        "endLine": 97,
+        "endChar": 52
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4058c12b_3e7b7898",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "nit: Can you add curly braces? Also maybe a newline after the body to make it clear that the following if/else block has nothing to do with this one",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e776dab_4516fa08",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "Instead of manually disarming, could we pass the witness to Get()?\nIt would be nice if we could get rid of manually disarming altogether.\nI am not really sure about this but maybe we could pass the witness to all thread-safe methods (e.g. also HashString) to be explicit about thread-safety?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49bf1e26_0c71a3ee",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "other_witness might not be disarmed if this_witness signals that a restart is required (the second disjunct might not get evaluated).",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a88980b_3d0d036b",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "IIUC we can\u0027t migrate from a Seq/Thin string to a cons string and shared strings are always flat, so this could be outside of the loop?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2da45d2_50dcc6c4",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "this should be witness.shape().IsFlat()?",
+      "range": {
+        "startLine": 1655,
+        "startChar": 14,
+        "endLine": 1655,
+        "endChar": 29
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e9c6a0_4a1fa1a0",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "witness.Reset()?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4048bbf8_b783a625",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "Can we be more strict? I was thinking about DCHECK_IMPLIES(!disarmed_, !shape().CanMigrateInParallel())\nThis would guarantee that we handle (restart/disarm) always on strings where it is required instead of checking just that something actually changed without handling it.",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f5d8df_e32abb02",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "nit: StringComparator (typo)",
+      "range": {
+        "startLine": 596,
+        "startChar": 6,
+        "endLine": 596,
+        "endChar": 21
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7526d58_9ba77ed9",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-15T10:50:49Z",
+      "side": 1,
+      "message": "IIUC this is currently only used within DisallowGarbageCollection scopes, but can you add DISALLOW_GARBAGE_COLLECTION(no_gc_)?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
