@@ -56,6 +56,30 @@
       },
       "revId": "d54788f19609b90e61aaff30adbf543df1442a8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "430a9a73_c445294e",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-15T17:06:40Z",
+      "side": 1,
+      "message": "Since kSimpleFPAliasing is a static constant, this will just remove the whole branch on e.g. x64.",
+      "parentUuid": "1f6d7a01_6e3d86dd",
+      "range": {
+        "startLine": 2104,
+        "startChar": 8,
+        "endLine": 2104,
+        "endChar": 26
+      },
+      "revId": "d54788f19609b90e61aaff30adbf543df1442a8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
