@@ -5530,8 +5530,8 @@ TNode<Word32T> CodeStubAssembler::TruncateTaggedToWord32(TNode<Context> context,
                                                          TNode<Object> value) {
   TVARIABLE(Word32T, var_result);
   Label done(this);
-  TaggedToWord32OrBigIntImpl<Object::Conversion::kToNumber>(context, value,
-                                                            &done, &var_result);
+  TaggedToWord32OrBigIntImpl<Object::Conversion::kToNumber>(
+      context, value, &done, &var_result, false);
   BIND(&done);
   return var_result.value();
 }
@@ -5543,7 +5543,8 @@ void CodeStubAssembler::TaggedToWord32OrBigInt(
     TVariable<Word32T>* var_word32, Label* if_bigint,
     TVariable<BigInt>* var_maybe_bigint) {
   TaggedToWord32OrBigIntImpl<Object::Conversion::kToNumeric>(
-      context, value, if_number, var_word32, if_bigint, var_maybe_bigint);
+      context, value, if_number, var_word32, false, if_bigint,
+      var_maybe_bigint);
 }
 
 // Truncate {value} to word32 and jump to {if_number} if it is a Number,
@@ -5554,15 +5555,28 @@ void CodeStubAssembler::TaggedToWord32OrBigIntWithFeedback(
     TVariable<Word32T>* var_word32, Label* if_bigint,
     TVariable<BigInt>* var_maybe_bigint, TVariable<Smi>* var_feedback) {
   TaggedToWord32OrBigIntImpl<Object::Conversion::kToNumeric>(
-      context, value, if_number, var_word32, if_bigint, var_maybe_bigint,
+      context, value, if_number, var_word32, false, if_bigint, var_maybe_bigint,
       var_feedback);
+}
+
+// Truncate {pointer} to word32 and jump to {if_number} if it is a Number,
+// or find that it is a BigInt and jump to {if_bigint}. In either case,
+// store the type feedback in {var_feedback}.
+void CodeStubAssembler::TaggedPointerToWord32OrBigIntWithFeedback(
+    TNode<Context> context, TNode<Object> pointer, Label* if_number,
+    TVariable<Word32T>* var_word32, Label* if_bigint,
+    TVariable<BigInt>* var_maybe_bigint, TVariable<Smi>* var_feedback) {
+  TaggedToWord32OrBigIntImpl<Object::Conversion::kToNumeric>(
+      context, pointer, if_number, var_word32, true, if_bigint,
+      var_maybe_bigint, var_feedback);
 }
 
 template <Object::Conversion conversion>
 void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
     TNode<Context> context, TNode<Object> value, Label* if_number,
-    TVariable<Word32T>* var_word32, Label* if_bigint,
-    TVariable<BigInt>* var_maybe_bigint, TVariable<Smi>* var_feedback) {
+    TVariable<Word32T>* var_word32, bool is_known_tagged_pointer,
+    Label* if_bigint, TVariable<BigInt>* var_maybe_bigint,
+    TVariable<Smi>* var_feedback) {
   // We might need to loop after conversion.
   TVARIABLE(Object, var_value, value);
   OverwriteFeedback(var_feedback, BinaryOperationFeedback::kNone);
@@ -5574,15 +5588,17 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
   {
     value = var_value.value();
     Label not_smi(this), is_heap_number(this), is_oddball(this),
-        is_bigint(this);
-    GotoIf(TaggedIsNotSmi(value), &not_smi);
+        is_bigint(this), check_if_smi(this);
+    if (!is_known_tagged_pointer) {
+      GotoIf(TaggedIsNotSmi(value), &not_smi);
 
-    // {value} is a Smi.
-    *var_word32 = SmiToInt32(CAST(value));
-    CombineFeedback(var_feedback, BinaryOperationFeedback::kSignedSmall);
-    Goto(if_number);
+      // {value} is a Smi.
+      *var_word32 = SmiToInt32(CAST(value));
+      CombineFeedback(var_feedback, BinaryOperationFeedback::kSignedSmall);
+      Goto(if_number);
 
-    BIND(&not_smi);
+      BIND(&not_smi);
+    }
     TNode<HeapObject> value_heap_object = CAST(value);
     TNode<Map> map = LoadMap(value_heap_object);
     GotoIf(IsHeapNumberMap(map), &is_heap_number);
@@ -5607,13 +5623,21 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
                          : Builtin::kNonNumberToNumber;
       var_value = CallBuiltin(builtin, context, value);
       OverwriteFeedback(var_feedback, BinaryOperationFeedback::kAny);
-      Goto(&loop);
+      if (!is_known_tagged_pointer) {
+        Goto(&loop);
+      } else {
+        Goto(&check_if_smi);
+      }
 
       BIND(&is_oddball);
       var_value = LoadObjectField(value_heap_object, Oddball::kToNumberOffset);
       OverwriteFeedback(var_feedback,
                         BinaryOperationFeedback::kNumberOrOddball);
-      Goto(&loop);
+      if (!is_known_tagged_pointer) {
+        Goto(&loop);
+      } else {
+        Goto(&check_if_smi);
+      }
     }
 
     BIND(&is_heap_number);
@@ -5626,6 +5650,17 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
       *var_maybe_bigint = CAST(value);
       CombineFeedback(var_feedback, BinaryOperationFeedback::kBigInt);
       Goto(if_bigint);
+    }
+
+    if (is_known_tagged_pointer) {
+      BIND(&check_if_smi);
+      value = var_value.value();
+      GotoIf(TaggedIsNotSmi(value), &loop);
+
+      // {value} is a Smi.
+      *var_word32 = SmiToInt32(CAST(value));
+      CombineFeedback(var_feedback, BinaryOperationFeedback::kSignedSmall);
+      Goto(if_number);
     }
   }
 }
@@ -13809,6 +13844,27 @@ TNode<Number> CodeStubAssembler::BitwiseOp(TNode<Word32T> left32,
         right32 = Word32And(right32, Int32Constant(0x1F));
       }
       return ChangeUint32ToTagged(Unsigned(Word32Shr(left32, right32)));
+    default:
+      break;
+  }
+  UNREACHABLE();
+}
+
+TNode<Number> CodeStubAssembler::BitwiseSmiOp(TNode<Smi> left, TNode<Smi> right,
+                                              Operation bitwise_op) {
+  switch (bitwise_op) {
+    case Operation::kBitwiseAnd:
+      return SmiAnd(left, right);
+    case Operation::kBitwiseOr:
+      return SmiOr(left, right);
+    case Operation::kBitwiseXor:
+      return SmiXor(left, right);
+    // shift are likely to have Number output, so perform int32
+    // operations.
+    case Operation::kShiftLeft:
+    case Operation::kShiftRight:
+    case Operation::kShiftRightLogical:
+      return BitwiseOp(SmiToInt32(left), SmiToInt32(right), bitwise_op);
     default:
       break;
   }
