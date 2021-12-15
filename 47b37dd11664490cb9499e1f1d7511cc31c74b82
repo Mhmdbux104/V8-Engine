@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d36e82_cb6d812d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-15T11:24:54Z",
+      "side": 1,
+      "message": "Having Bug: and a bit of motivation would be nice.",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a857eb83_33ab8cae",
@@ -14,6 +31,74 @@
       "writtenOn": "2021-12-14T16:14:03Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a124389_3ad6b7d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-15T11:24:54Z",
+      "side": 1,
+      "message": "looks good but I have some Qs",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072cee9b_32e7c934",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-15T11:24:54Z",
+      "side": 1,
+      "message": "Going to kPlatformDisposing state from here looks fine to me too.",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df483b55_bfdaec50",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-15T11:24:54Z",
+      "side": 1,
+      "message": "Can\u0027t we go back to kV8Initializing state again?",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfcdac8_8d59cdc2",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-15T11:24:54Z",
+      "side": 1,
+      "message": "While you are here:\n  // V8_VIRTUAL_MEMORY_CAGE\nand please remove the empty line above #endif.",
       "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
