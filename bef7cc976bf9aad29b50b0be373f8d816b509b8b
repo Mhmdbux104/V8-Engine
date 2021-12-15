@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbdc10ef_521f542c",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2021-12-15T16:32:24Z",
+      "side": 1,
+      "message": "This is rather confusing to read!\n\nIt seems we have three states:\n1. vmar_offset_is_hint\u003dfalse - we need to respect vmar_offset.\n2. vmar_offset_is_hint\u003dtrue but vmar_offset\u003d0 - choose any address.\n3. vmar_offset_is_hint\u003dtrue and vmar_offset!\u003d0 - try the specified offset and fall-back.\n\n#2 seems bogus, since zero is actually a valid offset that a caller may legitimately want to \"try\".\n\nPerhaps |vmar_offset| should be optional\u003c\u003e?",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "bef7cc976bf9aad29b50b0be373f8d816b509b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
