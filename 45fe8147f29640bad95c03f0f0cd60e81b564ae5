@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c44033cd_7f291b10",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3230,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Ack. Maybe I\u0027ve written too much TypeScript lately, but especially for local variables where hovering over them with VScode immediately reveals the concrete type, I generally don\u0027t think that spelling out the type adds a lot of value. But I also don\u0027t have strong feelings, so happy to change that 😊",
+      "parentUuid": "9dd76bad_000be2e0",
+      "range": {
+        "startLine": 3230,
+        "startChar": 2,
+        "endLine": 3230,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95646004_02db7e10",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-12-14T17:08:26Z",
       "side": 1,
       "message": "Handle\u003cJSFunction\u003e (I guess? Not obvious!)",
+      "range": {
+        "startLine": 1598,
+        "startChar": 2,
+        "endLine": 1598,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8907c4_e026c3a5",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95646004_02db7e10",
       "range": {
         "startLine": 1598,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6c7599_044c0931",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96c6e9a1_bc52e537",
+      "range": {
+        "startLine": 1599,
+        "startChar": 2,
+        "endLine": 1599,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b665f82a_76e150ff",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-12-14T17:08:26Z",
       "side": 1,
       "message": "Handle\u003cStackFrameInfo\u003e",
+      "range": {
+        "startLine": 1262,
+        "startChar": 4,
+        "endLine": 1262,
+        "endChar": 8
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e879ac_2f2bfb8d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b665f82a_76e150ff",
       "range": {
         "startLine": 1262,
         "startChar": 4,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee60d6e_028dbdb4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff5857bc_f709a04a",
+      "range": {
+        "startLine": 1288,
+        "startChar": 2,
+        "endLine": 1288,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebadbcdd_6606a2a6",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7880f75c_91f7a12b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2197,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebadbcdd_6606a2a6",
+      "range": {
+        "startLine": 2197,
+        "startChar": 2,
+        "endLine": 2197,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf060eb_909351c7",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-12-14T17:08:26Z",
       "side": 1,
       "message": "StackFrameInfo",
+      "range": {
+        "startLine": 3363,
+        "startChar": 2,
+        "endLine": 3363,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8549ec_37b755ba",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-15T05:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf060eb_909351c7",
       "range": {
         "startLine": 3363,
         "startChar": 2,
