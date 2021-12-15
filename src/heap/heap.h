@@ -1657,7 +1657,7 @@ class Heap {
     return result;
   }
 
-  void RegisterCodeObject(Handle<Code> code);
+  void RegisterCodeObject(Code code);
 
   static const char* GarbageCollectionReasonToString(
       GarbageCollectionReason gc_reason);

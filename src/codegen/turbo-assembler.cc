@@ -50,15 +50,12 @@ void TurboAssemblerBase::IndirectLoadConstant(Register destination,
   if (isolate()->roots_table().IsRootHandle(object, &root_index)) {
     // Roots are loaded relative to the root register.
     LoadRoot(destination, root_index);
-  } else if (V8_EXTERNAL_CODE_SPACE_BOOL &&
-             isolate()->builtins()->IsBuiltinCodeDataContainerHandle(
-                 object, &builtin)) {
-    // Similar to roots, builtins may be loaded from the builtins table.
-    LoadRootRelative(destination,
-                     RootRegisterOffsetForBuiltinCodeDataContainer(builtin));
   } else if (isolate()->builtins()->IsBuiltinHandle(object, &builtin)) {
     // Similar to roots, builtins may be loaded from the builtins table.
-    LoadRootRelative(destination, RootRegisterOffsetForBuiltin(builtin));
+    int offset = V8_EXTERNAL_CODE_SPACE_BOOL
+                     ? RootRegisterOffsetForBuiltinCodeDataContainer(builtin)
+                     : RootRegisterOffsetForBuiltin(builtin);
+    LoadRootRelative(destination, offset);
   } else if (object.is_identical_to(code_object_) &&
              Builtins::IsBuiltinId(maybe_builtin_)) {
     // The self-reference loaded through Codevalue() may also be a builtin
