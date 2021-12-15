@@ -117,6 +117,30 @@
       },
       "revId": "6d96a0f47ba0e8b3ec9fe3a06c1195eb13e70ba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b5247a_ea4ef07b",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-12-15T11:30:06Z",
+      "side": 1,
+      "message": "I evaluated the performance of below microbench (lhs not smi) and found a -9% regression.\nvar a \u003d false;\nvar b \u003d a \u0026 0xff;\n\nI just submitted a fix to implement TaggedPointerToWord32OrBigIntWithFeedback, and with this fix, the regression grow down to -3%.",
+      "parentUuid": "4543cd04_b064bf20",
+      "range": {
+        "startLine": 710,
+        "startChar": 4,
+        "endLine": 710,
+        "endChar": 38
+      },
+      "revId": "6d96a0f47ba0e8b3ec9fe3a06c1195eb13e70ba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
