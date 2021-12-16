@@ -190,9 +190,12 @@ bool StringShape::CanMigrateInParallel() const {
       // Shared ThinStrings do not migrate.
       return false;
     default:
+      // TODO(v8:12007): Set is_shared to true on internalized string when
+      // FLAG_shared_string_table is removed.
+      //
       // If you crashed here, you probably added a new shared string
       // type. Explicitly handle all shared string cases above.
-      DCHECK(!IsShared());
+      DCHECK((FLAG_shared_string_table && IsInternalized()) || !IsShared());
       return false;
   }
 }
@@ -248,11 +251,17 @@ STATIC_ASSERT(v8::String::TWO_BYTE_ENCODING == kTwoByteStringTag);
 
 template <typename TDispatcher, typename TResult, typename... TArgs>
 inline TResult StringShape::DispatchToSpecificTypeWithoutCast(TArgs&&... args) {
-  switch (representation_and_encoding_tag()) {
+  switch (representation_encoding_and_shared_tag()) {
     case kSeqStringTag | kOneByteStringTag:
       return TDispatcher::HandleSeqOneByteString(std::forward<TArgs>(args)...);
     case kSeqStringTag | kTwoByteStringTag:
       return TDispatcher::HandleSeqTwoByteString(std::forward<TArgs>(args)...);
+    case kSeqStringTag | kOneByteStringTag | kSharedStringTag:
+      return TDispatcher::HandleSharedSeqOneByteString(
+          std::forward<TArgs>(args)...);
+    case kSeqStringTag | kTwoByteStringTag | kSharedStringTag:
+      return TDispatcher::HandleSharedSeqTwoByteString(
+          std::forward<TArgs>(args)...);
     case kConsStringTag | kOneByteStringTag:
     case kConsStringTag | kTwoByteStringTag:
       return TDispatcher::HandleConsString(std::forward<TArgs>(args)...);
@@ -267,6 +276,8 @@ inline TResult StringShape::DispatchToSpecificTypeWithoutCast(TArgs&&... args) {
       return TDispatcher::HandleSlicedString(std::forward<TArgs>(args)...);
     case kThinStringTag | kOneByteStringTag:
     case kThinStringTag | kTwoByteStringTag:
+    case kThinStringTag | kOneByteStringTag | kSharedStringTag:
+    case kThinStringTag | kTwoByteStringTag | kSharedStringTag:
       return TDispatcher::HandleThinString(std::forward<TArgs>(args)...);
     default:
       return TDispatcher::HandleInvalidString(std::forward<TArgs>(args)...);
@@ -295,6 +306,17 @@ inline TResult StringShape::DispatchToSpecificType(String str,
   }
     STRING_CLASS_TYPES(DEFINE_METHOD)
 #undef DEFINE_METHOD
+    // Shared strings can be migrated to different representations in parallel,
+    // so use unchecked_cast. Users must handle such representation changes by
+    // restarting the operation.
+#define DEFINE_SHARED_METHOD(Type)                                        \
+  static inline TResult HandleShared##Type(String str, TArgs&&... args) { \
+    return TDispatcher::HandleShared##Type(Type::unchecked_cast(str),     \
+                                           std::forward<TArgs>(args)...); \
+  }
+    DEFINE_SHARED_METHOD(SeqOneByteString)
+    DEFINE_SHARED_METHOD(SeqTwoByteString)
+#undef DEFINE_SHARED_METHOD
     static inline TResult HandleInvalidString(String str, TArgs&&... args) {
       return TDispatcher::HandleInvalidString(str,
                                               std::forward<TArgs>(args)...);
@@ -618,6 +640,7 @@ template <typename Char>
 const Char* String::GetChars(PtrComprCageBase cage_base,
                              const DisallowGarbageCollection& no_gc) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
+  DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel());
   return StringShape(*this, cage_base).IsExternal()
              ? CharTraits<Char>::ExternalString::cast(*this).GetChars(cage_base)
              : CharTraits<Char>::String::cast(*this).GetChars(no_gc);
@@ -627,13 +650,27 @@ template <typename Char>
 const Char* String::GetChars(
     PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
     const SharedStringAccessGuardIfNeeded& access_guard) const {
+  DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel());
   return StringShape(*this, cage_base).IsExternal()
              ? CharTraits<Char>::ExternalString::cast(*this).GetChars(cage_base)
              : CharTraits<Char>::String::cast(*this).GetChars(no_gc,
                                                               access_guard);
 }
 
+template <typename Char>
+const Char* String::GetChars(
+    PtrComprCageBase cage_base, const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const StringMapWitness& witness) const {
+  DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel());
+  return witness.shape().IsExternal()
+             ? CharTraits<Char>::ExternalString::cast(*this).GetChars(cage_base)
+             : CharTraits<Char>::String::cast(*this).GetChars(
+                   no_gc, access_guard, witness);
+}
+
 Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
+                               CopyIfCanMigrateInParallelFlag copy_flag,
                                AllocationType allocation) {
   DisallowGarbageCollection no_gc;  // Unhandlified code.
   PtrComprCageBase cage_base(isolate);
@@ -641,14 +678,28 @@ Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
   StringShape shape(s, cage_base);
 
   // Shortcut already-flat strings.
-  if (V8_LIKELY(shape.IsDirect())) return string;
+  if (V8_LIKELY(shape.IsDirect())) {
+    switch (copy_flag) {
+      case kAssertCannotMigrateInParallel:
+        DCHECK(!shape.CanMigrateInParallel());
+        return string;
+      case kDoNotCopyIfCanMigrateInParallel:
+        return string;
+      case kCopyIfCanMigrateInParallel:
+        if (shape.CanMigrateInParallel()) {
+          const bool kCopyNotShared = false;
+          return SlowCopy<kCopyNotShared>(isolate, string, allocation);
+        }
+        return string;
+    }
+  }
 
   if (shape.IsCons()) {
     DCHECK(!s.InSharedHeap());
     ConsString cons = ConsString::cast(s);
     if (!cons.IsFlat(isolate)) {
       AllowGarbageCollection yes_gc;
-      return SlowFlatten(isolate, handle(cons, isolate), allocation);
+      return SlowFlatten(isolate, handle(cons, isolate), copy_flag, allocation);
     }
     s = cons.first(cage_base);
     shape = StringShape(s, cage_base);
@@ -656,16 +707,33 @@ Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
 
   if (shape.IsThin()) {
     s = ThinString::cast(s).actual(cage_base);
-    DCHECK(!s.IsConsString());
+    shape = StringShape(s, cage_base);
+    DCHECK(!shape.IsCons());
   }
 
+  switch (copy_flag) {
+    case kAssertCannotMigrateInParallel:
+      DCHECK(!shape.CanMigrateInParallel());
+      break;
+    case kDoNotCopyIfCanMigrateInParallel:
+      break;
+    case kCopyIfCanMigrateInParallel:
+      if (shape.CanMigrateInParallel()) {
+        const bool kCopyNotShared = false;
+        return SlowCopy<kCopyNotShared>(isolate, string, allocation);
+      }
+      break;
+  }
   return handle(s, isolate);
 }
 
 Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
+                               CopyIfCanMigrateInParallelFlag copy_flag,
                                AllocationType allocation) {
   // We should never pass non-flat strings to String::Flatten when off-thread.
   DCHECK(string->IsFlat());
+  // TODO(v8:12007): Off-thread copying not yet supported.
+  DCHECK(!StringShape(*string, isolate).CanMigrateInParallel());
   return string;
 }
 
@@ -770,26 +838,56 @@ uint16_t String::GetImpl(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   DCHECK(index >= 0 && index < length());
 
+  struct Result {
+    static Result Character(uint16_t c) { return Result{c, false}; }
+    static Result Restart() { return Result{0, true}; }
+    uint16_t character;
+    bool restart;
+  };
+
   class StringGetDispatcher : public AllStatic {
    public:
-#define DEFINE_METHOD(Type)                                  \
-  static inline uint16_t Handle##Type(                       \
-      Type str, int index, PtrComprCageBase cage_base,       \
-      const SharedStringAccessGuardIfNeeded& access_guard) { \
-    return str.Get(index, cage_base, access_guard);          \
+#define DEFINE_METHOD(Type)                                            \
+  static inline Result Handle##Type(                                   \
+      Type str, int index, PtrComprCageBase cage_base,                 \
+      const SharedStringAccessGuardIfNeeded& access_guard,             \
+      StringMapWitness&) {                                             \
+    return Result::Character(str.Get(index, cage_base, access_guard)); \
   }
     STRING_CLASS_TYPES(DEFINE_METHOD)
 #undef DEFINE_METHOD
-    static inline uint16_t HandleInvalidString(
+#define DEFINE_SHARED_METHOD(Type)                                      \
+  static inline Result HandleShared##Type(                              \
+      Type str, int index, PtrComprCageBase cage_base,                  \
+      const SharedStringAccessGuardIfNeeded& access_guard,              \
+      StringMapWitness& witness) {                                      \
+    uint16_t c =                                                        \
+        str.Get(index, kRelaxedLoad, cage_base, access_guard, witness); \
+    if (!witness.ShouldRestartStringAccess(str, kAcquireLoad)) {        \
+      return Result::Character(c);                                      \
+    }                                                                   \
+    return Result::Restart();                                           \
+  }
+    DEFINE_SHARED_METHOD(SeqOneByteString)
+    DEFINE_SHARED_METHOD(SeqTwoByteString)
+#undef DEFINE_SHARED_METHOD
+    static inline Result HandleInvalidString(
         String str, int index, PtrComprCageBase cage_base,
-        const SharedStringAccessGuardIfNeeded& access_guard) {
+        const SharedStringAccessGuardIfNeeded& access_guard,
+        StringMapWitness& witness) {
       UNREACHABLE();
     }
   };
 
-  return StringShape(*this)
-      .DispatchToSpecificType<StringGetDispatcher, uint16_t>(
-          *this, index, cage_base, access_guard);
+  DisallowGarbageCollection no_gc;
+  Result result;
+  do {
+    StringMapWitness witness(*this, cage_base, no_gc);
+    result =
+        witness.shape().DispatchToSpecificType<StringGetDispatcher, Result>(
+            *this, index, cage_base, access_guard, witness);
+  } while (result.restart);
+  return result.character;
 }
 
 void String::Set(int index, uint16_t value) {
@@ -830,6 +928,16 @@ String String::GetUnderlying() const {
 }
 
 template <class Visitor>
+ConsString String::VisitFlatRevisitInfo::Revisit(
+    Visitor* visitor, const SharedStringAccessGuardIfNeeded& access_guard) {
+  return String::VisitFlat(visitor, string_, offset_, length_, access_guard);
+}
+
+bool String::VisitFlatRevisitInfo::ShouldRevisit(AcquireLoadTag tag) {
+  return witness_.ShouldRestartStringAccess(string_, tag);
+}
+
+template <class Visitor>
 ConsString String::VisitFlat(Visitor* visitor, String string,
                              const int offset) {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(string));
@@ -841,14 +949,21 @@ template <class Visitor>
 ConsString String::VisitFlat(
     Visitor* visitor, String string, const int offset,
     const SharedStringAccessGuardIfNeeded& access_guard) {
+  return VisitFlat(visitor, string, offset, string.length(), access_guard);
+}
+
+template <class Visitor>
+ConsString String::VisitFlat(
+    Visitor* visitor, String string, const int offset, const int length,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
-  int slice_offset = offset;
-  const int length = string.length();
+  DCHECK_LE(length, string.length());
   DCHECK(offset <= length);
+  int slice_offset = offset;
   PtrComprCageBase cage_base = GetPtrComprCageBase(string);
   while (true) {
-    int32_t tag =
-        StringShape(string, cage_base).representation_and_encoding_tag();
+    StringMapWitness witness(string, cage_base, no_gc);
+    int32_t tag = witness.shape().representation_encoding_and_shared_tag();
     switch (tag) {
       case kSeqOneByteStringTag:
         visitor->VisitOneByteString(
@@ -863,6 +978,35 @@ ConsString String::VisitFlat(
                 slice_offset,
             length - offset);
         return ConsString();
+
+      case kSeqOneByteStringTag | kSharedStringTag:
+      case kSeqTwoByteStringTag | kSharedStringTag: {
+        const int string_length = length - offset;
+        if (tag == (kSeqOneByteStringTag | kSharedStringTag)) {
+          visitor->VisitSharedOneByteString(
+              SeqOneByteString::unchecked_cast(string).GetChars(
+                  no_gc, access_guard, witness) +
+                  slice_offset,
+              string_length);
+        } else {
+          visitor->VisitSharedTwoByteString(
+              SeqTwoByteString::unchecked_cast(string).GetChars(
+                  no_gc, access_guard, witness) +
+                  slice_offset,
+              string_length);
+        }
+        switch (Visitor::kRestartPolicy) {
+          case StringAccessRestartPolicy::kAuto:
+            if (witness.ShouldRestartStringAccess(string, kAcquireLoad)) {
+              continue;
+            }
+            return ConsString();
+          case StringAccessRestartPolicy::kManual:
+            visitor->EmplaceRevisitInfo(std::move(VisitFlatRevisitInfo(
+                string, std::move(witness), slice_offset, string_length)));
+            return ConsString();
+        }
+      }
 
       case kExternalOneByteStringTag:
         visitor->VisitOneByteString(
@@ -892,6 +1036,8 @@ ConsString String::VisitFlat(
 
       case kThinStringTag | kOneByteStringTag:
       case kThinStringTag | kTwoByteStringTag:
+      case kThinStringTag | kOneByteStringTag | kSharedStringTag:
+      case kThinStringTag | kTwoByteStringTag | kSharedStringTag:
         string = ThinString::cast(string).actual(cage_base);
         continue;
 
@@ -928,13 +1074,26 @@ uint8_t SeqOneByteString::Get(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
   DCHECK(index >= 0 && index < length());
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   return ReadField<byte>(kHeaderSize + index * kCharSize);
+}
+
+uint8_t SeqOneByteString::Get(
+    int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const StringMapWitness& witness) const {
+  USE(access_guard);
+  USE(witness);
+  DCHECK(index >= 0 && index < length());
+  DCHECK(witness.shape().IsSequentialOneByte());
+  return Relaxed_ReadField<byte>(kHeaderSize + index * kCharSize);
 }
 
 void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
   DCHECK_GE(index, 0);
   DCHECK_LT(index, length());
   DCHECK_LE(value, kMaxOneByteCharCode);
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   WriteField<byte>(kHeaderSize + index * kCharSize, static_cast<byte>(value));
 }
 
@@ -943,6 +1102,7 @@ void SeqOneByteString::SeqOneByteStringSetChars(int index,
                                                 int string_length) {
   DCHECK_LE(0, index);
   DCHECK_LT(index + string_length, length());
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   void* address =
       reinterpret_cast<void*>(field_address(kHeaderSize + index * kCharSize));
   memcpy(address, string, string_length);
@@ -956,6 +1116,7 @@ uint8_t* SeqOneByteString::GetChars(
     const DisallowGarbageCollection& no_gc) const {
   USE(no_gc);
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   return reinterpret_cast<uint8_t*>(GetCharsAddress());
 }
 
@@ -964,6 +1125,18 @@ uint8_t* SeqOneByteString::GetChars(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(no_gc);
   USE(access_guard);
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
+  return reinterpret_cast<uint8_t*>(GetCharsAddress());
+}
+
+uint8_t* SeqOneByteString::GetChars(
+    const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const StringMapWitness& witness) const {
+  USE(no_gc);
+  USE(access_guard);
+  USE(witness);
+  DCHECK(witness.shape().IsSequentialOneByte());
   return reinterpret_cast<uint8_t*>(GetCharsAddress());
 }
 
@@ -975,6 +1148,7 @@ base::uc16* SeqTwoByteString::GetChars(
     const DisallowGarbageCollection& no_gc) const {
   USE(no_gc);
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   return reinterpret_cast<base::uc16*>(GetCharsAddress());
 }
 
@@ -983,6 +1157,18 @@ base::uc16* SeqTwoByteString::GetChars(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(no_gc);
   USE(access_guard);
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
+  return reinterpret_cast<base::uc16*>(GetCharsAddress());
+}
+
+base::uc16* SeqTwoByteString::GetChars(
+    const DisallowGarbageCollection& no_gc,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const StringMapWitness& witness) const {
+  USE(no_gc);
+  USE(access_guard);
+  USE(witness);
+  DCHECK(witness.shape().IsSequentialTwoByte());
   return reinterpret_cast<base::uc16*>(GetCharsAddress());
 }
 
@@ -991,11 +1177,24 @@ uint16_t SeqTwoByteString::Get(
     const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
   DCHECK(index >= 0 && index < length());
+  DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel());
   return ReadField<uint16_t>(kHeaderSize + index * kShortSize);
+}
+
+uint16_t SeqTwoByteString::Get(
+    int index, RelaxedLoadTag, PtrComprCageBase cage_base,
+    const SharedStringAccessGuardIfNeeded& access_guard,
+    const StringMapWitness& witness) const {
+  USE(access_guard);
+  USE(witness);
+  DCHECK(index >= 0 && index < length());
+  DCHECK(witness.shape().IsSequentialTwoByte());
+  return Relaxed_ReadField<uint16_t>(kHeaderSize + index * kShortSize);
 }
 
 void SeqTwoByteString::SeqTwoByteStringSet(int index, uint16_t value) {
   DCHECK(index >= 0 && index < length());
+  DCHECK(!StringShape(*this).CanMigrateInParallel());
   WriteField<uint16_t>(kHeaderSize + index * kShortSize, value);
 }
 
@@ -1136,6 +1335,7 @@ void ExternalOneByteString::set_resource(
 
 const uint8_t* ExternalOneByteString::GetChars(
     PtrComprCageBase cage_base) const {
+  DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel());
   DisallowGarbageCollection no_gc;
   auto res = resource(cage_base);
   if (is_uncached()) {
@@ -1208,6 +1408,7 @@ void ExternalTwoByteString::set_resource(
 
 const uint16_t* ExternalTwoByteString::GetChars(
     PtrComprCageBase cage_base) const {
+  DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel());
   DisallowGarbageCollection no_gc;
   auto res = resource(cage_base);
   if (is_uncached()) {
@@ -1274,10 +1475,21 @@ class StringCharacterStream {
   inline void Reset(String string, int offset = 0);
   inline void VisitOneByteString(const uint8_t* chars, int length);
   inline void VisitTwoByteString(const uint16_t* chars, int length);
+  inline void VisitSharedOneByteString(const uint8_t* chars, int length);
+  inline void VisitSharedTwoByteString(const uint16_t* chars, int length);
+
+  static const StringAccessRestartPolicy kRestartPolicy =
+      StringAccessRestartPolicy::kAuto;
+  inline void EmplaceRevisitInfo(String::VisitFlatRevisitInfo&& revisit_info) {
+    UNREACHABLE();
+  }
 
  private:
+  inline void FreeBufferIfCopied();
+
   ConsStringIterator iter_;
   bool is_one_byte_;
+  bool is_copied_;
   union {
     const uint8_t* buffer8_;
     const uint16_t* buffer16_;
@@ -1298,11 +1510,13 @@ uint16_t StringCharacterStream::GetNext() {
 // Isolate/LocalIsolate and pipe them through, instead of using the slow
 // version of the SharedStringAccessGuardIfNeeded.
 StringCharacterStream::StringCharacterStream(String string, int offset)
-    : is_one_byte_(false), access_guard_(string) {
+    : is_one_byte_(false), is_copied_(false), access_guard_(string) {
   Reset(string, offset);
 }
 
 void StringCharacterStream::Reset(String string, int offset) {
+  FreeBufferIfCopied();
+  is_copied_ = false;
   buffer8_ = nullptr;
   end_ = nullptr;
 
@@ -1329,16 +1543,55 @@ bool StringCharacterStream::HasMore() {
 
 void StringCharacterStream::VisitOneByteString(const uint8_t* chars,
                                                int length) {
+  FreeBufferIfCopied();
   is_one_byte_ = true;
+  is_copied_ = false;
   buffer8_ = chars;
   end_ = chars + length;
 }
 
 void StringCharacterStream::VisitTwoByteString(const uint16_t* chars,
                                                int length) {
+  FreeBufferIfCopied();
   is_one_byte_ = false;
+  is_copied_ = false;
   buffer16_ = chars;
   end_ = reinterpret_cast<const uint8_t*>(chars + length);
+}
+
+void StringCharacterStream::VisitSharedOneByteString(const uint8_t* chars,
+                                                     int length) {
+  // To avoid checking for restart on every call to GetNext(), copy the buffer
+  // locally.
+  STATIC_ASSERT(sizeof(uint8_t) == sizeof(base::Atomic8));
+  FreeBufferIfCopied();
+  base::Atomic8* copy = new base::Atomic8[length];
+  base::Relaxed_Memcpy(copy, reinterpret_cast<const base::Atomic8*>(chars),
+                       length);
+  is_one_byte_ = true;
+  is_copied_ = true;
+  buffer8_ = reinterpret_cast<const uint8_t*>(copy);
+  end_ = buffer8_ + length;
+}
+
+void StringCharacterStream::VisitSharedTwoByteString(const uint16_t* chars,
+                                                     int length) {
+  // To avoid checking for restart on every call to GetNext(), copy the buffer
+  // locally.
+  STATIC_ASSERT(sizeof(uint16_t) == sizeof(base::Atomic8) * 2);
+  FreeBufferIfCopied();
+  int length2 = length * 2;
+  base::Atomic8* copy = new base::Atomic8[length2];
+  base::Relaxed_Memcpy(copy, reinterpret_cast<const base::Atomic8*>(chars),
+                       length2);
+  is_one_byte_ = false;
+  is_copied_ = true;
+  buffer16_ = reinterpret_cast<const uint16_t*>(copy);
+  end_ = reinterpret_cast<const uint8_t*>(buffer16_ + length);
+}
+
+void StringCharacterStream::FreeBufferIfCopied() {
+  if (is_copied_) delete[] buffer8_;
 }
 
 bool String::AsArrayIndex(uint32_t* index) {
@@ -1432,6 +1685,62 @@ bool String::IsInPlaceInternalizable(InstanceType instance_type) {
     default:
       return false;
   }
+}
+
+StringMapWitness::StringMapWitness(String string,
+                                   const DisallowGarbageCollection& no_gc) {
+  Disarm();
+  Reset(string, no_gc);
+}
+
+StringMapWitness::StringMapWitness(String string, PtrComprCageBase cage_base,
+                                   const DisallowGarbageCollection& no_gc) {
+  Disarm();
+  Reset(string, cage_base, no_gc);
+}
+
+void StringMapWitness::Reset(String string,
+                             const DisallowGarbageCollection& no_gc) {
+  USE(no_gc);
+  DCHECK_IMPLIES(!disarmed_, !ShouldRestartStringAccess(string_, kAcquireLoad));
+  map_ = string.map(kAcquireLoad);
+  shape_ = StringShape(map_);
+  SetSentinelIfNeeded(string);
+#ifdef DEBUG
+  disarmed_ = false;
+  string_ = string;
+#endif
+}
+
+void StringMapWitness::Reset(String string, PtrComprCageBase cage_base,
+                             const DisallowGarbageCollection& no_gc) {
+  USE(no_gc);
+  DCHECK_IMPLIES(!disarmed_, !ShouldRestartStringAccess(string_, kAcquireLoad));
+  map_ = string.map(cage_base, kAcquireLoad);
+  shape_ = StringShape(map_);
+  SetSentinelIfNeeded(string);
+#ifdef DEBUG
+  disarmed_ = false;
+  string_ = string;
+#endif
+}
+
+void StringMapWitness::SetSentinelIfNeeded(String string) {
+  if (shape().CanMigrateInParallel()) {
+    // TODO(v8:12007): Plumb isolate through instead of computing it.
+    Isolate* isolate = GetIsolateFromWritableObject(string);
+    sentinel_map_ =
+        isolate->factory()->GetStringMigrationSentinelMap(shape().type());
+  }
+}
+
+bool StringMapWitness::ShouldRestartStringAccess(String string,
+                                                 AcquireLoadTag tag) {
+  DCHECK_EQ(string, string_);
+  if (!shape().CanMigrateInParallel()) return false;
+  Disarm();
+  Map reloaded_map = string.map(kAcquireLoad);
+  return reloaded_map != map_ || reloaded_map == sentinel_map_;
 }
 
 }  // namespace internal

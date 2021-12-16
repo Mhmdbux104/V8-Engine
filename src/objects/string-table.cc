@@ -443,7 +443,10 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
   // For lookup hits, String::MakeThin is threadsafe and spinlocks on
   // migrating into a ThinString.
 
-  string = String::Flatten(isolate, string);
+  // Do not copy strings that can migrate in parallel, since in-place
+  // internalization is an important optimization for the shared string table.
+  string = String::Flatten(isolate, string,
+                           String::kDoNotCopyIfCanMigrateInParallel);
   if (string->IsInternalizedString()) return string;
 
   InternalizedStringKey key(string);

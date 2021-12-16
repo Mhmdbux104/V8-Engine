@@ -5488,12 +5488,39 @@ class ContainsOnlyOneByteHelper {
     // Nothing to do.
   }
   void VisitTwoByteString(const uint16_t* chars, int length) {
+    constexpr bool kDoNotUseRelaxed = false;
+    VisitTwoByteStringImpl<kDoNotUseRelaxed>(chars, length);
+  }
+  void VisitSharedOneByteString(const uint8_t* chars, int length) {
+    // Nothing to do.
+  }
+  void VisitSharedTwoByteString(const uint16_t* chars, int length) {
+    // This may have been restarted by VisitFlat, so reset is_one_byte_ to
+    // true. If is_one_byte_ is ever set to false, the loop in CheckCons
+    // returns.
+    is_one_byte_ = true;
+    constexpr bool kUseRelaxed = true;
+    VisitTwoByteStringImpl<kUseRelaxed>(chars, length);
+  }
+
+  static const i::StringAccessRestartPolicy kRestartPolicy =
+      i::StringAccessRestartPolicy::kAuto;
+  void EmplaceRevisitInfo(i::String::VisitFlatRevisitInfo&& revisit_info) {
+    UNREACHABLE();
+  }
+
+ private:
+  template <bool use_relaxed_load>
+  void VisitTwoByteStringImpl(const uint16_t* chars, int length) {
+#define LOAD_UINT16_MAYBE_RELAXED(x) \
+  use_relaxed_load ? i::CharTraits<uint16_t>::Load(x, kRelaxedLoad) : *(x)
+
     // Accumulated bits.
     uintptr_t acc = 0;
     // Align to uintptr_t.
     const uint16_t* end = chars + length;
     while (Unaligned(chars) && chars != end) {
-      acc |= *chars++;
+      acc |= LOAD_UINT16_MAYBE_RELAXED(chars++);
     }
     // Read word aligned in blocks,
     // checking the return value at the end of each block.
@@ -5502,7 +5529,14 @@ class ContainsOnlyOneByteHelper {
     const int inner_loops = 16;
     while (chars + inner_loops * increment < aligned_end) {
       for (int i = 0; i < inner_loops; i++) {
-        acc |= *reinterpret_cast<const uintptr_t*>(chars);
+        uintptr_t c;
+        if (use_relaxed_load) {
+          c = static_cast<uintptr_t>(base::Relaxed_Load(
+              reinterpret_cast<volatile const base::AtomicWord*>(chars)));
+        } else {
+          c = *reinterpret_cast<const uintptr_t*>(chars);
+        }
+        acc |= c;
         chars += increment;
       }
       // Check for early return.
@@ -5513,13 +5547,13 @@ class ContainsOnlyOneByteHelper {
     }
     // Read the rest.
     while (chars != end) {
-      acc |= *chars++;
+      acc |= LOAD_UINT16_MAYBE_RELAXED(chars++);
     }
     // Check result.
     if ((acc & kOneByteMask) != 0) is_one_byte_ = false;
-  }
 
- private:
+#undef LOAD_UINT16_MAYBE_RELAXED
+  }
   bool CheckCons(i::ConsString cons_string) {
     while (true) {
       // Check left side if flat.
