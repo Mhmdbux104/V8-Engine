@@ -413,3 +413,35 @@ function takeAndUseWebSnapshot(createObjects, exports) {
   assertEquals(3, o.x);
   assertEquals(10, o.m(3, 4));
 })();
+
+(function TestFunctionPrototypeBecomesProto() {
+  function createObjects() {
+    globalThis.F = function() {}
+    globalThis.F.prototype.x = 100;
+  }
+  const { F } = takeAndUseWebSnapshot(createObjects, ['F']);
+  const o = new F();
+  assertEquals(100, Object.getPrototypeOf(o).x);
+})();
+
+(function TestFunctionCtorCallsFunctionInPrototype() {
+  function createObjects() {
+    globalThis.F = function() {
+      this.fooCalled = false;
+      this.foo();
+    }
+    globalThis.F.prototype.foo = function() { this.fooCalled = true; };
+  }
+  const { F } = takeAndUseWebSnapshot(createObjects, ['F']);
+  const o = new F();
+  assertTrue(o.fooCalled);
+})();
+
+(function TestFunctionPrototypeConnectedToObjectPrototype() {
+  function createObjects() {
+    globalThis.F = function() {}
+  }
+  const { F } = takeAndUseWebSnapshot(createObjects, ['F']);
+  const o = new F();
+  assertEquals(Object.prototype, o.__proto__.__proto__);
+})();

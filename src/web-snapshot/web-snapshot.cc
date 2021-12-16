@@ -1573,6 +1573,11 @@ void WebSnapshotDeserializer::DeserializeObjects() {
       return;
     }
     Handle<Map> map = handle(Map::cast(maps_->get(map_id)), isolate_);
+    // TODO(v8:11525): Serialize / deserialize __proto__. Here we set it to
+    // Object.prototype for all objects.
+    Handle<JSObject> object_prototype(
+        isolate_->context().initial_object_prototype(), isolate_);
+    Map::SetPrototype(isolate_, map, object_prototype);
     Handle<DescriptorArray> descriptors =
         handle(map->instance_descriptors(kRelaxedLoad), isolate_);
     int no_properties = map->NumberOfOwnDescriptors();
