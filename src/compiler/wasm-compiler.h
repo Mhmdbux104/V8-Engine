@@ -61,8 +61,8 @@ namespace compiler {
 
 wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
     wasm::CompilationEnv*, const wasm::WireBytesStorage* wire_bytes_storage,
-    const wasm::FunctionBody&, int func_index, Counters*,
-    wasm::WasmFeatures* detected);
+    const wasm::ModuleWireBytes* module_wire_bytes, const wasm::FunctionBody&,
+    int func_index, Counters*, wasm::WasmFeatures* detected);
 
 // Calls to Wasm imports are handled in several different ways, depending on the
 // type of the target function/callable and whether the signature matches the
