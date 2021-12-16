@@ -1174,9 +1174,10 @@ bool CompileLazy(Isolate* isolate, Handle<WasmInstanceObject> instance,
   CompilationEnv env = native_module->CreateCompilationEnv();
   WasmEngine* engine = GetWasmEngine();
   WasmFeatures detected_features;
+  ModuleWireBytes module_wire_bytes(native_module->wire_bytes());
   WasmCompilationResult result = baseline_unit.ExecuteCompilation(
-      &env, compilation_state->GetWireBytesStorage().get(), counters,
-      &detected_features);
+      &env, compilation_state->GetWireBytesStorage().get(), &module_wire_bytes,
+      counters, &detected_features);
   compilation_state->OnCompilationStopped(detected_features);
   if (!thread_ticks.IsNull()) {
     native_module->UpdateCPUDuration(
@@ -1472,6 +1473,7 @@ CompilationExecutionResult ExecuteCompilationUnits(
   base::ThreadTicks thread_ticks = base::ThreadTicks::IsSupported()
                                        ? base::ThreadTicks::Now()
                                        : base::ThreadTicks();
+  ModuleWireBytes module_wire_bytes(nullptr, nullptr);
 
   // Preparation (synchronized): Initialize the fields above and get the first
   // compilation unit.
@@ -1480,6 +1482,8 @@ CompilationExecutionResult ExecuteCompilationUnits(
     if (compile_scope.cancelled()) return kYield;
     env.emplace(compile_scope.native_module()->CreateCompilationEnv());
     wire_bytes = compile_scope.compilation_state()->GetWireBytesStorage();
+    module_wire_bytes =
+        ModuleWireBytes(compile_scope.native_module()->wire_bytes());
     module = compile_scope.native_module()->shared_module();
     queue = compile_scope.compilation_state()->GetQueueForCompileTask(task_id);
     unit = compile_scope.compilation_state()->GetNextCompilationUnit(
@@ -1496,7 +1500,8 @@ CompilationExecutionResult ExecuteCompilationUnits(
     while (unit->tier() == current_tier) {
       // (asynchronous): Execute the compilation.
       WasmCompilationResult result = unit->ExecuteCompilation(
-          &env.value(), wire_bytes.get(), counters, &detected_features);
+          &env.value(), wire_bytes.get(), &module_wire_bytes, counters,
+          &detected_features);
       results_to_publish.emplace_back(std::move(result));
 
       bool yield = delegate && delegate->ShouldYield();
