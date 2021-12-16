@@ -413,3 +413,13 @@ function takeAndUseWebSnapshot(createObjects, exports) {
   assertEquals(3, o.x);
   assertEquals(10, o.m(3, 4));
 })();
+
+(function TestFunctionPrototypeBecomesProto() {
+  function createObjects() {
+    globalThis.F = function() {}
+    globalThis.F.prototype.x = 100;
+  }
+  const { F } = takeAndUseWebSnapshot(createObjects, ['F']);
+  const o = new F();
+  assertEquals(100, Object.getPrototypeOf(o).x);
+})();
