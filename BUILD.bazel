@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 
 load("@bazel_skylib//lib:selects.bzl", "selects")
+load("@rules_python//python:defs.bzl", "py_binary")
+load("@v8_python_deps//:requirements.bzl", "requirement")
 load(
     "@v8//:bazel/defs.bzl",
     "v8_binary",
@@ -3076,9 +3078,20 @@ v8_torque(
     noicu_srcs = [":noicu/torque_files"],
 )
 
+py_binary(
+    name = "code_generator",
+    srcs = ["third_party/inspector_protocol/code_generator.py"],
+    deps = [
+        requirement("jinja2"),
+    ],
+)
+
 genrule(
     name = "generated_inspector_files",
-    srcs = ["include/js_protocol.pdl"],
+    srcs = [
+        "include/js_protocol.pdl",
+        "src/inspector/inspector_protocol_config.json",
+    ],
     outs = [
         "include/inspector/Debugger.h",
         "include/inspector/Runtime.h",
@@ -3099,10 +3112,25 @@ genrule(
         "src/inspector/protocol/Schema.cpp",
         "src/inspector/protocol/Schema.h",
     ],
-    cmd = "bazel/generate-inspector-files.sh $(@D)",
-    cmd_bat = "bazel\\generate-inspector-files.cmd $(@D)",
-    local = 1,
+    cmd = """
+        sed -e 's/"path": "..\\/..\\//"path": "/g' \
+            -e 's/"output": "..\\/..\\//"output": "/g' \
+            -e 's/"output": "protocol"/"output": "src\\/inspector\\/protocol"/g' \
+            $(location src/inspector/inspector_protocol_config.json) \
+            > modified_config.json \
+        && \
+        $(location :code_generator) \
+            --jinja_dir . \
+            --inspector_protocol_dir third_party/inspector_protocol \
+            --config modified_config.json \
+            --output_base $(@D) \
+        && \
+        rm modified_config.json
+        """,
     message = "Generating inspector files",
+    tools = [
+        ":code_generator",
+    ],
 )
 
 filegroup(
