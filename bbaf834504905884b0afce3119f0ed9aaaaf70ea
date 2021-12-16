@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15d801c6_e0dbb990",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5501,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Sounds like a good idea, didn\u0027t get a chance to play with refactoring this yet.",
+      "parentUuid": "72614277_0db812fc",
+      "range": {
+        "startLine": 5498,
+        "startChar": 0,
+        "endLine": 5501,
+        "endChar": 24
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5df2a203_f75a70f3",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 4
@@ -37,6 +61,24 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "Can we add a DCHECK(!StringShape(*this, cage_base).CanMigrateInParallel()) to all the GetChar/GetChars methods?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69dc85ca_284cff6f",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done for GetChars. Do you mean Get instead of GetChar? That\u0027s been made thread-safe.",
+      "parentUuid": "5df2a203_f75a70f3",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79bb8850_1a1847ba",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d9824d_a0f09652",
+      "range": {
+        "startLine": 1177,
+        "startChar": 27,
+        "endLine": 1177,
+        "endChar": 28
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761a1dee_309cbfeb",
@@ -117,6 +183,24 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "is_copied_ \u003d false?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424cbd49_82dd1375",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1516,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "761a1dee_309cbfeb",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +224,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a1426f1a_aba2b74a",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Maybe? I\u0027m not sure how to make a decision, actually. What are the chances that even if it is a sentinel at construction time, that the parallel operation finishes and un-sets the sentinel map by destruction time?",
+      "parentUuid": "8a9ff4f3_7ad885e8",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30eb95f5_f69478ed",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 4
@@ -151,6 +253,30 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "I assume the string is passed as parameter so we don\u0027t need to store the string in release builds?\nMaybe we could add a DCHECK_EQ(string, string_)",
+      "range": {
+        "startLine": 1731,
+        "startChar": 49,
+        "endLine": 1731,
+        "endChar": 63
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95fc98cf_88e21de6",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1731,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "That\u0027s right, and good idea.",
+      "parentUuid": "30eb95f5_f69478ed",
       "range": {
         "startLine": 1731,
         "startChar": 49,
@@ -184,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16898bff_5f9313e3",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Oops, good catch.",
+      "parentUuid": "97f15164_b446648f",
+      "range": {
+        "startLine": 97,
+        "startChar": 46,
+        "endLine": 97,
+        "endChar": 52
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de2a7a1_2a72958f",
@@ -197,6 +347,30 @@
       "writtenOn": "2021-12-15T13:01:14Z",
       "side": 1,
       "message": "Should be unchecked_cast?",
+      "range": {
+        "startLine": 913,
+        "startChar": 44,
+        "endLine": 913,
+        "endChar": 48
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1a0524_79810ca3",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de2a7a1_2a72958f",
       "range": {
         "startLine": 913,
         "startChar": 44,
@@ -230,6 +404,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "110fdac9_99fa8009",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbdaa093_c1bb7dde",
+      "range": {
+        "startLine": 923,
+        "startChar": 44,
+        "endLine": 923,
+        "endChar": 48
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4058c12b_3e7b7898",
@@ -243,6 +441,24 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "nit: Can you add curly braces? Also maybe a newline after the body to make it clear that the following if/else block has nothing to do with this one",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27476f51_aba20e16",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1081,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4058c12b_3e7b7898",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -266,6 +482,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec6b38a8_35a655d5",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Indeed the idea is to pass a string\u0027s witness to all thread-safe methods directly operating on that string.\n\nThe problem with String::Get() here is that String::Get() might dispatch by following through SlicedStrings or ConsStrings, etc. The witness here is for the outermost string, while the witness we need is for the leaf string, and we don\u0027t know `this` or `other` is a leaf string.\n\nMy thinking was that I wasn\u0027t sure what passing in the witness to the dispatched Get accomplishes. We can still pass it in, but having a witness for the outer string doesn\u0027t guarantee we\u0027ve checked it for the leaf string.\n\nNote that for methods where we know for sure we\u0027re accessing a leaf string, like SeqOneByteString::Get or SeqTwoByteString::Get, I did add overloads that require a witness.",
+      "parentUuid": "8e776dab_4516fa08",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49bf1e26_0c71a3ee",
         "filename": "src/objects/string.cc",
         "patchSetId": 4
@@ -277,6 +511,24 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "other_witness might not be disarmed if this_witness signals that a restart is required (the second disjunct might not get evaluated).",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7eb9ec1_918cf11a",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Great catch!",
+      "parentUuid": "49bf1e26_0c71a3ee",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -294,6 +546,24 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "IIUC we can\u0027t migrate from a Seq/Thin string to a cons string and shared strings are always flat, so this could be outside of the loop?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99049581_1135306f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "That is true. The only reason they\u0027re inside is to make constructing the witness object uniform. If these are hoisted outside, we\u0027d need to make a new witness and reload the map in case it\u0027s not a Cons. Is there a way to structure this without having to reload the map?\n\nThat said, outside of this parallel code we reload the map all the time everywhere, so it\u0027s also not a big deal.",
+      "parentUuid": "9a88980b_3d0d036b",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -323,6 +593,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c63519f5_cdfff1d8",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "String::IsFlat() needs more information than the StringShape has, because ConsStrings are considered flat if its second part is 0-lengthed.\n\nIdeally we wouldn\u0027t reload the map here, but it\u0027s just a DCHECK so I don\u0027t think it matters too much.",
+      "parentUuid": "f2da45d2_50dcc6c4",
+      "range": {
+        "startLine": 1655,
+        "startChar": 14,
+        "endLine": 1655,
+        "endChar": 29
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16e9c6a0_4a1fa1a0",
         "filename": "src/objects/string.cc",
         "patchSetId": 4
@@ -334,6 +628,24 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "witness.Reset()?",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29ac269b_a82866e0",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "In this case it\u0027s not needed, because `ThinString`s can\u0027t transition to anything else. If we already saw a `ThinString`, we know it\u0027ll remain a `ThinString`. If this ever changes, it\u0027d be good to have the assert fire.",
+      "parentUuid": "16e9c6a0_4a1fa1a0",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -355,6 +667,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4d94f14_99be17ad",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "This is a great idea. I\u0027ve opted to keep both !shape().CanMigrateInParallel() \u0026\u0026 !ShouldRestartStringAccess(), just in case we also have a bug where we\u0027re migrating strings that aren\u0027t supposed to be able to migrate in parallel, in parallel...",
+      "parentUuid": "4048bbf8_b783a625",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94f5d8df_e32abb02",
@@ -368,6 +698,30 @@
       "writtenOn": "2021-12-15T10:50:49Z",
       "side": 1,
       "message": "nit: StringComparator (typo)",
+      "range": {
+        "startLine": 596,
+        "startChar": 6,
+        "endLine": 596,
+        "endChar": 21
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e12cb684_7802f956",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f5d8df_e32abb02",
       "range": {
         "startLine": 596,
         "startChar": 6,
@@ -397,6 +751,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "477580d9_8326c572",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Do you prefer this instead of, or in addition to, the constructor taking a `const DisallowGarbageCollection\u0026 no_gc`?",
+      "parentUuid": "a7526d58_9ba77ed9",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35ccd92e_15b11993",
         "filename": "src/strings/string-hasher-inl.h",
         "patchSetId": 4
@@ -408,6 +780,30 @@
       "writtenOn": "2021-12-15T11:48:29Z",
       "side": 1,
       "message": "optional: LoadMaybeRelaxed may be unnecessary template complexity, this could equally well be\n\n  use_relaxed_load ? CharTraits\u003cuchar\u003e::Load((x), kRelaxedLoad) : *(x)\n\nand we\u0027ll still guarantee that \"x\" is executed only once",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 67
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a165b80_a3c73233",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "35ccd92e_15b11993",
       "range": {
         "startLine": 68,
         "startChar": 2,
@@ -441,6 +837,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae0486d_e6f6f5ba",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cdb21d_f85a2221",
+      "range": {
+        "startLine": 374,
+        "startChar": 6,
+        "endLine": 374,
+        "endChar": 22
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfec7d09_523e8144",
@@ -454,6 +874,30 @@
       "writtenOn": "2021-12-15T11:48:29Z",
       "side": 1,
       "message": "optional: worth adding an AsAtomic helper to atomicops.h (both for the type and the cast)?",
+      "range": {
+        "startLine": 359,
+        "startChar": 2,
+        "endLine": 361,
+        "endChar": 69
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c53b0a_bdc8b3f6",
+        "filename": "src/utils/utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-16T02:30:36Z",
+      "side": 1,
+      "message": "Actually I added base::AtomicTypeFromByteWidth\u003c\u003e in a previous CL. Forgot to update it here, good catch.",
+      "parentUuid": "dfec7d09_523e8144",
       "range": {
         "startLine": 359,
         "startChar": 2,
