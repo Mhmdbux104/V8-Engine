@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e546b4d6_65318b13",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8115,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-16T15:32:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efda442a_4d8806df",
+      "range": {
+        "startLine": 8115,
+        "startChar": 4,
+        "endLine": 8115,
+        "endChar": 9
+      },
+      "revId": "2cbd3c87fd084059269687c69f08b53458e5d5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c15f43a_e42176cb",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-12-16T14:27:37Z",
       "side": 1,
       "message": "I wonder if we should add a comment which mentions that this function is only needed for debugging V8, and it seems okay not not provide support for streaming.",
+      "revId": "2cbd3c87fd084059269687c69f08b53458e5d5b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d21c1a_69dc1de6",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-16T15:32:18Z",
+      "side": 1,
+      "message": "I wrote a comment at the definition of the method in the parent class.",
+      "parentUuid": "3c15f43a_e42176cb",
       "revId": "2cbd3c87fd084059269687c69f08b53458e5d5b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
