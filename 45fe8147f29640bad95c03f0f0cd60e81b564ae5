@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b9fba0_ebd31326",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-12-16T20:32:30Z",
+      "side": 1,
+      "message": "Yes, VSCode (and similar powerful IDEs) help, but there are enough cases where we can\u0027t rely on them: in codesearch, in GDB, in occasionally used simpler editors, and notably right here in Gerrit!\nThanks a lot for honoring my request :-)",
+      "parentUuid": "c44033cd_7f291b10",
+      "range": {
+        "startLine": 3230,
+        "startChar": 2,
+        "endLine": 3230,
+        "endChar": 6
+      },
+      "revId": "45fe8147f29640bad95c03f0f0cd60e81b564ae5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95646004_02db7e10",
