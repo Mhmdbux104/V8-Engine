@@ -68,7 +68,8 @@ class V8_EXPORT_PRIVATE WasmCompilationUnit final {
       : func_index_(index), tier_(tier), for_debugging_(for_debugging) {}
 
   WasmCompilationResult ExecuteCompilation(CompilationEnv*,
-                                           const WireBytesStorage*, Counters*,
+                                           const WireBytesStorage*,
+                                           const ModuleWireBytes*, Counters*,
                                            WasmFeatures* detected);
 
   ExecutionTier tier() const { return tier_; }
@@ -82,6 +83,7 @@ class V8_EXPORT_PRIVATE WasmCompilationUnit final {
  private:
   WasmCompilationResult ExecuteFunctionCompilation(CompilationEnv*,
                                                    const WireBytesStorage*,
+                                                   const ModuleWireBytes*,
                                                    Counters*,
                                                    WasmFeatures* detected);
 

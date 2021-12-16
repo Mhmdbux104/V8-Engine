@@ -8098,23 +8098,40 @@ bool BuildGraphForWasmFunction(wasm::CompilationEnv* env,
   return true;
 }
 
-base::Vector<const char> GetDebugName(Zone* zone, int index) {
-  // TODO(herhut): Use name from module if available.
-  constexpr int kBufferLength = 24;
+base::Vector<const char> GetDebugName(Zone* zone,
+                                      const wasm::WasmModule* module,
+                                      const wasm::ModuleWireBytes* wire_bytes,
+                                      int index) {
+  wasm::WireBytesRef name;
+  if (wire_bytes->start() != nullptr &&
+      (FLAG_trace_turbo || FLAG_trace_turbo_scheduled ||
+       FLAG_trace_turbo_graph)) {
+    name =
+        module->lazily_generated_names.LookupFunctionName(*wire_bytes, index);
+  }
 
-  base::EmbeddedVector<char, kBufferLength> name_vector;
-  int name_len = SNPrintF(name_vector, "wasm-function#%d", index);
-  DCHECK(name_len > 0 && name_len < name_vector.length());
+  if (name.is_empty()) {
+    constexpr int kBufferLength = 24;
+    base::EmbeddedVector<char, kBufferLength> name_vector;
+    int name_len = SNPrintF(name_vector, "wasm-function#%d", index);
+    DCHECK(name_len > 0 && name_len < name_vector.length());
 
-  char* index_name = zone->NewArray<char>(name_len);
-  memcpy(index_name, name_vector.begin(), name_len);
-  return base::Vector<const char>(index_name, name_len);
+    char* index_name = zone->NewArray<char>(name_len);
+    memcpy(index_name, name_vector.begin(), name_len);
+    return base::Vector<const char>(index_name, name_len);
+  } else {
+    int name_len = name.length();
+    char* index_name = zone->NewArray<char>(name_len);
+    memcpy(index_name, wire_bytes->start() + name.offset(), name.length());
+    return base::Vector<const char>(index_name, name_len);
+  }
 }
 
 }  // namespace
 
 wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
-    wasm::CompilationEnv* env, const wasm::WireBytesStorage* wire_bytes_storage,
+    wasm::CompilationEnv* env, const wasm::WireBytesStorage* wire_byte_storage,
+    const wasm::ModuleWireBytes* module_wire_bytes,
     const wasm::FunctionBody& func_body, int func_index, Counters* counters,
     wasm::WasmFeatures* detected) {
   TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
@@ -8128,8 +8145,9 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
           InstructionSelector::SupportedMachineOperatorFlags(),
           InstructionSelector::AlignmentRequirements()));
 
-  OptimizedCompilationInfo info(GetDebugName(&zone, func_index), &zone,
-                                CodeKind::WASM_FUNCTION);
+  OptimizedCompilationInfo info(
+      GetDebugName(&zone, env->module, module_wire_bytes, func_index), &zone,
+      CodeKind::WASM_FUNCTION);
   if (env->runtime_exception_support) {
     info.set_wasm_runtime_exception_support();
   }
@@ -8171,10 +8189,9 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
     return wasm::WasmCompilationResult{};
   }
 
-  Pipeline::GenerateCodeForWasmFunction(&info, env, wire_bytes_storage, mcgraph,
-                                        call_descriptor, source_positions,
-                                        node_origins, func_body, env->module,
-                                        func_index, &loop_infos);
+  Pipeline::GenerateCodeForWasmFunction(
+      &info, env, wire_byte_storage, mcgraph, call_descriptor, source_positions,
+      node_origins, func_body, env->module, func_index, &loop_infos);
 
   if (counters) {
     int zone_bytes =
