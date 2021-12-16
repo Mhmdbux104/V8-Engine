@@ -100,8 +100,10 @@ def _default_args():
         copts = select({
             "@config//:is_posix": [
                 "-fPIC",
+                "-fno-strict-aliasing",
                 "-Werror",
                 "-Wextra",
+                "-Wno-unknown-warning-option",
                 "-Wno-bitwise-instead-of-logical",
                 "-Wno-builtin-assume-aligned-alignment",
                 "-Wno-unused-parameter",
@@ -110,6 +112,28 @@ def _default_args():
                 "-Wno-non-virtual-dtor",
                 "-std=c++17",
                 "-isystem .",
+            ],
+            "//conditions:default": [],
+        }) + select({
+            "@config//:is_gcc": [
+                "-Wno-extra",
+                "-Wno-comments",
+                "-Wno-deprecated-declarations",
+                "-Wno-implicit-fallthrough",
+                "-Wno-maybe-uninitialized",
+                "-Wno-mismatched-new-delete",
+                "-Wno-redundant-move",
+                "-Wno-return-type",
+                # Use GNU dialect, because GCC doesn't allow using
+                # ##__VA_ARGS__ when in standards-conforming mode.
+                "-std=gnu++17",
+            ],
+            "//conditions:default": [],
+        }) + select({
+            "@config//:is_gcc_fastbuild": [
+                # Non-debug builds without optimizations fail because
+                # of recursive inlining of "always_inline" functions.
+                "-O1",
             ],
             "//conditions:default": [],
         }),
