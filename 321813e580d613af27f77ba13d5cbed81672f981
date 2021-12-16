@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0bfaad_d9093d5f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2099,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "nit: Could you split this into two separate DCHECKs so we don\u0027t need to guess/debug which condition was violated.",
+      "revId": "321813e580d613af27f77ba13d5cbed81672f981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd135c8d_55a816c5",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "Yes sorry I meant Get(). And I was thinking about ConsString::Get(), ThinString::Get() and SlicedString::Get(). Maybe it is overkill as it can never fire right now. I mentioned it for consistency/future proofness. But not adding them also is fine.",
+      "parentUuid": "69dc85ca_284cff6f",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c35c28ce_b84c2efd",
         "filename": "src/objects/string-inl.h",
         "patchSetId": 4
@@ -236,6 +254,24 @@
       "side": 1,
       "message": "Maybe? I\u0027m not sure how to make a decision, actually. What are the chances that even if it is a sentinel at construction time, that the parallel operation finishes and un-sets the sentinel map by destruction time?",
       "parentUuid": "8a9ff4f3_7ad885e8",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4bc440_23d3ed08",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand your comment correctly.\nWhat I was thinking: If the map is the sentinel at construction time, then whatever operation we do, we will need to restart it. e.g. copying a string is just a waste if we know here already, that we will need to re-copy.\nSo I thought we could maybe just spinlock here until the map is not the sentinel anymore.",
+      "parentUuid": "a1426f1a_aba2b74a",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -500,6 +536,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30c9d5ef_baa5b6c9",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "Maybe I was thinking too simplistic here.\nMy idea was: String::GetImpl() currently creates its own witness. Why not pass the witness we created here through Get() and GetImpl()?\nThat way the witness would be disarmed in HandleShared* by checking ShouldRestartStringAccess and we wouldn\u0027t need to manually disarm the witness here.\nI am not a big fan of the manual disarming.\n\nOh btw I didn\u0027t see that initially: We pass a reference to the witness in the dispatcher. I could be wrong but I think we should only used const refs, so we should pass a pointer to the witness instead?",
+      "parentUuid": "ec6b38a8_35a655d5",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49bf1e26_0c71a3ee",
         "filename": "src/objects/string.cc",
         "patchSetId": 4
@@ -568,6 +622,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e42d1fd_090ec679",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "uniform construction sgtm",
+      "parentUuid": "99049581_1135306f",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2da45d2_50dcc6c4",
@@ -615,6 +687,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "928227cc_5dfcf5fa",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1655,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "Ah yeah sorry I was somehow wrongly assuming that this is just a property of the shape.",
+      "parentUuid": "c63519f5_cdfff1d8",
+      "range": {
+        "startLine": 1655,
+        "startChar": 14,
+        "endLine": 1655,
+        "endChar": 29
+      },
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e9c6a0_4a1fa1a0",
@@ -646,6 +742,24 @@
       "side": 1,
       "message": "In this case it\u0027s not needed, because `ThinString`s can\u0027t transition to anything else. If we already saw a `ThinString`, we know it\u0027ll remain a `ThinString`. If this ever changes, it\u0027d be good to have the assert fire.",
       "parentUuid": "16e9c6a0_4a1fa1a0",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b6cd80_68d5eb83",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "Ignore my comment. I was thinking that we need to reset the witness to actual. But we continue right after anyways and create a new witness for actual so resetting here is unnecessary.",
+      "parentUuid": "29ac269b_a82866e0",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -763,6 +877,24 @@
       "side": 1,
       "message": "Do you prefer this instead of, or in addition to, the constructor taking a `const DisallowGarbageCollection\u0026 no_gc`?",
       "parentUuid": "a7526d58_9ba77ed9",
+      "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b81850a_aae1240d",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-16T09:30:02Z",
+      "side": 1,
+      "message": "Both ways seem fine to me. I was only suggesting this because we store a String in debug builds and while it should be safe for the current usage, it should be safer to just add the scope to the object.",
+      "parentUuid": "477580d9_8326c572",
       "revId": "bbaf834504905884b0afce3119f0ed9aaaaf70ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
