@@ -121,6 +121,30 @@
       },
       "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab83e62f_09dd7d73",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-16T03:26:31Z",
+      "side": 1,
+      "message": "Bazel only adds \"-g\" and V8\u0027s integration adds \"-DDEBUG\" and \"-DV8_ENABLE_CHECKS\", but that somehow resolves the issue and results in a successful build without \"-O2\". I didn\u0027t investigate further, but I agree that we should remove optimizations from those debug builds.\n\nGood catch, thanks! PTAL at updated CL.",
+      "parentUuid": "b5967514_721ef6ff",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "897412ed5ed0290ae786377d199ffb951ae6d5d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
