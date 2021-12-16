@@ -46,6 +46,30 @@
       },
       "revId": "89fc84ac29d3ef13a40c5873bae50c8b507d0240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e8cd42_b7cccb5c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8108,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-16T13:57:42Z",
+      "side": 1,
+      "message": "I want to make the names available for Turbofan tracing of any kind, but not have to generate all names lazily if tracing is not required. --print-wasm-code sounds good.",
+      "parentUuid": "9f5761e4_264e7830",
+      "range": {
+        "startLine": 8107,
+        "startChar": 6,
+        "endLine": 8108,
+        "endChar": 31
+      },
+      "revId": "89fc84ac29d3ef13a40c5873bae50c8b507d0240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
