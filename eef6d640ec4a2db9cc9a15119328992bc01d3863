@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6368240e_634279f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-16T13:21:12Z",
+      "side": 1,
+      "message": "PTAL, small cleanup and you\u0027re a src/compiler owner so win-win.",
+      "revId": "eef6d640ec4a2db9cc9a15119328992bc01d3863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
