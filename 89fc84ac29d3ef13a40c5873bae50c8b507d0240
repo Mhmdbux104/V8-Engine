@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c03948aa_2268989c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8108,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-12-16T07:21:00Z",
+      "side": 1,
+      "message": "Do you think this condition should be relaxed?",
+      "range": {
+        "startLine": 8107,
+        "startChar": 6,
+        "endLine": 8108,
+        "endChar": 31
+      },
+      "revId": "89fc84ac29d3ef13a40c5873bae50c8b507d0240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
