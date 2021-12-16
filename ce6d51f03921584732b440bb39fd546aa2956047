@@ -16,6 +16,52 @@
       "message": "Andreas, PTAL.",
       "revId": "ce6d51f03921584732b440bb39fd546aa2956047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9498de_753aa226",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8122,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-16T08:50:16Z",
+      "side": 1,
+      "message": "You could put this else block inside the if (... FLAG_...) block, and then finish that block with an early return. Then {name} would not even have to be declared outside of the if block.",
+      "range": {
+        "startLine": 8122,
+        "startChar": 4,
+        "endLine": 8122,
+        "endChar": 9
+      },
+      "revId": "ce6d51f03921584732b440bb39fd546aa2956047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694c0cfe_29a08c94",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-16T08:50:16Z",
+      "side": 1,
+      "message": "I think you have to be careful here. The wirebytes can change during streaming compilation, because in the beginning the partial wirebytes are available through the streaming decoder, but afterwards, the wirebytes are stored in the native_module. Can you not use the already available WireBytesStorage to access the wirebytes?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 51,
+        "endLine": 1177,
+        "endChar": 61
+      },
+      "revId": "ce6d51f03921584732b440bb39fd546aa2956047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

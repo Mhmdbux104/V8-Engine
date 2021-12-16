@@ -22,6 +22,30 @@
       },
       "revId": "89fc84ac29d3ef13a40c5873bae50c8b507d0240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5761e4_264e7830",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8108,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-12-16T08:50:16Z",
+      "side": 1,
+      "message": "I\u0027m not sure what your goal is here. You want to make the names available for debugging, but not in production code? I think you could add --print-wasm-code. I cannot think of anything else right now.",
+      "parentUuid": "c03948aa_2268989c",
+      "range": {
+        "startLine": 8107,
+        "startChar": 6,
+        "endLine": 8108,
+        "endChar": 31
+      },
+      "revId": "89fc84ac29d3ef13a40c5873bae50c8b507d0240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
