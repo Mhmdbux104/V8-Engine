@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a3c3b9_2d3cde8c",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-12-17T05:58:04Z",
+      "side": 1,
+      "message": "Should this have strip_include_prefix \u003d \"include\"? Do we expect consumers to:\n\n    #include \"include/v8.h\"\n\nor\n\n    #include \u003cv8.h\u003e\n\n?",
+      "revId": "f01fee872cdf01e8026e98d2bacd568f6c7a809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
