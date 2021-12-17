@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0e8418_f3467f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-12-17T20:00:05Z",
+      "side": 1,
+      "message": "leszeks: assembler-x64.cc\nverwaest: rest",
+      "revId": "ac193944007a1b2b45dcc81887325f790e106806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
