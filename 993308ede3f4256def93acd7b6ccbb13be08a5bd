@@ -22,6 +22,30 @@
       },
       "revId": "993308ede3f4256def93acd7b6ccbb13be08a5bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a84828_4bbe7d6c",
+        "filename": "test/cctest/wasm/test-compilation-cache.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-12-20T07:21:18Z",
+      "side": 1,
+      "message": "Ack, fixed.",
+      "parentUuid": "bea4d913_a14009f1",
+      "range": {
+        "startLine": 236,
+        "startChar": 5,
+        "endLine": 236,
+        "endChar": 38
+      },
+      "revId": "993308ede3f4256def93acd7b6ccbb13be08a5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
