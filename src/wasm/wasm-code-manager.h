@@ -1058,9 +1058,15 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   // Can only be called if {HasMemoryProtectionKeySupport()} is {true}.
   bool MemoryProtectionKeyWritable() const;
 
+<<<<<<< HEAD   (4f96c8 Version 9.8.177.3)
   // This allocates a memory protection key (if none was allocated before),
   // independent of the --wasm-memory-protection-keys flag.
   void InitializeMemoryProtectionKeyForTesting();
+=======
+  // Initialize the current thread's permissions for the memory protection key,
+  // if we have support.
+  void InitializeMemoryProtectionKeyPermissionsIfSupported() const;
+>>>>>>> CHANGE (d7aaa6 [wasm] Initialize memory protection key permissions)
 
  private:
   friend class WasmCodeAllocator;
