@@ -16,6 +16,29 @@
       "message": "And another one, PTAL.",
       "revId": "2247bc16dd37f55d9a4beabddfc41d459ec90fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f064c59_f7268d5a",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-12-20T10:02:10Z",
+      "side": 1,
+      "message": "when do we want to use this over SpillRegisterAndPotentialSimdSibling? Could we unconditionally do SpillRegisterAndPotentialSimdSibling in SpillRegister?",
+      "range": {
+        "startLine": 1461,
+        "startChar": 7,
+        "endLine": 1461,
+        "endChar": 20
+      },
+      "revId": "2247bc16dd37f55d9a4beabddfc41d459ec90fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
