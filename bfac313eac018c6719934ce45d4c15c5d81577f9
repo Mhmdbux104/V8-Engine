@@ -16,6 +16,24 @@
       "message": "Maya for compiler review.\n\nJoyee for checking what I said about private methods are correct.",
       "revId": "bfac313eac018c6719934ce45d4c15c5d81577f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07c9759_caa4e32c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-12-21T08:30:31Z",
+      "side": 1,
+      "message": "The reasoning looks correct to me. Thanks for fixing it!",
+      "parentUuid": "d84be85d_3d417521",
+      "revId": "bfac313eac018c6719934ce45d4c15c5d81577f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
