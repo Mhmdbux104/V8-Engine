@@ -39,6 +39,30 @@
       },
       "revId": "09a2bde2aa06dfb8a975a1324c0d0d5468425906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6855428_17a49f00",
+        "filename": "src/objects/turbofan-types.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-12-21T11:16:36Z",
+      "side": 1,
+      "message": "Good point!\nWe can check the flags on the SFI.",
+      "parentUuid": "49e44f48_8c712009",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 5
+      },
+      "revId": "09a2bde2aa06dfb8a975a1324c0d0d5468425906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
