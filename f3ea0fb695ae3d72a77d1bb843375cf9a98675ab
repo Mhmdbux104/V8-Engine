@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51078029_68734c41",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-21T13:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f0c115c_ae32893b",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6dd61c4_85b1202c",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac70f61d_da315f9f",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-21T13:48:39Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaking PPC(AIX) and S390 are the only active BE platform on V8 at the moment, both use gcc which supports the above builtins.",
+      "parentUuid": "c6dd61c4_85b1202c",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f878adb_b98f6b6f",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 6
@@ -82,6 +118,24 @@
       "writtenOn": "2021-12-21T00:02:12Z",
       "side": 1,
       "message": "Same style nit for this switch.",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90459d18_80049e6c",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-21T13:48:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f878adb_b98f6b6f",
       "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
