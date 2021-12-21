@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6807bc_17af92f5",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 3
+      },
+      "lineNbr": 1574,
+      "author": {
+        "id": 1368735
+      },
+      "writtenOn": "2021-12-21T10:12:17Z",
+      "side": 1,
+      "message": "I am fine with this for now. Add a TODO to revisit this with Michael.",
+      "range": {
+        "startLine": 1574,
+        "startChar": 7,
+        "endLine": 1574,
+        "endChar": 19
+      },
+      "revId": "3baba4979f10e3b7bc4a89bd8623ca791bd66ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
