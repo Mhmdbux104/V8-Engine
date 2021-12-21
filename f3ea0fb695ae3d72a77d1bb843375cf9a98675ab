@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d813d4d_4beb5d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-21T00:02:12Z",
+      "side": 1,
+      "message": "lgtm % style nits",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0c115c_ae32893b",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-21T00:02:12Z",
+      "side": 1,
+      "message": "Nit: I\u0027d prefer this switch to be\n\n  if (sizeof(T) \u003d\u003d kInt32Size) {\n    ...\n  } else {\n    DCHECK_EQ(sizeof(T), kInt64Size);\n    ...\n  }",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f878adb_b98f6b6f",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-21T00:02:12Z",
+      "side": 1,
+      "message": "Same style nit for this switch.",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
