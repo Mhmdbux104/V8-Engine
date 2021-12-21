@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6dd61c4_85b1202c",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-12-21T00:05:36Z",
+      "side": 1,
+      "message": "Are __builtin_bswap{32,64} available on all BE platforms that V8 supports? Maybe MSVC needs something different but we also don\u0027t care have any MSVC BE builds?",
+      "revId": "f3ea0fb695ae3d72a77d1bb843375cf9a98675ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f878adb_b98f6b6f",
         "filename": "src/execution/futex-emulation.cc",
         "patchSetId": 6
