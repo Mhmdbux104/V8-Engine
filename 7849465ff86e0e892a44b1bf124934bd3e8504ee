@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449e8ae4_2c76407e",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-12-21T01:36:41Z",
+      "side": 0,
+      "message": "EnsureFeedbackVector() will call SetInterruptBudget() again which will reset the interrupt budget.",
+      "revId": "7849465ff86e0e892a44b1bf124934bd3e8504ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
