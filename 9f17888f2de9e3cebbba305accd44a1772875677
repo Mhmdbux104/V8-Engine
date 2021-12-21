@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "9f17888f2de9e3cebbba305accd44a1772875677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec63a85_f5acaf46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-21T12:57:56Z",
+      "side": 1,
+      "message": "Left a drive-by suggestion, but the fix for the DCHECK is also fine I think. LGTM from my side, in case you want to land this sooner, thanks!",
+      "revId": "9f17888f2de9e3cebbba305accd44a1772875677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996247b1_fd16c79d",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-21T12:57:56Z",
+      "side": 1,
+      "message": "Drive-by comment: if that\u0027s the case, shouldn\u0027t we set `can_inline_function[i]` to false and continue with the next function?",
+      "range": {
+        "startLine": 204,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 70
+      },
+      "revId": "9f17888f2de9e3cebbba305accd44a1772875677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
