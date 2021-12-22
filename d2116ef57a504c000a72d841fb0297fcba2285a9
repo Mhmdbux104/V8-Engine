@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5c4f25_6460a2d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "lgtm once the comments are addressed",
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d52c324_8dc86259",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "I think it\u0027s safer to use ByteReverse32 from src/utils/utils.h which has a backup implementation in case __builtin_bswap32 is not available.",
+      "range": {
+        "startLine": 407,
+        "startChar": 23,
+        "endLine": 407,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da52b78d_20a6e2c8",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "Same here: ByteReverse64",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9c2311_e866f846",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "Or you could even use a generalized version ByteReverse() and DCHECK(sizeof(T) \u003d\u003d kInt32Size || sizeof(T) \u003d\u003d kInt64Size).",
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f5f893_14aa29d1",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 564,
+        "startChar": 23,
+        "endLine": 564,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd0006c7_16106670",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 567,
+        "startChar": 23,
+        "endLine": 567,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f755f26a_eb98b505",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-22T07:36:35Z",
+      "side": 1,
+      "message": "Please create a tracking bug for this issue and leave a reference here: BUG(v8:xxx).",
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
