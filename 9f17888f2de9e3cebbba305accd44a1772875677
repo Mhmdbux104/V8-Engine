@@ -80,6 +80,30 @@
       },
       "revId": "9f17888f2de9e3cebbba305accd44a1772875677",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ab313a_5746bcd3",
+        "filename": "src/compiler/js-inlining-heuristic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-12-22T10:07:40Z",
+      "side": 1,
+      "message": "Ack, thanks for the info! Maybe then just add that to the comment.",
+      "parentUuid": "9fcf2da1_a0856854",
+      "range": {
+        "startLine": 204,
+        "startChar": 22,
+        "endLine": 205,
+        "endChar": 70
+      },
+      "revId": "9f17888f2de9e3cebbba305accd44a1772875677",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
