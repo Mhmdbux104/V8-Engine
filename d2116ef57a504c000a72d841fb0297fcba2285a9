@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f1e827fb_029fa5b2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf896f79_ca8ae923",
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6a5c4f25_6460a2d4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "524d8ebb_3df35c57",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d52c324_8dc86259",
+      "range": {
+        "startLine": 407,
+        "startChar": 23,
+        "endLine": 407,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da52b78d_20a6e2c8",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-12-22T07:36:35Z",
       "side": 1,
       "message": "Same here: ByteReverse64",
+      "range": {
+        "startLine": 410,
+        "startChar": 23,
+        "endLine": 410,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e157383_d79ee386",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da52b78d_20a6e2c8",
       "range": {
         "startLine": 410,
         "startChar": 23,
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace3f0b5_2c70c0fb",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9c2311_e866f846",
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f5f893_14aa29d1",
@@ -111,6 +195,30 @@
       "writtenOn": "2021-12-22T07:36:35Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 564,
+        "startChar": 23,
+        "endLine": 564,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f4880c_1fd37918",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f5f893_14aa29d1",
       "range": {
         "startLine": 564,
         "startChar": 23,
@@ -144,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b303b8e_62685ea3",
+        "filename": "src/execution/futex-emulation.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd0006c7_16106670",
+      "range": {
+        "startLine": 567,
+        "startChar": 23,
+        "endLine": 567,
+        "endChar": 40
+      },
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f755f26a_eb98b505",
@@ -157,6 +289,24 @@
       "writtenOn": "2021-12-22T07:36:35Z",
       "side": 1,
       "message": "Please create a tracking bug for this issue and leave a reference here: BUG(v8:xxx).",
+      "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ebd5166_b4a3a52a",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-12-22T16:29:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f755f26a_eb98b505",
       "revId": "d2116ef57a504c000a72d841fb0297fcba2285a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
