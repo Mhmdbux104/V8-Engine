@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6a4e6f_58ec9b5c",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2021-12-23T13:12:47Z",
+      "side": 1,
+      "message": "Hi Jianxiao,\n\nThis option seems don\u0027t exist, is it \u0027--trace-gc-heap-layout\u0027?\nBesides, the document needs access permission now, will it be published later?\n\nThanks!",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "257b0a43ac301f6da3a749131dbc8af5b0ec3c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
