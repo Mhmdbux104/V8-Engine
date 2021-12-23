@@ -33,6 +33,23 @@
       "message": "Hi Liviu ~\nDo you have time to review this base_test.py? ",
       "revId": "fc399b71030aede8b75c53d170a864d8a9eaa548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3440a2c5_f2a718c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2021-12-23T09:05:01Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fc399b71030aede8b75c53d170a864d8a9eaa548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
