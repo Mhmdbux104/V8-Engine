@@ -22,6 +22,30 @@
       },
       "revId": "257b0a43ac301f6da3a749131dbc8af5b0ec3c85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63adfd98_32e74aa1",
+        "filename": "tools/heap-layout/index.html",
+        "patchSetId": 13
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2021-12-24T01:47:50Z",
+      "side": 1,
+      "message": "Hi Jiazhong, it is \u0027--trace-gc-heap-layout\u0027, I am sorry for the typo.\n\nI will share the doc to you, I don\u0027t found a entry to set the doc public, I will ask IT for help,  If you have any suggestion for the tool, please let me know. Thank you!",
+      "parentUuid": "1e6a4e6f_58ec9b5c",
+      "range": {
+        "startLine": 66,
+        "startChar": 14,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "257b0a43ac301f6da3a749131dbc8af5b0ec3c85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
