@@ -353,6 +353,32 @@ void MarkerBase::ProcessWeakness() {
   DCHECK(marking_worklists_.marking_worklist()->IsEmpty());
 }
 
+void MarkerBase::VisitStack() {
+  StatsCollector::DisabledScope stack_stats_scope(
+      heap().stats_collector(), StatsCollector::kMarkVisitStack);
+  heap().stack()->IteratePointers(&stack_visitor());
+}
+
+bool MarkerBase::VisitStackForIncrementalMarkingIfNeeded(
+    MarkingConfig::StackState stack_state) {
+  if ((config_.marking_type == MarkingConfig::MarkingType::kAtomic) ||
+      !was_done_in_previous_step_ || stack_scanned_during_incremental_marking_)
+    return false;
+
+  // If the stack is empty we treat it as if the stack was scanned.
+  if (stack_state != MarkingConfig::StackState::kNoHeapPointers) {
+    heap().object_allocator().ResetLinearAllocationBuffers();
+    // During incremental marking in construction objects can still be fully
+    // constructed before marking finalizes. Thus the conservative marker should
+    // push such objects to a worklist instead of conservatively tracing them.
+    ConservativeTracingVisitor::DoNotTraceInConstructionScope scope(
+        conservative_visitor());
+    VisitStack();
+  }
+  stack_scanned_during_incremental_marking_ = true;
+  return true;
+}
+
 void MarkerBase::VisitRoots(MarkingConfig::StackState stack_state) {
   StatsCollector::EnabledScope stats_scope(heap().stats_collector(),
                                            StatsCollector::kMarkVisitRoots);
@@ -370,9 +396,7 @@ void MarkerBase::VisitRoots(MarkingConfig::StackState stack_state) {
   }
 
   if (stack_state != MarkingConfig::StackState::kNoHeapPointers) {
-    StatsCollector::DisabledScope stack_stats_scope(
-        heap().stats_collector(), StatsCollector::kMarkVisitStack);
-    heap().stack()->IteratePointers(&stack_visitor());
+    VisitStack();
   }
   if (config_.collection_type == MarkingConfig::CollectionType::kMinor) {
     VisitRememberedSlots(heap(), mutator_marking_state_);
@@ -415,7 +439,7 @@ bool MarkerBase::IncrementalMarkingStep(MarkingConfig::StackState stack_state) {
   }
   config_.stack_state = stack_state;
 
-  return AdvanceMarkingWithLimits();
+  return AdvanceMarkingWithLimits(config_.stack_state);
 }
 
 void MarkerBase::AdvanceMarkingOnAllocation() {
@@ -423,7 +447,8 @@ void MarkerBase::AdvanceMarkingOnAllocation() {
                                            StatsCollector::kIncrementalMark);
   StatsCollector::EnabledScope nested_scope(heap().stats_collector(),
                                             StatsCollector::kMarkOnAllocation);
-  if (AdvanceMarkingWithLimits()) {
+  if (AdvanceMarkingWithLimits(
+          MarkingConfig::StackState::kMayContainHeapPointers)) {
     // Schedule another incremental task for finalizing without a stack.
     ScheduleIncrementalMarkingTask();
   }
@@ -445,7 +470,15 @@ bool MarkerBase::CancelConcurrentMarkingIfNeeded() {
 
 bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
                                           size_t marked_bytes_limit) {
+  return AdvanceMarkingWithLimits(EmbedderStackState::kMayContainHeapPointers,
+                                  max_duration, marked_bytes_limit);
+}
+
+bool MarkerBase::AdvanceMarkingWithLimits(
+    EmbedderStackState incremental_stack_state,
+    v8::base::TimeDelta max_duration, size_t marked_bytes_limit) {
   bool is_done = false;
+  VisitStackForIncrementalMarkingIfNeeded(incremental_stack_state);
   if (!main_marking_disabled_for_testing_) {
     if (marked_bytes_limit == 0) {
       marked_bytes_limit = mutator_marking_state_.marked_bytes() +
@@ -469,15 +502,16 @@ bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
         mutator_marking_state_.marked_bytes());
   }
   mutator_marking_state_.Publish();
-  if (!is_done) {
+  if (!is_done || !stack_scanned_during_incremental_marking_) {
     // If marking is atomic, |is_done| should always be true.
     DCHECK_NE(MarkingConfig::MarkingType::kAtomic, config_.marking_type);
     ScheduleIncrementalMarkingTask();
-    if (config_.marking_type ==
-        MarkingConfig::MarkingType::kIncrementalAndConcurrent) {
-      concurrent_marker_->NotifyIncrementalMutatorStepCompleted();
-    }
   }
+  if (!is_done && (config_.marking_type ==
+                   MarkingConfig::MarkingType::kIncrementalAndConcurrent)) {
+    concurrent_marker_->NotifyIncrementalMutatorStepCompleted();
+  }
+  was_done_in_previous_step_ = is_done;
   return is_done;
 }
 
