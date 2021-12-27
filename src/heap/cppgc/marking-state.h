@@ -33,6 +33,8 @@ class MarkingStateBase {
 
   inline void PushMarked(HeapObjectHeader&, TraceDescriptor desc);
 
+  inline void PushInConstruction(HeapObjectHeader&);
+
   void Publish() { marking_worklist_.Publish(); }
 
   MarkingWorklists::MarkingWorklist::Local& marking_worklist() {
@@ -74,7 +76,7 @@ void MarkingStateBase::MarkAndPush(HeapObjectHeader& header,
   DCHECK_NOT_NULL(desc.callback);
 
   if (header.IsInConstruction<AccessMode::kAtomic>()) {
-    not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
+    PushInConstruction(header);
   } else if (MarkNoPush(header)) {
     PushMarked(header, desc);
   }
@@ -103,6 +105,10 @@ void MarkingStateBase::PushMarked(HeapObjectHeader& header,
   DCHECK_NOT_NULL(desc.callback);
 
   marking_worklist_.Push(desc);
+}
+
+void MarkingStateBase::PushInConstruction(HeapObjectHeader& header) {
+  not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
 }
 
 class BasicMarkingState : public MarkingStateBase {
@@ -281,7 +287,7 @@ void BasicMarkingState::ProcessWeakContainer(const void* object,
       HeapObjectHeader::FromObject(const_cast<void*>(object));
 
   if (header.IsInConstruction<AccessMode::kAtomic>()) {
-    not_fully_constructed_worklist_.Push<AccessMode::kAtomic>(&header);
+    PushInConstruction(header);
     return;
   }
 
