@@ -16,6 +16,57 @@
       "message": "ptal.",
       "revId": "5efb38b0157f2f84b10b3f149abec0184aedaf11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05dbcaf0_9516bf3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-28T14:46:03Z",
+      "side": 1,
+      "message": "LGTM with a one comment.",
+      "revId": "5efb38b0157f2f84b10b3f149abec0184aedaf11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3afc86_e6ae8c09",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-28T14:46:03Z",
+      "side": 1,
+      "message": "This does not avoid copying the object. I think it should be:\n\n    ... result \u003d std::move(last_full_gc_event_);\n    last_full_gc_event_.is_populated \u003d false;\n    return result;\n\nThe second line would require a new reset method, that would not call the destructor.\n\nEven better, the semantics of base::Optional should take care of this automatically in the move constructor and move assignment operator.\n\nI\u0027m marking this as resolved, as I understand we want to postpone the right fix for this. Let\u0027s add a TODO comment.",
+      "revId": "5efb38b0157f2f84b10b3f149abec0184aedaf11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea658e5_62e9b8db",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2021-12-28T14:46:03Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "5efb38b0157f2f84b10b3f149abec0184aedaf11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
