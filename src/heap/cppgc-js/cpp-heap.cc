@@ -229,6 +229,7 @@ void FatalOutOfMemoryHandlerImpl(const std::string& reason,
 
 void CppHeap::MetricRecorderAdapter::AddMainThreadEvent(
     const FullCycle& cppgc_event) {
+  DCHECK(!last_full_gc_event_.has_value());
   last_full_gc_event_ = cppgc_event;
   GetIsolate()->heap()->tracer()->NotifyGCCompleted();
 }
@@ -299,12 +300,25 @@ bool CppHeap::MetricRecorderAdapter::MetricsReportPending() const {
 
 const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
 CppHeap::MetricRecorderAdapter::ExtractLastFullGcEvent() {
-  return std::move(last_full_gc_event_);
+  base::Optional<cppgc::internal::MetricRecorder::FullCycle> result =
+      last_full_gc_event_;
+  last_full_gc_event_.reset();
+  return result;
 }
 
 const base::Optional<cppgc::internal::MetricRecorder::MainThreadIncrementalMark>
 CppHeap::MetricRecorderAdapter::ExtractLastIncrementalMarkEvent() {
-  return std::move(last_incremental_mark_event_);
+  base::Optional<cppgc::internal::MetricRecorder::MainThreadIncrementalMark>
+      result = last_incremental_mark_event_;
+  last_incremental_mark_event_.reset();
+  return result;
+}
+
+void CppHeap::MetricRecorderAdapter::ClearCachedEvents() {
+  incremental_mark_batched_events_.events.clear();
+  incremental_sweep_batched_events_.events.clear();
+  last_incremental_mark_event_.reset();
+  last_full_gc_event_.reset();
 }
 
 Isolate* CppHeap::MetricRecorderAdapter::GetIsolate() const {
