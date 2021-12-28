@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "96eb5d41_6090368b",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-12-28T15:33:55Z",
+      "side": 1,
+      "message": "Something didn\u0027t add up so I checked again and std::move did work as expected.\nI guess I was confusing it with stale cached values when we didn\u0027t have a embedder recorder.",
+      "parentUuid": "3c3afc86_e6ae8c09",
+      "revId": "5efb38b0157f2f84b10b3f149abec0184aedaf11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ea658e5_62e9b8db",
         "filename": "src/heap/cppgc-js/cpp-heap.cc",
         "patchSetId": 1
