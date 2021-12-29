@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7578930_177dbf8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-29T11:27:41Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s a trivial improvement for the stack frame location interface to the inspector (and v8::Location is already in place for this kind of stuff).\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "3a103fd4077a1219051e827d2682c55a0c5f7d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
