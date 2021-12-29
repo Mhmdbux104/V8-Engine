@@ -218,6 +218,121 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
     return var_result.value();
   }
 
+  TNode<Object> UnarySmiOpWithFeedback(
+      TNode<Context> context, TNode<Object> value, TNode<UintPtrT> slot,
+      TNode<HeapObject> maybe_feedback_vector, const SmiOperation& smi_op,
+      const FloatOperation& float_op, const BigIntOperation& bigint_op,
+      UpdateFeedbackMode update_feedback_mode) {
+    TVARIABLE(Object, var_value, value);
+    TVARIABLE(Object, var_result);
+    TVARIABLE(Float64T, var_float_value);
+    TVARIABLE(Smi, var_feedback, SmiConstant(BinaryOperationFeedback::kNone));
+    Label loop(this, {&var_value, &var_feedback}), end(this);
+    Label do_float_op(this, &var_float_value);
+
+    // Check if {op} is a Smi or a HeapObject.
+    Label if_opissmi(this);
+    Branch(TaggedIsNotSmi(value), &loop, &if_opissmi);
+
+    BIND(&if_opissmi);
+    {
+      Comment("op is Smi");
+      var_result =
+          smi_op(CAST(value), &var_feedback, &do_float_op, &var_float_value);
+      UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                     update_feedback_mode);
+      Goto(&end);
+    }
+
+    // We might have to try again after ToNumeric conversion.
+    BIND(&loop);
+    {
+      Label check_if_smi(this), if_heapnumber(this), if_oddball(this);
+      Label if_bigint(this, Label::kDeferred);
+      Label if_other(this, Label::kDeferred);
+      value = var_value.value();
+
+      TNode<HeapObject> value_heap_object = CAST(value);
+      TNode<Map> map = LoadMap(value_heap_object);
+      GotoIf(IsHeapNumberMap(map), &if_heapnumber);
+      TNode<Uint16T> instance_type = LoadMapInstanceType(map);
+      GotoIf(IsBigIntInstanceType(instance_type), &if_bigint);
+      Branch(InstanceTypeEqual(instance_type, ODDBALL_TYPE), &if_oddball,
+             &if_other);
+
+      BIND(&if_heapnumber);
+      {
+        var_float_value = LoadHeapNumberValue(value_heap_object);
+        Goto(&do_float_op);
+      }
+
+      BIND(&if_bigint);
+      {
+        var_result = bigint_op(context, value_heap_object);
+        CombineFeedback(&var_feedback, BinaryOperationFeedback::kBigInt);
+        UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                       update_feedback_mode);
+        Goto(&end);
+      }
+
+      BIND(&if_oddball);
+      {
+        // We do not require an Or with earlier feedback here because once we
+        // convert the value to a number, we cannot reach this path. We can
+        // only reach this path on the first pass when the feedback is kNone.
+        CSA_DCHECK(this, SmiEqual(var_feedback.value(),
+                                  SmiConstant(BinaryOperationFeedback::kNone)));
+        OverwriteFeedback(&var_feedback,
+                          BinaryOperationFeedback::kNumberOrOddball);
+        var_value =
+            LoadObjectField(value_heap_object, Oddball::kToNumberOffset);
+        Goto(&check_if_smi);
+      }
+
+      BIND(&if_other);
+      {
+        // We do not require an Or with earlier feedback here because once we
+        // convert the value to a number, we cannot reach this path. We can
+        // only reach this path on the first pass when the feedback is kNone.
+        CSA_DCHECK(this, SmiEqual(var_feedback.value(),
+                                  SmiConstant(BinaryOperationFeedback::kNone)));
+        OverwriteFeedback(&var_feedback, BinaryOperationFeedback::kAny);
+        var_value = CallBuiltin(Builtin::kNonNumberToNumeric, context,
+                                value_heap_object);
+        Goto(&check_if_smi);
+      }
+
+      BIND(&check_if_smi);
+      {
+        Label if_smi(this);
+        value = var_value.value();
+        GotoIf(TaggedIsSmi(value), &if_smi);
+        Goto(&loop);
+        BIND(&if_smi);
+        {
+          var_result = smi_op(CAST(value), &var_feedback, &do_float_op,
+                              &var_float_value);
+          UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                         update_feedback_mode);
+          Goto(&end);
+        }
+      }
+    }
+
+    BIND(&do_float_op);
+    {
+      CombineFeedback(&var_feedback, BinaryOperationFeedback::kNumber);
+      var_result =
+          AllocateHeapNumberWithValue(float_op(var_float_value.value()));
+      UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                     update_feedback_mode);
+      Goto(&end);
+    }
+
+    BIND(&end);
+    return var_result.value();
+  }
+
   template <Operation kOperation>
   TNode<Object> IncrementOrDecrement(TNode<Context> context,
                                      TNode<Object> value, TNode<UintPtrT> slot,
@@ -252,9 +367,9 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
       return CAST(CallRuntime(Runtime::kBigIntUnaryOp, context, bigint_value,
                               SmiConstant(kOperation)));
     };
-    return UnaryOpWithFeedback(context, value, slot, maybe_feedback_vector,
-                               smi_op, float_op, bigint_op,
-                               update_feedback_mode);
+    return UnarySmiOpWithFeedback(context, value, slot, maybe_feedback_vector,
+                                  smi_op, float_op, bigint_op,
+                                  update_feedback_mode);
   }
 };
 
