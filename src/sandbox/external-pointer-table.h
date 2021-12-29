@@ -5,6 +5,7 @@
 #ifndef V8_SANDBOX_EXTERNAL_POINTER_TABLE_H_
 #define V8_SANDBOX_EXTERNAL_POINTER_TABLE_H_
 
+#include "src/base/atomicops.h"
 #include "src/base/platform/wrappers.h"
 #include "src/sandbox/external-pointer.h"
 #include "src/utils/utils.h"
@@ -14,58 +15,79 @@ namespace internal {
 
 class V8_EXPORT_PRIVATE ExternalPointerTable {
  public:
-  static const int kExternalPointerTableInitialCapacity = 1024;
+  explicit inline ExternalPointerTable(VirtualAddressSpace* vas);
 
-  ExternalPointerTable()
-      : buffer_(reinterpret_cast<Address*>(base::Calloc(
-            kExternalPointerTableInitialCapacity, sizeof(Address)))),
-        length_(1),
-        capacity_(kExternalPointerTableInitialCapacity),
-        freelist_head_(0) {
-    // Explicitly setup the invalid nullptr entry.
-    STATIC_ASSERT(kNullExternalPointer == 0);
-    buffer_[kNullExternalPointer] = kNullAddress;
-  }
+  inline ~ExternalPointerTable();
 
-  ~ExternalPointerTable() { base::Free(buffer_); }
+  // Retrieves the entry at the given index.
+  inline Address Get(uint32_t index) const;
 
-  Address get(uint32_t index) const {
-    CHECK_LT(index, length_);
-    return buffer_[index];
-  }
+  // Sets the entry at the given index to the given value.
+  inline void Set(uint32_t index, Address value);
 
-  void set(uint32_t index, Address value) {
-    DCHECK_NE(kNullExternalPointer, index);
-    CHECK_LT(index, length_);
-    buffer_[index] = value;
-  }
+  // Returns true if the entry exists and isn't free.
+  inline bool IsValidIndex(uint32_t index) const;
 
-  uint32_t allocate() {
-    uint32_t index = length_++;
-    if (index >= capacity_) {
-      GrowTable(this);
-    }
-    DCHECK_NE(kNullExternalPointer, index);
-    return index;
-  }
+  // Allocates a new entry in the external pointer table. The caller must
+  // initialize the entry afterwards through set(). In particular, the caller is
+  // responsible for setting the mark bit of the new entry.
+  // TODO(saelo) this can fail, in which case we should probably do GC + retry.
+  inline uint32_t Allocate();
 
-  // Returns true if the entry exists in the table and therefore it can be read.
-  bool is_valid_index(uint32_t index) const {
-    // TODO(v8:10391, saelo): also check here if entry is free
-    return index < length_;
-  }
+  // Runtime function called from CSA. Internally just calls Allocate().
+  static uint32_t AllocateEntry(ExternalPointerTable* table);
 
-  uint32_t size() const { return length_; }
+  // Marks the specified entry as alive.
+  // Called on the GC thread, so has to CAS to avoid races with the mutator.
+  inline void Mark(uint32_t index);
 
-  static void GrowTable(ExternalPointerTable* table);
+  // Frees unmarked entries. Called by the GC either on the mutator thread or
+  // while that thread is stopped. Returns the number of live entries after
+  // sweeping.
+  uint32_t Sweep();
 
  private:
+  // Required for Isolate::CheckIsolateLayout().
   friend class Isolate;
 
-  Address* buffer_;
-  uint32_t length_;
+  // An external pointer table grows in blocks of this size. This is also the
+  // initial size of the table.
+  static const size_t kBlockSize = 64 * KB;
+  static const size_t kEntriesPerBlock = kBlockSize / kSystemPointerSize;
+
+  static const Address kExternalPointerMarkBit = 1ULL << 63;
+
+  // Extends the table and adds newly created entries to the freelist.
+  // TODO(saelo) this can fail and so should probably return bool.
+  void Grow();
+
+  // Returns whether the specified entry is on the freelist.
+  inline bool IsFree(uint32_t index) const;
+
+  // Adds the specified entry to the freelist, in front of |next_free|.
+  inline void Free(uint32_t index, uint32_t next_free);
+
+  // Adds all entries between start and end to the freelist.
+  void BuildFreelist(uint32_t start, uint32_t end);
+
+  // Returns whether the specified entry is marked as alive.
+  inline bool IsMarked(uint32_t index) const;
+
+  // Removes the mark bit from the specified entry.
+  inline void Unmark(uint32_t index);
+
+  // The buffer backing this table.
+  Address* const buffer_;
+
+  // The current capacity of this table, which is the number of usable entries.
   uint32_t capacity_;
+
+  // The index of the first entry on the freelist or zero if the list is empty.
   uint32_t freelist_head_;
+
+  // The virtual address space in which the table buffer is allocated.
+  // Must be kept alive throughout the lifetime of this table.
+  VirtualAddressSpace* vas_;
 };
 
 }  // namespace internal

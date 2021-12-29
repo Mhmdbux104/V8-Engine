@@ -661,8 +661,9 @@ void Object::WriteSandboxedPointerField(size_t offset, Isolate* isolate,
                                 PtrComprCageBase(isolate), value);
 }
 
-void Object::InitExternalPointerField(size_t offset, Isolate* isolate) {
-  i::InitExternalPointerField(field_address(offset), isolate);
+void Object::InitExternalPointerField(size_t offset, Isolate* isolate,
+                                      ExternalPointerTag tag) {
+  i::InitExternalPointerField(field_address(offset), isolate, tag);
 }
 
 void Object::InitExternalPointerField(size_t offset, Isolate* isolate,
@@ -678,6 +679,10 @@ Address Object::ReadExternalPointerField(size_t offset, Isolate* isolate,
 void Object::WriteExternalPointerField(size_t offset, Isolate* isolate,
                                        Address value, ExternalPointerTag tag) {
   i::WriteExternalPointerField(field_address(offset), isolate, value, tag);
+}
+
+void Object::MarkExternalPointerField(size_t offset, Isolate* isolate) const {
+  return i::MarkExternalPointerField(field_address(offset), isolate);
 }
 
 ObjectSlot HeapObject::RawField(int byte_offset) const {
