@@ -1046,15 +1046,23 @@ bool ExternalString::is_uncached() const {
 }
 
 void ExternalString::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kResourceOffset, isolate);
+  InitExternalPointerField(kResourceOffset, isolate,
+                           kExternalStringResourceTag);
   if (is_uncached()) return;
-  InitExternalPointerField(kResourceDataOffset, isolate);
+  InitExternalPointerField(kResourceDataOffset, isolate,
+                           kExternalStringResourceDataTag);
 }
 
 DEF_GETTER(ExternalString, resource_as_address, Address) {
   Isolate* isolate = GetIsolateForSandbox(*this);
   return ReadExternalPointerField(kResourceOffset, isolate,
                                   kExternalStringResourceTag);
+}
+
+inline void ExternalString::MarkExternalPointerTableEntries(Isolate* isolate) {
+  MarkExternalPointerField(kResourceOffset, isolate);
+  if (is_uncached()) return;
+  MarkExternalPointerField(kResourceDataOffset, isolate);
 }
 
 void ExternalString::set_address_as_resource(Isolate* isolate, Address value) {

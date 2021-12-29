@@ -265,6 +265,13 @@ int MarkingVisitorBase<ConcreteVisitor,
                                                                    T object) {
   DCHECK(object.IsApiWrapper());
   int size = concrete_visitor()->VisitJSObjectSubclass(map, object);
+
+  Isolate* isolate = GetIsolateFromWritableObject(object);
+  DCHECK(isolate);
+  for (int i = 0; i < object.GetEmbedderFieldCount(); i++) {
+    EmbedderDataSlot(object, i).MarkExternalPointerTableEntry(isolate);
+  }
+
   if (size && is_embedder_tracing_enabled_) {
     // Success: The object needs to be processed for embedder references on
     // the main thread.
@@ -508,6 +515,70 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   local_weak_objects_->transition_arrays_local.Push(array);
   return size;
 }
+
+// ===========================================================================
+// Objects with external pointers
+// ===========================================================================
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitNativeContext(
+    Map map, NativeContext object) {
+  Isolate* isolate = GetIsolateFromWritableObject(object);
+  DCHECK(isolate);
+  object.MarkExternalPointerTableEntry(isolate);
+  return HeapVisitor<int, ConcreteVisitor>::VisitNativeContext(map, object);
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitEmbedderDataArray(
+    Map map, EmbedderDataArray object) {
+  Isolate* isolate = GetIsolateFromWritableObject(object);
+  DCHECK(isolate);
+
+  EmbedderDataSlot start(object, 0);
+  EmbedderDataSlot end(object, object.length());
+  for (EmbedderDataSlot slot = start; slot < end; ++slot) {
+    slot.MarkExternalPointerTableEntry(isolate);
+  }
+
+  return HeapVisitor<int, ConcreteVisitor>::VisitEmbedderDataArray(map, object);
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitDataObject(
+    Map map, HeapObject object) {
+  if (object.IsExternalString()) {
+    Isolate* isolate = GetIsolateFromWritableObject(object);
+    DCHECK(isolate);
+    ExternalString::cast(object).MarkExternalPointerTableEntries(isolate);
+  } else if (object.IsForeign()) {
+    Isolate* isolate = GetIsolateFromWritableObject(object);
+    DCHECK(isolate);
+    Foreign::cast(object).MarkExternalPointerTableEntry(isolate);
+  }
+  return HeapVisitor<int, ConcreteVisitor>::VisitDataObject(map, object);
+}
+
+#if V8_ENABLE_WEBASSEMBLY
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitWasmInternalFunction(Map map, WasmInternalFunction object) {
+  Isolate* isolate = GetIsolateFromWritableObject(object);
+  DCHECK(isolate);
+  object.MarkExternalPointerTableEntry(isolate);
+  return HeapVisitor<int, ConcreteVisitor>::VisitWasmInternalFunction(map,
+                                                                      object);
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitWasmTypeInfo(
+    Map map, WasmTypeInfo object) {
+  Isolate* isolate = GetIsolateFromWritableObject(object);
+  DCHECK(isolate);
+  object.MarkExternalPointerTableEntry(isolate);
+  return HeapVisitor<int, ConcreteVisitor>::VisitWasmTypeInfo(map, object);
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 }  // namespace internal
 }  // namespace v8

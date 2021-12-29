@@ -158,6 +158,13 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   V8_INLINE int VisitSharedFunctionInfo(Map map, SharedFunctionInfo object);
   V8_INLINE int VisitTransitionArray(Map map, TransitionArray object);
   V8_INLINE int VisitWeakCell(Map map, WeakCell object);
+  V8_INLINE int VisitNativeContext(Map map, NativeContext object);
+  V8_INLINE int VisitEmbedderDataArray(Map map, EmbedderDataArray object);
+  V8_INLINE int VisitDataObject(Map map, HeapObject object);
+#if V8_ENABLE_WEBASSEMBLY
+  V8_INLINE int VisitWasmTypeInfo(Map map, WasmTypeInfo object);
+  V8_INLINE int VisitWasmInternalFunction(Map map, WasmInternalFunction object);
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   // ObjectVisitor overrides.
   void VisitMapPointer(HeapObject host) final {
