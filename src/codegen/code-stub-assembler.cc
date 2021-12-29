@@ -1652,8 +1652,10 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
   // real value). TODO(saelo) initialize the entry with zero here and switch
   // callers to a version that initializes the entry with a given pointer.
 
+  TNode<Uint32T> shifted_index =
+      Word32Shl(index.value(), Uint32Constant(kExternalPointerIndexShift));
   TNode<ExternalPointerT> encoded =
-      ChangeUint32ToExternalPointer(index.value());
+      ChangeUint32ToExternalPointer(shifted_index);
   StoreObjectFieldNoWriteBarrier<ExternalPointerT>(object, offset, encoded);
 #endif
 }
@@ -1670,7 +1672,9 @@ TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
 
   TNode<ExternalPointerT> encoded =
       LoadObjectField<ExternalPointerT>(object, offset);
-  TNode<Word32T> index = ChangeExternalPointerToUint32(encoded);
+  TNode<Uint32T> shifted_index = ChangeExternalPointerToUint32(encoded);
+  TNode<Uint32T> index =
+      Word32Shr(shifted_index, Uint32Constant(kExternalPointerIndexShift));
   TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
       ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
 
@@ -1697,8 +1701,9 @@ void CodeStubAssembler::StoreExternalPointerToObject(
 
   TNode<ExternalPointerT> encoded =
       LoadObjectField<ExternalPointerT>(object, offset);
-  TNode<Word32T> index = ChangeExternalPointerToUint32(encoded);
-  // TODO(v8:10391, saelo): bounds check if table is not caged
+  TNode<Uint32T> shifted_index = ChangeExternalPointerToUint32(encoded);
+  TNode<Uint32T> index =
+      Word32Shr(shifted_index, Uint32Constant(kExternalPointerIndexShift));
   TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
       ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
 

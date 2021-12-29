@@ -293,6 +293,15 @@ static const size_t kExternalPointerTableReservationSize = 128 * MB;
 static const size_t kMaxSandboxedExternalPointers =
     kExternalPointerTableReservationSize / kApiSystemPointerSize;
 
+// The external pointer table indices stored in HeapObjects as external
+// pointers are shifted to the left by this amount to guarantee that they are
+// smaller than maximum table size.
+static const uint32_t kExternalPointerIndexShift = 8;
+static_assert((1 << (32 - kExternalPointerIndexShift)) ==
+                  kMaxSandboxedExternalPointers,
+              "kExternalPointerTableReservationSize and "
+              "kExternalPointerIndexShift don't match");
+
 #undef KB
 #undef MB
 #undef GB
