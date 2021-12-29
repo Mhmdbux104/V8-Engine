@@ -355,7 +355,6 @@
   'intl402/NumberFormat/prototype/format/value-decimal-string': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11660
-  'intl402/DurationFormat/prototype/prototype_attributes': [FAIL],
   'intl402/DurationFormat/prototype/toStringTag': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11989
