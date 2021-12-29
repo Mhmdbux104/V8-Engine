@@ -3133,11 +3133,12 @@ void TurboAssembler::LoadExternalPointerField(Register destination,
                  IsolateData::external_pointer_table_offset() +
                      Internals::kExternalPointerTableBufferOffset));
   Ldr(destination.W(), field_operand);
+  // TODO(v8:10391) can these two shifts both happen as on LSR during the Ldr?
+  STATIC_ASSERT(kExternalPointerIndexShift > kSystemPointerSizeLog2);
+  Mov(destination, Operand(destination, LSR, kExternalPointerIndexShift));
   Ldr(destination,
       MemOperand(external_table, destination, LSL, kSystemPointerSizeLog2));
-  if (tag != 0) {
-    And(destination, destination, Immediate(~tag));
-  }
+  And(destination, destination, Immediate(~tag));
 #else
   Ldr(destination, field_operand);
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS

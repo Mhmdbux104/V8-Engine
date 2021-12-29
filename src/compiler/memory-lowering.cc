@@ -419,6 +419,7 @@ Node* MemoryLowering::DecodeExternalPointer(
   // TODO(turbofan): consider adding GraphAssembler::Clone() suitable for
   // cloning nodes from arbitrary locaions in effect/control chains.
   Node* index = __ AddNode(graph()->CloneNode(node));
+  index = __ Word32Shr(index, __ Int32Constant(kExternalPointerIndexShift));
 
   // Uncomment this to generate a breakpoint for debugging purposes.
   // __ DebugBreak();
