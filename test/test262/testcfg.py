@@ -46,6 +46,7 @@ from testrunner.outproc import test262
 FEATURE_FLAGS = {
   'Intl.Locale-info': '--harmony_intl_locale_info',
   'Intl-enumeration': '--harmony_intl_enumeration',
+  'Intl.DurationFormat': '--harmony_intl_duration_format',
   'Symbol.prototype.description': '--harmony-symbol-description',
   'FinalizationRegistry': '--harmony-weak-refs-with-cleanup-some',
   'WeakRef': '--harmony-weak-refs-with-cleanup-some',
