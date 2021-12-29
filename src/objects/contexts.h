@@ -697,6 +697,7 @@ class NativeContext : public Context {
   // TODO(neis): Move some stuff from Context here.
 
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // NativeContext fields are read concurrently from background threads; any
   // concurrent writes of affected fields must have acquire-release semantics,
