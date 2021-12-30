@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2898de97_f55dc8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-12-30T07:22:06Z",
+      "side": 1,
+      "message": "Hey Hannes,\n\nHere\u0027s a small adjustment to the heap OWNERS file to align src/objects and src/heap/*factory* ownership.\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "be70fbd92deb59a4f13f552e09e5fbe2a3fe189c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
