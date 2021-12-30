@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb25ef0_bac966eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-30T13:03:40Z",
+      "side": 1,
+      "message": "Thanks folks. I\u0027ll hand this work over to Clemens at this point, and he\u0027ll write back at the right moment to address remaining comments. It has been a great pleasure.",
+      "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40d3f9d_7f673dd4",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-12-14T11:48:47Z",
       "side": 1,
       "message": "It looks like you are holding this right - my main observation is that this is quite aggressive and affects all code in the process - we can also launch the renderer in strict mode externally.",
+      "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3cf7f4_8194cd85",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-30T13:03:40Z",
+      "side": 1,
+      "message": "Hi Alex, thanks for the comment - I definitely agree and will put this behind some kind of mode selector / flag for the API user. The reason for the aggressiveness at the moment is that it provides the only way for me to test if we are compliant with the shadow stack since I don\u0027t have access to the API which allows adding of dynamically generated code regions (or I don\u0027t have the \"Windows-Foo\" to discover how to get that permission within proc).",
+      "parentUuid": "b40d3f9d_7f673dd4",
       "revId": "f9cae4b3d6ec69aa7c5d316b46f4dcb392b678b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

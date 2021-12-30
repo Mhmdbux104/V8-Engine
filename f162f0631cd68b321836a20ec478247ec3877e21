@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e635c436_055ff121",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-12-30T13:03:40Z",
+      "side": 1,
+      "message": "Looks like the thing to do here is put this behind a #define which is on by default. That is: we want to go ahead and turn this mechanism on on all x64 platforms for uniformity. But we also want the #define so that if there is some problem we could turn it off without having to revert the CL(s).",
+      "parentUuid": "79369feb_07b279a1",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38541c53_72f1c113",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 9
