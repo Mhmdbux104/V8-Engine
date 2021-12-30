@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36a49bc_6bbedbf0",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-12-30T00:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b8bfd1d_ccaac8e8",
+      "range": {
+        "startLine": 652,
+        "startChar": 23,
+        "endLine": 652,
+        "endChar": 28
+      },
+      "revId": "2f89dedf7ed9e883f8e7a8f05c737686fe8b0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7529c510_7b20a803",
