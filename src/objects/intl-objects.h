@@ -284,6 +284,9 @@ class Intl {
 
   static const std::set<std::string>& GetAvailableLocalesForDateFormat();
 
+  static const icu::UnicodeString NumberingSystemFromSkeleton(
+      const icu::UnicodeString& skeleton);
+
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> ToJSArray(
       Isolate* isolate, const char* unicode_key,
       icu::StringEnumeration* enumeration,

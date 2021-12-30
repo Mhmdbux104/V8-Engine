@@ -347,18 +347,6 @@ const icu::UnicodeString CurrencyFromSkeleton(
   return skeleton.tempSubString(index, 3);
 }
 
-const icu::UnicodeString NumberingSystemFromSkeleton(
-    const icu::UnicodeString& skeleton) {
-  const char numbering_system[] = "numbering-system/";
-  int32_t index = skeleton.indexOf(numbering_system);
-  if (index < 0) return "latn";
-  index += static_cast<int32_t>(std::strlen(numbering_system));
-  const icu::UnicodeString res = skeleton.tempSubString(index);
-  index = res.indexOf(" ");
-  if (index < 0) return res;
-  return res.tempSubString(0, index);
-}
-
 // Return CurrencySign as string based on skeleton.
 Handle<String> CurrencySignString(Isolate* isolate,
                                   const icu::UnicodeString& skeleton) {
@@ -653,7 +641,7 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
 
   Handle<String> locale = Handle<String>(number_format->locale(), isolate);
   const icu::UnicodeString numberingSystem_ustr =
-      NumberingSystemFromSkeleton(skeleton);
+      Intl::NumberingSystemFromSkeleton(skeleton);
   // 5. For each row of Table 4, except the header row, in table order, do
   // Table 4: Resolved Options of NumberFormat Instances
   //  Internal Slot                    Property

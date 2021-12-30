@@ -2760,5 +2760,17 @@ std::set<std::string> Intl::SanctionedSimpleUnits() {
                                 "year"});
 }
 
+const icu::UnicodeString Intl::NumberingSystemFromSkeleton(
+    const icu::UnicodeString& skeleton) {
+  const char numbering_system[] = "numbering-system/";
+  int32_t index = skeleton.indexOf(numbering_system);
+  if (index < 0) return "latn";
+  index += static_cast<int32_t>(std::strlen(numbering_system));
+  const icu::UnicodeString res = skeleton.tempSubString(index);
+  index = res.indexOf(" ");
+  if (index < 0) return res;
+  return res.tempSubString(0, index);
+}
+
 }  // namespace internal
 }  // namespace v8

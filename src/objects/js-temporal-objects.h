@@ -157,6 +157,17 @@ class JSTemporalZonedDateTime
   TQ_OBJECT_CONSTRUCTORS(JSTemporalZonedDateTime)
 };
 
+namespace temporal {
+
+// #sec-temporal-topartialduratio
+Maybe<bool> ToPartialDuration(Isolate* isolate,
+                              Handle<Object> temporal_duration_like,
+                              double* years, double* months, double* weeks,
+                              double* days, double* hours, double* minutes,
+                              double* seconds, double* milliseconds,
+                              double* microseconds, double* nanoseconds);
+}  // namespace temporal
+
 }  // namespace internal
 }  // namespace v8
 #include "src/objects/object-macros-undef.h"
