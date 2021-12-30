@@ -939,11 +939,11 @@ void Heap::GarbageCollectionPrologue() {
     maximum_size_scavenges_ = 0;
   }
   memory_allocator()->unmapper()->PrepareForGC();
+  gc_count_++;
 }
 
 void Heap::GarbageCollectionPrologueInSafepoint() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE_SAFEPOINT);
-  gc_count_++;
 
   if (new_space_) {
     UpdateNewSpaceAllocationCounter();
