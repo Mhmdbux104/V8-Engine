@@ -33,6 +33,23 @@
       "message": "I can confirm that Benedikt has the most up-to-date knowledge on these topics.",
       "revId": "0dd2ad72909b797f27b81dc37b3cbd20b0e87e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b092a08_8e11b998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-12-30T16:05:04Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "0dd2ad72909b797f27b81dc37b3cbd20b0e87e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
