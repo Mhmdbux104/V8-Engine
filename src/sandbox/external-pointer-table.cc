@@ -34,6 +34,7 @@ uint32_t ExternalPointerTable::Sweep() {
       current_freelist_elem = i;
       freelist_size++;
     } else {
+      DCHECK(!IsFree(i));
       Unmark(i);
     }
   }

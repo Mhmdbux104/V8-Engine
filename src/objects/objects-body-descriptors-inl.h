@@ -54,7 +54,7 @@ int FlexibleWeakBodyDescriptor<start_offset>::SizeOf(Map map,
 
 bool BodyDescriptorBase::IsValidJSObjectSlotImpl(Map map, HeapObject obj,
                                                  int offset) {
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kTaggedSize);
   int embedder_fields_offset = JSObject::GetEmbedderFieldsStartOffset(map);
   int inobject_fields_offset = map.GetInObjectPropertyOffset(0);
@@ -69,8 +69,8 @@ bool BodyDescriptorBase::IsValidJSObjectSlotImpl(Map map, HeapObject obj,
            EmbedderDataSlot::kTaggedPayloadOffset;
   }
 #else
-  // We store raw aligned pointers as Smis, so it's safe to treat the whole
-  // embedder field area as tagged slots.
+  // We store raw aligned pointers as Smis (or external pointer table indices),
+  // so it's safe to treat the whole embedder field area as tagged slots.
   STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
 #endif
   return true;
@@ -81,7 +81,7 @@ void BodyDescriptorBase::IterateJSObjectBodyImpl(Map map, HeapObject obj,
                                                  int start_offset,
                                                  int end_offset,
                                                  ObjectVisitor* v) {
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kTaggedSize);
   int header_size = JSObject::GetHeaderSize(map);
   int inobject_fields_offset = map.GetInObjectPropertyOffset(0);
@@ -101,8 +101,8 @@ void BodyDescriptorBase::IterateJSObjectBodyImpl(Map map, HeapObject obj,
     start_offset = inobject_fields_offset;
   }
 #else
-  // We store raw aligned pointers as Smis, so it's safe to iterate the whole
-  // embedder field area as tagged slots.
+  // We store raw aligned pointers as Smis (or external pointer table indices),
+  // so it's safe to treat the whole embedder field area as tagged slots.
   STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
 #endif
   IteratePointers(obj, start_offset, end_offset, v);
@@ -952,7 +952,7 @@ class CodeDataContainer::BodyDescriptor final : public BodyDescriptorBase {
 class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
  public:
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
     STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kTaggedSize);
     STATIC_ASSERT(base::bits::IsPowerOfTwo(kEmbedderDataSlotSize));
     return (offset < EmbedderDataArray::kHeaderSize) ||
@@ -961,8 +961,9 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
             EmbedderDataSlot::kTaggedPayloadOffset);
 #else
     STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
-    // We store raw aligned pointers as Smis, so it's safe to iterate the whole
-    // array.
+    // We store raw aligned pointers as Smis (or external pointer table
+    // indices), so it's safe to treat the whole embedder field area as tagged
+    // slots.
     return true;
 #endif
   }
@@ -970,7 +971,7 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, int object_size,
                                  ObjectVisitor* v) {
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
     STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kTaggedSize);
     // Iterate only tagged payload of the embedder slots and skip raw payload.
     for (int offset = EmbedderDataArray::OffsetOfElementAt(0) +
@@ -979,8 +980,9 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
       IteratePointer(obj, offset, v);
     }
 #else
-    // We store raw aligned pointers as Smis, so it's safe to iterate the whole
-    // array.
+    // We store raw aligned pointers as Smis (or external pointer table
+    // indices), so it's safe to treat the whole embedder field area as tagged
+    // slots.
     STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
     IteratePointers(obj, EmbedderDataArray::kHeaderSize, object_size, v);
 #endif
