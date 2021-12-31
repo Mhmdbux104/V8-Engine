@@ -16,6 +16,75 @@
       "message": "Hey Yang,\n\nThis implements `Runtime.setMaxCallStackSizeToCapture` properly (although in an ideal world we should probably store these per context groups, but that would be a bigger refactoring). It restores the performance regression completely and optimizes beyond that.\n\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "df2c056b8a559a921dea3b3e364b6d268434bfeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb6eede_d7918ea6",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-12-31T07:36:54Z",
+      "side": 1,
+      "message": "I strongly prefer brackets if we have an if-else clause.",
+      "range": {
+        "startLine": 851,
+        "startChar": 0,
+        "endLine": 851,
+        "endChar": 48
+      },
+      "revId": "df2c056b8a559a921dea3b3e364b6d268434bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2d04ef_571325de",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-12-31T07:36:54Z",
+      "side": 1,
+      "message": "Why -1 and not 0?",
+      "range": {
+        "startLine": 877,
+        "startChar": 62,
+        "endLine": 877,
+        "endChar": 64
+      },
+      "revId": "df2c056b8a559a921dea3b3e364b6d268434bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dacaea3_17fa41e3",
+        "filename": "src/inspector/v8-stack-trace-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-12-31T07:36:54Z",
+      "side": 1,
+      "message": "For my understanding: this is the default limit for the synchronous stack trace. The async stack trace, when stitched together, could be longer?",
+      "range": {
+        "startLine": 54,
+        "startChar": 59,
+        "endLine": 54,
+        "endChar": 62
+      },
+      "revId": "df2c056b8a559a921dea3b3e364b6d268434bfeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
