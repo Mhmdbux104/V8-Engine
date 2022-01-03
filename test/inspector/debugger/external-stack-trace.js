@@ -29,6 +29,9 @@ function finished(id) {
 contextGroup1.addScript(utilsScript);
 contextGroup2.addScript(utilsScript);
 
+Protocol1.Runtime.enable();
+Protocol2.Runtime.enable();
+
 InspectorTest.runAsyncTestSuite([
   async function testDebuggerId() {
     InspectorTest.log('Enabling debugger first time..');

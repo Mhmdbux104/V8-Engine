@@ -37,8 +37,11 @@ function topLevel() {
 session.setupScriptMap();
 InspectorTest.runAsyncTestSuite([
   async function testAwaitAny() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+    ]);
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: 'asyncFact(4)//# sourceURL=expr.js'});
     await pausedAndDumpStack();
@@ -48,12 +51,18 @@ InspectorTest.runAsyncTestSuite([
     location.lineNumber = 11;
     Protocol.Debugger.continueToLocation({location, targetCallFrames: 'any'});
     await pausedAndDumpStack();
-    Protocol.Debugger.disable();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testAwaitCurrent() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+    ]);
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: 'asyncFact(4)//# sourceURL=expr.js'});
     await pausedAndDumpStack();
@@ -64,12 +73,18 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Debugger.continueToLocation({location, targetCallFrames: 'current'});
     await pausedAndDumpStack();
     await Protocol.Debugger.resume();
-    Protocol.Debugger.disable();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testAny() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+    ]);
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: 'fact(4)//# sourceURL=expr.js'});
     await pausedAndDumpStack();
@@ -79,12 +94,18 @@ InspectorTest.runAsyncTestSuite([
     location.lineNumber = 18;
     Protocol.Debugger.continueToLocation({location, targetCallFrames: 'any'});
     await pausedAndDumpStack();
-    Protocol.Debugger.disable();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testCurrent() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+    ]);
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: 'fact(4)//# sourceURL=expr.js'});
     await pausedAndDumpStack();
@@ -95,12 +116,18 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Debugger.continueToLocation({location, targetCallFrames: 'current'});
     await pausedAndDumpStack();
     await Protocol.Debugger.resume();
-    Protocol.Debugger.disable();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testTopLevelAny() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+    ]);
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: 'topLevel()//# sourceURL=expr.js'});
     await pausedAndDumpStack();
@@ -112,12 +139,18 @@ InspectorTest.runAsyncTestSuite([
     location.lineNumber = 4;
     Protocol.Debugger.continueToLocation({location, targetCallFrames: 'any'});
     await pausedAndDumpStack();
-    Protocol.Debugger.disable();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testTopLevelCurrent() {
-    Protocol.Debugger.enable();
-    Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+    ]);
     Protocol.Debugger.pause();
     Protocol.Runtime.evaluate({expression: 'topLevel()//# sourceURL=expr.js'});
     await pausedAndDumpStack();
@@ -130,7 +163,10 @@ InspectorTest.runAsyncTestSuite([
     Protocol.Debugger.continueToLocation({location, targetCallFrames: 'current'});
     await pausedAndDumpStack();
     await Protocol.Debugger.resume();
-    Protocol.Debugger.disable();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   }
 ]);
 

@@ -1,4 +1,6 @@
 Checks that we collect obsolete async tasks with async stacks.
+
+Running test: test
 Async stacks count: 1
 Scheduled async tasks: 1
 Recurring async tasks: 0

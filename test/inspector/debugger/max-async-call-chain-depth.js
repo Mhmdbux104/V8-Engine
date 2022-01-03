@@ -5,11 +5,14 @@
 // TODO(kozyatinskiy): fix or remove it later.
 let {session, contextGroup, Protocol} = InspectorTest.start('Checks that we trim async call chains correctly.');
 
-Protocol.Debugger.enable();
 InspectorTest.log('set async chain depth to 8');
-Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8});
 InspectorTest.runAsyncTestSuite([
   async function testDebuggerPaused() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+    ]);
     runWithAsyncChain(4, 'debugger;');
     dumpAsyncChainLength(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
@@ -25,10 +28,18 @@ InspectorTest.runAsyncTestSuite([
     runWithAsyncChain(32, 'debugger;');
     dumpAsyncChainLength(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testConsoleTrace() {
-    Protocol.Runtime.enable();
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+    ]);
     runWithAsyncChain(4, 'console.trace(42);');
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
 
@@ -40,9 +51,18 @@ InspectorTest.runAsyncTestSuite([
 
     runWithAsyncChain(32, 'console.trace(42);');
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testDebuggerPausedSetTimeout() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+    ]);
     runWithAsyncChainSetTimeout(4, 'debugger;');
     dumpAsyncChainLength(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
@@ -58,9 +78,18 @@ InspectorTest.runAsyncTestSuite([
     runWithAsyncChainSetTimeout(32, 'debugger;');
     dumpAsyncChainLength(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testConsoleTraceSetTimeout() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+    ]);
     runWithAsyncChainSetTimeout(4, 'console.trace(42);');
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
 
@@ -72,16 +101,35 @@ InspectorTest.runAsyncTestSuite([
 
     runWithAsyncChainSetTimeout(32, 'console.trace(42);');
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testConsoleTraceWithEmptySync() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+    ]);
     Protocol.Runtime.evaluate({
-      expression: 'new Promise(resolve => setTimeout(resolve, 0)).then(() => console.trace(42))'
+      expression:
+          'new Promise(resolve => setTimeout(resolve, 0)).then(() => console.trace(42))'
     });
     InspectorTest.logMessage((await Protocol.Runtime.onceConsoleAPICalled()).params.stackTrace);
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testDebuggerPausedThenableJob() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+    ]);
     runWithThenableJob(4, 'debugger;');
     dumpAsyncChainLength(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
@@ -97,9 +145,19 @@ InspectorTest.runAsyncTestSuite([
     runWithThenableJob(32, 'debugger;');
     dumpAsyncChainLength(await Protocol.Debugger.oncePaused());
     await Protocol.Debugger.resume();
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testConsoleTraceThenableJob() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+
+    ]);
     runWithThenableJob(4, 'console.trace(42);');
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
 
@@ -111,9 +169,19 @@ InspectorTest.runAsyncTestSuite([
 
     runWithThenableJob(32, 'console.trace(42);');
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function twoConsoleAssert() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+      Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 8}),
+
+    ]);
     Protocol.Runtime.evaluate({
       expression: 'setTimeout(' +
         'setTimeout.bind(null, ' +
@@ -121,6 +189,10 @@ InspectorTest.runAsyncTestSuite([
     });
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
     dumpAsyncChainLength(await Protocol.Runtime.onceConsoleAPICalled());
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   }
 ]);
 

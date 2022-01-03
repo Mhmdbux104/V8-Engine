@@ -22,7 +22,8 @@ function call(id, f) {
 
 session.setupScriptMap();
 
-(async function test() {
+InspectorTest.runAsyncTestSuite([async function test() {
+  await Protocol.Runtime.enable();
   InspectorTest.log('Setup debugger agents..');
   let debuggerId = (await Protocol.Debugger.enable()).result.debuggerId;
 
@@ -68,7 +69,8 @@ session.setupScriptMap();
   }
 
   Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 0});
-  await Protocol.Debugger.disable();
-
-  InspectorTest.completeTest();
-})()
+  await Promise.all([
+    Protocol.Runtime.disable(),
+    Protocol.Debugger.disable(),
+  ]);
+}]);

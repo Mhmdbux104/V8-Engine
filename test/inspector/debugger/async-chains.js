@@ -37,9 +37,12 @@ function runWithNone(f) {
 //# sourceURL=utils.js`);
 
 session.setupScriptMap();
-(async function test() {
-  Protocol.Debugger.enable();
-  Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128});
+InspectorTest.runAsyncTestSuite([async function test() {
+  await Promise.all([
+    Protocol.Runtime.enable(),
+    Protocol.Debugger.enable(),
+    Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128}),
+  ]);
 
   const first = ['Regular', 'EmptyName', 'EmptyStack', 'EmptyNameEmptyStack', 'External']
   const second = ['None', 'Regular', 'EmptyName', 'EmptyStack', 'EmptyNameEmptyStack', 'External']
@@ -60,9 +63,11 @@ session.setupScriptMap();
     }
   }
 
-  await Protocol.Debugger.disable();
-  InspectorTest.completeTest();
-})();
+  await Promise.all([
+    Protocol.Runtime.disable(),
+    Protocol.Debugger.disable(),
+  ]);
+}]);
 
 async function pauseAndDumpStack() {
   const {params:{callFrames, asyncStackTrace, asyncStackTraceId}}

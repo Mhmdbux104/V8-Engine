@@ -43,6 +43,7 @@ Protocol.Debugger.onPaused(message => {
   Protocol.Debugger.resume();
 });
 
+Protocol.Runtime.enable();
 Protocol.Debugger.enable();
 Protocol.Debugger.setAsyncCallStackDepth({ maxDepth: 128 });
 Protocol.Runtime.evaluate({ expression: "foo3()//# sourceURL=expr.js", awaitPromise: true })

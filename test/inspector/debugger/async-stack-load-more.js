@@ -16,6 +16,7 @@ function callWithAsyncStack(f, depth) {
 //# sourceURL=utils.js`);
 
 (async function test() {
+  Protocol.Runtime.enable();
   Protocol.Debugger.enable();
   Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 4});
   Protocol.Runtime.evaluate({

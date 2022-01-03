@@ -27,9 +27,15 @@ function test() {
 }
 `);
 
-(async function test() {
-  Protocol.Debugger.enable();
+InspectorTest.runAsyncTestSuite([async function test() {
+  await Promise.all([
+    Protocol.Runtime.enable(),
+    Protocol.Debugger.enable(),
+  ]);
   Protocol.Debugger.setAsyncCallStackDepth({maxDepth: 128});
   await Protocol.Runtime.evaluate({expression: 'test()'});
-  InspectorTest.completeTest();
-})()
+  await Promise.all([
+    Protocol.Runtime.disable(),
+    Protocol.Debugger.disable(),
+  ]);
+}]);

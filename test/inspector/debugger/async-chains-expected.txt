@@ -1,4 +1,6 @@
 Tests different combinations of async stacks in chains.
+
+Running test: test
 Regular
 userFunction (test.js:1:36)
 -- inner async --

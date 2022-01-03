@@ -39,6 +39,7 @@ Protocol.Debugger.onPaused(message => {
   Protocol.Debugger.resume();
 });
 
+Protocol.Runtime.enable();
 Protocol.Debugger.enable();
 var enableOnPause = 0;
 InspectorTest.runTestSuite([

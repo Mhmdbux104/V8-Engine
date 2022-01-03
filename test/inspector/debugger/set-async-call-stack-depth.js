@@ -29,9 +29,12 @@ function asyncChain(breakAtEnd) {
 }
 `);
 
-Protocol.Debugger.enable();
 InspectorTest.runAsyncTestSuite([
   async function testPaused() {
+    await Promise.all([
+      Protocol.Runtime.enable(),
+      Protocol.Debugger.enable(),
+    ]);
     const breakAtEnd = true;
     startTest({ limit: 8, breakAtEnd });
     dumpCaptured((await Protocol.Debugger.oncePaused()).params.asyncStackTrace);
@@ -48,6 +51,11 @@ InspectorTest.runAsyncTestSuite([
     startTest({ limit: 0, breakAtEnd });
     dumpCaptured((await Protocol.Debugger.oncePaused()).params.asyncStackTrace);
     await Protocol.Debugger.resume();
+
+    await Promise.all([
+      Protocol.Runtime.disable(),
+      Protocol.Debugger.disable(),
+    ]);
   },
 
   async function testConsoleTrace() {

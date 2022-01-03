@@ -38,7 +38,12 @@ contextGroup2.addScript(frameworkScript);
 session1.setupScriptMap();
 session2.setupScriptMap();
 
-(async function test() {
+InspectorTest.runAsyncTestSuite([async function test() {
+  await Promise.all([
+    Protocol1.Runtime.enable(),
+    Protocol2.Runtime.enable(),
+  ]);
+
   InspectorTest.log('Setup debugger agents..');
   let debuggerId1 = (await Protocol1.Debugger.enable()).result.debuggerId;
   let debuggerId2 = (await Protocol2.Debugger.enable()).result.debuggerId;
@@ -96,8 +101,10 @@ session2.setupScriptMap();
 
   Protocol1.Debugger.setAsyncCallStackDepth({maxDepth: 0});
   Protocol2.Debugger.setAsyncCallStackDepth({maxDepth: 0});
-  await Protocol1.Debugger.disable();
-  await Protocol2.Debugger.disable();
-
-  InspectorTest.completeTest();
-})()
+  await Promise.all([
+    Protocol1.Runtime.enable(),
+    Protocol1.Debugger.disable(),
+    Protocol2.Runtime.enable(),
+    Protocol2.Debugger.disable(),
+  ]);
+}]);

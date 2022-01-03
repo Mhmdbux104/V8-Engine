@@ -6,6 +6,7 @@
   const {session, contextGroup, Protocol} = InspectorTest.start(
       'Debugger.scriptParsed.stackTrace should contain only one frame');
   const { Debugger, Runtime } = Protocol;
+  await Runtime.enable();
   await Debugger.enable();
   Debugger.setAsyncCallStackDepth({ maxDepth: 32 });
   Runtime.evaluate({ expression: `setTimeout(() => eval(''), 0)` });
