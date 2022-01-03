@@ -1067,6 +1067,16 @@ UNINITIALIZED_TEST(ConsoleTimeEvents) {
   create_params.array_buffer_allocator = CcTest::array_buffer_allocator();
   v8::Isolate* isolate = v8::Isolate::New(create_params);
   {
+    // setup console global.
+    v8::HandleScope scope(isolate);
+    v8::Local<v8::String> name = v8::String::NewFromUtf8Literal(
+        isolate, "console", v8::NewStringType::kInternalized);
+    v8::Local<v8::Context> context = isolate->GetCurrentContext();
+    v8::Local<v8::Value> console =
+        context->GetExtrasBindingObject()->Get(context, name).ToLocalChecked();
+    context->Global()->Set(context, name, console).FromJust();
+  }
+  {
     ScopedLoggerInitializer logger(isolate);
     // Test that console time events are properly logged
     const char* source_text =
