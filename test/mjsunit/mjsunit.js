@@ -211,6 +211,9 @@ var formatFailureText;
 // Returns a pretty-printed string representation of the passed value.
 var prettyPrinted;
 
+// Runs a function until it is optimized. Additional parameters are forwarded.
+var runUntilOptimized;
+
 (function () {  // Scope for utility functions.
 
   var ObjectPrototypeToString = Object.prototype.toString;
@@ -762,6 +765,30 @@ var prettyPrinted;
                "not a function");
     return (opt_status & V8OptimizationStatus.kOptimized) !== 0 &&
            (opt_status & V8OptimizationStatus.kTurboFanned) !== 0;
+  }
+
+  var NeverOptimizeFunctionImpl = undefined;
+
+  var NeverOptimizeFunction = function(fun) {
+    if (NeverOptimizeFunctionImpl === undefined) {
+      try {
+        NeverOptimizeFunctionImpl = new Function(
+            "fun", "return %NeverOptimizeFunction(fun);");
+      } catch (e) {
+        throw new Error("natives syntax not allowed");
+      }
+    }
+    return NeverOptimizeFunctionImpl(fun);
+  }
+
+  runUntilOptimized = function runUntilOptimized(fun, ...args) {
+    // Prevent runUntilOptimized from bein optimized and inlining {fun} instead
+    // of optimizing {fun} itself.
+    NeverOptimizeFunction(runUntilOptimized);
+    while (!isOptimized(fun)) {
+      fun(...args);
+    }
+    fun(...args);
   }
 
   // Custom V8-specific stack trace formatter that is temporarily installed on
