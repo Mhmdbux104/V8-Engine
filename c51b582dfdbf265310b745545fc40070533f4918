@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4a88e1_ddf9d271",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-03T17:11:25Z",
+      "side": 0,
+      "message": "This is a function decoder test, so the entries in the element segment are meaningless. It will be impossible to represent them once we refactor element segments to use WireByteRef for their entries.",
+      "parentUuid": "d7207365_a769a631",
+      "revId": "c51b582dfdbf265310b745545fc40070533f4918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72edb5a8_2265a67e",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-03T14:34:35Z",
       "side": 0,
       "message": "same here",
+      "revId": "c51b582dfdbf265310b745545fc40070533f4918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03379761_826de912",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-03T17:11:25Z",
+      "side": 0,
+      "message": "See above.",
+      "parentUuid": "72edb5a8_2265a67e",
       "revId": "c51b582dfdbf265310b745545fc40070533f4918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
