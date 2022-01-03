@@ -5,7 +5,8 @@
 // The test needs --wasm-tier-up because we can't serialize and deserialize
 // Liftoff code.
 // Flags: --expose-wasm --allow-natives-syntax --expose-gc --wasm-tier-up
-// Flags: --no-wasm-dynamic-tiering
+// Flags: --no-wasm-dynamic-tiering --no-liftoff
+>>>>>>> cbf70464a9 ([wasm] Lazy compilation after deserialization)
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
