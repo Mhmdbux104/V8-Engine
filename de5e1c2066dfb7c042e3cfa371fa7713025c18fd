@@ -16,6 +16,121 @@
       "message": "Andreas, PTAL.",
       "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68532616_a2afad0a",
+        "filename": "src/wasm/init-expr-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-03T14:34:35Z",
+      "side": 1,
+      "message": "Could you just use the actual type here, i.e. Handle\u003cWasmInternalFunction\u003e. This would give information to the reader, and it\u0027s not one of these iterator types that you likely get wrong without auto.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6af9ce75_fd6e7fbd",
+        "filename": "src/wasm/init-expr-interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-03T14:34:35Z",
+      "side": 1,
+      "message": "Just as a naming idea: what about kFunctionByIndex and kFullyComputedFunction?",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 42
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982eb6a2_f4d03df7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-03T14:34:35Z",
+      "side": 1,
+      "message": "Can the result here be zone allocated? If not, would it make sense to create the zone inside this function, instead of receiving it as a parameter?",
+      "range": {
+        "startLine": 934,
+        "startChar": 9,
+        "endLine": 934,
+        "endChar": 37
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57583084_b9f0500a",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1998,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-03T14:34:35Z",
+      "side": 1,
+      "message": "Why do you need this Zone parameter here?",
+      "range": {
+        "startLine": 1998,
+        "startChar": 25,
+        "endLine": 1998,
+        "endChar": 37
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ce491cd_59399614",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-03T14:34:35Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me what the goal of this Zone here is, because it is not used at the moment in \"LoadElemSegment\". In general this pattern could easily create a dangling pointer. The zone will die right after the code block here, and anything allocated inside the zone would also die. This means that anything allocated in \"LoadElemSegment\" is not allowed to escape the function. In that case, however, why don\u0027t you create the zone in \"LoadElemSegment\", or even stack allocate everything in LoadElemSegment?",
+      "range": {
+        "startLine": 1350,
+        "startChar": 31,
+        "endLine": 1350,
+        "endChar": 36
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
