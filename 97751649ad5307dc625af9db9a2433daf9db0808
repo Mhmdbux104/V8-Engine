@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af1105e_66dbd4d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-03T21:30:10Z",
+      "side": 1,
+      "message": "It seems like this CL broke chromium integration: https://ci.chromium.org/p/v8/g/integration/console",
+      "revId": "97751649ad5307dc625af9db9a2433daf9db0808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
