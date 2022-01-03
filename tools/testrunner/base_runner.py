@@ -196,6 +196,7 @@ class BuildConfig(object):
     self.third_party_heap = build_config['v8_enable_third_party_heap']
     self.webassembly = build_config['v8_enable_webassembly']
     self.dict_property_const_tracking = build_config['v8_dict_property_const_tracking']
+    self.enable_cet_shadow_stack = build_config['enable_cet_shadow_stack']
     # Export only for MIPS target
     if self.arch in ['mips', 'mipsel', 'mips64', 'mips64el']:
       self.mips_arch_variant = build_config['mips_arch_variant']
@@ -245,6 +246,8 @@ class BuildConfig(object):
       detected_options.append('webassembly')
     if self.dict_property_const_tracking:
       detected_options.append('dict_property_const_tracking')
+    if self.enable_cet_shadow_stack:
+      detected_options.append('enable_cet_shadow_stack')
 
     return '\n'.join(detected_options)
 
@@ -738,6 +741,7 @@ class BaseTestRunner(object):
       "pointer_compression_shared_cage": self.build_config.pointer_compression_shared_cage,
       "sandbox": self.build_config.sandbox,
       "dict_property_const_tracking": self.build_config.dict_property_const_tracking,
+      "enable_cet_shadow_stack": self.build_config.enable_cet_shadow_stack,
     }
 
   def _runner_flags(self):
