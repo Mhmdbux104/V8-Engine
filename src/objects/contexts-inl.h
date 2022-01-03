@@ -277,7 +277,12 @@ DEF_GETTER(NativeContext, microtask_queue, MicrotaskQueue*) {
 }
 
 void NativeContext::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kMicrotaskQueueOffset, isolate);
+  InitExternalPointerField(kMicrotaskQueueOffset, isolate,
+                           kNativeContextMicrotaskQueueTag);
+}
+
+inline void NativeContext::MarkExternalPointerTableEntry(Isolate* isolate) {
+  MarkExternalPointerField(kMicrotaskQueueOffset, isolate);
 }
 
 void NativeContext::set_microtask_queue(Isolate* isolate,

@@ -992,6 +992,9 @@ void MarkCompactCollector::Finish() {
 
   SweepArrayBufferExtensions();
 
+  // TODO(v8:10391, saelo) is this the right place?
+  SweepExternalPointerTable();
+
 #ifdef DEBUG
   heap()->VerifyCountersBeforeConcurrentSweeping();
 #endif
@@ -1038,6 +1041,14 @@ void MarkCompactCollector::SweepArrayBufferExtensions() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_FINISH_SWEEP_ARRAY_BUFFERS);
   heap_->array_buffer_sweeper()->RequestSweep(
       ArrayBufferSweeper::SweepingType::kFull);
+}
+
+void MarkCompactCollector::SweepExternalPointerTable() {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  uint32_t num_active_entries = isolate()->external_pointer_table().Sweep();
+  isolate()->counters()->sandboxed_external_pointers_count()->AddSample(
+      num_active_entries);
+#endif
 }
 
 class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
