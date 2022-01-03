@@ -16,6 +16,29 @@
       "message": "Andreas, PTAL.",
       "revId": "18156100cadea791cb8fd6ab45ff322a5af7c963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0fa06f2_f061c1eb",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-03T15:56:18Z",
+      "side": 1,
+      "message": "Do you store here the function index in a WireBytesRef? This seems quite hacky. What about using a union? Or a pair? Or make a new class, WireBytesRefOrIndex?",
+      "range": {
+        "startLine": 1004,
+        "startChar": 18,
+        "endLine": 1004,
+        "endChar": 74
+      },
+      "revId": "18156100cadea791cb8fd6ab45ff322a5af7c963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
