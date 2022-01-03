@@ -121,12 +121,6 @@ struct WasmElemSegment {
     kStatusPassive,     // copied explicitly after instantiation.
     kStatusDeclarative  // purely declarative and never copied.
   };
-  struct Entry {
-    enum Kind { kGlobalGetEntry, kRefFuncEntry, kRefNullEntry } kind;
-    uint32_t index;
-    Entry(Kind kind, uint32_t index) : kind(kind), index(index) {}
-    Entry() : kind(kRefNullEntry), index(0) {}
-  };
   enum ElementType { kFunctionIndexElements, kExpressionElements };
 
   // Construct an active segment.
@@ -162,7 +156,10 @@ struct WasmElemSegment {
   uint32_t table_index;
   WireBytesRef offset;
   ElementType element_type;
-  std::vector<Entry> entries;
+  // If {expressions_as_elements}, this vector contains wire bytes references
+  // to initializer expressions. Otherwise, it contains function indices, stored
+  // in each element's {offset()};
+  std::vector<WireBytesRef> entries;
 };
 
 // Static representation of a wasm import.
