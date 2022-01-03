@@ -3016,7 +3016,9 @@ static void AddPropertyTo(int gc_count, Handle<JSObject> object,
   FLAG_gc_interval = gc_count;
   FLAG_gc_global = true;
   FLAG_retain_maps_for_n_gc = 0;
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   CcTest::heap()->set_allocation_timeout(gc_count);
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
   Object::SetProperty(isolate, object, prop_name, twenty_three).Check();
 }
 
@@ -4850,7 +4852,9 @@ TEST(AddInstructionChangesNewSpacePromotion) {
       global->Get(env.local(), v8_str("crash")).ToLocalChecked());
   v8::Local<v8::Value> args1[] = {v8_num(1)};
   heap->DisableInlineAllocation();
+#ifdef V8_ENABLE_ALLOCATION_TIMEOUT
   heap->set_allocation_timeout(1);
+#endif  // V8_ENABLE_ALLOCATION_TIMEOUT
   g->Call(env.local(), global, 1, args1).ToLocalChecked();
   CcTest::CollectAllGarbage();
 }
