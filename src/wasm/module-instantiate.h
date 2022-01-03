@@ -11,7 +11,6 @@
 
 #include <stdint.h>
 
-#include "include/v8-metrics.h"
 #include "include/v8config.h"
 
 namespace v8 {
@@ -20,9 +19,9 @@ namespace internal {
 class Isolate;
 class JSArrayBuffer;
 class JSReceiver;
-class WasmInitExpr;
 class WasmModuleObject;
 class WasmInstanceObject;
+class Zone;
 
 template <typename T>
 class Handle;
@@ -38,12 +37,10 @@ MaybeHandle<WasmInstanceObject> InstantiateToInstanceObject(
     Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports,
     MaybeHandle<JSArrayBuffer> memory);
 
-bool LoadElemSegment(Isolate* isolate, Handle<WasmInstanceObject> instance,
-                     uint32_t table_index, uint32_t segment_index, uint32_t dst,
-                     uint32_t src, uint32_t count) V8_WARN_UNUSED_RESULT;
-
-uint32_t EvalUint32InitExpr(Handle<WasmInstanceObject> instance,
-                            const WasmInitExpr& expr);
+bool LoadElemSegment(Zone* zone, Isolate* isolate,
+                     Handle<WasmInstanceObject> instance, uint32_t table_index,
+                     uint32_t segment_index, uint32_t dst, uint32_t src,
+                     uint32_t count) V8_WARN_UNUSED_RESULT;
 
 }  // namespace wasm
 }  // namespace internal

@@ -1345,8 +1345,10 @@ bool WasmInstanceObject::InitTableEntries(Isolate* isolate,
   // Note that this implementation just calls through to module instantiation.
   // This is intentional, so that the runtime only depends on the object
   // methods, and not the module instantiation logic.
-  return wasm::LoadElemSegment(isolate, instance, table_index, segment_index,
-                               dst, src, count);
+  AccountingAllocator allocator;
+  Zone zone(&allocator, "init. table entries");
+  return wasm::LoadElemSegment(&zone, isolate, instance, table_index,
+                               segment_index, dst, src, count);
 }
 
 MaybeHandle<WasmInternalFunction> WasmInstanceObject::GetWasmInternalFunction(
