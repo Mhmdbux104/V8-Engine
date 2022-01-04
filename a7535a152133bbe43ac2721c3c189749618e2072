@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7893874c_b8e81d7a",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T14:14:37Z",
+      "side": 0,
+      "message": "I never really managed to make this work, but I wanted to have a flag to choose the v8root. Like `--//v8root\u003d\"external/v8\"`.",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "a7535a152133bbe43ac2721c3c189749618e2072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
