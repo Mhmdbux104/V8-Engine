@@ -16,6 +16,41 @@
       "message": "This wasn\u0027t yet tested on the real machine.",
       "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38730cfd_ed8c688d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:13:26Z",
+      "side": 1,
+      "message": "Could you test this in a real machine or a VM?\nBtw, I will just trust your test. We do not intend to build V8 with bazel for s390x internally.",
+      "parentUuid": "7c8a0b7b_3bb5574a",
+      "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e940639_9bc7607f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:13:26Z",
+      "side": 1,
+      "message": "Thanks Piotr.",
+      "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
