@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0621e03d_bd39475a",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-04T13:31:45Z",
+      "side": 1,
+      "message": "Oh, great idea! Done.",
+      "parentUuid": "11698159_6e99973a",
+      "range": {
+        "startLine": 193,
+        "startChar": 25,
+        "endLine": 193,
+        "endChar": 54
+      },
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c9e62e0_de1c7037",
@@ -101,6 +125,48 @@
       "writtenOn": "2022-01-04T10:58:31Z",
       "side": 1,
       "message": "Does this also work with s registers? E.g. if the output is in q0, this looks like only s0 and its sibling (s1) would get spilled, but not s2 and s3.",
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922e1032_c4c74fff",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-04T13:31:45Z",
+      "side": 1,
+      "message": "I think that\u0027s not a problem here because the mid-tier register allocator only uses even floating-point registers (to avoid precisely this problem):\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/mid-tier-register-allocator.cc;l\u003d1607;drc\u003d5183aaf2e55f50f30f11c4a0d4c052c1bb6e092a",
+      "parentUuid": "1ab24ada_ce647e7b",
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85e4555_73ac4625",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-04T13:31:45Z",
+      "side": 1,
+      "message": "Good point, this spilling looks a bit out of place. Tracking where {reg} actually gets spilled, that happens via\nReserveFixedRegisters -\u003e ReserveFixedOutputRegister -\u003e ReserveFixedRegister\nwhich makes it looks like a duplicate of https://crrev.com/c/3359615. I\u0027ll land that other CL first, and check if it also fixes this case. Maybe this whole CL is obsolete then :/",
+      "parentUuid": "b1c67b1e_59e05021",
+      "range": {
+        "startLine": 2422,
+        "startChar": 6,
+        "endLine": 2422,
+        "endChar": 39
+      },
       "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
