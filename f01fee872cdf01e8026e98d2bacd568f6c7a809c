@@ -74,6 +74,30 @@
       },
       "revId": "f01fee872cdf01e8026e98d2bacd568f6c7a809c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e70f297_bf5d7895",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 3272,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-04T21:57:00Z",
+      "side": 1,
+      "message": "Buildifier puts `visibility` (and everything else, really) before `deps`, so this is the correct order according to the official tool.",
+      "parentUuid": "9978bf4c_121af278",
+      "range": {
+        "startLine": 3272,
+        "startChar": 0,
+        "endLine": 3272,
+        "endChar": 41
+      },
+      "revId": "f01fee872cdf01e8026e98d2bacd568f6c7a809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
