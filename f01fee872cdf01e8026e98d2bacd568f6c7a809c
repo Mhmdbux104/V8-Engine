@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c7c86f_4e8efe7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T14:06:41Z",
+      "side": 1,
+      "message": "Thanks Piotr, just a nit!\nBut LGTM.",
+      "revId": "f01fee872cdf01e8026e98d2bacd568f6c7a809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a3c3b9_2d3cde8c",
