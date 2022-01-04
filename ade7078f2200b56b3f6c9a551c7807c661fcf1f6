@@ -86,6 +86,23 @@
       },
       "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ab24ada_ce647e7b",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-04T10:58:31Z",
+      "side": 1,
+      "message": "Does this also work with s registers? E.g. if the output is in q0, this looks like only s0 and its sibling (s1) would get spilled, but not s2 and s3.",
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
