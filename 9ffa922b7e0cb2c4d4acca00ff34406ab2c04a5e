@@ -80,6 +80,30 @@
       },
       "revId": "9ffa922b7e0cb2c4d4acca00ff34406ab2c04a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a6fcd5_f95ccfe0",
+        "filename": "src/base/virtual-address-space.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-04T13:19:11Z",
+      "side": 1,
+      "message": "sg!",
+      "parentUuid": "06bc2a1f_4a3a681e",
+      "range": {
+        "startLine": 81,
+        "startChar": 28,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "9ffa922b7e0cb2c4d4acca00ff34406ab2c04a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
