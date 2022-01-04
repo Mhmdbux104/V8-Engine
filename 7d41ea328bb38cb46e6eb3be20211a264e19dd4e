@@ -16,6 +16,23 @@
       "message": "LGTM. I added \"Cq-Include-Trybots: luci.v8.try:v8_linux_blink_rel\" to include that bot (to see if this fixes the issue). Can you please open an issue about base::Optional not resetting the source on a move? That looks like something we should fix, potentially also in the chromium code base where we copied base::Optional from.",
       "revId": "7d41ea328bb38cb46e6eb3be20211a264e19dd4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7234ce_2825560f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-04T10:48:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7d41ea328bb38cb46e6eb3be20211a264e19dd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
