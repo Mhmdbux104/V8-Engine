@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e30413_e6836187",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-04T15:43:47Z",
+      "side": 1,
+      "message": "The target_cpu/v8_target_cpu GN arguments you\u0027ve used are correct for building for the Arm64 simulator. My best guess is that the last 2 float and double arguments end up in general purpose registers in the arm64 simulator, and the floating point registers that are expected to contain them (when AddAllFastCallbackNoOptions is called) are either uninitialised or we read some old data from them.\n\nIf my guess is correct, then in simulator builds we could patch the address of the C function with a \"generic\" version that gets only general purpose `AnyCType` arguments analogous to the other AddAll* variants (e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/d8/d8-test.cc;l\u003d760?q\u003dd8-test.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F). I know this is somewhat cumbersome, but arm64 simulator has a special handling of GP/FP virtual registers to support floating point arguments, which I added after the original CL by devsnek was abandoned, please see Simulator::CallAnyCTypeFunction (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/arm64/simulator-arm64.cc;l\u003d1?q\u003dsimulator-arm64.cc\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F). There you could also debug what\u0027s being read from dreg/xreg and the stack, and passed to the C++ function.",
+      "parentUuid": "4240631a_84dfd8b9",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbafef1_5d72c991",
