@@ -22,6 +22,30 @@
       },
       "revId": "a7535a152133bbe43ac2721c3c189749618e2072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56e4efa_ea44dd24",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-04T22:51:48Z",
+      "side": 0,
+      "message": "Do you want me to revert this?\n\nNote that even if this flag worked, it doesn\u0027t really makes sense, since it\u0027s always going to be either \".\" or \"external/v8\" in OSS (see the other comment), and we can detect which one is needed automatically.",
+      "parentUuid": "7893874c_b8e81d7a",
+      "range": {
+        "startLine": 304,
+        "startChar": 0,
+        "endLine": 304,
+        "endChar": 51
+      },
+      "revId": "a7535a152133bbe43ac2721c3c189749618e2072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
