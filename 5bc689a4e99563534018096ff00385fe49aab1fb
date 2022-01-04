@@ -16,6 +16,46 @@
       "message": "Thanks for picking up the work, Paolo! I\u0027m taking a look atm, also adding Clemens, as we\u0027ll need a Wasm owner too. +1 to his suggestion to just disable the failing tests with --jitless.",
       "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4240631a_84dfd8b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-04T14:12:36Z",
+      "side": 1,
+      "message": "There is still one test failing: https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_linux_arm64_rel_ng_triggered/b8826041907034406161/overview\n\nThe test fails when running with the ARM64 emulator (building with target_cpu\u003d\"x64\" v8_target_cpu\u003d\"arm64\") and I can repro the problem with a debug build.\n\nWhen we call AddAllFastCallbackNoOptions(Local\u003cObject\u003e receiver, bool should_fallback, int32_t arg_i32, uint32_t arg_u32, int64_t arg_i64, uint64_t arg_u64, float arg_f32, double arg_f64), file d8-test.cc,\nthe floating-point arguments we receive are wrong:\n- As arg_f32 we get a tagged pointer for a JS_API_OBJECT_TYPE object,\n- As arg_f64 we get a tagged pointer for a WasmApiFunctionRef object.\nAll the other integer arguments are correct.\n\nAny pointers about how to investigate this issue with the emulator?",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbafef1_5d72c991",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7403,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-04T14:12:36Z",
+      "side": 1,
+      "message": "This is the only real change I had to make. The original code expected the callable to be passed as the last parameter, but now I see that we pass a WasmApiFunctionRef as first param and we can retrieve the callable from there.",
+      "range": {
+        "startLine": 7401,
+        "startChar": 0,
+        "endLine": 7403,
+        "endChar": 77
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
