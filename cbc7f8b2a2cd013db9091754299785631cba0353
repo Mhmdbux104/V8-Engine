@@ -16,6 +16,23 @@
       "message": "This is my first backport - not sure if everything is correct.",
       "revId": "cbc7f8b2a2cd013db9091754299785631cba0353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19ebbac_a9448fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-04T15:50:15Z",
+      "side": 1,
+      "message": "Luca, I believe you need to request merge first on the issue. What\u0027s the reason for the backport? IME it\u0027s usually for security bugs.",
+      "revId": "cbc7f8b2a2cd013db9091754299785631cba0353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
