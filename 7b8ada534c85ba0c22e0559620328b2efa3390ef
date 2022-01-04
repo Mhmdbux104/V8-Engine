@@ -51,6 +51,24 @@
       "message": "Thanks Piotr.",
       "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79b30a3_ac27e368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-04T23:06:47Z",
+      "side": 1,
+      "message": "I don\u0027t have access to such machine, so I\u0027ll try to get someone from OSS community to test it, since I know people build Envoy with V8 on s390x, so we cannot regress when migrating to Bazel rules.\n\nWe can leave this CL open until I get a confirmation that this works. Thanks!",
+      "parentUuid": "38730cfd_ed8c688d",
+      "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
