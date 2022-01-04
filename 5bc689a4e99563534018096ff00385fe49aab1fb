@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368d3452_b92221fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-04T22:13:15Z",
+      "side": 1,
+      "message": "I also notice that in the call the simulator makes to the C function, in Simulator::DoRuntimeCall() it doesn\u0027t recognize the signature as valid (for a FAST_C_CALL) and therefore it doesn\u0027t call CallAnyCTypeFunction().\n\nIf I modify this:\n\n    api_obj_ctor-\u003ePrototypeTemplate()-\u003eSet(\n        isolate, \"add_all_no_options\",\n        FunctionTemplate::New(\n            isolate, FastCApiObject::AddAllSlowCallback, Local\u003cValue\u003e(),\n            Local\u003cSignature\u003e(), 1, ConstructorBehavior::kThrow,\n            SideEffectType::kHasSideEffect, \u0026add_all_no_options_c_func));\n            \npassing `signature` in place of `Local\u003cSignature\u003e()` it goes to the slow path and calls AddAllSlowCallback, but even in this case the `FunctionCallbackInfo\u003cValue\u003e\u0026 args` do not seem to contain the expected floating point values.",
+      "parentUuid": "2ad7f46d_b3fdfcba",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbafef1_5d72c991",
