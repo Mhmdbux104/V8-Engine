@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075fc275_4be753d5",
+        "filename": ".bazelrc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:17:10Z",
+      "side": 1,
+      "message": "Is there a way to indicate that clang is the default choice?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f845e0c7_1167177b",
+        "filename": "BUILD.bazel",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:17:10Z",
+      "side": 1,
+      "message": "Seems unrelated to GCC issue. Can we move this to a new CL and use @v8//bazel/config?",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
