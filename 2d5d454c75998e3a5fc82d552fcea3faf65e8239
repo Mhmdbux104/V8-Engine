@@ -16,6 +16,23 @@
       "message": "Hi, PTAL at this workaround for renderer process crashes in Electron@alpha (based on Chromium 98.0.4706.0), which enables the v8_scriptormodule_legacy_lifetime flag.\n\nHere\u0027s a link to the original report with backtrace and investigation about the crash, which is a tripping DCHECK:\n\nhttps://github.com/electron/electron/issues/32169\n\nThat\u0027s enough to make things work again for us, but I\u0027m not familiar with the different types of heap involved so I can\u0027t tell if there are side effects from forcing the kOld allocation type.\n\nPlease review and let me know if you think this should be adressed differently. Thanks!",
       "revId": "2d5d454c75998e3a5fc82d552fcea3faf65e8239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3f63bf_28e8f3b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520793
+      },
+      "writtenOn": "2022-01-04T19:21:34Z",
+      "side": 1,
+      "message": "gentle nudge, I would appreciate at least getting feedback on whether this is an acceptable workaround, since that\u0027s currently breaking the upcoming Electron 17 release. Thanks!",
+      "revId": "2d5d454c75998e3a5fc82d552fcea3faf65e8239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
