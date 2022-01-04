@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b71f1ba_fa2ca4e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-04T13:06:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "9ffa922b7e0cb2c4d4acca00ff34406ab2c04a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ae5b98c_d3ee71cc",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-01-04T12:55:33Z",
       "side": 1,
       "message": "When I think of a guard region I think of changing protection level of a region which would be commit granularity.\n\nSince we sometimes actually need to allocate here, I assume we have to go with allocation granularity?",
+      "range": {
+        "startLine": 81,
+        "startChar": 28,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "9ffa922b7e0cb2c4d4acca00ff34406ab2c04a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bc2a1f_4a3a681e",
+        "filename": "src/base/virtual-address-space.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-04T13:06:38Z",
+      "side": 1,
+      "message": "Right, here we need allocation_granularity since we are actually allocating pages. However, in VirtualAddressSubspace we also need allocation_granularity on Windows I believe since we must still split the underlying placeholder mapping for the guard region through VirtualAlloc/VirtualFree.\n\nHow about we rename the method to `AllocateGuardRegion` and `FreeGuardRegion`? That would make the requirement of allocation_granularity more intuitive (I think) while still making it clear that no regular pages are allocated (e.g. you can\u0027t later change their permissions with SetPagePermissions)",
+      "parentUuid": "8ae5b98c_d3ee71cc",
       "range": {
         "startLine": 81,
         "startChar": 28,
