@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f803772b_9032aa28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-04T10:39:29Z",
+      "side": 1,
+      "message": "ptal.\nI\u0027m not sure whether this is intentional or a bug in base::optional, but let\u0027s first fix the crashes before investigating further.",
+      "revId": "1f78c1ab032ae2d0cf09c5b9de9978e931c520a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
