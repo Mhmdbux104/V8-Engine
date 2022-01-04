@@ -16,6 +16,23 @@
       "message": "Hey Hannes,\n\nHere\u0027s a small adjustment to the heap OWNERS file to align src/objects and src/heap/*factory* ownership.\n\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "be70fbd92deb59a4f13f552e09e5fbe2a3fe189c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd17f0e6_1544c852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-04T10:19:10Z",
+      "side": 1,
+      "message": "Friendly ping",
+      "revId": "be70fbd92deb59a4f13f552e09e5fbe2a3fe189c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
