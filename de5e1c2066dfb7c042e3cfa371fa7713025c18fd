@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "116b7e48_cd69004b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-04T07:19:38Z",
+      "side": 1,
+      "message": "In general it is good to introduce code in the CL that uses it. The reason is that the reviewer cannot judge the usefulness of code if it is not used, and in the CL that then uses it they don\u0027t see the code anymore.",
+      "parentUuid": "a801b51c_9a2f1b9f",
+      "range": {
+        "startLine": 934,
+        "startChar": 9,
+        "endLine": 934,
+        "endChar": 37
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57583084_b9f0500a",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "As mentioned before, the Zone will be passed to EvaluateInitExpression. LoadElemSegment returns a bool so there should not be any dangling pointers.",
       "parentUuid": "4ce491cd_59399614",
+      "range": {
+        "startLine": 1350,
+        "startChar": 31,
+        "endLine": 1350,
+        "endChar": 36
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4a0d21_6fdce004",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-04T07:19:38Z",
+      "side": 1,
+      "message": "I think you should add a comment somewhere which explains this Zone parameter as a performance optimization. Otherwise the code pattern here looks unexpected, and as I describe above, as a footgun. You could consider making a private LoadElemSegmentImpl function which takes the Zone as a parameter, and a public LoadElemSegment function that allocates the Zone and calls LoadElemSegmentImpl. I\u0027m not sure though if that\u0027s worth it. Up to you.",
+      "parentUuid": "dfe776ed_ec1a75a0",
       "range": {
         "startLine": 1350,
         "startChar": 31,
