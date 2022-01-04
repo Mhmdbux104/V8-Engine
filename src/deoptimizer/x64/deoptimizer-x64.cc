@@ -31,6 +31,9 @@ const int Deoptimizer::kEagerWithResumeDeoptExitSize =
 const int Deoptimizer::kEagerWithResumeImmedArgs1PcOffset = 5;
 const int Deoptimizer::kEagerWithResumeImmedArgs2PcOffset = 13;
 
+const int Deoptimizer::kAdaptShadowStackOffsetToSubtract = 7;
+const int Deoptimizer::kInterpreterEntryAdaptShadowStackOffsetToSubtract = 9;
+
 Float32 RegisterValues::GetFloatRegister(unsigned n) const {
   return Float32::FromBits(
       static_cast<uint32_t>(double_registers_[n].get_bits()));
