@@ -40,6 +40,14 @@ class V8_BASE_EXPORT LsanVirtualAddressSpace final
     return vas_->SetPagePermissions(address, size, permissions);
   }
 
+  bool CreateGuardRegion(Address address, size_t size) override {
+    return vas_->CreateGuardRegion(address, size);
+  }
+
+  bool DestroyGuardRegion(Address address, size_t size) override {
+    return vas_->DestroyGuardRegion(address, size);
+  }
+
   bool CanAllocateSubspaces() override { return vas_->CanAllocateSubspaces(); }
 
   std::unique_ptr<VirtualAddressSpace> AllocateSubspace(
