@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4253060_f147cc2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-04T15:53:53Z",
+      "side": 1,
+      "message": "Thanks again Paolo! Also for structuring the CL so that it\u0027s easily visible what you had to change from the original implementation.\n\nLGTM from my side % resolving the arm64 simulator issue (which I believe should be due to FP params going into GP registers). Any suggestions how to make this easier to spot in the future are welcome!",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbafef1_5d72c991",
@@ -66,6 +83,30 @@
       "writtenOn": "2022-01-04T14:12:36Z",
       "side": 1,
       "message": "This is the only real change I had to make. The original code expected the callable to be passed as the last parameter, but now I see that we pass a WasmApiFunctionRef as first param and we can retrieve the callable from there.",
+      "range": {
+        "startLine": 7401,
+        "startChar": 0,
+        "endLine": 7403,
+        "endChar": 77
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5f71d17_6d2d8716",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7403,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-04T15:53:53Z",
+      "side": 1,
+      "message": "Some code archaeology led me to a recent CL by Manos that seems to change this: https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/48b2b8917691de37c08c59d9635cccf1be8ba460\nSo I assume your current way of reading the ref from the first argument is correct.",
+      "parentUuid": "0dbafef1_5d72c991",
       "range": {
         "startLine": 7401,
         "startChar": 0,
