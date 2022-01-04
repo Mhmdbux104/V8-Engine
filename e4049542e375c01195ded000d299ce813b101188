@@ -162,6 +162,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5dd6f2d_24ec35f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-04T16:14:31Z",
+      "side": 1,
+      "message": "Sounds good, thanks for the update. Happy new year!",
+      "parentUuid": "ced15a1f_6425fe26",
+      "revId": "e4049542e375c01195ded000d299ce813b101188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00684f1f_b0d6e860",
