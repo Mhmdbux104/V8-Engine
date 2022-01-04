@@ -33,6 +33,24 @@
       "message": "lgtm",
       "revId": "7d41ea328bb38cb46e6eb3be20211a264e19dd4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dc5d5f9_0154a278",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-04T10:49:20Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "da08225b_8d527b0b",
+      "revId": "7d41ea328bb38cb46e6eb3be20211a264e19dd4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
