@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4e10af8_3395e471",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-04T09:45:49Z",
+      "side": 1,
+      "message": "Ack, I left a TODO to enable this unconditionally. I think it makes sense to land this as a separate CL to measure the performance / code size impact separately, and to make it easier to revert if needed.",
+      "parentUuid": "e635c436_055ff121",
+      "range": {
+        "startLine": 187,
+        "startChar": 5,
+        "endLine": 187,
+        "endChar": 44
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38541c53_72f1c113",
@@ -78,6 +102,30 @@
       "writtenOn": "2021-12-10T09:09:39Z",
       "side": 1,
       "message": "Could this be \"deferred\" to the end of the builtin, with a jmp to the bound time_for_call after the movq, to move this out of the way of the common path?",
+      "range": {
+        "startLine": 1352,
+        "startChar": 0,
+        "endLine": 1363,
+        "endChar": 75
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "592f759a_01b7a5ba",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-04T09:45:49Z",
+      "side": 1,
+      "message": "I think that\u0027s difficult because the address of the movq is computed based on the {interpreter_entry_return_pc_offset} (set below) and {Deoptimizer::kInterpreterEntryAdaptShadowStackOffsetToSubtract}.\n\nIf we move this code to the end, the distance would change whenever someone changes anything in-between. It might also depend on other flags that change the code that the MacroAssembler generates. I don\u0027t expect the unconditional jmp to be noticable in performance, so can we postpone this until we see that it\u0027s a problem?",
+      "parentUuid": "38541c53_72f1c113",
       "range": {
         "startLine": 1352,
         "startChar": 0,
@@ -124,6 +172,30 @@
       "writtenOn": "2021-12-10T09:09:39Z",
       "side": 1,
       "message": "was this previously unbalanced and we never noticed?",
+      "range": {
+        "startLine": 4414,
+        "startChar": 0,
+        "endLine": 4415,
+        "endChar": 14
+      },
+      "revId": "f162f0631cd68b321836a20ec478247ec3877e21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7d9b10_8c2d6c00",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4415,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-04T09:45:49Z",
+      "side": 1,
+      "message": "Looks like it. I will pull this out to a separate CL.",
+      "parentUuid": "b2fa18e0_b427c801",
       "range": {
         "startLine": 4414,
         "startChar": 0,
