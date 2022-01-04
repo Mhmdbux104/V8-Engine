@@ -33,6 +33,24 @@
       "message": "Luca, I believe you need to request merge first on the issue. What\u0027s the reason for the backport? IME it\u0027s usually for security bugs.",
       "revId": "cbc7f8b2a2cd013db9091754299785631cba0353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55220d39_af84726f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450992
+      },
+      "writtenOn": "2022-01-04T16:03:44Z",
+      "side": 1,
+      "message": "Ah, was not aware of that. We are aware of at least 3 \"in the wild\" crashes in Deno that are caused by this bug, one of which is in the most popular Postgres driver library for Deno so it is affecting a bunch of people. These users are all unable to upgrade Deno until this is rolled into a V8 release. We\u0027d love to get this into the 9.8 branch, because that is what we are currently on (although also backporting to 9.7 would be even more ideal).\n\nhttps://v8.dev/docs/merge-patch says that \"severe stability bugs\" qualify for backporting, and I would argue this is a severe stability bug.\n\nI have opened an issue here, but I can not add the right labels myself: https://bugs.chromium.org/p/v8/issues/detail?id\u003d12519.",
+      "parentUuid": "f19ebbac_a9448fa5",
+      "revId": "cbc7f8b2a2cd013db9091754299785631cba0353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
