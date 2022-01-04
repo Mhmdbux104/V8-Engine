@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d06dc5_f1535a83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:35:51Z",
+      "side": 1,
+      "message": "That\u0027s really nice! Thanks, Piotr.\nJust a few comments...",
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eded1574_3a50f376",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:35:51Z",
+      "side": 1,
+      "message": "This is quite complicated for a single line.\nCan we use a bash file instead to improve readability?",
+      "range": {
+        "startLine": 3134,
+        "startChar": 0,
+        "endLine": 3150,
+        "endChar": 12
+      },
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86e59f25_e83f884f",
+        "filename": "bazel/requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-04T15:35:51Z",
+      "side": 1,
+      "message": "If this is generated from requirements.in, can we run pip-compile during compilation? (Disclaimer: I don\u0027t use python, don\u0027t know much about pip)",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
