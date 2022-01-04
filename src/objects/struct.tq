@@ -20,3 +20,8 @@ extern class AccessorPair extends Struct {
   getter: Object;
   setter: Object;
 }
+
+extern class ErrorStack extends Struct {
+  call_site_infos_or_formatted_stack: FixedArray|JSAny;
+  limit_or_stack_frame_infos: Smi|FixedArray|Undefined;
+}

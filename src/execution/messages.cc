@@ -499,7 +499,7 @@ MaybeHandle<JSObject> ErrorUtils::Construct(Isolate* isolate,
 
   return ErrorUtils::Construct(isolate, target, new_target, message, options,
                                mode, caller,
-                               ErrorUtils::StackTraceCollection::kDetailed);
+                               ErrorUtils::StackTraceCollection::kEnabled);
 }
 
 MaybeHandle<JSObject> ErrorUtils::Construct(
@@ -575,16 +575,12 @@ MaybeHandle<JSObject> ErrorUtils::Construct(
   }
 
   switch (stack_trace_collection) {
-    case StackTraceCollection::kDetailed:
-      RETURN_ON_EXCEPTION(
-          isolate, isolate->CaptureAndSetDetailedStackTrace(err), JSObject);
-      V8_FALLTHROUGH;
-    case StackTraceCollection::kSimple:
+    case StackTraceCollection::kEnabled:
       RETURN_ON_EXCEPTION(
           isolate, isolate->CaptureAndSetSimpleStackTrace(err, mode, caller),
           JSObject);
       break;
-    case StackTraceCollection::kNone:
+    case StackTraceCollection::kDisabled:
       break;
   }
   return err;
@@ -710,7 +706,7 @@ Handle<JSObject> ErrorUtils::MakeGenericError(
   // The call below can't fail because constructor is a builtin.
   DCHECK(constructor->shared().HasBuiltinId());
   return ErrorUtils::Construct(isolate, constructor, constructor, msg, options,
-                               mode, no_caller, StackTraceCollection::kDetailed)
+                               mode, no_caller, StackTraceCollection::kEnabled)
       .ToHandleChecked();
 }
 
@@ -992,6 +988,95 @@ Object ErrorUtils::ThrowLoadFromNullOrUndefined(Isolate* isolate,
     isolate->Throw(*error);
   }
   return ReadOnlyRoots(isolate).exception();
+}
+
+// static
+MaybeHandle<Object> ErrorUtils::GetFormattedStack(
+    Isolate* isolate, Handle<JSObject> error_object) {
+  Handle<Object> error_stack_or_undefined = JSReceiver::GetDataProperty(
+      error_object, isolate->factory()->error_stack_symbol());
+  if (error_stack_or_undefined->IsUndefined(isolate)) {
+    return error_stack_or_undefined;
+  }
+  Handle<ErrorStack> error_stack =
+      Handle<ErrorStack>::cast(error_stack_or_undefined);
+  if (error_stack->HasFormattedStack()) {
+    return handle(error_stack->formatted_stack(), isolate);
+  }
+  ErrorStack::EnsureStackFrameInfos(isolate, error_stack);
+  Handle<FixedArray> call_site_infos =
+      handle(error_stack->call_site_infos(), isolate);
+  Handle<Object> formatted_stack;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, formatted_stack,
+      FormatStackTrace(isolate, Handle<JSObject>::cast(error_object),
+                       call_site_infos),
+      Object);
+  error_stack->set_formatted_stack(*formatted_stack);
+  return formatted_stack;
+}
+
+// static
+void ErrorUtils::SetFormattedStack(Isolate* isolate,
+                                   Handle<JSObject> error_object,
+                                   Handle<Object> formatted_stack) {
+  Handle<Object> error_stack_or_undefined = JSReceiver::GetDataProperty(
+      error_object, isolate->factory()->error_stack_symbol());
+  if (error_stack_or_undefined->IsUndefined()) {
+    Handle<ErrorStack> error_stack = isolate->factory()->NewErrorStack(
+        formatted_stack, isolate->factory()->undefined_value());
+    JSObject::AddProperty(isolate, error_object,
+                          isolate->factory()->error_stack_symbol(), error_stack,
+                          DONT_ENUM);
+  } else {
+    Handle<ErrorStack> error_stack =
+        Handle<ErrorStack>::cast(error_stack_or_undefined);
+    ErrorStack::EnsureStackFrameInfos(isolate, error_stack);
+    error_stack->set_formatted_stack(*formatted_stack);
+  }
+}
+
+// TODO(bmeurer)
+// static
+void ErrorStack::EnsureStackFrameInfos(Isolate* isolate,
+                                       Handle<ErrorStack> error_stack) {
+  if (!error_stack->limit_or_stack_frame_infos().IsSmi()) {
+    return;
+  }
+  int limit = Smi::cast(error_stack->limit_or_stack_frame_infos()).value();
+  Handle<FixedArray> call_site_infos(error_stack->call_site_infos(), isolate);
+  Handle<FixedArray> stack_frame_infos =
+      isolate->factory()->NewFixedArray(call_site_infos->length());
+  int index = 0;
+  for (int i = 0; i < call_site_infos->length(); ++i) {
+    Handle<CallSiteInfo> call_site_info(
+        CallSiteInfo::cast(call_site_infos->get(i)), isolate);
+    if (call_site_info->IsAsync()) {
+      break;
+    }
+    Handle<Script> script;
+    if (!CallSiteInfo::GetScript(isolate, call_site_info).ToHandle(&script) ||
+        !script->IsSubjectToDebugging()) {
+      continue;
+    }
+    Handle<StackFrameInfo> stack_frame_info =
+        isolate->factory()->NewStackFrameInfo(
+            script, CallSiteInfo::GetSourcePosition(call_site_info),
+            CallSiteInfo::GetFunctionDebugName(call_site_info),
+            call_site_info->IsConstructor());
+    stack_frame_infos->set(index++, *stack_frame_info);
+  }
+  stack_frame_infos =
+      FixedArray::ShrinkOrEmpty(isolate, stack_frame_infos, index);
+  if (limit < 0 && -limit < index) {
+    stack_frame_infos =
+        FixedArray::ShrinkOrEmpty(isolate, stack_frame_infos, -limit);
+  } else if (limit >= 0 && limit < call_site_infos->length()) {
+    call_site_infos =
+        FixedArray::ShrinkOrEmpty(isolate, call_site_infos, limit);
+  }
+  error_stack->set_call_site_infos(*call_site_infos);
+  error_stack->set_limit_or_stack_frame_infos(*stack_frame_infos);
 }
 
 }  // namespace internal

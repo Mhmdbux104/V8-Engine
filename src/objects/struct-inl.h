@@ -26,8 +26,6 @@ TQ_OBJECT_CONSTRUCTORS_IMPL(AccessorPair)
 
 NEVER_READ_ONLY_SPACE_IMPL(AccessorPair)
 
-TQ_OBJECT_CONSTRUCTORS_IMPL(ClassPositions)
-
 Object AccessorPair::get(AccessorComponent component) {
   return component == ACCESSOR_GETTER ? getter() : setter();
 }
@@ -60,6 +58,25 @@ void AccessorPair::SetComponents(Object getter, Object setter) {
 bool AccessorPair::Equals(Object getter_value, Object setter_value) {
   return (getter() == getter_value) && (setter() == setter_value);
 }
+
+TQ_OBJECT_CONSTRUCTORS_IMPL(ClassPositions)
+
+NEVER_READ_ONLY_SPACE_IMPL(ErrorStack)
+TQ_OBJECT_CONSTRUCTORS_IMPL(ErrorStack)
+
+bool ErrorStack::HasFormattedStack() const {
+  return !call_site_infos_or_formatted_stack().IsFixedArray();
+}
+
+ACCESSORS_RELAXED_CHECKED(ErrorStack, formatted_stack, Object,
+                          kCallSiteInfosOrFormattedStackOffset,
+                          !limit_or_stack_frame_infos().IsSmi())
+
+bool ErrorStack::HasCallSiteInfos() const { return !HasFormattedStack(); }
+
+ACCESSORS_RELAXED_CHECKED(ErrorStack, call_site_infos, FixedArray,
+                          kCallSiteInfosOrFormattedStackOffset,
+                          !HasFormattedStack())
 
 }  // namespace internal
 }  // namespace v8

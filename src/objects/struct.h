@@ -89,6 +89,26 @@ class ClassPositions
   TQ_OBJECT_CONSTRUCTORS(ClassPositions)
 };
 
+// TODO(bmeurer): Move to separate error-stack.h
+class ErrorStack : public TorqueGeneratedErrorStack<ErrorStack, Struct> {
+ public:
+  NEVER_READ_ONLY_SPACE
+
+  inline bool HasFormattedStack() const;
+  DECL_ACCESSORS(formatted_stack, Object)
+  inline bool HasCallSiteInfos() const;
+  DECL_ACCESSORS(call_site_infos, FixedArray)
+
+  static void EnsureStackFrameInfos(Isolate* isolate,
+                                    Handle<ErrorStack> error_stack);
+
+  // TODO(bmeurer): DECL_VERIFIER(ErrorStack)
+
+  using BodyDescriptor = StructBodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(ErrorStack)
+};
+
 }  // namespace internal
 }  // namespace v8
 
