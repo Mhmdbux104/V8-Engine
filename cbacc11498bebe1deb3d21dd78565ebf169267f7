@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "cbacc11498bebe1deb3d21dd78565ebf169267f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ee72c4c_25e3e26f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-04T10:10:24Z",
+      "side": 1,
+      "message": "do we also need to drop an entry in the shadow stack?",
+      "range": {
+        "startLine": 1889,
+        "startChar": 4,
+        "endLine": 1891,
+        "endChar": 30
+      },
+      "revId": "cbacc11498bebe1deb3d21dd78565ebf169267f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
