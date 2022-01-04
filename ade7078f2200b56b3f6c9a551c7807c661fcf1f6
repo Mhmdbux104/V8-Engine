@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97e4d8f3_a2d972c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-04T10:49:48Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11698159_6e99973a",
@@ -37,6 +54,30 @@
       "writtenOn": "2022-01-04T09:30:09Z",
       "side": 1,
       "message": "I find it a bit unsettling that the spilling code is all over the place, like, where is the corresponding spill for {reg}? I tried to find it, and it seems to be distributed over many places, I\u0027m confused.",
+      "range": {
+        "startLine": 2422,
+        "startChar": 6,
+        "endLine": 2422,
+        "endChar": 39
+      },
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1c67b1e_59e05021",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-04T10:49:48Z",
+      "side": 1,
+      "message": "+1 to the idea in general, although I\u0027m not sure what different approach to take with spilling. Are there some invariants that hold for spilled registers, e.g. if a sibling is spilled, then the actual register should be spilled too? If so, we might add some verification for them, after all registers are allocated (but that sounds more like a cleanup project and could be done in a follow-up CL).",
+      "parentUuid": "2c9e62e0_de1c7037",
       "range": {
         "startLine": 2422,
         "startChar": 6,
