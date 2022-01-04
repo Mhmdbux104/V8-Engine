@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b4b17e4_b32d97ea",
+        "filename": ".bazelrc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-04T23:04:08Z",
+      "side": 1,
+      "message": "You could do it in your environment (e.g. `export CC\u003dclang` in ~/.profile or `build --config\u003dclang` in ~/.bazelrc), but I\u0027m not aware of any way to handle it here.",
+      "parentUuid": "075fc275_4be753d5",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f845e0c7_1167177b",
         "filename": "BUILD.bazel",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-04T15:17:10Z",
       "side": 1,
       "message": "Seems unrelated to GCC issue. Can we move this to a new CL and use @v8//bazel/config?",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5be675b_a90ab999",
+        "filename": "BUILD.bazel",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-04T23:04:08Z",
+      "side": 1,
+      "message": "I had to add `:is_fastbuild` and a bunch of other `:is_xxx` settings to bazel/config/BUILD.bazel, so I moved the lone `:is_debug` from BUILD.bazel there as well, for the sake of consistency.\n\nIn my mind, this is related, but please let me know if you still disagree and I\u0027ll split it to another CL.",
+      "parentUuid": "f845e0c7_1167177b",
       "range": {
         "startLine": 287,
         "startChar": 7,
