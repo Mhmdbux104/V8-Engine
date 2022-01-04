@@ -299,6 +299,30 @@
       },
       "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c15ba0_1c04b1ec",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-04T08:36:53Z",
+      "side": 1,
+      "message": "I added a couple of comments, and moved the allocation of the Zone inside LoadElemSegment.",
+      "parentUuid": "ca4a0d21_6fdce004",
+      "range": {
+        "startLine": 1350,
+        "startChar": 31,
+        "endLine": 1350,
+        "endChar": 36
+      },
+      "revId": "de5e1c2066dfb7c042e3cfa371fa7713025c18fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
