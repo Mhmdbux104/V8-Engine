@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad7f46d_b3fdfcba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-04T21:44:42Z",
+      "side": 1,
+      "message": "I am a little confused about how to fix this. I added a generic function that takes `AnyCType` args:\n\n  #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS\n    static AnyCType AddAllFastCallbackNoOptionsPatch(\n        AnyCType receiver, AnyCType should_fallback, AnyCType arg_i32,\n        AnyCType arg_u32, AnyCType arg_i64, AnyCType arg_u64, AnyCType arg_f32,\n        AnyCType arg_f64) {\n      AnyCType ret;\n      ret.double_value \u003d AddAllFastCallbackNoOptions(\n          receiver.object_value, should_fallback.bool_value, arg_i32.int32_value,\n          arg_u32.uint32_value, arg_i64.int64_value, arg_u64.uint64_value,\n          arg_f32.float_value, arg_f64.double_value);\n      return ret;\n    }\n  #endif  //  V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS\n\nand registered it with:\n\n    CFunction add_all_c_func_no_options \u003d CFunction::Make(\n        FastCApiObject::AddAllFastCallbackNoOptions V8_IF_USE_SIMULATOR(\n            FastCApiObject::AddAllFastCallbackNoOptionsPatch));\n\nBut the are two problems:\n- the args I get are misplaced by one position, as if there was no \u0027receiver\u0027 first arg, so I get 0 for `receiver` (which should be should_fallback\u003dfalse), -42 for `should_fallback` (which should be arg_i32 \u003d -42), and so on.\n- the two floating point values, besides being misplaced, are still wrong, I still get values that represent (random?) tagged pointers, like it happened with the original AddAllFastCallbackNoOptions.",
+      "parentUuid": "96e30413_e6836187",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dbafef1_5d72c991",
