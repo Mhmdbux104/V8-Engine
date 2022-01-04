@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e8b02d_5ed18c54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-04T12:55:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9ffa922b7e0cb2c4d4acca00ff34406ab2c04a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae5b98c_d3ee71cc",
+        "filename": "src/base/virtual-address-space.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-04T12:55:33Z",
+      "side": 1,
+      "message": "When I think of a guard region I think of changing protection level of a region which would be commit granularity.\n\nSince we sometimes actually need to allocate here, I assume we have to go with allocation granularity?",
+      "range": {
+        "startLine": 81,
+        "startChar": 28,
+        "endLine": 81,
+        "endChar": 50
+      },
+      "revId": "9ffa922b7e0cb2c4d4acca00ff34406ab2c04a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
