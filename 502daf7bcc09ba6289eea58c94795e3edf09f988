@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cc774b_cfdeab7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T13:36:21Z",
+      "side": 1,
+      "message": "Do we need to do the same in consume_init_expr (separate CL)?",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "710dfc1b_58cdc524",
@@ -14,6 +31,74 @@
       "writtenOn": "2022-01-05T12:54:44Z",
       "side": 1,
       "message": "Clemens, PTAL.",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207b670f_09ccec4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T13:36:21Z",
+      "side": 1,
+      "message": "Thanks, this looks like a great addition. Left some comments, could be addressed either here or as a separate CL.",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4106a915_e139b9be",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T13:36:21Z",
+      "side": 1,
+      "message": "Why does this behave so differently than the other cases? Can\u0027t we add a \"consume_heap_type\" instead (or reuse/rename \"consume_super_type\")?\n\nWe should also decide whether we want to have validation here or not. The other cases do full validation via the consume_* methods, this one does not. Since it\u0027s not needed, I think we should consistently read the leb values without validation.",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f279d951_ec6c7de2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T13:36:21Z",
+      "side": 1,
+      "message": "This could also just be \"*decoder.pc()\" if we use a consume method for heap types.",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78a1b66_b9f41fbd",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T13:36:21Z",
+      "side": 1,
+      "message": "There is no need to construct the signature in the zone. Since it always returns a single value, you can just use:\nauto sig \u003d FixedSizeSignature\u003cValueType\u003e::Returns(expected);\nFunctionBody body{\u0026sig, ...};",
       "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
