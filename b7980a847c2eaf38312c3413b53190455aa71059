@@ -86,6 +86,30 @@
       },
       "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7edd023_79f41932",
+        "filename": "bazel/requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-05T09:21:30Z",
+      "side": 1,
+      "message": "Fair enough, but when do we need to update these hashes? Does the \"rules_python\" version force jinja2 to be 3.0.3? Can these hashes be stale for long time without a problem?\n\nBtw, would a similar approach work in g3 to generate the inspector files?",
+      "parentUuid": "1d030a0c_3a655f02",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
