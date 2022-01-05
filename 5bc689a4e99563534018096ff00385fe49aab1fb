@@ -108,6 +108,110 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c164c77e_83f5dce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "Regarding the signature, according to the checks in IsSupportedWasmFastApiFunction, we don\u0027t support signature check for Wasm. I guess this needs to be implemented separately (don\u0027t know of a good reason not to support it), so maybe you could leave a TODO about it, too.\n\nRegarding the wrong FP values, after debugging on arm64 sim, it looks like we\u0027re missing to register the CFunctionInfo for the address of the callee with the simulator (as we do in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/external-reference.cc;l\u003d186?q\u003dsrc%2Fcodegen%2Fexternal-reference.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F for JavaScript). Please see my comment in BuildJSFastApiCallWrapper with an idea where to do that.",
+      "parentUuid": "368d3452_b92221fb",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04aa7bba_e08ba42d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "With a few changes in src/compiler/wasm-compiler.cc and with default signature (as commented below), the tests pass for me both on x64 and arm64 simulator. I hope that\u0027s helpful! In general, it seems we\u0027re not optimizing in many edge cases, so it would be good to come up with some error reporting or at least adding TODOs where we plan to add support in follow-up CLs. Thanks again! 😊",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6035a1_2cb399c0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "Also #include \"src/execution/simulator.h\" for the fix below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0981eefd_bc69fada",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7373,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "We could register the address and the signature around here, e.g.\n\n    #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS\n        Address c_functions[] \u003d {c_address};\n        const v8::CFunctionInfo* const c_signatures[] \u003d {c_signature};\n        target-\u003eGetIsolate()-\u003esimulator_data()-\u003eRegisterFunctionsAndSignatures(\n            c_functions, c_signatures, 1);\n    #endif  //  V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS",
+      "range": {
+        "startLine": 7373,
+        "startChar": 4,
+        "endLine": 7373,
+        "endChar": 31
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148b53e7_8749b11d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7385,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "And we also need to create a specific type of ExternalReference here, namely ExternalReference::FAST_C_CALL (as a second param to `Create`).",
+      "range": {
+        "startLine": 7385,
+        "startChar": 62,
+        "endLine": 7385,
+        "endChar": 71
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dbafef1_5d72c991",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -148,6 +252,98 @@
         "startChar": 0,
         "endLine": 7403,
         "endChar": 77
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02a52a5c_76236e12",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7712,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "This is why when `signature` is passed instead of an empty signature, we don\u0027t optimize to the fast path and only call the slow callback. Not sure why this only holds in arm64 simulator and not on x64, though.",
+      "range": {
+        "startLine": 7712,
+        "startChar": 4,
+        "endLine": 7712,
+        "endChar": 17
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb627609_3d729220",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7724,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "Just saw another comment by Georg, this should be an error condition and we shouldn\u0027t silently fail. Not sure what\u0027s the best error reporting in this case, as it shouldn\u0027t simply be a DCHECK I think.\n\n@Clemens do you know if Wasm has some tracing flag for reporting such missed optimization opportunities? Otherwise maybe we could reuse FLAG_trace_opt.",
+      "range": {
+        "startLine": 7724,
+        "startChar": 4,
+        "endLine": 7724,
+        "endChar": 17
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd0fa044_27f5ca44",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7730,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "Another place to log a missed optimization opportunity.",
+      "range": {
+        "startLine": 7730,
+        "startChar": 4,
+        "endLine": 7730,
+        "endChar": 16
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ac0765_976b13e0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-05T14:24:48Z",
+      "side": 1,
+      "message": "Just a note, maybe you could leave a TODO here about it - ideally we want to unroll the bound function until we reach a JSFunction, so this should be a loop, as Georg mentioned in https://chromium-review.googlesource.com/c/v8/v8/+/2718666/31..33/src/compiler/wasm-compiler.cc#b7509.",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
       },
       "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
