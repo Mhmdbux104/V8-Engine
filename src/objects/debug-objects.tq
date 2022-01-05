@@ -84,3 +84,8 @@ extern class StackFrameInfo extends Struct {
   function_name: String;
   flags: SmiTagged<StackFrameInfoFlags>;
 }
+
+extern class ErrorStackData extends Struct {
+  call_site_infos_or_formatted_stack: FixedArray|JSAny;
+  limit_or_stack_frame_infos: Smi|FixedArray;
+}
