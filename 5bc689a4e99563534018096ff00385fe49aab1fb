@@ -141,6 +141,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac32f831_6d505507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "I consider Maya the main reviewer here, but left a few comments. Changes to src/wasm LGTM.",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b470b42d_b0f14667",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "nit: Using kInt64Size instead of 8 gives a better hint about the idea of the check (together with the error message).",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6035a1_2cb399c0",
@@ -212,6 +246,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71ec370f_8026f455",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7389,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "If these are constants, they should be constexpr. Or just inline in the usage below.",
+      "range": {
+        "startLine": 7388,
+        "startChar": 0,
+        "endLine": 7389,
+        "endChar": 36
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6010bab3_743ee2ec",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7398,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "As comments are full sentences, they should end in a period (there are more occurrences below).",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dbafef1_5d72c991",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -253,6 +327,23 @@
         "endLine": 7403,
         "endChar": 77
       },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a340a8ba_2a995e49",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7442,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "\"create\" is misleading here. We create nodes all over the place, but the comments typically say what the resulting code will do. Hence just \"Execute the fast API call.\"?",
       "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -305,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0bcbce5_3901b757",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7724,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "There is no wasm-specific flag (yet), so we could either introduce one, or (preferred) just use FLAG_trace_opt.",
+      "parentUuid": "bb627609_3d729220",
+      "range": {
+        "startLine": 7724,
+        "startChar": 4,
+        "endLine": 7724,
+        "endChar": 17
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd0fa044_27f5ca44",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 4
@@ -345,6 +460,40 @@
         "endLine": 7804,
         "endChar": 37
       },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b4af99_e99fc469",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "Please move this down one instruction so it\u0027s closer to the WasmCode reference.",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b06294d_e7a27b4a",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T16:36:47Z",
+      "side": 1,
+      "message": "These changes look accidental.",
       "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
