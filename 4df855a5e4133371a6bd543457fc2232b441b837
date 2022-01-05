@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72ae950_e4636726",
+        "filename": ".bazelrc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-05T10:28:43Z",
+      "side": 1,
+      "message": "Yeah, it looks like a pretty easy fix. Could you add it once this is merged?",
+      "parentUuid": "295ed8ce_c3d9ef9d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f845e0c7_1167177b",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Fair enough. Could you update @config to @v8//bazel/config?",
       "parentUuid": "f5be675b_a90ab999",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e13e898_a94fdb21",
+        "filename": "BUILD.bazel",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-05T10:28:43Z",
+      "side": 1,
+      "message": "I already updated it yesterday (see patches 11).",
+      "parentUuid": "f4ef20b7_a92ed9f0",
       "range": {
         "startLine": 287,
         "startChar": 7,
