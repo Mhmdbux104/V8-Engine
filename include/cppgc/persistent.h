@@ -118,10 +118,10 @@ class BasicPersistent final : public PersistentBase,
   template <typename U, typename MemberBarrierPolicy,
             typename MemberWeaknessTag, typename MemberCheckingPolicy,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
-  BasicPersistent(internal::BasicMember<U, MemberBarrierPolicy,
-                                        MemberWeaknessTag, MemberCheckingPolicy>
-                      member,
-                  const SourceLocation& loc = SourceLocation::Current())
+  BasicPersistent(
+      internal::BasicMember<U, MemberBarrierPolicy, MemberWeaknessTag,
+                            MemberCheckingPolicy>& member,
+      const SourceLocation& loc = SourceLocation::Current())
       : BasicPersistent(member.Get(), loc) {}
 
   ~BasicPersistent() { Clear(); }
@@ -160,8 +160,7 @@ class BasicPersistent final : public PersistentBase,
             typename = std::enable_if_t<std::is_base_of<T, U>::value>>
   BasicPersistent& operator=(
       internal::BasicMember<U, MemberBarrierPolicy, MemberWeaknessTag,
-                            MemberCheckingPolicy>
-          member) {
+                            MemberCheckingPolicy>& member) {
     return operator=(member.Get());
   }
 
@@ -296,8 +295,7 @@ bool operator==(const BasicPersistent<T1, PersistentWeaknessPolicy,
                                       PersistentLocationPolicy,
                                       PersistentCheckingPolicy>& p,
                 BasicMember<T2, MemberWeaknessTag, MemberWriteBarrierPolicy,
-                            MemberCheckingPolicy>
-                    m) {
+                            MemberCheckingPolicy>& m) {
   return p.Get() == m.Get();
 }
 
@@ -309,8 +307,7 @@ bool operator!=(const BasicPersistent<T1, PersistentWeaknessPolicy,
                                       PersistentLocationPolicy,
                                       PersistentCheckingPolicy>& p,
                 BasicMember<T2, MemberWeaknessTag, MemberWriteBarrierPolicy,
-                            MemberCheckingPolicy>
-                    m) {
+                            MemberCheckingPolicy>& m) {
   return !(p == m);
 }
 
@@ -319,8 +316,7 @@ template <typename T1, typename MemberWriteBarrierPolicy,
           typename T2, typename PersistentWeaknessPolicy,
           typename PersistentLocationPolicy, typename PersistentCheckingPolicy>
 bool operator==(BasicMember<T2, MemberWeaknessTag, MemberWriteBarrierPolicy,
-                            MemberCheckingPolicy>
-                    m,
+                            MemberCheckingPolicy>& m,
                 const BasicPersistent<T1, PersistentWeaknessPolicy,
                                       PersistentLocationPolicy,
                                       PersistentCheckingPolicy>& p) {
@@ -332,8 +328,7 @@ template <typename T1, typename MemberWriteBarrierPolicy,
           typename T2, typename PersistentWeaknessPolicy,
           typename PersistentLocationPolicy, typename PersistentCheckingPolicy>
 bool operator!=(BasicMember<T2, MemberWeaknessTag, MemberWriteBarrierPolicy,
-                            MemberCheckingPolicy>
-                    m,
+                            MemberCheckingPolicy>& m,
                 const BasicPersistent<T1, PersistentWeaknessPolicy,
                                       PersistentLocationPolicy,
                                       PersistentCheckingPolicy>& p) {
