@@ -39,6 +39,30 @@
       },
       "revId": "cbacc11498bebe1deb3d21dd78565ebf169267f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d644c6_87fd33e7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1891,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T14:14:07Z",
+      "side": 1,
+      "message": "I am not sure actually. I just extracted this from Michael\u0027s CL, so I assume it\u0027s correct. I didn\u0027t setup the hardware yet to test any of this. I\u0027ll come back to this later, I guess.",
+      "parentUuid": "8ee72c4c_25e3e26f",
+      "range": {
+        "startLine": 1889,
+        "startChar": 4,
+        "endLine": 1891,
+        "endChar": 30
+      },
+      "revId": "cbacc11498bebe1deb3d21dd78565ebf169267f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
