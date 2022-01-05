@@ -46,6 +46,30 @@
       },
       "revId": "d7c86781b96d3e05a4ce280c8db45395f21a0d1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e88b218_7f449099",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-05T09:16:32Z",
+      "side": 1,
+      "message": "Okay, fair enough. I guess I can update \"external/v8\" in the Copybara script.",
+      "parentUuid": "a6c57d1e_9298d5c4",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 30
+      },
+      "revId": "d7c86781b96d3e05a4ce280c8db45395f21a0d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
