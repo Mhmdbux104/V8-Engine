@@ -169,6 +169,30 @@
       },
       "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bc1b90e_b36b66a6",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2422,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T09:23:18Z",
+      "side": 1,
+      "message": "Indeed, this is fixed via https://crrev.com/c/3359615 as well.",
+      "parentUuid": "c85e4555_73ac4625",
+      "range": {
+        "startLine": 2422,
+        "startChar": 6,
+        "endLine": 2422,
+        "endChar": 39
+      },
+      "revId": "ade7078f2200b56b3f6c9a551c7807c661fcf1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
