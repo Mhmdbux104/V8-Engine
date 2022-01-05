@@ -632,6 +632,16 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     return false;
   }
 
+  Handle<Object> Get(Handle<JSObject> holder, uint32_t index) final {
+    Isolate* isolate = holder->GetIsolate();
+    InternalIndex entry = Subclass::GetEntryForIndexImpl(
+        isolate, *holder, holder->elements(), index, ALL_PROPERTIES);
+    if (entry.is_not_found()) {
+      return isolate->factory()->undefined_value();
+    }
+    return Subclass::GetInternalImpl(holder, entry);
+  }
+
   Handle<Object> Get(Handle<JSObject> holder, InternalIndex entry) final {
     return Subclass::GetInternalImpl(holder, entry);
   }
