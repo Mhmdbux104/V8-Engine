@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "295ed8ce_c3d9ef9d",
+        "filename": ".bazelrc",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-05T09:29:01Z",
+      "side": 1,
+      "message": "I think this will break our CI:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipes/v8/bazel.py;drc\u003d02a0f217083f2ae2cd72697ade27ff7b832a320a;l\u003d36\n\nBut I am not opposed to it, we should add a \"--config\u003dclang\" in the recipe.",
+      "parentUuid": "7b4b17e4_b32d97ea",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 21
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f845e0c7_1167177b",
         "filename": "BUILD.bazel",
         "patchSetId": 10
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I had to add `:is_fastbuild` and a bunch of other `:is_xxx` settings to bazel/config/BUILD.bazel, so I moved the lone `:is_debug` from BUILD.bazel there as well, for the sake of consistency.\n\nIn my mind, this is related, but please let me know if you still disagree and I\u0027ll split it to another CL.",
       "parentUuid": "f845e0c7_1167177b",
+      "range": {
+        "startLine": 287,
+        "startChar": 7,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "4df855a5e4133371a6bd543457fc2232b441b837",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4ef20b7_a92ed9f0",
+        "filename": "BUILD.bazel",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-05T09:29:01Z",
+      "side": 1,
+      "message": "Fair enough. Could you update @config to @v8//bazel/config?",
+      "parentUuid": "f5be675b_a90ab999",
       "range": {
         "startLine": 287,
         "startChar": 7,
