@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f97a3f_46cef48e",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-05T16:54:19Z",
+      "side": 1,
+      "message": "The implementation used OrderedHashMap as the intermediate store for keeping orders of the addition and reducing the burden of adding items to the store. Since OrderedHashMap is not yet been ported to torque, and comments about the port https://chromium.googlesource.com/v8/v8.git/+/34539bef2860c2ba08633ad848ebbdbb022322ef/src/builtins/base.tq#204, I find implementing the new methods in C++ might be the most straightforward way to do it.",
+      "range": {
+        "startLine": 1548,
+        "startChar": 5,
+        "endLine": 1548,
+        "endChar": 25
+      },
+      "revId": "d041b55e9341d23f031135abf74b6b80699ee6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

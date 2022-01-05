@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da7cbf1_d3c72b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-05T16:54:19Z",
+      "side": 1,
+      "message": "Hey, shu, this patch is ready for review, PTAL :)",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
