@@ -108,6 +108,8 @@ extern macro AllocateJSArray(
     constexpr AllocationFlag): JSArray;
 extern macro AllocateJSArray(constexpr ElementsKind, Map, intptr, Smi): JSArray;
 extern macro AllocateJSArray(constexpr ElementsKind, Map, Smi, Smi): JSArray;
+extern macro AllocateJSArray(
+    constexpr ElementsKind, Map, Smi, Smi, constexpr AllocationFlag): JSArray;
 extern macro AllocateJSArray(Map, FixedArrayBase, Smi): JSArray;
 
 macro LoadElementNoHole<T : type extends FixedArrayBase>(

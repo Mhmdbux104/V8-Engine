@@ -1714,6 +1714,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     SimpleInstallFunction(isolate_, array_function, "isArray",
                           Builtin::kArrayIsArray, 1, true);
+    SimpleInstallFunction(isolate_, array_function, "withCapacity",
+                          Builtin::kArrayWithCapacity, 1, false);
     SimpleInstallFunction(isolate_, array_function, "from", Builtin::kArrayFrom,
                           1, false);
     SimpleInstallFunction(isolate_, array_function, "of", Builtin::kArrayOf, 0,

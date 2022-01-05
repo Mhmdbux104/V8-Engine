@@ -24,4 +24,40 @@ javascript builtin ArrayIsArray(js-implicit context: NativeContext)(arg: JSAny):
     }
   }
 }
+
+const kMaxFastArrayLength:
+    constexpr int31 generates 'JSArray::kMaxFastArrayLength';
+
+// Allocates an empty array with a specified capacity, so that it needn't resize
+// when the caller pushes values.
+javascript builtin ArrayWithCapacity(js-implicit context: NativeContext)(
+    arg: JSAny): JSAny {
+  let capacity: Smi = 0;
+  typeswitch (arg) {
+    case (s: Smi): {
+      capacity = s;
+
+      // Clamp capacity to valid range.
+      if (capacity < 0) {
+        capacity = 0;
+      }
+      if (capacity > kMaxFastArrayLength) {
+        capacity = kMaxFastArrayLength;
+      }
+    }
+    case (JSAny): {
+      // Nothing to do. We could imagine coercing the argument to an array
+      // index, but the observable behavior doesn't change since the argument is
+      // a non-binding hint on internal behavior.
+    }
+  }
+
+  const nativeContext: NativeContext = LoadNativeContext(context);
+  const map: Map =
+      LoadJSArrayElementsMap(ElementsKind::PACKED_SMI_ELEMENTS, nativeContext);
+  return AllocateJSArray(
+      ElementsKind::PACKED_SMI_ELEMENTS, map, capacity, 0,
+      AllocationFlag::kAllowLargeObjectAllocation);
+}
+
 }  // namespace array
