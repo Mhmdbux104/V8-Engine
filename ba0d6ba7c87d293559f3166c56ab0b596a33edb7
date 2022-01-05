@@ -16,6 +16,40 @@
       "message": "Thanks for the review!",
       "revId": "ba0d6ba7c87d293559f3166c56ab0b596a33edb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db06346b_6b1703b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T15:35:34Z",
+      "side": 1,
+      "message": "Thanks, much better! Does Gerrit not carry over LGTMs to newer patch sets any more? Anyway, still LGTM with another nit (maybe I miss the reason to splatter the implementation like it currently is).",
+      "revId": "ba0d6ba7c87d293559f3166c56ab0b596a33edb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb68a8a8_38ca325c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-05T15:35:34Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be simpler to just rename this to consume_heap_type, and move the implementation of value_type_reader::consume_heap_type here? It feels like this should be a method of the Decoder.",
+      "revId": "ba0d6ba7c87d293559f3166c56ab0b596a33edb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
