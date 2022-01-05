@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df768b45_fca2e15a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-05T15:28:41Z",
+      "side": 1,
+      "message": "We could do so, but it would be more complicated, since we would have to reimplement verification, so it would undo some of the benefits of having a unified treatment of all expressions. We could elect to do it for less expressions, e.g. only for i32 constants.",
+      "parentUuid": "37cc774b_cfdeab7a",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "710dfc1b_58cdc524",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68b4b52_308a0520",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-05T15:28:41Z",
+      "side": 1,
+      "message": "Let us keep consume methods as they are more convenient. We might want to parametrize them with a ValidationFlag in the future.\nFor now, I moved the utility of consume_super_type into a function in value_type_reader.",
+      "parentUuid": "4106a915_e139b9be",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f279d951_ec6c7de2",
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a48b24_440da0f4",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-05T15:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f279d951_ec6c7de2",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78a1b66_b9f41fbd",
@@ -99,6 +153,24 @@
       "writtenOn": "2022-01-05T13:36:21Z",
       "side": 1,
       "message": "There is no need to construct the signature in the zone. Since it always returns a single value, you can just use:\nauto sig \u003d FixedSizeSignature\u003cValueType\u003e::Returns(expected);\nFunctionBody body{\u0026sig, ...};",
+      "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a3c4cb_db63eb7e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-05T15:28:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78a1b66_b9f41fbd",
       "revId": "502daf7bcc09ba6289eea58c94795e3edf09f988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
