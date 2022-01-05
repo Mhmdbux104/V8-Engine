@@ -1887,14 +1887,13 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
   __ Drop(offsetToPC / kSystemPointerSize);
 
   // Replace the builtin index Smi on the stack with the instruction start
-  // address of the builtin from the builtins table, and then Ret to this
-  // address
-  __ movq(kScratchRegister, Operand(rsp, 0));
+  // address of the builtin from the builtins table. Then jump to the entry
+  // (instead of pushing the address and returning to it) because a hardware
+  // shadow stack won't accept returning to an address that we didn't call into.
+  __ popq(kScratchRegister);
   __ movq(kScratchRegister,
           __ EntryFromBuiltinIndexAsOperand(kScratchRegister));
-  __ movq(Operand(rsp, 0), kScratchRegister);
-
-  __ Ret();
+  __ jmp(kScratchRegister);
 }
 }  // namespace
 
