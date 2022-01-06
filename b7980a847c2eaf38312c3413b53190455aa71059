@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e9591e91_e303313d",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-06T07:54:23Z",
+      "side": 1,
+      "message": "Done.\n\nBut now that we have .sh version, do we need .cmd for Windows as well? Note that this works fine on the system that I tested (GitHub Actions), since it ships with Bash.",
+      "parentUuid": "eded1574_3a50f376",
+      "range": {
+        "startLine": 3134,
+        "startChar": 0,
+        "endLine": 3150,
+        "endChar": 12
+      },
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86e59f25_e83f884f",
         "filename": "bazel/requirements.txt",
         "patchSetId": 3
