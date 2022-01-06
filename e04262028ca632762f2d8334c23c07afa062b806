@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454ff87b_c3ce1cec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-06T06:35:20Z",
+      "side": 1,
+      "message": "Another victim of v8_target_cpu_transition (https://crrev.com/c/3306568).\n\nThis unblocks the build, but I cannot successfully build V8 on Windows 2019 (via GitHub Actions) due to linker exceeding 4 GiB limit when linking :noicu/v8.\n\nI cannot figure out the root cause / workaround for that, but perhaps it still makes sense to land this CL, so that other people might make some progress.\n\nCould you try running this on trybots?",
+      "revId": "e04262028ca632762f2d8334c23c07afa062b806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
