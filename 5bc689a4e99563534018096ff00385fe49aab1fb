@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27bde654_a092f575",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "c164c77e_83f5dce0",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b470b42d_b0f14667",
@@ -175,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3d7da4a_bbe95068",
+        "filename": "src/codegen/machine-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b470b42d_b0f14667",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f6035a1_2cb399c0",
@@ -188,6 +224,30 @@
       "writtenOn": "2022-01-05T14:24:48Z",
       "side": 1,
       "message": "Also #include \"src/execution/simulator.h\" for the fix below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8817188_5695c67a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6035a1_2cb399c0",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -221,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e763dc1_d061f7b3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7373,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0981eefd_bc69fada",
+      "range": {
+        "startLine": 7373,
+        "startChar": 4,
+        "endLine": 7373,
+        "endChar": 31
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148b53e7_8749b11d",
@@ -234,6 +318,30 @@
       "writtenOn": "2022-01-05T14:24:48Z",
       "side": 1,
       "message": "And we also need to create a specific type of ExternalReference here, namely ExternalReference::FAST_C_CALL (as a second param to `Create`).",
+      "range": {
+        "startLine": 7385,
+        "startChar": 62,
+        "endLine": 7385,
+        "endChar": 71
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ec7719_c186bbf9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7385,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "148b53e7_8749b11d",
       "range": {
         "startLine": 7385,
         "startChar": 62,
@@ -267,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e240f57_ecc4b3f3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7389,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ec370f_8026f455",
+      "range": {
+        "startLine": 7388,
+        "startChar": 0,
+        "endLine": 7389,
+        "endChar": 36
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6010bab3_743ee2ec",
@@ -280,6 +412,24 @@
       "writtenOn": "2022-01-05T16:36:47Z",
       "side": 1,
       "message": "As comments are full sentences, they should end in a period (there are more occurrences below).",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1de8216_8cb84685",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7398,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6010bab3_743ee2ec",
       "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -331,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55afcdc_783c8fd2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7403,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5f71d17_6d2d8716",
+      "range": {
+        "startLine": 7401,
+        "startChar": 0,
+        "endLine": 7403,
+        "endChar": 77
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a340a8ba_2a995e49",
@@ -348,6 +522,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "085ecd75_3986d7ff",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7442,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a340a8ba_2a995e49",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a52a5c_76236e12",
@@ -361,6 +553,30 @@
       "writtenOn": "2022-01-05T14:24:48Z",
       "side": 1,
       "message": "This is why when `signature` is passed instead of an empty signature, we don\u0027t optimize to the fast path and only call the slow callback. Not sure why this only holds in arm64 simulator and not on x64, though.",
+      "range": {
+        "startLine": 7712,
+        "startChar": 4,
+        "endLine": 7712,
+        "endChar": 17
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6de4578_3d9eadc1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7712,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "My description was probably confused, it was also failing on x64 when passing a signature.",
+      "parentUuid": "02a52a5c_76236e12",
       "range": {
         "startLine": 7712,
         "startChar": 4,
@@ -418,6 +634,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15429138_c8427d3b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7724,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0bcbce5_3901b757",
+      "range": {
+        "startLine": 7724,
+        "startChar": 4,
+        "endLine": 7724,
+        "endChar": 17
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd0fa044_27f5ca44",
@@ -431,6 +671,30 @@
       "writtenOn": "2022-01-05T14:24:48Z",
       "side": 1,
       "message": "Another place to log a missed optimization opportunity.",
+      "range": {
+        "startLine": 7730,
+        "startChar": 4,
+        "endLine": 7730,
+        "endChar": 16
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf0b9fc_07032d01",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7730,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd0fa044_27f5ca44",
       "range": {
         "startLine": 7730,
         "startChar": 4,
@@ -464,6 +728,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08f53952_e200ffd0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done, and I\u0027ve added a test to fast-api-calls-wasm.js, but the code needs careful review.",
+      "parentUuid": "15ac0765_976b13e0",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09b4af99_e99fc469",
@@ -481,6 +769,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2261f1_e8d85d41",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09b4af99_e99fc469",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b06294d_e7a27b4a",
@@ -494,6 +800,24 @@
       "writtenOn": "2022-01-05T16:36:47Z",
       "side": 1,
       "message": "These changes look accidental.",
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0d0561e_86894845",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3019,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-06T23:21:09Z",
+      "side": 1,
+      "message": "Thanks! These tests were actually failing in my enlistment but the changes are indeed unrelated to this CL.",
+      "parentUuid": "1b06294d_e7a27b4a",
       "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
