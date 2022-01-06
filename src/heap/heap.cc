@@ -915,6 +915,7 @@ bool Heap::UncommitFromSpace() { return new_space_->UncommitFromSpace(); }
 
 void Heap::GarbageCollectionPrologue() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE);
+  gc_count_++;
 
   // Reset GC statistics.
   promoted_objects_size_ = 0;
@@ -943,7 +944,6 @@ void Heap::GarbageCollectionPrologue() {
 
 void Heap::GarbageCollectionPrologueInSafepoint() {
   TRACE_GC(tracer(), GCTracer::Scope::HEAP_PROLOGUE_SAFEPOINT);
-  gc_count_++;
 
   if (new_space_) {
     UpdateNewSpaceAllocationCounter();
