@@ -141,7 +141,13 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
         code_flush_mode_(code_flush_mode),
         is_embedder_tracing_enabled_(is_embedder_tracing_enabled),
         should_keep_ages_unchanged_(should_keep_ages_unchanged),
-        is_shared_heap_(heap->IsShared()) {}
+        is_shared_heap_(heap->IsShared())
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+        ,
+        external_pointer_table_(&heap->isolate()->external_pointer_table())
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+  {
+  }
 
   V8_INLINE int VisitBytecodeArray(Map map, BytecodeArray object);
   V8_INLINE int VisitDescriptorArray(Map map, DescriptorArray object);
@@ -158,6 +164,7 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   V8_INLINE int VisitSharedFunctionInfo(Map map, SharedFunctionInfo object);
   V8_INLINE int VisitTransitionArray(Map map, TransitionArray object);
   V8_INLINE int VisitWeakCell(Map map, WeakCell object);
+  V8_INLINE int VisitDataObject(Map map, HeapObject object);
 
   // ObjectVisitor overrides.
   void VisitMapPointer(HeapObject host) final {
@@ -189,6 +196,24 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
                                ObjectSlot end) final {
     // Weak list pointers should be ignored during marking. The lists are
     // reconstructed after GC.
+  }
+
+  V8_INLINE void VisitExternalPointer(ExternalPointer_t ptr) final {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+    external_pointer_table_->Mark(static_cast<uint32_t>(ptr));
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+  }
+
+  V8_INLINE void VisitEmbedderDataSlot(EmbedderDataSlot slot) final {
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+    // When sandboxed external pointers are enabled, EmbedderDataSlots may
+    // contain an external pointer, which must be marked as alive.
+    ExternalPointer_t maybe_ptr = slot.load_raw_external_pointer();
+    uint32_t maybe_index = static_cast<uint32_t>(maybe_ptr);
+    if (external_pointer_table_->IsValidIndex(maybe_index)) {
+      external_pointer_table_->Mark(maybe_index);
+    }
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
   }
 
  protected:
@@ -236,6 +261,9 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   const bool is_embedder_tracing_enabled_;
   const bool should_keep_ages_unchanged_;
   const bool is_shared_heap_;
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  ExternalPointerTable* const external_pointer_table_;
+#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 };
 
 }  // namespace internal
