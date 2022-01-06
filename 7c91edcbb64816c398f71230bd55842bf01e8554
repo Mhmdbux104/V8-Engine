@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "870fbef8_b8ea7857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-06T06:30:31Z",
+      "side": 1,
+      "message": "The original patchset was developed against the stable branch of V8, which didn\u0027t contain v8_target_cpu_transition (https://crrev.com/c/3306568), so the previous CL for arm64 was incomplete (against the main branch).\n\nThe build with this CL was verified on the main branch (v9.9.62) now.",
+      "revId": "7c91edcbb64816c398f71230bd55842bf01e8554",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
