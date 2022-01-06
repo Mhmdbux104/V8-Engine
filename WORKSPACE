@@ -27,3 +27,17 @@ new_local_repository(
     path = "third_party/icu",
     build_file = "bazel/BUILD.icu",
 )
+
+http_archive(
+    name = "rules_python",
+    sha256 = "cd6730ed53a002c56ce4e2f396ba3b3be262fd7cb68339f0377a45e8227fe332",
+    url = "https://github.com/bazelbuild/rules_python/releases/download/0.5.0/rules_python-0.5.0.tar.gz",
+)
+
+load("@rules_python//python:pip.bzl", "pip_install")
+
+pip_install(
+    name = "v8_python_deps",
+    extra_pip_args = ["--require-hashes"],
+    requirements = "//:bazel/requirements.txt",
+)

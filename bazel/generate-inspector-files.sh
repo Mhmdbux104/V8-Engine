@@ -3,19 +3,23 @@
 # found in the LICENSE file.
 
 set -e
+set -u
 
-BAZEL_OUT=$1
+GENERATOR=$1
+INPUT_PDL=$2
+INPUT_DIR=$(dirname $(dirname "${INPUT_PDL}"))
+INPUT_CONFIG=$3
+OUTPUT_DIR=$4
 
-# Create a default GN output folder
-gn gen out/inspector
+sed -e 's@"path": "..\/..\/@"path": "'"${INPUT_DIR}"'\/@g' \
+    -e 's@"output": "..\/..\/@"output": "@g' \
+    -e 's@"output": "protocol"@"output": "src\/inspector\/protocol"@g' \
+    "${INPUT_CONFIG}" \
+    > modified_config.json
 
-# Generate inspector files
-autoninja -C out/inspector src/inspector:protocol_generated_sources
+${GENERATOR} --jinja_dir . \
+    --inspector_protocol_dir third_party/inspector_protocol \
+    --config modified_config.json \
+    --output_base "${OUTPUT_DIR}"
 
-# Create directories in bazel output folder
-mkdir -p $BAZEL_OUT/include/inspector
-mkdir -p $BAZEL_OUT/src/inspector/protocol
-
-# Copy generated files to bazel output folder
-cp out/inspector/gen/include/inspector/* $BAZEL_OUT/include/inspector/
-cp out/inspector/gen/src/inspector/protocol/* $BAZEL_OUT/src/inspector/protocol/
+rm modified_config.json
