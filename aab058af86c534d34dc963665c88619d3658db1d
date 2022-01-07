@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9af782bb_05f03ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-07T07:04:30Z",
+      "side": 1,
+      "message": "caseq@ what do you think? I think I\u0027d be in favor of moving `V8DebuggerId` into `v8-inspector.h`",
+      "revId": "aab058af86c534d34dc963665c88619d3658db1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

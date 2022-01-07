@@ -51,6 +51,24 @@
       "parentUuid": "6507ed2c_4c9c4c42",
       "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae264edb_f8a80bc3",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-07T07:04:30Z",
+      "side": 1,
+      "message": "That feels brittle. Let\u0027s move the `V8DebuggerId` into `v8-inspector.h` instead.\n\nAdding caseq@ for second opinion.",
+      "parentUuid": "c35cf329_d5704a53",
+      "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
