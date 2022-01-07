@@ -28,8 +28,8 @@ ALL_VARIANT_FLAGS = {
   # independent of JS optimizations, so we can combine those configs.
   "nooptimization": [["--no-opt", "--liftoff", "--no-wasm-tier-up"]],
   "slow_path": [["--force-slow-path"]],
-  "stress": [["--stress-opt", "--no-liftoff", "--stress-lazy-source-positions",
-              "--no-wasm-generic-wrapper"]],
+  "stress": [["--stress-opt", "--no-liftoff", "--no-wasm-dynamic-tiering",
+              "--stress-lazy-source-positions", "--no-wasm-generic-wrapper"]],
   "stress_concurrent_allocation": [["--stress-concurrent-allocation"]],
   "stress_concurrent_inlining": [["--stress-concurrent-inlining",
                                   "--concurrent-inlining"]],
