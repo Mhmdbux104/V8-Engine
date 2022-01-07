@@ -180,6 +180,13 @@ v8::MaybeLocal<v8::Context> V8InspectorImpl::contextById(int contextId) {
   return context ? context->context() : v8::MaybeLocal<v8::Context>();
 }
 
+std::pair<int64_t, int64_t> V8InspectorImpl::uniqueDebuggerId(int contextId) {
+  InspectedContext* context = getContext(contextId);
+  V8DebuggerId unique_id;
+  if (context) unique_id = context->uniqueId();
+  return unique_id.pair();
+}
+
 void V8InspectorImpl::contextCreated(const V8ContextInfo& info) {
   int contextId = ++m_lastContextId;
   auto* context = new InspectedContext(this, info, contextId);
