@@ -16,6 +16,23 @@
       "message": "Leszek PTAL. The no_i18n failure actually pointed out a bug: using PushBack is incorrect in the case when we combined a surrogate pair (that\u0027s the DCHECK that fails). So this reland saves the original position for reporting errors instead.",
       "revId": "1e455cc0d34233e472456a35a00637b233fa6481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edf1bc0_488ae487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-07T08:59:25Z",
+      "side": 1,
+      "message": "Nice, thanks",
+      "revId": "1e455cc0d34233e472456a35a00637b233fa6481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
