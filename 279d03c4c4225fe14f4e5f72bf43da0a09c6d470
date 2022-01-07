@@ -33,6 +33,24 @@
       "message": "Pinging Igor for a review, this is breaking the v9.7 release",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1abcd6_93a68993",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-07T16:13:45Z",
+      "side": 1,
+      "message": "Hm, that\u0027s already released, right? So we\u0027d need to prepare a backport when this lands.",
+      "parentUuid": "90abb619_3e9e5ce5",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
