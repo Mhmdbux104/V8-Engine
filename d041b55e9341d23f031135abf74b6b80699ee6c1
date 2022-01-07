@@ -22,6 +22,30 @@
       },
       "revId": "d041b55e9341d23f031135abf74b6b80699ee6c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d999f0_b1b6041d",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1548,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-07T22:17:58Z",
+      "side": 1,
+      "message": "Doing it in C++ is fine, though there\u0027s some code duplication for stuff that\u0027s currently in CodeStubAssembler.\n\nI think it\u0027s possible to do this all in CSA, though, since builtins-collections-gen.cc looks like it has a lot of the code written already for manipulating OrderedHashMaps. That said, no need to convert it to CSA in this CL since you already wrote it in C++.",
+      "parentUuid": "37f97a3f_46cef48e",
+      "range": {
+        "startLine": 1548,
+        "startChar": 5,
+        "endLine": 1548,
+        "endChar": 25
+      },
+      "revId": "d041b55e9341d23f031135abf74b6b80699ee6c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
