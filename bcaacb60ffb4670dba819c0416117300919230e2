@@ -16,6 +16,23 @@
       "message": "bmeurer@, could you PTAL? Thanks!",
       "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6507ed2c_4c9c4c42",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-07T06:01:34Z",
+      "side": 1,
+      "message": "The returned `context` might be `nullptr` at this point (for various reasons). Can you add some way to deal with that? I.e. you could make this return a `V8DebuggerId` instead of `std::pair\u003cint64_t,int64_t\u003e` and if the `context` is not found, just return an invalid `V8DebuggerId`.",
+      "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
