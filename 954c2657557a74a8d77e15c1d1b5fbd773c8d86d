@@ -16,6 +16,23 @@
       "message": "For reference, the design doc with the enablement plan for Chromium can be found at: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d919548#c38\n\nDirect link:\nhttps://docs.google.com/document/d/1mmXakwgqUXB8nHvCrk6q3Ek2kg8z9z1-rnram6Rp9Rs/edit",
       "revId": "954c2657557a74a8d77e15c1d1b5fbd773c8d86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f847dc6_f2183c63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2022-01-07T16:52:15Z",
+      "side": 1,
+      "message": "Hi, I don\u0027t work on V8 anymore, so I\u0027m removing myself from the CL.",
+      "revId": "954c2657557a74a8d77e15c1d1b5fbd773c8d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
