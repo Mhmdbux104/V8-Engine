@@ -87,6 +87,24 @@
       "parentUuid": "d79b30a3_ac27e368",
       "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc37c7ff_1da5fe5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-07T19:46:46Z",
+      "side": 1,
+      "message": "Konstantin Maksimov says that with addition of `-fno-integrated-as` it builds fine on s390x (see: https://github.com/proxy-wasm/proxy-wasm-cpp-host/pull/214).\n\nThis is ready to review/merge.",
+      "parentUuid": "51b386c8_fed3c2ac",
+      "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
