@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d510ea2f_1cf25917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "Mostly looks good, thank you for the CL!\n\nLooks like there\u0027re merge conflicts again, and perhaps double-check with the newest test262 roll if the status list is update to date.",
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d397be_b150c0d9",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "Could you use JSObject::New here instead of manually getting the derived map?",
+      "range": {
+        "startLine": 49,
+        "startChar": 6,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2d8f8a_52fd6229",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "You don\u0027t need to manually check for \u0027new\u0027, it\u0027s already done before we enter here.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35e9d2db_7ec496aa",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "You don\u0027t need to manually check for \u0027new\u0027, it\u0027s already done before we enter here.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90489a3c_8af70395",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4689,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "Hm, is there a good reason to support a default implementation? We could just throw kUnsupported if the callback is not set.\n\nd8 should set its own, if you put the default implementation here for testing in d8.",
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8b7435_0bf99efe",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26617,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "cctests can get away with doing i::FLAG_harmony_shadow_realm \u003d true directly.",
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "016ce76b_80931801",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 26634,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "Please also check that the internal object IsJSShadowRealm()",
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb5196f_78a43042",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 11
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-08T00:38:27Z",
+      "side": 1,
+      "message": "Thanks for fixing this upstream!",
+      "revId": "9a26b75566fd7fd0de1523d590e5a873aa349294",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
