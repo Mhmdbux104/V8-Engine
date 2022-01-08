@@ -105,6 +105,24 @@
       "parentUuid": "51b386c8_fed3c2ac",
       "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863dc096_881e3140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-08T08:48:53Z",
+      "side": 1,
+      "message": "Actually, let\u0027s hold off, `-fno-integrated-as` doesn\u0027t work with GCC.",
+      "parentUuid": "bc37c7ff_1da5fe5a",
+      "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
