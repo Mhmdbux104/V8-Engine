@@ -123,6 +123,24 @@
       "parentUuid": "bc37c7ff_1da5fe5a",
       "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b49fd1_77deafa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-08T15:42:26Z",
+      "side": 1,
+      "message": "I updated the CL to add `-fno-integrated-as` only when building with Clang on s390x.\n\nAlso, I finally managed to build Bazel on s390x under QEMU, and I verified that this CL (patchset 4) builds fine with both GCC and Clang, so it can be merged.",
+      "parentUuid": "863dc096_881e3140",
+      "revId": "7b8ada534c85ba0c22e0559620328b2efa3390ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
