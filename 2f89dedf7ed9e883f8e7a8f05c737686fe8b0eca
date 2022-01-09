@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b01cb25_cfb22baf",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1181561
+      },
+      "writtenOn": "2022-01-09T09:55:02Z",
+      "side": 1,
+      "message": "Checking that it is followed by a space or EOF is sufficient I believe, which your latest changeset resolves.",
+      "parentUuid": "65a6ca7b_3266af2a",
+      "range": {
+        "startLine": 664,
+        "startChar": 23,
+        "endLine": 664,
+        "endChar": 27
+      },
+      "revId": "2f89dedf7ed9e883f8e7a8f05c737686fe8b0eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "804fad8c_e549fe44",
