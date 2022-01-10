@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfafba8a_2a988e55",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T10:36:10Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "7ee12052_be019386",
+      "range": {
+        "startLine": 3134,
+        "startChar": 0,
+        "endLine": 3150,
+        "endChar": 12
+      },
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86e59f25_e83f884f",
@@ -174,6 +198,30 @@
       "side": 1,
       "message": "No, rules_python doesn\u0027t force it, it\u0027s just the most recent version of Jinja2.\n\nIt\u0027s actually quite more recent than the version imported in third_party/jinja2, but I verified that the generated files are exactly the same.\n\nWe need to update those hashes only when we need to update Jinja2, but I expect that this won\u0027t be needed at all, considering the stable syntax.\n\nInternally, you need to replace `requirement(\"jinja2\")` with a proper path to jinja2, but other than that it should work.\n\nSide-note: the only change in third_party/jinja2 seems to be deterministic sorting, but that\u0027s already the default in v3.x, so there is no need for that fork and perhaps it should be removed.",
       "parentUuid": "e7edd023_79f41932",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "b7980a847c2eaf38312c3413b53190455aa71059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8525639a_367b9d51",
+        "filename": "bazel/requirements.txt",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T10:36:10Z",
+      "side": 1,
+      "message": "SGTM. Thanks!",
+      "parentUuid": "a8af349d_28ed89f5",
       "range": {
         "startLine": 5,
         "startChar": 0,
