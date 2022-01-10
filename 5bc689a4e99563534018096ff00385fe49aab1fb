@@ -754,6 +754,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47aa1071_e238dd62",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:28:31Z",
+      "side": 1,
+      "message": "Thanks for handling the bound case and adding a test for it, Paolo!\n\nI\u0027m not entirely sure though that what we get in the end is to call the correct bound target - the loop looks fine to me, then `target` gets assigned the last non-bound target function and that\u0027s correct, AFAICT. But then we overwrite `callable` with the one-before-last target, which is still a JSBoundFunction, and that\u0027s what we end up returning to the callee of ResolveWasmImportCall. In one of them, e.g. ImportWasmJSFunctionIntoTable, we assume that the callable is a JSFunction though, unless we\u0027ve returned a kind of kJSFunctionArityMismatch (which we don\u0027t do in this case).\n\nSo by looking at other parts of TurboFan like JSCallReducer, I think we should call the last target function, e.g. instead of\n\n    callable \u003d Handle\u003cJSReceiver\u003e::cast(bound);\n    \nwe should just assign to it the same value as we are doing for `target` and it *should* be a JSFunction.\n\nPlease let me know if I\u0027m missing something obvious in this case! I took a look at the spec for Function.prototype.bind and we might end up having no observable side effects from this (as chaining bind doesn\u0027t \"override\" the originally captured `this` object, as noted in this question: https://stackoverflow.com/questions/26545549/chaining-bind-calls-in-javascript-unexpected-result/26546156), still we might get into unexpected JSFunction vs. JSBoundFunction type mismatches somewhere internally.",
+      "parentUuid": "08f53952_e200ffd0",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4

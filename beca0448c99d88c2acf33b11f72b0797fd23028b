@@ -16,6 +16,115 @@
       "message": "Thanks for your help Maya!",
       "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3528dd32_15a0ae9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:28:31Z",
+      "side": 1,
+      "message": "Thanks a lot for bringing this forward, Paolo! I\u0027m still checking the question about the bound function unrolling, but please see my current thoughts below.",
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461b8691_229ca390",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7735,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:28:31Z",
+      "side": 1,
+      "message": "Clarification question for my own understanding: do we log this when disabling the optimization for this imported JS function in general or do we still have a chance to optimize it in the next if-block (when `callable-\u003eIsJSFunction()` holds true)? At least for JS-only code we have the 3 states \"fast\", \"default\" and \"don\u0027t optimize the call\", but if I understand correctly, for Wasm we don\u0027t have a default path, right?",
+      "range": {
+        "startLine": 7735,
+        "startChar": 29,
+        "endLine": 7735,
+        "endChar": 50
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28dfb46_2512692a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7832,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:28:31Z",
+      "side": 1,
+      "message": "nit: let\u0027s rename this to something far different from \"found\", I personally confused them in the beginning. E.g. \"bound\" might be \"bound_target\", while \"found\" could either stay the same or become something like \"last_target(_function)\".",
+      "range": {
+        "startLine": 7832,
+        "startChar": 30,
+        "endLine": 7832,
+        "endChar": 35
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8d743d6_c38a91b6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7838,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:28:31Z",
+      "side": 1,
+      "message": "Could we optimize for the case when we do have some bound arguments? Doesn\u0027t look trivial to me, so if we decide to not support it, let\u0027s leave a comment about that.",
+      "range": {
+        "startLine": 7838,
+        "startChar": 10,
+        "endLine": 7838,
+        "endChar": 48
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942247b0_79fb409d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7846,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:28:31Z",
+      "side": 1,
+      "message": "nit: we could also add a DCHECK(callable-\u003eIsJSFunction()) inside the else block as a check for future changes to this code, even though right now that\u0027s obvious from the code structure.",
+      "range": {
+        "startLine": 7846,
+        "startChar": 6,
+        "endLine": 7846,
+        "endChar": 10
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
