@@ -22,6 +22,30 @@
       },
       "revId": "fb855334e5b06a868910140e35e305e53fcddea2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290fc314_67d09dde",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 1975,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-10T16:02:51Z",
+      "side": 0,
+      "message": "Yes, those files are already included in @com_googlesource_chromium_zlib//:zlib.",
+      "parentUuid": "33063c6c_27276317",
+      "range": {
+        "startLine": 1974,
+        "startChar": 0,
+        "endLine": 1975,
+        "endChar": 64
+      },
+      "revId": "fb855334e5b06a868910140e35e305e53fcddea2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
