@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576f9b47_bf542199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-10T16:59:46Z",
+      "side": 1,
+      "message": "no worries, I\u0027m terrible with typos 😊",
+      "revId": "ae756ca9075bb004db5045d01cee24bb5d47856d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265ccf7f_0f32afb5",
+        "filename": "tools/system-analyzer/view/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-10T16:59:46Z",
+      "side": 1,
+      "message": "did you change this on purpose?\n\nfrom \"tools/system-analyzer/view/XXX.mjs\" to \"tools/js\" is ../../js no?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ae756ca9075bb004db5045d01cee24bb5d47856d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
