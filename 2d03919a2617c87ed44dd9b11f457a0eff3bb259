@@ -16,6 +16,23 @@
       "message": "This is unfortunately untested, but it\u0027s a fairly straightforward copy\u0026paste, so we might as well add it.",
       "revId": "2d03919a2617c87ed44dd9b11f457a0eff3bb259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2caffb_e50eb33c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T08:47:40Z",
+      "side": 1,
+      "message": "LGTM! Have you tested this? Same issue with s390x and ppc, we will not be able to maintain this internally.",
+      "revId": "2d03919a2617c87ed44dd9b11f457a0eff3bb259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
