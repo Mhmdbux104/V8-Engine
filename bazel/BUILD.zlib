@@ -35,11 +35,29 @@ cc_library(
         "zlib.h",
         "zutil.c",
         "zutil.h",
-        "google/compression_utils_portable.h",
-        "google/compression_utils_portable.cc",
-        ],
+    ],
     hdrs = [
         "zlib.h",
+    ],
+    include_prefix = "third_party/zlib",
+    defines = [
+        "CHROMIUM_ZLIB_NO_CHROMECONF",
+        "CPU_NO_SIMD",
+    ] + select({
+        "@platforms//os:windows": [],
+        "//conditions:default": [
+            "HAVE_HIDDEN",
+        ],
+    }),
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "zlib_compression_utils",
+    srcs = [
+        "google/compression_utils_portable.cc",
+    ],
+    hdrs = [
         "google/compression_utils_portable.h",
     ],
     include_prefix = "third_party/zlib",
@@ -53,4 +71,7 @@ cc_library(
         ],
     }),
     visibility = ["//visibility:public"],
+    deps = [
+        ":zlib",
+    ],
 )
