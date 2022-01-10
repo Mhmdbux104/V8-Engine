@@ -4,5 +4,5 @@ hpayer@chromium.org
 mlippautz@chromium.org
 omerkatz@chromium.org
 
-per-file *factory*=leszeks@chromium.org
+per-file *factory*=file:../../COMMON_OWNERS
 per-file read-only-*=delphick@chromium.org
