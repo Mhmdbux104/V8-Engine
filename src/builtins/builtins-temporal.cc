@@ -393,10 +393,6 @@ TO_BE_IMPLEMENTED(TemporalInstantPrototypeToZonedDateTime)
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeToZonedDateTimeISO)
 
 /* Temporal.PlainYearMonth */
-/* Temporal #sec-temporal.plainyearmonth.from */
-TO_BE_IMPLEMENTED(TemporalPlainYearMonthFrom)
-/* Temporal #sec-temporal.plainyearmonth.compare */
-TO_BE_IMPLEMENTED(TemporalPlainYearMonthCompare)
 /* Temporal #sec-get-temporal.plainyearmonth.prototype.calendar */
 TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeCalendar)
 /* Temporal #sec-get-temporal.plainyearmonth.prototype.year */
@@ -423,8 +419,6 @@ TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeSubtract)
 TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeUntil)
 /* Temporal #sec-temporal.plainyearmonth.prototype.since */
 TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeSince)
-/* Temporal #sec-temporal.plainyearmonth.prototype.equals */
-TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeEquals)
 /* Temporal #sec-temporal.plainyearmonth.tostring */
 TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeToString)
 /* Temporal #sec-temporal.plainyearmonth.tojson */
@@ -435,8 +429,6 @@ TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeValueOf)
 TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeToPlainDate)
 
 /* Temporal.PlainMonthDay */
-/* Temporal #sec-temporal.plainmonthday.from */
-TO_BE_IMPLEMENTED(TemporalPlainMonthDayFrom)
 
 /* There is no compare for PlainMonthDay. See
  * https://github.com/tc39/proposal-temporal/issues/1547 */
@@ -449,8 +441,6 @@ TO_BE_IMPLEMENTED(TemporalPlainMonthDayPrototypeMonthCode)
 TO_BE_IMPLEMENTED(TemporalPlainMonthDayPrototypeDay)
 /* Temporal #sec-temporal.plainmonthday.prototype.with */
 TO_BE_IMPLEMENTED(TemporalPlainMonthDayPrototypeWith)
-/* Temporal #sec-temporal.plainmonthday.prototype.equals */
-TO_BE_IMPLEMENTED(TemporalPlainMonthDayPrototypeEquals)
 /* Temporal #sec-temporal.plainmonthday.prototype.tostring */
 TO_BE_IMPLEMENTED(TemporalPlainMonthDayPrototypeToString)
 /* Temporal #sec-temporal.plainmonthday.tojson */
@@ -603,6 +593,16 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     RETURN_RESULT_OR_FAILURE(isolate, JSTemporal##T ::METHOD(isolate, obj)); \
   }
 
+#define TEMPORAL_PROTOTYPE_METHOD1(T, METHOD, name)                            \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                                    \
+    HandleScope scope(isolate);                                                \
+    const char* method = "Temporal." #T ".prototype." #name;                   \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                                \
+    RETURN_RESULT_OR_FAILURE(                                                  \
+        isolate,                                                               \
+        JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1))); \
+  }
+
 #define TEMPORAL_PROTOTYPE_METHOD3(T, METHOD, name)                          \
   BUILTIN(Temporal##T##Prototype##METHOD) {                                  \
     HandleScope scope(isolate);                                              \
@@ -691,6 +691,9 @@ BUILTIN(TemporalPlainYearMonthConstructor) {
                    args.atOrUndefined(isolate, 3),    // calendar_like
                    args.atOrUndefined(isolate, 4)));  // reference_iso_day
 }
+TEMPORAL_METHOD2(PlainYearMonth, From)
+TEMPORAL_METHOD2(PlainYearMonth, Compare)
+TEMPORAL_PROTOTYPE_METHOD1(PlainYearMonth, Equals, equals)
 TEMPORAL_PROTOTYPE_METHOD0(PlainYearMonth, GetISOFields, getISOFields)
 
 // PlainMonthDay
@@ -704,6 +707,8 @@ BUILTIN(TemporalPlainMonthDayConstructor) {
                    args.atOrUndefined(isolate, 3),    // calendar_like
                    args.atOrUndefined(isolate, 4)));  // reference_iso_year
 }
+TEMPORAL_METHOD2(PlainMonthDay, From)
+TEMPORAL_PROTOTYPE_METHOD1(PlainMonthDay, Equals, equals)
 TEMPORAL_PROTOTYPE_METHOD0(PlainMonthDay, GetISOFields, getISOFields)
 
 // ZonedDateTime
