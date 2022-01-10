@@ -69,6 +69,91 @@
       "parentUuid": "fc1abcd6_93a68993",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e731213_59bba035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-10T15:28:01Z",
+      "side": 1,
+      "message": "Ugh, reusing StoreIC for StoreOwn and then even defineOwnProperty seems like a complete error-prone mess. Are you sure this is how we want to do it?",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67482a61_4c75ac5d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-10T15:28:01Z",
+      "side": 1,
+      "message": "This should never be possible. A contextual store is e.g., \"a \u003d 10\" that ends up targeting the native context (global object).",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98c91dd_75cb8cb2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-10T15:28:01Z",
+      "side": 1,
+      "message": "The same is true for interceptors?",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af53cc3_04df859c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-10T15:28:01Z",
+      "side": 1,
+      "message": "Won\u0027t the proxy IC end up calling the store trap instead of the define trap?\n\nI tested in on 9.9 and that\u0027s indeed what it seems to be doing due to SetProperty below as well; but the IC will now cause a hybrid between set and defineProperty...:\n\n d8\u003e Proxy.prototype \u003d Object.prototype\n d8\u003e Z \u003d class Z extends Proxy { constructor() { super({}, {set() { \n console.log(\"set\"); return true }, defineProperty() { \n console.log(\"defineProperty\"); return true; } }) } a \u003d 1 } \n d8\u003e new Z()\n set\n {}",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc65c1e8_286cbab8",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-10T15:28:01Z",
+      "side": 1,
+      "message": "else if",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
