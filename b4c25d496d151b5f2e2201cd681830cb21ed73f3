@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe7469e_bae5d9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-10T18:46:43Z",
+      "side": 1,
+      "message": "I added a few comments where explanations were required.",
+      "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77f1fef_4d0db08a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6407,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-10T18:46:43Z",
+      "side": 1,
+      "message": "SpaceIterator::HasNext has side effects (may increment current_space) and should not be used in a DCHECK. The implicit invariant with SpaceIterator is that we only call Next after we have called HasNext and it has returned true.",
+      "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cabf886_f44c120a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6567,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-10T18:46:43Z",
+      "side": 1,
+      "message": "This is the only exception to the implicit invariant (only call SpaceIterator::Next after calling SpaceIterator::HasNext). I think it deserves at least an explanatory comment.",
+      "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9b41af_98f15326",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-10T18:46:43Z",
+      "side": 1,
+      "message": "If you read the existing comment and look at the call to std::sort below, you have the impression that the sorting is wrong. The added comment explains why it\u0027s correct.",
+      "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
