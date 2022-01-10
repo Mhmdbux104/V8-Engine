@@ -778,6 +778,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1567a9a7_817b56bd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-10T15:50:13Z",
+      "side": 1,
+      "message": "After reading the discussion with Alon about the overall applicability of this approach, I\u0027d be also happy if we don\u0027t spend too much time on polishing this CL. If we decide to support JSBoundFunctions, let\u0027s make sure the loop is correct, otherwise we might as well drop them for now, WDYT?",
+      "parentUuid": "47aa1071_e238dd62",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
