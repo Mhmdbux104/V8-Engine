@@ -33,6 +33,501 @@
       "message": "@Jakob: Could you review src/bigint?",
       "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de76d8ea_f679464b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Also, perhaps have a second look at src/numbers/integer-literal.h? I\u0027m not really familiar with the bigint interface.",
+      "parentUuid": "e4601e98_d1019e7a",
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb2758b_1cc56cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcdab02_a6c966d6",
+        "filename": "src/builtins/array-join.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Alternatiely, we could add a (constexpr IntegerLiteral) overload to resolve the ambiguity. Or replace the line with\n\n stack.objects[0] \u003d TheHole;\n \nThe write barrier elimination will take care of this anyway.",
+      "range": {
+        "startLine": 517,
+        "startChar": 15,
+        "endLine": 517,
+        "endChar": 42
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39ab98e_1df8fa18",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1018,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "All the int31/int32 overloads (also below) are not needed once the bug in the ImplementationVisitor is fixed that prevents implicit constexpr conversions from actually being inserted. See my comment in ImplementationVisitor::GenerateCall.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1018,
+        "endChar": 1
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf20d4b_2192d4f1",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "I guess it\u0027s also fine to add a FromConstexpr\u003cfloat64, constexpr IntegerLiteral\u003e overload, to make it a bit more convenient to use. After all, using integer literals as floating point numbers works in most programming languages. But that\u0027s a matter of taste, one might also value the additional information of reading 0.0.\nIn either case, if we force people to start writing 0.0 when 0 used to work before, we should give a decent error message to indicate how to fix the problem. The current error message is something like this:\n\n src/builtins/base.tq:1531:13: Torque Error: \n cannot find suitable callable with name: \n  \u003c(float64, constexpr IntegerLiteral)\ncandidates are:\n  \u003c(int32, int32): bool\n  \u003c(uint32, uint32): bool\n  \u003c(Smi, Smi): bool\n  \u003c(intptr, intptr): bool\n  \u003c(uintptr, uintptr): bool\n  \u003c(float64, float64): bool\n  \u003c(Number, Number): bool\n  \u003c(constexpr uintptr, constexpr uintptr): constexpr bool",
+      "range": {
+        "startLine": 1531,
+        "startChar": 26,
+        "endLine": 1531,
+        "endChar": 29
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3572f089_a3eda9e3",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Perhaps the ImplementationVisitor could propagate expected types to handle this more elegantly? Anyhow, that might also be an unexpected feature. Just an idea. And certainly out-of-scope for this CL.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc9cdb8_fc5cf20f",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3747,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "This is just calling the constructor of int31_t. You might also consider an  explicit constructor call, or even nothing as it converts implicitly (but still DCHECKS). A version of this constructor that actually CHECKs would be even better.",
+      "range": {
+        "startLine": 3747,
+        "startChar": 11,
+        "endLine": 3747,
+        "endChar": 32
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aee8d2d8_7c73155c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3773,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Can we CHECK here? It\u0027s better to also be sure in release builds.",
+      "range": {
+        "startLine": 3773,
+        "startChar": 4,
+        "endLine": 3773,
+        "endChar": 13
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6befce36_641c694b",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Why not just\n\n return S \u003c (sizeof(T) * kBitsPerByte) ? value \u003e\u003e S : (value \u003c 0 ? -1 : 0);\n \nBut you\u0027re not even using this on signed types, no? So perhaps it\u0027s better to static_assert that T is unsigned?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318a8bda_8e642cce",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t work. It needs to be std::enable_if_t (in which case you don\u0027t need the typename before it) or (typename std::enable_if\u003c...\u003e::type).\nBut why not just a static_assert? After all, you don\u0027t have overloads in other cases.\n\nAlso below, there are more occurrences of this issue.",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8422e1b4_d933809d",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "This part is not really necessary.",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e784437c_63d2356d",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "IsZero()?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 67
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e43840_167c8838",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "As far as I can see, this is not how this API works. The length argument has to be long enough to hold the result (which you can determine with bigint::ToStringResultLength).",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5561a618_ff1c9757",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "buffer.size()?",
+      "range": {
+        "startLine": 81,
+        "startChar": 15,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8760b9e_c5861af2",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "How about implementing comparison for IntegerLiteral and then replacing this function with:\n\n return IntegerLiteral(std::numeric_limits\u003cT\u003e::min()) \u003c\u003d *this \u0026\u0026 *this \u003c\u003d IntegerLiteral(std::numeric_limits\u003cT\u003e::max());",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 5
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f012e3_2790351a",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "In the case of std::numeric_limits\u003cint\u003e::min(), this will lead to overflow.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf15cb3_156a7e90",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "IsPowerOfTwo() is not neeeded anymore if you follow my above suggestion.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 36
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af649565_071a1311",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure a negative left shift that turns into a right shift is the kind of feature we should have. It\u0027s more likely to be a bug than something intended.",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 71
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a5812d_eec4edc3",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2890,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "Replacing this line with\n\n for (const VisitResult\u0026 arg : converted_arguments) {\n\nfixes a bug that prevents constexpr-to-constexpr implicit conversions from actually being emitted.",
+      "range": {
+        "startLine": 2890,
+        "startChar": 6,
+        "endLine": 2890,
+        "endChar": 52
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "131c3493_30cf3be6",
+        "filename": "src/torque/runtime-macro-shims.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "As discussed above, this is a strange way to call the int31_t constructor.",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1f00fd_26345edc",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "How about BigInt::kMaxLength? Since in production, we only seem to use BigInt::kMaxLength, I actually think the FromStringAccumulator should use this as a default parameter value.",
+      "range": {
+        "startLine": 889,
+        "startChar": 29,
+        "endLine": 889,
+        "endChar": 36
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3001cc38_fe74c577",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-10T12:00:56Z",
+      "side": 1,
+      "message": "How about:\n StringStartsWith({pos, end}, \"0x\")",
+      "range": {
+        "startLine": 902,
+        "startChar": 6,
+        "endLine": 902,
+        "endChar": 70
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
