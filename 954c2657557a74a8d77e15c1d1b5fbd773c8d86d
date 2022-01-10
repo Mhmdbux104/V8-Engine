@@ -50,6 +50,23 @@
       "message": "The changes are looking good, but I am no expert on this. Rubber-stamp LGTM.",
       "revId": "954c2657557a74a8d77e15c1d1b5fbd773c8d86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0f984d_9efa69ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-10T17:00:09Z",
+      "side": 1,
+      "message": "@Clemens: thanks a lot for the approval.\n\nIf all is good, I\u0027m adding it to the CQ.",
+      "revId": "954c2657557a74a8d77e15c1d1b5fbd773c8d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
