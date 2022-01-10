@@ -102,6 +102,23 @@
       "message": "LGTM",
       "revId": "2d5d454c75998e3a5fc82d552fcea3faf65e8239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3ade32_1dcdad91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-10T14:19:02Z",
+      "side": 1,
+      "message": "Thanks for the CL! I will land it for you (I assume you might not have commit access).",
+      "revId": "2d5d454c75998e3a5fc82d552fcea3faf65e8239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
