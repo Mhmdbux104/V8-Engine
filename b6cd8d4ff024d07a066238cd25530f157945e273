@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7bc0b4_f0127690",
+        "filename": "BUILD.bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 3385,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T16:00:27Z",
+      "side": 1,
+      "message": "Do we still need the zlib dependency here? What if we add zlib.h in the hdrs of zlib_compression_utils?",
+      "range": {
+        "startLine": 3385,
+        "startChar": 9,
+        "endLine": 3385,
+        "endChar": 49
+      },
+      "revId": "b6cd8d4ff024d07a066238cd25530f157945e273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

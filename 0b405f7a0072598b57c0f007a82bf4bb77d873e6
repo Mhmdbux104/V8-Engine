@@ -34,6 +34,24 @@
       "parentUuid": "637f55a3_3eead388",
       "revId": "0b405f7a0072598b57c0f007a82bf4bb77d873e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73cda07f_99e33605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T16:00:27Z",
+      "side": 1,
+      "message": "Nice! That\u0027s actually what we do in g3.",
+      "parentUuid": "2da1005c_37720ad9",
+      "revId": "0b405f7a0072598b57c0f007a82bf4bb77d873e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
