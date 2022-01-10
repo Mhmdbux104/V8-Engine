@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eca1195_5e622aba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-10T16:46:42Z",
+      "side": 1,
+      "message": "I added you since you had been working on private brand stuff and also are a ast/ owner. I am still figuring out how to set the private_name_lookup_skips_outer_class bit properly for private brand to fix the edge case described in https://chromium-review.googlesource.com/c/v8/v8/+/3275137/comment/8ab597a1_e20f5292/ - will ping when I get it done (and address other comments).",
+      "parentUuid": "545770ab_cf50404c",
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d314e231_c08b4c72",
