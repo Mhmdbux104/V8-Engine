@@ -72,6 +72,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7143af6b_3f5d4fdf",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4886,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "Somewhere in this file (and BUILD.bazel) the newly added header should also be mentioned.",
+      "range": {
+        "startLine": 4886,
+        "startChar": 6,
+        "endLine": 4886,
+        "endChar": 15
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "366775d0_85ca1def",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "nit: please add a comment:\n\n  // Use {Destroy} or {Destroyer} instead of manual deletion.",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 25
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fcdab02_a6c966d6",
         "filename": "src/builtins/array-join.tq",
         "patchSetId": 4
@@ -279,6 +325,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c5f6db7_5418e715",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "An alternative way to simplify SafeRightShift (by avoiding it) would be to write this as:\n\n  if (sizeof(absolute) \u003c\u003d sizeof(digit_t)) {\n    digits_.push_back(absolute);\n  } else {\n    do {\n      digits_.push_back(static_cast\u003cdigit_t\u003e(absolute));\n      absolute \u003e\u003e\u003d sizeof(digit_t) * kBitsPerByte;\n    } while (absolute !\u003d 0);\n  }",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cedbe0_498b0b38",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "Ugh, this is sad. I don\u0027t see a better way though: calling this method on a `const IntegerLiteral` is a valid use case, and the `bigint::Digits` ctor unfortunately needs a non-const `digit_t*` because it\u0027s a superclass of RWDigits.\nAt best, we could consider moving the const_cast into the Digits ctor, but I\u0027m not sure that\u0027d be better.",
+      "range": {
+        "startLine": 65,
+        "startChar": 26,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e91c05_bdfd3cdc",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "Please move all non-trivial functions to a .cc file (or at least an -inl.h header).",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e784437c_63d2356d",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 4
@@ -295,6 +410,29 @@
         "startChar": 8,
         "endLine": 71,
         "endChar": 67
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3906d0a_960e655f",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "minor comment: if every last bit of performance matters (it probably doesn\u0027t?), it might make sense to avoid this double heap allocation by keeping the `processor` around. The `Isolate` already has one; presumably the Torque compiler could keep a global instance as well.\nFeel free to keep this as-is for now.",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 55
       },
       "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -325,6 +463,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a0bf5d6_3a2787a7",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "Correct; there\u0027s a DCHECK that the allocated length is sufficient (src/bigint/tostring.cc:130).",
+      "parentUuid": "55e43840_167c8838",
+      "range": {
+        "startLine": 78,
+        "startChar": 39,
+        "endLine": 78,
+        "endChar": 43
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5561a618_ff1c9757",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 4
@@ -341,6 +503,29 @@
         "startChar": 15,
         "endLine": 81,
         "endChar": 17
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fff173e_c0e31faa",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "nit: arguably a while-loop would look cleaner:\n\n  while (msd_index \u003e 0 \u0026\u0026 digits_[msd_index] \u003d\u003d 0) --msd_index;",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 5
       },
       "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -417,6 +602,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b602f26_a100abaf",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "naming nit: while I\u0027m aware that I\u0027ve introduced precedent of this pattern myself, time has shown that some people find the meaning of true/false non-intuitive for \"sign\", so for new code consider `bool negative` instead.",
+      "range": {
+        "startLine": 171,
+        "startChar": 17,
+        "endLine": 171,
+        "endChar": 26
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af649565_071a1311",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 4
@@ -433,6 +641,53 @@
         "startChar": 2,
         "endLine": 243,
         "endChar": 71
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d18b2d7_86bb2e9e",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "Agreed; in particular because JS Numbers don\u0027t behave this way (only JS BigInts do):\n\n\u003e 2n \u003e\u003e -1n\n4n\n\u003e 2 \u003e\u003e -1\n0",
+      "parentUuid": "af649565_071a1311",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 71
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1c304b_6ba1f4a0",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "Please keep in mind that the *ResultLength estimates are (by necessity) pessimistic, i.e. they tend to over-allocate. In this specific case, AddSignedResultLength always assumes that the result might be one digit bigger than the larger input. The consequence is that for a long chain of operations, you\u0027ll accumulate a long sequence of unnecessary leading zero digits. If you\u0027d like to avoid that, you should trim the result after each operation, either by using bigint::Digits::Normalize or by just duplicating it, roughly:\n\n  void IntegerLiteral::Normalize() {\n    while (digits_.size() \u003e 0 \u0026\u0026 digits_[0] \u003d\u003d 0) digits_.pop_back();\n  }\n\nOn the bright side, if you do that consistently, you can avoid checks for leading zero digits (e.g. in line 71; IsPowerOfTwo would need one fewer loop; IsZero could be just `return digits_.empty()`).",
+      "range": {
+        "startLine": 255,
+        "startChar": 9,
+        "endLine": 255,
+        "endChar": 15
       },
       "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -497,6 +752,30 @@
       "writtenOn": "2022-01-10T12:00:56Z",
       "side": 1,
       "message": "How about BigInt::kMaxLength? Since in production, we only seem to use BigInt::kMaxLength, I actually think the FromStringAccumulator should use this as a default parameter value.",
+      "range": {
+        "startLine": 889,
+        "startChar": 29,
+        "endLine": 889,
+        "endChar": 36
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803926fc_8b95d692",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-10T20:53:00Z",
+      "side": 1,
+      "message": "I\u0027d vote for a significantly smaller maximum. For reference: we allow 80 characters per line, even in hex that\u0027s \"only\" 320 bits, or 10 digit_t (on a 32-bit platform). So kMaxDigits \u003d 10 (or thereabouts) sounds like a reasonable limit.\n\n\u003e the FromStringAccumulator should use BigInt::kMaxLength as a default parameter value.\n\nIt can\u0027t, because v8::bigint::* knows nothing about v8::internal::*.",
+      "parentUuid": "ed1f00fd_26345edc",
       "range": {
         "startLine": 889,
         "startChar": 29,
