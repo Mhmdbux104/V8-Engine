@@ -378,7 +378,7 @@ def _v8_target_cpu_transition_impl(settings, attr):
         "darwin_x86_64": "x64",
         "x64_windows": "x64",
         "x86": "ia32",
-        "ppc": "ppc64",
+        "ppc": "ppc64le",
         "aarch64": "arm64",
         "arm64-v8a": "arm64",
         "arm": "arm64",
