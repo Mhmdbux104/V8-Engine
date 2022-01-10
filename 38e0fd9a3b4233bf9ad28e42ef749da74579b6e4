@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c989c1_3d67194b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T15:56:13Z",
+      "side": 1,
+      "message": "Can you add a comment saying that you\u0027re renaming zlib and icu as well?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "38e0fd9a3b4233bf9ad28e42ef749da74579b6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377fb7c3_07ca5cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-10T15:56:13Z",
+      "side": 1,
+      "message": "lgtm % zlib_compression_utils question",
+      "revId": "38e0fd9a3b4233bf9ad28e42ef749da74579b6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
