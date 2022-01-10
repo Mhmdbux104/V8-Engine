@@ -193,6 +193,32 @@ OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
   if (V8_UNLIKELY(FLAG_turboprop) && function.ActiveTierIsToptierTurboprop()) {
     return OptimizationReason::kDoNotOptimize;
   }
+  if (function.shared().osr_optimized_code_cache_count() > 0) {
+    JavaScriptFrame* frame = JavaScriptFrameIterator(isolate_).frame();
+    if (frame->is_unoptimized()) {
+      int current_offset =
+          static_cast<UnoptimizedFrame*>(frame)->GetBytecodeOffset();
+      OSROptimizedCodeCache cache =
+          function.context().native_context().GetOSROptimizedCodeCache();
+      std::vector<int> bytecode_offsets = cache.GetBytecodeOffsetsFromSFI(
+          Handle<SharedFunctionInfo>(function.shared(), isolate_));
+      for (int jump_offset : bytecode_offsets) {
+        interpreter::BytecodeArrayIterator iterator(
+            Handle<BytecodeArray>(function.shared().GetBytecodeArray(isolate_),
+                                  isolate_),
+            jump_offset);
+        int jump_target_offset = iterator.GetJumpTargetOffset();
+        if ((jump_offset >= current_offset &&
+             current_offset >= jump_target_offset) ||
+            (jump_offset <= current_offset &&
+             current_offset <= jump_target_offset)) {
+          bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
+                                              1);
+          return OptimizationReason::kHotAndStable;
+        }
+      }
+    }
+  }
   int ticks = function.feedback_vector().profiler_ticks();
   bool active_tier_is_turboprop = function.ActiveTierIsMidtierTurboprop();
   int ticks_for_optimization =

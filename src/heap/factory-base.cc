@@ -374,6 +374,7 @@ Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
 
   raw.CalculateConstructAsBuiltin();
   raw.set_kind(kind);
+  raw.set_osr_optimized_code_cache_count(0);
 
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap) raw.SharedFunctionInfoVerify(isolate());
