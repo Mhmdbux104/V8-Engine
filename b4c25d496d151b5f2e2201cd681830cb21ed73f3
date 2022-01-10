@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "682580f0_55e86ab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-10T19:14:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e77f1fef_4d0db08a",
         "filename": "src/heap/heap.cc",
         "patchSetId": 1
@@ -31,6 +48,29 @@
       "writtenOn": "2022-01-10T18:46:43Z",
       "side": 1,
       "message": "SpaceIterator::HasNext has side effects (may increment current_space) and should not be used in a DCHECK. The implicit invariant with SpaceIterator is that we only call Next after we have called HasNext and it has returned true.",
+      "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e00867f_37bc571f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6407,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-10T19:14:38Z",
+      "side": 1,
+      "message": "DCHECK_LE",
+      "range": {
+        "startLine": 6407,
+        "startChar": 2,
+        "endLine": 6407,
+        "endChar": 8
+      },
       "revId": "b4c25d496d151b5f2e2201cd681830cb21ed73f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
