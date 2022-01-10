@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4c02898_0337b5fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-10T15:47:50Z",
+      "side": 1,
+      "message": "\u003e I see two issues from my perspective:\n\u003e \n\u003e (a) The ownership for Factory is misleading, since the vast majority of functionality in there depends much more on the object model than on anything Heap related. Which leads me to question the usefulness of having to find folks to rubber-stamp changes for which they don\u0027t have the necessary context.\n\nFactory (a) transitions memory from undefined to defined state for the GC, and (b) sets up the object model. Historicaly, we don\u0027t split (a) and (b) apart as that would just result in useless writes.\n\n(a) requires knowing some heap internals, and (b) requires the context of the actual change.\n\nI agree that the vactor majority of changes is around (b).\n\nUnfortunately issues with (a) will mean that it crashes in the GC which is not generally debugged by the CL author, unless it also breaks their own tests.\n\nI am fine with the change as long as it doesn\u0027t add any extra workload on our end for debugging.\n\n\u003e (b) Seemingly isolated changes tend to exceed the limits of what is considered acceptable number of reviewers in Chromium. Gerrit actively discourages me from adding this many reviewers. And usually there\u0027s only one reviewer who has the necessary understanding to really perform a meaningful review. Which leads me to believe that the current OWNERS distribution is misleading at best and hurting the project at worst.\n\nThe inverse that we are moving towards now is that we are allowing one person to possibly review a change that they don\u0027t understand :)\n\nHaving the right reviewers is what matters and not what gerrit thinks is too many.",
+      "parentUuid": "f46f36c1_1882a3dc",
+      "revId": "9420dc6f5a679421bb06d554dc14c4b68d390d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "936860f9_1ca7df37",
         "filename": "src/heap/OWNERS",
         "patchSetId": 2
