@@ -56,6 +56,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f46f36c1_1882a3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-10T14:48:06Z",
+      "side": 1,
+      "message": "I see two issues from my perspective:\n\n(a) The ownership for Factory is misleading, since the vast majority of functionality in there depends much more on the object model than on anything Heap related. Which leads me to question the usefulness of having to find folks to rubber-stamp changes for which they don\u0027t have the necessary context.\n(b) Seemingly isolated changes tend to exceed the limits of what is considered acceptable number of reviewers in Chromium. Gerrit actively discourages me from adding this many reviewers. And usually there\u0027s only one reviewer who has the necessary understanding to really perform a meaningful review. Which leads me to believe that the current OWNERS distribution is misleading at best and hurting the project at worst.",
+      "parentUuid": "a7ae322c_febb87b0",
+      "revId": "9420dc6f5a679421bb06d554dc14c4b68d390d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9b9362_ad4cd976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-10T14:48:06Z",
+      "side": 1,
+      "message": "Updated to include src/objects/OWNERS as per Michael\u0027s suggestion and also removed Dan.",
+      "revId": "9420dc6f5a679421bb06d554dc14c4b68d390d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "936860f9_1ca7df37",
         "filename": "src/heap/OWNERS",
         "patchSetId": 2
@@ -67,6 +102,30 @@
       "writtenOn": "2022-01-10T14:37:10Z",
       "side": 1,
       "message": "I\u0027d suggest delegating to src/objects/OWNERS and adding a comment that non-trivial changes should be reviewed by heap owners.",
+      "range": {
+        "startLine": 7,
+        "startChar": 30,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "9420dc6f5a679421bb06d554dc14c4b68d390d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2078b6_515f8def",
+        "filename": "src/heap/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-10T14:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936860f9_1ca7df37",
       "range": {
         "startLine": 7,
         "startChar": 30,
@@ -90,6 +149,30 @@
       "writtenOn": "2022-01-10T14:37:10Z",
       "side": 1,
       "message": "While you are at it, can you remove Dan here as well as he left us and is not active anymore.",
+      "range": {
+        "startLine": 8,
+        "startChar": 21,
+        "endLine": 8,
+        "endChar": 29
+      },
+      "revId": "9420dc6f5a679421bb06d554dc14c4b68d390d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b006329_186321d9",
+        "filename": "src/heap/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-10T14:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3bde40b_6b6e7f68",
       "range": {
         "startLine": 8,
         "startChar": 21,
