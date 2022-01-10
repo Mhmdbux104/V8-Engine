@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a05f4b4_a6ecc460",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-10T16:35:20Z",
+      "side": 1,
+      "message": "I agree this is error-prone, but this is what currently on the tree. So I left some TODOs in the relevant code paths saying we should either rename them (see Shu\u0027s doc https://docs.google.com/document/d/1jvSEvXFHRkxg4JX-j6ho3nRqAF8vZI2Ai7RI8AY54gM/edit), or separate them out (can probably be done following the renaming). As the doc described, what we actually need is support for Set and Define, and the name Store is a bit ambiguous. Where StoreOwn is currently used is actually hitting [[DeinfeOwnProperty]] semantics in the spec, so to get out of this weird reuse we should probably stop merging Set and Define into Store, and separate the Define part out of StoreIC. I think we can focus on fixing the behavior in this patch though, since the bug is already out there, and the renaming/separation can be a follow-up, WDYT?",
+      "parentUuid": "4e731213_59bba035",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67482a61_4c75ac5d",
