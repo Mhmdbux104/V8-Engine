@@ -51,6 +51,24 @@
       "parentUuid": "f19ebbac_a9448fa5",
       "revId": "cbc7f8b2a2cd013db9091754299785631cba0353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561be513_07508b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-10T09:11:27Z",
+      "side": 1,
+      "message": "I did CC you on the original bug and added a merge-request-9.8 label. That should be the way to go. You might have to provide some details why backmerging is required.",
+      "parentUuid": "55220d39_af84726f",
+      "revId": "cbc7f8b2a2cd013db9091754299785631cba0353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
