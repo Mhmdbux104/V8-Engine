@@ -16,6 +16,57 @@
       "message": "Thanks for the review, I fixed a few of bugs on top of your comments. PTAL.",
       "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb12523c_4ce0b3b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T17:04:56Z",
+      "side": 1,
+      "message": "LGTM with two more comments.",
+      "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86176f0_3c939b43",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T17:04:56Z",
+      "side": 1,
+      "message": "This gets simpler if you use the {lookahead} method: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/decoder.h;l\u003d350;drc\u003d05f6d3f9f85e6b4c6e448d790a133fdcbee8191e\n\nThis should allow us to drop this macro.",
+      "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23945959_c7f36918",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T17:04:56Z",
+      "side": 1,
+      "message": "Is there a reason to not use KindField::kMax here?",
+      "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
