@@ -85,6 +85,24 @@
       "parentUuid": "3944b032_ef3f80df",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993d3138_b6814540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-11T08:55:55Z",
+      "side": 1,
+      "message": "I did want to modify V8 so that zlib is an optional dependency, but unfortunately I did not have the time yet.",
+      "parentUuid": "40a0fcb4_78fd5794",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
