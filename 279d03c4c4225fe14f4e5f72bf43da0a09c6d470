@@ -303,6 +303,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7fe22d7_616267c7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T15:10:02Z",
+      "side": 1,
+      "message": "I see, I tested it with --no-lazy-feedback-allocation and indeed it triggers the set trap. I tried to fix that by installing the slow handler instead of the kProxy SMI handler for StoreOwnIC (we already install the slow handler for the private DefineOwnIC, so it seems logical to me), and fixing the slow stub to use CreateDataProperty instead of DefineOwnPropertyIgnoreAttributes, and it fixes the test.",
+      "parentUuid": "9a358402_311a4825",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc65c1e8_286cbab8",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 13
