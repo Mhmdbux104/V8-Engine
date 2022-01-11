@@ -4,6 +4,7 @@
 
 #include "src/heap/heap-write-barrier.h"
 
+#include "src/common/assert-scope.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/marking-barrier.h"
@@ -49,11 +50,14 @@ void WriteBarrier::MarkingSlowFromGlobalHandle(Heap* heap, HeapObject value) {
 
 // static
 void WriteBarrier::MarkingSlowFromInternalFields(Heap* heap, JSObject host) {
-  // We are not checking the mark bits of host here as (a) there's no
-  // synchronization with the marker and (b) we are writing into a live object
-  // (independent of the mark bits).
+  DisallowGarbageCollection no_gc;
+
   auto* local_embedder_heap_tracer = heap->local_embedder_heap_tracer();
   if (!local_embedder_heap_tracer->InUse()) return;
+
+  // There's no need to invalidate slots as embedder fields are always tagged.
+  heap->NotifyObjectLayoutChange(host, no_gc, InvalidateRecordedSlots::kNo);
+
   local_embedder_heap_tracer->EmbedderWriteBarrier(heap, host);
 }
 
