@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d5982a_e0513039",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T17:14:06Z",
+      "side": 1,
+      "message": "This code is still inside the \"is_asmjs_module(module_)\" branch. For Wasm, we allocate the WasmMemoryObject in \"AllocateMemory()\" below, and the RangeError is already there.\n\nSo I still think that this is dead code for asm.js, so it should just be \"ToHandleChecked\".",
+      "parentUuid": "db90e680_d0bb785e",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38e4c176_e4c2129a",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 1
