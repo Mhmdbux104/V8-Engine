@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "9e158860f4857afcc079e410d89aefd2f37a517d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e65358_dfb9f483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-11T17:09:34Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "9e158860f4857afcc079e410d89aefd2f37a517d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0840d899_7da847c4",
+        "filename": "test/mjsunit/regress/regress-crbug-1277863.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-11T17:09:34Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "9e158860f4857afcc079e410d89aefd2f37a517d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
