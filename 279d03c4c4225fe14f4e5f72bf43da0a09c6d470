@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "140b0b7e_4c259849",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1748,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T08:36:13Z",
+      "side": 1,
+      "message": "I\u0027ve updated this to a DCHECK instead.",
+      "parentUuid": "67482a61_4c75ac5d",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e98c91dd_75cb8cb2",
@@ -136,6 +154,24 @@
       "writtenOn": "2022-01-10T15:28:01Z",
       "side": 1,
       "message": "The same is true for interceptors?",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1bc9e3a_36e3172d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T08:36:13Z",
+      "side": 1,
+      "message": "When fixing this I noticed that DefineOwnPropertyIgnoreAttributes actually calls the setter interceptor, not the definer. Is that intentional? Should we update DefineOwnPropertyIgnoreAttributes to call the definer interceptor to fix this (I wonder if that\u0027s a breaking change and should be left to another patch), or just add some special handling for the StoreOwnIC to call the definer in this patch?",
+      "parentUuid": "e98c91dd_75cb8cb2",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b721202_641db235",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T08:36:13Z",
+      "side": 1,
+      "message": "With this patch this test should go into DefineOwnDataProperty below, so only the defineProperty would be called (previously it went into Object::SetProperty which was part of the bug and triggered the set trap). I added a test for this case.",
+      "parentUuid": "4af53cc3_04df859c",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc65c1e8_286cbab8",
@@ -170,6 +224,24 @@
       "writtenOn": "2022-01-10T15:28:01Z",
       "side": 1,
       "message": "else if",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51bed3e5_7a77a690",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T08:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc65c1e8_286cbab8",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
