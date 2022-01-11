@@ -33,6 +33,23 @@
       "message": "From (https://chromium-review.googlesource.com/c/v8/v8/+/2187492), quote: \"The snapshot\u0027s Checksum function internally uses adler32, which\nappears to be significantly faster than base::hash_range and almost as\nfast as doing nothing at all.\".",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9bd963_aa4ed9f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-11T03:54:36Z",
+      "side": 1,
+      "message": "Also it seems to be used inside of the \u0027heap\u0027 folder:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/read-only-spaces.cc;l\u003d55",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
