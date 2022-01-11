@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77f63690_2a6ce6dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-11T13:25:49Z",
+      "side": 1,
+      "message": "Basically StoreIC was just there for JS set semantics. StoreOwn was a hack to reuse the StoreICs _only_ for the case where the target is an engine-controlled object literal, in which case we know that DefineOwn and StoreOwn have the exact same semantics (and no proxy traps can be triggered etc). Extending this to mean Define for user-controlled objects (field defines on any random JSReceiver) seems like a minor change but really isn\u0027t; as is clear from all the resulting security and semantical bugs. Beyond simply renaming, I think we should really pull those bits apart instead.",
+      "parentUuid": "9eef8b9f_531a3041",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67482a61_4c75ac5d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 13
@@ -196,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a46678c_745be92d",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-11T13:25:49Z",
+      "side": 1,
+      "message": "When this was implemented the method was still called SetOwnPropertyIgnoreAttributes and there was no definer interceptor yet. Changing it over sounds ok to me, but might break some embedder?",
+      "parentUuid": "c1bc9e3a_36e3172d",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4af53cc3_04df859c",
         "filename": "src/ic/ic.cc",
         "patchSetId": 13
@@ -225,6 +261,24 @@
       "side": 1,
       "message": "With this patch this test should go into DefineOwnDataProperty below, so only the defineProperty would be called (previously it went into Object::SetProperty which was part of the bug and triggered the set trap). I added a test for this case.",
       "parentUuid": "4af53cc3_04df859c",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20bcc722_d21c11b8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-11T13:25:49Z",
+      "side": 1,
+      "message": "I mean UpdateCaches will for the Proxy case install the Proxy StoreIC state, which will in turn (once warmed up) call the \"set\" trap.",
+      "parentUuid": "3b721202_641db235",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
