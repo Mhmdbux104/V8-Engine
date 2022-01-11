@@ -67,6 +67,24 @@
       "message": "So basically if people want to use vanilla zlib, they got to also disable the use of compressed snapshots (otherwise performance will suffer).\n",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a0fcb4_78fd5794",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-11T08:28:47Z",
+      "side": 1,
+      "message": "Hi Adenilson,\nthank you for the feedback!\n\nMy primary motivation for this CL was to avoid linking multiple zlib libraries at the same time, but I\u0027m willing to accept that projects need to use Chromium\u0027s zlib with V8 as a premise.\n\nHowever, there are a few things related to the Bazel build that you need to consider:\n1) Snapshot compressions is not enabled in Bazel builds, and even in gn builds it\u0027s only enabled on Android/ChromeOS/Fuschia (see: https://crrev.com/c/3275554).\n2) The use of adler32 Checksum in read only spaces is limited to DEBUG builds.\n3) Bazel rules for Chromium\u0027s zlib set CPU_NO_SIMD, so the majority of the optimizations is currently disabled anyway.\n4) \"Their zlib\" doesn\u0027t necessairly mean \"canonical zlib\", e.g. Envoy has an option to use zlib-ng (https://github.com/zlib-ng/zlib-ng), which a drop-in replacement for zlib and presumably has similar improvements to the Chromium\u0027s version.\n\nConsidering 1) and 2), perhaps we should turn zlib into an optional dependency?",
+      "parentUuid": "3944b032_ef3f80df",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
