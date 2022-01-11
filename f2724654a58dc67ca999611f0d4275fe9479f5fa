@@ -103,6 +103,23 @@
       "parentUuid": "40a0fcb4_78fd5794",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f78b26_bc2893e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-11T17:19:55Z",
+      "side": 1,
+      "message": "Is Bazel planned to be ever used to actually build Chromium?",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
