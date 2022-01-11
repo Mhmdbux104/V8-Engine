@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa7732b_ca88a0f4",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-11T17:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b57289_b2c03f50",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaacb6d6_6eb5f5e4",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-11T11:36:00Z",
       "side": 1,
       "message": "Can this actually happen? We always pass a valid {memory_buffer_} (see above where we create it if needed), so there is no allocation in {WasmMemoryObject::New}.",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db90e680_d0bb785e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-11T17:05:54Z",
+      "side": 1,
+      "message": "The code where we create it above is asm.js code. For wasm code we don\u0027t create it above.",
+      "parentUuid": "aaacb6d6_6eb5f5e4",
       "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25406d27_18db1d2f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-11T17:05:54Z",
+      "side": 1,
+      "message": "Sorry, I forgot to save the file. I have a Chrome webtest to test the change, and by removing the FATAL we really don\u0027t crash anymore. I guess even without the code here, we already throw an exception, although not the right one. I added the change now.",
+      "parentUuid": "38e4c176_e4c2129a",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d6e5cee_603d13ba",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-01-11T11:36:00Z",
       "side": 1,
       "message": "Shouldn\u0027t we handle the case that this allocation fails?",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce0b959c_44523ce3",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-11T17:05:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d6e5cee_603d13ba",
       "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
