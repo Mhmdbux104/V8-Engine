@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0697a6a_1af8008e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-11T03:44:46Z",
+      "side": 1,
+      "message": "\u003e their existing zlib import...\n\nThis may be a bad idea.\n\nAdler32 is used as a general hash for deflate compressed V8 snapshots.\n\nUnlike the portable implementation found in canonical zlib, Chromium\u0027s zlib implementation uses SIMD instructions (NEON@arm and SSSE3@x86). As a result, it should be quite a few times faster than the portable implementation.\n\nAlso, Chromium\u0027s zlib has quite a few optimizations targeting both compression (should be +40% faster) and decompression (should be 140% at 32bit to 210% at 64bit faster).\n\nFinally, we added some security fixes (https://source.chromium.org/chromium/chromium/src/+/main:third_party/zlib/patches/) not featured in canonical zlib.\n\nAllowing people to use anything but Chromium\u0027s zlib with V8 is not recommended for both performance and security issues.\n",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
