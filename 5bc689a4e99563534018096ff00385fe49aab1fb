@@ -826,6 +826,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "769385b5_c0fbdb98",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-11T08:52:25Z",
+      "side": 1,
+      "message": "I was also confused by the original code here. The issues is maybe in our test code ? If you look at BuildJSFastApiCallWrapper, it creates nodes to get the receiver from the WasmApiFunctionRef argument. But it does this only for a JSBoundFunction:\n\n    // Set receiver.\n    if (outer_target-\u003eIsJSBoundFunction()) {\n      // A WasmApiFunctionRef is passed as first argument.\n      Node* callable_node \u003d gasm_-\u003eLoad(\n          MachineType::TaggedPointer(), Param(0),\n          wasm::ObjectAccess::ToTagged(WasmApiFunctionRef::kCallableOffset));\n      args[pos++] \u003d store_stack(gasm_-\u003eLoadFromObject(\n          MachineType::TaggedPointer(), callable_node,\n          wasm::ObjectAccess::ToTagged(JSBoundFunction::kBoundThisOffset)));\n    } else {\n      args[pos++] \u003d store_stack(UndefinedValue());\n    }\n    \nThis is what is passed to the C++ function, which in our test is:\n\n  static double AddAllFastCallbackNoOptions(Local\u003cObject\u003e receiver,\n                                            bool should_fallback,\n                                            int32_t arg_i32, uint32_t arg_u32,\n                                            int64_t arg_i64, uint64_t arg_u64,\n                                            float arg_f32, double arg_f64) {\n    FastCApiObject* self \u003d UnwrapObject(receiver);\n    ...\n\nWe try to retrieve the FastCApiObject from the receiver, which however is \u0027undefined\u0027 when the callable is a JSFunction. This is why here I was trying to pass a JSBoundFunction as callable, which is also what the original code by devsnek was doing: https://chromium-review.googlesource.com/c/v8/v8/+/2718666/33/src/compiler/wasm-compiler.cc#7596.",
+      "parentUuid": "1b2289cb_ee961a60",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4

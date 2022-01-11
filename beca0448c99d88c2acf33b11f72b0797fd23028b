@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d372ae4_87e956f0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7735,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-11T08:52:25Z",
+      "side": 1,
+      "message": "It is true that even if we cannot optimize the call to fast API we still check whether we can optimize the call to one of the math builtins.  But in IsSupportedWasmFastApiFunction we only log when the function is declared as an Api function and we cannot optimize the call, which might be unexpected.\n\nOtherwise, the default path is always to make a Wasm-\u003eJS call through a WasmToJS handler.",
+      "parentUuid": "461b8691_229ca390",
+      "range": {
+        "startLine": 7735,
+        "startChar": 29,
+        "endLine": 7735,
+        "endChar": 50
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c28dfb46_2512692a",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
