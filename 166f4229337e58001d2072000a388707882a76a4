@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245a6b45_c13eab3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-11T18:18:26Z",
+      "side": 1,
+      "message": "Thanks for the detailed message and comments, the code is becoming pretty hard to follow by itself. Just one comment to potentially improve readability.",
+      "revId": "166f4229337e58001d2072000a388707882a76a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07184ef0_13817e49",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-11T18:18:26Z",
+      "side": 1,
+      "message": "This looks like what GetAliases does already, can we reuse that? We only expect a single alias in this case, so we can just use the base one and check that the alias count is 1.",
+      "range": {
+        "startLine": 2588,
+        "startChar": 0,
+        "endLine": 2591,
+        "endChar": 0
+      },
+      "revId": "166f4229337e58001d2072000a388707882a76a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
