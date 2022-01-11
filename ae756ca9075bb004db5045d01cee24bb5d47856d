@@ -39,6 +39,30 @@
       },
       "revId": "ae756ca9075bb004db5045d01cee24bb5d47856d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3710c5f2_fa123c41",
+        "filename": "tools/system-analyzer/view/log-file-reader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-01-11T01:50:27Z",
+      "side": 1,
+      "message": "This script is called in system-analyzer/index.html, so the path should be ../js.\n\nWhen I tested this, I launched the localhost from tools/, the root is tools/, so the redundant .. is ignored when reaching root, so I didn\u0027t realize this bug in time, but on the github page, the root is not tools/, so the redundant .. cause a 404 error.",
+      "parentUuid": "265ccf7f_0f32afb5",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ae756ca9075bb004db5045d01cee24bb5d47856d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
