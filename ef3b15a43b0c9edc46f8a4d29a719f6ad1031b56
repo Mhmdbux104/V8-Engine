@@ -16,6 +16,24 @@
       "message": "Thanks!",
       "revId": "ef3b15a43b0c9edc46f8a4d29a719f6ad1031b56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51981d29_dd2ee172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-01-11T09:18:55Z",
+      "side": 1,
+      "message": "It seems there is data racing if moving gc_count_++ into GarbageCollectionPrologue.\nHow do you think manually add 1 in the callback?\n\nI don\u0027t have permission to trigger the dry run, sorry for the inconvenience.",
+      "parentUuid": "4f82fdf1_6b0ffea2",
+      "revId": "ef3b15a43b0c9edc46f8a4d29a719f6ad1031b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
