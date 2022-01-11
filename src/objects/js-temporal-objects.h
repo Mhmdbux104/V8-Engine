@@ -52,6 +52,10 @@ class JSTemporalCalendar
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> identifier);
 
+  // #sec-temporal.calendar.from
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> From(
+      Isolate* isolate, Handle<Object> item);
+
   // #sec-temporal.calendar.prototype.tostring
   static MaybeHandle<String> ToString(Isolate* isolate,
                                       Handle<JSTemporalCalendar> calendar,
@@ -237,6 +241,10 @@ class JSTemporalTimeZone
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalTimeZone> Constructor(
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> identifier);
+
+  // #sec-temporal.timezone.from
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> From(
+      Isolate* isolate, Handle<Object> item);
 
   // #sec-temporal.timezone.prototype.tostring
   static MaybeHandle<Object> ToString(Isolate* isolate,
