@@ -40,6 +40,9 @@ enum class MachineRepresentation : uint8_t {
   kTagged,             // (uncompressed) Object (Smi or HeapObject)
   kCompressedPointer,  // (compressed) HeapObject
   kCompressed,         // (compressed) Object (Smi or HeapObject)
+  // A 64-bit pointer encoded in a way (e.g. as offset) that guarantees it will
+  // point into the sandbox.
+  kSandboxedPointer,
   // FP and SIMD representations must be last, and in order of increasing size.
   kFloat32,
   kFloat64,
@@ -222,6 +225,10 @@ class MachineType {
     return MachineType(MachineRepresentation::kCompressed,
                        MachineSemantic::kAny);
   }
+  constexpr static MachineType SandboxedPointer() {
+    return MachineType(MachineRepresentation::kSandboxedPointer,
+                       MachineSemantic::kNone);
+  }
   constexpr static MachineType Bool() {
     return MachineType(MachineRepresentation::kBit, MachineSemantic::kBool);
   }
@@ -260,6 +267,8 @@ class MachineType {
         return MachineType::AnyCompressed();
       case MachineRepresentation::kCompressedPointer:
         return MachineType::CompressedPointer();
+      case MachineRepresentation::kSandboxedPointer:
+        return MachineType::SandboxedPointer();
       default:
         UNREACHABLE();
     }
@@ -353,6 +362,8 @@ V8_EXPORT_PRIVATE inline constexpr int ElementSizeLog2Of(
     case MachineRepresentation::kCompressedPointer:
     case MachineRepresentation::kCompressed:
       return kTaggedSizeLog2;
+    case MachineRepresentation::kSandboxedPointer:
+      return kSystemPointerSizeLog2;
     default:
       UNREACHABLE();
   }

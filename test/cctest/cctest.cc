@@ -60,7 +60,6 @@
 
 enum InitializationState { kUnset, kUninitialized, kInitialized };
 static InitializationState initialization_state_ = kUnset;
-static bool disable_automatic_dispose_ = false;
 
 CcTest* CcTest::last_ = nullptr;
 bool CcTest::initialize_called_ = false;
@@ -216,11 +215,6 @@ v8::Local<v8::Context> CcTest::NewContext(CcTestExtensionFlags extension_flags,
   return context;
 }
 
-void CcTest::DisableAutomaticDispose() {
-  CHECK_EQ(kUninitialized, initialization_state_);
-  disable_automatic_dispose_ = true;
-}
-
 LocalContext::~LocalContext() {
   v8::HandleScope scope(isolate_);
   v8::Local<v8::Context>::New(isolate_, context_)->Exit();
@@ -286,12 +280,12 @@ i::Handle<i::JSFunction> Optimize(
   CHECK(info.shared_info()->HasBytecodeArray());
   i::JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
 
-  i::Handle<i::Code> code =
+  i::Handle<i::CodeT> code = i::ToCodeT(
       i::compiler::Pipeline::GenerateCodeForTesting(&info, isolate, out_broker)
-          .ToHandleChecked();
+          .ToHandleChecked(),
+      isolate);
   info.native_context().AddOptimizedCode(*code);
   function->set_code(*code, v8::kReleaseStore);
-
   return function;
 }
 
@@ -341,8 +335,8 @@ int main(int argc, char* argv[]) {
   v8::V8::InitializeICUDefaultLocation(argv[0]);
   std::unique_ptr<v8::Platform> platform(v8::platform::NewDefaultPlatform());
   v8::V8::InitializePlatform(platform.get());
-#ifdef V8_VIRTUAL_MEMORY_CAGE
-  CHECK(v8::V8::InitializeVirtualMemoryCage());
+#ifdef V8_SANDBOX
+  CHECK(v8::V8::InitializeSandbox());
 #endif
   cppgc::InitializeProcess(platform->GetPageAllocator());
   using HelpOptions = v8::internal::FlagList::HelpOptions;
@@ -408,11 +402,12 @@ int main(int argc, char* argv[]) {
       v8::internal::DeleteArray<char>(arg_copy);
     }
   }
-  if (print_run_count && tests_run != 1)
+  if (print_run_count && tests_run != 1) {
     printf("Ran %i tests.\n", tests_run);
+  }
   CcTest::TearDown();
-  if (!disable_automatic_dispose_) v8::V8::Dispose();
-  v8::V8::ShutdownPlatform();
+  v8::V8::Dispose();
+  v8::V8::DisposePlatform();
   return 0;
 }
 

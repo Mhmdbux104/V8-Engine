@@ -43,11 +43,109 @@
   ##############################################################################
   # Temporal tests to be implemented
   # https://crbug.com/v8/11544
-  'temporal/plain*': [FAIL],
-  'temporal/duration*': [FAIL],
-  'temporal/calendar*': [FAIL],
-  'temporal/zoned*': [FAIL],
-  'temporal/instant*': [FAIL],
+  'temporal/calendar-date-add': [FAIL],
+  'temporal/calendar-date-from-fields': [FAIL],
+  'temporal/calendar-date-until': [FAIL],
+  'temporal/calendar-day': [FAIL],
+  'temporal/calendar-day-of-week': [FAIL],
+  'temporal/calendar-day-of-year': [FAIL],
+  'temporal/calendar-days-in-month': [FAIL],
+  'temporal/calendar-days-in-week': [FAIL],
+  'temporal/calendar-days-in-year': [FAIL],
+  'temporal/calendar-fields': [FAIL],
+  'temporal/calendar-from': [FAIL],
+  'temporal/calendar-in-leap-year': [FAIL],
+  'temporal/calendar-merge-fields': [FAIL],
+  'temporal/calendar-month': [FAIL],
+  'temporal/calendar-month-code': [FAIL],
+  'temporal/calendar-month-day-from-fields': [FAIL],
+  'temporal/calendar-months-in-year': [FAIL],
+  'temporal/calendar-week-of-year': [FAIL],
+  'temporal/calendar-year': [FAIL],
+  'temporal/calendar-year-month-from-fields': [FAIL],
+  'temporal/duration-abs': [FAIL],
+  'temporal/duration-add': [FAIL],
+  'temporal/duration-from': [FAIL],
+  'temporal/duration-negated': [FAIL],
+  'temporal/duration-to-json': [FAIL],
+  'temporal/duration-valueOf': [FAIL],
+  'temporal/duration-with': [FAIL],
+  'temporal/instant-add': [FAIL],
+  'temporal/instant-compare': [FAIL],
+  'temporal/instant-constructor': [FAIL],
+  'temporal/instant-equals': [FAIL],
+  'temporal/instant-from-epoch-microseconds': [FAIL],
+  'temporal/instant-from-epoch-milliseconds': [FAIL],
+  'temporal/instant-from-epoch-nanoseconds': [FAIL],
+  'temporal/instant-from-epoch-seconds': [FAIL],
+  'temporal/instant-subtract': [FAIL],
+  'temporal/instant-to-json': [FAIL],
+  'temporal/instant-toJSON': [FAIL],
+  'temporal/instant-valueOf': [FAIL],
+  'temporal/plain-date-add': [FAIL],
+  'temporal/plain-date-compare': [FAIL],
+  'temporal/plain-date-equals': [FAIL],
+  'temporal/plain-date-from': [FAIL],
+  'temporal/plain-date-get-calendar': [FAIL],
+  'temporal/plain-date-get-day': [FAIL],
+  'temporal/plain-date-get-dayOfWeek': [FAIL],
+  'temporal/plain-date-get-dayOfYear': [FAIL],
+  'temporal/plain-date-get-daysInMonth': [FAIL],
+  'temporal/plain-date-get-daysInWeek': [FAIL],
+  'temporal/plain-date-get-daysInYear': [FAIL],
+  'temporal/plain-date-get-era': [FAIL],
+  'temporal/plain-date-get-eraYear': [FAIL],
+  'temporal/plain-date-get-inLeapYear': [FAIL],
+  'temporal/plain-date-get-month': [FAIL],
+  'temporal/plain-date-get-monthCode': [FAIL],
+  'temporal/plain-date-get-monthsInYear': [FAIL],
+  'temporal/plain-date-get-weekOfYear': [FAIL],
+  'temporal/plain-date-get-year': [FAIL],
+  'temporal/plain-date-time-add': [FAIL],
+  'temporal/plain-date-time-compare': [FAIL],
+  'temporal/plain-date-time-constructor': [FAIL],
+  'temporal/plain-date-time-equals': [FAIL],
+  'temporal/plain-date-time-from': [FAIL],
+  'temporal/plain-date-time-get-calendar': [FAIL],
+  'temporal/plain-date-time-get-day': [FAIL],
+  'temporal/plain-date-time-get-dayOfWeek': [FAIL],
+  'temporal/plain-date-time-get-dayOfYear': [FAIL],
+  'temporal/plain-date-time-get-daysInMonth': [FAIL],
+  'temporal/plain-date-time-get-daysInWeek': [FAIL],
+  'temporal/plain-date-time-get-daysInYear': [FAIL],
+  'temporal/plain-date-time-get-era': [FAIL],
+  'temporal/plain-date-time-get-eraYear': [FAIL],
+  'temporal/plain-date-time-get-hour': [FAIL],
+  'temporal/plain-date-time-get-inLeapYear': [FAIL],
+  'temporal/plain-date-time-get-iso-fields': [FAIL],
+  'temporal/plain-date-time-get-microsecond': [FAIL],
+  'temporal/plain-date-time-get-millisecond': [FAIL],
+  'temporal/plain-date-time-get-minute': [FAIL],
+  'temporal/plain-date-time-get-month': [FAIL],
+  'temporal/plain-date-time-get-monthCode': [FAIL],
+  'temporal/plain-date-time-get-monthsInYear': [FAIL],
+  'temporal/plain-date-time-get-nanosecond': [FAIL],
+  'temporal/plain-date-time-get-second': [FAIL],
+  'temporal/plain-date-time-get-weekOfYear': [FAIL],
+  'temporal/plain-date-time-get-year': [FAIL],
+  'temporal/plain-date-time-subtract': [FAIL],
+  'temporal/plain-date-time-to-json': [FAIL],
+  'temporal/plain-date-time-to-plain-date': [FAIL],
+  'temporal/plain-date-time-to-plain-month-day': [FAIL],
+  'temporal/plain-date-time-to-plain-time': [FAIL],
+  'temporal/plain-date-time-to-plain-year-month': [FAIL],
+  'temporal/plain-date-time-valueOf': [FAIL],
+  'temporal/plain-date-time-with': [FAIL],
+  'temporal/plain-date-time-with-calendar': [FAIL],
+  'temporal/plain-date-time-with-plain-date': [FAIL],
+  'temporal/plain-date-time-with-plain-time': [FAIL],
+  'temporal/plain-date-to-json': [FAIL],
+  'temporal/plain-date-to-plain-date-time': [FAIL],
+  'temporal/plain-date-to-plain-month-day': [FAIL],
+  'temporal/plain-date-to-plain-year-month': [FAIL],
+  'temporal/plain-date-valueOf': [FAIL],
+  'temporal/plain-date-with': [FAIL],
+  'temporal/plain-date-with-calendar': [FAIL],
 
   ##############################################################################
   # Open bugs.
@@ -211,6 +309,9 @@
   'regress/regress-crbug-941743': [PASS, HEAVY],
   'regress/regress-crbug-1191886': [PASS, HEAVY],
   'wasm/externref-globals': [PASS, HEAVY],
+
+  # TODO(v8:10915): Fails with --future.
+  'harmony/weakrefs/stress-finalizationregistry-dirty-enqueue': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
@@ -418,8 +519,8 @@
 ['no_i18n', {
   # Case-insensitive unicode regexp relies on case mapping provided by ICU.
   'es6/unicode-regexp-ignore-case': [FAIL],
-  'regress/regress-5036': [FAIL],
   'es7/regexp-ui-word': [FAIL],
+  'regress/regress-5036': [FAIL],
 
   # Desugaring regexp property class relies on ICU. Anything goes as long as we
   # don't crash.
@@ -427,8 +528,9 @@
   'regress/regress-1262423': [PASS,FAIL],
   'regress/regress-793588': [PASS,FAIL],
 
-  # noi18n build cannot parse characters in supplementary plane.
+  # The noi18n build cannot parse characters in supplementary plane.
   'harmony/regexp-named-captures': [FAIL],
+  'regress/regress-v8-10384': [FAIL],
 
   # noi18n cannot turn on ICU backend for Date. Anything goes as long as we
   # don't crash.
@@ -445,6 +547,9 @@
 
   # Temporal intl tests won't work in no_i18n
   'temporal/function-exist': [FAIL],
+
+  # Non-BMP characters currently aren't considered identifiers in no_i18n
+  'harmony/private-name-surrogate-pair': [PASS,FAIL],
 }],  # 'no_i18n'
 
 ##############################################################################
@@ -892,6 +997,7 @@
   'regress/wasm/regress-1187831': [SKIP],
   'regress/wasm/regress-1199662': [SKIP],
   'regress/wasm/regress-1231950': [SKIP],
+  'regress/wasm/regress-1264462': [SKIP],
   'regress/regress-1172797': [SKIP],
   'regress/wasm/regress-1179025': [SKIP],
   'wasm/multi-value-simd': [SKIP],
@@ -1071,8 +1177,6 @@
   'baseline/test-osr': [SKIP],
 
   # BUG(v8:11826) Skipped until we remove flakes on NumFuzz.
-  'baseline/flush-only-baseline-code': [SKIP],
-  'baseline/flush-baseline-code': [SKIP],
   'regress/wasm/regress-1231950': [SKIP],
 
   # BUG(v8:12013) Skipped until we remove flakes on NumFuzz.
@@ -1131,6 +1235,13 @@
 }],  # 'predictable == True'
 
 ##############################################################################
+['predictable == True and arch == ia32', {
+  # BUG(v8:12463)
+  'regress/wasm/regress-1179065': [SKIP],
+  'wasm/speculative-inlining': [SKIP],
+}],  # 'predictable == True and arch == ia32'
+
+##############################################################################
 ['simulator_run and (arch in [ppc64, s390x])', {
 
   # take too long with the simulator.
@@ -1157,6 +1268,7 @@
 ['system == aix', {
   # stack overflow
   'regress/regress-crbug-178790': [PASS, ['mode == debug', SKIP]],
+  'regress/regress-1067270': [PASS, ['mode == debug', SKIP]],
   # PASE environment currently ships with no tzdata database
   'tzoffset-transition-new-york-noi18n': [SKIP],
   'tzoffset-seoul-noi18n': [SKIP],
@@ -1280,7 +1392,7 @@
 
 ##############################################################################
 # Skip Liftoff tests on platforms that do not fully implement Liftoff.
-['arch not in (x64, ia32, arm64, arm, s390x)', {
+['arch not in (x64, ia32, arm64, arm, s390x, ppc64, mipsel, mips64el, loong64)', {
   'wasm/liftoff': [SKIP],
   'wasm/liftoff-debug': [SKIP],
   'wasm/tier-up-testing-flag': [SKIP],
@@ -1289,21 +1401,15 @@
   'wasm/test-partial-serialization': [SKIP],
   'regress/wasm/regress-1248024': [SKIP],
   'regress/wasm/regress-1251465': [SKIP],
-}], # arch not in (x64, ia32, arm64, arm, s390x)
+}], # arch not in (x64, ia32, arm64, arm, s390x, ppc64, mipsel, mips64el, loong64)
 
 ##############################################################################
-['system != linux or virtual_memory_cage == True', {
+['system != linux or sandbox == True', {
   # Multi-mapped mock allocator is only available on Linux, and only if the
-  # virtual memory cage is not enabled.
+  # sandbox is not enabled.
   'regress/regress-crbug-1041232': [SKIP],
   'regress/regress-crbug-1104608': [SKIP],
 }],
-
-##############################################################################
-['variant == top_level_await', {
-  # specifically expects to fail on top level await.
-  'harmony/modules-import-15': [SKIP],
-}], # variant == top_level_await
 
 ##############################################################################
 ['variant == stress_js_bg_compile_wasm_code_gc', {
@@ -1456,6 +1562,12 @@
   'regress/wasm/regress-1237024': [SKIP],
   'regress/wasm/regress-1242300': [SKIP],
   'regress/wasm/regress-1242689': [SKIP],
+  'regress/wasm/regress-1264462': [SKIP],
+  'regress/wasm/regress-1271244': [SKIP],
+  'regress/wasm/regress-1271538': [SKIP],
+  'regress/wasm/regress-1282224': [SKIP],
+  'regress/wasm/regress-1283042': [SKIP],
+  'regress/wasm/regress-1284980': [SKIP],
 }],  # no_simd_hardware == True
 
 ##############################################################################
@@ -1497,6 +1609,7 @@
   'compiler/test-literal-map-migration': [SKIP],
   'compiler/deopt-pretenure': [SKIP],
   'compiler/fast-api-sequences-x64': [SKIP],
+  'compiler/regress-store-store-elim': [SKIP],
 
   # TODO(v8:12031): Reimplement elements kinds transitions when concurrent
   # inlining.
@@ -1644,6 +1757,66 @@
 ['arch != x64', {
   # Tests that include types only supported on x64.
   'compiler/fast-api-sequences-x64': [SKIP],
+  # Stack switching is only supported on x64.
+  'wasm/stack-switching': [SKIP],
 }],  # arch != x64
+
+##############################################################################
+# Skip failing tests in google3
+['variant == google3_noicu or variant == google3_icu', {
+  # timeouts on Google3:
+  'compiler/division-by-constant': [PASS, SLOW],
+  'compiler/expression-trees': [SKIP],
+  'harmony/sharedarraybuffer-worker-gc-stress': [SKIP],
+  'math-floor-part1': [SKIP],
+  'compiler/regress-1125145': [SKIP],
+
+  # TODO(victorgomes):
+  'es6/unicode-regexp-ignore-case-noi18n': [SKIP],
+  'wasm/bulk-memory': [SKIP],
+
+  # TODO(b/201757247):
+  'array-constructor-feedback': [FAIL],
+  'const-dict-tracking': [FAIL],
+  'compiler/deopt-pretenure': [FAIL],
+  'compiler/fast-api-sequences-x64': [FAIL],
+  'compiler/native-context-specialization-hole-check': [FAIL],
+  'compiler/test-literal-map-migration': [FAIL],
+  'regress/regress-4121': [FAIL],
+  'regress/regress-trap-allocation-memento': [FAIL],
+}], # variant == google3_nociu or variant == google3_icu
+
+# Specific failures for no_icu builds
+['variant == google3_noicu', {
+  'es6/unicode-regexp-ignore-case': [FAIL],
+  'es7/regexp-ui-word': [FAIL],
+  'harmony/regexp-named-captures': [FAIL],
+  'harmony/regexp-property-binary': [FAIL],
+  'harmony/regexp-property-char-class': [FAIL],
+  'harmony/regexp-property-enumerated': [FAIL],
+  'harmony/regexp-property-exact-match': [FAIL],
+  'harmony/regexp-property-general-category': [FAIL],
+  'harmony/regexp-property-lu-ui0': [FAIL],
+  'harmony/regexp-property-lu-ui1': [FAIL],
+  'harmony/regexp-property-lu-ui2': [FAIL],
+  'harmony/regexp-property-lu-ui3': [FAIL],
+  'harmony/regexp-property-lu-ui4': [FAIL],
+  'harmony/regexp-property-lu-ui5': [FAIL],
+  'harmony/regexp-property-lu-ui6': [FAIL],
+  'harmony/regexp-property-lu-ui7': [FAIL],
+  'harmony/regexp-property-lu-ui8': [FAIL],
+  'harmony/regexp-property-lu-ui9': [FAIL],
+  'harmony/regexp-property-lu-ui': [FAIL],
+  'harmony/regexp-property-script-extensions': [FAIL],
+  'harmony/regexp-property-scripts': [FAIL],
+  'harmony/regexp-property-special': [FAIL],
+  'icu-date-lord-howe': [FAIL],
+  'icu-date-to-string': [FAIL],
+  'regress/regress-5036': [FAIL],
+  'regress/regress-793588': [FAIL],
+  'tzoffset-transition-apia': [FAIL],
+  'tzoffset-transition-lord-howe': [FAIL],
+  'tzoffset-transition-moscow': [FAIL],
+}], # variant == google3_nociu
 
 ]

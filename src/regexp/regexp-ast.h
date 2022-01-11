@@ -112,9 +112,6 @@ class CharacterRange {
     return list;
   }
 
-  V8_EXPORT_PRIVATE static void AddClassEscape(
-      StandardCharacterSet standard_character_set,
-      ZoneList<CharacterRange>* ranges, Zone* zone);
   // Add class escapes. Add case equivalent closure for \w and \W if necessary.
   V8_EXPORT_PRIVATE static void AddClassEscape(
       StandardCharacterSet standard_character_set,
@@ -140,6 +137,9 @@ class CharacterRange {
   // Negate the contents of a character range in canonical form.
   static void Negate(ZoneList<CharacterRange>* src,
                      ZoneList<CharacterRange>* dst, Zone* zone);
+
+  // Remove all ranges outside the one-byte range.
+  static void ClampToOneByte(ZoneList<CharacterRange>* ranges);
 
  private:
   CharacterRange(base::uc32 from, base::uc32 to) : from_(from), to_(to) {}
@@ -227,16 +227,16 @@ class RegExpAlternative final : public RegExpTree {
 
 class RegExpAssertion final : public RegExpTree {
  public:
-  enum AssertionType {
+  enum class Type {
     START_OF_LINE = 0,
     START_OF_INPUT = 1,
     END_OF_LINE = 2,
     END_OF_INPUT = 3,
     BOUNDARY = 4,
     NON_BOUNDARY = 5,
-    LAST_TYPE = NON_BOUNDARY,
+    LAST_ASSERTION_TYPE = NON_BOUNDARY,
   };
-  explicit RegExpAssertion(AssertionType type) : assertion_type_(type) {}
+  explicit RegExpAssertion(Type type) : assertion_type_(type) {}
 
   DECL_BOILERPLATE(Assertion);
 
@@ -244,10 +244,10 @@ class RegExpAssertion final : public RegExpTree {
   bool IsAnchoredAtEnd() override;
   int min_match() override { return 0; }
   int max_match() override { return 0; }
-  AssertionType assertion_type() const { return assertion_type_; }
+  Type assertion_type() const { return assertion_type_; }
 
  private:
-  const AssertionType assertion_type_;
+  const Type assertion_type_;
 };
 
 class CharacterSet final {

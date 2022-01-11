@@ -24,7 +24,7 @@
 #include "src/objects/elements.h"
 #include "src/objects/objects-inl.h"
 #include "src/profiler/heap-profiler.h"
-#include "src/security/vm-cage.h"
+#include "src/sandbox/sandbox.h"
 #include "src/snapshot/snapshot.h"
 #include "src/tracing/tracing-category-observer.h"
 
@@ -48,12 +48,9 @@ V8_DECLARE_ONCE(init_snapshot_once);
 
 v8::Platform* V8::platform_ = nullptr;
 
-bool V8::Initialize() {
-  InitializeOncePerProcess();
-  return true;
-}
+void V8::Initialize() { base::CallOnce(&init_once, &InitializeOncePerProcess); }
 
-void V8::TearDown() {
+void V8::Dispose() {
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmEngine::GlobalTearDown();
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -73,15 +70,15 @@ void V8::TearDown() {
     FLAG_##flag = false;                                                      \
   }
 
-void V8::InitializeOncePerProcessImpl() {
+void V8::InitializeOncePerProcess() {
   CHECK(platform_);
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
-  if (!GetProcessWideVirtualMemoryCage()->is_initialized()) {
+#ifdef V8_SANDBOX
+  if (!GetProcessWideSandbox()->is_initialized()) {
     // For now, we still allow the cage to be disabled even if V8 was compiled
-    // with V8_VIRTUAL_MEMORY_CAGE. This will eventually be forbidden.
-    CHECK(kAllowBackingStoresOutsideCage);
-    GetProcessWideVirtualMemoryCage()->Disable();
+    // with V8_SANDBOX. This will eventually be forbidden.
+    CHECK(kAllowBackingStoresOutsideSandbox);
+    GetProcessWideSandbox()->Disable();
   }
 #endif
 
@@ -206,10 +203,6 @@ void V8::InitializeOncePerProcessImpl() {
   ExternalReferenceTable::InitializeOncePerProcess();
 }
 
-void V8::InitializeOncePerProcess() {
-  base::CallOnce(&init_once, &InitializeOncePerProcessImpl);
-}
-
 void V8::InitializePlatform(v8::Platform* platform) {
   CHECK(!platform_);
   CHECK(platform);
@@ -224,16 +217,16 @@ void V8::InitializePlatform(v8::Platform* platform) {
 #endif
 }
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
-bool V8::InitializeVirtualMemoryCage() {
+#ifdef V8_SANDBOX
+bool V8::InitializeSandbox() {
   // Platform must have been initialized already.
   CHECK(platform_);
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
-  return GetProcessWideVirtualMemoryCage()->Initialize(page_allocator);
+  v8::VirtualAddressSpace* vas = GetPlatformVirtualAddressSpace();
+  return GetProcessWideSandbox()->Initialize(vas);
 }
 #endif
 
-void V8::ShutdownPlatform() {
+void V8::DisposePlatform() {
   CHECK(platform_);
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
   if (FLAG_enable_system_instrumentation) {
@@ -243,10 +236,10 @@ void V8::ShutdownPlatform() {
   v8::tracing::TracingCategoryObserver::TearDown();
   v8::base::SetPrintStackTrace(nullptr);
 
-#ifdef V8_VIRTUAL_MEMORY_CAGE
+#ifdef V8_SANDBOX
   // TODO(chromium:1218005) alternatively, this could move to its own
-  // public TearDownVirtualMemoryCage function.
-  GetProcessWideVirtualMemoryCage()->TearDown();
+  // public TearDownSandbox function.
+  GetProcessWideSandbox()->TearDown();
 #endif
 
   platform_ = nullptr;

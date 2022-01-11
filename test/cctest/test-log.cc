@@ -633,8 +633,8 @@ UNINITIALIZED_TEST(LogInterpretedFramesNativeStackWithSerialization) {
 
       v8::ScriptCompiler::Source script_source(source, origin, cache);
       v8::Local<v8::Function> fun =
-          v8::ScriptCompiler::CompileFunctionInContext(
-              context, &script_source, 1, &arg_str, 0, nullptr, options)
+          v8::ScriptCompiler::CompileFunction(context, &script_source, 1,
+                                              &arg_str, 0, nullptr, options)
               .ToLocalChecked();
       if (has_cache) {
         logger.StopLogging();
@@ -1193,8 +1193,10 @@ UNINITIALIZED_TEST(BuiltinsNotLoggedAsLazyCompile) {
     logger.LogCompiledFunctions();
     logger.StopLogging();
 
-    i::Handle<i::Code> builtin = logger.i_isolate()->builtins()->code_handle(
-        i::Builtin::kBooleanConstructor);
+    i::Isolate* i_isolate = logger.i_isolate();
+    i::Handle<i::Code> builtin = FromCodeT(
+        i_isolate->builtins()->code_handle(i::Builtin::kBooleanConstructor),
+        i_isolate);
     v8::base::EmbeddedVector<char, 100> buffer;
 
     // Should only be logged as "Builtin" with a name, never as "LazyCompile".

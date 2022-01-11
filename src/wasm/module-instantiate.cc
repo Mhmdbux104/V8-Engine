@@ -196,6 +196,23 @@ Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
   return map;
 }
 
+Handle<Map> CreateFuncRefMap(Isolate* isolate, const WasmModule* module,
+                             Handle<Map> opt_rtt_parent,
+                             Handle<WasmInstanceObject> instance) {
+  const int inobject_properties = 0;
+  const int instance_size =
+      Map::cast(isolate->root(RootIndex::kWasmInternalFunctionMap))
+          .instance_size();
+  const InstanceType instance_type = WASM_INTERNAL_FUNCTION_TYPE;
+  const ElementsKind elements_kind = TERMINAL_FAST_ELEMENTS_KIND;
+  Handle<WasmTypeInfo> type_info = isolate->factory()->NewWasmTypeInfo(
+      kNullAddress, opt_rtt_parent, instance_size, instance);
+  Handle<Map> map = isolate->factory()->NewMap(
+      instance_type, instance_size, elements_kind, inobject_properties);
+  map->set_wasm_type_info(*type_info);
+  return map;
+}
+
 void CreateMapForType(Isolate* isolate, const WasmModule* module,
                       int type_index, Handle<WasmInstanceObject> instance,
                       Handle<FixedArray> maps) {
@@ -221,11 +238,9 @@ void CreateMapForType(Isolate* isolate, const WasmModule* module,
       map = CreateArrayMap(isolate, module, type_index, rtt_parent, instance);
       break;
     case kWasmFunctionTypeCode:
-      // TODO(7748): Think about canonicalizing rtts to make them work for
-      // identical function types.
-      map = Map::Copy(isolate, isolate->wasm_exported_function_map(),
-                      "fresh function map for function type canonical rtt "
-                      "initialization");
+      // TODO(7748): Create funcref RTTs lazily?
+      // TODO(7748): Canonicalize function maps (cross-module)?
+      map = CreateFuncRefMap(isolate, module, rtt_parent, instance);
       break;
   }
   maps->set(type_index, *map);
@@ -265,17 +280,14 @@ Handle<Map> AllocateSubRtt(Isolate* isolate,
                            Handle<WasmInstanceObject> instance, uint32_t type,
                            Handle<Map> parent, WasmRttSubMode mode) {
   DCHECK(parent->IsWasmStructMap() || parent->IsWasmArrayMap() ||
-         parent->IsJSFunctionMap());
+         parent->IsWasmInternalFunctionMap());
 
   const wasm::WasmModule* module = instance->module();
   if (module->has_signature(type)) {
-    // Currently, parent rtts for functions are meaningless,
-    // since (rtt.test func rtt) iff (func.map == rtt).
-    // Therefore, we simply create a fresh function map here.
-    // TODO(7748): Canonicalize rtts to make them work for identical function
-    // types.
-    return Map::Copy(isolate, isolate->wasm_exported_function_map(),
-                     "fresh function map for AllocateSubRtt");
+    // Function references are implicitly allocated with their canonical rtt,
+    // and type checks against sub-rtts will always fail. Therefore, we simply
+    // create a fresh function map here.
+    return CreateFuncRefMap(isolate, module, Handle<Map>(), instance);
   }
   // If canonicalization is requested, check for an existing RTT first.
   Handle<ArrayList> cache;
@@ -337,6 +349,9 @@ class InstanceBuilder {
   std::vector<Handle<WasmTagObject>> tags_wrappers_;
   Handle<WasmExportedFunction> start_function_;
   std::vector<SanitizedImport> sanitized_imports_;
+  // We pass this {Zone} to the temporary {WasmFullDecoder} we allocate during
+  // each call to {EvaluateInitExpression}. This has been found to improve
+  // performance a bit over allocating a new {Zone} each time.
   Zone init_expr_zone_;
 
 // Helper routines to print out errors with imports.
@@ -436,14 +451,11 @@ class InstanceBuilder {
   // Process initialization of globals.
   void InitGlobals(Handle<WasmInstanceObject> instance);
 
-  WasmValue EvaluateInitExpression(WireBytesRef init, ValueType expected,
-                                   Handle<WasmInstanceObject> instance);
-
   // Process the exports, creating wrappers for functions, tables, memories,
   // and globals.
   void ProcessExports(Handle<WasmInstanceObject> instance);
 
-  void InitializeIndirectFunctionTables(Handle<WasmInstanceObject> instance);
+  void InitializeNonDefaultableTables(Handle<WasmInstanceObject> instance);
 
   void LoadTableSegments(Handle<WasmInstanceObject> instance);
 
@@ -656,7 +668,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     for (int i = module_->num_imported_tables; i < table_count; i++) {
       const WasmTable& table = module_->tables[i];
       // Initialize tables with null for now. We will initialize non-defaultable
-      // tables later, in {InitializeIndirectFunctionTables}.
+      // tables later, in {InitializeNonDefaultableTables}.
       Handle<WasmTableObject> table_obj = WasmTableObject::New(
           isolate_, instance, table.type, table.initial_size,
           table.has_maximum_size, table.maximum_size, nullptr,
@@ -668,11 +680,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
 
   {
     Handle<FixedArray> tables = isolate_->factory()->NewFixedArray(table_count);
-    // Table 0 is handled specially. See {InitializeIndirectFunctionTable} for
-    // the initilization. All generated and runtime code will use this optimized
-    // shortcut in the instance. Hence it is safe to start with table 1 in the
-    // iteration below.
-    for (int i = 1; i < table_count; ++i) {
+    for (int i = 0; i < table_count; ++i) {
       const WasmTable& table = module_->tables[i];
       if (IsSubtypeOf(table.type, kWasmFuncRef, module_)) {
         Handle<WasmIndirectFunctionTable> table_obj =
@@ -682,6 +690,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     }
     instance->set_indirect_function_tables(*tables);
   }
+
+  instance->SetIndirectFunctionTableShortcuts(isolate_);
 
   //--------------------------------------------------------------------------
   // Process the imports for the module.
@@ -735,11 +745,31 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   InitGlobals(instance);
 
   //--------------------------------------------------------------------------
-  // Initialize the indirect tables.
+  // Initialize the indirect function tables and dispatch tables. We do this
+  // before initializing non-defaultable tables and loading element segments, so
+  // that indirect function tables in this module are included in the updates
+  // when we do so.
   //--------------------------------------------------------------------------
-  if (table_count > 0) {
-    InitializeIndirectFunctionTables(instance);
-    if (thrower_->error()) return {};
+  for (int table_index = 0;
+       table_index < static_cast<int>(module_->tables.size()); ++table_index) {
+    const WasmTable& table = module_->tables[table_index];
+
+    if (IsSubtypeOf(table.type, kWasmFuncRef, module_)) {
+      WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
+          instance, table_index, table.initial_size);
+      if (thrower_->error()) return {};
+      auto table_object = handle(
+          WasmTableObject::cast(instance->tables().get(table_index)), isolate_);
+      WasmTableObject::AddDispatchTable(isolate_, table_object, instance,
+                                        table_index);
+    }
+  }
+
+  //--------------------------------------------------------------------------
+  // Initialize non-defaultable tables.
+  //--------------------------------------------------------------------------
+  if (FLAG_experimental_wasm_typed_funcref) {
+    InitializeNonDefaultableTables(instance);
   }
 
   //--------------------------------------------------------------------------
@@ -756,7 +786,7 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   if (thrower_->error()) return {};
 
   //--------------------------------------------------------------------------
-  // Initialize the indirect function tables.
+  // Load element segments into tables.
   //--------------------------------------------------------------------------
   if (table_count > 0) {
     LoadTableSegments(instance);
@@ -777,9 +807,10 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
   if (module_->start_function_index >= 0) {
     int start_index = module_->start_function_index;
     auto& function = module_->functions[start_index];
-    Handle<Code> wrapper_code =
-        JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
-            isolate_, function.sig, module_, function.imported);
+    Handle<CodeT> wrapper_code =
+        ToCodeT(JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
+                    isolate_, function.sig, module_, function.imported),
+                isolate_);
     // TODO(clemensb): Don't generate an exported function for the start
     // function. Use CWasmEntry instead.
     start_function_ = WasmExportedFunction::New(
@@ -903,6 +934,28 @@ bool HasDefaultToNumberBehaviour(Isolate* isolate,
   // Just a default function, which will convert to "Nan". Accept this.
   return true;
 }
+
+WasmValue EvaluateInitExpression(
+    Zone* zone, WireBytesRef init, ValueType expected, Isolate* isolate,
+    Handle<WasmInstanceObject> instance,
+    InitExprInterface::FunctionStrictness function_strictness =
+        InitExprInterface::kStrictFunctions) {
+  base::Vector<const byte> module_bytes =
+      instance->module_object().native_module()->wire_bytes();
+  FunctionBody body(FunctionSig::Build(zone, {expected}, {}), init.offset(),
+                    module_bytes.begin() + init.offset(),
+                    module_bytes.begin() + init.end_offset());
+  WasmFeatures detected;
+  // We use kFullValidation so we do not have to create another instance of
+  // WasmFullDecoder, which would cost us >50Kb binary code size.
+  WasmFullDecoder<Decoder::kFullValidation, InitExprInterface, kInitExpression>
+      decoder(zone, instance->module(), WasmFeatures::All(), &detected, body,
+              instance->module(), isolate, instance, function_strictness);
+
+  decoder.DecodeFunctionBody();
+
+  return decoder.interface().result();
+}
 }  // namespace
 
 // Look up an import value in the {ffi_} object specifically for linking an
@@ -964,7 +1017,8 @@ void InstanceBuilder::LoadDataSegments(Handle<WasmInstanceObject> instance) {
     size_t dest_offset;
     if (module_->is_memory64) {
       uint64_t dest_offset_64 =
-          EvaluateInitExpression(segment.dest_addr, kWasmI64, instance)
+          EvaluateInitExpression(&init_expr_zone_, segment.dest_addr, kWasmI64,
+                                 isolate_, instance)
               .to_u64();
       // Clamp to {std::numeric_limits<size_t>::max()}, which is always an
       // invalid offset.
@@ -972,9 +1026,9 @@ void InstanceBuilder::LoadDataSegments(Handle<WasmInstanceObject> instance) {
       dest_offset = static_cast<size_t>(std::min(
           dest_offset_64, uint64_t{std::numeric_limits<size_t>::max()}));
     } else {
-      dest_offset =
-          EvaluateInitExpression(segment.dest_addr, kWasmI32, instance)
-              .to_u32();
+      dest_offset = EvaluateInitExpression(&init_expr_zone_, segment.dest_addr,
+                                           kWasmI32, isolate_, instance)
+                        .to_u32();
     }
 
     if (!base::IsInBounds<size_t>(dest_offset, size, instance->memory_size())) {
@@ -1061,9 +1115,11 @@ bool InstanceBuilder::ProcessImportedFunction(
   // is resolved to preserve its identity. This handles exported functions as
   // well as functions constructed via other means (e.g. WebAssembly.Function).
   if (WasmExternalFunction::IsWasmExternalFunction(*value)) {
-    WasmInstanceObject::SetWasmExternalFunction(
+    WasmInstanceObject::SetWasmInternalFunction(
         isolate_, instance, func_index,
-        Handle<WasmExternalFunction>::cast(value));
+        WasmInternalFunction::FromExternal(
+            Handle<WasmExternalFunction>::cast(value), isolate_)
+            .ToHandleChecked());
   }
   auto js_receiver = Handle<JSReceiver>::cast(value);
   const FunctionSig* expected_sig = module_->functions[func_index].sig;
@@ -1187,9 +1243,10 @@ bool InstanceBuilder::InitializeImportedIndirectFunctionTable(
     // Look up the signature's canonical id. If there is no canonical
     // id, then the signature does not appear at all in this module,
     // so putting {-1} in the table will cause checks to always fail.
-    IndirectFunctionTableEntry(instance, table_index, i)
-        .Set(module_->signature_map.Find(*sig), target_instance,
-             function_index);
+    FunctionTargetAndRef entry(target_instance, function_index);
+    instance->GetIndirectFunctionTable(isolate_, table_index)
+        ->Set(i, module_->signature_map.Find(*sig), entry.call_target(),
+              *entry.ref());
   }
   return true;
 }
@@ -1461,6 +1518,10 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
       ReportLinkError(error_message, global_index, module_name, import_name);
       return false;
     }
+    if (IsSubtypeOf(global.type, kWasmFuncRef, module_) && !value->IsNull()) {
+      value =
+          WasmInternalFunction::FromExternal(value, isolate_).ToHandleChecked();
+    }
     WriteGlobalValue(global, WasmValue(value, global.type));
     return true;
   }
@@ -1633,26 +1694,6 @@ T* InstanceBuilder::GetRawUntaggedGlobalPtr(const WasmGlobal& global) {
   return reinterpret_cast<T*>(raw_buffer_ptr(untagged_globals_, global.offset));
 }
 
-WasmValue InstanceBuilder::EvaluateInitExpression(
-    WireBytesRef init, ValueType expected,
-    Handle<WasmInstanceObject> instance) {
-  base::Vector<const byte> module_bytes =
-      instance->module_object().native_module()->wire_bytes();
-  FunctionBody body(FunctionSig::Build(&init_expr_zone_, {expected}, {}),
-                    init.offset(), module_bytes.begin() + init.offset(),
-                    module_bytes.begin() + init.end_offset());
-  WasmFeatures detected;
-  // We use kFullValidation so we do not have to create another instance of
-  // WasmFullDecoder, which would cost us >50Kb binary code size.
-  WasmFullDecoder<Decoder::kFullValidation, InitExprInterface, kInitExpression>
-      decoder(&init_expr_zone_, module_, WasmFeatures::All(), &detected, body,
-              module_, isolate_, instance, tagged_globals_, untagged_globals_);
-
-  decoder.DecodeFunctionBody();
-
-  return decoder.interface().result();
-}
-
 // Process initialization of globals.
 void InstanceBuilder::InitGlobals(Handle<WasmInstanceObject> instance) {
   for (const WasmGlobal& global : module_->globals) {
@@ -1660,8 +1701,8 @@ void InstanceBuilder::InitGlobals(Handle<WasmInstanceObject> instance) {
     // Happens with imported globals.
     if (!global.init.is_set()) continue;
 
-    WasmValue value =
-        EvaluateInitExpression(global.init, global.type, instance);
+    WasmValue value = EvaluateInitExpression(&init_expr_zone_, global.init,
+                                             global.type, isolate_, instance);
 
     if (global.type.is_reference()) {
       tagged_globals_->set(global.offset, *value.to_ref());
@@ -1706,9 +1747,11 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
     if (import.kind == kExternalFunction) {
       Handle<Object> value = sanitized_imports_[index].value;
       if (WasmExternalFunction::IsWasmExternalFunction(*value)) {
-        WasmInstanceObject::SetWasmExternalFunction(
+        WasmInstanceObject::SetWasmInternalFunction(
             isolate_, instance, import.index,
-            Handle<WasmExternalFunction>::cast(value));
+            WasmInternalFunction::FromExternal(
+                Handle<WasmExternalFunction>::cast(value), isolate_)
+                .ToHandleChecked());
       }
     } else if (import.kind == kExternalGlobal) {
       Handle<Object> value = sanitized_imports_[index].value;
@@ -1746,9 +1789,11 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
       case kExternalFunction: {
         // Wrap and export the code as a JSFunction.
         // TODO(wasm): reduce duplication with LoadElemSegment() further below
-        Handle<WasmExternalFunction> wasm_external_function =
-            WasmInstanceObject::GetOrCreateWasmExternalFunction(
+        Handle<WasmInternalFunction> internal =
+            WasmInstanceObject::GetOrCreateWasmInternalFunction(
                 isolate_, instance, exp.index);
+        Handle<WasmExternalFunction> wasm_external_function =
+            handle(WasmExternalFunction::cast(internal->external()), isolate_);
         desc.set_value(wasm_external_function);
 
         if (is_asm_js &&
@@ -1866,108 +1911,69 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
   }
 }
 
-void SetNullTableEntry(Isolate* isolate, Handle<WasmInstanceObject> instance,
-                       Handle<WasmTableObject> table_object,
-                       uint32_t table_index, uint32_t entry_index) {
+namespace {
+void SetTableEntry(Isolate* isolate, Handle<WasmInstanceObject> instance,
+                   Handle<WasmTableObject> table_object, uint32_t table_index,
+                   uint32_t entry_index, Handle<Object> entry) {
   const WasmModule* module = instance->module();
-  if (IsSubtypeOf(table_object->type(), kWasmFuncRef, module)) {
-    IndirectFunctionTableEntry(instance, table_index, entry_index).clear();
-  }
-  WasmTableObject::Set(isolate, table_object, entry_index,
-                       isolate->factory()->null_value());
-}
+  if (IsSubtypeOf(table_object->type(), kWasmFuncRef, module) &&
+      entry->IsSmi()) {
+    // We might get a Smi entry for a function table, representing the
+    // function's index. In this case, we need to initialize the table with a
+    // placeholder if the function has not been initialized.
+    const uint32_t func_index = entry->ToSmi().value();
+    const WasmFunction* function = &module->functions[func_index];
 
-void SetFunctionTableEntry(Isolate* isolate,
-                           Handle<WasmInstanceObject> instance,
-                           Handle<WasmTableObject> table_object,
-                           uint32_t table_index, uint32_t entry_index,
-                           uint32_t func_index) {
-  const WasmModule* module = instance->module();
-  const WasmFunction* function = &module->functions[func_index];
-
-  // For externref tables, we have to generate the WasmExternalFunction eagerly.
-  // Later we cannot know if an entry is a placeholder or not.
-  if (table_object->type().is_reference_to(HeapType::kExtern)) {
-    Handle<WasmExternalFunction> wasm_external_function =
-        WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate, instance,
-                                                            func_index);
-    WasmTableObject::Set(isolate, table_object, entry_index,
-                         wasm_external_function);
-  } else {
-    DCHECK(IsSubtypeOf(table_object->type(), kWasmFuncRef, module));
-
-    // Update the local dispatch table first if necessary.
-    uint32_t sig_id = module->canonicalized_type_ids[function->sig_index];
-    IndirectFunctionTableEntry(instance, table_index, entry_index)
-        .Set(sig_id, instance, func_index);
-
-    // Update the table object's other dispatch tables.
-    MaybeHandle<WasmExternalFunction> wasm_external_function =
-        WasmInstanceObject::GetWasmExternalFunction(isolate, instance,
+    MaybeHandle<WasmInternalFunction> wasm_internal_function =
+        WasmInstanceObject::GetWasmInternalFunction(isolate, instance,
                                                     func_index);
-    if (wasm_external_function.is_null()) {
-      // No JSFunction entry yet exists for this function. Create a
-      // {Tuple2} holding the information to lazily allocate one.
+    if (wasm_internal_function.is_null()) {
+      // No JSFunction entry yet exists for this function. Create a {Tuple2}
+      // holding the information to lazily allocate one.
       WasmTableObject::SetFunctionTablePlaceholder(
           isolate, table_object, entry_index, instance, func_index);
     } else {
       table_object->entries().set(entry_index,
-                                  *wasm_external_function.ToHandleChecked());
+                                  *wasm_internal_function.ToHandleChecked());
     }
-    // UpdateDispatchTables() updates all other dispatch tables, since
-    // we have not yet added the dispatch table we are currently building.
+
     WasmTableObject::UpdateDispatchTables(isolate, table_object, entry_index,
                                           function->sig, instance, func_index);
+  } else {
+    // In all other cases, simply call {WasmTableObject::Set}.
+    WasmTableObject::Set(isolate, table_object, entry_index, entry);
   }
 }
+}  // namespace
 
-void InstanceBuilder::InitializeIndirectFunctionTables(
+void InstanceBuilder::InitializeNonDefaultableTables(
     Handle<WasmInstanceObject> instance) {
   for (int table_index = 0;
        table_index < static_cast<int>(module_->tables.size()); ++table_index) {
     const WasmTable& table = module_->tables[table_index];
-
-    if (IsSubtypeOf(table.type, kWasmFuncRef, module_)) {
-      WasmInstanceObject::EnsureIndirectFunctionTableWithMinimumSize(
-          instance, table_index, table.initial_size);
-    }
-
     if (!table.type.is_defaultable()) {
       auto table_object = handle(
           WasmTableObject::cast(instance->tables().get(table_index)), isolate_);
       Handle<Object> value =
-          EvaluateInitExpression(table.initial_value, table.type, instance)
+          EvaluateInitExpression(&init_expr_zone_, table.initial_value,
+                                 table.type, isolate_, instance,
+                                 IsSubtypeOf(table_object->type(), kWasmFuncRef,
+                                             instance->module())
+                                     ? InitExprInterface::kLazyFunctions
+                                     : InitExprInterface::kStrictFunctions)
               .to_ref();
-      if (value.is_null()) {
-        for (uint32_t entry_index = 0; entry_index < table.initial_size;
-             entry_index++) {
-          SetNullTableEntry(isolate_, instance, table_object, table_index,
-                            entry_index);
-        }
-      } else if (WasmExportedFunction::IsWasmExportedFunction(*value)) {
-        uint32_t function_index =
-            Handle<WasmExportedFunction>::cast(value)->function_index();
-        for (uint32_t entry_index = 0; entry_index < table.initial_size;
-             entry_index++) {
-          SetFunctionTableEntry(isolate_, instance, table_object, table_index,
-                                entry_index, function_index);
-        }
-      } else if (WasmJSFunction::IsWasmJSFunction(*value)) {
-        // TODO(manoskouk): Support WasmJSFunction.
-        thrower_->TypeError(
-            "Initializing a table with a Webassembly.Function object is not "
-            "supported yet");
-      } else {
-        for (uint32_t entry_index = 0; entry_index < table.initial_size;
-             entry_index++) {
-          WasmTableObject::Set(isolate_, table_object, entry_index, value);
-        }
+      for (uint32_t entry_index = 0; entry_index < table.initial_size;
+           entry_index++) {
+        SetTableEntry(isolate_, instance, table_object, table_index,
+                      entry_index, value);
       }
     }
   }
 }
 
-bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
+namespace {
+bool LoadElemSegmentImpl(Zone* zone, Isolate* isolate,
+                         Handle<WasmInstanceObject> instance,
                          Handle<WasmTableObject> table_object,
                          uint32_t table_index, uint32_t segment_index,
                          uint32_t dst, uint32_t src, size_t count) {
@@ -1985,43 +1991,26 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
     return false;
   }
 
+  bool is_function_table =
+      IsSubtypeOf(table_object->type(), kWasmFuncRef, instance->module());
+
   for (size_t i = 0; i < count; ++i) {
-    WasmElemSegment::Entry init = elem_segment.entries[src + i];
+    WasmElemSegment::Entry entry = elem_segment.entries[src + i];
     int entry_index = static_cast<int>(dst + i);
-    switch (init.kind) {
-      case WasmElemSegment::Entry::kRefNullEntry:
-        SetNullTableEntry(isolate, instance, table_object, table_index,
-                          entry_index);
-        break;
-      case WasmElemSegment::Entry::kRefFuncEntry:
-        SetFunctionTableEntry(isolate, instance, table_object, table_index,
-                              entry_index, init.index);
-        break;
-      case WasmElemSegment::Entry::kGlobalGetEntry: {
-        Handle<Object> value =
-            WasmInstanceObject::GetGlobalValue(
-                instance, instance->module()->globals[init.index])
-                .to_ref();
-        if (value.is_null()) {
-          SetNullTableEntry(isolate, instance, table_object, table_index,
-                            entry_index);
-        } else if (WasmExportedFunction::IsWasmExportedFunction(*value)) {
-          uint32_t function_index =
-              Handle<WasmExportedFunction>::cast(value)->function_index();
-          SetFunctionTableEntry(isolate, instance, table_object, table_index,
-                                entry_index, function_index);
-        } else if (WasmJSFunction::IsWasmJSFunction(*value)) {
-          // TODO(manoskouk): Support WasmJSFunction.
-          return false;
-        } else {
-          WasmTableObject::Set(isolate, table_object, entry_index, value);
-        }
-        break;
-      }
-    }
+    Handle<Object> value =
+        elem_segment.element_type == WasmElemSegment::kExpressionElements
+            ? EvaluateInitExpression(
+                  zone, entry.ref, elem_segment.type, isolate, instance,
+                  is_function_table ? InitExprInterface::kLazyFunctions
+                                    : InitExprInterface::kStrictFunctions)
+                  .to_ref()
+            : handle(Smi::FromInt(entry.index), isolate);
+    SetTableEntry(isolate, instance, table_object, table_index, entry_index,
+                  value);
   }
   return true;
 }
+}  // namespace
 
 void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
   for (uint32_t segment_index = 0;
@@ -2031,14 +2020,14 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
     if (elem_segment.status != WasmElemSegment::kStatusActive) continue;
 
     uint32_t table_index = elem_segment.table_index;
-    uint32_t dst =
-        EvaluateInitExpression(elem_segment.offset, kWasmI32, instance)
-            .to_u32();
+    uint32_t dst = EvaluateInitExpression(&init_expr_zone_, elem_segment.offset,
+                                          kWasmI32, isolate_, instance)
+                       .to_u32();
     uint32_t src = 0;
     size_t count = elem_segment.entries.size();
 
     bool success = LoadElemSegmentImpl(
-        isolate_, instance,
+        &init_expr_zone_, isolate_, instance,
         handle(WasmTableObject::cast(
                    instance->tables().get(elem_segment.table_index)),
                isolate_),
@@ -2055,18 +2044,6 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
       break;
     }
   }
-
-  int table_count = static_cast<int>(module_->tables.size());
-  for (int index = 0; index < table_count; ++index) {
-    if (IsSubtypeOf(module_->tables[index].type, kWasmFuncRef, module_)) {
-      auto table_object = handle(
-          WasmTableObject::cast(instance->tables().get(index)), isolate_);
-
-      // Add the new dispatch table at the end to avoid redundant lookups.
-      WasmTableObject::AddDispatchTable(isolate_, table_object, instance,
-                                        index);
-    }
-  }
 }
 
 void InstanceBuilder::InitializeTags(Handle<WasmInstanceObject> instance) {
@@ -2081,8 +2058,13 @@ void InstanceBuilder::InitializeTags(Handle<WasmInstanceObject> instance) {
 bool LoadElemSegment(Isolate* isolate, Handle<WasmInstanceObject> instance,
                      uint32_t table_index, uint32_t segment_index, uint32_t dst,
                      uint32_t src, uint32_t count) {
+  AccountingAllocator allocator;
+  // This {Zone} will be used only by the temporary WasmFullDecoder allocated
+  // down the line from this call. Therefore it is safe to stack-allocate it
+  // here.
+  Zone zone(&allocator, "LoadElemSegment");
   return LoadElemSegmentImpl(
-      isolate, instance,
+      &zone, isolate, instance,
       handle(WasmTableObject::cast(instance->tables().get(table_index)),
              isolate),
       table_index, segment_index, dst, src, count);
