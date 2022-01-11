@@ -513,11 +513,12 @@ void AppendInitExpr(std::ostream& os, const WasmInitExpr& expr) {
 
 void DecodeAndAppendInitExpr(StdoutStream& os, Zone* zone,
                              const WasmModule* module,
-                             ModuleWireBytes module_bytes, WireBytesRef init,
-                             ValueType expected) {
-  FunctionBody body(FunctionSig::Build(zone, {expected}, {}), init.offset(),
-                    module_bytes.start() + init.offset(),
-                    module_bytes.start() + init.end_offset());
+                             ModuleWireBytes module_bytes,
+                             ConstantExpression init, ValueType expected) {
+  WireBytesRef ref = init.wire_bytes_ref();
+  FunctionBody body(FunctionSig::Build(zone, {expected}, {}), ref.offset(),
+                    module_bytes.start() + ref.offset(),
+                    module_bytes.start() + ref.end_offset());
   WasmFeatures detected;
   WasmFullDecoder<Decoder::kFullValidation, InitExprInterface, kInitExpression>
       decoder(zone, module, WasmFeatures::All(), &detected, body, zone);
@@ -648,12 +649,8 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
     }
     os << "[";
     for (uint32_t i = 0; i < elem_segment.entries.size(); i++) {
-      if (elem_segment.element_type == WasmElemSegment::kExpressionElements) {
-        DecodeAndAppendInitExpr(os, &zone, module, wire_bytes,
-                                elem_segment.entries[i].ref, elem_segment.type);
-      } else {
-        os << elem_segment.entries[i].index;
-      }
+      DecodeAndAppendInitExpr(os, &zone, module, wire_bytes,
+                              elem_segment.entries[i], elem_segment.type);
       if (i < elem_segment.entries.size() - 1) os << ", ";
     }
     os << "], "
