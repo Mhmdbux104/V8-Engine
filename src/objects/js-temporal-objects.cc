@@ -3472,6 +3472,13 @@ MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
   return CreateTemporalCalendar(isolate, target, new_target, identifier);
 }
 
+// #sec-temporal.calendar.from
+MaybeHandle<JSReceiver> JSTemporalCalendar::From(Isolate* isolate,
+                                                 Handle<Object> item) {
+  // 1. Return ? ToTemporalCalendar(item).
+  return ToTemporalCalendar(isolate, item, "Temporal.Calendar.from");
+}
+
 // #sec-temporal.calendar.prototype.tostring
 MaybeHandle<String> JSTemporalCalendar::ToString(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar, const char* method) {
@@ -3531,6 +3538,12 @@ MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
   }
   // 5. Return ? CreateTemporalTimeZone(canonical, NewTarget).
   return CreateTemporalTimeZone(isolate, target, new_target, canonical);
+}
+
+// #sec-temporal.timezone.from
+MaybeHandle<JSReceiver> JSTemporalTimeZone::From(Isolate* isolate,
+                                                 Handle<Object> item) {
+  return ToTemporalTimeZone(isolate, item, "Temporal.TimeZone.from");
 }
 
 // #sec-temporal.timezone.prototype.tostring
