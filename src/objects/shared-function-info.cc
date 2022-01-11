@@ -244,6 +244,7 @@ void SharedFunctionInfo::CopyFrom(SharedFunctionInfo other) {
   set_flags2(other.flags2());
   set_flags(other.flags(kRelaxedLoad), kRelaxedStore);
   set_function_literal_id(other.function_literal_id());
+  set_osr_optimized_code_cache_count(other.osr_optimized_code_cache_count());
 #if V8_SFI_HAS_UNIQUE_ID
   set_unique_id(other.unique_id());
 #endif
