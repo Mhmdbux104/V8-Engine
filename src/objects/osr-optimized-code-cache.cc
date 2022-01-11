@@ -122,6 +122,21 @@ void OSROptimizedCodeCache::EvictMarkedCode(Isolate* isolate) {
   }
 }
 
+std::vector<int> OSROptimizedCodeCache::GetBytecodeOffsetsFromSFI(
+    Handle<SharedFunctionInfo> shared) {
+  std::vector<int> bytecode_offsets;
+  for (int index = 0, sfi_entry_index = 0,
+           sfi_entry_count = shared->osr_optimized_code_cache_count();
+       sfi_entry_index < sfi_entry_count && index < length();
+       index += kEntryLength) {
+    if (GetSFIFromEntry(index) == *shared) {
+      bytecode_offsets.push_back(GetBytecodeOffsetFromEntry(index).ToInt());
+      sfi_entry_index++;
+    }
+  }
+  return bytecode_offsets;
+}
+
 int OSROptimizedCodeCache::GrowOSRCache(
     Handle<NativeContext> native_context,
     Handle<OSROptimizedCodeCache>* osr_cache) {
@@ -179,6 +194,10 @@ int OSROptimizedCodeCache::FindEntry(Handle<SharedFunctionInfo> shared,
 }
 
 void OSROptimizedCodeCache::ClearEntry(int index, Isolate* isolate) {
+  SharedFunctionInfo shared = GetSFIFromEntry(index);
+  DCHECK_GT(shared.osr_optimized_code_cache_count(), 0);
+  shared.set_osr_optimized_code_cache_count(
+      shared.osr_optimized_code_cache_count() - 1);
   Set(index + OSRCodeCacheConstants::kSharedOffset,
       HeapObjectReference::ClearedValue(isolate));
   Set(index + OSRCodeCacheConstants::kCachedCodeOffset,
@@ -197,14 +216,19 @@ void OSROptimizedCodeCache::InitializeEntry(int entry,
   Set(entry + OSRCodeCacheConstants::kCachedCodeOffset, weak_code_entry);
   Set(entry + OSRCodeCacheConstants::kOsrIdOffset,
       MaybeObject::FromSmi(Smi::FromInt(osr_offset.ToInt())));
+  shared.set_osr_optimized_code_cache_count(
+      shared.osr_optimized_code_cache_count() + 1);
 }
 
 void OSROptimizedCodeCache::MoveEntry(int src, int dst, Isolate* isolate) {
+  SharedFunctionInfo shared = GetSFIFromEntry(src);
   Set(dst + OSRCodeCacheConstants::kSharedOffset,
-      Get(src + OSRCodeCacheConstants::kSharedOffset));
+      HeapObjectReference::Weak(shared));
   Set(dst + OSRCodeCacheConstants::kCachedCodeOffset,
       Get(src + OSRCodeCacheConstants::kCachedCodeOffset));
   Set(dst + OSRCodeCacheConstants::kOsrIdOffset, Get(src + kOsrIdOffset));
+  shared.set_osr_optimized_code_cache_count(
+      shared.osr_optimized_code_cache_count() + 1);
   ClearEntry(src, isolate);
 }
 
