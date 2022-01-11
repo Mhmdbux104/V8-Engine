@@ -1208,7 +1208,10 @@ Handle<ScriptContextTable> Factory::NewScriptContextTable() {
   Handle<ScriptContextTable> context_table = Handle<ScriptContextTable>::cast(
       NewFixedArrayWithMap(read_only_roots().script_context_table_map_handle(),
                            ScriptContextTable::kMinLength));
+  Handle<NameToIndexDictionary> hash_table =
+      NameToIndexDictionary::New(isolate(), 16);
   context_table->set_used(0, kReleaseStore);
+  context_table->set_hash_table(*hash_table);
   return context_table;
 }
 
