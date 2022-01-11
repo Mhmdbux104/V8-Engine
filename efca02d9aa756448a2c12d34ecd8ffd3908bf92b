@@ -33,6 +33,24 @@
       "message": "This will need to be split up again after the StackFrameInfo vs. CallSiteInfo CL lands, since the simple stack trace will include CallSiteInfo objects while the detailed stack trace will be composed of StackFrameInfo objects.",
       "revId": "efca02d9aa756448a2c12d34ecd8ffd3908bf92b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa49f06_035db480",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2277,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-01-11T11:55:50Z",
+      "side": 1,
+      "message": "No longer applicable. I renamed the old method to make it clear it accesses the simple stack trace and introduced a separate impl for the detailed one.",
+      "parentUuid": "0b6725c8_164e02d0",
+      "revId": "efca02d9aa756448a2c12d34ecd8ffd3908bf92b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
