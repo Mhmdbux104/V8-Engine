@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e175f8cf_f0e6d141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T15:18:50Z",
+      "side": 1,
+      "message": "\u003e Beyond simply renaming, I think we should really pull those bits apart instead.\n\nI agree. But should that be done here though? My and Shu\u0027s opinion (https://chromium-review.googlesource.com/c/v8/v8/+/3300092/comment/18d37d0d_a6f0b8c1/) is that we can leave the renaming as a follow-up, since this messy reuse is already in the tree, and therefor I think a real refactoring should be done separately from this patch, too. Perhaps I should open a separate issue to track this refactoring?",
+      "parentUuid": "77f63690_2a6ce6dc",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67482a61_4c75ac5d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 13
