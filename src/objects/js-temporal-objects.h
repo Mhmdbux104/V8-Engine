@@ -52,6 +52,66 @@ class JSTemporalCalendar
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> identifier);
 
+  // #sec-temporal.calendar.prototype.year
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> Year(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.month
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> Month(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.monthcode
+  V8_WARN_UNUSED_RESULT static MaybeHandle<String> MonthCode(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.day
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> Day(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.dayofweek
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DayOfWeek(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.dayofyear
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DayOfYear(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.weekofyear
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> WeekOfYear(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.daysinweek
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DaysInWeek(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.daysinmonth
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DaysInMonth(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.daysinyear
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DaysInYear(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.monthsinyear
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> MonthsInYear(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
+  // #sec-temporal.calendar.prototype.inleapyear
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Oddball> InLeapYear(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
   // #sec-temporal.calendar.prototype.tostring
   static MaybeHandle<String> ToString(Isolate* isolate,
                                       Handle<JSTemporalCalendar> calendar,
