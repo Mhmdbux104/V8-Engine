@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b57289_b2c03f50",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T11:36:00Z",
+      "side": 1,
+      "message": "Don\u0027t we need to deallocate the allocated memory before returning?",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaacb6d6_6eb5f5e4",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T11:36:00Z",
+      "side": 1,
+      "message": "Can this actually happen? We always pass a valid {memory_buffer_} (see above where we create it if needed), so there is no allocation in {WasmMemoryObject::New}.",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e4c176_e4c2129a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T11:36:00Z",
+      "side": 1,
+      "message": "It looks like something is missing in this change. I only see a single return in the method, and that always returns a valid handle.",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6e5cee_603d13ba",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-11T11:36:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we handle the case that this allocation fails?",
+      "revId": "c9def6881755a0c6b70cdf8d9f76a7e03c2ed724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
