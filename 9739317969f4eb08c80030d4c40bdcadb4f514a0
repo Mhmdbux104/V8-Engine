@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7727151f_04dfcc58",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1764,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-11T17:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86176f0_3c939b43",
+      "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23945959_c7f36918",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-11T17:04:56Z",
       "side": 1,
       "message": "Is there a reason to not use KindField::kMax here?",
+      "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c0d213_3466c861",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-11T17:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23945959_c7f36918",
       "revId": "9739317969f4eb08c80030d4c40bdcadb4f514a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
