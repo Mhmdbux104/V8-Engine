@@ -33,6 +33,24 @@
       "message": "This error message should be less confusing. Currently it says \"Method Temporal.Foo called on a non-object or on a wrong type of object.\"\n  \n1) At least it should be \"Temporal.\" #T \".prototype.valueOf\"\n\n2) The message suggests that there are situations where valueOf would _not_ throw, but it\u0027s specced to always throw. I\u0027d prefer something more direct like \"Do not use Temporal.Duration.prototype.valueOf; use Temporal.Duration.prototype.compare for comparisons\".",
       "revId": "08b663eea8a777d014679fcfc7c4ddb561c60e1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4a522d_6a8e3620",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-11T03:32:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6087601_ec72c0a8",
+      "revId": "08b663eea8a777d014679fcfc7c4ddb561c60e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
