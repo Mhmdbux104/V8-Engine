@@ -850,6 +850,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8954c008_df0d5fa4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-11T11:52:05Z",
+      "side": 1,
+      "message": "I believe handling only JSBoundFunction might be wrong, if `outer_target` is a JSFunction, couldn\u0027t we get the receiver from WasmApiFunctionRef in this case too? I\u0027m not very familiar in which cases we do have this receiver, but maybe @Clemens could share some info about this?",
+      "parentUuid": "769385b5_c0fbdb98",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
