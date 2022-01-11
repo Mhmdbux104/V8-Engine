@@ -56,6 +56,30 @@
       },
       "revId": "e576d15f4d922c8e86d5df4c90fa41eb360f409b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2530440e_bbe1837d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-11T17:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509160b3_299ae362",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 483,
+        "endChar": 18
+      },
+      "revId": "e576d15f4d922c8e86d5df4c90fa41eb360f409b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
