@@ -103,18 +103,6 @@ TO_BE_IMPLEMENTED(TemporalPlainTimeFrom)
 TO_BE_IMPLEMENTED(TemporalPlainTimeCompare)
 /* Temporal #sec-get-temporal.plaintime.prototype.calendar */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeCalendar)
-/* Temporal #sec-get-temporal.plaintime.prototype.hour */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeHour)
-/* Temporal #sec-get-temporal.plaintime.prototype.minute */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeMinute)
-/* Temporal #sec-get-temporal.plaintime.prototype.second */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeSecond)
-/* Temporal #sec-get-temporal.plaintime.prototype.millisecond */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeMillisecond)
-/* Temporal #sec-get-temporal.plaintime.prototype.microsecond */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeMicrosecond)
-/* Temporal #sec-get-temporal.plaintime.prototype.nanoseond */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeNanosecond)
 /* Temporal #sec-temporal.plaintime.prototype.add */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeAdd)
 /* Temporal #sec-temporal.plaintime.prototype.subtract */
@@ -153,18 +141,6 @@ TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeMonth)
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeMonthCode)
 /* Temporal #sec-get-temporal.plaindatetime.prototype.day */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeDay)
-/* Temporal #sec-get-temporal.plaindatetime.prototype.hour */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeHour)
-/* Temporal #sec-get-temporal.plaindatetime.prototype.minute */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeMinute)
-/* Temporal #sec-get-temporal.plaindatetime.prototype.second */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeSecond)
-/* Temporal #sec-get-temporal.plaindatetime.prototype.millisecond */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeMillisecond)
-/* Temporal #sec-get-temporal.plaindatetime.prototype.microsecond */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeMicrosecond)
-/* Temporal #sec-get-temporal.plaindatetime.prototype.nanosecond */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeNanosecond)
 /* Temporal #sec-get-temporal.plaindatetime.prototype.dayofweek */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeDayOfWeek)
 /* Temporal #sec-get-temporal.plaindatetime.prototype.dayofyear */
@@ -613,6 +589,14 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
                                   ".prototype.compare for comparison.")));   \
   }
 
+#define TEMPORAL_GET_INT(T, METHOD, field)                        \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                       \
+    HandleScope scope(isolate);                                   \
+    const char* method = "get Temporal." #T ".prototype." #field; \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                   \
+    return Smi::FromInt(obj->field());                            \
+  }
+
 #define TEMPORAL_GET(T, METHOD, field)                            \
   BUILTIN(Temporal##T##Prototype##METHOD) {                       \
     HandleScope scope(isolate);                                   \
@@ -648,6 +632,12 @@ BUILTIN(TemporalPlainTimeConstructor) {
                                args.atOrUndefined(isolate, 5),    // microsecond
                                args.atOrUndefined(isolate, 6)));  // nanosecond
 }
+TEMPORAL_GET_INT(PlainTime, Hour, iso_hour)
+TEMPORAL_GET_INT(PlainTime, Minute, iso_minute)
+TEMPORAL_GET_INT(PlainTime, Second, iso_second)
+TEMPORAL_GET_INT(PlainTime, Millisecond, iso_millisecond)
+TEMPORAL_GET_INT(PlainTime, Microsecond, iso_microsecond)
+TEMPORAL_GET_INT(PlainTime, Nanosecond, iso_nanosecond)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainTime)
 
@@ -668,6 +658,12 @@ BUILTIN(TemporalPlainDateTimeConstructor) {
                    args.atOrUndefined(isolate, 9),     // nanosecond
                    args.atOrUndefined(isolate, 10)));  // calendar_like
 }
+TEMPORAL_GET_INT(PlainDateTime, Hour, iso_hour)
+TEMPORAL_GET_INT(PlainDateTime, Minute, iso_minute)
+TEMPORAL_GET_INT(PlainDateTime, Second, iso_second)
+TEMPORAL_GET_INT(PlainDateTime, Millisecond, iso_millisecond)
+TEMPORAL_GET_INT(PlainDateTime, Microsecond, iso_microsecond)
+TEMPORAL_GET_INT(PlainDateTime, Nanosecond, iso_nanosecond)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainDateTime)
 
