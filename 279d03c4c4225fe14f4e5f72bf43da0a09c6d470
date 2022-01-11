@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9eef8b9f_531a3041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-11T08:38:04Z",
+      "side": 1,
+      "message": "Accidentally clicked the resolved mark, mark it as unresolved.",
+      "parentUuid": "9a05f4b4_a6ecc460",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67482a61_4c75ac5d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 13
