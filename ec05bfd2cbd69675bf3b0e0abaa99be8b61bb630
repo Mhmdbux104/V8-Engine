@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09d2f9af_6f90d5e8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-11T01:54:22Z",
+      "side": 1,
+      "message": "I actually do think it won\u0027t be a problem for d8, even with shared structs, because the serializer won\u0027t recursively explore the shared objects. You could write pathological test cases, of course, but I think until tests start timing out, we don\u0027t need to be fancier here. Most tests will be sharing one object.\n\nThe alternative is to keep both an unordered_map\u003cGlobal\u003cValue\u003e, uint32_t\u003e and the vector\u003cGlobal\u003cValue\u003e\u003e, which for almost all the testing we\u0027ll do, will be slower.",
+      "parentUuid": "97a2c8c4_5eaeb3c8",
+      "range": {
+        "startLine": 4829,
+        "startChar": 0,
+        "endLine": 4833,
+        "endChar": 5
+      },
+      "revId": "ec05bfd2cbd69675bf3b0e0abaa99be8b61bb630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a234a5c9_da523c28",
         "filename": "src/objects/value-serializer.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-16T13:49:23Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 2073,
+        "startChar": 53,
+        "endLine": 2073,
+        "endChar": 75
+      },
+      "revId": "ec05bfd2cbd69675bf3b0e0abaa99be8b61bb630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54464eaf_9aae712e",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2073,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-11T01:54:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a234a5c9_da523c28",
       "range": {
         "startLine": 2073,
         "startChar": 53,
