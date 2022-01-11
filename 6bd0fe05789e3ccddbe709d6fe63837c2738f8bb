@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54f02b1_9d48d93c",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-11T16:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7661af9b_f295ab1c",
+      "revId": "6bd0fe05789e3ccddbe709d6fe63837c2738f8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf0f084_114b6e1c",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b458b88_749444ca",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-11T16:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf0f084_114b6e1c",
+      "revId": "6bd0fe05789e3ccddbe709d6fe63837c2738f8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8b9ce4f_ac02bb4d",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-01-11T13:46:16Z",
       "side": 1,
       "message": "This is another constant-size signature that\u0027s unnecessarily allocated in the Zone.",
+      "revId": "6bd0fe05789e3ccddbe709d6fe63837c2738f8bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b778471e_c1d1bf84",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-11T16:55:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b9ce4f_ac02bb4d",
       "revId": "6bd0fe05789e3ccddbe709d6fe63837c2738f8bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
