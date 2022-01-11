@@ -16,6 +16,40 @@
       "message": "Thanks! I\u0027ll take a look",
       "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a0881a_cf79d6dc",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-11T18:31:36Z",
+      "side": 1,
+      "message": "I believe you could have achieved the same effect if you just moved the |if_smi| block right here and maybe inlined the UpdateFeedback() into the block too. \nCould you please give it a try? \nThis change shouldn\u0027t hurt the other unary operations as well.",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d8be8a3_180ea666",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-11T18:31:36Z",
+      "side": 1,
+      "message": "Ditto: you could have moved the |if_heapnumber| block here.",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
