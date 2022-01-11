@@ -172,6 +172,24 @@
       "message": "Also could you tell me more about \u0027Envoy\u0027 and why from all the zlib forks they chose zlib-ng?",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07dcd17_4f9dda0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1286337
+      },
+      "writtenOn": "2022-01-11T21:58:25Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure what this is for (presumably some code sharing between v8 and bazel-based projects) but as far as I know, there are no plans to build Chromium with Bazel.",
+      "parentUuid": "56a128c6_18d58582",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
