@@ -138,6 +138,23 @@
       "parentUuid": "82f78b26_bc2893e9",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f469ba6_93edbbeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-11T17:32:40Z",
+      "side": 1,
+      "message": "\u003e ... Bazel builds, and even in gn builds it\u0027s only enabled on Android/ChromeOS/Fuschia ...\n\nThat would imply that Bazel wouldn\u0027t be used for mobile, correct?",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
