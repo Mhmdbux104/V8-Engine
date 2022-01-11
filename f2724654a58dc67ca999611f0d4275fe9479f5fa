@@ -120,6 +120,24 @@
       "message": "Is Bazel planned to be ever used to actually build Chromium?",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a128c6_18d58582",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-11T17:26:03Z",
+      "side": 1,
+      "message": "And why \u0027Bazel set CPU_NO_SIMD\u0027 for zlib?",
+      "parentUuid": "82f78b26_bc2893e9",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
