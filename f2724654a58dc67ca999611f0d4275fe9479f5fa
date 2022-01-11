@@ -50,6 +50,23 @@
       "message": "Also it seems to be used inside of the \u0027heap\u0027 folder:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/read-only-spaces.cc;l\u003d55",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3944b032_ef3f80df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-11T04:03:33Z",
+      "side": 1,
+      "message": "So basically if people want to use vanilla zlib, they got to also disable the use of compressed snapshots (otherwise performance will suffer).\n",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
