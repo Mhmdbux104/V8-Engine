@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "d5381df8fb3f9c6f1959c6a00111b95cc95f878c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509eb01e_3ce50e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-12T10:51:50Z",
+      "side": 1,
+      "message": "LGTM with the same comment as the previous CL.",
+      "revId": "d5381df8fb3f9c6f1959c6a00111b95cc95f878c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd06e28_e3c88e8f",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1796,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-12T10:51:50Z",
+      "side": 1,
+      "message": "I think this can be replaced with a call to GetAliases(..., \u0026simd_reg_code).",
+      "range": {
+        "startLine": 1795,
+        "startChar": 0,
+        "endLine": 1796,
+        "endChar": 59
+      },
+      "revId": "d5381df8fb3f9c6f1959c6a00111b95cc95f878c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
