@@ -190,6 +190,42 @@
       "parentUuid": "56a128c6_18d58582",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96bdce6a_1b2aff3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-12T11:54:52Z",
+      "side": 1,
+      "message": "I believe that CPU_NO_SIMD is there to avoid CPU features detection in Bazel rules, since there is no snapshot compession in Bazel builds, so zlib is more or less only a build-time dependency.\n\nAFAIK, this effort is limited to V8 only (for use in projects other than Chromium), but that\u0027s not an authoritative answer.",
+      "parentUuid": "c07dcd17_4f9dda0d",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd7aaf1_4831d18a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-12T11:54:52Z",
+      "side": 1,
+      "message": "https://www.envoyproxy.io/ - it\u0027s a HTTP/QUIC/TCP/UDP proxy that supports extensibility using Proxy-Wasm (for which it uses V8).\n\nI have no idea why they\u0027ve selected zlib-ng, but presumably because it\u0027s an acutal project, whereas all other zlib forks seem like a series of patches on top of zlib, with unclear future and support.",
+      "parentUuid": "b45cdedb_7072a6c0",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
