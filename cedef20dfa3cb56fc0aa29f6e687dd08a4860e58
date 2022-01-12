@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e08fcd_e7742202",
+        "filename": "src/tracing/trace-categories.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002871
+      },
+      "writtenOn": "2022-01-12T12:39:16Z",
+      "side": 1,
+      "message": "I think this should be a , not ; (by the look of https://chromium-review.googlesource.com/c/v8/v8/+/3380850)\n\nAlso looks like altimin added v8.inspector already in https://chromium-review.googlesource.com/c/v8/v8/+/3370121 (although this should be a conflict that 3-way merge should deal automatically)",
+      "range": {
+        "startLine": 57,
+        "startChar": 76,
+        "endLine": 57,
+        "endChar": 77
+      },
+      "revId": "cedef20dfa3cb56fc0aa29f6e687dd08a4860e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
