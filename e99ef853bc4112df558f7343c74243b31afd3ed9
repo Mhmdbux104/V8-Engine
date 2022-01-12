@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba6b833_1101ff24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-12T19:01:47Z",
+      "side": 1,
+      "message": "LGTM, for objects-printer with a comment.",
+      "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7d645b_4f66facb",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-12T19:01:47Z",
+      "side": 1,
+      "message": "The handle that you create here is the same for all fields. I would consider moving the isolate, the scope, and the handle creation before this loop.\n\nAlso, I believe that os \u003c\u003c *GetField could be used to print fields of other types. If that\u0027s the case, field_offset and field_address are not necessary anymore, and the switch statement can be simplified a lot.",
+      "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
