@@ -142,65 +142,74 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
     // We might have to try again after ToNumeric conversion.
     BIND(&start);
     {
-      Label if_smi(this), if_heapnumber(this), if_oddball(this);
+      Label if_smi(this), if_not_smi(this), if_heapnumber(this),
+          if_oddball(this);
       Label if_bigint(this, Label::kDeferred);
       Label if_other(this, Label::kDeferred);
       value = var_value.value();
-      GotoIf(TaggedIsSmi(value), &if_smi);
-
-      TNode<HeapObject> value_heap_object = CAST(value);
-      TNode<Map> map = LoadMap(value_heap_object);
-      GotoIf(IsHeapNumberMap(map), &if_heapnumber);
-      TNode<Uint16T> instance_type = LoadMapInstanceType(map);
-      GotoIf(IsBigIntInstanceType(instance_type), &if_bigint);
-      Branch(InstanceTypeEqual(instance_type, ODDBALL_TYPE), &if_oddball,
-             &if_other);
+      Branch(TaggedIsNotSmi(value), &if_not_smi, &if_smi);
 
       BIND(&if_smi);
       {
         var_result =
             smi_op(CAST(value), &var_feedback, &do_float_op, &var_float_value);
+        UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                       update_feedback_mode);
         Goto(&end);
       }
 
-      BIND(&if_heapnumber);
+      BIND(&if_not_smi);
       {
-        var_float_value = LoadHeapNumberValue(value_heap_object);
-        Goto(&do_float_op);
-      }
+        TNode<HeapObject> value_heap_object = CAST(value);
+        TNode<Map> map = LoadMap(value_heap_object);
+        GotoIf(IsHeapNumberMap(map), &if_heapnumber);
+        TNode<Uint16T> instance_type = LoadMapInstanceType(map);
+        GotoIf(IsBigIntInstanceType(instance_type), &if_bigint);
+        Branch(InstanceTypeEqual(instance_type, ODDBALL_TYPE), &if_oddball,
+               &if_other);
+        BIND(&if_heapnumber);
+        {
+          var_float_value = LoadHeapNumberValue(value_heap_object);
+          Goto(&do_float_op);
+        }
 
-      BIND(&if_bigint);
-      {
-        var_result = bigint_op(context, value_heap_object);
-        CombineFeedback(&var_feedback, BinaryOperationFeedback::kBigInt);
-        Goto(&end);
-      }
+        BIND(&if_bigint);
+        {
+          var_result = bigint_op(context, value_heap_object);
+          CombineFeedback(&var_feedback, BinaryOperationFeedback::kBigInt);
+          UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                         update_feedback_mode);
+          Goto(&end);
+        }
 
-      BIND(&if_oddball);
-      {
-        // We do not require an Or with earlier feedback here because once we
-        // convert the value to a number, we cannot reach this path. We can
-        // only reach this path on the first pass when the feedback is kNone.
-        CSA_DCHECK(this, SmiEqual(var_feedback.value(),
-                                  SmiConstant(BinaryOperationFeedback::kNone)));
-        OverwriteFeedback(&var_feedback,
-                          BinaryOperationFeedback::kNumberOrOddball);
-        var_value =
-            LoadObjectField(value_heap_object, Oddball::kToNumberOffset);
-        Goto(&start);
-      }
+        BIND(&if_oddball);
+        {
+          // We do not require an Or with earlier feedback here because once we
+          // convert the value to a number, we cannot reach this path. We can
+          // only reach this path on the first pass when the feedback is kNone.
+          CSA_DCHECK(this,
+                     SmiEqual(var_feedback.value(),
+                              SmiConstant(BinaryOperationFeedback::kNone)));
+          OverwriteFeedback(&var_feedback,
+                            BinaryOperationFeedback::kNumberOrOddball);
+          var_value =
+              LoadObjectField(value_heap_object, Oddball::kToNumberOffset);
+          Goto(&start);
+        }
 
-      BIND(&if_other);
-      {
-        // We do not require an Or with earlier feedback here because once we
-        // convert the value to a number, we cannot reach this path. We can
-        // only reach this path on the first pass when the feedback is kNone.
-        CSA_DCHECK(this, SmiEqual(var_feedback.value(),
-                                  SmiConstant(BinaryOperationFeedback::kNone)));
-        OverwriteFeedback(&var_feedback, BinaryOperationFeedback::kAny);
-        var_value = CallBuiltin(Builtin::kNonNumberToNumeric, context,
-                                value_heap_object);
-        Goto(&start);
+        BIND(&if_other);
+        {
+          // We do not require an Or with earlier feedback here because once we
+          // convert the value to a number, we cannot reach this path. We can
+          // only reach this path on the first pass when the feedback is kNone.
+          CSA_DCHECK(this,
+                     SmiEqual(var_feedback.value(),
+                              SmiConstant(BinaryOperationFeedback::kNone)));
+          OverwriteFeedback(&var_feedback, BinaryOperationFeedback::kAny);
+          var_value = CallBuiltin(Builtin::kNonNumberToNumeric, context,
+                                  value_heap_object);
+          Goto(&start);
+        }
       }
     }
 
@@ -209,12 +218,12 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
       CombineFeedback(&var_feedback, BinaryOperationFeedback::kNumber);
       var_result =
           AllocateHeapNumberWithValue(float_op(var_float_value.value()));
+      UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                     update_feedback_mode);
       Goto(&end);
     }
 
     BIND(&end);
-    UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
-                   update_feedback_mode);
     return var_result.value();
   }
 
