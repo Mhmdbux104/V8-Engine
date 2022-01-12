@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027fe067_a98e2b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-12T14:15:36Z",
+      "side": 1,
+      "message": "Jakob: PTAL.\nNikos: Please approve objects-printer.cc.",
+      "revId": "ef50935e88021de124f82cb420954632a6a9d797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
