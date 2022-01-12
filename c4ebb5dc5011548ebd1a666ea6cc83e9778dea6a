@@ -16,6 +16,24 @@
       "message": "I made a mistake by clicking Submit before I click RETURN in my cl upload on my terminal and somehow the submitted CL does not include my revert of the -0 thing. I will create another CL to revert that.",
       "revId": "c4ebb5dc5011548ebd1a666ea6cc83e9778dea6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92aff7d_fdbc732d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-12T19:47:45Z",
+      "side": 1,
+      "message": "Okay, that\u0027s fine.",
+      "parentUuid": "96798124_c683ccef",
+      "revId": "c4ebb5dc5011548ebd1a666ea6cc83e9778dea6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
