@@ -226,6 +226,24 @@
       "parentUuid": "b45cdedb_7072a6c0",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c780edc4_3993819e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-12T12:05:00Z",
+      "side": 1,
+      "message": "Bazel is not planned (not AFAIK) to be used to build Chromium.\n\nGoogle uses V8 internally and builds it with Blaze. The main reason for this bazel script is to facilitate updating the V8 version used internally. In particular, BUILD.zlib is *NOT* how we build zlib internally and this is mainly used in CI to validate the build in the waterfall.",
+      "parentUuid": "96bdce6a_1b2aff3d",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
