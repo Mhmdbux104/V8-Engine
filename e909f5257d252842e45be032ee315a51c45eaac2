@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cdaf19_0d280cd2",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-12T08:44:47Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "8c6f8ce0_5332d662",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "e909f5257d252842e45be032ee315a51c45eaac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd623b8_2e8b9545",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-11T11:55:50Z",
       "side": 1,
       "message": "I used the first stack frame unconditionally as I could not see from the `script()` accessor or the `GetSourcePosition` method how they signal \"not found\" (if at all).",
+      "range": {
+        "startLine": 2356,
+        "startChar": 73,
+        "endLine": 2356,
+        "endChar": 76
+      },
+      "revId": "e909f5257d252842e45be032ee315a51c45eaac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cfd28a_1a82780f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-12T08:44:47Z",
+      "side": 1,
+      "message": "StackFrameInfos will always have a valid script and source position (since we only create them for frames that are \"subject to debugging\"), so this is fine.",
+      "parentUuid": "acd623b8_2e8b9545",
       "range": {
         "startLine": 2356,
         "startChar": 73,
