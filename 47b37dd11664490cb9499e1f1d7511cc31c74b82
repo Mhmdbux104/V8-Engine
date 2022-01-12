@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e976ac9f_3cd00a0b",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-12T15:06:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4102c9f9_281d1c22",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df483b55_bfdaec50",
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Also possible but not necessary. I\u0027d like to keep it as tight as possible. I\u0027ve updated the CL description a bit as well, but this aims towards having immutable flags, which means we probably don\u0027t want to be able to initialise them again after a certain period.",
       "parentUuid": "df483b55_bfdaec50",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ff3ccb_9d171173",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-12T15:06:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b04d29aa_6608d23a",
       "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
