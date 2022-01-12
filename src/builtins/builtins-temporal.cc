@@ -349,8 +349,6 @@ TO_BE_IMPLEMENTED(TemporalInstantFromEpochMilliseconds)
 TO_BE_IMPLEMENTED(TemporalInstantFromEpochMicroseconds)
 /* Temporal #sec-temporal.instant.fromepochnanoseconds */
 TO_BE_IMPLEMENTED(TemporalInstantFromEpochNanoseconds)
-/* Temporal #sec-temporal.instant.compare */
-TO_BE_IMPLEMENTED(TemporalInstantCompare)
 /* Temporal #sec-get-temporal.instant.prototype.epochseconds */
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeEpochSeconds)
 /* Temporal #sec-get-temporal.instant.prototype.epochmilliseconds */
@@ -369,8 +367,6 @@ TO_BE_IMPLEMENTED(TemporalInstantPrototypeUntil)
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeSince)
 /* Temporal #sec-temporal.instant.prototype.round */
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeRound)
-/* Temporal #sec-temporal.instant.prototype.equals */
-TO_BE_IMPLEMENTED(TemporalInstantPrototypeEquals)
 /* Temporal #sec-temporal.instant.prototype.tostring */
 TO_BE_IMPLEMENTED(TemporalInstantPrototypeToString)
 /* Temporal #sec-temporal.instant.tojson */
@@ -587,6 +583,16 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     RETURN_RESULT_OR_FAILURE(isolate, JSTemporal##T ::METHOD(isolate, obj)); \
   }
 
+#define TEMPORAL_PROTOTYPE_METHOD1(T, METHOD, name)                            \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                                    \
+    HandleScope scope(isolate);                                                \
+    const char* method = "Temporal." #T ".prototype." #name;                   \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                                \
+    RETURN_RESULT_OR_FAILURE(                                                  \
+        isolate,                                                               \
+        JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1))); \
+  }
+
 #define TEMPORAL_PROTOTYPE_METHOD3(T, METHOD, name)                          \
   BUILTIN(Temporal##T##Prototype##METHOD) {                                  \
     HandleScope scope(isolate);                                              \
@@ -617,6 +623,15 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     RETURN_RESULT_OR_FAILURE(                                             \
         isolate,                                                          \
         JSTemporal##T ::METHOD(isolate, args.atOrUndefined(isolate, 1))); \
+  }
+
+#define TEMPORAL_METHOD2(T, METHOD)                                     \
+  BUILTIN(Temporal##T##METHOD) {                                        \
+    HandleScope scope(isolate);                                         \
+    RETURN_RESULT_OR_FAILURE(                                           \
+        isolate,                                                        \
+        JSTemporal##T ::METHOD(isolate, args.atOrUndefined(isolate, 1), \
+                               args.atOrUndefined(isolate, 2)));        \
   }
 
 #define TEMPORAL_GET(T, METHOD, field)                            \
@@ -753,6 +768,8 @@ TEMPORAL_VALUE_OF(Duration)
 // Instant
 TEMPORAL_CONSTRUCTOR1(Instant)
 TEMPORAL_METHOD1(Instant, From)
+TEMPORAL_METHOD2(Instant, Compare)
+TEMPORAL_PROTOTYPE_METHOD1(Instant, Equals, equals)
 TEMPORAL_VALUE_OF(Instant)
 
 // Calendar
