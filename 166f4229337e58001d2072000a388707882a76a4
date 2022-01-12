@@ -63,6 +63,30 @@
       },
       "revId": "166f4229337e58001d2072000a388707882a76a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e21cc9_6a896c47",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-12T16:44:14Z",
+      "side": 1,
+      "message": "Yeah, sorry, I meant the first two lines only. My suggestion was not so much to make the code shorter, but rather to hide the details of the register encoding for readers who might be unfamiliar with it. That\u0027s one thing less to worry about, and the name of the function makes the intention clearer. I would also prefer it for maintainability reasons, although admittedly the encoding is unlikely to change.",
+      "parentUuid": "c490be2b_a6195f78",
+      "range": {
+        "startLine": 2588,
+        "startChar": 0,
+        "endLine": 2591,
+        "endChar": 0
+      },
+      "revId": "166f4229337e58001d2072000a388707882a76a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
