@@ -209,6 +209,17 @@ class V8_BASE_EXPORT OS {
     kNoAccessWillJitLater
   };
 
+  // Platform-specific shared memory type.
+#if V8_OS_MACOSX || V8_OS_IOS
+  using SharedMemoryHandle = mach_port_t;
+#elif V8_OS_FUCHSIA
+  using SharedMemoryHandle = zx::unowned_vmo;
+#elif V8_OS_WIN
+  using SharedMemoryHandle = HANDLE;
+#else
+  using SharedMemoryHandle = int;
+#endif
+
   static bool HasLazyCommits();
 
   // Sleep for a specified time interval.
@@ -338,6 +349,12 @@ class V8_BASE_EXPORT OS {
 
   V8_WARN_UNUSED_RESULT static bool Free(void* address, const size_t size);
 
+  V8_WARN_UNUSED_RESULT static void* AllocateShared(
+      void* address, size_t size, OS::MemoryPermission access,
+      OS::SharedMemoryHandle handle, size_t offset);
+
+  V8_WARN_UNUSED_RESULT static bool FreeShared(void* address, size_t size);
+
   V8_WARN_UNUSED_RESULT static bool Release(void* address, size_t size);
 
   V8_WARN_UNUSED_RESULT static bool SetPermissions(void* address, size_t size,
@@ -405,6 +422,13 @@ class V8_BASE_EXPORT AddressSpaceReservation {
                                       OS::MemoryPermission access);
 
   V8_WARN_UNUSED_RESULT bool Free(void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT bool AllocateShared(void* address, size_t size,
+                                            OS::MemoryPermission access,
+                                            OS::SharedMemoryHandle handle,
+                                            size_t offset);
+
+  V8_WARN_UNUSED_RESULT bool FreeShared(void* address, size_t size);
 
   V8_WARN_UNUSED_RESULT bool SetPermissions(void* address, size_t size,
                                             OS::MemoryPermission access);

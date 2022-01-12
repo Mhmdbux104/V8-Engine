@@ -680,6 +680,53 @@ class VirtualAddressSpace {
   virtual V8_WARN_UNUSED_RESULT bool FreeGuardRegion(Address address,
                                                      size_t size) = 0;
 
+// Platform-specific shared memory type.
+#if V8_OS_MACOSX || V8_OS_IOS
+  using PlatformSharedMemoryHandle = mach_port_t;
+#elif V8_OS_FUCHSIA
+  using PlatformSharedMemoryHandle = zx::unowned_vmo;
+#elif V8_OS_WIN
+  using PlatformSharedMemoryHandle = HANDLE;
+#else
+  using PlatformSharedMemoryHandle = int;
+#endif
+
+  /**
+   * Allocates shared memory pages with the given permissions.
+   *
+   * \param hint Placement hint. See AllocatePages.
+   *
+   * \param size The size of the allocation in bytes. Must be a multiple of the
+   * allocation_granularity().
+   *
+   * \param permissions The page permissions of the newly allocated pages.
+   *
+   * \param handle A platform-specific handle to a shared memory object.
+   *
+   * \param offset The offset in the shared memory object at which the mapping
+   * should start. Must be a multiple of the allocation_granularity().
+   *
+   * \returns the start address of the allocated pages on success, zero on
+   * failure.
+   */
+  virtual V8_WARN_UNUSED_RESULT Address
+  AllocateSharedPages(Address hint, size_t size, PagePermissions permissions,
+                      PlatformSharedMemoryHandle handle, size_t offset) = 0;
+
+  /**
+   * Frees previously allocated shared pages.
+   *
+   * \param address The start address of the pages to free. This address must
+   * have been obtains from a call to AllocateSharedPages.
+   *
+   * \param size The size in bytes of the region to free. This must match the
+   * size passed to AllocateSharedPages when the pages were allocated.
+   *
+   * \returns true on success, false otherwise.
+   */
+  virtual V8_WARN_UNUSED_RESULT bool FreeSharedPages(Address address,
+                                                     size_t size) = 0;
+
   /**
    * Whether this instance can allocate subspaces or not.
    *

@@ -429,6 +429,22 @@ bool OS::Free(void* address, const size_t size) {
 }
 
 // static
+void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
+                         int handle, size_t offset) {
+  DCHECK_EQ(0, size % AllocatePageSize());
+  int prot = GetProtectionFromMemoryPermission(access);
+  void* result = mmap(hint, size, prot, MAP_SHARED, handle, offset);
+  if (result == MAP_FAILED) return nullptr;
+  return result;
+}
+
+// static
+bool OS::FreeShared(void* address, size_t size) {
+  DCHECK_EQ(0, size % AllocatePageSize());
+  return munmap(address, size) == 0;
+}
+
+// static
 bool OS::Release(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
@@ -889,6 +905,21 @@ bool AddressSpaceReservation::Allocate(void* address, size_t size,
 bool AddressSpaceReservation::Free(void* address, size_t size) {
   DCHECK(Contains(address, size));
   return OS::DecommitPages(address, size);
+}
+
+bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
+                                             OS::MemoryPermission access,
+                                             int handle, size_t offset) {
+  DCHECK(Contains(address, size));
+  int prot = GetProtectionFromMemoryPermission(access);
+  return mmap(address, size, prot, MAP_SHARED | MAP_FIXED, handle, offset) !=
+         MAP_FAILED;
+}
+
+bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
+  DCHECK(Contains(address, size));
+  return mmap(address, size, PROT_NONE, MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE,
+              -1, 0) == address;
 }
 
 bool AddressSpaceReservation::SetPermissions(void* address, size_t size,
