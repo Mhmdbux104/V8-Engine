@@ -99,6 +99,16 @@ class JSTemporalInstant
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> epoch_nanoseconds);
 
+  // #sec-temporal.instant.prototype.tozoneddatetime
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime>
+  ToZonedDateTime(Isolate* isolate, Handle<JSTemporalInstant> instant,
+                  Handle<Object> item);
+
+  // #sec-temporal.instant.prototype.tozoneddatetimeiso
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime>
+  ToZonedDateTimeISO(Isolate* isolate, Handle<JSTemporalInstant> instant,
+                     Handle<Object> item);
+
   DECL_PRINTER(JSTemporalInstant)
 
   TQ_OBJECT_CONSTRUCTORS(JSTemporalInstant)
