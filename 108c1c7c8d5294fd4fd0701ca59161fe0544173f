@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2d8fee5_517c53d6",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-12T06:54:29Z",
+      "side": 1,
+      "message": "Thanks! I made this change in patchset4. I\u0027m not sure whether I did this correctly but I have to wrap the rest of the loop inside a |if_not_smi| block.\n\nTest result in microbench shows that this could bring 3~4% gain but it is still slower than AddSmi [1]. I pasted the machine code of patchset3 and patchset4 with some analysis in v8:12509, could you please take a look？",
+      "parentUuid": "75a0881a_cf79d6dc",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8be8a3_180ea666",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 3
