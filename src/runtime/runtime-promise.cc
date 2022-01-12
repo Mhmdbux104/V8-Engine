@@ -4,6 +4,7 @@
 
 #include "src/api/api-inl.h"
 #include "src/debug/debug.h"
+#include "src/debug/interface-types.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/microtask-queue.h"
 #include "src/logging/counters.h"
@@ -133,14 +134,7 @@ Handle<JSPromise> AwaitPromisesInitCommon(Isolate* isolate,
   // hook for the throwaway promise (passing the {promise} as its
   // parent).
   Handle<JSPromise> throwaway = isolate->factory()->NewJSPromiseWithoutHook();
-  isolate->RunAllPromiseHooks(PromiseHookType::kInit, throwaway, promise);
-
-  // On inspector side we capture async stack trace and store it by
-  // outer_promise->async_task_id when async function is suspended first time.
-  // To use captured stack trace later throwaway promise should have the same
-  // async_task_id as outer_promise since we generate WillHandle and DidHandle
-  // events using throwaway promise.
-  throwaway->set_async_task_id(outer_promise->async_task_id());
+  isolate->OnAwait(throwaway, promise);
 
   // The Promise will be thrown away and not handled, but it
   // shouldn't trigger unhandled reject events as its work is done
@@ -148,6 +142,10 @@ Handle<JSPromise> AwaitPromisesInitCommon(Isolate* isolate,
 
   // Enable proper debug support for promises.
   if (isolate->debug()->is_active()) {
+    // We are about to suspend execution of the current async function,
+    // so pop the outer promise from the isolate's promise stack.
+    isolate->PopPromise();
+
     if (value->IsJSPromise()) {
       Object::SetProperty(
           isolate, reject_handler,

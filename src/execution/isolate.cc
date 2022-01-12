@@ -38,6 +38,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/date/date.h"
 #include "src/debug/debug-frames.h"
+#include "src/debug/interface-types.h"
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -4834,9 +4835,8 @@ void Isolate::RunPromiseHookForAsyncEventDelegate(PromiseHookType type,
             // We should not report PromiseThen and PromiseCatch which is called
             // indirectly, e.g. Promise.all calls Promise.then internally.
             if (last_frame_was_promise_builtin) {
-              if (!promise->async_task_id()) {
-                promise->set_async_task_id(++async_task_count_);
-              }
+              DCHECK_EQ(0, promise->async_task_id());
+              promise->set_async_task_id(++async_task_count_);
               async_event_delegate_->AsyncEventOccurred(
                   action_type, promise->async_task_id(),
                   debug()->IsBlackboxed(info));
@@ -4863,14 +4863,19 @@ void Isolate::RunPromiseHookForAsyncEventDelegate(PromiseHookType type,
   }
 }
 
-void Isolate::OnAsyncFunctionStateChanged(Handle<JSPromise> promise,
-                                          debug::DebugAsyncActionType event) {
-  if (!async_event_delegate_) return;
-  if (!promise->async_task_id()) {
-    promise->set_async_task_id(++async_task_count_);
+void Isolate::OnAwait(Handle<JSPromise> promise, Handle<JSPromise> parent) {
+  DCHECK_EQ(0, promise->async_task_id());
+  if (HasIsolatePromiseHooks()) {
+    DCHECK_NE(nullptr, promise_hook_);
+    promise_hook_(PromiseHookType::kInit, v8::Utils::PromiseToLocal(promise),
+                  v8::Utils::PromiseToLocal(parent));
   }
-  async_event_delegate_->AsyncEventOccurred(event, promise->async_task_id(),
-                                            false);
+  if (HasAsyncEventDelegate()) {
+    DCHECK_NE(nullptr, async_event_delegate_);
+    promise->set_async_task_id(++async_task_count_);
+    async_event_delegate_->AsyncEventOccurred(debug::kDebugAwait,
+                                              promise->async_task_id(), false);
+  }
 }
 
 void Isolate::SetPromiseRejectCallback(PromiseRejectCallback callback) {
