@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec90c93_f4810aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-12T16:29:56Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "c04bf1b4310a2961f49c55d888e90737b18c3aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8e896a4_dfd6cf50",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5438,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-12T16:29:56Z",
+      "side": 1,
+      "message": "There\u0027s no order gurantees here but I am also tempted to just leave the default accessors (SC). I changed to relaxed to be as close to production as possible wrt to fences.",
+      "range": {
+        "startLine": 5438,
+        "startChar": 54,
+        "endLine": 5438,
+        "endChar": 74
+      },
+      "revId": "c04bf1b4310a2961f49c55d888e90737b18c3aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
