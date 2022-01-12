@@ -33,6 +33,23 @@
       "message": "lgtm, thanks!",
       "revId": "7f813e9a3cdb4c581609665c890a3f202b46c656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "793ba374_1ffc6e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-12T01:02:13Z",
+      "side": 1,
+      "message": "I\u0027m not an owner on all the subdirectories. Toon, mind doing an OWNER stamp?",
+      "revId": "7f813e9a3cdb4c581609665c890a3f202b46c656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
