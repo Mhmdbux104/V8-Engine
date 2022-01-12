@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82031ca8_bb911566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-01-12T11:32:19Z",
+      "side": 1,
+      "message": "PTAL\n\nThe branch for class constructors will be removed from CallFunction in a follow-up CL.",
+      "revId": "85bca958d548d01ef2689c84e802e7b1b6e81caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
