@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78aef1fa_fa35a4df",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7409,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-12T17:15:47Z",
+      "side": 1,
+      "message": "Thanks, Manos, that\u0027s a very good pointer!\n\nI think this behaviour has to do with the \"this mode\" of a JS function. In short, in JS sloppy mode, if a receiver is undefined, then we use the global object (or global proxy, in V8 terms) instead of it. In strict mode, we just pass undefined. For reference, look at the [[ThisMode]] section in this table from the ES spec: https://tc39.es/ecma262/#sec-ecmascript-function-objects\n\nRegarding Paolo\u0027s question, this is correct: \"JS-\u003eC++ calls, everything is done in JSCallReducer and the JSCall node we reduce already contains the receiver as one of its inputs\". But we don\u0027t have receivers in Wasm AFAIK, so we just pass undefined if we need to craft one when calling an imported JS function, unless it\u0027s a bound function. And because of the strict/sloppy differentiation above, in sloppy mode we pass the global proxy instead. Ideally we should be able to reuse BuildReceiverNode for the case where we have a JSFunction as the callable.",
+      "parentUuid": "6634c542_b1d53e0d",
+      "range": {
+        "startLine": 7409,
+        "startChar": 12,
+        "endLine": 7409,
+        "endChar": 25
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "461b8691_229ca390",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
