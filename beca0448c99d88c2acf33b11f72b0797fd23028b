@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6634c542_b1d53e0d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7409,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-12T15:58:34Z",
+      "side": 1,
+      "message": "In BuildWasmToJSWrapper we invoke BuildReceiverNode: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/wasm-compiler.cc;drc\u003dc7f210801987c4326ac4b09842f1838984579b6f;l\u003d7020.\nThat function gets the global proxy from the native context as the receiver node. I\u0027m not familiar enough with the JS internals to understand why this works, though.",
+      "parentUuid": "4dd167c7_fbba8a68",
+      "range": {
+        "startLine": 7409,
+        "startChar": 12,
+        "endLine": 7409,
+        "endChar": 25
+      },
+      "revId": "beca0448c99d88c2acf33b11f72b0797fd23028b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "461b8691_229ca390",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 5
