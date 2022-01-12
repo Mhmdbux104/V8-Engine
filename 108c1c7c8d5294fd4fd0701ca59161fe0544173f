@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e144fd4_feb9e192",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-12T11:11:08Z",
+      "side": 1,
+      "message": "I used Branch(TaggedIsSmi(value), \u0026if_smi, \u0026if_not_smi) in patchset6, but it seems that this will not changes the order of the blocks. \n\nI remember that the default block order of a branch is Condition-\u003eFalse-\u003eTrue (correct me if I\u0027m wrong), so GotoIf() could keep the block order in CSA source code. But in this scenario both TaggedIsSmi(value) and TaggedIsNotSmi(value) will place the |if_smi| block later. (Does this mean Turbofan do some special ordering inside a loop?)\n\nFor the xor issue, there are actually 3 instructions (xor, movl, orl) could be avoid, which might also bring some RA benefit. We can see if the performance still regress when the block ordering issue is solved.",
+      "parentUuid": "fdc4c86f_dd9ca78f",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8be8a3_180ea666",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 3
