@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3e7204b_c9f98e2c",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-12T14:13:36Z",
+      "side": 1,
+      "message": "I double checked with TF folks and I feel very sorry for confusing you. It seems that there\u0027s NO way to enforce or check the block order besides using deferred blocks (which usually comes at a significant code quality price, so we don\u0027t want to use them here). \n\nSo, basically, even though in your original CL you managed to change the order of blocks it\u0027s not guaranteed that some TF changes wouldn\u0027t break it eventually again. \n\nAlso, \n1) it\u0027s not clear yet which change of the generated code gives a boost - removal of those 3 instructions, hot code locality, block order, instruction alignment, CPU model or anything else,\n2) it\u0027s not clear how these changes would affect other architectures and how the regressions should be addressed.\n\nI\u0027d suggest to put such a low level microbenchmarks tweaking work on hold for now until we (or you) propose some approach that would solve all the problems and fit all architectures. Design docs are very welcomed.",
+      "parentUuid": "5e144fd4_feb9e192",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8be8a3_180ea666",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 3
