@@ -33,6 +33,24 @@
       "message": "Hi Fanchen, I\u0027ll probably get to this tomorrow. Until then, could please write a short summary of your change and how it fits into the current system?",
       "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80d5b49_425d429e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-12T03:19:18Z",
+      "side": 1,
+      "message": "A summary is ready at https://docs.google.com/document/d/1lYRBDXBBuU01lIW7tdXxkBE4jPHQ1edO2MpbxfIIuxU/edit?usp\u003dsharing. PTAL, thanks!",
+      "parentUuid": "4d829fa7_504dc630",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
