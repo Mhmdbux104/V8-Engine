@@ -16,6 +16,24 @@
       "message": "This use case looks legitimate to me.",
       "revId": "00e806ff3e50bde87e8706cff60eedf59d9c2e9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1edc4442_b7a42268",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-12T14:51:53Z",
+      "side": 0,
+      "message": "I agree, but we cannot test this in cctest separately as we always setup V8 in cctest.cc https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/cctest.cc;l\u003d345;drc\u003dfd90be207063904a40bf7868e2d40d71b68f25e1;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "75d6baa1_1c5d1ab4",
+      "revId": "00e806ff3e50bde87e8706cff60eedf59d9c2e9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

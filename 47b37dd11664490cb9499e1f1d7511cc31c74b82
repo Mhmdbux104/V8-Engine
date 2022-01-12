@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1200d314_48362c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-12T14:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d36e82_cb6d812d",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a857eb83_33ab8cae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4102c9f9_281d1c22",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-12T14:51:53Z",
+      "side": 1,
+      "message": "Technically yes, but there is no need for this IMO. \nIf you fail to setup V8 past this point you can just crash as an embedder (so far none of the embedders have issues with this)",
+      "parentUuid": "072cee9b_32e7c934",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df483b55_bfdaec50",
         "filename": "src/init/v8.cc",
         "patchSetId": 13
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b04d29aa_6608d23a",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-12T14:51:53Z",
+      "side": 1,
+      "message": "Also possible but not necessary. I\u0027d like to keep it as tight as possible. I\u0027ve updated the CL description a bit as well, but this aims towards having immutable flags, which means we probably don\u0027t want to be able to initialise them again after a certain period.",
+      "parentUuid": "df483b55_bfdaec50",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acfcdac8_8d59cdc2",
         "filename": "src/init/v8.cc",
         "patchSetId": 13
@@ -99,6 +153,24 @@
       "writtenOn": "2021-12-15T11:24:54Z",
       "side": 1,
       "message": "While you are here:\n  // V8_VIRTUAL_MEMORY_CAGE\nand please remove the empty line above #endif.",
+      "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88852b48_1b64a7e5",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-12T14:51:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acfcdac8_8d59cdc2",
       "revId": "47b37dd11664490cb9499e1f1d7511cc31c74b82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
