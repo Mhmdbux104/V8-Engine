@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1f7ac2_f1de9a80",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6256,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-12T06:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52717f9_f0435d9f",
+      "range": {
+        "startLine": 6256,
+        "startChar": 4,
+        "endLine": 6256,
+        "endChar": 67
+      },
+      "revId": "2ec780a6aa83b03b91cdde79f117d9bb5c0e159a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "453db212_b01e9c47",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-11T19:55:21Z",
       "side": 1,
       "message": "For this CL too, please update the prototype spec doc.",
+      "range": {
+        "startLine": 702,
+        "startChar": 2,
+        "endLine": 702,
+        "endChar": 70
+      },
+      "revId": "2ec780a6aa83b03b91cdde79f117d9bb5c0e159a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73152743_51a443cc",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-12T06:33:03Z",
+      "side": 1,
+      "message": "Thanks for the reminder. I plan to update the spec as the CLs land.",
+      "parentUuid": "453db212_b01e9c47",
       "range": {
         "startLine": 702,
         "startChar": 2,
