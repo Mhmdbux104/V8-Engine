@@ -874,6 +874,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7259408_41f02a53",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-12T20:59:01Z",
+      "side": 1,
+      "message": "WasmApiFunctionRef provides access to the callable, and when the callable is a JSFunction we can reuse the logic from BuildReceiverNode to pass as receiver either the GlobalReceiver, for sloppy mode functions, or undefined, otherwise.\n\nWhen the callable is a JSBoundFunction we can retrieve the receiver from it, but then in the WasmImportData result we should return the JSBoundFunction {callable} and not the JSFunction {target}. Which is more or less what devsnek\u0027s code in the original CL did.",
+      "parentUuid": "8954c008_df0d5fa4",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
