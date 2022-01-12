@@ -4199,6 +4199,26 @@ MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
   return fields;
 }
 
+namespace {
+#define COMPARE_RESULT_TO_SIGN(r)  \
+  ((r) == ComparisonResult::kEqual \
+       ? 0                         \
+       : ((r) == ComparisonResult::kLessThan ? -1 : 1))
+
+// #sec-temporal-compareepochnanoseconds
+MaybeHandle<Smi> CompareEpochNanoseconds(Isolate* isolate, Handle<BigInt> one,
+                                         Handle<BigInt> two) {
+  TEMPORAL_ENTER_FUNC();
+
+  ComparisonResult result = BigInt::CompareToBigInt(one, two);
+  // 1. If epochNanosecondsOne > epochNanosecondsTwo, return 1.
+  // 2. If epochNanosecondsOne < epochNanosecondsTwo, return -1.
+  // 3. Return 0.
+  return Handle<Smi>(Smi::FromInt(COMPARE_RESULT_TO_SIGN(result)), isolate);
+}
+
+}  // namespace
+
 // #sec-temporal.zoneddatetime
 MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
@@ -4355,6 +4375,49 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
   }
   // 4. Return ? CreateTemporalInstant(epochNanoseconds, NewTarget).
   return CreateTemporalInstant(isolate, target, new_target, epoch_nanoseconds);
+}
+
+// #sec-temporal.instant.compare
+MaybeHandle<Smi> JSTemporalInstant::Compare(Isolate* isolate,
+                                            Handle<Object> one_obj,
+                                            Handle<Object> two_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Instant.compare";
+  // 1. Set one to ? ToTemporalInstant(one).
+  Handle<JSTemporalInstant> one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, one,
+                             ToTemporalInstant(isolate, one_obj, method), Smi);
+  // 2. Set two to ? ToTemporalInstant(two).
+  Handle<JSTemporalInstant> two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, two,
+                             ToTemporalInstant(isolate, two_obj, method), Smi);
+  // 3. Return 𝔽(! CompareEpochNanoseconds(one.[[Nanoseconds]],
+  // two.[[Nanoseconds]])).
+  return CompareEpochNanoseconds(isolate,
+                                 Handle<BigInt>(one->nanoseconds(), isolate),
+                                 Handle<BigInt>(two->nanoseconds(), isolate));
+}
+
+// #sec-temporal.instant.prototype.equals
+MaybeHandle<Oddball> JSTemporalInstant::Equals(Isolate* isolate,
+                                               Handle<JSTemporalInstant> handle,
+                                               Handle<Object> other_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Instant.prototype.equals";
+  // 1. Let instant be the this value.
+  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
+  // 3. Set other to ? ToTemporalInstant(other).
+  Handle<JSTemporalInstant> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other, ToTemporalInstant(isolate, other_obj, method), Oddball);
+  // 4. If instant.[[Nanoseconds]] ≠ other.[[Nanoseconds]], return false.
+  // 5. Return true.
+  return BigInt::CompareToBigInt(
+             Handle<BigInt>(handle->nanoseconds(), isolate),
+             Handle<BigInt>(other->nanoseconds(), isolate)) ==
+                 ComparisonResult::kEqual
+             ? isolate->factory()->true_value()
+             : isolate->factory()->false_value();
 }
 
 // #sec-temporal.instant.from
