@@ -138,16 +138,29 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
     TVARIABLE(Smi, var_feedback, SmiConstant(BinaryOperationFeedback::kNone));
     Label start(this, {&var_value, &var_feedback}), end(this);
     Label do_float_op(this, &var_float_value);
+    Label update_feedback(this);
     Goto(&start);
     // We might have to try again after ToNumeric conversion.
     BIND(&start);
     {
-      Label if_smi(this), if_heapnumber(this), if_oddball(this);
+      Label if_smi(this), if_not_smi(this), if_heapnumber(this),
+          if_oddball(this);
       Label if_bigint(this, Label::kDeferred);
       Label if_other(this, Label::kDeferred);
       value = var_value.value();
-      GotoIf(TaggedIsSmi(value), &if_smi);
+      Branch(TaggedIsSmi(value), &if_smi, &if_not_smi);
 
+      BIND(&if_smi);
+      {
+        var_result =
+            smi_op(CAST(value), &var_feedback, &do_float_op, &var_float_value);
+        // Duplicate the UpdateFeedback code in Smi fast path.
+        UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                       update_feedback_mode);
+        Goto(&end);
+      }
+
+      BIND(&if_not_smi);
       TNode<HeapObject> value_heap_object = CAST(value);
       TNode<Map> map = LoadMap(value_heap_object);
       GotoIf(IsHeapNumberMap(map), &if_heapnumber);
@@ -155,14 +168,6 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
       GotoIf(IsBigIntInstanceType(instance_type), &if_bigint);
       Branch(InstanceTypeEqual(instance_type, ODDBALL_TYPE), &if_oddball,
              &if_other);
-
-      BIND(&if_smi);
-      {
-        var_result =
-            smi_op(CAST(value), &var_feedback, &do_float_op, &var_float_value);
-        Goto(&end);
-      }
-
       BIND(&if_heapnumber);
       {
         var_float_value = LoadHeapNumberValue(value_heap_object);
@@ -173,7 +178,9 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
       {
         var_result = bigint_op(context, value_heap_object);
         CombineFeedback(&var_feedback, BinaryOperationFeedback::kBigInt);
-        Goto(&end);
+        UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                       update_feedback_mode);
+        Goto(&update_feedback);
       }
 
       BIND(&if_oddball);
@@ -209,12 +216,17 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
       CombineFeedback(&var_feedback, BinaryOperationFeedback::kNumber);
       var_result =
           AllocateHeapNumberWithValue(float_op(var_float_value.value()));
+      Goto(&update_feedback);
+    }
+
+    BIND(&update_feedback);
+    {
+      UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
+                     update_feedback_mode);
       Goto(&end);
     }
 
     BIND(&end);
-    UpdateFeedback(var_feedback.value(), maybe_feedback_vector, slot,
-                   update_feedback_mode);
     return var_result.value();
   }
 
