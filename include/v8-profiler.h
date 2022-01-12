@@ -262,6 +262,15 @@ enum class CpuProfilingStatus {
 };
 
 /**
+ * Result from StartProfiling returning the Profiling Status, and
+ * id of the started profiler, or 0 if profiler is not started
+ */
+struct CpuProfilingResult {
+  uint32_t id;
+  CpuProfilingStatus status;
+};
+
+/**
  * Delegate for when max samples reached and samples are discarded.
  */
 class V8_EXPORT DiscardedSamplesDelegate {
@@ -368,6 +377,10 @@ class V8_EXPORT CpuProfiler {
       Local<String> title, CpuProfilingOptions options,
       std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
 
+  CpuProfilingStatus StartProfiling(
+      CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
   /**
    * Starts profiling with the same semantics as above, except with expanded
    * parameters.
@@ -391,10 +404,12 @@ class V8_EXPORT CpuProfiler {
                                     bool record_samples = false);
 
   /**
-   * Stops collecting CPU profile with a given title and returns it.
-   * If the title given is empty, finishes the last profile started.
+   * Stops collecting CPU profile with a given title or id and returns it.
+   * If the title given is empty, finishes the last profile started, or the
+   * passed in id.
    */
   CpuProfile* StopProfiling(Local<String> title);
+  CpuProfile* StopProfiling(uint32_t id);
 
   /**
    * Generate more detailed source positions to code objects. This results in
