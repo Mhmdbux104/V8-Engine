@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdc4c86f_dd9ca78f",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-12T09:55:51Z",
+      "side": 1,
+      "message": "That\u0027s ok with two nits:\nnit 1) Branch(TaggedIsSmi(value), \u0026if_smi, \u0026if_not_smi);\nThis way you should get the if_smi block generated right after the check.\n\nI believe it\u0027s not worth it to try to avoid the xor r8,r8. It\u0027s also not clear how do other architectures feel about these micro optimizations.",
+      "parentUuid": "c2d8fee5_517c53d6",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8be8a3_180ea666",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 3
