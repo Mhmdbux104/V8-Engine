@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "009da5f5_73e72a54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-12T02:08:08Z",
+      "side": 1,
+      "message": "I took that part out. I think that part was mistakenly put into this cl. Sorry",
+      "parentUuid": "c623ea8a_ef9c82bf",
+      "revId": "7be901e899f9454c5d467b854ba0a36c780b8ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "22559437_7fc67cee",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2022-01-12T01:15:03Z",
       "side": 1,
       "message": "Why do these need the _NO_NEG_ZERO version? The constructor already (eventually) calls DoubleToInteger, which normalizes -0.0/+0.0 to 0. How do these fields ever get a -0?",
+      "revId": "7be901e899f9454c5d467b854ba0a36c780b8ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd8b89b_3769ceda",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-12T02:08:08Z",
+      "side": 1,
+      "message": "I forgot what cause me to have that code there. I think there were a spec issue but that issue is now gone and somehow I forgot to remove that from my old branch. I revert that change in the CL for now.",
+      "parentUuid": "8fda3207_61caa291",
       "revId": "7be901e899f9454c5d467b854ba0a36c780b8ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
