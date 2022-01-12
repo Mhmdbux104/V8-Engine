@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3831f6e_3868cc69",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-12T16:23:04Z",
+      "side": 1,
+      "message": "This is probably not the best way to add this. I\u0027d prefer not to add additional dependencies to outside-Torque V8 stuff just for this one header. I thought about moving integer-literal.h to base/ which is already pulled into Torque, but not sure that\u0027s the right place for it.\nAny ideas?",
+      "range": {
+        "startLine": 4834,
+        "startChar": 4,
+        "endLine": 4834,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
