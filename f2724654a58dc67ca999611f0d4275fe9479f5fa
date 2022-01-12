@@ -244,6 +244,42 @@
       "parentUuid": "96bdce6a_1b2aff3d",
       "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86310d97_d4922f4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-12T19:14:09Z",
+      "side": 1,
+      "message": "\u003e I have no idea why they\u0027ve selected zlib-ng...\n\nThat seems like a suboptimal choice, given that cloudflare currently seems to have the upper hand in performance after they merged our decompression optimizations:\nhttps://aws.amazon.com/blogs/opensource/improving-zlib-cloudflare-and-comparing-performance-with-other-zlib-forks/\n\nFor Chromium and AOSP (https://cs.android.com/android/platform/superproject/+/master:external/zlib/README.chromium), we care about performance on Armv7 and Armv8 (both 32bit and 64bit), so for now we remain with Chromium\u0027s zlib.",
+      "parentUuid": "7cd7aaf1_4831d18a",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89419cb5_df751044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2022-01-12T19:14:09Z",
+      "side": 1,
+      "message": "\u003e Bazel is not planned (not AFAIK) to be used to build Chromium.\n\nSo it should be fine.\n\nDisabling the SIMD optimizations in Chromium\u0027s zlib would have a negative impact in networking (i.e. content-encoding: gzip), image decoding (i.e. PNG decodes using libpng + zlib), source strings compression, ANGLE traces, etc to name just a few.",
+      "parentUuid": "c780edc4_3993819e",
+      "revId": "f2724654a58dc67ca999611f0d4275fe9479f5fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
