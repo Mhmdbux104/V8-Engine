@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "024ba1c5_236d7b51",
+        "filename": "src/heap/embedder-data-snapshot.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T16:47:07Z",
+      "side": 1,
+      "message": "What would you write exactly? I cannot see the improvement.\n\nExtractWrapperSlots() taking a pair\u0026 doesn\u0027t guarantee that the snapshot has been populated.",
+      "parentUuid": "7c4c166b_9775a218",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "108ea623_1964ff26",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 10
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "This isn\u0027t part of PushWrapper and can happen on the concurrent thread.\nHowever, I think VisitJSObjectSubclass is safe to call concurrently since it\u0027s implemented by the concurrent marking visitor, so this is probably ok.",
       "parentUuid": "ce3746e3_0517f2ac",
+      "range": {
+        "startLine": 271,
+        "startChar": 60,
+        "endLine": 271,
+        "endChar": 66
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42352678_19ada54f",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T16:47:07Z",
+      "side": 1,
+      "message": "Ah, you mean \"object\"? Thats just a reference to an object and concurrent handling is already implemented here.",
+      "parentUuid": "10bf050e_da675212",
       "range": {
         "startLine": 271,
         "startChar": 60,
@@ -204,6 +252,30 @@
       "side": 1,
       "message": "You have nested ifs. The outer one checks (X \u0026\u0026 Y) and the inner one checks (Y \u0026\u0026 Z \u0026\u0026 W). Y will always be true when you get to the inner if, so there\u0027s no reason to check it again. You can replace the inner if with (Z \u0026\u0026 W). You don\u0027t need to assume anything for that.",
       "parentUuid": "8cf8ecf7_c3699f37",
+      "range": {
+        "startLine": 272,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 42
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a179a216_018eaf30",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T16:47:07Z",
+      "side": 1,
+      "message": "valid_snapshot_data is fetched above. If I remove the is_embedder_tracing_enabled_ there then we take a snapshot even though we are not even embedder tracing.\n\nI cannot see what you want to have restructured.",
+      "parentUuid": "ae385e7c_9e4b870c",
       "range": {
         "startLine": 272,
         "startChar": 14,
