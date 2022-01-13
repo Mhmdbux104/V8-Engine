@@ -1,0 +1,268 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99560dc9_1cb1f992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "We just looked at the CL and think this is  useful, thanks! There\u0027s a bunch of pretty cool things in there :)\n\nHowever, in its current state it may introduce a little bit too much custom code (complexity we need to maintain going forward) for just the verification. We do see how you ended up with the current CL as our markers are generally not side effect free and have quite some custom logic in them :/\n\nWhat we think would get this into submitable state would be refactoring away the custom bits in \"ReferenceSummarizerMarkingVisitor\", see comments with suggestions. The CL then would actually do what the description suggests: \"reuse the main marker\". The idea is to inherit from MainMarkingVisitor and use parameters/delegating to adjust the behavior a little.\n\nThe other larger improvement that we see is aiming for a single pass (even though the delta approach is really cool!). Could we use the WeakObjects bottleneck (and call AddWeakRetainer whenever we add something to this worklist) to figure out the weak references? This would also mean that we may not need the coloring anymore (?)",
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc21c278_c9a664f3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "I am still not sure we will find issues in practice as test coverage is generally low (as we require snapshots).",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f59af41_ee868d59",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "Can we put all this logic below into a separate file (+header) and only refer to it from here?",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 9
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a298f8_e3064352",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "Can you describe the default state here with white and black for strong and weak summaries? (Bailout, delta, ...)",
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ffa934_679b9e80",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "Instead of two passes, would it be possible to actually use the WeakObjects worklists to figure all the weak references?",
+      "range": {
+        "startLine": 932,
+        "startChar": 51,
+        "endLine": 932,
+        "endChar": 57
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b905d671_f5e20875",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "nit: AddPossiblyWeakRetainer.",
+      "range": {
+        "startLine": 971,
+        "startChar": 7,
+        "endLine": 971,
+        "endChar": 31
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfff816f_dbef0e49",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "IIUC, this only works because you are computing a delta as generally not all references are weak refs in reloc infos, see\n  Code::IsWeakObjectInOptimizedCode(HeapObject object)\n  \nI think this deserves a comment why this works. (I think it\u0027s correct.)",
+      "range": {
+        "startLine": 973,
+        "startChar": 8,
+        "endLine": 973,
+        "endChar": 22
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede51405_dbf00fc6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "I think this is the biggest problem: We should try hard to reuse MainMarkingVisitor, see suggestions below.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 6,
+        "endLine": 1017,
+        "endChar": 39
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb05b507_692cdcdf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "Can we delegate those through MarkingState for the MainMarkingVisitor if CollectRetainers is true?",
+      "range": {
+        "startLine": 1057,
+        "startChar": 1,
+        "endLine": 1064,
+        "endChar": 3
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171fc398_b4080545",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "I think you can directly call marking_state_-\u003eAddRetainer() if CollectRetainers is true.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 7,
+        "endLine": 1078,
+        "endChar": 40
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c6e27c_8e6465c0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "This could be a template argument on MainMarkingVisitor called \"CollectRetainers\".",
+      "range": {
+        "startLine": 1082,
+        "startChar": 17,
+        "endLine": 1082,
+        "endChar": 38
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95bd7c1_e9150e3f",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T14:25:30Z",
+      "side": 1,
+      "message": "What is so slow to construct? We generally avoid creating persistent state where possible.",
+      "range": {
+        "startLine": 2474,
+        "startChar": 36,
+        "endLine": 2474,
+        "endChar": 55
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
