@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc013abb_e826fe55",
+        "filename": "src/heap/embedder-data-snapshot.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T17:11:43Z",
+      "side": 1,
+      "message": "I was about to write the following :) \n\n---\n1. pair is not enough, as we need to snapshot all X embedderdata slots (I think ~16) as the setup unfortunately is dynamic (WrapperDescriptor tells us which indies the are used).\n\n2. I used the same pattern we use for the other snapshot which is: The visitor actually receives some snapshot storage as dependency. For concurrent marking that actually lives on the stack. This saves adjusting the stack all the time (at the potential cost of less locality).\n---\n\nHowever, I only realized now that we do not need to snapshot all fields as we can compute which fields we need already upfront and only snapshot those. For 2 fields we should indeed just use a std::pair.\n\nWill adjust the reland here https://chromium-review.googlesource.com/c/v8/v8/+/3386600",
+      "parentUuid": "5014ffb4_62f70da4",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "108ea623_1964ff26",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 10
