@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d41653e_41f7492b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T07:38:40Z",
+      "side": 1,
+      "message": "This CL tried to do the below 3 optimizations:\n\n1) Reorder the basic block to advance the smi fast path.\n2) Do Smi operation rather than Int operation for BitwiseOp.\n3) Maybe need to fix some potential bug as I mentioned in comments.\n\nAs is discussed with Igor in CL(https://chromium-review.googlesource.com/c/v8/v8/+/3359640), we are not able to do 1) because Turbofan might overwrite the block ordering in CSA. But I think we can still do 2) and 3). What do you think?",
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
