@@ -33,6 +33,23 @@
       "message": "Nice simplification, thanks",
       "revId": "2c7fbcca88b016159662a8e74dd14d1a27469882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29971cd4_435dffbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-13T09:32:57Z",
+      "side": 1,
+      "message": "LGTM for src/compiler, thanks and nice simplification indeed!",
+      "revId": "2c7fbcca88b016159662a8e74dd14d1a27469882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
