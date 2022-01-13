@@ -125,7 +125,6 @@
   'temporal/plain-date-time-get-year': [FAIL],
   'temporal/plain-date-time-subtract': [FAIL],
   'temporal/plain-date-time-to-json': [FAIL],
-  'temporal/plain-date-time-to-plain-date': [FAIL],
   'temporal/plain-date-time-to-plain-month-day': [FAIL],
   'temporal/plain-date-time-to-plain-time': [FAIL],
   'temporal/plain-date-time-to-plain-year-month': [FAIL],

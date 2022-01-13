@@ -582,6 +582,15 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
   return object;
 }
 
+MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
+    Isolate* isolate, int32_t hour, int32_t minute, int32_t second,
+    int32_t millisecond, int32_t microsecond, int32_t nanosecond) {
+  TEMPORAL_ENTER_FUNC();
+  return CreateTemporalTime(isolate, CONSTRUCTOR(plain_time),
+                            CONSTRUCTOR(plain_time), hour, minute, second,
+                            millisecond, microsecond, nanosecond);
+}
+
 MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
     int32_t iso_month, int32_t iso_day, Handle<JSReceiver> calendar,
@@ -3735,6 +3744,35 @@ MaybeHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
   DEFINE_INT_FIELD(fields, isoYear, iso_year, date_time)
   // 14. Return fields.
   return fields;
+}
+
+// #sec-temporal.plaindatetime.prototype.toplaindate
+MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Return ? CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
+  // dateTime.[[ISODay]], dateTime.[[Calendar]]).
+  return CreateTemporalDate(isolate, date_time->iso_year(),
+                            date_time->iso_month(), date_time->iso_day(),
+                            Handle<JSReceiver>(date_time->calendar(), isolate));
+}
+
+// #sec-temporal.plaindatetime.prototype.toplaintime
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Return ? CreateTemporalTime(dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]]).
+  return CreateTemporalTime(
+      isolate, date_time->iso_hour(), date_time->iso_minute(),
+      date_time->iso_second(), date_time->iso_millisecond(),
+      date_time->iso_microsecond(), date_time->iso_nanosecond());
 }
 
 // #sec-temporal.plainmonthday
