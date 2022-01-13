@@ -176,6 +176,30 @@
       },
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14533cc9_c48c1884",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T14:36:09Z",
+      "side": 1,
+      "message": "Before the change in CL the first Smi check is inside the |start| loop. (https://chromium-review.googlesource.com/c/v8/v8/+/3359640/3/src/ic/unary-op-assembler.cc#149), and I would like to peel the first Smi check out outside this loop. If it is not a correct solution, what I can do to do such peeling?",
+      "parentUuid": "ec8b0282_2ed2af48",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
