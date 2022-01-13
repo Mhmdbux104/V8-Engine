@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL overall\nLeszek, PTAL as owner of src/interpreter\nNico, PTAL as owner of src/torque",
       "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae61ca6_89d7ef54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T12:17:23Z",
+      "side": 1,
+      "message": "🥳 interpreter lgtm",
+      "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
