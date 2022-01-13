@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35d7f52a_aad30dbd",
+        "filename": "src/ic/unary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T07:38:21Z",
+      "side": 1,
+      "message": "Thanks！ I will look into Turbofan for a solution that ensures the reordering happen. I think this is not the only builtin that suffer from this problem, and I tried to fix the same issue for BinaryOp in this CL (https://chromium-review.googlesource.com/c/v8/v8/+/3328784). \n\nFor the reason why this ordering give a boost, as you said, is complicated. But I think grouping the hot function blocks together and make them continuous is basically a general optimization. Here are some profile-guided optimization that do  block reordering:\n\nBOLT -- https://github.com/facebookincubator/BOLT\nGoogle Propeller -- https://github.com/google/llvm-propeller\nV8 Builtin PGO -- https://chromium-review.googlesource.com/c/v8/v8/+/2220765\n\nFor bytecode like Inc, we can assume that most of the operand is Smi, so we don\u0027t need profiling data in this case. One idea in my mind is to add a label \"Label::kAdvanced\" as opposed to \"Label::kDeferred\".",
+      "parentUuid": "e3e7204b_c9f98e2c",
+      "revId": "108c1c7c8d5294fd4fd0701ca59161fe0544173f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d8be8a3_180ea666",
         "filename": "src/ic/unary-op-assembler.cc",
         "patchSetId": 3
