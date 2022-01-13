@@ -51,6 +51,108 @@
       "parentUuid": "4d829fa7_504dc630",
       "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f91a709_522f4f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-13T07:34:04Z",
+      "side": 1,
+      "message": "Running the patch locally with --concurrent-osr, I see many test failures. Are these expected?\n\nSome quick nits below.",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d681fec1_dbf71540",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-13T07:34:04Z",
+      "side": 1,
+      "message": "const",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7af15c6_8ab2c623",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-13T07:34:04Z",
+      "side": 1,
+      "message": "const",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7828e7df_105f7a86",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-13T07:34:04Z",
+      "side": 1,
+      "message": "nit: \u0027.. from bytecode array.\u0027",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8f7e93_f64c4e55",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-13T07:34:04Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57a255b_2a0dbddd",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-13T07:34:04Z",
+      "side": 1,
+      "message": "Why did this text change? Not sure I understand what the difference to before is / what \u0027compiling or getting optimized\u0027 means vs. just \u0027compiling\u0027.",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
