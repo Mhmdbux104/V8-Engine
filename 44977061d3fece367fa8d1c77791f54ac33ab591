@@ -16,6 +16,24 @@
       "message": "Given that we have a definer, as you mentioned, we should also call the definer here in case of StoreOwn?",
       "revId": "44977061d3fece367fa8d1c77791f54ac33ab591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c8332a_5635019b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1982,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-13T14:20:55Z",
+      "side": 1,
+      "message": "I used the slow-case Smi handler here for StoreOwnIC, which would invoke the definer accordingly.",
+      "parentUuid": "47f0625b_064a0b7a",
+      "revId": "44977061d3fece367fa8d1c77791f54ac33ab591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

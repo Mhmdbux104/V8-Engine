@@ -180,6 +180,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d44c88ed_8fb77881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-13T14:20:55Z",
+      "side": 1,
+      "message": "Yeah in hindsight we probably should\u0027ve put this behind a flag first..I\u0027ll try to follow up with a refactoring to sort it out, thanks for the bearing with my questions!",
+      "parentUuid": "65d74f4d_3f3f6156",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67482a61_4c75ac5d",
         "filename": "src/ic/ic.cc",
         "patchSetId": 13
@@ -262,6 +280,24 @@
       "side": 1,
       "message": "When this was implemented the method was still called SetOwnPropertyIgnoreAttributes and there was no definer interceptor yet. Changing it over sounds ok to me, but might break some embedder?",
       "parentUuid": "c1bc9e3a_36e3172d",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4efca142_234e075e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1871,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-13T14:20:55Z",
+      "side": 1,
+      "message": "I checked it and it seems simply doing Object.defineProperty would result in an invocation of the setter interceptor, I suspect that changing this behavior entails a deprecation, so I left a TODO to fix DefineOwnPropertyIgnoreAttributes later instead. Also I realized that objects with interceptors cannot prevent extension, so I only added a test for non-configurable objects.",
+      "parentUuid": "0a46678c_745be92d",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +387,24 @@
       "side": 1,
       "message": "I see, I tested it with --no-lazy-feedback-allocation and indeed it triggers the set trap. I tried to fix that by installing the slow handler instead of the kProxy SMI handler for StoreOwnIC (we already install the slow handler for the private DefineOwnIC, so it seems logical to me), and fixing the slow stub to use CreateDataProperty instead of DefineOwnPropertyIgnoreAttributes, and it fixes the test.",
       "parentUuid": "9a358402_311a4825",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7650c12_4615fb83",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-13T14:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fe22d7_616267c7",
       "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
