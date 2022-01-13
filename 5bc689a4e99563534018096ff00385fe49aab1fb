@@ -946,6 +946,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "450e42e4_0a1484fb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-13T18:16:42Z",
+      "side": 1,
+      "message": "Good point. I wonder if it would be too ugly to store the FastCAPI receiver in a global (C++) variable and just retrieve it from the AddAllFastCallbackNoOptions function. If we rename it to something Wasm-related and make it clear it doesn\u0027t get an actual receiver, it could be fine. I\u0027m not sure this will work with calling from Wasm e.g. WebGL functions that should get the 3D context as a receiver, but in practice that doesn\u0027t work now either.\n\nDo you think if we extend the fast API to allow C++ functions without a receiver that would make this code cleaner?",
+      "parentUuid": "299e92d2_782e6824",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
