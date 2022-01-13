@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6679a135_a12b0063",
+        "filename": "src/heap/embedder-data-snapshot.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-13T15:15:08Z",
+      "side": 1,
+      "message": "Would it make sense to merge Populate and ExtractWrapperSlots such that Populate takes a std::pair\u0026 as an out argument and writes to it?\n\nRight now the interface allows you to get an old snapshot if you forget to repopulate it. It doesn\u0027t seem to happen in the code right now, but is possible nonetheless. Merging the methods seems safer and cleaner to me.",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108ea623_1964ff26",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-13T15:15:08Z",
+      "side": 1,
+      "message": "Should this one also use the snapshot?",
+      "range": {
+        "startLine": 271,
+        "startChar": 60,
+        "endLine": 271,
+        "endChar": 66
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000441ce_6cccd698",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-13T15:15:08Z",
+      "side": 1,
+      "message": "|is_embedder_tracing_enabled_| is checked twice, once here and once in |valid_snapshot_data| below. I think you can remove it from |valid_snapshot_data|.",
+      "range": {
+        "startLine": 272,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 42
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
