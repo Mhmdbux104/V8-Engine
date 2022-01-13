@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6e3621_9d702ccc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-13T10:11:59Z",
+      "side": 1,
+      "message": "Is formatting here a bit off?",
+      "revId": "f2d32393afd3bf60cbf475b26ecc1b0a338740a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8daaeca2_18de526b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-13T10:11:59Z",
+      "side": 1,
+      "message": "Cool, LGTM",
+      "revId": "f2d32393afd3bf60cbf475b26ecc1b0a338740a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47791e4c_4061d9f5",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7832,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-13T10:11:59Z",
+      "side": 1,
+      "message": "Nit: I guess this is a left-over line?",
+      "revId": "f2d32393afd3bf60cbf475b26ecc1b0a338740a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
