@@ -4772,7 +4772,6 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_shared_internal_headers",
     ":v8_tracing",
     ":v8_version",
-    "src/inspector:inspector",
   ]
 
   public_deps = [
@@ -4782,6 +4781,7 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_headers",
     ":v8_internal_headers",
     ":v8_maybe_icu",
+    "src/inspector:inspector",
   ]
 
   if (v8_enable_i18n_support) {
