@@ -922,6 +922,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "299e92d2_782e6824",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-13T15:05:09Z",
+      "side": 1,
+      "message": "But in that case it would never work with code like our test code in test/mjsunit/compiler/fast-api-calls-wasm.js:\n\n  const fast_c_api \u003d new d8.test.FastCAPI();\n\n  function buildWasm(name, sig, body) {\n    const builder \u003d new WasmModuleBuilder();\n    const add_all_no_options \u003d builder.addImport(\n      \u0027fast_c_api\u0027,\n      \u0027add_all_no_options\u0027,\n      makeSig(\n        [kWasmI32, kWasmI32, kWasmI32, kWasmI64, kWasmI64, kWasmF32, kWasmF64],\n        [kWasmF64],\n      ),\n    );\n\nHere we pass {add_all_no_options} as import and we want to retrieve the FastCAPI receiver in the C++ function:\n\n  static double AddAllFastCallbackNoOptions(Local\u003cObject\u003e receiver,\n                                            bool should_fallback,\n                                            int32_t arg_i32, uint32_t arg_u32,\n                                            int64_t arg_i64, uint64_t arg_u64,\n                                            float arg_f32, double arg_f64) {\n    FastCApiObject* self \u003d UnwrapObject(receiver);\n    ...\n\nand in that case BuildReceiverNode is not sufficient, because it returns other the GlobalReceiver or undefined. \n\nThis is where I am stuck... 😎",
+      "parentUuid": "ad0ef16e_0fd7c7b7",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
