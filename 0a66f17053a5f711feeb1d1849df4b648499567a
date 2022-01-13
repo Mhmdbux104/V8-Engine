@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "318863f0_b76cc9eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-13T14:01:49Z",
+      "side": 1,
+      "message": "It\u0027s probably a good idea to handle correct positions in a more general way that ensures they are set for all declarations (e.g. by adding identifier position as a mandatory argument to Declaration constructor). But will consider this in a follow up.",
+      "revId": "0a66f17053a5f711feeb1d1849df4b648499567a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
