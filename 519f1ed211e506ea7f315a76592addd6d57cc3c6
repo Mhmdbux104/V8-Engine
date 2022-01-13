@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b5a1342_8dea1b41",
+        "filename": "src/heap/embedder-data-snapshot.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-13T17:02:52Z",
+      "side": 1,
+      "message": "And then I would drop the internal storage in this class and perhaps replace this class with just a method.",
+      "parentUuid": "5014ffb4_62f70da4",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "108ea623_1964ff26",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 10
