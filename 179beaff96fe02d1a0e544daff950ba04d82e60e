@@ -152,6 +152,30 @@
       },
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec8b0282_2ed2af48",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T14:19:59Z",
+      "side": 1,
+      "message": "I don\u0027t think that CL moved anything outside of a loop? TF won\u0027t guarantee the order of a diamond, but it does guarantee (afaik) a topological sort of the control flow, so if you move a check out of a loop then it will always precede the loop.",
+      "parentUuid": "8dbf8afd_efcad251",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
