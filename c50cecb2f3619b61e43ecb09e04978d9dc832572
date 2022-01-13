@@ -352,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1855a12b_c9956946",
+        "filename": "src/builtins/number.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-13T08:45:31Z",
+      "side": 1,
+      "message": "The reason for this is that the ternary operator has short-circuiting semantics, which would be impossible if if was a macro.",
+      "parentUuid": "136fc7c7_4c157ff4",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 73
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc9cdb8_fc5cf20f",
@@ -495,6 +519,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2565d69d_575fbc3b",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-13T08:45:31Z",
+      "side": 1,
+      "message": "Really unfortunate that compilers produce such a warning for unreachable code. Which compiler is it? It works at least in Clang. Usually there is a way to disable compiler warnings, for example with #pragma, which I think is better than to make the code more complicated. Otherwise, there are also less template-heavy workarounds though, like this one:\n\n template \u003csize_t S, typename T\u003e\n constexpr T SafeRightShift(T value) {\n   STATIC_ASSERT(std::is_unsigned\u003cT\u003e::value);\n   size_t bitsize \u003d sizeof(T) * kBitsPerByte;\n   return S \u003c bitsize ? value \u003e\u003e std::min(S, bitsize-1) : 0;\n }",
+      "parentUuid": "2d5596f0_56724ab4",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "318a8bda_8e642cce",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 4
@@ -530,6 +578,30 @@
       "side": 1,
       "message": "Oh, good catch I missed the ::type. I did SFINAE here because I planned to add another overload for floating point numbers initially, but I\u0027ll change it to static_assert for now and require users to cast any floating point number to integral type before constructing the literal.",
       "parentUuid": "318a8bda_8e642cce",
+      "range": {
+        "startLine": 39,
+        "startChar": 37,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8890fa58_8dea8ee8",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-13T08:45:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "842bdd84_6d7ce5c7",
       "range": {
         "startLine": 39,
         "startChar": 37,
@@ -1023,6 +1095,30 @@
       "side": 1,
       "message": "But shouldn\u0027t IsRepresentableAs\u003cint\u003e() fail then already and we would never get here?",
       "parentUuid": "42f012e3_2790351a",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e737065_f19e3605",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-13T08:45:31Z",
+      "side": 1,
+      "message": "Consider int32_t. What I mean is: if the target value you try to produce is -2^31 (which is representable in int32_t), then this code tries to produce 2^31, which is not representable in int32_t and therefore overflows. The code might well work since it\u0027s all modulo anyway, but it is undefined behavior.",
+      "parentUuid": "12c172d5_61bf6121",
       "range": {
         "startLine": 140,
         "startChar": 4,
