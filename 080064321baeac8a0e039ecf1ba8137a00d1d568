@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL.",
       "revId": "080064321baeac8a0e039ecf1ba8137a00d1d568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4466bb3b_16eaf9bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:16:17Z",
+      "side": 1,
+      "message": "Good catch, LGTM!\n\nThis could have seriously broken the behavior of any modules using those new instructions, right? Do you think adding a regression test (or tweaking one of the existing tests so that it would have caught this) is worth it?",
+      "revId": "080064321baeac8a0e039ecf1ba8137a00d1d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
