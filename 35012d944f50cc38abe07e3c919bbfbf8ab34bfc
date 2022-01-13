@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "35012d944f50cc38abe07e3c919bbfbf8ab34bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4da9a4_b8322458",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T15:18:05Z",
+      "side": 1,
+      "message": "Following up on above comment: This would mean that we have a spurious shared_ptr floating around which could access a stale BackingStore (?)\n\nIs it possible that the embedder still holds the BackingStore when Isolate is destroyed?",
+      "range": {
+        "startLine": 935,
+        "startChar": 19,
+        "endLine": 935,
+        "endChar": 26
+      },
+      "revId": "35012d944f50cc38abe07e3c919bbfbf8ab34bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3604c112_768a4a77",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T15:18:05Z",
+      "side": 1,
+      "message": "I am trying to understand *why* this actually helps.\n\nThe ArrayBufferSweeper which holds all ArrayBufferExtension objects which hold the shared_ptr is destroyed on Heap::TearDown [1].\n\nIf this Isolate was indeed the last Isolate holding the BackingStore alive, the ArrayBufferSweeper should have actually destroyed the BackingStore there.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;drc\u003d11b5b115b432e67d5c2a572d11cebe6a81ced05e;bpv\u003d1;bpt\u003d1;l\u003d6055",
+      "range": {
+        "startLine": 935,
+        "startChar": 4,
+        "endLine": 935,
+        "endChar": 17
+      },
+      "revId": "35012d944f50cc38abe07e3c919bbfbf8ab34bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
