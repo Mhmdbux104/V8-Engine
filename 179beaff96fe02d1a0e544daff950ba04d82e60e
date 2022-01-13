@@ -272,6 +272,47 @@
       },
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b554b7dd_991bfa4e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T15:53:44Z",
+      "side": 1,
+      "message": "Thanks for the explanation! I get your point for the change here. I might be confusing with another change in this CL and I left a comment there.",
+      "parentUuid": "ae9eae00_f214d636",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ee43be_0ae9c1ab",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T15:53:44Z",
+      "side": 1,
+      "message": "I think the optimization here is to peel the first smi check outside TaggedToWord32OrBigIntWithFeedback, which contains a loop. It basically does the same thing as patchset3 in the other CL (https://chromium-review.googlesource.com/c/v8/v8/+/3359640/3/src/ic/unary-op-assembler.cc#237). So I\u0027m confusing whether we can still do this optimization here?",
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
