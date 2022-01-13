@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5014ffb4_62f70da4",
+        "filename": "src/heap/embedder-data-snapshot.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-13T16:59:51Z",
+      "side": 1,
+      "message": "Instead of\nV8_INLINE bool Populate(Map map, JSObject js_object);\nand\nV8_INLINE std::pair\u003cEmbedderDataSlot, EmbedderDataSlot\u003e ExtractWrapperSlots()\n\nI would write\nV8_INLINE bool Populate(Map map, JSObject js_object, std::pair\u003cEmbedderDataSlot, EmbedderDataSlot\u003e\u0026);\n(or something like that)",
+      "parentUuid": "024ba1c5_236d7b51",
+      "range": {
+        "startLine": 34,
+        "startChar": 58,
+        "endLine": 34,
+        "endChar": 77
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "108ea623_1964ff26",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 10
@@ -276,6 +300,30 @@
       "side": 1,
       "message": "valid_snapshot_data is fetched above. If I remove the is_embedder_tracing_enabled_ there then we take a snapshot even though we are not even embedder tracing.\n\nI cannot see what you want to have restructured.",
       "parentUuid": "ae385e7c_9e4b870c",
+      "range": {
+        "startLine": 272,
+        "startChar": 14,
+        "endLine": 272,
+        "endChar": 42
+      },
+      "revId": "519f1ed211e506ea7f315a76592addd6d57cc3c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097e4ebc_2f0a096f",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-13T16:59:51Z",
+      "side": 1,
+      "message": "Never mind. I forgot that is_embedder_tracing_enabled_ \"gates\" getting the snapshot.",
+      "parentUuid": "a179a216_018eaf30",
       "range": {
         "startLine": 272,
         "startChar": 14,
