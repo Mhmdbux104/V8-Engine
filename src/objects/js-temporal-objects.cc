@@ -119,6 +119,14 @@ V8_WARN_UNUSED_RESULT MaybeHandle<String> ParseTemporalCalendarString(
 V8_WARN_UNUSED_RESULT Maybe<DateRecord> ParseTemporalDateString(
     Isolate* isolate, Handle<String> iso_string);
 
+// #sec-temporal-parsetemporalyearmonthstring
+V8_WARN_UNUSED_RESULT Maybe<DateRecord> ParseTemporalYearMonthString(
+    Isolate* isolate, Handle<String> iso_string);
+
+// #sec-temporal-parsetemporalmonthdaystring
+V8_WARN_UNUSED_RESULT Maybe<DateRecord> ParseTemporalMonthDayString(
+    Isolate* isolate, Handle<String> iso_string);
+
 // #sec-temporal-parsetemporaltimezone
 V8_WARN_UNUSED_RESULT MaybeHandle<String> ParseTemporalTimeZone(
     Isolate* isolate, Handle<String> string);
@@ -256,6 +264,10 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
 V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalDuration> CalendarDateUntil(
     Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> one,
     Handle<Object> two, Handle<Object> options, Handle<Object> date_until);
+
+// #sec-temporal-calendarequals
+V8_WARN_UNUSED_RESULT MaybeHandle<Oddball> CalendarEquals(
+    Isolate* isolate, Handle<JSReceiver> one, Handle<JSReceiver> two);
 
 // #sec-temporal-calendarfields
 MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
@@ -632,6 +644,7 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
   return object;
 }
 
+// #sec-temporal-createtemporalmonthday
 MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
     int32_t iso_month, int32_t iso_day, Handle<JSReceiver> calendar,
@@ -661,6 +674,15 @@ MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
   object->set_iso_year(reference_iso_year);
   // 10. Return object.
   return object;
+}
+
+MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
+    Isolate* isolate, int32_t iso_month, int32_t iso_day,
+    Handle<JSReceiver> calendar, int32_t reference_iso_year) {
+  TEMPORAL_ENTER_FUNC();
+  return CreateTemporalMonthDay(isolate, CONSTRUCTOR(plain_month_day),
+                                CONSTRUCTOR(plain_month_day), iso_month,
+                                iso_day, calendar, reference_iso_year);
 }
 
 // #sec-temporal-createtemporalyearmonth
@@ -698,6 +720,15 @@ MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
   object->set_iso_day(reference_iso_day);
   // 11. Return object.
   return object;
+}
+
+MaybeHandle<JSTemporalPlainYearMonth> CreateTemporalYearMonth(
+    Isolate* isolate, int32_t iso_year, int32_t iso_month,
+    Handle<JSReceiver> calendar, int32_t reference_iso_day) {
+  TEMPORAL_ENTER_FUNC();
+  return CreateTemporalYearMonth(isolate, CONSTRUCTOR(plain_year_month),
+                                 CONSTRUCTOR(plain_year_month), iso_year,
+                                 iso_month, calendar, reference_iso_day);
 }
 
 // #sec-temporal-createtemporalzoneddatetime
@@ -1496,6 +1527,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> PrepareTemporalFields(
   }
 
 IMPL_FROM_FIELDS_ABSTRACT_OPERATION(Date, date)
+IMPL_FROM_FIELDS_ABSTRACT_OPERATION(YearMonth, yearMonth)
+IMPL_FROM_FIELDS_ABSTRACT_OPERATION(MonthDay, monthDay)
 #undef IMPL_FROM_FIELDS_ABSTRACT_OPERATION
 
 // #sec-temporal-totemporaloverflow
@@ -1727,6 +1760,270 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
   return CreateTemporalDate(isolate, result.year, result.month, result.day,
                             calendar);
 }
+
+// #sec-temporal-totemporalmonthday
+MaybeHandle<JSTemporalPlainMonthDay> ToTemporalMonthDay(
+    Isolate* isolate, Handle<Object> item_obj, Handle<JSReceiver> options,
+    const char* method) {
+  TEMPORAL_ENTER_FUNC();
+
+  Factory* factory = isolate->factory();
+  // 1. If options is not present, set options to ! OrdinaryObjectCreate(null).
+  // 2. Let referenceISOYear be 1972 (the first leap year after the Unix epoch).
+  int32_t reference_iso_year = 1972;
+  // 3. If Type(item) is Object, then
+  if (item_obj->IsJSReceiver()) {
+    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    // a. If item has an [[InitializedTemporalMonthDay]] internal slot, then
+    // i. Return item.
+    IF_IS_TYPE_CAST_RETURN(PlainMonthDay, item_obj)
+    // b. If item has an [[InitializedTemporalDate]],
+    // [[InitializedTemporalDateTime]], [[InitializedTemporalTime]],
+    // [[InitializedTemporalYearMonth]], or [[InitializedTemporalZonedDateTime]]
+    // internal slot, then
+    Handle<JSReceiver> calendar;
+    bool calendar_absent = true;
+#define EXTRACT_CALENDAR(T, obj)                                \
+  if (obj->IsJSTemporal##T()) {                                 \
+    /* i. Let calendar be item.[[Calendar]]. */                 \
+    calendar = Handle<JSReceiver>(                              \
+        Handle<JSTemporal##T>::cast(obj)->calendar(), isolate); \
+    /* ii. Let calendarAbsent be false. */                      \
+    calendar_absent = false;                                    \
+  }
+
+    EXTRACT_CALENDAR(PlainDate, item_obj)
+    EXTRACT_CALENDAR(PlainDateTime, item_obj)
+    EXTRACT_CALENDAR(PlainTime, item_obj)
+    EXTRACT_CALENDAR(PlainYearMonth, item_obj)
+    EXTRACT_CALENDAR(ZonedDateTime, item_obj)
+#undef EXTRACT_CALENDAR
+    // c. Else,
+    if (calendar_absent) {
+      // i. Let calendar be ? Get(item, "calendar").
+      Handle<Object> calendar_obj;
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, calendar_obj,
+          JSReceiver::GetProperty(isolate, item, factory->calendar_string()),
+          JSTemporalPlainMonthDay);
+      // ii. If calendar is undefined, then
+      if (calendar_obj->IsUndefined()) {
+        // 1. Let calendarAbsent be true.
+        calendar_absent = true;
+      } else {
+        // iii. Else,
+        // 1. Let calendarAbsent be false.
+        calendar_absent = false;
+      }
+      // iv. Set calendar to ? ToTemporalCalendarWithISODefault(calendar).
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, calendar,
+          ToTemporalCalendarWithISODefault(isolate, calendar_obj, method),
+          JSTemporalPlainMonthDay);
+    }
+    // d. Let fieldNames be ? CalendarFields(calendar, « "day", "month",
+    // "monthCode", "year" »).
+    Handle<FixedArray> field_names = factory->NewFixedArray(4);
+    int i = 0;
+    field_names->set(i++, *(factory->day_string()));
+    field_names->set(i++, *(factory->month_string()));
+    field_names->set(i++, *(factory->monthCode_string()));
+    field_names->set(i++, *(factory->year_string()));
+    CHECK_EQ(i, 4);
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
+                               CalendarFields(isolate, calendar, field_names),
+                               JSTemporalPlainMonthDay);
+    // e. Let fields be ? PrepareTemporalFields(item, fieldNames, «»).
+    Handle<JSObject> fields;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, fields,
+        PrepareTemporalFields(isolate, item, field_names, false, false, false),
+        JSTemporalPlainMonthDay);
+    // f. Let month be ? Get(fields, "month").
+    Handle<Object> month;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, month,
+        JSReceiver::GetProperty(isolate, fields, factory->month_string()),
+        JSTemporalPlainMonthDay);
+    // g. Let monthCode be ? Get(fields, "monthCode").
+    Handle<Object> month_code;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, month_code,
+        JSReceiver::GetProperty(isolate, fields, factory->monthCode_string()),
+        JSTemporalPlainMonthDay);
+    // h. Let year be ? Get(fields, "year").
+    Handle<Object> year;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, year,
+        JSReceiver::GetProperty(isolate, fields, factory->year_string()),
+        JSTemporalPlainMonthDay);
+    // i. If calendarAbsent is true, and month is not undefined, and monthCode
+    // is undefined and year is undefined, then
+    if (calendar_absent && (!month->IsUndefined()) &&
+        month_code->IsUndefined() && year->IsUndefined()) {
+      // i. Perform ! CreateDataPropertyOrThrow(fields, "year",
+      // 𝔽(referenceISOYear)).
+      CHECK(JSReceiver::CreateDataProperty(
+                isolate, fields, factory->year_string(),
+                Handle<Smi>(Smi::FromInt(reference_iso_year), isolate),
+                Just(kThrowOnError))
+                .FromJust());
+    }
+    // j. Return ? MonthDayFromFields(calendar, fields, options).
+    return MonthDayFromFields(isolate, calendar, fields, options);
+  }
+  // 4. Perform ? ToTemporalOverflow(options).
+  Maybe<ShowOverflow> maybe_overflow =
+      ToTemporalOverflow(isolate, options, method);
+  MAYBE_RETURN(maybe_overflow, Handle<JSTemporalPlainMonthDay>());
+
+  // 5. Let string be ? ToString(item).
+  Handle<String> string;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
+                             Object::ToString(isolate, item_obj),
+                             JSTemporalPlainMonthDay);
+
+  // 6. Let result be ? ParseTemporalMonthDayString(string).
+  Maybe<DateRecord> maybe_result = ParseTemporalMonthDayString(isolate, string);
+  MAYBE_RETURN(maybe_result, Handle<JSTemporalPlainMonthDay>());
+  DateRecord result = maybe_result.FromJust();
+
+  // 7. Let calendar be ? ToTemporalCalendarWithISODefault(result.[[Calendar]]).
+  Handle<Object> calendar_string;
+  if (result.calendar->length() == 0) {
+    calendar_string = factory->undefined_value();
+  } else {
+    calendar_string = result.calendar;
+  }
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      ToTemporalCalendarWithISODefault(isolate, calendar_string, method),
+      JSTemporalPlainMonthDay);
+
+  // 8. If result.[[Year]] is undefined, then
+  // We use kMintInt31 to represent undefined
+  if (result.year == kMinInt31) {
+    // a. Return ? CreateTemporalMonthDay(result.[[Month]], result.[[Day]],
+    // calendar, referenceISOYear).
+    return CreateTemporalMonthDay(isolate, result.month, result.day, calendar,
+                                  reference_iso_year);
+  }
+
+  Handle<JSTemporalPlainMonthDay> created_result;
+  // 9. Set result to ? CreateTemporalMonthDay(result.[[Month]], result.[[Day]],
+  // calendar, referenceISOYear).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, created_result,
+      CreateTemporalMonthDay(isolate, result.month, result.day, calendar,
+                             reference_iso_year),
+      JSTemporalPlainMonthDay);
+  // 10. Let canonicalMonthDayOptions be ! OrdinaryObjectCreate(null).
+  Handle<JSReceiver> canonical_month_day_options =
+      factory->NewJSObjectWithNullProto();
+
+  // 11. Return ? MonthDayFromFields(calendar, result,
+  // canonicalMonthDayOptions).
+  return MonthDayFromFields(isolate, calendar, created_result,
+                            canonical_month_day_options);
+}
+
+// #sec-temporal-totemporalyearmonth
+MaybeHandle<JSTemporalPlainYearMonth> ToTemporalYearMonth(
+    Isolate* isolate, Handle<Object> item_obj, Handle<JSReceiver> options,
+    const char* method) {
+  TEMPORAL_ENTER_FUNC();
+
+  Factory* factory = isolate->factory();
+  // 1. If options is not present, set options to ! OrdinaryObjectCreate(null).
+  // 2. Assert: Type(options) is Object.
+  // 3. If Type(item) is Object, then
+  if (item_obj->IsJSReceiver()) {
+    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    // a. If item has an [[InitializedTemporalYearMonth]] internal slot, then
+    // i. Return item.
+    IF_IS_TYPE_CAST_RETURN(PlainYearMonth, item_obj)
+    // b. Let calendar be ? GetTemporalCalendarWithISODefault(item).
+    Handle<JSReceiver> calendar;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, calendar,
+        GetTemporalCalendarWithISODefault(isolate, item, method),
+        JSTemporalPlainYearMonth);
+    // c. Let fieldNames be ? CalendarFields(calendar, « "month", "monthCode",
+    // "year" »).
+    Handle<FixedArray> field_names = factory->NewFixedArray(3);
+    field_names->set(0, *(factory->month_string()));
+    field_names->set(1, *(factory->monthCode_string()));
+    field_names->set(2, *(factory->year_string()));
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
+                               CalendarFields(isolate, calendar, field_names),
+                               JSTemporalPlainYearMonth);
+    // d. Let fields be ? PrepareTemporalFields(item, fieldNames, «»).
+    Handle<JSReceiver> fields;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, fields,
+        PrepareTemporalFields(isolate, item, field_names, false, false, false),
+        JSTemporalPlainYearMonth);
+    // e. Return ? YearMonthFromFields(calendar, fields, options).
+    return YearMonthFromFields(isolate, calendar, fields, options);
+  }
+  // 4. Perform ? ToTemporalOverflow(options).
+  Maybe<ShowOverflow> maybe_overflow =
+      ToTemporalOverflow(isolate, options, method);
+  MAYBE_RETURN(maybe_overflow, Handle<JSTemporalPlainYearMonth>());
+  // 5. Let string be ? ToString(item).
+  Handle<String> string;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, string,
+                             Object::ToString(isolate, item_obj),
+                             JSTemporalPlainYearMonth);
+  // 6. Let result be ? ParseTemporalYearMonthString(string).
+  Maybe<DateRecord> maybe_result =
+      ParseTemporalYearMonthString(isolate, string);
+  MAYBE_RETURN(maybe_result, Handle<JSTemporalPlainYearMonth>());
+  DateRecord result = maybe_result.FromJust();
+  // 7. Let calendar be ? ToTemporalCalendarWithISODefault(result.[[Calendar]]).
+  Handle<Object> calendar_string;
+  if (result.calendar->length() == 0) {
+    calendar_string = factory->undefined_value();
+  } else {
+    calendar_string = result.calendar;
+  }
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      ToTemporalCalendarWithISODefault(isolate, calendar_string, method),
+      JSTemporalPlainYearMonth);
+  // 8. Set result to ? CreateTemporalYearMonth(result.[[Year]],
+  // result.[[Month]], calendar, result.[[Day]]).
+  Handle<JSTemporalPlainYearMonth> created_result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, created_result,
+      CreateTemporalYearMonth(isolate, result.year, result.month, calendar,
+                              result.day),
+      JSTemporalPlainYearMonth);
+  // 9. Let canonicalYearMonthOptions be ! OrdinaryObjectCreate(null).
+  Handle<JSReceiver> canonical_year_month_options =
+      factory->NewJSObjectWithNullProto();
+  // 10. Return ? YearMonthFromFields(calendar, result,
+  // canonicalYearMonthOptions).
+  return YearMonthFromFields(isolate, calendar, created_result,
+                             canonical_year_month_options);
+}
+
+#define TO_TEMPORAL_WITH_UNDEFINED(T, N)                                 \
+  MaybeHandle<JSTemporal##T> ToTemporal##N(                              \
+      Isolate* isolate, Handle<Object> item, const char* method) {       \
+    /* 1. If options is not present, set options to */                   \
+    /* ! OrdinaryObjectCreate(null). */                                  \
+    return ToTemporal##N(isolate, item,                                  \
+                         isolate->factory()->NewJSObjectWithNullProto(), \
+                         method);                                        \
+  }
+
+TO_TEMPORAL_WITH_UNDEFINED(PlainYearMonth, YearMonth)
+TO_TEMPORAL_WITH_UNDEFINED(PlainMonthDay, MonthDay)
+#undef TO_TEMPORAL_WITH_UNDEFINED
+
 // #sec-temporal-totemporaltimezone
 MaybeHandle<JSReceiver> ToTemporalTimeZone(
     Isolate* isolate, Handle<Object> temporal_time_zone_like,
@@ -1987,6 +2284,91 @@ Maybe<DateRecord> ParseTemporalDateString(Isolate* isolate,
   return Just(ret);
 }
 
+// #sec-temporal-parsetemporalyearmonthstring
+Maybe<DateRecord> ParseTemporalYearMonthString(Isolate* isolate,
+                                               Handle<String> iso_string) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: Type(isoString) is String.
+  // 2. If isoString does not satisfy the syntax of a TemporalYearMonthString
+  // (see 13.33), then
+  Maybe<ParsedISO8601Result> maybe_parsed =
+      TemporalParser::ParseTemporalYearMonthString(isolate, iso_string);
+  if (maybe_parsed.IsNothing()) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DateRecord>());
+  }
+  MAYBE_RETURN(maybe_parsed, Nothing<DateRecord>());
+
+  ParsedISO8601Result parsed = maybe_parsed.FromJust();
+  // 3. If _isoString_ contains a |UTCDesignator|, then
+  if (parsed.utc_designator) {
+    // a. Throw a *RangeError* exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DateRecord>());
+  }
+
+  // 3. Let result be ? ParseISODateTime(isoString).
+  Maybe<DateTimeRecord> maybe_result =
+      ParseISODateTime(isolate, iso_string, parsed);
+
+  MAYBE_RETURN(maybe_result, Nothing<DateRecord>());
+  DateTimeRecord result = maybe_result.FromJust();
+  // 4. Return the Record { [[Year]]: result.[[Year]], [[Month]]:
+  // result.[[Month]], [[Day]]: result.[[Day]], [[Calendar]]:
+  // result.[[Calendar]] }.
+  DateRecord ret = {result.year, result.month, result.day, result.calendar};
+  return Just(ret);
+}
+
+// #sec-temporal-parsetemporalmonthdaystring
+Maybe<DateRecord> ParseTemporalMonthDayString(Isolate* isolate,
+                                              Handle<String> iso_string) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: Type(isoString) is String.
+  // 2. If isoString does not satisfy the syntax of a TemporalMonthDayString
+  // (see 13.33), then
+  Maybe<ParsedISO8601Result> maybe_parsed =
+      TemporalParser::ParseTemporalMonthDayString(isolate, iso_string);
+  if (maybe_parsed.IsNothing()) {
+    // a. Throw a *RangeError* exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DateRecord>());
+  }
+  MAYBE_RETURN(maybe_parsed, Nothing<DateRecord>());
+  ParsedISO8601Result parsed = maybe_parsed.FromJust();
+  // 3. If _isoString_ contains a |UTCDesignator|, then
+  if (parsed.utc_designator) {
+    // a. Throw a *RangeError* exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DateRecord>());
+  }
+
+  // 3. Let result be ? ParseISODateTime(isoString).
+  // 3. Let year, month and day be the parts of isoString produced respectively
+  // by the DateYear, DateMonth and DateDay productions, or undefined if not
+  // present.
+  // 4. If year is not undefined, then
+  // a. Set year to ! ToIntegerOrInfinity(year).
+  int32_t year = parsed.date_year;
+
+  // 5. If month is undefined, then
+  // a. Set month to 1.
+  // 6. Else,
+  // a. Set month to ! ToIntegerOrInfinity(month).
+  int32_t month = (parsed.date_month_is_undefined()) ? 1 : parsed.date_month;
+
+  // 7. If day is undefined, then
+  // a. Set day to 1.
+  // 8. Else,
+  // a. Set day to ! ToIntegerOrInfinity(day).
+  int32_t day = (parsed.date_day_is_undefined()) ? 1 : parsed.date_day;
+  // 9. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day }.
+  DateRecord ret({year, month, day, isolate->factory()->empty_string()});
+  return Just(ret);
+}
+
 // #sec-temporal-parsetemporaltimezonestring
 Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(Isolate* isolate,
                                                   Handle<String> iso_string) {
@@ -2230,6 +2612,31 @@ MaybeHandle<String> ParseTemporalCalendarString(Isolate* isolate,
   }
   // 6. Return id.
   return id;
+}
+
+// #sec-temporal-calendarequals
+MaybeHandle<Oddball> CalendarEquals(Isolate* isolate, Handle<JSReceiver> one,
+                                    Handle<JSReceiver> two) {
+  // 1. If one and two are the same Object value, return true.
+  Maybe<bool> maybe_equals = Object::Equals(isolate, one, two);
+  MAYBE_RETURN(maybe_equals, Handle<Oddball>());
+  if (maybe_equals.FromJust()) {
+    return isolate->factory()->true_value();
+  }
+  // 2. Let calendarOne be ? ToString(one).
+  Handle<String> calendar_one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
+                             Object::ToString(isolate, one), Oddball);
+  // 3. Let calendarTwo be ? ToString(two).
+  Handle<String> calendar_two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
+                             Object::ToString(isolate, two), Oddball);
+  // 4. If calendarOne is calendarTwo, return true.
+  if (String::Equals(isolate, calendar_one, calendar_two)) {
+    return isolate->factory()->true_value();
+  }
+  // 5. Return false.
+  return isolate->factory()->false_value();
 }
 
 // #sec-temporal-calendarfields
@@ -4348,6 +4755,61 @@ MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::Constructor(
                                 calendar, ref);
 }
 
+// #sec-temporal.plainmonthday.from
+MaybeHandle<JSTemporalPlainMonthDay> JSTemporalPlainMonthDay::From(
+    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+  const char* method = "Temporal.PlainMonthDay.from";
+  // 1. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, options_obj, method),
+                             JSTemporalPlainMonthDay);
+  // 2. If Type(item) is Object and item has an [[InitializedTemporalMonthDay]]
+  // internal slot, then
+  if (item->IsJSTemporalPlainMonthDay()) {
+    // a. Perform ? ToTemporalOverflow(options).
+    Maybe<ShowOverflow> maybe_overflow =
+        ToTemporalOverflow(isolate, options, method);
+    MAYBE_RETURN(maybe_overflow, Handle<JSTemporalPlainMonthDay>());
+    // b. Return ? CreateTemporalMonthDay(item.[[ISOMonth]], item.[[ISODay]],
+    // item.[[Calendar]], item.[[ISOYear]]).
+    Handle<JSTemporalPlainMonthDay> month_day =
+        Handle<JSTemporalPlainMonthDay>::cast(item);
+    return CreateTemporalMonthDay(
+        isolate, month_day->iso_month(), month_day->iso_day(),
+        Handle<JSReceiver>(month_day->calendar(), isolate),
+        month_day->iso_year());
+  }
+  // 3. Return ? ToTemporalMonthDay(item, options).
+  return ToTemporalMonthDay(isolate, item, options, method);
+}
+
+// #sec-temporal.plainyearmonth.prototype.equals
+MaybeHandle<Oddball> JSTemporalPlainMonthDay::Equals(
+    Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day,
+    Handle<Object> other_obj) {
+  const char* method = "Temporal.PlainMonthDay.prototype.equals";
+  // 1. Let monthDay be the this value.
+  // 2. Perform ? RequireInternalSlot(monthDay,
+  // [[InitializedTemporalMonthDay]]).
+  // 3. Set other to ? ToTemporalMonthDay(other).
+  Handle<JSTemporalPlainMonthDay> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other, ToTemporalMonthDay(isolate, other_obj, method), Oddball);
+  // 4. If monthDay.[[ISOMonth]] ≠ other.[[ISOMonth]], return false.
+  if (month_day->iso_month() != other->iso_month())
+    return isolate->factory()->false_value();
+  // 5. If monthDay.[[ISODay]] ≠ other.[[ISODay]], return false.
+  if (month_day->iso_day() != other->iso_day())
+    return isolate->factory()->false_value();
+  // 6. If monthDay.[[ISOYear]] ≠ other.[[ISOYear]], return false.
+  if (month_day->iso_year() != other->iso_year())
+    return isolate->factory()->false_value();
+  return CalendarEquals(isolate,
+                        Handle<JSReceiver>(month_day->calendar(), isolate),
+                        Handle<JSReceiver>(other->calendar(), isolate));
+}
+
 // #sec-temporal.plainmonthday.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainMonthDay::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainMonthDay> month_day) {
@@ -4420,6 +4882,83 @@ MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::Constructor(
                                  iso_month, calendar, ref);
 }
 
+// #sec-temporal.plainyearmonth.from
+MaybeHandle<JSTemporalPlainYearMonth> JSTemporalPlainYearMonth::From(
+    Isolate* isolate, Handle<Object> item, Handle<Object> options_obj) {
+  const char* method = "Temporal.PlainYearMonth.from";
+  // 1. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, options_obj, method),
+                             JSTemporalPlainYearMonth);
+  // 2. If Type(item) is Object and item has an [[InitializedTemporalYearMonth]]
+  // internal slot, then
+  if (item->IsJSTemporalPlainYearMonth()) {
+    // a. Perform ? ToTemporalOverflow(options).
+    Maybe<ShowOverflow> maybe_overflow =
+        ToTemporalOverflow(isolate, options, method);
+    MAYBE_RETURN(maybe_overflow, Handle<JSTemporalPlainYearMonth>());
+    // b. Return ? CreateTemporalYearMonth(item.[[ISOYear]], item.[[ISOMonth]],
+    // item.[[Calendar]], item.[[ISODay]]).
+    Handle<JSTemporalPlainYearMonth> year_month =
+        Handle<JSTemporalPlainYearMonth>::cast(item);
+    return CreateTemporalYearMonth(
+        isolate, year_month->iso_year(), year_month->iso_month(),
+        Handle<JSReceiver>(year_month->calendar(), isolate),
+        year_month->iso_day());
+  }
+  // 3. Return ? ToTemporalYearMonth(item, options).
+  return ToTemporalYearMonth(isolate, item, options, method);
+}
+
+// #sec-temporal.plainyearmonth.compare
+MaybeHandle<Smi> JSTemporalPlainYearMonth::Compare(Isolate* isolate,
+                                                   Handle<Object> one_obj,
+                                                   Handle<Object> two_obj) {
+  const char* method = "Temporal.PlainYearMonth.compare";
+  // 1. Set one to ? ToTemporalYearMonth(one).
+  Handle<JSTemporalPlainYearMonth> one;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, one, ToTemporalYearMonth(isolate, one_obj, method), Smi);
+  // 2. Set two to ? ToTemporalYearMonth(two).
+  Handle<JSTemporalPlainYearMonth> two;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, two, ToTemporalYearMonth(isolate, two_obj, method), Smi);
+  // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
+  // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]])).
+  return Handle<Smi>(
+      Smi::FromInt(CompareISODate(isolate, one->iso_year(), one->iso_month(),
+                                  one->iso_day(), two->iso_year(),
+                                  two->iso_month(), two->iso_day())),
+      isolate);
+}
+
+// #sec-temporal.plainyearmonth.prototype.equals
+MaybeHandle<Oddball> JSTemporalPlainYearMonth::Equals(
+    Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month,
+    Handle<Object> other_obj) {
+  const char* method = "Temporal.PlainYearMonth.prototype.equals";
+  // 1. Let yearMonth be the this value.
+  // 2. Perform ? RequireInternalSlot(yearMonth,
+  // [[InitializedTemporalYearMonth]]).
+  // 3. Set other to ? ToTemporalYearMonth(other).
+  Handle<JSTemporalPlainYearMonth> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other, ToTemporalYearMonth(isolate, other_obj, method), Oddball);
+  // 4. If yearMonth.[[ISOYear]] ≠ other.[[ISOYear]], return false.
+  if (year_month->iso_year() != other->iso_year())
+    return isolate->factory()->false_value();
+  // 5. If yearMonth.[[ISOMonth]] ≠ other.[[ISOMonth]], return false.
+  if (year_month->iso_month() != other->iso_month())
+    return isolate->factory()->false_value();
+  // 6. If yearMonth.[[ISODay]] ≠ other.[[ISODay]], return false.
+  if (year_month->iso_day() != other->iso_day())
+    return isolate->factory()->false_value();
+  // 7. Return ? CalendarEquals(yearMonth.[[Calendar]], other.[[Calendar]]).
+  return CalendarEquals(isolate,
+                        Handle<JSReceiver>(year_month->calendar(), isolate),
+                        Handle<JSReceiver>(other->calendar(), isolate));
+}
 // #sec-temporal.plainyearmonth.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainYearMonth::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainYearMonth> year_month) {
