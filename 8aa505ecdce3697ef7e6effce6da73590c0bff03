@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34a0e665_46bb2d9e",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:08:57Z",
+      "side": 1,
+      "message": "Is it possible to move this to the \"v8_initializers\" set? IIUC, only CSA should depend on it, right?",
+      "range": {
+        "startLine": 3056,
+        "startChar": 4,
+        "endLine": 3056,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3831f6e_3868cc69",
         "filename": "BUILD.gn",
         "patchSetId": 7
@@ -19,6 +42,122 @@
         "startChar": 4,
         "endLine": 4834,
         "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1281006_5bed8d89",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:08:57Z",
+      "side": 1,
+      "message": "Good question. I guess we don\u0027t have a better place than src/base/. If it does move to such a generic place, maybe a renaming is in order to express the generality of the code: AFAICT, the code in integer-literal.h doesn\u0027t actually care about being used for literals; the class currently named IntegerLiteral is rather a generic C++ \"long integer\" -- so maybe call it `LongInt` or similar?\n\nI\u0027m also fine with leaving it here.",
+      "parentUuid": "d3831f6e_3868cc69",
+      "range": {
+        "startLine": 4834,
+        "startChar": 4,
+        "endLine": 4834,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3aa2b92_f6d8e949",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:08:57Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need an explicit `inline` for methods defined in a class body (only for free functions defined in header files).",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b474435_e1e917ac",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:08:57Z",
+      "side": 1,
+      "message": "nit: you could inline this into its single call site.",
+      "range": {
+        "startLine": 185,
+        "startChar": 22,
+        "endLine": 185,
+        "endChar": 41
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "905cff18_51e97213",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:08:57Z",
+      "side": 1,
+      "message": "nit: I\u0027d say this check and the DCHECK_EQ(rhs.length(), 1) above have roughly equal importance, so they should either both be CHECKs or both DCHECKs (either option is fine by me).",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 7
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8618c187_172f3d0a",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-13T19:08:57Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 40
       },
       "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
