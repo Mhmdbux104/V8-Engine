@@ -67,6 +67,23 @@
       "message": "Very nice! lgtm",
       "revId": "2c7fbcca88b016159662a8e74dd14d1a27469882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b3442a_bd267cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-13T10:32:02Z",
+      "side": 1,
+      "message": "Thanks folks for the prompt reviews!",
+      "revId": "2c7fbcca88b016159662a8e74dd14d1a27469882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
