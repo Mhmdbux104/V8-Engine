@@ -543,6 +543,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b656d75c_e81d1aa9",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-13T09:44:26Z",
+      "side": 1,
+      "message": "At least MSVC produced that, see e.g. here: https://ci.chromium.org/ui/p/v8/builders/try/v8_win64_msvc_compile_rel/b8827855707842644433/overview",
+      "parentUuid": "2565d69d_575fbc3b",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "318a8bda_8e642cce",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 4
@@ -1119,6 +1143,30 @@
       "side": 1,
       "message": "Consider int32_t. What I mean is: if the target value you try to produce is -2^31 (which is representable in int32_t), then this code tries to produce 2^31, which is not representable in int32_t and therefore overflows. The code might well work since it\u0027s all modulo anyway, but it is undefined behavior.",
       "parentUuid": "12c172d5_61bf6121",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f48215_be7b8189",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-13T09:44:26Z",
+      "side": 1,
+      "message": "So you are saing that for uint32_t x \u003d 2^31, static_cast\u003cint\u003e(x) is considered to overflow (and hence UB)? I\u0027ve never thought about casts causing overflow. Is this related to static_cast because reinterpret_cast\u003cint\u003e(x) should certainly not cause UB?\nI thought that this would be save because we are merely reinterpreting the bit pattern and not performing any computation.",
+      "parentUuid": "7e737065_f19e3605",
       "range": {
         "startLine": 140,
         "startChar": 4,
