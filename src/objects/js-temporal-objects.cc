@@ -1870,9 +1870,130 @@ Maybe<int64_t> GetOffsetNanosecondsFor(Isolate* isolate,
   return Just(offset_nanoseconds_int);
 }
 
+MaybeHandle<Object> ToIntegerThrowOnInfinity(Isolate* isolate,
+                                             Handle<Object> argument);
+
 }  // namespace
 
+#define INVOKE_CALENDAR(ret, name, R)                                  \
+  /* 1. Assert: Type(calendar) is Object. */                           \
+  CHECK(calendar->IsObject());                                         \
+  /* 2. Let result be ? Invoke(calendar, #name, « dateLike »). */    \
+  Handle<Object> function;                                             \
+  ASSIGN_RETURN_ON_EXCEPTION(                                          \
+      isolate, function,                                               \
+      Object::GetProperty(isolate, calendar,                           \
+                          isolate->factory()->name##_string()),        \
+      R);                                                              \
+  if (!function->IsCallable()) {                                       \
+    THROW_NEW_ERROR(isolate,                                           \
+                    NewTypeError(MessageTemplate::kCalledNonCallable,  \
+                                 isolate->factory()->name##_string()), \
+                    R);                                                \
+  }                                                                    \
+  Handle<Object> argv[] = {date_like};                                 \
+  Handle<Object> ret;                                                  \
+  ASSIGN_RETURN_ON_EXCEPTION(                                          \
+      isolate, ret, Execution::Call(isolate, function, calendar, 1, argv), R);
+
+#define INVOKE_CALENDAR_AND_THROW_UNDEFINED(ret, name, R)               \
+  INVOKE_CALENDAR(ret, name, R)                                         \
+  /* 3. If result is undefined, throw a RangeError exception. */        \
+  if (ret->IsUndefined()) {                                             \
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), R); \
+  }
+
+#define CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Name, property, Action)       \
+  MaybeHandle<Object> Calendar##Name(Isolate* isolate,                       \
+                                     Handle<JSReceiver> calendar,            \
+                                     Handle<JSReceiver> date_like) {         \
+    /* 1. Assert: Type(calendar) is Object.   */                             \
+    /* 2. Let result be ? Invoke(calendar, property, « dateLike »). */     \
+    /* 3. If result is undefined, throw a RangeError exception. */           \
+    INVOKE_CALENDAR_AND_THROW_UNDEFINED(result, property, Object)            \
+    /* 4. Return ? ToIntegerOrInfinity(result). */                           \
+    ASSIGN_RETURN_ON_EXCEPTION(                                              \
+        isolate, result, ToIntegerThrowOnInfinity(isolate, result), Object); \
+    return Handle<Smi>(Smi::FromInt(result->Number()), isolate);             \
+  }
+
 namespace temporal {
+// #sec-temporal-calendaryear
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Year, year, ToIntegerThrowOnInfinity)
+// #sec-temporal-calendarmonth
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Month, month, ToPositiveInteger)
+// #sec-temporal-calendarday
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Day, day, ToPositiveInteger)
+// #sec-temporal-calendarmonthcode
+MaybeHandle<Object> CalendarMonthCode(Isolate* isolate,
+                                      Handle<JSReceiver> calendar,
+                                      Handle<JSReceiver> date_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, monthCode , « dateLike »).
+  // 3. If result is undefined, throw a RangeError exception.
+  INVOKE_CALENDAR_AND_THROW_UNDEFINED(result, monthCode, Object)
+  // 4. Return ? ToString(result).
+  return Object::ToString(isolate, result);
+}
+
+#ifdef V8_INTL_SUPPORT
+// #sec-temporal-calendarerayear
+MaybeHandle<Object> CalendarEraYear(Isolate* isolate,
+                                    Handle<JSReceiver> calendar,
+                                    Handle<JSReceiver> date_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, eraYear , « dateLike »).
+  INVOKE_CALENDAR(result, eraYear, Object)
+  // 3. If result is not undefined, set result to ? ToIntegerOrInfinity(result).
+  if (!result->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result, ToIntegerThrowOnInfinity(isolate, result), Object);
+  }
+  // 4. Return result.
+  return result;
+}
+
+// #sec-temporal-calendarera
+MaybeHandle<Object> CalendarEra(Isolate* isolate, Handle<JSReceiver> calendar,
+                                Handle<JSReceiver> date_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, era , « dateLike »).
+  INVOKE_CALENDAR(result, era, Object)
+  // 3. If result is not undefined, set result to ? ToString(result).
+  if (!result->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
+                               Object::ToString(isolate, result), Object);
+  }
+  // 4. Return result.
+  return result;
+}
+
+#endif  //  V8_INTL_SUPPORT
+
+#define CALENDAR_ABSTRACT_OPERATION(R, Name, property)                         \
+  MaybeHandle<R> Calendar##Name(Isolate* isolate, Handle<JSReceiver> calendar, \
+                                Handle<JSReceiver> date_like) {                \
+    INVOKE_CALENDAR(result, property, Object)                                  \
+    return result;                                                             \
+  }
+
+// #sec-temporal-calendardayofweek
+CALENDAR_ABSTRACT_OPERATION(Object, DayOfWeek, dayOfWeek)
+// #sec-temporal-calendardayofyear
+CALENDAR_ABSTRACT_OPERATION(Object, DayOfYear, dayOfYear)
+// #sec-temporal-calendarweekofyear
+CALENDAR_ABSTRACT_OPERATION(Object, WeekOfYear, weekOfYear)
+// #sec-temporal-calendardaysinweek
+CALENDAR_ABSTRACT_OPERATION(Object, DaysInWeek, daysInWeek)
+// #sec-temporal-calendardaysinmonth
+CALENDAR_ABSTRACT_OPERATION(Object, DaysInMonth, daysInMonth)
+// #sec-temporal-calendardaysinyear
+CALENDAR_ABSTRACT_OPERATION(Object, DaysInYear, daysInYear)
+// #sec-temporal-calendarmonthsinyear
+CALENDAR_ABSTRACT_OPERATION(Object, MonthsInYear, monthsInYear)
+// #sec-temporal-calendarinleapyear
+CALENDAR_ABSTRACT_OPERATION(Object, InLeapYear, inLeapYear)
+
 // #sec-temporal-getiso8601calendar
 MaybeHandle<JSTemporalCalendar> GetISO8601Calendar(Isolate* isolate) {
   return CreateTemporalCalendar(isolate, isolate->factory()->iso8601_string());
