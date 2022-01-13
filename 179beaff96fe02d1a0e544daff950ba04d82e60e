@@ -128,6 +128,30 @@
       },
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbf8afd_efcad251",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T14:04:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I did this correctly but I did a similar peeling manually at https://chromium-review.googlesource.com/c/v8/v8/+/3359640/3/src/ic/unary-op-assembler.cc#237. \n\nAnd according to the latest comments \"So, basically, even though in your original CL you managed to change the order of blocks it\u0027s not guaranteed that some TF changes wouldn\u0027t break it eventually again.\"",
+      "parentUuid": "031a7692_d63797a8",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
