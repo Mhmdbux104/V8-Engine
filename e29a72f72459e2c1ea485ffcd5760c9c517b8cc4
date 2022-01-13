@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79a7f24_137b5647",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-13T15:03:11Z",
+      "side": 1,
+      "message": "wdyt about \u0027total_wall_clock_duration_in_us\u0027 ?",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "e29a72f72459e2c1ea485ffcd5760c9c517b8cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
