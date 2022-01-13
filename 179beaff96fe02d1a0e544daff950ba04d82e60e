@@ -34,6 +34,52 @@
       "parentUuid": "3d41653e_41f7492b",
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7ddad2_aa32f13f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5577,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T12:28:06Z",
+      "side": 1,
+      "message": "please make this an enum",
+      "range": {
+        "startLine": 5577,
+        "startChar": 36,
+        "endLine": 5577,
+        "endChar": 64
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f4e203_19ed6884",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T12:28:06Z",
+      "side": 1,
+      "message": "maybe we could peel this first (conditional) check out of the loop and have the loop-end check be there unconditionally?",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

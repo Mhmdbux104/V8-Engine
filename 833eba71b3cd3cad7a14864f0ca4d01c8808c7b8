@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dde4e2e6_ed9e6d5d",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T12:28:06Z",
+      "side": 0,
+      "message": "This does look like a bug if we use this for general shifts, but OTOH we rely on this function returning a Smi in various places. Maybe we should add a CSA_DCHECK here that the value doesn\u0027t overflow?",
+      "parentUuid": "1af346f1_0a1f304f",
+      "revId": "833eba71b3cd3cad7a14864f0ca4d01c8808c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "121fc870_aac91311",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a87addc4_aca7851c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T12:28:06Z",
+      "side": 0,
+      "message": "Same reply as above.",
+      "parentUuid": "121fc870_aac91311",
+      "revId": "833eba71b3cd3cad7a14864f0ca4d01c8808c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78e5ca62_58b83c1c",
         "filename": "src/codegen/code-stub-assembler.h",
         "patchSetId": 6
@@ -48,6 +84,24 @@
       "writtenOn": "2021-12-13T11:31:41Z",
       "side": 0,
       "message": "The shift behaves like (shift%32) in Word32Sar but behaves like (shift%64) in Word64Sar, which leads to different results.",
+      "revId": "833eba71b3cd3cad7a14864f0ca4d01c8808c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "479cdcd6_16164506",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T12:28:06Z",
+      "side": 0,
+      "message": "Can you elaborate on this? I thought arithmetic shifts should be safe since  we AND away anything that shifts into the tag?",
+      "parentUuid": "78e5ca62_58b83c1c",
       "revId": "833eba71b3cd3cad7a14864f0ca4d01c8808c7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
