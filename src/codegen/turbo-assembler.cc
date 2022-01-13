@@ -93,12 +93,23 @@ void TurboAssemblerBase::IndirectLoadExternalReference(
 // static
 int32_t TurboAssemblerBase::RootRegisterOffsetForRootIndex(
     RootIndex root_index) {
+  base::Optional<int> maybe_offset =
+      IsolateData::TryGetFastRootSlotOffset(root_index);
+  if (maybe_offset.has_value()) return maybe_offset.value();
   return IsolateData::root_slot_offset(root_index);
 }
 
 // static
 int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltin(Builtin builtin) {
   return IsolateData::BuiltinSlotOffset(builtin);
+}
+
+// static
+int32_t TurboAssemblerBase::RootRegisterOffsetForBuiltinEntry(Builtin builtin) {
+  base::Optional<int> maybe_offset =
+      IsolateData::TryGetFastBuiltinEntrySlotOffset(builtin);
+  if (maybe_offset.has_value()) return maybe_offset.value();
+  return IsolateData::BuiltinEntrySlotOffset(builtin);
 }
 
 // static
@@ -110,6 +121,10 @@ intptr_t TurboAssemblerBase::RootRegisterOffsetForExternalReference(
 // static
 int32_t TurboAssemblerBase::RootRegisterOffsetForExternalReferenceTableEntry(
     Isolate* isolate, const ExternalReference& reference) {
+  base::Optional<int> maybe_offset =
+      IsolateData::TryGetFastExternalReferenceSlotOffset(isolate, reference);
+  if (maybe_offset.has_value()) return maybe_offset.value();
+
   // Encode as an index into the external reference table stored on the
   // isolate.
   ExternalReferenceEncoder encoder(isolate);

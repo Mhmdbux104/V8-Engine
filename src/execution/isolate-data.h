@@ -21,25 +21,76 @@ namespace internal {
 
 class Isolate;
 
+// We define a set of fast slots within IsolateData.
+// On x64, the operand encoding for [kRootRegister+offset] is compact and fast
+// for int8 offsets. We set the kRootRegisterBias s.t. the whole int8 range is
+// used (including negative offsets), this 32 pointer-sized slots are
+// available. It's likely that other platforms show similar behavior s.t.
+// accesses at small offsets are more efficient.
+
+static constexpr int kNumFastAddressableSlots = 32;
+
+// TODO(jgruber): Only dedicate a single slot for the relevant field in
+// StackGuard to free up 6 slots.
+STATIC_ASSERT(StackGuard::kSizeInBytes == 7 * kSystemPointerSize);
+static constexpr int kNumFastIsolateDataSlots =
+    kNumFastAddressableSlots - StackGuard::kSizeInBytes / kSystemPointerSize;
+STATIC_ASSERT(kNumFastIsolateDataSlots == 25);
+
+// Fast slots are filled with
+//
+// 1. slots we think are referenced frequently
+// 2. deopt builtins which we must be able to encode with an int8 offset.
+#define ISOLATE_DATA_FAST_SLOT_LIST(BUILTIN_ENTRY, ROOT, EXTREF, CUSTOM)     \
+  ROOT(0, RootIndex::kUndefinedValue, undefined_value)                       \
+  ROOT(1, RootIndex::kHeapNumberMap, heap_number_map)                        \
+  ROOT(2, RootIndex::kTheHoleValue, the_hole_value)                          \
+  ROOT(3, RootIndex::kFalseValue, false_value)                               \
+  ROOT(4, RootIndex::kempty_string, empty_string)                            \
+  ROOT(5, RootIndex::kBigIntMap, bigint_map)                                 \
+  ROOT(6, RootIndex::kTrueValue, true_value)                                 \
+  ROOT(7, RootIndex::kEmptyFixedArray, empty_fixed_array)                    \
+  ROOT(8, RootIndex::kNullValue, null_value)                                 \
+  ROOT(9, RootIndex::kFixedArrayMap, fixed_array_map)                        \
+  ROOT(10, RootIndex::kSingleCharacterStringCache,                           \
+       single_character_string_cache)                                        \
+  EXTREF(11, new_space_allocation_top_address)                               \
+  EXTREF(12, new_space_allocation_limit_address)                             \
+  EXTREF(13, fast_c_call_caller_fp_address)                                  \
+  EXTREF(14, fast_c_call_caller_pc_address)                                  \
+  BUILTIN_ENTRY(15, Builtin::kDeoptimizationEntry_Eager)                     \
+  BUILTIN_ENTRY(16, Builtin::kDeoptimizationEntry_Soft)                      \
+  BUILTIN_ENTRY(17, Builtin::kDeoptimizationEntry_Bailout)                   \
+  BUILTIN_ENTRY(18, Builtin::kDeoptimizationEntry_Lazy)                      \
+  BUILTIN_ENTRY(19, Builtin::kDynamicCheckMapsTrampoline)                    \
+  BUILTIN_ENTRY(20, Builtin::kDynamicCheckMapsWithFeedbackVectorTrampoline)  \
+  /* Stores the state of the caller for TurboAssembler::CallCFunction so */  \
+  /* that the sampling CPU profiler can iterate the stack during such */     \
+  /* calls. These are stored on IsolateData so that they can be stored to */ \
+  /* with only one move  instruction in compiled code. The FP and PC that */ \
+  /* are saved right before TurboAssembler::CallCFunction. */                \
+  CUSTOM(21, FastCCallCallerFP, fast_c_call_caller_fp)                       \
+  CUSTOM(22, FastCCallCallerPC, fast_c_call_caller_pc)                       \
+  /* The address of the fast API callback right before it's executed from */ \
+  /* generated code. */                                                      \
+  CUSTOM(23, FastApiCallTarget, fast_api_call_target)                        \
+  ROOT(24, RootIndex::kStringMap, string_map)
+
+#define PLUS1(...) +1
+STATIC_ASSERT(ISOLATE_DATA_FAST_SLOT_LIST(PLUS1, PLUS1, PLUS1, PLUS1) ==
+              kNumFastIsolateDataSlots);
+#undef PLUS1
+
 // IsolateData fields, defined as: V(Offset, Size, Name)
 #define ISOLATE_DATA_FIELDS(V)                                                \
+  /* These first slots can be efficiently accessed from generated code. */    \
+  V(kFastSlots, kNumFastIsolateDataSlots* kSystemPointerSize, fast_slots)     \
+  V(kStackGuardOffset, StackGuard::kSizeInBytes, stack_guard)                 \
   /* Misc. fields. */                                                         \
   V(kCageBaseOffset, kSystemPointerSize, cage_base)                           \
-  V(kStackGuardOffset, StackGuard::kSizeInBytes, stack_guard)                 \
-  /* Tier 0 tables (small but fast access). */                                \
-  V(kBuiltinTier0EntryTableOffset,                                            \
-    Builtins::kBuiltinTier0Count* kSystemPointerSize,                         \
-    builtin_tier0_entry_table)                                                \
-  V(kBuiltinsTier0TableOffset,                                                \
-    Builtins::kBuiltinTier0Count* kSystemPointerSize, builtin_tier0_table)    \
-  /* Misc. fields. */                                                         \
   V(kEmbedderDataOffset, Internals::kNumIsolateDataSlots* kSystemPointerSize, \
     embedder_data)                                                            \
-  V(kFastCCallCallerFPOffset, kSystemPointerSize, fast_c_call_caller_fp)      \
-  V(kFastCCallCallerPCOffset, kSystemPointerSize, fast_c_call_caller_pc)      \
-  V(kFastApiCallTargetOffset, kSystemPointerSize, fast_api_call_target)       \
   V(kLongTaskStatsCounterOffset, kSizetSize, long_task_stats_counter)         \
-  /* Full tables (arbitrary size, potentially slower access). */              \
   V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize,         \
     roots_table)                                                              \
   V(kExternalReferenceTableOffset, ExternalReferenceTable::kSizeInBytes,      \
@@ -69,12 +120,19 @@ class Isolate;
 class IsolateData final {
  public:
   IsolateData(Isolate* isolate, Address cage_base)
-      : cage_base_(cage_base), stack_guard_(isolate) {}
+      : stack_guard_(isolate), cage_base_(cage_base) {}
 
   IsolateData(const IsolateData&) = delete;
   IsolateData& operator=(const IsolateData&) = delete;
 
   static constexpr intptr_t kIsolateRootBias = kRootRegisterBias;
+
+#define V(SlotIndex, CamelName, LowerName) \
+  static constexpr int k##CamelName##Index = SlotIndex;
+#define NOP(...)
+  ISOLATE_DATA_FAST_SLOT_LIST(NOP, NOP, NOP, V)
+#undef NOP
+#undef V
 
   // The value of the kRootRegister.
   Address isolate_root() const {
@@ -88,14 +146,32 @@ class IsolateData final {
   ISOLATE_DATA_FIELDS(V)
 #undef V
 
+  static constexpr int fast_slot_offset(int slot_index) {
+    DCHECK_LT(slot_index, kNumFastIsolateDataSlots);
+    return fast_slots_offset() + slot_index * kSystemPointerSize;
+  }
+
+  static constexpr bool HasFastBuiltinEntrySlot(Builtin builtin) {
+    return
+#define BUILTIN_ENTRY(SlotIndex, Builtin_) builtin == Builtin_ ||
+#define NOP(...)
+        ISOLATE_DATA_FAST_SLOT_LIST(BUILTIN_ENTRY, NOP, NOP, NOP)
+#undef NOP
+#undef BUILTIN_ENTRY
+            false;
+  }
+  static base::Optional<int> TryGetFastBuiltinEntrySlotOffset(Builtin builtin);
+  static base::Optional<int> TryGetFastRootSlotOffset(RootIndex root_index);
+  static base::Optional<int> TryGetFastExternalReferenceSlotOffset(
+      Isolate* isolate, const ExternalReference& ref);
+
   static constexpr int root_slot_offset(RootIndex root_index) {
     return roots_table_offset() + RootsTable::offset_of(root_index);
   }
 
   static constexpr int BuiltinEntrySlotOffset(Builtin id) {
     DCHECK(Builtins::IsBuiltinId(id));
-    return (Builtins::IsTier0(id) ? builtin_tier0_entry_table_offset()
-                                  : builtin_entry_table_offset()) +
+    return builtin_entry_table_offset() +
            Builtins::ToInt(id) * kSystemPointerSize;
   }
   // TODO(ishell): remove in favour of typified id version.
@@ -103,9 +179,7 @@ class IsolateData final {
     return BuiltinSlotOffset(Builtins::FromInt(builtin_index));
   }
   static constexpr int BuiltinSlotOffset(Builtin id) {
-    return (Builtins::IsTier0(id) ? builtin_tier0_table_offset()
-                                  : builtin_table_offset()) +
-           Builtins::ToInt(id) * kSystemPointerSize;
+    return builtin_table_offset() + Builtins::ToInt(id) * kSystemPointerSize;
   }
 
 #define V(Offset, Size, Name) \
@@ -113,14 +187,22 @@ class IsolateData final {
   ISOLATE_DATA_FIELDS(V)
 #undef V
 
-  Address fast_c_call_caller_fp() const { return fast_c_call_caller_fp_; }
-  Address fast_c_call_caller_pc() const { return fast_c_call_caller_pc_; }
-  Address fast_api_call_target() const { return fast_api_call_target_; }
+#define V(SlotIndex, CamelName, LowerName)                                 \
+  static constexpr int LowerName##_offset() {                              \
+    return fast_slots_offset() + k##CamelName##Index * kSystemPointerSize; \
+  }                                                                        \
+  Address LowerName##_address() {                                          \
+    return reinterpret_cast<Address>(&fast_slots_[k##CamelName##Index]);   \
+  }                                                                        \
+  Address LowerName() const { return fast_slots_[k##CamelName##Index]; }
+#define NOP(...)
+  ISOLATE_DATA_FAST_SLOT_LIST(NOP, NOP, NOP, V)
+#undef NOP
+#undef V
+
   // The value of kPointerCageBaseRegister.
   Address cage_base() const { return cage_base_; }
   StackGuard* stack_guard() { return &stack_guard_; }
-  Address* builtin_tier0_entry_table() { return builtin_tier0_entry_table_; }
-  Address* builtin_tier0_table() { return builtin_tier0_table_; }
   RootsTable& roots() { return roots_table_; }
   const RootsTable& roots() const { return roots_table_; }
   ExternalReferenceTable* external_reference_table() {
@@ -141,6 +223,11 @@ class IsolateData final {
     return (address - start) < sizeof(*this);
   }
 
+  void InitializeFastSlots(Isolate* isolate);
+  // Translate offsets pointing at fast slots to their canonical location (e.g.
+  // for roots, into the roots_table_).
+  static int CanonicalizeRootRegisterOffset(Isolate* isolate, int offset);
+
  private:
   // Static layout definition.
   //
@@ -160,33 +247,19 @@ class IsolateData final {
   DEFINE_FIELD_OFFSET_CONSTANTS(0, FIELDS)
 #undef FIELDS
 
-  const Address cage_base_;
+  Address fast_slots_[kNumFastIsolateDataSlots] = {};
 
   // Fields related to the system and JS stack. In particular, this contains
   // the stack limit used by stack checks in generated code.
   StackGuard stack_guard_;
 
-  // Tier 0 tables. See also builtin_entry_table_ and builtin_table_.
-  Address builtin_tier0_entry_table_[Builtins::kBuiltinTier0Count] = {};
-  Address builtin_tier0_table_[Builtins::kBuiltinTier0Count] = {};
+  const Address cage_base_;
 
   // These fields are accessed through the API, offsets must be kept in sync
   // with v8::internal::Internals (in include/v8-internal.h) constants. The
   // layout consistency is verified in Isolate::CheckIsolateLayout() using
   // runtime checks.
   void* embedder_data_[Internals::kNumIsolateDataSlots] = {};
-
-  // Stores the state of the caller for TurboAssembler::CallCFunction so that
-  // the sampling CPU profiler can iterate the stack during such calls. These
-  // are stored on IsolateData so that they can be stored to with only one move
-  // instruction in compiled code.
-  //
-  // The FP and PC that are saved right before TurboAssembler::CallCFunction.
-  Address fast_c_call_caller_fp_ = kNullAddress;
-  Address fast_c_call_caller_pc_ = kNullAddress;
-  // The address of the fast API callback right before it's executed from
-  // generated code.
-  Address fast_api_call_target_ = kNullAddress;
 
   // Used for implementation of LongTaskStats. Counts the number of potential
   // long tasks.

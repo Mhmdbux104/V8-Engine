@@ -172,13 +172,6 @@ FullObjectSlot Builtins::builtin_slot(Builtin builtin) {
   return FullObjectSlot(location);
 }
 
-FullObjectSlot Builtins::builtin_tier0_slot(Builtin builtin) {
-  DCHECK(IsTier0(builtin));
-  Address* location =
-      &isolate_->builtin_tier0_table()[Builtins::ToInt(builtin)];
-  return FullObjectSlot(location);
-}
-
 void Builtins::set_code(Builtin builtin, CodeT code) {
   DCHECK_EQ(builtin, code.builtin_id());
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
@@ -319,14 +312,6 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
     DCHECK(isolate->builtins()->code(i).is_off_heap_trampoline());
     isolate_data->builtin_entry_table()[ToInt(i)] =
         embedded_data.InstructionStartOfBuiltin(i);
-  }
-
-  // T0 tables.
-  for (Builtin i = Builtins::kFirst; i <= Builtins::kLastTier0; ++i) {
-    const int ii = ToInt(i);
-    isolate_data->builtin_tier0_entry_table()[ii] =
-        isolate_data->builtin_entry_table()[ii];
-    isolate_data->builtin_tier0_table()[ii] = isolate_data->builtin_table()[ii];
   }
 }
 

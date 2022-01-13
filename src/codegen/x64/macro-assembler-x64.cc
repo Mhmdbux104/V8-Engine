@@ -1872,7 +1872,8 @@ void TurboAssembler::Call(Handle<CodeT> code_object, RelocInfo::Mode rmode) {
 
 Operand TurboAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
   DCHECK(root_array_available());
-  return Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(builtin));
+  return Operand(kRootRegister,
+                 TurboAssembler::RootRegisterOffsetForBuiltinEntry(builtin));
 }
 
 Operand TurboAssembler::EntryFromBuiltinIndexAsOperand(Register builtin_index) {
