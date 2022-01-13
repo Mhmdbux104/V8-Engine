@@ -104,6 +104,24 @@
       "parentUuid": "78e5ca62_58b83c1c",
       "revId": "833eba71b3cd3cad7a14864f0ca4d01c8808c7b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcd8d23_9a8ec67e",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T13:45:08Z",
+      "side": 0,
+      "message": "For example for int32, 2 \u003e\u003e 33 equals to 2 \u003e\u003e (33 % 32) \u003d 1. But when pointer compression is disabled, Smi is 64bit so 2 \u003e\u003e 33 will be 0x00020000 \u003e\u003e 33 \u003d 0 in Smi.\n\nI found these issues because I tried to use them in Bytecode but it failed some V8 tests. I will add a same CSA_DCHEK as above.",
+      "parentUuid": "479cdcd6_16164506",
+      "revId": "833eba71b3cd3cad7a14864f0ca4d01c8808c7b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

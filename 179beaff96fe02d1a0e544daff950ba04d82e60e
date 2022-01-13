@@ -80,6 +80,30 @@
       },
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080b41d1_5ad29815",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-13T13:45:08Z",
+      "side": 1,
+      "message": "I had some discussion with Igor in CL(https://chromium-review.googlesource.com/c/v8/v8/+/3359640) for a similar optimization for bytecode Inc/Dec. According to him doing such peeling in CSA does not guarantee that TF will not break it. We might need to do some optimization in TF to make sure that the peeling happens. Do you think we should do this part of optimization in this CL?",
+      "parentUuid": "c1f4e203_19ed6884",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
