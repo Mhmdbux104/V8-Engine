@@ -1971,7 +1971,7 @@ MemOperand TurboAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
   ASM_CODE_COMMENT(this);
   DCHECK(root_array_available());
   return MemOperand(kRootRegister,
-                    IsolateData::BuiltinEntrySlotOffset(builtin));
+                    TurboAssembler::RootRegisterOffsetForBuiltinEntry(builtin));
 }
 
 void TurboAssembler::CallBuiltinByIndex(Register builtin_index) {

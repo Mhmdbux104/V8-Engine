@@ -4965,12 +4965,6 @@ void Heap::IterateBuiltins(RootVisitor* v) {
     v->VisitRootPointer(Root::kBuiltins, name, builtins->builtin_slot(builtin));
   }
 
-  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLastTier0;
-       ++builtin) {
-    v->VisitRootPointer(Root::kBuiltins, Builtins::name(builtin),
-                        builtins->builtin_tier0_slot(builtin));
-  }
-
   // The entry table doesn't need to be updated since all builtins are embedded.
   STATIC_ASSERT(Builtins::AllBuiltinsAreIsolateIndependent());
 }
