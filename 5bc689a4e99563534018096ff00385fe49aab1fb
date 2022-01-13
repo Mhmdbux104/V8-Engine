@@ -970,6 +970,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0952005b_74ef5a37",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-13T20:46:03Z",
+      "side": 1,
+      "message": "Done: the FastCApiObject kFastCApiObject object is already declared statically, we can just add a static method to retrieve the instance.",
+      "parentUuid": "450e42e4_0a1484fb",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
