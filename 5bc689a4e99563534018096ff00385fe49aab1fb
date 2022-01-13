@@ -898,6 +898,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad0ef16e_0fd7c7b7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7804,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-13T13:53:06Z",
+      "side": 1,
+      "message": "Okay, sorry for the back and forth on this. If we stick to supporting only JSFunction, then using BuildReceiverNode should be correct and will simplify the code, right?",
+      "parentUuid": "a7259408_41f02a53",
+      "range": {
+        "startLine": 7804,
+        "startChar": 8,
+        "endLine": 7804,
+        "endChar": 37
+      },
+      "revId": "5bc689a4e99563534018096ff00385fe49aab1fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09b4af99_e99fc469",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 4
