@@ -248,6 +248,30 @@
       },
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9eae00_f214d636",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-13T15:29:02Z",
+      "side": 1,
+      "message": "My reading of this other CL is that Igor wanted you to move the check inside the loop for consistency, but that this prevented you from actually having control over ordering -- in this case, I\u0027m suggesting peeling because the actual existence of the check is conditional on a flag passed into the function, and we can have a slightly more unified impl by peeling the case where the check is needed. This seems mostly unrelated to the other CL\u0027s ordering issues?",
+      "parentUuid": "28d434ee_b334b52e",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
