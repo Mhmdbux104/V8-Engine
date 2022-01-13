@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9733c25c_5235d452",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-01-13T04:39:29Z",
+      "side": 1,
+      "message": "Please document this method as well. You can probably just copy the comment above the other |StartProfiling| method, and make note that it generates an anonymous profiler instead (without a string identifier).\n\nAlso, should this not return |CpuProfilingResult| instead? That\u0027s what we\u0027ll need in order to get an ID.",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373eacda_94b918c7",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-01-13T04:39:29Z",
+      "side": 1,
+      "message": "Likewise, please duplicate the comment rather than share a comment for the two implementations. Conceptually, these are treated as different methods (despite having the same name).",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9f5bf2_870eb0e6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 9762,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-01-13T04:39:29Z",
+      "side": 1,
+      "message": "As mentioned above, this should probably just return |CpuProfilingResult|.",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7c7af6_6b66d7d9",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-01-13T04:39:29Z",
+      "side": 1,
+      "message": "I had to double-check here to make sure that the profiler IDs start at one -- the good news is, they do! (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/profiler/profile-generator.cc;l\u003d585;drc\u003dbff7fcba732aa420926466bf53dbd1d9504ba22f).\n\nCan we add a |DCHECK_NE(id, 0)| to make clear that we can always expect 0 to mean a null profiler ID?",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60b57bf_ee61d197",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-01-13T04:39:29Z",
+      "side": 1,
+      "message": "Can we check that the profiler spun up properly here?",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
