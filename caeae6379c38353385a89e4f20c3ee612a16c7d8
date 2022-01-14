@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93054be0_98b3b01c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-14T15:00:08Z",
+      "side": 1,
+      "message": "Hey Leszek,\n\nHere\u0027s another simplification in the way we implement the async event delegate (used for async stacks/stepping in the inspector).\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "caeae6379c38353385a89e4f20c3ee612a16c7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
