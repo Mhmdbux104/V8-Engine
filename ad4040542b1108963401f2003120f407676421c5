@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8e8793_872a7ea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-14T09:41:50Z",
+      "side": 1,
+      "message": "I took a look at the wasm parts of the CL, i.e. wasm-compiler.cc and module-instantiate.cc. Both LGTM, with a minor comment.",
+      "revId": "ad4040542b1108963401f2003120f407676421c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08cc7e8_82a3f31e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7258,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-14T09:41:50Z",
+      "side": 1,
+      "message": "IIUC, callable_node should always be the same as target. Can you add a comment saying that? Would it be better to directly use HeapConstant(target) here?",
+      "revId": "ad4040542b1108963401f2003120f407676421c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
