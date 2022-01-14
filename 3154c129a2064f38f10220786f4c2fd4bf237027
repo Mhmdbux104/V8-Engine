@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0994dbd_184ee525",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Agreed, that\u0027s a concern. I can try locally reverting my previous snapshot fixes and running the end-to-end tests from the devtools repository, and see how many of the problems would have been caught by this verifier with the current set of tests. I\u0027m also happy to work on adding more tests, though I think it should be in a separate change. Do those sounds like reasonable steps?",
+      "parentUuid": "fc21c278_c9a664f3",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f59af41_ee868d59",
         "filename": "src/heap/heap.cc",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-13T14:25:30Z",
       "side": 1,
       "message": "Can we put all this logic below into a separate file (+header) and only refer to it from here?",
+      "range": {
+        "startLine": 913,
+        "startChar": 0,
+        "endLine": 913,
+        "endChar": 9
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b632c419_34d285c6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Good idea, thanks. To keep the diffs clean, I addressed this in a separate patchset from the other changes: patchset 8 contains the functional updates, and patchset 9 is just moving the code to a new file.",
+      "parentUuid": "3f59af41_ee868d59",
       "range": {
         "startLine": 913,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e789dc_fdf1d80a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve added a comment, but I don\u0027t know what you mean by bailout and delta, so please let me know if there is more information you\u0027d expect to see here.",
+      "parentUuid": "f3a298f8_e3064352",
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2ffa934_679b9e80",
@@ -94,6 +160,30 @@
       "writtenOn": "2022-01-13T14:25:30Z",
       "side": 1,
       "message": "Instead of two passes, would it be possible to actually use the WeakObjects worklists to figure all the weak references?",
+      "range": {
+        "startLine": 932,
+        "startChar": 51,
+        "endLine": 932,
+        "endChar": 57
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bfca07_e08ea3b2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Great idea, thanks! Updated.",
+      "parentUuid": "e2ffa934_679b9e80",
       "range": {
         "startLine": 932,
         "startChar": 51,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04eed50_5e8e5d2a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Removed this function.",
+      "parentUuid": "b905d671_f5e20875",
+      "range": {
+        "startLine": 971,
+        "startChar": 7,
+        "endLine": 971,
+        "endChar": 31
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfff816f_dbef0e49",
@@ -140,6 +254,30 @@
       "writtenOn": "2022-01-13T14:25:30Z",
       "side": 1,
       "message": "IIUC, this only works because you are computing a delta as generally not all references are weak refs in reloc infos, see\n  Code::IsWeakObjectInOptimizedCode(HeapObject object)\n  \nI think this deserves a comment why this works. (I think it\u0027s correct.)",
+      "range": {
+        "startLine": 973,
+        "startChar": 8,
+        "endLine": 973,
+        "endChar": 22
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021c2231_12b8096c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Good point, this definitely deserves a comment. Luckily, we don\u0027t need this code at all with your suggestion to use the WeakObjects lists rather than a second visitation.",
+      "parentUuid": "bfff816f_dbef0e49",
       "range": {
         "startLine": 973,
         "startChar": 8,
@@ -173,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efa714a_252547ae",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "This is a really excellent idea! The code is looking much cleaner and simpler now without declaring this extra visitor. Thanks!",
+      "parentUuid": "ede51405_dbf00fc6",
+      "range": {
+        "startLine": 1017,
+        "startChar": 6,
+        "endLine": 1017,
+        "endChar": 39
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb05b507_692cdcdf",
@@ -186,6 +348,30 @@
       "writtenOn": "2022-01-13T14:25:30Z",
       "side": 1,
       "message": "Can we delegate those through MarkingState for the MainMarkingVisitor if CollectRetainers is true?",
+      "range": {
+        "startLine": 1057,
+        "startChar": 1,
+        "endLine": 1064,
+        "endChar": 3
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d518dc5_ac8adb8b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Not necessary with your suggestion to use the WeakObjects rather than a second pass.",
+      "parentUuid": "bb05b507_692cdcdf",
       "range": {
         "startLine": 1057,
         "startChar": 1,
@@ -219,6 +405,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d8f5a6_9830b8bd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "I updated so that all MarkingState implementations must provide a function named AddRetainerForReferenceSummarizer. Normal MarkingStates do nothing in that function. That way we don\u0027t need any fancy template magic to call the function or not.",
+      "parentUuid": "171fc398_b4080545",
+      "range": {
+        "startLine": 1078,
+        "startChar": 7,
+        "endLine": 1078,
+        "endChar": 40
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c6e27c_8e6465c0",
@@ -242,6 +452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72740ebc_da45555e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1082,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Great idea, thanks! Once I started refactoring, I found it a little more convenient to have the MarkingState specify this behavior rather than adding another template parameter. What do you think of this solution?",
+      "parentUuid": "b5c6e27c_8e6465c0",
+      "range": {
+        "startLine": 1082,
+        "startChar": 17,
+        "endLine": 1082,
+        "endChar": 38
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e95bd7c1_e9150e3f",
@@ -255,6 +489,30 @@
       "writtenOn": "2022-01-13T14:25:30Z",
       "side": 1,
       "message": "What is so slow to construct? We generally avoid creating persistent state where possible.",
+      "range": {
+        "startLine": 2474,
+        "startChar": 36,
+        "endLine": 2474,
+        "endChar": 55
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8049b30_61d7bbc8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-14T22:20:40Z",
+      "side": 1,
+      "message": "Great point, thanks! The slowness comes from running a bunch of constructors and destructors for HeapObject and various HeapObject subclasses. Obviously debug-build speed is not super high priority, but performance was bad enough that I got quite bored waiting for it 😊. Rather than persisting the state on the Heap itself, I think that we can easily hide this state in an object owned by the HeapSnapshotGenerator, which would be automatically cleaned up by the end of HeapProfiler::TakeSnapshot.",
+      "parentUuid": "e95bd7c1_e9150e3f",
       "range": {
         "startLine": 2474,
         "startChar": 36,
