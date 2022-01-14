@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd74acfd_94908696",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-14T16:31:41Z",
+      "side": 1,
+      "message": "Was just trying to not break DefineOwnPropertyIgnoreAttributes \n if possible, but adding a flag is probably a better idea - I\u0027ve added a EnforceDefineSemantics flag for the special cases.",
+      "parentUuid": "8a4001af_25c03b10",
+      "revId": "6a7bd5de3dcd506e9778b531ce80199d142654d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ba37a81_63b73c27",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4febf840_53973c74",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1814,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-14T16:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ba37a81_63b73c27",
+      "revId": "6a7bd5de3dcd506e9778b531ce80199d142654d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd48cbb_03b660eb",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-01-14T09:58:01Z",
       "side": 1,
       "message": "CheckIfCanDefine with also call the query interceptor if present. Can we just skip entirely if we have an interceptor?",
+      "revId": "6a7bd5de3dcd506e9778b531ce80199d142654d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa934e3_ce537b4c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-14T16:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd48cbb_03b660eb",
       "revId": "6a7bd5de3dcd506e9778b531ce80199d142654d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
