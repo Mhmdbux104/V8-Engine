@@ -485,8 +485,6 @@ TO_BE_IMPLEMENTED(TemporalCalendarPrototypeDaysInYear)
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMonthsInYear)
 /* Temporal #sec-temporal.calendar.prototype.inleapyear */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeInLeapYear)
-/* Temporal #sec-temporal.calendar.prototype.mergefields */
-TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMergeFields)
 /* Temporal #sec-temporal.calendar.prototype.tojson */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeToJSON)
 
@@ -569,6 +567,17 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     const char* method = "Temporal." #T ".prototype." #name;                 \
     CHECK_RECEIVER(JSTemporal##T, obj, method);                              \
     RETURN_RESULT_OR_FAILURE(isolate, JSTemporal##T ::METHOD(isolate, obj)); \
+  }
+
+#define TEMPORAL_PROTOTYPE_METHOD2(T, METHOD, name)                          \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                                  \
+    HandleScope scope(isolate);                                              \
+    const char* method = "Temporal." #T ".prototype." #name;                 \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                              \
+    RETURN_RESULT_OR_FAILURE(                                                \
+        isolate,                                                             \
+        JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1), \
+                               args.atOrUndefined(isolate, 2)));             \
   }
 
 #define TEMPORAL_PROTOTYPE_METHOD3(T, METHOD, name)                          \
@@ -741,6 +750,7 @@ TEMPORAL_GET(Instant, EpochNanoseconds, nanoseconds)
 
 // Calendar
 TEMPORAL_CONSTRUCTOR1(Calendar)
+TEMPORAL_PROTOTYPE_METHOD2(Calendar, MergeFields, mergeFields)
 TEMPORAL_ID_BY_TO_STRING(Calendar)
 TEMPORAL_TO_STRING(Calendar)
 
