@@ -86,6 +86,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdc7218_2c1ff773",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-01-14T23:00:54Z",
+      "side": 1,
+      "message": "Never mind since the collection assign the id",
+      "parentUuid": "5b444a09_db8943b4",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46cc909_57608664",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-01-14T23:00:54Z",
+      "side": 1,
+      "message": "since some profiles in the collection can have a null value, would this throw ?",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd7c7af6_6b66d7d9",
