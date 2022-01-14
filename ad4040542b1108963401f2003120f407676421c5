@@ -33,6 +33,24 @@
       "message": "IIUC, callable_node should always be the same as target. Can you add a comment saying that? Would it be better to directly use HeapConstant(target) here?",
       "revId": "ad4040542b1108963401f2003120f407676421c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4711646e_7f716bff",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7258,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-14T12:52:28Z",
+      "side": 1,
+      "message": "Thanks Manos! I am not sure it is possible to pass target as a HeapConstant here. Changing the code to be:\n\n    Node* callable_node \u003d\n        graph()-\u003eNewNode(mcgraph()-\u003ecommon()-\u003eHeapConstant(target));\n\nwe get a code validation error WasmCode::Validate():\n\n  FATAL(\"Unexpected mode: %d\", mode); \n\nwhere mode is FULL_EMBEDDED_OBJECT.",
+      "parentUuid": "e08cc7e8_82a3f31e",
+      "revId": "ad4040542b1108963401f2003120f407676421c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
