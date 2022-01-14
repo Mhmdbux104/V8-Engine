@@ -8038,7 +8038,8 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
       zone.New<MachineOperatorBuilder>(
           &zone, MachineType::PointerRepresentation(),
           InstructionSelector::SupportedMachineOperatorFlags(),
-          InstructionSelector::AlignmentRequirements()));
+          InstructionSelector::AlignmentRequirements()),
+      zone.New<Simd256OperatorBuilder>(&zone));
 
   OptimizedCompilationInfo info(
       GetDebugName(&zone, env->module, wire_byte_storage, func_index), &zone,
