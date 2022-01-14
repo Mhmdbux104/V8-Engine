@@ -33,6 +33,24 @@
       "message": "Can we just store hashtable offsets instead of the Name in case of Hashtables? That would still be faster than doing a lookup.",
       "revId": "b3991048e575321df50529fa08f2c1bde4028c66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51ad62f_47dbbdc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-14T10:34:30Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right! We could do that. I\u0027ve update the CL accordingly.",
+      "parentUuid": "c76fdd0a_6630c71c",
+      "revId": "b3991048e575321df50529fa08f2c1bde4028c66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
