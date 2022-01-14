@@ -16,6 +16,29 @@
       "message": "Hey Leszek,\n\nHere\u0027s another simplification in the way we implement the async event delegate (used for async stacks/stepping in the inspector).\n\nPlease take a look.\n\nthanks,\nBenedikt",
       "revId": "caeae6379c38353385a89e4f20c3ee612a16c7d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c676e0_79ea1262",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4907,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-14T16:08:34Z",
+      "side": 1,
+      "message": "this happened before the promise hook (and event delegate) previously, does that make an observable difference?",
+      "range": {
+        "startLine": 4907,
+        "startChar": 2,
+        "endLine": 4907,
+        "endChar": 49
+      },
+      "revId": "caeae6379c38353385a89e4f20c3ee612a16c7d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
