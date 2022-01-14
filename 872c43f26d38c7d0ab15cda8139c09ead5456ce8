@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d8f275_2cdd5e8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-01-14T13:57:24Z",
+      "side": 1,
+      "message": "Hey Leszek,\n\nSome Friday afternoon simplification.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "872c43f26d38c7d0ab15cda8139c09ead5456ce8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
