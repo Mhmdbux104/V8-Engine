@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae4fec9_9b1e51f5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6008,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-14T21:45:34Z",
+      "side": 0,
+      "message": "This was missing the \u0026\u0026 new_space() check and would crash on the shared Isolate.",
+      "revId": "87cf0bdddf10b0d896c2120ebcccf49687eff491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
