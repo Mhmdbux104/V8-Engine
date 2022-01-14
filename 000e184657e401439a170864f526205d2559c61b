@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b374cee_2b537731",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-14T21:44:49Z",
+      "side": 1,
+      "message": "Dominik, could you review the changes since revert since they mostly involve heap stuff?\n\nThe FLAG_stress_scavenge fix is straightforward.\n\nThe postMessage fix is slightly more involved. The problem is that when postMessaging shared values, they need to be kept alive while they are in transit. This is now done by allocating global handles in the shared Isolate. Since manipulating global handles is racy, the shared Isolate is locked via v8::Locker when allocating/freeing handles. Since that Isolate never runs code, the lock should is low-contention.\n\nToon, could use a re-stamp for the reland.",
+      "revId": "000e184657e401439a170864f526205d2559c61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
