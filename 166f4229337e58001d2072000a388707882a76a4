@@ -87,6 +87,30 @@
       },
       "revId": "166f4229337e58001d2072000a388707882a76a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af193ad_5960b2d9",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2591,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-14T20:06:36Z",
+      "side": 1,
+      "message": "Ack, done. Not sure if I agree that it\u0027s easier to follow, but performance is probably not a big deal here, and it only happens on ARM.",
+      "parentUuid": "64e21cc9_6a896c47",
+      "range": {
+        "startLine": 2588,
+        "startChar": 0,
+        "endLine": 2591,
+        "endChar": 0
+      },
+      "revId": "166f4229337e58001d2072000a388707882a76a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
