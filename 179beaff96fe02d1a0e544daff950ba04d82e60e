@@ -313,6 +313,24 @@
       "message": "I think the optimization here is to peel the first smi check outside TaggedToWord32OrBigIntWithFeedback, which contains a loop. It basically does the same thing as patchset3 in the other CL (https://chromium-review.googlesource.com/c/v8/v8/+/3359640/3/src/ic/unary-op-assembler.cc#237). So I\u0027m confusing whether we can still do this optimization here?",
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07aa6c1d_b0630613",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-14T08:58:26Z",
+      "side": 1,
+      "message": "As I understood it, you\u0027re performing two optimisations here -- one is peeling the check out (which I agree looks like it won\u0027t do much) and the other is performing Smi operations directly where possible, without Smi-\u003eint32-\u003eSmi conversions. I don\u0027t have a strong opinion on whether this latter optimisation is still worth it.",
+      "parentUuid": "d4ee43be_0ae9c1ab",
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
