@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63252137_f5aa3c5a",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-01-14T20:13:14Z",
+      "side": 1,
+      "message": "A DiscardedSamplesDelegate is not relevant in an anonymous context with it\u0027s current definition. \nNotify would need to provide the profile\u0027s ID as parameter for embedders to be able to resolve the profile on their end.\nThis is a breaking change for embedders, maybe for a smooth transition we could add a DiscardedSamplesDelegateWithId ?",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "373eacda_94b918c7",
         "filename": "include/v8-profiler.h",
         "patchSetId": 8
