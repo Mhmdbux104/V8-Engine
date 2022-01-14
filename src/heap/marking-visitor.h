@@ -102,6 +102,15 @@ class MarkingStateBase {
     static_cast<ConcreteState*>(this)->SetLiveBytes(chunk, 0);
   }
 
+  // Declares that this marking state is not collecting retainers, so the
+  // marking visitor may update the heap state to store information about
+  // progress, and may avoid fully visiting an object if it is safe to do so.
+  static constexpr bool kCollectRetainers = false;
+
+  void AddRetainerForReferenceSummarizer(HeapObject host, HeapObject obj) {
+    // This is not a reference summarizer, so there is nothing to do here.
+  }
+
  private:
 #if V8_COMPRESS_POINTERS
   const PtrComprCageBase cage_base_;
@@ -227,6 +236,16 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   V8_INLINE int MarkDescriptorArrayBlack(DescriptorArray descriptors);
   // Marks the object grey and pushes it on the marking work list.
   V8_INLINE void MarkObject(HeapObject host, HeapObject obj);
+
+  V8_INLINE void AddRetainerForReferenceSummarizer(HeapObject host,
+                                                   HeapObject obj) {
+    concrete_visitor()->marking_state()->AddRetainerForReferenceSummarizer(host,
+                                                                           obj);
+  }
+
+  constexpr bool CanUpdateValuesInHeap() {
+    return !MarkingState::kCollectRetainers;
+  }
 
   MarkingWorklists::Local* const local_marking_worklists_;
   WeakObjects::Local* const local_weak_objects_;
