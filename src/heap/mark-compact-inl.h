@@ -95,6 +95,7 @@ void MarkCompactCollector::AddTransitionArray(TransitionArray array) {
 template <typename MarkingState>
 template <typename T, typename TBodyDescriptor>
 int MainMarkingVisitor<MarkingState>::VisitJSObjectSubclass(Map map, T object) {
+  // This should match the implementation in ReferenceSummarizerMarkingVisitor.
   if (!this->ShouldVisit(object)) return 0;
   this->VisitMapPointer(object);
   int size = TBodyDescriptor::SizeOf(map, object);
@@ -106,6 +107,7 @@ template <typename MarkingState>
 template <typename T>
 int MainMarkingVisitor<MarkingState>::VisitLeftTrimmableArray(Map map,
                                                               T object) {
+  // This should match the implementation in ReferenceSummarizerMarkingVisitor.
   if (!this->ShouldVisit(object)) return 0;
   int size = T::SizeFor(object.length());
   this->VisitMapPointer(object);

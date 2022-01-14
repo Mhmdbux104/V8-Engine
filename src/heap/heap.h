@@ -110,6 +110,7 @@ class Space;
 class StressScavengeObserver;
 class TimedHistogram;
 class WeakObjectRetainer;
+class WeakObjects;
 
 enum ArrayStorageAllocationMode {
   DONT_INITIALIZE_ARRAY_ELEMENTS,
@@ -1675,6 +1676,42 @@ class Heap {
   // Ensure that we have swept all spaces in such a way that we can iterate
   // over all objects.
   void MakeHeapIterable();
+
+  struct ReferenceSummary {
+    enum Type {
+      kAll,
+      kOnlyStrong,
+    };
+
+    // All objects which the chosen object has strong pointers to.
+    std::unordered_set<HeapObject, Object::Hasher> strong_references;
+
+    // All objects which the chosen object has weak pointers to, except for
+    // those contained in strong_references. The values in ephemeron hash tables
+    // are also included here, even though they aren't normal weak pointers.
+    std::unordered_set<HeapObject, Object::Hasher> weak_references;
+  };
+
+  class ReferenceSummarizer {
+   public:
+    explicit ReferenceSummarizer(Heap* heap);
+    ~ReferenceSummarizer();
+
+    // Produces a set of objects referred to by the object. This function uses a
+    // realistic marking visitor, so its results are likely to match real GC
+    // behavior. Intended only for verification.
+    ReferenceSummary SummarizeReferencesFrom(
+        HeapObject obj,
+        ReferenceSummary::Type type = ReferenceSummary::kAll) const;
+
+   private:
+    Heap* heap_;
+
+    // The WeakObjects constructor is very slow in debug builds, so this allows
+    // for reusing a single instance across all calls to
+    // SummarizeReferencesFrom. It is cleaned at the end of each call.
+    std::unique_ptr<WeakObjects> weak_objects_for_summarizing_references_;
+  };
 
  private:
   using ExternalStringTableUpdaterCallback = String (*)(Heap* heap,
