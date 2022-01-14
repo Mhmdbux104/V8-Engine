@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36954f2b_b9568ce7",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-14T05:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c428c4c_c33e8138",
+      "revId": "c2d459260b092eab2c5acfc61856eec8ae3b6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1200e63d_29357b14",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-01-14T02:10:56Z",
       "side": 1,
       "message": "Naming nit: I\u0027d prefer TEMPORAL_GET_BIGINT_AFTER_DIVID for extra clarity.",
+      "range": {
+        "startLine": 608,
+        "startChar": 8,
+        "endLine": 608,
+        "endChar": 32
+      },
+      "revId": "c2d459260b092eab2c5acfc61856eec8ae3b6af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc0bc03_41bd0526",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-14T05:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1200e63d_29357b14",
       "range": {
         "startLine": 608,
         "startChar": 8,
