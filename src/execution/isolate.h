@@ -949,6 +949,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     PromiseHookStateUpdated();
   }
 
+  // Promise instrumentation support.
+  void OnPromiseThen(Handle<JSPromise> promise);
+  void OnPromiseBefore(Handle<JSPromise> promise);
+  void OnPromiseAfter(Handle<JSPromise> promise);
+
   // Async function instrumentation support.
   void OnAsyncFunctionEntered(Handle<JSPromise> promise);
   void OnAsyncFunctionSuspended(Handle<JSPromise> promise,
@@ -2000,9 +2005,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // then return true.
   bool PropagatePendingExceptionToExternalTryCatch(
       ExceptionHandlerType top_handler);
-
-  void RunPromiseHookForAsyncEventDelegate(PromiseHookType type,
-                                           Handle<JSPromise> promise);
 
   bool HasIsolatePromiseHooks() const {
     return PromiseHookFields::HasIsolatePromiseHook::decode(
