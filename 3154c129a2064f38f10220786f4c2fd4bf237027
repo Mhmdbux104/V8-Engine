@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca28eb56_0fd80d4c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-15T03:27:58Z",
+      "side": 1,
+      "message": "An update, now that my test runs have completed:\n\nI tried reverting each of three recent snapshot fixes separately, to see which problems would be caught by this verifier during a normal automated test run. I ran the Edge pull request test suite, which I expect to closely match Chromium\u0027s CQ dry run.\n\nReverting changes [1] and [2] both led to test failures, both in blink/web_tests/inspector-protocol/heap-profiler/ and in third_party/blink/renderer/core/dom/events/listener_leak_test.cc. Reverting change [3] did not cause any test failures, indicating a weak point in the test coverage, as you predicted.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/3101266\n[2] https://chromium-review.googlesource.com/c/v8/v8/+/3107214\n[3] https://chromium-review.googlesource.com/c/v8/v8/+/3299592",
+      "parentUuid": "c0994dbd_184ee525",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f59af41_ee868d59",
         "filename": "src/heap/heap.cc",
         "patchSetId": 7
