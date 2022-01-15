@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ded151_6342e09f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1224759
+      },
+      "writtenOn": "2022-01-15T00:05:56Z",
+      "side": 1,
+      "message": "Hello -- our team was picking up some code health tasks in Chromium this week, including looking into enabling gn check on some rules. This (making a private intermediate dependency public to forward headers) was suggested by the tooling but as it\u0027s my first /v8 change it definitely could be less preferable than e.g. introducing a new rule and depending on it in both the top-level and intermediate depenency. Thank you!",
+      "revId": "83d07af5cd9c109f3f8ee4d3b026d9ecf862e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
