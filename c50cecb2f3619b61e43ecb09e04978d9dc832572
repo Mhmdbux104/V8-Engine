@@ -565,6 +565,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "918bd4c4_bed82e29",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Replaced it by what Jakob proposed.",
+      "parentUuid": "b656d75c_e81d1aa9",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "318a8bda_8e642cce",
@@ -744,6 +768,30 @@
       "side": 1,
       "message": "Pasting the snippet into godbolt, all relevant compilers seem happy: https://godbolt.org/z/7PvqzqqK7\n\nIf you do see failures, two ideas come to mind:\n(1) Add a no-op mask to pacify the compiler:\n\n  constexpr T kShiftMask \u003d (sizeof(absolute) * kBitsPerByte) - 1;\n  absolute \u003e\u003e\u003d (sizeof(digit_t) * kBitsPerByte) \u0026 kShiftMask;\n  \n(2) memcpy (which works on little endian platforms; other platform maintainers will have to add a big-endian #ifdef):\n\n  digits_.reserve(sizeof(absolute) / sizeof(digit_t));\n  memcpy(digits_.data(), \u0026absolute, sizeof(absolute));",
       "parentUuid": "d90fa855_912a908f",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d726ce2_54ee6ea8",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ce18fd_378f5bfd",
       "range": {
         "startLine": 49,
         "startChar": 17,
@@ -1263,6 +1311,30 @@
       "side": 1,
       "message": "The static_cast is fine; but the shift is a problem when assembling an int64_t from two 32-bit digits: when a left shift of a signed type causes a 1-bit to get shifted into the leftmost position (\u003dsign bit), that\u0027s an overflow (and UB). The solution is to do the `\u003c\u003c` and `~` in terms of unsigned types, then a single `static_cast\u003cT\u003e(unsigned_value)` in the end. \n\n(reinterpret_cast only applies when at least one of source and target types is a pointer type, and is to be used with extreme caution because it *very* easily leads to UB.)",
       "parentUuid": "75f48215_be7b8189",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 5
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa4a65e_f2f4f83e",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Ack, done!",
+      "parentUuid": "3fedbfe5_f8fc4a76",
       "range": {
         "startLine": 140,
         "startChar": 4,

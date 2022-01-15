@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be2809ea_86fec242",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Okay, changed it to -inl.h now, WDYT?",
+      "parentUuid": "ea85ac0f_0ce1a1a7",
+      "range": {
+        "startLine": 4834,
+        "startChar": 4,
+        "endLine": 4834,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3aa2b92_f6d8e949",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 7
@@ -189,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b853d7a2_f0fe5405",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b474435_e1e917ac",
+      "range": {
+        "startLine": 185,
+        "startChar": 22,
+        "endLine": 185,
+        "endChar": 41
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "905cff18_51e97213",
@@ -212,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "344213dc_f0c9a955",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Yeah, thought about that as well. Turned both into CHECK for now. Could change this to DCHECK at some point.",
+      "parentUuid": "905cff18_51e97213",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 7
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8618c187_172f3d0a",
@@ -225,6 +297,30 @@
       "writtenOn": "2022-01-13T19:08:57Z",
       "side": 1,
       "message": "Why is this needed?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3301e45c_02b36ff1",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T11:16:42Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "8618c187_172f3d0a",
       "range": {
         "startLine": 26,
         "startChar": 0,
