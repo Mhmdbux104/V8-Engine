@@ -848,6 +848,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85353c4a_631cb125",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T10:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1dc6066_5a6844e4",
+      "range": {
+        "startLine": 69,
+        "startChar": 21,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "c50cecb2f3619b61e43ecb09e04978d9dc832572",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e784437c_63d2356d",

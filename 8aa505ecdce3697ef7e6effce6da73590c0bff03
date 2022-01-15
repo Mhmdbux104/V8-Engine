@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a09f5c_e4261073",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 3056,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T10:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34a0e665_46bb2d9e",
+      "range": {
+        "startLine": 3056,
+        "startChar": 4,
+        "endLine": 3056,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3831f6e_3868cc69",
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea85ac0f_0ce1a1a7",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T10:16:15Z",
+      "side": 1,
+      "message": "Moving it to base would introduce a dependency of base onto v8_bigint, is this acceptable? Otherwise I probably should add a new target for the integer literal (resp. long int) because with the addition of a .cc file this is no longer header only and has to be linked to both torque and v8_base_without_compiler.",
+      "parentUuid": "f1281006_5bed8d89",
+      "range": {
+        "startLine": 4834,
+        "startChar": 4,
+        "endLine": 4834,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3aa2b92_f6d8e949",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 7
@@ -84,6 +132,30 @@
       "writtenOn": "2022-01-13T19:08:57Z",
       "side": 1,
       "message": "nit: you don\u0027t need an explicit `inline` for methods defined in a class body (only for free functions defined in header files).",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d123dbc_39a616f1",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-15T10:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3aa2b92_f6d8e949",
       "range": {
         "startLine": 46,
         "startChar": 2,
