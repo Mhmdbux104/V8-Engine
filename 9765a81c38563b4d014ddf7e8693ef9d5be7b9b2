@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e67f1a_43f8d7c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "Think I responded to all comments? Added a modified implementation for DiscardedSamplesDelegate interface re:Correntin\u0027s comment about taking an id",
+      "revId": "9765a81c38563b4d014ddf7e8693ef9d5be7b9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

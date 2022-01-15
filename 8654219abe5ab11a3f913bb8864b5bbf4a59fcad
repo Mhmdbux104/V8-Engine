@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59cc07d_4f7648db",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9733c25c_5235d452",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63252137_f5aa3c5a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d105a4f6_92acad11",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63252137_f5aa3c5a",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373eacda_94b918c7",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-13T04:39:29Z",
       "side": 1,
       "message": "Likewise, please duplicate the comment rather than share a comment for the two implementations. Conceptually, these are treated as different methods (despite having the same name).",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58380a20_3b057462",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "373eacda_94b918c7",
       "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df85b6b1_c7f7d42e",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a46cc909_57608664",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd7c7af6_6b66d7d9",
@@ -138,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed3f1f4_b547113c",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "yep.",
+      "parentUuid": "fd7c7af6_6b66d7d9",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e60b57bf_ee61d197",
@@ -151,6 +241,24 @@
       "writtenOn": "2022-01-13T04:39:29Z",
       "side": 1,
       "message": "Can we check that the profiler spun up properly here?",
+      "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b91f2627_3a78e8ff",
+        "filename": "test/cctest/test-profile-generator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1463710
+      },
+      "writtenOn": "2022-01-15T00:58:13Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "e60b57bf_ee61d197",
       "revId": "8654219abe5ab11a3f913bb8864b5bbf4a59fcad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
