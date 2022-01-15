@@ -1133,6 +1133,42 @@ Object Object::GetHash() {
   return receiver.GetIdentityHash();
 }
 
+// static
+MaybeHandle<Object> Object::Share(Isolate* isolate, Handle<Object> value,
+                                  ShouldThrow throw_if_cannot_be_shared) {
+  // Smis are trivially shared.
+  if (value->IsSmi()) return value;
+
+  Handle<HeapObject> object = Handle<HeapObject>::cast(value);
+
+  // Sharing values requires the RO space be shared.
+  if (IsReadOnlyHeapObject(*object)) {
+    DCHECK(ReadOnlyHeap::IsReadOnlySpaceShared());
+    return value;
+  }
+
+  // Check if the object is already shared.
+  switch (object->map().instance_type()) {
+    case SHARED_STRING_TYPE:
+    case SHARED_ONE_BYTE_STRING_TYPE:
+    case JS_SHARED_STRUCT_TYPE:
+      DCHECK(object->InSharedHeap());
+      return value;
+    case INTERNALIZED_STRING_TYPE:
+    case ONE_BYTE_INTERNALIZED_STRING_TYPE:
+      if (FLAG_shared_string_table) {
+        DCHECK(object->InSharedHeap());
+        return value;
+      }
+      break;
+    default:
+      break;
+  }
+
+  // Otherwise go to the slow path.
+  return ShareSlow(isolate, object, throw_if_cannot_be_shared);
+}
+
 Handle<Object> ObjectHashTableShape::AsHandle(Handle<Object> key) {
   return key;
 }
