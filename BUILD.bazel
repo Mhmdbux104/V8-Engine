@@ -922,6 +922,7 @@ filegroup(
 filegroup(
     name = "torque_base_files",
     srcs = [
+        "src/numbers/integer-literal.h",
         "src/torque/ast.h",
         "src/torque/cc-generator.cc",
         "src/torque/cc-generator.h",
@@ -1534,6 +1535,7 @@ filegroup(
         "src/numbers/conversions.cc",
         "src/numbers/conversions.h",
         "src/numbers/hash-seed-inl.h",
+        "src/numbers/integer-literal.h",
         "src/numbers/math-random.cc",
         "src/numbers/math-random.h",
         "src/objects/all-objects-inl.h",
