@@ -1421,7 +1421,11 @@ void GCTracer::ReportFullCycleToRecorder() {
     FlushBatchedIncrementalEvents(incremental_mark_batched_events_,
                                   heap_->isolate());
   }
+
   v8::metrics::GarbageCollectionFullCycle event;
+  event.reason = static_cast<int>(current_.gc_reason);
+
+  // Managed C++ heap statistics:
   if (heap_->cpp_heap()) {
     auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
     cpp_heap->GetMetricRecorder()->FlushBatchedIncrementalEvents();
@@ -1450,7 +1454,27 @@ void GCTracer::ReportFullCycleToRecorder() {
     event.main_thread_efficiency_cpp_in_bytes_per_us =
         cppgc_event.main_thread_efficiency_in_bytes_per_us;
   }
-  // TODO(chromium:1154636): Populate v8 metrics.
+
+  // Javascript heap statistics:
+  event.main_thread.compact_wall_clock_duration_in_us = -1;
+  event.main_thread.mark_wall_clock_duration_in_us =
+      static_cast<int64_t>(current_.scopes[Scope::MC_MARK] *
+                           base::Time::kMicrosecondsPerMillisecond);
+  event.main_thread.sweep_wall_clock_duration_in_us =
+      static_cast<int64_t>(current_.scopes[Scope::MC_SWEEP] *
+                           base::Time::kMicrosecondsPerMillisecond);
+  event.main_thread.weak_wall_clock_duration_in_us = -1;
+  event.total.compact_wall_clock_duration_in_us = -1;
+  event.total.mark_wall_clock_duration_in_us =
+      static_cast<int64_t>((current_.scopes[Scope::MC_MARK] +
+                            current_.scopes[Scope::MC_BACKGROUND_MARKING]) *
+                           base::Time::kMicrosecondsPerMillisecond);
+  event.total.sweep_wall_clock_duration_in_us =
+      static_cast<int64_t>((current_.scopes[Scope::MC_SWEEP] +
+                            current_.scopes[Scope::MC_BACKGROUND_SWEEPING]) *
+                           base::Time::kMicrosecondsPerMillisecond);
+  event.total.weak_wall_clock_duration_in_us = -1;
+
   recorder->AddMainThreadEvent(event, GetContextId(heap_->isolate()));
 }
 
