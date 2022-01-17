@@ -877,8 +877,17 @@ GlobalHandles::TracedNode* GlobalHandles::OnStackTracedNodeSpace::Acquire(
 
 void GlobalHandles::OnStackTracedNodeSpace::CleanupBelowCurrentStackPosition() {
   if (on_stack_nodes_.empty()) return;
-  const auto it =
-      on_stack_nodes_.upper_bound(base::Stack::GetCurrentStackPosition());
+#if defined(__has_feature)
+#if __has_feature(safe_stack)
+  const uintptr_t stack_ptr =
+      reinterpret_cast<uintptr_t>(__builtin___get_unsafe_stack_ptr());
+#else   // __has_feature(safe_stack)
+  const uintptr_t stack_ptr = base::Stack::GetCurrentStackPosition();
+#endif  // __has_feature(safe_stack)
+#else   // defined(__has_feature)
+  const uintptr_t stack_ptr = base::Stack::GetCurrentStackPosition();
+#endif  // defined(__has_feature)
+  const auto it = on_stack_nodes_.upper_bound(stack_ptr);
   on_stack_nodes_.erase(on_stack_nodes_.begin(), it);
 }
 
