@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9715d236_748be504",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-17T15:08:46Z",
+      "side": 1,
+      "message": "👍 easy to spot / fix if this ever becomes a problem.",
+      "parentUuid": "09d2f9af_6f90d5e8",
+      "range": {
+        "startLine": 4829,
+        "startChar": 0,
+        "endLine": 4833,
+        "endChar": 5
+      },
+      "revId": "ec05bfd2cbd69675bf3b0e0abaa99be8b61bb630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a234a5c9_da523c28",
