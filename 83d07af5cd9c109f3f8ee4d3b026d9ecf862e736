@@ -33,6 +33,23 @@
       "message": "Making src/inspector public doesn\u0027t sound quite right to me, handing off to Yang who owns the inspector.",
       "revId": "83d07af5cd9c109f3f8ee4d3b026d9ecf862e736",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdc8d5c_aa060f48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2022-01-17T08:36:36Z",
+      "side": 1,
+      "message": "Indeed this sounds weird to me too. Targets that depend on V8 should not directly depend on V8 inspector as well. Could you offer an explanation why this change is necessary? Thanks.",
+      "revId": "83d07af5cd9c109f3f8ee4d3b026d9ecf862e736",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
