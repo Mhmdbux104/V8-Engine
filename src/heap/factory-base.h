@@ -281,6 +281,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase
   Struct NewStructInternal(ReadOnlyRoots roots, Map map, int size,
                            AllocationType allocation);
 
+  template <typename F>
+  friend struct AllocateArrayLike;
+
   HeapObject AllocateRawWithImmortalMap(
       int size, AllocationType allocation, Map map,
       AllocationAlignment alignment = kTaggedAligned);

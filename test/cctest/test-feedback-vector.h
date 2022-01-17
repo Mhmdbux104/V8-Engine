@@ -5,6 +5,8 @@
 #ifndef V8_TEST_FEEDBACK_VECTOR_H_
 #define V8_TEST_FEEDBACK_VECTOR_H_
 
+// TODO(mlippautz): This whole header should be -inl.h.
+#include "src/heap/factory-inl.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
@@ -52,8 +54,9 @@ Handle<FeedbackVector> NewFeedbackVector(Isolate* isolate, Spec* spec) {
   Handle<ClosureFeedbackCellArray> closure_feedback_cell_array =
       ClosureFeedbackCellArray::New(isolate, shared);
   IsCompiledScope is_compiled_scope(shared->is_compiled_scope(isolate));
-  return FeedbackVector::New(isolate, shared, closure_feedback_cell_array,
-                             &is_compiled_scope);
+  const int length = shared->feedback_metadata().slot_count();
+  return New<FeedbackVector>(isolate, length, shared,
+                             closure_feedback_cell_array, &is_compiled_scope);
 }
 
 template <typename Spec>
