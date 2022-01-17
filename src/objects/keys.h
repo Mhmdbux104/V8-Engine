@@ -64,6 +64,7 @@ class KeyAccumulator final {
       GetKeysConversion convert = GetKeysConversion::kKeepNumbers);
   Maybe<bool> CollectKeys(Handle<JSReceiver> receiver,
                           Handle<JSReceiver> object);
+  Maybe<int> CountKeys(Handle<JSReceiver> receiver, Handle<JSReceiver> object);
 
   // Might return directly the object's enum_cache, copy the result before using
   // as an elements backing store for a JSObject.
@@ -71,6 +72,9 @@ class KeyAccumulator final {
   // this has to be checked separately.
   static Handle<FixedArray> GetOwnEnumPropertyKeys(Isolate* isolate,
                                                    Handle<JSObject> object);
+
+  static int GetNumberOfOwnEnumPropertyKeys(Isolate* isolate,
+                                            Handle<JSObject> object);
 
   V8_WARN_UNUSED_RESULT ExceptionStatus
   AddKey(Object key, AddKeyConversion convert = DO_NOT_CONVERT);
@@ -199,6 +203,8 @@ class FastKeyAccumulator {
   MaybeHandle<FixedArray> GetKeys(
       GetKeysConversion convert = GetKeysConversion::kKeepNumbers);
 
+  Maybe<int> GetNumberOfKeys();
+
  private:
   void Prepare();
   MaybeHandle<FixedArray> GetKeysFast(GetKeysConversion convert);
@@ -210,6 +216,7 @@ class FastKeyAccumulator {
 
   bool MayHaveElements(JSReceiver receiver);
   bool TryPrototypeInfoCache(Handle<JSReceiver> receiver);
+  bool CanCheckOnlyOwnKeys();
 
   Isolate* isolate_;
   Handle<JSReceiver> receiver_;

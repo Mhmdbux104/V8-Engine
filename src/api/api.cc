@@ -4713,6 +4713,27 @@ MaybeLocal<Array> v8::Object::GetPropertyNames(
   RETURN_ESCAPED(Utils::ToLocal(result));
 }
 
+Maybe<int> v8::Object::GetNumberOfProperties(Local<Context> context,
+                                             KeyCollectionMode mode,
+                                             PropertyFilter property_filter,
+                                             IndexFilter index_filter) {
+  auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  ENTER_V8(isolate, context, Object, GetNumberOfProperties, Nothing<int>(),
+           i::HandleScope);
+  auto self = Utils::OpenHandle(this);
+  i::Handle<i::FixedArray> value;
+  i::KeyAccumulator accumulator(
+      isolate, static_cast<i::KeyCollectionMode>(mode),
+      static_cast<i::PropertyFilter>(property_filter));
+  accumulator.set_skip_indices(index_filter == IndexFilter::kSkipIndices);
+  has_pending_exception = accumulator.CollectKeys(self, self).IsNothing();
+  RETURN_ON_FAILED_EXECUTION(int);
+  value =
+      accumulator.GetKeys(static_cast<i::GetKeysConversion>(key_conversion))
+          ->length();
+  return Maybe<int>(value);
+}
+
 MaybeLocal<Array> v8::Object::GetOwnPropertyNames(Local<Context> context) {
   return GetOwnPropertyNames(
       context, static_cast<v8::PropertyFilter>(ONLY_ENUMERABLE | SKIP_SYMBOLS));

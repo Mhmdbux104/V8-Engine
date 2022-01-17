@@ -437,6 +437,17 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
   return keys;
 }
 
+int GetNumberOfFastEnumPropertyKeys(Isolate* isolate, Handle<JSObject> object) {
+  Handle<Map> map(object->map(), isolate);
+
+  int enum_length = map->EnumLength();
+  if (enum_length != kInvalidEnumCacheSentinel) {
+    return enum_length;
+  }
+
+  return map->NumberOfEnumerableProperties();
+}
+
 template <bool fast_properties>
 MaybeHandle<FixedArray> GetOwnKeysWithElements(Isolate* isolate,
                                                Handle<JSObject> object,
@@ -466,6 +477,26 @@ MaybeHandle<FixedArray> GetOwnKeysWithElements(Isolate* isolate,
   return result;
 }
 
+template <bool fast_properties>
+int GetNumberOfOwnKeysAndElements(Isolate* isolate, Handle<JSObject> object,
+                                  bool skip_indices) {
+  int number_of_own_keys_and_elements = 0;
+  if (fast_properties) {
+    number_of_own_keys_and_elements +=
+        GetNumberOfFastEnumPropertyKeys(isolate, object);
+  } else {
+    number_of_own_keys_and_elements +=
+        KeyAccumulator::GetNumberOfOwnEnumPropertyKeys(isolate, object);
+  }
+
+  if (!skip_indices) {
+    ElementsAccessor* accessor = object->GetElementsAccessor();
+    number_of_own_keys_and_elements += accessor->NumberOfElements(*object);
+  }
+
+  return number_of_own_keys_and_elements;
+}
+
 }  // namespace
 
 MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
@@ -489,11 +520,15 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
   return GetKeysSlow(keys_conversion);
 }
 
-MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
-    GetKeysConversion keys_conversion) {
+bool FastKeyAccumulator::CanCheckOnlyOwnKeys() {
   bool own_only = has_empty_prototype_ || mode_ == KeyCollectionMode::kOwnOnly;
   Map map = receiver_->map();
-  if (!own_only || map.IsCustomElementsReceiverMap()) {
+  return own_only && !map.IsCustomElementsReceiverMap();
+}
+
+MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
+    GetKeysConversion keys_conversion) {
+  if (!CanCheckOnlyOwnKeys()) {
     return MaybeHandle<FixedArray>();
   }
 
@@ -501,6 +536,7 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
   DCHECK(receiver_->IsJSObject());
   Handle<JSObject> object = Handle<JSObject>::cast(receiver_);
 
+  Map map = receiver_->map();
   // Do not try to use the enum-cache for dict-mode objects.
   if (map.is_dictionary_map()) {
     return GetOwnKeysWithElements<false>(isolate_, object, keys_conversion,
@@ -524,6 +560,25 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
   // receiver.
   return GetOwnKeysWithElements<true>(isolate_, object, keys_conversion,
                                       skip_indices_);
+}
+
+Maybe<int> FastKeyAccumulator::GetNumberOfKeys() {
+  if (!CanCheckOnlyOwnKeys()) {
+    return Nothing<int>();
+  }
+
+  Map map = receiver_->map();
+  // From this point on we are certain to only count own keys.
+  DCHECK(receiver_->IsJSObject());
+  Handle<JSObject> object = Handle<JSObject>::cast(receiver_);
+
+  // Do not try to use the enum-cache for dict-mode objects.
+  if (map.is_dictionary_map()) {
+    return Just(
+        GetNumberOfOwnKeysAndElements<false>(isolate_, object, skip_indices_));
+  }
+  return Just(
+      GetNumberOfOwnKeysAndElements<true>(isolate_, object, skip_indices_));
 }
 
 MaybeHandle<FixedArray>
@@ -896,6 +951,13 @@ Handle<FixedArray> GetOwnEnumPropertyDictionaryKeys(Isolate* isolate,
   return storage;
 }
 
+template <class T>
+int GetNumberOfOwnEnumPropertyDictionaryKeys(Isolate* isolate,
+                                             T raw_dictionary) {
+  Handle<T> dictionary(raw_dictionary, isolate);
+  return dictionary->NumberOfEnumerableProperties();
+}
+
 // Collect the keys from |dictionary| into |keys|, in ascending chronological
 // order of property creation.
 template <typename Dictionary>
@@ -1154,6 +1216,23 @@ Handle<FixedArray> KeyAccumulator::GetOwnEnumPropertyKeys(
     return GetOwnEnumPropertyDictionaryKeys(
         isolate, KeyCollectionMode::kOwnOnly, nullptr, object,
         object->property_dictionary());
+  }
+}
+
+// static
+int KeyAccumulator::GetNumberOfOwnEnumPropertyKeys(Isolate* isolate,
+                                                   Handle<JSObject> object) {
+  if (object->HasFastProperties()) {
+    return GetNumberOfFastEnumPropertyKeys(isolate, object);
+  } else if (object->IsJSGlobalObject()) {
+    return GetNumberOfOwnEnumPropertyDictionaryKeys(
+        isolate, JSGlobalObject::cast(*object).global_dictionary(kAcquireLoad));
+  } else if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+    return GetNumberOfOwnEnumPropertyDictionaryKeys(
+        isolate, object->property_dictionary_swiss());
+  } else {
+    return GetNumberOfOwnEnumPropertyDictionaryKeys(
+        isolate, object->property_dictionary());
   }
 }
 

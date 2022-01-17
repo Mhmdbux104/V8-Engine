@@ -403,6 +403,15 @@ class V8_EXPORT Object : public Value {
       KeyConversionMode key_conversion = KeyConversionMode::kKeepNumbers);
 
   /**
+   * Returns the number of properties of the object. This is equivalent
+   * to calling length on the result of GetPropertyNames, but may
+   * be implemented in a faster way.
+   */
+  V8_WARN_UNUSED_RESULT Maybe<int> GetNumberOfProperties(
+      Local<Context> context, KeyCollectionMode mode,
+      PropertyFilter property_filter, IndexFilter index_filter);
+
+  /**
    * This function has the same functionality as GetPropertyNames but
    * the returned array doesn't contain the names of properties from
    * prototype objects.
