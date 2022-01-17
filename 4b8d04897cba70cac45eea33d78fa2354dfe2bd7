@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c2828f_63bccfba",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-17T10:17:25Z",
+      "side": 0,
+      "message": "Do you think it\u0027s possible to remove the base::Optional on the return value of `prototype`? If so and it\u0027s not a minor fix, please leave a TODO, we could do it in a follow-up CL too.",
+      "range": {
+        "startLine": 733,
+        "startChar": 44,
+        "endLine": 734,
+        "endChar": 41
+      },
+      "revId": "4b8d04897cba70cac45eea33d78fa2354dfe2bd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

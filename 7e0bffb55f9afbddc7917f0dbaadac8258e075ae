@@ -16,6 +16,23 @@
       "message": "Liviu ptal at infra/",
       "revId": "7e0bffb55f9afbddc7917f0dbaadac8258e075ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8670d7d_6bb15831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-17T10:17:25Z",
+      "side": 1,
+      "message": "LGTM, thanks! Thanks for the patience with this and sorry for the delayed review.",
+      "revId": "7e0bffb55f9afbddc7917f0dbaadac8258e075ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
