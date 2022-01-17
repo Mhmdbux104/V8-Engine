@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4bc621b_c5b51e7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-17T15:05:30Z",
+      "side": 1,
+      "message": "Thanks Joyee! lgtm from my side",
+      "revId": "0f80f7c78c2042913bb51e32dc92b2b5b2eb31af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "454621b0_6cae82fc",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-17T15:05:30Z",
+      "side": 1,
+      "message": "I\u0027d say just call this kSet for now; since it\u0027s not clear we\u0027ll actually move this over.",
+      "revId": "0f80f7c78c2042913bb51e32dc92b2b5b2eb31af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
