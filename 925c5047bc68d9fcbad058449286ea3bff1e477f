@@ -102,6 +102,24 @@
       "parentUuid": "102d9aa3_a5d937d2",
       "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c38ddda_70f30d95",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-17T08:55:22Z",
+      "side": 1,
+      "message": "It\u0027s always been common practice to remove such things in the v8 tree and let ports catch up. As you like, but I\u0027d hesitate to introduce an extra wait-for-ports step in the process in general.",
+      "parentUuid": "eeabacd4_cbb3800a",
+      "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
