@@ -68,6 +68,24 @@
       "parentUuid": "da7d645b_4f66facb",
       "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2221d4f9_58977ec2",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1805,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-17T11:40:33Z",
+      "side": 1,
+      "message": "I went with Jakob\u0027s suggestion to load and decompress the tagged pointer directly. I also added a test.",
+      "parentUuid": "da7d645b_4f66facb",
+      "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
