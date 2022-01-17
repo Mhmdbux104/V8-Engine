@@ -63,6 +63,30 @@
       },
       "revId": "a85f708b52132d28bb5d7c68a630a4f73f4af8ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f069263_5f9fbd24",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-17T15:51:52Z",
+      "side": 1,
+      "message": "Ack (GetStackPtrForLocals() would still be okay, as I think it would still be better to encapsulate in Stack than have it custom here.)",
+      "parentUuid": "dbabcc6e_78a9daf3",
+      "range": {
+        "startLine": 866,
+        "startChar": 1,
+        "endLine": 876,
+        "endChar": 57
+      },
+      "revId": "a85f708b52132d28bb5d7c68a630a4f73f4af8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
