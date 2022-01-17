@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9f437a_820b3ac9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-17T14:50:33Z",
+      "side": 1,
+      "message": "still lgtm :) ",
+      "revId": "a85f708b52132d28bb5d7c68a630a4f73f4af8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362078c4_1ea09e46",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-17T14:50:33Z",
+      "side": 1,
+      "message": "Does it now make sense to move that somehow to base::Stack as well?",
+      "range": {
+        "startLine": 866,
+        "startChar": 1,
+        "endLine": 876,
+        "endChar": 57
+      },
+      "revId": "a85f708b52132d28bb5d7c68a630a4f73f4af8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
