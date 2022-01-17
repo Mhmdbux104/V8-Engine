@@ -329,6 +329,17 @@ ForInHint ForInHintFromFeedback(ForInFeedback type_feedback) {
   UNREACHABLE();
 }
 
+// static
+Map FeedbackVector::GetAllocationMap(Isolate* isolate) {
+  return *isolate->factory()->feedback_vector_map();
+}
+
+template <typename... Params>
+// static
+AllocationType FeedbackVector::GetAllocationType(Params&&...) {
+  return AllocationType::kOld;
+}
+
 Handle<Symbol> FeedbackVector::UninitializedSentinel(Isolate* isolate) {
   return ReadOnlyRoots(isolate).uninitialized_symbol_handle();
 }
@@ -454,6 +465,7 @@ void FeedbackNexus::SetFeedback(FeedbackType feedback, WriteBarrierMode mode,
 }
 
 Isolate* FeedbackNexus::GetIsolate() const { return vector().GetIsolate(); }
+
 }  // namespace internal
 }  // namespace v8
 

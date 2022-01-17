@@ -11,10 +11,12 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/common/globals.h"
+#include "src/heap/factory.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/map.h"
 #include "src/objects/maybe-object.h"
 #include "src/objects/name.h"
+#include "src/objects/objects.h"
 #include "src/objects/type-hints.h"
 #include "src/zone/zone-containers.h"
 
@@ -222,6 +224,18 @@ class FeedbackVector
       OptimizationTierBits::kMask |
       kHasCompileOptimizedOrLogFirstExecutionMarker;
 
+  using AllocationTemplate = AllocateArrayLike<FeedbackVector>;
+  static inline Map GetAllocationMap(Isolate* isolate);
+  template <typename... Params>
+  static inline AllocationType GetAllocationType(Params&&...);
+
+  static void Init(Isolate* isolate, FeedbackVector vector,
+                   DisallowGarbageCollection&, WriteBarrierMode, int length,
+                   Handle<SharedFunctionInfo> shared,
+                   Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
+                   IsCompiledScope* is_compiled_scope);
+  static void PostInit(Isolate* isolate, Handle<FeedbackVector> vector);
+
   inline bool is_empty() const;
 
   inline FeedbackMetadata metadata() const;
@@ -289,11 +303,6 @@ class FeedbackVector
 
   FeedbackSlot GetTypeProfileSlot() const;
 
-  V8_EXPORT_PRIVATE static Handle<FeedbackVector> New(
-      Isolate* isolate, Handle<SharedFunctionInfo> shared,
-      Handle<ClosureFeedbackCellArray> closure_feedback_cell_array,
-      IsCompiledScope* is_compiled_scope);
-
   V8_EXPORT_PRIVATE static Handle<FeedbackVector>
   NewWithOneBinarySlotForTesting(Zone* zone, Isolate* isolate);
   V8_EXPORT_PRIVATE static Handle<FeedbackVector>
@@ -359,7 +368,7 @@ class FeedbackVector
   static void AddToVectorsForProfilingTools(Isolate* isolate,
                                             Handle<FeedbackVector> vector);
 
-  // Private for initializing stores in FeedbackVector::New().
+  // Private for initializing stores in FeedbackVector::Init().
   inline void Set(FeedbackSlot slot, MaybeObject value,
                   WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   inline void Set(FeedbackSlot slot, Object value,

@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_FACTORY_INL_H_
 #define V8_HEAP_FACTORY_INL_H_
 
+#include "src/common/globals.h"
 #include "src/heap/factory.h"
 
 // Clients of this interface shouldn't depend on lots of heap internals.
@@ -13,8 +14,10 @@
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory-base-inl.h"
 #include "src/objects/feedback-cell.h"
+#include "src/objects/feedback-vector-inl.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/oddball.h"
 #include "src/objects/string-inl.h"
 #include "src/objects/string-table-inl.h"
@@ -83,6 +86,97 @@ Factory::CodeBuilder& Factory::CodeBuilder::set_interpreter_data(
          interpreter_data->IsBytecodeArray());
   interpreter_data_ = interpreter_data;
   return *this;
+}
+
+// static
+void Factory::VerifyInit(Isolate* isolate, HeapObject heap_object) {
+#ifdef MEMORY_SANITIZER
+  // T::Init() must initialize all memory.
+  __msan_check_mem_is_initialized(reinterpret_cast<void*>(heap_object.ptr()),
+                                  heap_object.Size());
+#endif  // MEMORY_SANITIZER
+#if VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    heap_object.HeapObjectVerify(isolate);
+  }
+#endif  // VERIFY_HEAP
+}
+
+template <typename T, typename... Params>
+// static
+Handle<T> Factory::InitializeAndVerify(Isolate* isolate, T raw,
+                                       WriteBarrierMode write_barrier_mode,
+                                       Params&&... params) {
+  {
+    DisallowGarbageCollection no_gc;
+    T::Init(isolate, raw, no_gc, write_barrier_mode,
+            std::forward<Params>(params)...);
+    VerifyInit(isolate, raw);
+  }
+  Handle<T> result = handle(raw, isolate);
+  T::PostInit(isolate, result);
+  return result;
+}
+
+template <typename T>
+struct AllocateArrayLike {
+  template <typename... Params>
+  static T Invoke(Isolate* isolate, int length, Params&&... params) {
+    DCHECK_LE(0, length);
+    const int size = T::SizeFor(length);
+    return T::cast(isolate->factory()->AllocateRawWithImmortalMap(
+        size,
+        T::GetAllocationType(isolate, length, std::forward<Params>(params)...),
+        T::GetAllocationMap(isolate)));
+  }
+
+  template <typename... Params>
+  static WriteBarrierMode GetWriteBarrierMode(Isolate* isolate, int length,
+                                              Params&&... params) {
+    return T::GetAllocationType(isolate, length,
+                                std::forward<Params>(params)...) ==
+                   AllocationType::kYoung
+               ? WriteBarrierMode::SKIP_WRITE_BARRIER
+               : WriteBarrierMode::UPDATE_WRITE_BARRIER;
+  }
+};
+
+template <typename T, typename = void>
+struct NewDispatch {
+  template <typename... Params>
+  static Handle<T> Invoke(Params&&...) {
+    static_assert(sizeof(T), "T must be fully defined");
+    static_assert(sizeof(T) == 0,
+                  "T must pick an allocation template by specifying `using "
+                  "AllocationTemplate = ...;`");
+  }
+};
+
+// Pre-C++17 custom implementation of std::void_t.
+template <typename... Ts>
+struct make_void {
+  typedef void type;
+};
+template <typename... Ts>
+using void_t = typename make_void<Ts...>::type;
+
+template <typename T>
+struct NewDispatch<T, void_t<typename T::AllocationTemplate>> {
+  template <typename... Params>
+  static Handle<T> Invoke(Isolate* isolate, Params&&... params) {
+    T raw_result =
+        T::AllocationTemplate::Invoke(isolate, std::forward<Params>(params)...);
+    return Factory::InitializeAndVerify(
+        isolate, raw_result,
+        T::AllocationTemplate::GetWriteBarrierMode(
+            isolate, std::forward<Params>(params)...),
+        std::forward<Params>(params)...);
+  }
+};
+
+template <typename T, typename... Params>
+Handle<T> New(Isolate* isolate, Params&&... params) {
+  return NewDispatch<T>::Invoke(isolate, std::forward<Params>(params)...);
 }
 
 }  // namespace internal

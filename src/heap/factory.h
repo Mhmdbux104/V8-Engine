@@ -106,6 +106,9 @@ enum FunctionMode {
 
 enum class NumberCacheMode { kIgnore, kSetOnly, kBoth };
 
+template <typename T>
+struct AllocateArrayLike;
+
 // Interface for handle based allocation.
 class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
  public:
@@ -999,6 +1002,16 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
  private:
   friend class FactoryBase<Factory>;
+
+  template <typename F1, typename F2>
+  friend struct NewDispatch;
+
+  template <typename T, typename... Params>
+  static V8_INLINE Handle<T> InitializeAndVerify(
+      Isolate* isolate, T raw, WriteBarrierMode write_barrier_mode,
+      Params&&... params);
+
+  static V8_INLINE void VerifyInit(Isolate*, HeapObject heap_object);
 
   // ------
   // Customization points for FactoryBase
