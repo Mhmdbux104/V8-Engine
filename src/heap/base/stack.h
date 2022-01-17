@@ -21,7 +21,10 @@ class StackVisitor {
 // - SafeStack: https://releases.llvm.org/10.0.0/tools/clang/docs/SafeStack.html
 class V8_EXPORT_PRIVATE Stack final {
  public:
-  explicit Stack(const void* stack_start);
+  explicit Stack(const void* stack_start = nullptr);
+
+  // Sets the start of the stack.
+  void SetStackStart(const void* stack_start);
 
   // Returns true if |slot| is part of the stack and false otherwise.
   bool IsOnStack(void* slot) const;
