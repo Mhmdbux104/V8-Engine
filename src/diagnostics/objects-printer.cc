@@ -1798,7 +1798,8 @@ void WasmStruct::WasmStructPrint(std::ostream& os) {
       case wasm::kOptRef:
       case wasm::kRtt:
       case wasm::kRttWithDepth:
-        os << Brief(base::ReadUnalignedValue<Object>(field_address));
+        os << Brief(Object(DecompressTaggedPointer(
+            address(), base::ReadUnalignedValue<Tagged_t>(field_address))));
         break;
       case wasm::kS128:
         os << "UNIMPLEMENTED";  // TODO(7748): Implement.
