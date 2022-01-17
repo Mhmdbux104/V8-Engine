@@ -21,7 +21,12 @@ extern "C" void PushAllRegistersAndIterateStack(const Stack*, StackVisitor*,
 
 Stack::Stack(const void* stack_start) : stack_start_(stack_start) {}
 
+void Stack::SetStackStart(const void* stack_start) {
+  stack_start_ = stack_start;
+}
+
 bool Stack::IsOnStack(void* slot) const {
+  DCHECK_NOT_NULL(stack_start_);
 #ifdef V8_USE_ADDRESS_SANITIZER
   // If the slot is part of a fake frame, then it is definitely on the stack.
   if (__asan_addr_is_in_fake_stack(__asan_get_current_fake_stack(),
@@ -146,6 +151,7 @@ void IteratePointersImpl(const Stack* stack, StackVisitor* visitor,
 }  // namespace
 
 void Stack::IteratePointers(StackVisitor* visitor) const {
+  DCHECK_NOT_NULL(stack_start_);
   PushAllRegistersAndIterateStack(this, visitor, &IteratePointersImpl);
   // No need to deal with callee-saved registers as they will be kept alive by
   // the regular conservative stack iteration.
