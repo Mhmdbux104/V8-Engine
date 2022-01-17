@@ -120,6 +120,24 @@
       "parentUuid": "eeabacd4_cbb3800a",
       "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331286d3_4a4dd393",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-01-17T09:00:10Z",
+      "side": 1,
+      "message": "Ah OK if that has been common practice already --\u003e Removed\nThanks!",
+      "parentUuid": "0c38ddda_70f30d95",
+      "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
