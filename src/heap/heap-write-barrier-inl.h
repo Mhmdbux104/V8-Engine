@@ -283,7 +283,7 @@ void WriteBarrier::MarkingFromInternalFields(JSObject host) {
   MarkingSlowFromInternalFields(*heap, host);
 }
 
-#ifdef ENABLE_SLOW_DCHECKS
+#ifdef DEBUG
 // static
 template <typename T>
 bool WriteBarrier::IsRequired(HeapObject host, T value) {
