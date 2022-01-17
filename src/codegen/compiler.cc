@@ -168,7 +168,10 @@ class CompilerTracer : public AllStatic {
   static void PrintTracePrefix(const CodeTracer::Scope& scope,
                                const char* header,
                                OptimizedCompilationInfo* info) {
-    PrintTracePrefix(scope, header, info->closure(), info->code_kind());
+    PrintF(scope.file(), "[%s ", header);
+    info->closure()->ShortPrint(scope.file());
+    PrintF(scope.file(), " osr offset %d ", info->osr_offset().ToInt());
+    PrintF(scope.file(), " (target %s)", CodeKindToString(info->code_kind()));
   }
 
   static void PrintTracePrefix(const CodeTracer::Scope& scope,
@@ -995,8 +998,14 @@ bool GetOptimizedCodeLater(std::unique_ptr<OptimizedCompilationJob> job,
     PrintF(" for concurrent optimization.\n");
   }
 
-  if (CodeKindIsStoredInOptimizedCodeCache(code_kind)) {
+  if (CodeKindIsStoredInOptimizedCodeCache(code_kind) &&
+      !compilation_info->is_osr()) {
     function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
+  } else {
+    // For OSR, function may already have avaliable top-tier optimized code
+    DCHECK(function->has_feedback_vector());
+    function->feedback_vector().SetOptimizationMarker(
+        OptimizationMarker::kInOptimizationQueue);
   }
 
   // Note: Usually the active tier is expected to be Ignition at this point (in
@@ -1049,7 +1058,8 @@ MaybeHandle<CodeT> GetOptimizedCode(
     CodeKind code_kind, BytecodeOffset osr_offset = BytecodeOffset::None(),
     JavaScriptFrame* osr_frame = nullptr,
     GetOptimizedCodeResultHandling result_handling =
-        GetOptimizedCodeResultHandling::kDefault) {
+        GetOptimizedCodeResultHandling::kDefault,
+    int osr_depth = -1) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
 
   Handle<SharedFunctionInfo> shared(function->shared(), isolate);
@@ -1080,7 +1090,9 @@ MaybeHandle<CodeT> GetOptimizedCode(
   }
 
   // Check the optimized code cache (stored on the SharedFunctionInfo).
-  if (CodeKindIsStoredInOptimizedCodeCache(code_kind)) {
+  // For OSR, this is handled at GetOptimizedCodeForOSR.
+  if (CodeKindIsStoredInOptimizedCodeCache(code_kind) &&
+      osr_offset == BytecodeOffset::None()) {
     Handle<CodeT> cached_code;
     if (GetCodeFromOptimizedCodeCache(function, osr_offset, code_kind)
             .ToHandle(&cached_code)) {
@@ -1092,7 +1104,8 @@ MaybeHandle<CodeT> GetOptimizedCode(
 
   // Reset profiler ticks, function is no longer considered hot.
   DCHECK(shared->is_compiled());
-  function->feedback_vector().set_profiler_ticks(0);
+  if (osr_offset != BytecodeOffset::None())
+    function->feedback_vector().set_profiler_ticks(0);
 
   VMState<COMPILER> state(isolate);
   TimerEventScope<TimerEventOptimizeCode> optimize_code_timer(isolate);
@@ -1118,6 +1131,19 @@ MaybeHandle<CodeT> GetOptimizedCode(
   if (mode == ConcurrencyMode::kConcurrent) {
     if (GetOptimizedCodeLater(std::move(job), isolate, compilation_info,
                               code_kind, function)) {
+      if (osr_offset != BytecodeOffset::None()) {
+        DCHECK(isolate->concurrent_osr_enabled());
+        compilation_info->set_osr_depth(osr_depth);
+        isolate->set_has_background_osr(true);
+        if (FLAG_trace_osr) {
+          CodeTracer::Scope scope(isolate->GetCodeTracer());
+          PrintF(scope.file(), "[OSR - Concurrent compiling: ");
+          function->PrintName(scope.file());
+          PrintF(scope.file(), " at OSR bytecode offset %d]\n",
+                 osr_offset.ToInt());
+        }
+        return {};
+      }
       return ContinuationForConcurrentOptimization(isolate, function);
     }
   } else {
@@ -3228,13 +3254,42 @@ template Handle<SharedFunctionInfo> Compiler::GetSharedFunctionInfo(
     FunctionLiteral* literal, Handle<Script> script, LocalIsolate* isolate);
 
 // static
-MaybeHandle<CodeT> Compiler::GetOptimizedCodeForOSR(
-    Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset,
-    JavaScriptFrame* osr_frame) {
+MaybeHandle<CodeT> Compiler::GetOptimizedCodeForOSR(Isolate* isolate,
+                                                    Handle<JSFunction> function,
+                                                    BytecodeOffset osr_offset,
+                                                    JavaScriptFrame* osr_frame,
+                                                    int osr_depth) {
   DCHECK(!osr_offset.IsNone());
   DCHECK_NOT_NULL(osr_frame);
-  return GetOptimizedCode(isolate, function, ConcurrencyMode::kNotConcurrent,
-                          CodeKindForOSR(), osr_offset, osr_frame);
+  DCHECK(0 <= osr_depth && osr_depth <= AbstractCode::kMaxLoopNestingMarker);
+
+  CodeKind code_kind = CodeKindForOSR();
+
+  // Check the optimized code cache.
+  if (CodeKindIsStoredInOptimizedCodeCache(code_kind)) {
+    Handle<CodeT> cached_code;
+    if (GetCodeFromOptimizedCodeCache(function, osr_offset, code_kind)
+            .ToHandle(&cached_code)) {
+      CompilerTracer::TraceOptimizedCodeCacheHit(isolate, function, osr_offset,
+                                                 code_kind);
+      return cached_code;
+    }
+  }
+
+  DCHECK(!function->IsInOptimizationQueue());
+  Handle<SharedFunctionInfo> shared(function->shared(), isolate);
+  if (isolate->concurrent_osr_enabled() && isolate->has_background_osr()) {
+    return {};
+  }
+
+  return GetOptimizedCode(isolate, function,
+                          isolate->concurrent_osr_enabled() &&
+                                  !isolate->bootstrapper()->IsActive() &&
+                                  function->IsMarkedForConcurrentOptimization()
+                              ? ConcurrencyMode::kConcurrent
+                              : ConcurrencyMode::kNotConcurrent,
+                          code_kind, osr_offset, osr_frame,
+                          GetOptimizedCodeResultHandling::kDefault, osr_depth);
 }
 
 // static
@@ -3276,9 +3331,21 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
       if (V8_LIKELY(use_result)) {
         InsertCodeIntoOptimizedCodeCache(compilation_info);
         CompilerTracer::TraceCompletedJob(isolate, compilation_info);
-        compilation_info->closure()->set_code(*compilation_info->code(),
-                                              kReleaseStore);
+        if (!compilation_info->is_osr()) {
+          compilation_info->closure()->set_code(*compilation_info->code(),
+                                                kReleaseStore);
+        } else {
+          if (compilation_info->closure()->IsInOptimizationQueue() &&
+              !compilation_info->closure()->HasAvailableOptimizedCode()) {
+            compilation_info->closure()->SetOptimizationMarker(
+                OptimizationMarker::kCompileOptimizedConcurrent);
+          }
+          int osr_depth = compilation_info->osr_depth();
+          shared->GetBytecodeArray(isolate).set_osr_loop_nesting_level(
+              std::min({osr_depth + 1, AbstractCode::kMaxLoopNestingMarker}));
+        }
       }
+
       return CompilationJob::SUCCEEDED;
     }
   }

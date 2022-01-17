@@ -1466,11 +1466,15 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return baseline_batch_compiler_;
   }
 
-  bool concurrent_recompilation_enabled() {
+  bool concurrent_recompilation_enabled() const {
     // Thread is only available with flag enabled.
     DCHECK(optimizing_compile_dispatcher_ == nullptr ||
            FLAG_concurrent_recompilation);
     return optimizing_compile_dispatcher_ != nullptr;
+  }
+
+  bool concurrent_osr_enabled() const {
+    return concurrent_recompilation_enabled() && FLAG_concurrent_osr;
   }
 
   OptimizingCompileDispatcher* optimizing_compile_dispatcher() {
@@ -1652,6 +1656,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder() const {
     return builtins_constants_table_builder_;
   }
+
+  bool has_background_osr() const { return has_background_osr_; }
+  void set_has_background_osr(bool value) { has_background_osr_ = value; }
 
   // Hashes bits of the Isolate that are relevant for embedded builtins. In
   // particular, the embedded blob requires builtin Code object layout and the
@@ -2278,6 +2285,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Used during builtins compilation to build the builtins constants table,
   // which is stored on the root list prior to serialization.
   BuiltinsConstantsTableBuilder* builtins_constants_table_builder_ = nullptr;
+
+  bool has_background_osr_ = false;
 
   void InitializeDefaultEmbeddedBlob();
   void CreateAndSetEmbeddedBlob();
