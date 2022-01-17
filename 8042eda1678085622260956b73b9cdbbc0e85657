@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d6016e4_4602a69b",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "When I tried to accumulate the results with FixedArray, I find that the complexity of transitioning the elements kind is going beyond what the CL is trying to do:  the result array can be PACKED one whilst the original is HOLEY elements, or the result array can be arbitrary shape when switching from the fast path needs to the generic path and we have to handle the transition of elements kind without the ElementAccessor since it needs a holder object to save the tag.\n\nWhilst JSArray element accessors handled these conditions well, the pattern is also used in impls like [Array.prototype.filter](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/array-filter.tq;l\u003d125?q\u003dFastArrayFilter). I\u0027d be happy to continue to explore the optimization space in follow-up CL if you are ok with it.",
+      "parentUuid": "1b2ff52f_3b5696f3",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3a8fbbc_97972ea6",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 5
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "The table might grow, so you should do\n  groups \u003d OrderedHashMap::Add(isolate, groups, key, array);\n\nFor the same reason AddValueToKeyedGroups should also return Handle\u003cOrderedHashMap\u003e.",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73ebbbb_758636d2",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a8fbbc_97972ea6",
       "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "909ecdec_cb8b13fa",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1575,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "879575a4_296cb19b",
+      "range": {
+        "startLine": 1574,
+        "startChar": 0,
+        "endLine": 1575,
+        "endChar": 55
+      },
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4212c04_7164d649",
@@ -105,6 +165,30 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "Please get the Isolate once at the start of the function.",
+      "range": {
+        "startLine": 1577,
+        "startChar": 20,
+        "endLine": 1577,
+        "endChar": 39
+      },
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61d22fa_11b3aa66",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1577,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4212c04_7164d649",
       "range": {
         "startLine": 1577,
         "startChar": 20,
@@ -140,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75d5883e_3f13e8ec",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "The prodecure here is different with CheckArrayMapNotModified (previously IsFastArrayWitness): here it checks if the _prototype_ of the array object equals to the context\u0027s initial array prototype (and the initial array prototype is not changed), CheckArrayMapNotModified checks if the map is unmodified compared to previously memoed one, like elements kind not changed. I\u0027d find deduplicating these two functions may not be intuitive.",
+      "parentUuid": "4e0fdb92_5cda7bd8",
+      "range": {
+        "startLine": 1578,
+        "startChar": 0,
+        "endLine": 1582,
+        "endChar": 61
+      },
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "535cd4be_683f1e33",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 5
@@ -151,6 +259,30 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "I see this is ported from Torque, where the term \"witness\" refers to a transient type that gets invalidated by Torque\u0027s type system. In C++, this usage of \"witness\" is more confusing than helpful. I recommend renaming this RecheckIsFastArray or something.",
+      "range": {
+        "startLine": 1585,
+        "startChar": 23,
+        "endLine": 1585,
+        "endChar": 30
+      },
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f11b4ccb_cc8a46a2",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "535cd4be_683f1e33",
       "range": {
         "startLine": 1585,
         "startChar": 23,
@@ -178,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a8cfa1_14342680",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1610,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f33dba_5bb2fea2",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abde5c28_0e1676e5",
@@ -191,6 +341,24 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "Here and below, we should internalize propertyKey using factory-\u003eInternalizeName(), since it\u0027s going to be used as a hash table key and also as a property name in the return object.",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfcc05e_fb2756e4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1619,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abde5c28_0e1676e5",
       "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +382,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ded5287_17e0f15f",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "The map saved here is a reference to determine if the map of the array object is changed during the callbackfn.",
+      "parentUuid": "2fe65c4a_3513c3a9",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24a15ab0_d78e8e8b",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 5
@@ -225,6 +411,24 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "Nit: {} around multiline if statements.",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9192dd21_9e1e5e97",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a15ab0_d78e8e8b",
       "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +450,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00bd762_c395c152",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56884bcc_18e864be",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c36783_3302f384",
@@ -259,6 +481,24 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "Ditto on predicate -\u003e rawPropertyKey rename.",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e89330_e47a108a",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1646,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c36783_3302f384",
       "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -280,6 +520,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5d3c55_8fc226a0",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1734,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c799cd93_e57f34f8",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a639ef_971e3c32",
@@ -293,6 +551,24 @@
       "writtenOn": "2022-01-07T22:17:58Z",
       "side": 1,
       "message": "This should not be added. It\u0027s by design that the ElementsAccessor takes an InternalIndex instead of integers.\n\nSince you\u0027re accessing the ElementsAccessor for fast elements kind only, you can do\n\n  for (InternalIndex k : InternalIndex::Range(length)) { ... }",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70299ac1_f019a434",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-17T17:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a639ef_971e3c32",
       "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
