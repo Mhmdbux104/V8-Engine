@@ -86,6 +86,29 @@
       "parentUuid": "da7d645b_4f66facb",
       "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3f1085_f4228686",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T12:59:39Z",
+      "side": 1,
+      "message": "Why didn\u0027t this work? (Can\u0027t say I\u0027m surprised that there\u0027s some hurdle, but it\u0027s not obvious what\u0027s going wrong.)",
+      "range": {
+        "startLine": 1842,
+        "startChar": 6,
+        "endLine": 1842,
+        "endChar": 29
+      },
+      "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

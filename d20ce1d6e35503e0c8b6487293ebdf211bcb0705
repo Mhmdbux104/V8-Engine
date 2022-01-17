@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8034f071_670b67ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T12:59:39Z",
+      "side": 1,
+      "message": "Still LGTM, with a new comment 😊",
+      "revId": "d20ce1d6e35503e0c8b6487293ebdf211bcb0705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec73838a_8060b7f3",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1801,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T12:59:39Z",
+      "side": 1,
+      "message": "This function is UNREACHABLE when V8_COMPRESS_POINTERS\u003d\u003d0, so you\u0027ll need an #ifdef here to keep uncompressed builds debuggable, e.g.:\n\n  Tagged_t raw \u003d base::ReadUnalignedValue\u003cTagged_t\u003e(field_address);\n #if V8_COMPRESS_POINTERS\n  Address obj \u003d DecompressTaggedPointer(address(), raw);\n #else\n  Address obj \u003d raw;\n #endif\n  os \u003c\u003c Brief(Object(obj));",
+      "range": {
+        "startLine": 1801,
+        "startChar": 27,
+        "endLine": 1801,
+        "endChar": 50
+      },
+      "revId": "d20ce1d6e35503e0c8b6487293ebdf211bcb0705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
