@@ -33,6 +33,40 @@
       "message": "🥳 interpreter lgtm",
       "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0bc8f4_b193f7ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-17T08:17:56Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102d9aa3_a5d937d2",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1824,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-17T08:17:56Z",
+      "side": 1,
+      "message": "Isn\u0027t that already the case? For ppc, s390, ..., it\u0027s okay to remove the constant now and wait for ports to be updated.",
+      "revId": "925c5047bc68d9fcbad058449286ea3bff1e477f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
