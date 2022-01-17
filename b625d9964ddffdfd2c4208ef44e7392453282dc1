@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8494821_cdb1abdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-17T14:58:37Z",
+      "side": 1,
+      "message": "Nice! There are no handles that support multi-threading atm.",
+      "revId": "b625d9964ddffdfd2c4208ef44e7392453282dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f03eebbf_905edc5b",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-01-17T14:16:14Z",
       "side": 1,
       "message": "the new_space() check wasn\u0027t done previously. Not sure if this matters",
+      "range": {
+        "startLine": 1391,
+        "startChar": 6,
+        "endLine": 1391,
+        "endChar": 27
+      },
+      "revId": "b625d9964ddffdfd2c4208ef44e7392453282dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a448a7f_42b55071",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1391,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-17T14:58:37Z",
+      "side": 1,
+      "message": "I think this is fine (actually even more correct).",
+      "parentUuid": "f03eebbf_905edc5b",
       "range": {
         "startLine": 1391,
         "startChar": 6,
