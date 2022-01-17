@@ -39,6 +39,30 @@
       },
       "revId": "eb0293f7afd7c4c5eee45d950070931f20ff977e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f76ea69b_fa15c08c",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-01-17T13:41:36Z",
+      "side": 1,
+      "message": "Done (2,3,4 bullets), thanks.",
+      "parentUuid": "fdcb74c2_a5557393",
+      "range": {
+        "startLine": 880,
+        "startChar": 4,
+        "endLine": 880,
+        "endChar": 11
+      },
+      "revId": "eb0293f7afd7c4c5eee45d950070931f20ff977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
