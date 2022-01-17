@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d855e7_659536dc",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T10:00:56Z",
+      "side": 1,
+      "message": "While you\u0027re here, please fix this typo: s/2/3/.",
+      "range": {
+        "startLine": 441,
+        "startChar": 63,
+        "endLine": 441,
+        "endChar": 64
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6511edb3_60138642",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T10:00:56Z",
+      "side": 1,
+      "message": "Is it possible to get rid of this, so that integer-literal.h is indeed only used by Torque and v8_initializers?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ab3ae6_6e414051",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T10:00:56Z",
+      "side": 1,
+      "message": "This is dead code now.",
+      "range": {
+        "startLine": 161,
+        "startChar": 22,
+        "endLine": 161,
+        "endChar": 41
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10cc1c93_cd4388df",
+        "filename": "tools/debug_helper/debug-macro-shims.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T10:00:56Z",
+      "side": 1,
+      "message": "Full path please.",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

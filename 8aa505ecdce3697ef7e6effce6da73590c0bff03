@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9954c3d6_431f124e",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-17T10:00:56Z",
+      "side": 1,
+      "message": "I think that:\n- you forgot to git-add/upload integer-literal-inl.h\n- you forgot to update BUILD.bazel\n- moving a single function (I guess?) to the -inl.h while keeping the main .h at ~200 lines doesn\u0027t really move the needle. I was hoping there\u0027d be a lot more that could be moved out of the header.\n\nAvoiding a base-\u003ebigint dependency is probably good.",
+      "parentUuid": "be2809ea_86fec242",
+      "range": {
+        "startLine": 4834,
+        "startChar": 4,
+        "endLine": 4834,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3aa2b92_f6d8e949",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 7
