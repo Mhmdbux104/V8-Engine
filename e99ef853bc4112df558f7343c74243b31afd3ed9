@@ -109,6 +109,30 @@
       },
       "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b1cb77_8b54f394",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-17T15:45:45Z",
+      "side": 1,
+      "message": "Nothing, this was some rebase mistake, thanks for pointing it out.",
+      "parentUuid": "1a3f1085_f4228686",
+      "range": {
+        "startLine": 1842,
+        "startChar": 6,
+        "endLine": 1842,
+        "endChar": 29
+      },
+      "revId": "e99ef853bc4112df558f7343c74243b31afd3ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
