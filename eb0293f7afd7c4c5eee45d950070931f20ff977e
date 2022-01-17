@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c755ae_f63e9f22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-17T11:57:00Z",
+      "side": 1,
+      "message": "lgtm, great catch!\n\nSee suggestion below.",
+      "revId": "eb0293f7afd7c4c5eee45d950070931f20ff977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdcb74c2_a5557393",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-17T11:57:00Z",
+      "side": 1,
+      "message": "Suggestion:\n- Add a static GetStackStart() to Stack (src/heap/base/stack.h)\n- Allow late binding (setter) of stack_start for Stack\n- Add a Stack to OnStackTracedNodeSpace\n- Refer to Stack::GetStackStart() and Stack::IsOnStack() from GlobalHandles\n\nwdyt?",
+      "range": {
+        "startLine": 880,
+        "startChar": 4,
+        "endLine": 880,
+        "endChar": 11
+      },
+      "revId": "eb0293f7afd7c4c5eee45d950070931f20ff977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
