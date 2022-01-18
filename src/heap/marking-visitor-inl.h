@@ -538,6 +538,32 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   return size;
 }
 
+// ===========================================================================
+// Objects that need special handling due to external pointers
+// ===========================================================================
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitDataObject(
+    Map map, HeapObject object) {
+  ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
+  if (!visitor->ShouldVisit(object)) return 0;
+  int size = map.instance_size();
+  if (visitor->ShouldVisitMapPointer()) {
+    visitor->VisitMapPointer(object);
+  }
+  // The following types have external pointers, which must be visited.
+  if (object.IsExternalOneByteString()) {
+    ExternalOneByteString::BodyDescriptor::IterateBody(map, object, size,
+                                                       visitor);
+  } else if (object.IsExternalTwoByteString()) {
+    ExternalTwoByteString::BodyDescriptor::IterateBody(map, object, size,
+                                                       visitor);
+  } else if (object.IsForeign()) {
+    Foreign::BodyDescriptor::IterateBody(map, object, size, visitor);
+  }
+  return size;
+}
+
 }  // namespace internal
 }  // namespace v8
 
