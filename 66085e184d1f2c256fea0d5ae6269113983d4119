@@ -16,6 +16,46 @@
       "message": "Relanding https://chromium-review.googlesource.com/c/v8/v8/+/3364356, fixing a bad data race.",
       "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a62876_e6d8ebc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-18T14:42:15Z",
+      "side": 1,
+      "message": "LGTM, please run trybots including\n v8_linux64_tsan_isolates_rel_ng\nand\n v8_linux64_tsan_rel_ng\n(not sure if they\u0027re included by default). Thanks!",
+      "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c92a4c5_037e0cc5",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-18T14:42:15Z",
+      "side": 1,
+      "message": "Let\u0027s leave a comment with a few words (or a link to some explanation) why referencing the kFastCApiObject from the global scope directly works, unlike returning it from a static getter.\n\nIf I\u0027m correct, the difference comes from the static declaration of the `static FastCApiObject\u0026 self` variable in the old version, right? If not, then I\u0027m confused and would love to see why it works anyway 😊",
+      "range": {
+        "startLine": 652,
+        "startChar": 2,
+        "endLine": 652,
+        "endChar": 17
+      },
+      "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
