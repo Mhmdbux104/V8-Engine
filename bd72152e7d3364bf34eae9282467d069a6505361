@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cea331e_fee0392d",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-18T14:29:07Z",
+      "side": 1,
+      "message": "Hi Paolo, I think this definition of the FastCApiObject instance is the root cause of the possible data race TSAN warned us about. The --isolate flag of d8 roughly takes the same script that d8 is started with and executes it second time in a background thread, exactly to help flesh out possible multithreading issues.\n\n- Suggestion 1:\nI introduced the `thread_local` storage as a fix for a similar issue in https://chromium-review.googlesource.com/c/v8/v8/+/2790174/1..9, but because the variable is declared in a namespace, it seems \u0027static\u0027 is not implicit for this object, as I mistakenly assumed when suggesting to use a static getter. I\u0027m tempted now to suggest declaring it as `thread_local static` and keeping the static getter as it is, but I\u0027m not entirely sure if that won\u0027t cause even more issues or undefined behaviour. For instance, will the static method refer to the correct object initialized for the thread it\u0027s being executed from? As per https://en.cppreference.com/w/cpp/language/storage_duration, in this case we\u0027ll have a thread storage duration (which is fine, as long as the same isolate only accesses it from a single thread, which is currently the case) and internal linkage: \"When used in a declaration at namespace scope, it specifies internal linkage.\" (reading about \u0027static\u0027 here: https://en.cppreference.com/w/cpp/language/storage_duration). If you happen to have more context about the `thread_local static` situation, please go for this solution.\n\n- Suggestion 2:\nIn my reland where I saw the similar issue, Camillo suggested alternatively \"to use internal fields of the CreateObject (now CreateFastCAPIObject) to store the call_counts and supports_fp_params_ values\". In this case we\u0027re interested in obtaining the FastCApiObject instance itself, rather than its members, so another possible solution would be to store the JS object it\u0027s wrapped in as a Global handle in the PerIsolateData, after it gets created in CreateFastCAPIObject (right now we create it as a Local there and just set some properties to it, please see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/d8/d8-test.cc;l\u003d623;drc\u003d6ab842f884402704a0fe05ba375d89f6b892cfea). Then we could use `internal::IsolateFromNeverReadOnlySpaceObject` to obtain the internal Isolate from the receiver in AddAllFastCallbackNoOptions, but again I\u0027m not sure if its implication that the object is never in ReadOnlySpace will hold true both for undefined and for the global proxy. I\u0027ll try to find out and ping back here.",
+      "range": {
+        "startLine": 653,
+        "startChar": 0,
+        "endLine": 653,
+        "endChar": 44
+      },
+      "revId": "bd72152e7d3364bf34eae9282467d069a6505361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
