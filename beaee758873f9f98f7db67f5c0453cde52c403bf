@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d53133b_f70bcf18",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-18T22:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e256fe7_fec87d72",
+      "range": {
+        "startLine": 108,
+        "startChar": 24,
+        "endLine": 108,
+        "endChar": 41
+      },
+      "revId": "beaee758873f9f98f7db67f5c0453cde52c403bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32902776_dc016eb9",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-18T10:31:31Z",
       "side": 1,
       "message": "Now that WeakObjects is used, why would we actually need to change color?\n\n- We are not traversing recursively but the caller only executed a single Visit() call.\n- No There\u0027s no 2-pass approach needed with a default black state.\n- Just treating evey object as white and returning true on the transitions should work?",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "beaee758873f9f98f7db67f5c0453cde52c403bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f376450a_ef609224",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-18T22:30:31Z",
+      "side": 1,
+      "message": "Thanks for the advice! My worry was that somebody might do something like the following in MarkingVisitorBase, and expect it to work:\n\n  void WhiteToGreyAndWhatever(HeapObject obj) {\n    if (concrete_visitor()-\u003eWhiteToGrey(obj)) {\n      Whatever(obj);\n    }\n  }\n\n  void Whatever(HeapObject obj) {\n    // Check preconditions\n    DCHECK(concrete_visitor()-\u003eIsGrey(obj));\n\n    // Do stuff with obj...\n  }\n\nIf we\u0027re okay with breaking that sort of pattern, then yes, we can not only simplify the code here, but also provide a better result, because we can correctly report self-references and cases where an object contains both strong and weak references to the same target.\n\nI\u0027ve updated to not track colors in patchset 12. I didn\u0027t encounter any runtime failures (such as the imaginary DCHECK in the code above) due to the colors not updating, so everything seems okay.",
+      "parentUuid": "32902776_dc016eb9",
       "range": {
         "startLine": 41,
         "startChar": 5,

@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5cc2ecf_72b2fb3d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-18T22:30:31Z",
+      "side": 1,
+      "message": "Yep, I\u0027ll add one 😊",
+      "parentUuid": "b9f7121b_222a3d23",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f59af41_ee868d59",
         "filename": "src/heap/heap.cc",
         "patchSetId": 7
@@ -585,6 +609,30 @@
       "side": 1,
       "message": "(I\u0027d like to understand this).\n\nWeakObjects is only a collection of worklists (I think it initializes ~10 heap::base::Worklist classes which should be cheap these days.). What HeapObjects are constructed there?",
       "parentUuid": "b8049b30_61d7bbc8",
+      "range": {
+        "startLine": 2474,
+        "startChar": 36,
+        "endLine": 2474,
+        "endChar": 55
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "786cc312_75682203",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-18T22:30:31Z",
+      "side": 1,
+      "message": "Thanks for following up again! I tried again with a stack-local WeakObjects instance, and the performance is fine, so what changed? I have two unconfirmed guesses:\n\n* When I profiled this part last time, my build was based on an old version before you updated WeakObjects to use heap::base::Worklist. In that version, each Worklist eagerly allocated 8 workers * 2 segments * 64 entries, which is a lot of HeapObject instances to default-initialize.\n* I also might have had slow dchecks enabled; I don\u0027t remember.\n\nAnyhow, constructing WeakObjects is plenty fast now, so I\u0027ll remove this.",
+      "parentUuid": "bbbb415a_847d135e",
       "range": {
         "startLine": 2474,
         "startChar": 36,
