@@ -16,6 +16,24 @@
       "message": "Hi Milad, this test caused problems in multiple configurations and got the CL reverted, so I will remove it altogether in the reland.",
       "revId": "e247626727128cdfd1f84b27820b761801ab8b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb2f726_4878d91a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-18T15:41:52Z",
+      "side": 1,
+      "message": "Hi Manos. Not a problem, thanks for your help.",
+      "parentUuid": "f3781364_7d711e8d",
+      "revId": "e247626727128cdfd1f84b27820b761801ab8b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
