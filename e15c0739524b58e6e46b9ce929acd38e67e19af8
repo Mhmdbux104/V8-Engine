@@ -69,6 +69,24 @@
       "parentUuid": "a828e55b_5147ff7a",
       "revId": "e15c0739524b58e6e46b9ce929acd38e67e19af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5889d295_99264d03",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-18T07:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03060417_4231d1c9",
+      "revId": "e15c0739524b58e6e46b9ce929acd38e67e19af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

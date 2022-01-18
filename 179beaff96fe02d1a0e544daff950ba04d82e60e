@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ce3bb8_d474b487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-18T07:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d9e2bb_3e95ddf2",
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd7ddad2_aa32f13f",
@@ -49,6 +67,30 @@
       "writtenOn": "2022-01-13T12:28:06Z",
       "side": 1,
       "message": "please make this an enum",
+      "range": {
+        "startLine": 5577,
+        "startChar": 36,
+        "endLine": 5577,
+        "endChar": 64
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fd8586_eb87f030",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5577,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-18T07:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd7ddad2_aa32f13f",
       "range": {
         "startLine": 5577,
         "startChar": 36,
@@ -298,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e66691f_da93d1b6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5601,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-18T07:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b554b7dd_991bfa4e",
+      "range": {
+        "startLine": 5592,
+        "startChar": 0,
+        "endLine": 5601,
+        "endChar": 5
+      },
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4ee43be_0ae9c1ab",
@@ -329,6 +395,24 @@
       "side": 1,
       "message": "As I understood it, you\u0027re performing two optimisations here -- one is peeling the check out (which I agree looks like it won\u0027t do much) and the other is performing Smi operations directly where possible, without Smi-\u003eint32-\u003eSmi conversions. I don\u0027t have a strong opinion on whether this latter optimisation is still worth it.",
       "parentUuid": "d4ee43be_0ae9c1ab",
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c500b370_abd8e6eb",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-18T07:46:46Z",
+      "side": 1,
+      "message": "What about BitwiseAnd/Or/Xor? I think it is safe to use existing Smi operations and keep this part of changes in the latest patchset.",
+      "parentUuid": "07aa6c1d_b0630613",
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
