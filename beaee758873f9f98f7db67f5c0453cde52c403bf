@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b999c30_fdf1e7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-18T10:31:31Z",
+      "side": 1,
+      "message": "Thanks, I think this is almost there on the marker side",
+      "revId": "beaee758873f9f98f7db67f5c0453cde52c403bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e256fe7_fec87d72",
+        "filename": "src/heap/marking-visitor.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-18T10:31:31Z",
+      "side": 1,
+      "message": "super nit: decl order (static before others)",
+      "range": {
+        "startLine": 108,
+        "startChar": 24,
+        "endLine": 108,
+        "endChar": 41
+      },
+      "revId": "beaee758873f9f98f7db67f5c0453cde52c403bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32902776_dc016eb9",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-18T10:31:31Z",
+      "side": 1,
+      "message": "Now that WeakObjects is used, why would we actually need to change color?\n\n- We are not traversing recursively but the caller only executed a single Visit() call.\n- No There\u0027s no 2-pass approach needed with a default black state.\n- Just treating evey object as white and returning true on the transitions should work?",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 41,
+        "endChar": 13
+      },
+      "revId": "beaee758873f9f98f7db67f5c0453cde52c403bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c75966_f42d8f51",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-18T10:31:31Z",
+      "side": 1,
+      "message": "Awesome if it works that way!",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 4
+      },
+      "revId": "beaee758873f9f98f7db67f5c0453cde52c403bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

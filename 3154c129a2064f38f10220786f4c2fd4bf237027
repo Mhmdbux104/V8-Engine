@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9f7121b_222a3d23",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-18T10:31:31Z",
+      "side": 1,
+      "message": "I guess if [3] added a test somewhere that would break :)",
+      "parentUuid": "ca28eb56_0fd80d4c",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f59af41_ee868d59",
         "filename": "src/heap/heap.cc",
         "patchSetId": 7
@@ -537,6 +561,30 @@
       "side": 1,
       "message": "Great point, thanks! The slowness comes from running a bunch of constructors and destructors for HeapObject and various HeapObject subclasses. Obviously debug-build speed is not super high priority, but performance was bad enough that I got quite bored waiting for it 😊. Rather than persisting the state on the Heap itself, I think that we can easily hide this state in an object owned by the HeapSnapshotGenerator, which would be automatically cleaned up by the end of HeapProfiler::TakeSnapshot.",
       "parentUuid": "e95bd7c1_e9150e3f",
+      "range": {
+        "startLine": 2474,
+        "startChar": 36,
+        "endLine": 2474,
+        "endChar": 55
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbbb415a_847d135e",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-18T10:31:31Z",
+      "side": 1,
+      "message": "(I\u0027d like to understand this).\n\nWeakObjects is only a collection of worklists (I think it initializes ~10 heap::base::Worklist classes which should be cheap these days.). What HeapObjects are constructed there?",
+      "parentUuid": "b8049b30_61d7bbc8",
       "range": {
         "startLine": 2474,
         "startChar": 36,
