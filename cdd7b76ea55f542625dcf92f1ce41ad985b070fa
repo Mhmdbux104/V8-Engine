@@ -16,6 +16,23 @@
       "message": "Hi, shu, toon. This is a part of v8 ShadowRealm implementation to move the console APIs out from the default globals. The console APIs are moved to the context extras binding object as they can be snapshotted (whilst extensions can\u0027t). However, this would result in compatibility issues with v8 embedders: try jobs shows that it is breaking Node.js and blink for missing console API from globals, obv. which is expected in the case. Do you have any suggestions regarding a patch that would result in breaking changes to embedders in v8?",
       "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1261304a_64627a7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-01-18T09:06:16Z",
+      "side": 1,
+      "message": "Camillo, can you come up with something here?",
+      "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
