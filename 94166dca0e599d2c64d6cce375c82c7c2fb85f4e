@@ -235,6 +235,30 @@
       },
       "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d4959f_1effae9b",
+        "filename": "tools/debug_helper/debug-macro-shims.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-18T13:21:25Z",
+      "side": 1,
+      "message": "Oh yeah that could help!",
+      "parentUuid": "505f93b2_a6d0ee85",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
