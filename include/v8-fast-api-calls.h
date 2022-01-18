@@ -532,10 +532,6 @@ class V8_EXPORT CFunction {
   };
 };
 
-struct V8_DEPRECATED("Use v8::Local<v8::Value> instead.") ApiObject {
-  uintptr_t address;
-};
-
 /**
  * A struct which may be passed to a fast call callback, like so:
  * \code
