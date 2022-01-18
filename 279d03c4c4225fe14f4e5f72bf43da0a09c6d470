@@ -196,6 +196,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb37501_4e30cad1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-18T03:20:56Z",
+      "side": 1,
+      "message": "Opened https://bugs.chromium.org/p/v8/issues/detail?id\u003d12548 to follow up.",
+      "parentUuid": "d44c88ed_8fb77881",
+      "revId": "279d03c4c4225fe14f4e5f72bf43da0a09c6d470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67482a61_4c75ac5d",
