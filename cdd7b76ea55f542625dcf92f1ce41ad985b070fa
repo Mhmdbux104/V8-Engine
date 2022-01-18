@@ -33,6 +33,23 @@
       "message": "Camillo, can you come up with something here?",
       "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de91dd58_de21aae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-18T09:12:22Z",
+      "side": 1,
+      "message": "I think this has to land as a two-step CL over two v8 versions to give all embedders a chance to migrate.",
+      "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
