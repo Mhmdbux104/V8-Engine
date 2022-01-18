@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed9ef2d_da411202",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-18T13:02:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "83643aa1_ebee1fe8",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23ab3ae6_6e414051",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "Removed it, that wasn\u0027t necessary anyway and I cannot even remember to have added this.",
       "parentUuid": "10cc1c93_cd4388df",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505f93b2_a6d0ee85",
+        "filename": "tools/debug_helper/debug-macro-shims.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-18T13:02:27Z",
+      "side": 1,
+      "message": "I find it nice to have\n\n   \"clangd.arguments\": [\n       \"-header-insertion\u003dnever\"  // More annoying than helpful\n   ],\n\nin ~/.config/Code/User/settings.json :-)",
+      "parentUuid": "f0a9a7b9_0933fb7d",
       "range": {
         "startLine": 11,
         "startChar": 9,
