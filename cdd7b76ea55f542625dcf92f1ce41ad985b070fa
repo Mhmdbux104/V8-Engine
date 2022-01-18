@@ -50,6 +50,24 @@
       "message": "I think this has to land as a two-step CL over two v8 versions to give all embedders a chance to migrate.",
       "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab9d510_a3eaa2ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-18T09:21:33Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! By \"two-step CL\", do you mean that we should land a CL first which do not break and encourages embedders to migrate, then in a later v8 version we land the CL that removes the old behavior?",
+      "parentUuid": "de91dd58_de21aae0",
+      "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
