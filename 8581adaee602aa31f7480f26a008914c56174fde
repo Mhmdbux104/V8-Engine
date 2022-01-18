@@ -87,6 +87,24 @@
       "parentUuid": "0e01225c_a66ca95c",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e41b32_f9b4c31c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-18T22:02:46Z",
+      "side": 1,
+      "message": "Thank you for the information.\n\nI think (in the case of AIX) it would be equal to just add a `munmap(address, size);` before this line to de-allocate the region before reallocating it again with the new flags, would that be correct?",
+      "parentUuid": "03934cfd_cb4c9f8a",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
