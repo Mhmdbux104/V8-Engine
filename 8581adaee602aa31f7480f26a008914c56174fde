@@ -69,6 +69,24 @@
       "message": "Hi Samuel,\n\nI have a question about your recent CL https://crrev.com/c/3386801 which is related to this implementation of `DecommitPages`.\n\nOn AIX, calling mmap with MAP_FIXED on a pre allocated address will fail (it returns -1 instead of just discarding the pages, it will only work as above if special env variables are set).\n\nIs the purpose of `DecommitPages` to zero-out the memory or de-allocate it? In which case why munmap can\u0027t be used?",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03934cfd_cb4c9f8a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-18T20:58:40Z",
+      "side": 1,
+      "message": "Hi! the use case of DecommitPages is quite specific. Assuming we have an existing mapping, then we want to\n- Free up any physical pages backing that mapping\n- Change the permissions to PROT_NONE\n- Guarantee that the pages will be zero-initialized on next access (after changing the permissions again)\n- *Keep the virtual address space of the mapping reserved*\n\nThe last point is the reason why we can\u0027t use munmap here. In particular, for the V8 sandbox (https://docs.google.com/document/d/1FM4fQmIhEqPG8uGp5o9A-mnPB5BOeScZYpkHjo0KKA8/edit?usp\u003dsharing) we need to be able to \"free\" pages inside the sandbox, but without \"making holes\" in the mapping backing the sandbox. Otherwise, unrelated data could end up inside the sandbox, which would break its security properties. Does that answer your question? Happy to elaborate further if that\u0027d be helpful!",
+      "parentUuid": "0e01225c_a66ca95c",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
