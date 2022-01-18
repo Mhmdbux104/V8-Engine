@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4abfa773_e09d44b3",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4834,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-18T12:50:27Z",
+      "side": 1,
+      "message": "Ooops. Added the missing file and changed BUILD.bazel accordingly.\nI moved a number of additional function implementations to the -inl.h file.",
+      "parentUuid": "9954c3d6_431f124e",
+      "range": {
+        "startLine": 4834,
+        "startChar": 4,
+        "endLine": 4834,
+        "endChar": 36
+      },
+      "revId": "8aa505ecdce3697ef7e6effce6da73590c0bff03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3aa2b92_f6d8e949",
         "filename": "src/numbers/integer-literal.h",
         "patchSetId": 7

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0091ce_ce14a66b",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-18T12:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67d855e7_659536dc",
+      "range": {
+        "startLine": 441,
+        "startChar": 63,
+        "endLine": 441,
+        "endChar": 64
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6511edb3_60138642",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-17T10:00:56Z",
       "side": 1,
       "message": "Is it possible to get rid of this, so that integer-literal.h is indeed only used by Torque and v8_initializers?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83643aa1_ebee1fe8",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-18T12:50:27Z",
+      "side": 1,
+      "message": "Managed to remove it from this file.",
+      "parentUuid": "6511edb3_60138642",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "919ea45f_22e3a376",
+        "filename": "src/numbers/integer-literal.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-18T12:50:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23ab3ae6_6e414051",
+      "range": {
+        "startLine": 161,
+        "startChar": 22,
+        "endLine": 161,
+        "endChar": 41
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10cc1c93_cd4388df",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-01-17T10:00:56Z",
       "side": 1,
       "message": "Full path please.",
+      "range": {
+        "startLine": 11,
+        "startChar": 9,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "94166dca0e599d2c64d6cce375c82c7c2fb85f4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a9a7b9_0933fb7d",
+        "filename": "tools/debug_helper/debug-macro-shims.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-01-18T12:50:27Z",
+      "side": 1,
+      "message": "Removed it, that wasn\u0027t necessary anyway and I cannot even remember to have added this.",
+      "parentUuid": "10cc1c93_cd4388df",
       "range": {
         "startLine": 11,
         "startChar": 9,
