@@ -415,6 +415,24 @@
       "parentUuid": "07aa6c1d_b0630613",
       "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17abb561_2ba4a240",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-18T09:37:02Z",
+      "side": 1,
+      "message": "I agree that this makes sense.",
+      "parentUuid": "c500b370_abd8e6eb",
+      "revId": "179beaff96fe02d1a0e544daff950ba04d82e60e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

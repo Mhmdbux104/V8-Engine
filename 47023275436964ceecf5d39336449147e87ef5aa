@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81f2e44_27585136",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-18T09:37:02Z",
+      "side": 1,
+      "message": "ok great, just a few nits and I think this is ready to land. Thanks for all the discussion!",
+      "revId": "47023275436964ceecf5d39336449147e87ef5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c03a758_d1ef5b4c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5566,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-18T09:37:02Z",
+      "side": 1,
+      "message": "nit: make this HeapObject since it\u0027s a known pointer.",
+      "range": {
+        "startLine": 5566,
+        "startChar": 34,
+        "endLine": 5566,
+        "endChar": 40
+      },
+      "revId": "47023275436964ceecf5d39336449147e87ef5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36405a2d_799ebb82",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-18T09:37:02Z",
+      "side": 1,
+      "message": "nit: non-general, right? or \"non-overflowing\", or just \"valid inputs\"",
+      "range": {
+        "startLine": 637,
+        "startChar": 16,
+        "endLine": 637,
+        "endChar": 23
+      },
+      "revId": "47023275436964ceecf5d39336449147e87ef5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e345ec_933267ba",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-18T09:37:02Z",
+      "side": 1,
+      "message": "similar to above",
+      "range": {
+        "startLine": 662,
+        "startChar": 16,
+        "endLine": 662,
+        "endChar": 23
+      },
+      "revId": "47023275436964ceecf5d39336449147e87ef5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77a494f_04811871",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-18T09:37:02Z",
+      "side": 1,
+      "message": "here actually you could just DCHECK the input shift value, right? Check whether it\u0027s \u003c 32?",
+      "range": {
+        "startLine": 688,
+        "startChar": 4,
+        "endLine": 688,
+        "endChar": 14
+      },
+      "revId": "47023275436964ceecf5d39336449147e87ef5aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
