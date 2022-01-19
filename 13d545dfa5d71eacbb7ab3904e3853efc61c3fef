@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eece0d7_a65f31c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-19T17:06:15Z",
+      "side": 1,
+      "message": "Hi Igor. Would you please also review this CL as you are the file owner, thank you.",
+      "revId": "13d545dfa5d71eacbb7ab3904e3853efc61c3fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
