@@ -105,6 +105,24 @@
       "parentUuid": "03934cfd_cb4c9f8a",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d50aaf_0499a40e",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-19T10:09:55Z",
+      "side": 1,
+      "message": "Yeah that would probably work (most of the time). The issue is that there\u0027s now a race condition IIUC: another thread could place another mapping at the same address after the munmap but before the mmap. This will probably rarely happen during normal operations (but would then most likely lead to a hard-to-debug crash later on), but it could be fairly easy for an attacker to trigger this on purpose, undermining the security properties of the sandbox. So if this is the only way to get it to work, then I think we should `CHECK` that the mmap after the munmap succeeds, and otherwise crash the process, which probably isn\u0027t great, but still better than the alternatives.",
+      "parentUuid": "96e41b32_f9b4c31c",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
