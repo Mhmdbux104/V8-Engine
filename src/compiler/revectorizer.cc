@@ -30,7 +30,6 @@ namespace compiler {
 
 #endif
 ///////////// static method
-// test relation chain
 
 static bool IsLoad(Node* node) {
   if (node->opcode() == IrOpcode::kProtectedLoad ||
