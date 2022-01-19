@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a3ecc4_07f8882a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-19T01:18:10Z",
+      "side": 1,
+      "message": "Class scopes are the worst, second only to function parameter expression scopes.",
+      "revId": "885efcb294808c33387814d1724aa4c6e77f60d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
