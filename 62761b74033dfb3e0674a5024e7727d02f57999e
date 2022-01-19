@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1377367_37d78cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-19T12:59:09Z",
+      "side": 1,
+      "message": "@Camillo, could you PTAL at the src/d8 change? This is an extension of an old TSAN fix you suggested, using thread_local.",
+      "revId": "62761b74033dfb3e0674a5024e7727d02f57999e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

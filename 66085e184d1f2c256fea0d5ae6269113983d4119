@@ -104,6 +104,30 @@
       },
       "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7373dd88_c29c82e7",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-19T12:59:09Z",
+      "side": 1,
+      "message": "Thanks for the explanation, now it makes a lot of sense! It was somewhat hairy to check, but it\u0027s interesting to see when TLS is accessed and when - not.",
+      "parentUuid": "ac884c94_cfc872b6",
+      "range": {
+        "startLine": 652,
+        "startChar": 2,
+        "endLine": 652,
+        "endChar": 17
+      },
+      "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
