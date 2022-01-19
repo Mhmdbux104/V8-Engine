@@ -480,13 +480,13 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionForTopTier) {
 
 RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
   HandleScope handle_scope(isolate);
-  DCHECK(args.length() == 0 || args.length() == 1);
+  DCHECK(args.length() == 0 || args.length() == 1 || args.length() == 2);
 
   Handle<JSFunction> function;
 
-  // The optional parameter determines the frame being targeted.
+  // The first optional parameter determines the frame being targeted.
   int stack_depth = 0;
-  if (args.length() == 1) {
+  if (args.length() >= 1) {
     if (!args[0].IsSmi()) return CrashUnlessFuzzing(isolate);
     stack_depth = args.smi_at(0);
   }
@@ -524,18 +524,40 @@ RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
-  // Ensure that the function is marked for non-concurrent optimization, so that
-  // subsequent runs don't also optimize.
-  if (FLAG_trace_osr) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(), "[OSR - OptimizeOsr marking ");
-    function->ShortPrint(scope.file());
-    PrintF(scope.file(), " for non-concurrent optimization]\n");
+  // The second parameter determines whether compile concurrently of
+  // non-concurrently
+  bool concurrent = false;
+  if (args.length() == 2) {
+    if (!args[1].IsBoolean()) return CrashUnlessFuzzing(isolate);
+    CHECK(args[1].IsBoolean());
+    concurrent = args[1].IsTrue(isolate);
   }
-  IsCompiledScope is_compiled_scope(
-      function->shared().is_compiled_scope(isolate));
-  JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
-  function->MarkForOptimization(ConcurrencyMode::kNotConcurrent);
+
+  if (!concurrent) {
+    // Ensure that the function is marked for non-concurrent optimization, so
+    // that subsequent runs don't also optimize.
+    if (FLAG_trace_osr) {
+      CodeTracer::Scope scope(isolate->GetCodeTracer());
+      PrintF(scope.file(), "[OSR - OptimizeOsr marking ");
+      function->ShortPrint(scope.file());
+      PrintF(scope.file(), " for non-concurrent optimization]\n");
+    }
+    IsCompiledScope is_compiled_scope(
+        function->shared().is_compiled_scope(isolate));
+    JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
+    function->MarkForOptimization(ConcurrencyMode::kNotConcurrent);
+  } else {
+    if (FLAG_trace_osr) {
+      CodeTracer::Scope scope(isolate->GetCodeTracer());
+      PrintF(scope.file(), "[OSR - OptimizeOsr marking ");
+      function->ShortPrint(scope.file());
+      PrintF(scope.file(), " for concurrent optimization]\n");
+    }
+    IsCompiledScope is_compiled_scope(
+        function->shared().is_compiled_scope(isolate));
+    JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
+    function->MarkForOptimization(ConcurrencyMode::kConcurrent);
+  }
 
   // Make the profiler arm all back edges in unoptimized code.
   if (it.frame()->is_unoptimized()) {
@@ -543,7 +565,6 @@ RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
         UnoptimizedFrame::cast(it.frame()),
         AbstractCode::kMaxLoopNestingMarker);
   }
-
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
