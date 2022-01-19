@@ -33,6 +33,24 @@
       "message": "lgtm. I\u0027m a bit weirded out by the fact that we go through a JSMessage object as an intermediary, but I guess that\u0027s how we have already been dealing with this.",
       "revId": "b2b18cfff573c36f3f0b742480c9c683a6d1b046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58709633_afaf480b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-01-19T08:22:39Z",
+      "side": 1,
+      "message": "I forgot to include the design doc in the CL description: https://bit.ly/runtime-get-exception-details\n\nIn theory we could probably re-implement parts of the v8::Message creation code on the inspector side so the ExceptionDetails are solely created from the stack trace. There would be subtle differences though (e.g. for the source location of syntax errors) and we would duplicate code already present on the isolate.",
+      "parentUuid": "dde70630_4051b999",
+      "revId": "b2b18cfff573c36f3f0b742480c9c683a6d1b046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
