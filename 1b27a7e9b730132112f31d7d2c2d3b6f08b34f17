@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa06182a_be770ca4",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-19T07:48:57Z",
+      "side": 1,
+      "message": "Since we are already changing the marking visitor a bit, what do you all think of having an additional call for weak references: AddWeakRetainerForReferenceSummarizer? Then we wouldn\u0027t need to iterate all weak_object kinds here and a bottleneck for weak references could be nice to have in the future.\n\nI suspect it\u0027s also a bit more likely that we add this additional call in the marking visitor in the future compared to updating code here in the reference-summarizer.cc should we ever add more weak object kinds.",
+      "revId": "1b27a7e9b730132112f31d7d2c2d3b6f08b34f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
