@@ -639,6 +639,7 @@ void SLPTree::DumpPackNodes() {
 }
 
 //////////////////////////////////////////////////////
+// test
 SLPScheduler::SLPScheduler(SLPTree* slp) { slp_ = slp; }
 
 bool SLPScheduler::SameBasicBlock(Node* node_a, Node* node_b) {
