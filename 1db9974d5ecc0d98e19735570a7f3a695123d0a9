@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1db9974d5ecc0d98e19735570a7f3a695123d0a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69d6417_5472c6d6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2959,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-19T13:30:13Z",
+      "side": 1,
+      "message": "Do we need to DCHECK that the host is null here?",
+      "revId": "1db9974d5ecc0d98e19735570a7f3a695123d0a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
