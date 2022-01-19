@@ -117,6 +117,30 @@
       },
       "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf411ba_c2ed9167",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-19T11:24:10Z",
+      "side": 1,
+      "message": "OK, let\u0027s pause this CL for now. I\u0027ll implement the inverse logic, like we discussed privately, and come back either with a new patch here or with a different CL.",
+      "parentUuid": "a6479ce4_8c505391",
+      "range": {
+        "startLine": 1950,
+        "startChar": 12,
+        "endLine": 1950,
+        "endChar": 40
+      },
+      "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
