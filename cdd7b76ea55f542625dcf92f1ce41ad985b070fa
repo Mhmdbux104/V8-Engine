@@ -68,6 +68,24 @@
       "parentUuid": "de91dd58_de21aae0",
       "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a75ac74_7daf3ff4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-19T09:12:45Z",
+      "side": 1,
+      "message": "Yes exactly (sorry, my sentence wasn\u0027t particularly clear) :):\n\nStep 1: Refactor code to prepare moving console creation (and migrated d8 already)\nStep 2: Migrated important embedders\n- chrome\n- node (see https://v8.dev/docs/node-integration)\nStep 3: Wait for at least 1 full release cycle\nStep 4: Remove the old code",
+      "parentUuid": "0ab9d510_a3eaa2ca",
+      "revId": "cdd7b76ea55f542625dcf92f1ce41ad985b070fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
