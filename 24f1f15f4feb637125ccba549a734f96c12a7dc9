@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "24f1f15f4feb637125ccba549a734f96c12a7dc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fcbc54_8882e8b5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-19T12:54:01Z",
+      "side": 1,
+      "message": "Did you mean to name this or the other HostDefinedOptions below differently? Is this version needed at all? I see that GetHostDefinedOptions is deprecated, but the HostDefinedOptions that returns Local\u003cData\u003e below is public.",
+      "range": {
+        "startLine": 2158,
+        "startChar": 28,
+        "endLine": 2158,
+        "endChar": 46
+      },
+      "revId": "24f1f15f4feb637125ccba549a734f96c12a7dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
