@@ -956,7 +956,14 @@ VisitResult ImplementationVisitor::Visit(FloatingPointLiteralExpression* expr) {
 VisitResult ImplementationVisitor::Visit(IntegerLiteralExpression* expr) {
   const Type* result_type = TypeOracle::GetIntegerLiteralType();
   std::stringstream str;
-  str << "IntegerLiteral(" << expr->value << ")";
+  if (expr->value.IsRepresentableAs<int64_t>()) {
+    str << "IntegerLiteral(" << expr->value << ")";
+  } else if (expr->value.IsRepresentableAs<uint64_t>()) {
+    str << "IntegerLiteral(" << expr->value << "ull)";
+  } else {
+    // Can add support for this should this be required.
+    UNREACHABLE();
+  }
   return VisitResult{result_type, str.str()};
 }
 
