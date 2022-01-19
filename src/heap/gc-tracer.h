@@ -112,10 +112,6 @@ class V8_EXPORT_PRIVATE GCTracer {
     static bool NeedsYoungEpoch(ScopeId id);
 
    private:
-#if DEBUG
-    void AssertMainThread();
-#endif  // DEBUG
-
     GCTracer* tracer_;
     ScopeId scope_;
     ThreadKind thread_kind_;
@@ -197,6 +193,18 @@ class V8_EXPORT_PRIVATE GCTracer {
     // Holds details for incremental marking scopes.
     IncrementalMarkingInfos
         incremental_marking_scopes[Scope::NUMBER_OF_INCREMENTAL_SCOPES];
+  };
+
+  class RestoreUnfinishedFullGCScope {
+   public:
+    explicit RestoreUnfinishedFullGCScope(GCTracer* tracer);
+    ~RestoreUnfinishedFullGCScope();
+    RestoreUnfinishedFullGCScope(const RestoreUnfinishedFullGCScope&) = delete;
+    RestoreUnfinishedFullGCScope& operator=(
+        const RestoreUnfinishedFullGCScope&) = delete;
+
+   private:
+    GCTracer* tracer_;
   };
 
   static const int kThroughputTimeFrameMs = 5000;
@@ -352,7 +360,6 @@ class V8_EXPORT_PRIVATE GCTracer {
 #ifdef V8_RUNTIME_CALL_STATS
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats();
 #endif  // defined(V8_RUNTIME_CALL_STATS)
-
   CollectionEpoch CurrentEpoch(Scope::ScopeId id);
 
  private:
@@ -374,6 +381,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   FRIEND_TEST(GCTracerTest, RecordGCSumHistograms);
   FRIEND_TEST(GCTracerTest, RecordMarkCompactHistograms);
   FRIEND_TEST(GCTracerTest, RecordScavengerHistograms);
+  FRIEND_TEST(GCTracerTest, RestoreUnfinishedFullGCScope);
 
   struct BackgroundCounter {
     double total_duration_ms;
@@ -428,6 +436,12 @@ class V8_EXPORT_PRIVATE GCTracer {
   void ReportIncrementalMarkingStepToRecorder();
   void ReportYoungCycleToRecorder();
 
+  void SaveUnfinishedFullGC();
+
+#if DEBUG
+  void AssertMainThread();
+#endif  // DEBUG
+
   // Pointer to the heap that owns this tracer.
   Heap* heap_;
 
@@ -437,6 +451,10 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Previous tracer event.
   Event previous_;
+
+  // The event of an unfinished full GC cycle. Restored and populated when
+  // sweeping is finished, possibly during a later cycle.
+  Event unfinished_full_;
 
   // Size of incremental marking steps (in bytes) accumulated since the end of
   // the last mark compact GC.
@@ -493,6 +511,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::RingBuffer<BytesAndDuration> recorded_embedder_generation_allocations_;
   base::RingBuffer<double> recorded_survival_ratios_;
 
+  bool unfinished_full_cycle_pending_ = false;
   bool metrics_report_pending_ = false;
 
   v8::metrics::GarbageCollectionFullMainThreadBatchedIncrementalMark

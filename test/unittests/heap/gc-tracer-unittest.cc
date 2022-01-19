@@ -237,6 +237,7 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
           .duration);
 
   // Round 2. Numbers should be reset.
+  tracer->unfinished_full_cycle_pending_ = false;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 13);
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 15);
   tracer->Start(GarbageCollector::MARK_COMPACTOR,
@@ -302,6 +303,7 @@ TEST_F(GCTracerTest, IncrementalMarkingSpeed) {
             tracer->IncrementalMarkingSpeedInBytesPerMillisecond());
 
   // Round 2.
+  tracer->unfinished_full_cycle_pending_ = false;
   tracer->AddIncrementalMarkingStep(2000, 1000);
   tracer->Start(GarbageCollector::MARK_COMPACTOR,
                 GarbageCollectionReason::kTesting, "collector unittest");
@@ -550,6 +552,40 @@ TEST_F(GCTracerTest, RecordGCSumHistograms) {
   tracer->RecordGCSumCounters(atomic_pause_duration);
   EXPECT_EQ(15, GcHistogram::Get("V8.GCMarkCompactor")->Total());
   GcHistogram::CleanUp();
+}
+
+TEST_F(GCTracerTest, RestoreUnfinishedFullGCScope) {
+  GCTracer* tracer = i_isolate()->heap()->tracer();
+  tracer->ResetForTesting();
+
+  tracer->Start(GarbageCollector::MARK_COMPACTOR,
+                GarbageCollectionReason::kTesting, "collector unittest");
+  tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 100);
+  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  EXPECT_DOUBLE_EQ(100.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
+  EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_SWEEP]);
+  EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::SCAVENGER]);
+
+  tracer->Start(GarbageCollector::SCAVENGER, GarbageCollectionReason::kTesting,
+                "collector unittest");
+  tracer->AddScopeSample(GCTracer::Scope::SCAVENGER, 10);
+  EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
+  EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_SWEEP]);
+  EXPECT_DOUBLE_EQ(10.0, tracer->current_.scopes[GCTracer::Scope::SCAVENGER]);
+
+  {
+    GCTracer::RestoreUnfinishedFullGCScope scope(tracer);
+    tracer->AddScopeSample(GCTracer::Scope::MC_SWEEP, 200);
+    EXPECT_DOUBLE_EQ(100.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
+    EXPECT_DOUBLE_EQ(200.0, tracer->current_.scopes[GCTracer::Scope::MC_SWEEP]);
+    EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::SCAVENGER]);
+  }
+
+  tracer->AddScopeSample(GCTracer::Scope::SCAVENGER, 10);
+  tracer->Stop(GarbageCollector::SCAVENGER);
+  EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
+  EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_SWEEP]);
+  EXPECT_DOUBLE_EQ(20.0, tracer->current_.scopes[GCTracer::Scope::SCAVENGER]);
 }
 
 }  // namespace internal

@@ -5,6 +5,7 @@
 #include "src/heap/gc-tracer.h"
 
 #include <cstdarg>
+#include <utility>
 
 #include "include/v8-metrics.h"
 #include "src/base/atomic-utils.h"
@@ -66,6 +67,19 @@ CollectionEpoch GCTracer::CurrentEpoch(Scope::ScopeId scope_id) {
   }
 }
 
+#if DEBUG
+void GCTracer::AssertMainThread() {
+  Isolate* isolate = heap_->isolate();
+  Isolate* shared_isolate = isolate->shared_isolate();
+  ThreadId thread_id = ThreadId::Current();
+
+  // Either run on isolate's main thread or on the current main thread of the
+  // shared isolate during shared GCs.
+  DCHECK(isolate->thread_id() == thread_id ||
+         (shared_isolate && shared_isolate->thread_id() == thread_id));
+}
+#endif  // DEBUG
+
 GCTracer::Scope::Scope(GCTracer* tracer, ScopeId scope, ThreadKind thread_kind)
     : tracer_(tracer), scope_(scope), thread_kind_(thread_kind) {
   start_time_ = tracer_->MonotonicallyIncreasingTimeInMs();
@@ -73,7 +87,7 @@ GCTracer::Scope::Scope(GCTracer* tracer, ScopeId scope, ThreadKind thread_kind)
   if (V8_LIKELY(!TracingFlags::is_runtime_stats_enabled())) return;
   if (thread_kind_ == ThreadKind::kMain) {
 #if DEBUG
-    AssertMainThread();
+    tracer_->AssertMainThread();
 #endif  // DEBUG
     runtime_stats_ =
         tracer_->heap_->isolate()->counters()->runtime_call_stats();
@@ -92,7 +106,7 @@ GCTracer::Scope::~Scope() {
 
   if (thread_kind_ == ThreadKind::kMain) {
 #if DEBUG
-    AssertMainThread();
+    tracer_->AssertMainThread();
 #endif  // DEBUG
 
     tracer_->AddScopeSample(scope_, duration_ms);
@@ -114,19 +128,6 @@ GCTracer::Scope::~Scope() {
   runtime_stats_->Leave(&timer_);
 #endif  // defined(V8_RUNTIME_CALL_STATS)
 }
-
-#if DEBUG
-void GCTracer::Scope::AssertMainThread() {
-  Isolate* isolate = tracer_->heap_->isolate();
-  Isolate* shared_isolate = isolate->shared_isolate();
-  ThreadId thread_id = ThreadId::Current();
-
-  // Either run on isolate's main thread or on the current main thread of the
-  // shared isolate during shared GCs.
-  DCHECK(isolate->thread_id() == thread_id ||
-         (shared_isolate && shared_isolate->thread_id() == thread_id));
-}
-#endif  // DEBUG
 
 const char* GCTracer::Scope::Name(ScopeId id) {
 #define CASE(scope)  \
@@ -193,10 +194,27 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
   return "Unknown Event Type";
 }
 
+GCTracer::RestoreUnfinishedFullGCScope::RestoreUnfinishedFullGCScope(
+    GCTracer* tracer)
+    : tracer_(tracer) {
+#if DEBUG
+  tracer_->AssertMainThread();
+#endif  // DEBUG
+  if (!tracer_->unfinished_full_cycle_pending_) return;
+  std::swap(tracer_->current_, tracer_->unfinished_full_);
+}
+
+GCTracer::RestoreUnfinishedFullGCScope::~RestoreUnfinishedFullGCScope() {
+  if (!tracer_->unfinished_full_cycle_pending_) return;
+  std::swap(tracer_->current_, tracer_->unfinished_full_);
+  tracer_->unfinished_full_cycle_pending_ = false;
+}
+
 GCTracer::GCTracer(Heap* heap)
     : heap_(heap),
       current_(Event::START, GarbageCollectionReason::kUnknown, nullptr),
       previous_(current_),
+      unfinished_full_(current_),
       incremental_marking_bytes_(0),
       incremental_marking_duration_(0.0),
       incremental_marking_start_time_(0.0),
@@ -231,6 +249,7 @@ void GCTracer::ResetForTesting() {
   current_ = Event(Event::START, GarbageCollectionReason::kTesting, nullptr);
   current_.end_time = MonotonicallyIncreasingTimeInMs();
   previous_ = current_;
+  unfinished_full_ = current_;
   ResetIncrementalMarkingCounters();
   allocation_time_ms_ = 0.0;
   new_space_allocation_counter_bytes_ = 0.0;
@@ -433,6 +452,8 @@ void GCTracer::Stop(GarbageCollector collector) {
       current_.type == Event::MINOR_MARK_COMPACTOR) {
     ReportYoungCycleToRecorder();
     if (FLAG_trace_gc_ignore_scavenger) return;
+  } else {
+    SaveUnfinishedFullGC();
   }
 
   if (FLAG_trace_gc_nvp) {
@@ -454,6 +475,12 @@ void GCTracer::Stop(GarbageCollector collector) {
                          TRACE_EVENT_SCOPE_THREAD, "stats",
                          TRACE_STR_COPY(heap_stats.str().c_str()));
   }
+}
+
+void GCTracer::SaveUnfinishedFullGC() {
+  DCHECK(!unfinished_full_cycle_pending_);
+  unfinished_full_ = current_;
+  unfinished_full_cycle_pending_ = true;
 }
 
 void GCTracer::NotifySweepingCompleted() {
