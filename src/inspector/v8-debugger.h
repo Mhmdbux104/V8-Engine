@@ -17,7 +17,6 @@
 #include "src/inspector/protocol/Debugger.h"
 #include "src/inspector/protocol/Forward.h"
 #include "src/inspector/protocol/Runtime.h"
-#include "src/inspector/v8-debugger-id.h"
 #include "src/inspector/v8-debugger-script.h"
 
 namespace v8_inspector {

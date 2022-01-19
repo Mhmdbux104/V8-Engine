@@ -14,7 +14,6 @@
 #include "src/base/macros.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/string-16.h"
-#include "src/inspector/v8-debugger-id.h"
 
 namespace v8 {
 class Context;
