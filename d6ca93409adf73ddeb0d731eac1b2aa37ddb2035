@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6555d96_2ebb753c",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-19T10:28:56Z",
+      "side": 1,
+      "message": "We cannot nest. For the first full GC cycle, unfinished_full_cycle_pending_ will be false. In that case, the several EnsureFinished methods in CompleteSweepingFull will do nothing. There\u0027s also nothing to restore here, so this scope should be a no-op. I guess it wouldn\u0027t hurt to restore a dummy event, but I prefer it like this.",
+      "parentUuid": "ef85fd4a_f6461280",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 55
+      },
+      "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb5825fc_8fef2c81",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-19T10:03:59Z",
       "side": 1,
       "message": "Shouldn\u0027t that scope cover a young GC event? We want to temporarily stash away a full GC while the young GC is running.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 12,
+        "endLine": 1950,
+        "endChar": 40
+      },
+      "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17542d0f_5048b142",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-19T10:28:56Z",
+      "side": 1,
+      "message": "The full GC event is stashed by calling SaveUnfinishedFullGC from GCTracer::Stop, when the full GC is about to return, having scheduled concurrent sweeping. This will have happened before the young GC cycle starts.\n\nThe young GC cycles don\u0027t need to restore anything. CompleteSweepingYoung will add to the current event (that is, the young GC event):\n\n- ABS: array buffer sweeping\n- SI: sweep iterability\n- SJ: sweeping job --- only when it has already been finished and reported!",
+      "parentUuid": "bb5825fc_8fef2c81",
       "range": {
         "startLine": 1950,
         "startChar": 12,
