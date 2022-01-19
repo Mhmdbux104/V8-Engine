@@ -20,6 +20,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/map-updater.h"
+#include "src/objects/megadom-handler-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball.h"
 #include "src/objects/property-cell.h"
@@ -437,6 +438,12 @@ MinimorphicLoadPropertyAccessFeedback::MinimorphicLoadPropertyAccessFeedback(
   DCHECK(IsLoadICKind(slot_kind));
 }
 
+MegaDOMPropertyAccessFeedback::MegaDOMPropertyAccessFeedback(
+    FunctionTemplateInfoRef info_ref, FeedbackSlotKind slot_kind)
+    : ProcessedFeedback(kMegaDOMPropertyAccess, slot_kind), info_(info_ref) {
+  DCHECK(IsLoadICKind(slot_kind));
+}
+
 NamedAccessFeedback::NamedAccessFeedback(NameRef const& name,
                                          ZoneVector<MapRef> const& maps,
                                          FeedbackSlotKind slot_kind)
@@ -582,6 +589,22 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
     return *zone()->New<MinimorphicLoadPropertyAccessFeedback>(
         *name, kind, CanonicalPersistentHandle(handler.object()), maps,
         HasMigrationTargets(maps));
+  }
+
+  if (nexus.ic_state() == InlineCacheState::MEGADOM) {
+    DCHECK(maps.empty());
+    MaybeObjectHandle maybe_handler = nexus.ExtractMegaDOMHandler();
+    if (!maybe_handler.is_null()) {
+      Handle<MegaDomHandler> handler =
+          Handle<MegaDomHandler>::cast(maybe_handler.object());
+      if (!handler->accessor()->IsCleared()) {
+        Handle<FunctionTemplateInfo> accessor(
+            FunctionTemplateInfo::cast(handler->accessor().GetHeapObject()),
+            isolate());
+        FunctionTemplateInfoRef info = MakeRef(this, accessor);
+        return *zone()->New<MegaDOMPropertyAccessFeedback>(info, kind);
+      }
+    }
   }
 
   // If no maps were found for a non-megamorphic access, then our maps died
@@ -1036,6 +1059,12 @@ MinimorphicLoadPropertyAccessFeedback const&
 ProcessedFeedback::AsMinimorphicPropertyAccess() const {
   CHECK_EQ(kMinimorphicPropertyAccess, kind());
   return *static_cast<MinimorphicLoadPropertyAccessFeedback const*>(this);
+}
+
+MegaDOMPropertyAccessFeedback const&
+ProcessedFeedback::AsMegaDOMPropertyAccess() const {
+  CHECK_EQ(kMegaDOMPropertyAccess, kind());
+  return *static_cast<MegaDOMPropertyAccessFeedback const*>(this);
 }
 
 LiteralFeedback const& ProcessedFeedback::AsLiteral() const {
