@@ -56,6 +56,30 @@
       },
       "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98d1fb2_e8b7fbe4",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-19T08:42:51Z",
+      "side": 1,
+      "message": "Actually I am not sure the fix is correct. The tests are passing in the v8_linux64_tsan_isolates_rel_ng and v8_linux64_tsan_rel_ng trybots but I don\u0027t understand why. I was assuming that there might have been a problem accessing a TLS variable from a static function, but I checked with godbolt and with similar code:\n\n  struct FastCApiObject { int foo \u003d 3; };\n  thread_local FastCApiObject kFastCApiObject;\n  class C {\n  public:  \n   static FastCApiObject\u0026 instance() { return kFastCApiObject; }\n   //...\n  };\n  int main() {\n    return C::instance().foo;\n  }\n\nClang generates code that does get the instance from TLS:\n\n  main:                                   # @main\n        mov     eax, dword ptr fs:[kFastCApiObject@TPOFF]\n        ret\nTLS wrapper function for kFastCApiObject:                  # @TLS wrapper function for kFastCApiObject\n        mov     rax, qword ptr fs:[0]\n        lea     rax, [rax + kFastCApiObject@TPOFF]\n        ret\nkFastCApiObject:\n        .long   3                               # 0x3\n\nSo the original code should have worked.\nAnd yet the error https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8824702751710658305/+/u/Check__flakes_/fast-api-calls-wasm shows clearly that the other thread that runs the test script ends up writing into the kFastCApiObject from the main thread TLS:\n\n  WARNING: ThreadSanitizer: data race (pid\u003d19105)\n    Write of size 4 at 0x7f7c5aaaf740 by main thread:\n    #0 reset_counts src/d8/d8-test.cc:617:22 (d8+0x506e8f) (BuildId: 07e3166ec2e49798)\n    WARNING: ThreadSanitizer: data race (pid\u003d19105)\n  Write of size 4 at 0x7f7c5aaaf740 by main thread:\n    #0 reset_counts src/d8/d8-test.cc:617:22 (d8+0x506e8f) (BuildId: 07e3166ec2e49798)\n    #1 v8::(anonymous namespace)::FastCApiObject::ResetCounts(...)\n  ...\n\n  Previous write of size 4 at 0x7f7c5aaaf740 by thread T8:\n    #0 v8::(anonymous namespace)::FastCApiObject::AddAllFastCallbackNoOptions(v8::Local\u003cv8::Object\u003e, bool, int, unsigned int, long, unsigned long, float, double) src/d8/d8-test.cc:104:26 (d8+0x5060e1) (BuildId: 07e3166ec2e49798)\n    #1 \u003cnull\u003e \u003cnull\u003e (0x7ea650781bd4)\n    #2 v8::internal::Execution::CallScript(...)\n    ...\n\nMight it be a compiler bug? I need to investigate more...",
+      "parentUuid": "8c92a4c5_037e0cc5",
+      "range": {
+        "startLine": 652,
+        "startChar": 2,
+        "endLine": 652,
+        "endChar": 17
+      },
+      "revId": "66085e184d1f2c256fea0d5ae6269113983d4119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
