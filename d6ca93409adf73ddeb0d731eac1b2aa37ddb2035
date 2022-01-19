@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef85fd4a_f6461280",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-19T10:03:59Z",
+      "side": 1,
+      "message": "Where can we nest?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 55
+      },
+      "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb5825fc_8fef2c81",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-19T10:03:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t that scope cover a young GC event? We want to temporarily stash away a full GC while the young GC is running.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 12,
+        "endLine": 1950,
+        "endChar": 40
+      },
+      "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
