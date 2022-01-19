@@ -2155,6 +2155,10 @@ Local<Value> ScriptOrModule::GetResourceName() {
   return ToApiHandle<Value>(val);
 }
 
+Local<Data> ScriptOrModule::HostDefinedOptions() {
+  return GetHostDefinedOptions.As<Data>();
+}
+
 Local<PrimitiveArray> ScriptOrModule::GetHostDefinedOptions() {
   return HostDefinedOptions().As<PrimitiveArray>();
 }
