@@ -93,6 +93,30 @@
       },
       "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6479ce4_8c505391",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-19T10:31:46Z",
+      "side": 1,
+      "message": "Can we inverse the logic to stash the state iff\n- a full GC is running\n- we currently execute a Scavenge\n\nI think that would be easier to follow as we only need to stash state away for exactly that case.",
+      "parentUuid": "17542d0f_5048b142",
+      "range": {
+        "startLine": 1950,
+        "startChar": 12,
+        "endLine": 1950,
+        "endChar": 40
+      },
+      "revId": "d6ca93409adf73ddeb0d731eac1b2aa37ddb2035",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
