@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ac1c63_5d3a5628",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-19T01:55:00Z",
+      "side": 1,
+      "message": "Opened https://chromium-review.googlesource.com/c/v8/v8/+/3400149 to cover the known gap in test coverage.",
+      "parentUuid": "e5cc2ecf_72b2fb3d",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "3154c129a2064f38f10220786f4c2fd4bf237027",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f59af41_ee868d59",
