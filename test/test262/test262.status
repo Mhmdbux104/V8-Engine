@@ -376,6 +376,9 @@
   # https://github.com/tc39/test262/pull/3261
   'built-ins/Temporal/Calendar/from/calendar-string-not-builtin': [FAIL],
 
+  'built-ins/Temporal/Instant/compare/instant-string': [SKIP],
+  'built-ins/Temporal/Instant/compare/instant-string-multiple-offsets': [SKIP],
+
   # Calendar.dateAdd with null instead of undefined
   # https://github.com/tc39/test262/issues/3262
   'built-ins/Temporal/Duration/prototype/add/calendar-dateadd-called-with-options-undefined': [FAIL],
@@ -827,9 +830,6 @@
   'built-ins/Temporal/Duration/prototype/with/branding': [FAIL],
   'built-ins/Temporal/Duration/prototype/with/subclassing-ignored': [FAIL],
   'built-ins/Temporal/Instant/basic': [FAIL],
-  'built-ins/Temporal/Instant/compare/argument-zoneddatetime': [FAIL],
-  'built-ins/Temporal/Instant/compare/instant-string': [FAIL],
-  'built-ins/Temporal/Instant/compare/instant-string-multiple-offsets': [FAIL],
   'built-ins/Temporal/Instant/from/argument-zoneddatetime': [FAIL],
   'built-ins/Temporal/Instant/fromEpochMicroseconds/basic': [FAIL],
   'built-ins/Temporal/Instant/fromEpochMicroseconds/subclassing-ignored': [FAIL],
@@ -861,10 +861,6 @@
   'built-ins/Temporal/Instant/prototype/epochSeconds/basic': [FAIL],
   'built-ins/Temporal/Instant/prototype/epochSeconds/branding': [FAIL],
   'built-ins/Temporal/Instant/prototype/equals/argument-wrong-type': [FAIL],
-  'built-ins/Temporal/Instant/prototype/equals/argument-zoneddatetime': [FAIL],
-  'built-ins/Temporal/Instant/prototype/equals/branding': [FAIL],
-  'built-ins/Temporal/Instant/prototype/equals/instant-string': [FAIL],
-  'built-ins/Temporal/Instant/prototype/equals/instant-string-multiple-offsets': [FAIL],
   'built-ins/Temporal/Instant/prototype/round/branding': [FAIL],
   'built-ins/Temporal/Instant/prototype/round/options-wrong-type': [FAIL],
   'built-ins/Temporal/Instant/prototype/round/roundingincrement-nan': [FAIL],
