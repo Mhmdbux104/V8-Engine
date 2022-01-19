@@ -511,8 +511,19 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
     bool should_record;
     uint32_t offset;
   };
+
   static RecordRelocSlotInfo PrepareRecordRelocSlot(Code host, RelocInfo* rinfo,
                                                     HeapObject target);
+  static RecordRelocSlotInfo PrepareRecordSharedRelocSlot(Code host,
+                                                          RelocInfo* rinfo,
+                                                          HeapObject target);
+
+  template <typename T>
+  static RecordRelocSlotInfo PrepareRecordRelocSlotCommon(T condition,
+                                                          Code host,
+                                                          RelocInfo* rinfo,
+                                                          HeapObject target);
+
   static void RecordRelocSlot(Code host, RelocInfo* rinfo, HeapObject target);
   V8_INLINE static void RecordSlot(HeapObject object, ObjectSlot slot,
                                    HeapObject target);

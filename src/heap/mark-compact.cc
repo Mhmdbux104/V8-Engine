@@ -2950,13 +2950,37 @@ bool MarkCompactCollector::IsOnEvacuationCandidate(MaybeObject obj) {
 MarkCompactCollector::RecordRelocSlotInfo
 MarkCompactCollector::PrepareRecordRelocSlot(Code host, RelocInfo* rinfo,
                                              HeapObject target) {
+  return PrepareRecordRelocSlotCommon(
+      [](RelocInfo* rinfo, Page* source_page, Page* target_page) {
+        return target_page->IsEvacuationCandidate() &&
+               (rinfo->host().is_null() ||
+                !source_page->ShouldSkipEvacuationSlotRecording());
+      },
+      host, rinfo, target);
+}
+
+MarkCompactCollector::RecordRelocSlotInfo
+MarkCompactCollector::PrepareRecordSharedRelocSlot(Code host, RelocInfo* rinfo,
+                                                   HeapObject target) {
+  return PrepareRecordRelocSlotCommon(
+      [](RelocInfo* rinfo, Page* source_page, Page* target_page) {
+        DCHECK(!source_page->InSharedHeap());
+        return target_page->InSharedHeap();
+      },
+      host, rinfo, target);
+}
+
+template <typename T>
+MarkCompactCollector::RecordRelocSlotInfo
+MarkCompactCollector::PrepareRecordRelocSlotCommon(T condition, Code host,
+                                                   RelocInfo* rinfo,
+                                                   HeapObject target) {
   RecordRelocSlotInfo result;
   result.should_record = false;
   Page* target_page = Page::FromHeapObject(target);
   Page* source_page = Page::FromHeapObject(host);
-  if (target_page->IsEvacuationCandidate() &&
-      (rinfo->host().is_null() ||
-       !source_page->ShouldSkipEvacuationSlotRecording())) {
+  if (condition(rinfo, source_page, target_page)) {
+    CHECK(!rinfo->host().is_null());
     RelocInfo::Mode rmode = rinfo->rmode();
     Address addr = rinfo->pc();
     SlotType slot_type = SlotTypeForRelocInfoMode(rmode);
