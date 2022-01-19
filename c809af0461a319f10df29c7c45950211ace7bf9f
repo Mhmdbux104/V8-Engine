@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab9f89c_0f80b9d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-19T12:11:09Z",
+      "side": 1,
+      "message": "PTAL. Dynamic map checks will be in a followup.",
+      "revId": "c809af0461a319f10df29c7c45950211ace7bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
