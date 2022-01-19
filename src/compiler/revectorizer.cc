@@ -31,6 +31,8 @@ namespace compiler {
 #endif
 ///////////// static method
 
+//Test relation chain
+
 static bool IsLoad(Node* node) {
   if (node->opcode() == IrOpcode::kProtectedLoad ||
       node->opcode() == IrOpcode::kLoad ||
@@ -605,18 +607,238 @@ SLPTree::PackNode* SLPTree::BuildTreeRec(const std::vector<Node*>& node_group,
   return nullptr;
 }
 
-bool SLPTree::EstimateTreeCost() { UNIMPLEMENTED(); }
+bool SLPTree::EstimateTreeCost() {
+  TRACE("enter %s\n", __func__);
+
+  int save = 0, cost = 0;
+  NodeSet uses;
+  std::unordered_set<PackNode const*> visited;
+  for (auto& p : NodeToPackNode) {
+    PackNode const* E = p.second;
+    if (visited.find(E) != visited.end()) continue;
+
+    if (E->Nodes[0]->op()->opcode() != IrOpcode::kLoadTransform &&
+        !IsSplat(E->Nodes)) {
+      save += (E->Nodes.size() - 1) * E->GetBranchFreq();
+      TRACE("The nodes #%d,%s freq: %d.\n", E->Nodes[0]->id(),
+            E->Nodes[0]->op()->mnemonic(), E->GetBranchFreq());
+    }
+
+    if (E->Nodes[0]->op()->opcode() == IrOpcode::kExtractF128) continue;
+
+    for (int i = 0; i < E->Nodes.size(); i++) {
+      if (i > 0 && E->Nodes[i] == E->Nodes[0]) continue;
+      for (auto edge : E->Nodes[i]->use_edges()) {
+        if (NodeProperties::IsValueEdge(edge)) {
+          Node* useNode = edge.from();
+          if (!GetPackNode(useNode) && !(useNode->uses().empty()) &&
+              uses.insert(E->Nodes[i]).second) {
+            TRACE("External use edge: (%d:%s) -> (%d:%s)\n", useNode->id(),
+                  useNode->op()->mnemonic(), E->Nodes[i]->id(),
+                  E->Nodes[i]->op()->mnemonic());
+            cost++;
+          }
+        }
+      }
+    }
+
+    visited.insert(E);
+  }
+
+  TRACE("  save: %d, cost: %d\n", save, cost);
+  return save > cost;
+}
 
 void SLPTree::SetEffectInput(PackNode* E, int index, Node*& input) {
-  UNIMPLEMENTED();
+  DCHECK(E->Nodes[0] == E->Nodes[1] ||
+         NodeProperties::GetEffectInput(E->Nodes[0]) == E->Nodes[1] ||
+         NodeProperties::GetEffectInput(E->Nodes[1]) == E->Nodes[0]);
+  for (int i = 0; i < E->Nodes.size(); i++) {
+    Node* node128 = E->Nodes[i];
+    // We assumed there's no effect edge to the 3rd node inbetween
+    // Scanning till find the other effect outside Entry
+    PackNode* effect = GetPackNode(node128->InputAt(index));
+    if (effect == E) continue;
+    if (effect)
+      E->SetOperand(index, effect);
+    else
+      input = node128->InputAt(index);
+    break;
+  }
 }
 
 void SLPTree::SetMemoryOpInputs(base::SmallVector<Node*, 2>& inputs,
                                 PackNode* E, int effect_index) {
-  UNIMPLEMENTED();
+  Node* node = E->Nodes[0];
+  // Keep addressing inputs
+  inputs[0] = node->InputAt(0);
+  inputs[1] = node->InputAt(1);
+  // value input is default dead.
+  SetEffectInput(E, effect_index, inputs[effect_index]);
+  // control input
+  inputs[effect_index + 1] = node->InputAt(effect_index + 1);
 }
 
-Node* SLPTree::VectorizeTree(PackNode* E) { UNIMPLEMENTED(); }
+Node* SLPTree::VectorizeTree(PackNode* E) {
+  TRACE("enter %s with PackNode\n", __func__);
+
+  if (E->RevectorizedNode) {
+    TRACE("Diamond merged for #%d:%s\n", E->Nodes[0]->id(),
+          E->Nodes[0]->op()->mnemonic());
+    return E->RevectorizedNode;
+  }
+
+  Node* node = E->Nodes[0];
+  IrOpcode::Value op = node->opcode();
+
+  TRACE("vectorize #%d:%s, input count: %d\n", node->id(),
+        node->op()->mnemonic(), node->InputCount());
+
+  int count = node->InputCount();
+  const Operator* NewOp = nullptr;
+  Node* dead = mcgraph()->Dead();
+  base::SmallVector<Node*, 2> inputs(count);
+  for (int i = 0; i < count; i++) inputs[i] = dead;
+
+  switch (op) {
+    case IrOpcode::kPhi: {
+      DCHECK_EQ(PhiRepresentationOf(node->op()),
+                MachineRepresentation::kSimd128);
+      NewOp =
+          mcgraph_->common()->Phi(MachineRepresentation::kSimd256, count - 1);
+      inputs[count - 1] = NodeProperties::GetControlInput(node);
+      break;
+    }
+    case IrOpcode::kLoopExitValue: {
+      DCHECK_EQ(LoopExitValueRepresentationOf(node->op()),
+                MachineRepresentation::kSimd128);
+      NewOp =
+          mcgraph_->common()->LoopExitValue(MachineRepresentation::kSimd256);
+      inputs[count - 1] = NodeProperties::GetControlInput(node);
+      break;
+    }
+    case IrOpcode::kF32x4Le:
+      NewOp = mcgraph_->simd256()->F32x8Le();
+      break;
+    case IrOpcode::kF32x4Lt:
+      NewOp = mcgraph_->simd256()->F32x8Lt();
+      break;
+    case IrOpcode::kF32x4Add:
+      NewOp = mcgraph_->simd256()->F32x8Add();
+      break;
+    case IrOpcode::kF32x4Mul:
+      NewOp = mcgraph_->simd256()->F32x8Mul();
+      break;
+    case IrOpcode::kS128Select:
+      NewOp = mcgraph_->simd256()->S256Select();
+      break;
+    case IrOpcode::kF32x4Pmin:
+      NewOp = mcgraph_->simd256()->F32x8Pmin();
+      break;
+    case IrOpcode::kF32x4Pmax:
+      NewOp = mcgraph_->simd256()->F32x8Pmax();
+      break;
+    case IrOpcode::kProtectedLoad: {
+      DCHECK_EQ(LoadRepresentationOf(node->op()).representation(),
+                MachineRepresentation::kSimd128);
+      NewOp = mcgraph_->machine()->ProtectedLoad(MachineType::Simd256());
+      SetMemoryOpInputs(inputs, E, 2);
+      break;
+    }
+    case IrOpcode::kLoad: {
+      DCHECK_EQ(LoadRepresentationOf(node->op()).representation(),
+                MachineRepresentation::kSimd128);
+      NewOp = mcgraph_->machine()->Load(MachineType::Simd256());
+      SetMemoryOpInputs(inputs, E, 2);
+      break;
+    }
+    case IrOpcode::kLoadImmutable: {
+      DCHECK_EQ(LoadRepresentationOf(node->op()).representation(),
+                MachineRepresentation::kSimd128);
+      NewOp = mcgraph_->machine()->LoadImmutable(MachineType::Simd256());
+      SetMemoryOpInputs(inputs, E, 2);
+      break;
+    }
+    case IrOpcode::kProtectedStore: {
+      DCHECK_EQ(StoreRepresentationOf(node->op()).representation(),
+                MachineRepresentation::kSimd128);
+      NewOp =
+          mcgraph_->machine()->ProtectedStore(MachineRepresentation::kSimd256);
+      SetMemoryOpInputs(inputs, E, 3);
+      break;
+    }
+    case IrOpcode::kStore: {
+      DCHECK_EQ(StoreRepresentationOf(node->op()).representation(),
+                MachineRepresentation::kSimd128);
+      WriteBarrierKind write_barrier_kind =
+          StoreRepresentationOf(node->op()).write_barrier_kind();
+      NewOp = mcgraph_->machine()->Store(StoreRepresentation(
+          MachineRepresentation::kSimd256, write_barrier_kind));
+      SetMemoryOpInputs(inputs, E, 3);
+      break;
+    }
+    case IrOpcode::kLoadTransform: {
+      LoadTransformParameters params = LoadTransformParametersOf(node->op());
+      if (params.transformation == LoadTransformation::kS128Load32Splat) {
+        NewOp = mcgraph_->machine()->LoadTransform(
+            params.kind, LoadTransformation::kS256Load32Splat);
+        SetMemoryOpInputs(inputs, E, 2);
+      } else {
+        TRACE("unsupported #%d:%s\n", node->id(), node->op()->mnemonic());
+      }
+      break;
+    }
+    case IrOpcode::kExtractF128: {
+      E->RevectorizedNode = node->InputAt(0);
+      // The extract uses other than its parent don't need to change.
+      break;
+    }
+    default:
+      UNREACHABLE();
+  }
+
+  DCHECK(E->RevectorizedNode || NewOp);
+  if (NewOp != nullptr) {
+    Node* NewNode = graph()->NewNode(NewOp, count, inputs.begin(), true);
+    E->RevectorizedNode = NewNode;
+    for (int i = 0; i < count; i++) {
+      if (inputs[i] == dead)
+        NewNode->ReplaceInput(i, VectorizeTree(E->GetOperand(i)));
+    }
+
+    // Extract Uses
+    for (int i = 0; i < E->Nodes.size(); i++) {
+      // if (i >0 && E->Nodes[i] == E->Nodes[0]) continue;
+      Node* input_128 = nullptr;
+      for (auto edge : E->Nodes[i]->use_edges()) {
+        Node* useNode = edge.from();
+        if (!GetPackNode(useNode) && !(useNode->uses().empty())) {
+          if (NodeProperties::IsValueEdge(edge)) {
+            // Extract use
+            TRACE("Replace Value Edge from %d:%s, to %d:%s\n", useNode->id(),
+                  useNode->op()->mnemonic(), edge.to()->id(),
+                  edge.to()->op()->mnemonic());
+
+            if (!input_128) {
+              input_128 = graph()->NewNode(mcgraph()->simd256()->ExtractF128(i),
+                                           NewNode);
+            }
+            edge.UpdateTo(input_128);
+          } else if (NodeProperties::IsEffectEdge(edge)) {
+            TRACE("Replace Effect Edge from %d:%s, to %d:%s\n", useNode->id(),
+                  useNode->op()->mnemonic(), edge.to()->id(),
+                  edge.to()->op()->mnemonic());
+
+            edge.UpdateTo(NewNode);
+          }
+        }
+      }
+      if (E->Nodes[i]->uses().empty()) E->Nodes[i]->Kill();
+    }
+  }
+
+  return E->RevectorizedNode;
+}
 
 void SLPTree::DeleteTree() { NodeToPackNode.clear(); }
 
