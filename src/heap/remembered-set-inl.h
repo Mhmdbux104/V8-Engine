@@ -17,26 +17,26 @@ SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(Heap* heap,
                                                           Address addr,
                                                           Callback callback) {
   switch (slot_type) {
-    case CODE_TARGET_SLOT: {
+    case SlotType::kInstructionStreamCode: {
       RelocInfo rinfo(addr, RelocInfo::CODE_TARGET, 0, Code());
       return UpdateCodeTarget(&rinfo, callback);
     }
-    case CODE_ENTRY_SLOT: {
+    case SlotType::kConstPoolCode: {
       return UpdateCodeEntry(addr, callback);
     }
-    case COMPRESSED_EMBEDDED_OBJECT_SLOT: {
+    case SlotType::kInstructionStreamTagged: {
       RelocInfo rinfo(addr, RelocInfo::COMPRESSED_EMBEDDED_OBJECT, 0, Code());
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
-    case FULL_EMBEDDED_OBJECT_SLOT: {
+    case SlotType::kInstructionStreamFull: {
       RelocInfo rinfo(addr, RelocInfo::FULL_EMBEDDED_OBJECT, 0, Code());
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
-    case DATA_EMBEDDED_OBJECT_SLOT: {
+    case SlotType::kInstructionStreamData: {
       RelocInfo rinfo(addr, RelocInfo::DATA_EMBEDDED_OBJECT, 0, Code());
       return UpdateEmbeddedPointer(heap, &rinfo, callback);
     }
-    case COMPRESSED_OBJECT_SLOT: {
+    case SlotType::kConstPoolObjectTagged: {
       HeapObject old_target = HeapObject::cast(Object(
           DecompressTaggedAny(heap->isolate(), base::Memory<Tagged_t>(addr))));
       HeapObject new_target = old_target;
@@ -47,10 +47,10 @@ SlotCallbackResult UpdateTypedSlotHelper::UpdateTypedSlot(Heap* heap,
       }
       return result;
     }
-    case FULL_OBJECT_SLOT: {
+    case SlotType::kConstPoolObjectFull: {
       return callback(FullMaybeObjectSlot(addr));
     }
-    case CLEARED_SLOT:
+    case SlotType::kCleared:
       break;
   }
   UNREACHABLE();
