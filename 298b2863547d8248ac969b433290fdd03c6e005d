@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7babfc3e_4d38d4f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-19T21:44:42Z",
+      "side": 1,
+      "message": "LGTM with (optional) nits.",
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9d0718_f02a29fd",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-19T21:44:42Z",
+      "side": 1,
+      "message": "If you wanted to simplify this, you could unconditionally use this line (because `Number(1) \u003d\u003d\u003d 1`).",
+      "range": {
+        "startLine": 2687,
+        "startChar": 6,
+        "endLine": 2687,
+        "endChar": 29
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389960be_0e17c109",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-19T21:44:42Z",
+      "side": 1,
+      "message": "nit: ...AndDetach?",
+      "range": {
+        "startLine": 1007,
+        "startChar": 11,
+        "endLine": 1007,
+        "endChar": 33
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12c4459_0faa6c8f",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-19T21:44:42Z",
+      "side": 1,
+      "message": "Or you could return `true` like in the detachment test, or `\"0\"`.\n\n(Because obviously, `0` → `0n` is a dangerous implicit conversion that absolutely must throw an error in order to prevent nasty bugs from creeping in, whereas `true` → `1n` or `\"0\"` → `0n` is totally safe and unsurprising. JavaScript ♥♥♥ )",
+      "range": {
+        "startLine": 4824,
+        "startChar": 7,
+        "endLine": 4824,
+        "endChar": 58
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
