@@ -123,6 +123,24 @@
       "parentUuid": "96e41b32_f9b4c31c",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e088df_9c3214e5",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-19T14:56:17Z",
+      "side": 1,
+      "message": "Thanks again for the detailed information. Would a mutex help in this case? i.e\n```\n{\n   MutexGuard guard(rng_mutex.Pointer());\n   munmap(address, size);\n   void* ptr \u003d mmap(address, size, PROT_NONE,\n                MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);\n}\n...\n```",
+      "parentUuid": "92d50aaf_0499a40e",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
