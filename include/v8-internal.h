@@ -551,17 +551,16 @@ static_assert(kSandboxMinimumSize <= kSandboxSize,
 // objects that should be located inside the sandbox are allocated within
 // kSandboxSize bytes from the start of the sandbox. The minimum size of the
 // region that is actually reserved for such a sandbox is specified by this
-// constant and should be big enough to contain the pointer compression cage as
-// well as the ArrayBuffer partition.
-constexpr size_t kSandboxMinimumReservationSize = 8ULL * GB;
+// constant and should be big enough to contain the pointer compression cage.
+constexpr size_t kSandboxMinimumReservationSize = 4ULL * GB;
 
 static_assert(kSandboxMinimumSize > Internals::kPtrComprCageReservationSize,
-              "The sandbox must be larger than the pointer compression cage "
-              "contained within it.");
-static_assert(kSandboxMinimumReservationSize >
+              "The sandbox must be large enough to contain the pointer "
+              "compression cage.");
+static_assert(kSandboxMinimumReservationSize >=
                   Internals::kPtrComprCageReservationSize,
-              "The minimum reservation size for a sandbox must be larger than "
-              "the pointer compression cage contained within it.");
+              "The minimum reservation size for a sandbox must be large enough "
+              "to contain the pointer compression cage.");
 
 // For now, even if the sandbox is enabled, we still allow backing stores to be
 // allocated outside of it as fallback. This will simplify the initial rollout.
