@@ -444,10 +444,11 @@ Handle<Oddball> Factory::NewBasicBlockCountersMarker() {
                     Oddball::kBasicBlockCountersMarker);
 }
 
-Handle<PropertyArray> Factory::NewPropertyArray(int length) {
+Handle<PropertyArray> Factory::NewPropertyArray(int length,
+                                                AllocationType allocation) {
   DCHECK_LE(0, length);
   if (length == 0) return empty_property_array();
-  HeapObject result = AllocateRawFixedArray(length, AllocationType::kYoung);
+  HeapObject result = AllocateRawFixedArray(length, allocation);
   DisallowGarbageCollection no_gc;
   result.set_map_after_allocation(*property_array_map(), SKIP_WRITE_BARRIER);
   PropertyArray array = PropertyArray::cast(result);
@@ -1228,7 +1229,8 @@ Handle<Context> Factory::NewModuleContext(Handle<SourceTextModule> module,
 }
 
 Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
-                                            Handle<ScopeInfo> scope_info) {
+                                            Handle<ScopeInfo> scope_info,
+                                            AllocationType allocation) {
   Handle<Map> map;
   switch (scope_info->scope_type()) {
     case EVAL_SCOPE:
@@ -1243,7 +1245,7 @@ Handle<Context> Factory::NewFunctionContext(Handle<Context> outer,
   int variadic_part_length = scope_info->ContextLength();
   Context context =
       NewContextInternal(map, Context::SizeFor(variadic_part_length),
-                         variadic_part_length, AllocationType::kYoung);
+                         variadic_part_length, allocation);
   DisallowGarbageCollection no_gc;
   context.set_scope_info(*scope_info);
   context.set_previous(*outer);
@@ -1311,13 +1313,14 @@ Handle<Context> Factory::NewWithContext(Handle<Context> previous,
 }
 
 Handle<Context> Factory::NewBlockContext(Handle<Context> previous,
-                                         Handle<ScopeInfo> scope_info) {
+                                         Handle<ScopeInfo> scope_info,
+                                         AllocationType allocation) {
   DCHECK_IMPLIES(scope_info->scope_type() != BLOCK_SCOPE,
                  scope_info->scope_type() == CLASS_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
-  Context context = NewContextInternal(
-      isolate()->block_context_map(), Context::SizeFor(variadic_part_length),
-      variadic_part_length, AllocationType::kYoung);
+  Context context = NewContextInternal(isolate()->block_context_map(),
+                                       Context::SizeFor(variadic_part_length),
+                                       variadic_part_length, allocation);
   DisallowGarbageCollection no_gc;
   DCHECK_IMPLIES(!FLAG_single_generation, Heap::InYoungGeneration(context));
   context.set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
@@ -2825,16 +2828,18 @@ Handle<JSAsyncFromSyncIterator> Factory::NewJSAsyncFromSyncIterator(
   return iterator;
 }
 
-Handle<JSMap> Factory::NewJSMap() {
+Handle<JSMap> Factory::NewJSMap(AllocationType allocation) {
   Handle<Map> map(isolate()->native_context()->js_map_map(), isolate());
-  Handle<JSMap> js_map = Handle<JSMap>::cast(NewJSObjectFromMap(map));
+  Handle<JSMap> js_map =
+      Handle<JSMap>::cast(NewJSObjectFromMap(map, allocation));
   JSMap::Initialize(js_map, isolate());
   return js_map;
 }
 
-Handle<JSSet> Factory::NewJSSet() {
+Handle<JSSet> Factory::NewJSSet(AllocationType allocation) {
   Handle<Map> map(isolate()->native_context()->js_set_map(), isolate());
-  Handle<JSSet> js_set = Handle<JSSet>::cast(NewJSObjectFromMap(map));
+  Handle<JSSet> js_set =
+      Handle<JSSet>::cast(NewJSObjectFromMap(map, allocation));
   JSSet::Initialize(js_set, isolate());
   return js_set;
 }
