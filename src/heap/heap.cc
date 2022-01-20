@@ -6006,7 +6006,7 @@ void Heap::TearDown() {
     if (FLAG_stress_marking > 0) {
       PrintMaxMarkingLimitReached();
     }
-    if (FLAG_stress_scavenge > 0) {
+    if (FLAG_stress_scavenge > 0 && new_space()) {
       PrintMaxNewSpaceSizeReached();
     }
   }
