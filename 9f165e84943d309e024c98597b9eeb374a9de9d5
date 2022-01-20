@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d88719_31b02da6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-20T16:06:01Z",
+      "side": 1,
+      "message": "Jakob: PTAL overall.\nTobias: Please approve graph-assembler.*.",
+      "revId": "9f165e84943d309e024c98597b9eeb374a9de9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
