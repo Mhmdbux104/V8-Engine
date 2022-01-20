@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "306743d1_28c9646b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T15:40:36Z",
+      "side": 1,
+      "message": "The second condition should never fail, either it\u0027s nested interval, or it\u0027s a new one starting after the previous one.",
+      "range": {
+        "startLine": 503,
+        "startChar": 8,
+        "endLine": 504,
+        "endChar": 47
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28dd09df_733e16ce",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 2
