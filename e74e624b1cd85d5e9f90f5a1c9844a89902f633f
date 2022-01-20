@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96147e80_973aa00e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:03:31Z",
+      "side": 1,
+      "message": "PTAL (will wait until next week due to branch cut)",
+      "revId": "e74e624b1cd85d5e9f90f5a1c9844a89902f633f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
