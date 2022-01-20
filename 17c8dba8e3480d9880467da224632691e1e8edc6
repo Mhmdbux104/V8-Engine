@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28dd09df_733e16ce",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T14:54:03Z",
+      "side": 1,
+      "message": "source_id_ is always 0 for now, is this correct?",
+      "range": {
+        "startLine": 547,
+        "startChar": 26,
+        "endLine": 547,
+        "endChar": 36
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518ba535_4da48f57",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T14:54:03Z",
+      "side": 1,
+      "message": "Maybe I missed something, but you only end up writing out maximally one trimmed string per original source, am I correct?\n\nIf that\u0027s the case couldn\u0027t you simplify this by just having:\n\n  trimmed_source_min_ \u003d min(trimmed_source_min_, ...StartPosition());\n  trimmed_source_max_ \u003d max(trimmed_source_max_, ...EndPosition());\n\nAnd then when writing it\u0027s just a single offset from the 0 to trimmed_source_min_:\n\n  int trimmed_source_start \u003d StartPosition() - trimmed_source_min_;\n  serializer-\u003eWriteUint32(trimmed_source_start);\n  serializer-\u003eWriteUint32(length);",
+      "range": {
+        "startLine": 690,
+        "startChar": 0,
+        "endLine": 691,
+        "endChar": 55
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
