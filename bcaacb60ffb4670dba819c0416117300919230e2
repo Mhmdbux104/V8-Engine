@@ -69,6 +69,24 @@
       "parentUuid": "c35cf329_d5704a53",
       "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f7b6c84_3598007c",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2022-01-20T21:32:04Z",
+      "side": 1,
+      "message": "Started having a go at doing this, but the current version still has some issues. Wasn\u0027t super sure what the best practices are here (e.g. having an Impl class or not, etc), but wanted to check that this is the right direction before iterating too much more.",
+      "parentUuid": "ae264edb_f8a80bc3",
+      "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
