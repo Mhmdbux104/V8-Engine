@@ -150,8 +150,8 @@ void RuntimeProfiler::MaybeOptimizeFrame(JSFunction function,
     }
   }
 
-  OptimizationReason reason =
-      ShouldOptimize(function, function.shared().GetBytecodeArray(isolate_));
+  OptimizationReason reason = ShouldOptimize(
+      function, function.shared().GetBytecodeArray(isolate_), frame);
 
   if (reason != OptimizationReason::kDoNotOptimize) {
     Optimize(function, reason, code_kind);
@@ -183,12 +183,37 @@ bool ShouldOptimizeAsSmallFunction(int bytecode_size, bool any_ic_changed) {
 }  // namespace
 
 OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
-                                                   BytecodeArray bytecode) {
+                                                   BytecodeArray bytecode,
+                                                   JavaScriptFrame* frame) {
   if (function.ActiveTierIsTurbofan()) {
     return OptimizationReason::kDoNotOptimize;
   }
   if (V8_UNLIKELY(FLAG_turboprop) && function.ActiveTierIsToptierTurboprop()) {
     return OptimizationReason::kDoNotOptimize;
+  }
+  if (function.shared().osr_optimized_code_cache_count() > 0 &&
+      frame->is_unoptimized()) {
+    int current_offset =
+        static_cast<UnoptimizedFrame*>(frame)->GetBytecodeOffset();
+    OSROptimizedCodeCache cache =
+        function.context().native_context().GetOSROptimizedCodeCache();
+    std::vector<int> bytecode_offsets = cache.GetBytecodeOffsetsFromSFI(
+        Handle<SharedFunctionInfo>(function.shared(), isolate_));
+    for (int jump_offset : bytecode_offsets) {
+      interpreter::BytecodeArrayIterator iterator(
+          Handle<BytecodeArray>(function.shared().GetBytecodeArray(isolate_),
+                                isolate_),
+          jump_offset);
+      int jump_target_offset = iterator.GetJumpTargetOffset();
+      if ((jump_offset >= current_offset &&
+           current_offset >= jump_target_offset) ||
+          (jump_offset <= current_offset &&
+           current_offset <= jump_target_offset)) {
+        bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
+                                            1);
+        return OptimizationReason::kHotAndStable;
+      }
+    }
   }
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =
