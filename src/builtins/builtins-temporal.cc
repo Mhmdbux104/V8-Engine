@@ -261,8 +261,6 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeSince)
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeRound)
 /* Temporal #sec-temporal.zoneddatetime.prototype.equals */
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeEquals)
-/* Temporal #sec-temporal.zoneddatetime.prototype.tostring */
-TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToString)
 /* Temporal #sec-temporal.zoneddatetime.prototype.startofday */
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeStartOfDay)
 /* Temporal #sec-temporal.zoneddatetime.prototype.toinstant */
@@ -486,8 +484,6 @@ TO_BE_IMPLEMENTED(TemporalPlainYearMonthPrototypeToLocaleString)
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeEra)
 /* Temporal #sec-get-temporal.zoneddatetime.prototype.erayear */
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeEraYear)
-/* Temporal #sec-temporal.zoneddatetime.prototype.tolocalestring */
-TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
 #endif  // V8_INTL_SUPPORT
 
 #define TEMPORAL_CONSTRUCTOR1(T)                                              \
@@ -534,6 +530,27 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     const char* method = "Temporal." #T ".prototype." #name;                 \
     CHECK_RECEIVER(JSTemporal##T, obj, method);                              \
     RETURN_RESULT_OR_FAILURE(isolate, JSTemporal##T ::METHOD(isolate, obj)); \
+  }
+
+#define TEMPORAL_PROTOTYPE_METHOD1(T, METHOD, name)                            \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                                    \
+    HandleScope scope(isolate);                                                \
+    const char* method = "Temporal." #T ".prototype." #name;                   \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                                \
+    RETURN_RESULT_OR_FAILURE(                                                  \
+        isolate,                                                               \
+        JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1))); \
+  }
+
+#define TEMPORAL_PROTOTYPE_METHOD2(T, METHOD, name)                          \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                                  \
+    HandleScope scope(isolate);                                              \
+    const char* method = "Temporal." #T ".prototype." #name;                 \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                              \
+    RETURN_RESULT_OR_FAILURE(                                                \
+        isolate,                                                             \
+        JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1), \
+                               args.atOrUndefined(isolate, 2)));             \
   }
 
 #define TEMPORAL_PROTOTYPE_METHOD3(T, METHOD, name)                          \
@@ -750,6 +767,7 @@ TEMPORAL_ZONED_DATE_TIME_GET_INT_BY_FORWARD_TIME_ZONE(Nanosecond,
                                                       iso_nanosecond)
 TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(ZonedDateTime)
+TEMPORAL_PROTOTYPE_METHOD1(ZonedDateTime, ToString, toString)
 TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, ToJSON, toJSON)
 
 // Duration
@@ -806,6 +824,12 @@ TEMPORAL_CONSTRUCTOR1(TimeZone)
 TEMPORAL_ID_BY_TO_STRING(TimeZone)
 TEMPORAL_TO_JSON_BY_TO_STRING(TimeZone)
 TEMPORAL_TO_STRING(TimeZone)
+
+#ifdef V8_INTL_SUPPORT
+// Temporal.*.prototype.toLocaleString
+TEMPORAL_PROTOTYPE_METHOD2(ZonedDateTime, ToLocaleString, toLocaleString)
+
+#endif  // V8_INTL_SUPPORT
 
 }  // namespace internal
 }  // namespace v8

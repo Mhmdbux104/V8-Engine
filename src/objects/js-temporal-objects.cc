@@ -1310,6 +1310,49 @@ MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
                                       date_time, disambiguation, method);
 }
 
+// sec-temporal-totemporalroundingmode
+Maybe<RoundingMode> ToTemporalRoundingMode(Isolate* isolate,
+                                           Handle<JSReceiver> options,
+                                           RoundingMode fallback,
+                                           const char* method) {
+  return GetStringOption<RoundingMode>(
+      isolate, options, "roundingMode", method,
+      {"ceil", "floor", "trunc", "halfExpand"},
+      {RoundingMode::kCeil, RoundingMode::kFloor, RoundingMode::kTrunc,
+       RoundingMode::kHalfExpand},
+      fallback);
+}
+
+// #sec-temporal-toshowoffsetoption
+Maybe<ShowOffset> ToShowOffsetOption(Isolate* isolate,
+                                     Handle<JSReceiver> options,
+                                     const char* method) {
+  return GetStringOption<ShowOffset>(
+      isolate, options, "offset", method, {"auto", "never"},
+      {ShowOffset::kAuto, ShowOffset::kNever}, ShowOffset::kAuto);
+}
+
+// #sec-temporal-toshowcalendaroption
+Maybe<ShowCalendar> ToShowCalendarOption(Isolate* isolate,
+                                         Handle<JSReceiver> options,
+                                         const char* method) {
+  // 1. Return ? GetOption(normalizedOptions, "calendarName", « String », «
+  // "auto", "always", "never" », "auto").
+  return GetStringOption<ShowCalendar>(
+      isolate, options, "calendarName", method, {"auto", "always", "never"},
+      {ShowCalendar::kAuto, ShowCalendar::kAlways, ShowCalendar::kNever},
+      ShowCalendar::kAuto);
+}
+
+// #sec-temporal-toshowtimezonenameoption
+Maybe<ShowTimeZone> ToShowTimeZoneNameOption(Isolate* isolate,
+                                             Handle<JSReceiver> options,
+                                             const char* method) {
+  return GetStringOption<ShowTimeZone>(
+      isolate, options, "timeZoneName", method, {"auto", "never"},
+      {ShowTimeZone::kAuto, ShowTimeZone::kNever}, ShowTimeZone::kAuto);
+}
+
 // #sec-temporal-totemporalcalendar
 MaybeHandle<JSReceiver> ToTemporalCalendar(
     Isolate* isolate, Handle<Object> temporal_calendar_like,
@@ -1380,6 +1423,286 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
   }
   // 4. Return ? CreateTemporalCalendar(identifier).
   return CreateTemporalCalendar(isolate, identifier);
+}
+
+// GetOption wihle the types is << Number, String >> and values is empty.
+MaybeHandle<Object> GetOption_NumberOrString(Isolate* isolate,
+                                             Handle<JSReceiver> options,
+                                             Handle<String> property,
+                                             Handle<Object> fallback,
+                                             const char* method) {
+  // 1. Assert: Type(options) is Object.
+  // 2. Let value be ? GetOption(options, property, « Number, String », empty,
+  // fallback).
+  Handle<Object> value;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, value, Object::GetPropertyOrElement(isolate, options, property),
+      Object);
+  // 4. If value is undefined, return fallback.
+  if (value->IsUndefined()) {
+    return fallback;
+  }
+  // 5. If types contains Type(value), then
+  // a. Let type be Type(value).
+  // 6. Else,
+  // a. Let type be the last element of types.
+  // 7. If type is Boolean, then
+  // a. Set value to ! ToBoolean(value).
+  // 8. Else if type is Number, then
+  if (value->IsNumber()) {
+    // a. Set value to ? ToNumber(value).
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, value, Object::ToNumber(isolate, value),
+                               Object);
+    // b. If value is NaN, throw a RangeError exception.
+    if (value->IsNaN()) {
+      THROW_NEW_ERROR(
+          isolate,
+          NewRangeError(MessageTemplate::kPropertyValueOutOfRange, property),
+          Object);
+    }
+    return value;
+    // 9. Else,
+  } else {
+    // a. Set value to ? ToString(value).
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, value, Object::ToString(isolate, value),
+                               Object);
+    return value;
+  }
+}
+// In #sec-temporal-tosecondsstringprecision
+// 13.16 ToSecondsStringPrecision ( normalizedOptions )
+// 8. Let digits be ? GetStringOrNumberOption(normalizedOptions,
+// "fractionalSecondDigits", « "auto" », 0, 9, "auto").
+Maybe<Precision> GetFractionalSecondDigits(Isolate* isolate,
+                                           Handle<JSReceiver> options,
+                                           const char* method) {
+  // 2. Let value be ? GetOption(options, property, « Number, String », empty,
+  // fallback).
+  Handle<Object> value;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, value,
+      GetOption_NumberOrString(
+          isolate, options, isolate->factory()->fractionalSecondDigits_string(),
+          isolate->factory()->auto_string(), method),
+      Nothing<Precision>());
+
+  // 3. If Type(value) is Number, then
+  if (value->IsNumber()) {
+    // a. If value < minimum or value > maximum, throw a RangeError exception.
+    double value_num = value->Number();
+    if (value_num < 0 || value_num > 9) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                        isolate->factory()->fractionalSecondDigits_string()),
+          Nothing<Precision>());
+    }
+    // b. Return floor(ℝ(value)).
+    int32_t v = std::floor(value_num);
+    return Just(static_cast<Precision>(v));
+  } else {
+    // 4. Assert: Type(value) is String.
+    CHECK(value->IsString());
+    // 5. If stringValues does not contain value, throw a RangeError exception.
+    Handle<String> string_value;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, string_value,
+                                     Object::ToString(isolate, value),
+                                     Nothing<Precision>());
+    if (std::strcmp(string_value->ToCString().get(), "auto") != 0) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                        isolate->factory()->fractionalSecondDigits_string()),
+          Nothing<Precision>());
+    }
+    // 6. Return value.
+    return Just(Precision::kAuto);
+  }
+}
+
+#define UNIT_STRINGS                                                          \
+  "year", "years", "month", "months", "week", "weeks", "day", "days", "hour", \
+      "hours", "minute", "minutes", "second", "seconds", "millisecond",       \
+      "milliseconds", "microsecond", "microseconds", "nanosecond",            \
+      "nanoseconds"
+
+#define UNIT_ENUM                                                    \
+  Unit::kYear, Unit::kYear, Unit::kMonth, Unit::kMonth, Unit::kWeek, \
+      Unit::kWeek, Unit::kDay, Unit::kDay, Unit::kHour, Unit::kHour, \
+      Unit::kMinute, Unit::kMinute, Unit::kSecond, Unit::kSecond,    \
+      Unit::kMillisecond, Unit::kMillisecond, Unit::kMicrosecond,    \
+      Unit::kMicrosecond, Unit::kNanosecond, Unit::kNanosecond
+
+#define UNIT_STRINGS_AND_ENUM \
+  {UNIT_STRINGS}, { UNIT_ENUM }
+
+#define UNIT_STRINGS_AND_ENUM_WITH_AUTO \
+  {"auto", UNIT_STRINGS}, { Unit::kAuto, UNIT_ENUM }
+
+// #sec-temporal-tolargesttemporalunit
+Maybe<Unit> ToSmallestTemporalUnit(Isolate* isolate,
+                                   Handle<JSReceiver> normalized_options,
+                                   std::set<Unit> disallowed_units,
+                                   Unit fallback, const char* method) {
+  // 1. Assert: disallowedUnits does not contain fallback.
+  CHECK_EQ(disallowed_units.find(fallback), disallowed_units.end());
+  // 2. Let smallestUnit be ? GetOption(normalizedOptions, "smallestUnit", «
+  // String », « "year", "years", "month", "months", "week", "weeks", "day",
+  // "days", "hour", "hours", "minute", "minutes", "second", "seconds",
+  // "millisecond", "milliseconds", "microsecond", "microseconds", "nanosecond",
+  // "nanoseconds" », fallback).
+  Maybe<Unit> maybe_smallest_unit =
+      GetStringOption<Unit>(isolate, normalized_options, "smallestUnit", method,
+                            UNIT_STRINGS_AND_ENUM, fallback);
+  MAYBE_RETURN(maybe_smallest_unit, Nothing<Unit>());
+  // 3. If smallestUnit is in the Plural column of Table 12, then
+  // a. Set smallestUnit to the corresponding Singular value of the same row.
+  // 4. If disallowedUnits contains smallestUnit, then
+  if (disallowed_units.find(maybe_smallest_unit.FromJust()) !=
+      disallowed_units.end()) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidUnit,
+                      isolate->factory()->NewStringFromAsciiChecked(method),
+                      isolate->factory()->smallestUnit_string()),
+        Nothing<Unit>());
+  }
+  // 5. Return smallestUnit.
+  return maybe_smallest_unit;
+}
+
+// #sec-temporal-tosecondsstringprecision
+Maybe<bool> ToSecondsStringPrecision(Isolate* isolate,
+                                     Handle<JSReceiver> normalized_options,
+                                     Precision* precision, double* increment,
+                                     Unit* unit, const char* method) {
+  // 1. Let smallestUnit be ? ToSmallestTemporalUnit(normalizedOptions, «
+  // "year", "month", "week", "day", "hour" », undefined).
+  Maybe<Unit> maybe_smallest_unit = ToSmallestTemporalUnit(
+      isolate, normalized_options,
+      std::set<Unit>(
+          {Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay, Unit::kHour}),
+      Unit::kNotPresent, method);
+  MAYBE_RETURN(maybe_smallest_unit, Nothing<bool>());
+  Unit smallest_unit = maybe_smallest_unit.FromJust();
+
+  switch (smallest_unit) {
+    // 2. If smallestUnit is "minute", then
+    case Unit::kMinute:
+      // a. Return the new Record { [[Precision]]: "minute", [[Unit]]: "minute",
+      // [[Increment]]: 1 }.
+      *precision = Precision::kMinute;
+      *unit = Unit::kMinute;
+      *increment = 1;
+      return Just(true);
+    // 3. If smallestUnit is "second", then
+    case Unit::kSecond:
+      // a. Return the new Record { [[Precision]]: 0, [[Unit]]: "second",
+      // [[Increment]]: 1 }.
+      *precision = Precision::k0;
+      *unit = Unit::kSecond;
+      *increment = 1;
+      return Just(true);
+    // 4. If smallestUnit is "millisecond", then
+    case Unit::kMillisecond:
+      // a. Return the new Record { [[Precision]]: 3, [[Unit]]: "millisecond",
+      // [[Increment]]: 1 }.
+      *precision = Precision::k3;
+      *unit = Unit::kMillisecond;
+      *increment = 1;
+      return Just(true);
+    // 5. If smallestUnit is "microsecond", then
+    case Unit::kMicrosecond:
+      // a. Return the new Record { [[Precision]]: 6, [[Unit]]: "microsecond",
+      // [[Increment]]: 1 }.
+      *precision = Precision::k6;
+      *unit = Unit::kMicrosecond;
+      *increment = 1;
+      return Just(true);
+    // 6. If smallestUnit is "nanosecond", then
+    case Unit::kNanosecond:
+      // a. Return the new Record { [[Precision]]: 9, [[Unit]]: "nanosecond",
+      // [[Increment]]: 1 }.
+      *precision = Precision::k9;
+      *unit = Unit::kNanosecond;
+      *increment = 1;
+      return Just(true);
+    default:
+      break;
+  }
+  // 7. Assert: smallestUnit is undefined.
+  CHECK(smallest_unit == Unit::kNotPresent);
+  // 8. Let digits be ? GetStringOrNumberOption(normalizedOptions,
+  // "fractionalSecondDigits", « "auto" », 0, 9, "auto").
+  Maybe<Precision> maybe_digits =
+      GetFractionalSecondDigits(isolate, normalized_options, method);
+  MAYBE_RETURN(maybe_digits, Nothing<bool>());
+  *precision = maybe_digits.FromJust();
+
+  switch (*precision) {
+    // 9. If digits is "auto", then
+    case Precision::kAuto:
+      // a. Return the new Record { [[Precision]]: "auto", [[Unit]]:
+      // "nanosecond", [[Increment]]: 1 }.
+      *unit = Unit::kNanosecond;
+      *increment = 1;
+      return Just(true);
+      // 10. If digits is 0, then
+    case Precision::k0:
+      // a. Return the new Record { [[Precision]]: 0, [[Unit]]: "second",
+      // [[Increment]]: 1 }.
+      *unit = Unit::kSecond;
+      *increment = 1;
+      return Just(true);
+    // 11. If digits is 1, 2, or 3, then
+    // a. Return the new Record { [[Precision]]: digits, [[Unit]]:
+    // "millisecond", [[Increment]]: 10^3 − digits }.
+    case Precision::k1:
+      *unit = Unit::kMillisecond;
+      *increment = 100;
+      return Just(true);
+    case Precision::k2:
+      *unit = Unit::kMillisecond;
+      *increment = 10;
+      return Just(true);
+    case Precision::k3:
+      *unit = Unit::kMillisecond;
+      *increment = 1;
+      return Just(true);
+      // 12. If digits is 4, 5, or 6, then
+      // a. Return the new Record { [[Precision]]: digits, [[Unit]]:
+      // "microsecond", [[Increment]]: 10^6 − digits }.
+    case Precision::k4:
+      *unit = Unit::kMicrosecond;
+      *increment = 100;
+      return Just(true);
+    case Precision::k5:
+      *unit = Unit::kMicrosecond;
+      *increment = 10;
+      return Just(true);
+    case Precision::k6:
+      *unit = Unit::kMicrosecond;
+      *increment = 1;
+      return Just(true);
+      // 13. Assert: digits is 7, 8, or 9.
+      // 14. Return the new Record { [[Precision]]: digits, [[Unit]]:
+      // "nanosecond", [[Increment]]: 10^9 − digits }.
+    case Precision::k7:
+      *unit = Unit::kNanosecond;
+      *increment = 100;
+      return Just(true);
+    case Precision::k8:
+      *unit = Unit::kNanosecond;
+      *increment = 10;
+      return Just(true);
+    case Precision::k9:
+      *unit = Unit::kNanosecond;
+      *increment = 1;
+      return Just(true);
+    default:
+      UNREACHABLE();
+  }
 }
 
 // #sec-temporal-totemporalcalendarwithisodefault
@@ -5063,6 +5386,70 @@ MaybeHandle<String> JSTemporalZonedDateTime::ToJSON(
   // [[InitializedTemporalZonedDateTime]]).
   // 3. Return ? TemporalZonedDateTimeToString(zonedDateTime, "auto", "auto",
   // "auto", "auto").
+  return TemporalZonedDateTimeToString(
+      isolate, zoned_date_time, Precision::kAuto, ShowCalendar::kAuto,
+      ShowTimeZone::kAuto, ShowOffset::kAuto, method);
+}
+
+// #sec-temporal.zoneddatetime.prototype.tostring
+MaybeHandle<String> JSTemporalZonedDateTime::ToString(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+    Handle<Object> options_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.ZonedDateTime.prototype.toString";
+  // 1. Let zonedDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(zonedDateTime,
+  // [[InitializedTemporalZonedDateTime]]).
+  // 3. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method), String);
+  // 4. Let precision be ? ToSecondsStringPrecision(options).
+  Precision precision;
+  double increment;
+  Unit unit;
+  Maybe<bool> maybe_precision = ToSecondsStringPrecision(
+      isolate, options, &precision, &increment, &unit, method);
+  MAYBE_RETURN(maybe_precision, Handle<String>());
+  CHECK(maybe_precision.FromJust());
+
+  // 5. Let roundingMode be ? ToTemporalRoundingMode(options, "trunc").
+  Maybe<RoundingMode> maybe_rounding_mode =
+      ToTemporalRoundingMode(isolate, options, RoundingMode::kTrunc, method);
+  MAYBE_RETURN(maybe_rounding_mode, Handle<String>());
+  RoundingMode rounding_mode = maybe_rounding_mode.FromJust();
+
+  // 6. Let showCalendar be ? ToShowCalendarOption(options).
+  Maybe<ShowCalendar> maybe_show_calendar =
+      ToShowCalendarOption(isolate, options, method);
+  MAYBE_RETURN(maybe_show_calendar, Handle<String>());
+  ShowCalendar show_calendar = maybe_show_calendar.FromJust();
+
+  // 7. Let showTimeZone be ? ToShowTimeZoneNameOption(options).
+  Maybe<ShowTimeZone> maybe_show_time_zone =
+      ToShowTimeZoneNameOption(isolate, options, method);
+  MAYBE_RETURN(maybe_show_time_zone, Handle<String>());
+  ShowTimeZone show_time_zone = maybe_show_time_zone.FromJust();
+  // 8. Let showOffset be ? ToShowOffsetOption(options).
+  Maybe<ShowOffset> maybe_show_offset =
+      ToShowOffsetOption(isolate, options, method);
+  MAYBE_RETURN(maybe_show_offset, Handle<String>());
+  ShowOffset show_offset = maybe_show_offset.FromJust();
+  // 9. Return ? TemporalZonedDateTimeToString(zonedDateTime,
+  // precision.[[Precision]], showCalendar, showTimeZone, showOffset,
+  // precision.[[Increment]], precision.[[Unit]], roundingMode).
+  return TemporalZonedDateTimeToString(
+      isolate, zoned_date_time, precision, show_calendar, show_time_zone,
+      show_offset, increment, unit, rounding_mode, method);
+}
+
+// #sec-temporal.zoneddatetime.prototype.tolocalestring
+MaybeHandle<String> JSTemporalZonedDateTime::ToLocaleString(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
+    Handle<Object> locales, Handle<Object> options) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.ZonedDateTime.prototype.toLocaleString";
+  // TODO(ftang) implement real tolocalestring inside V8_INTL_SUPPORT
   return TemporalZonedDateTimeToString(
       isolate, zoned_date_time, Precision::kAuto, ShowCalendar::kAuto,
       ShowTimeZone::kAuto, ShowOffset::kAuto, method);
