@@ -34,6 +34,24 @@
       "parentUuid": "b64f554d_b9d94542",
       "revId": "c7fbac6a723070ddae7ba28713866664d574cc4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74967b8_0a5e59fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-01-20T13:17:12Z",
+      "side": 1,
+      "message": "\u003e I guess it\u0027s actually fixing this test which has been excluded at some point (flaky failure):\n\u003e \n\u003e https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/cppgc-js/unified-heap-unittest.cc;l\u003d169?q\u003dTracedReferenceRetainsFromStack\u0026ss\u003dchromium\n\n*facepalm*",
+      "parentUuid": "1502f0cd_3fd6818b",
+      "revId": "c7fbac6a723070ddae7ba28713866664d574cc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
