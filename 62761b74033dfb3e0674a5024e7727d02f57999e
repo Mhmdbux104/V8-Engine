@@ -16,6 +16,29 @@
       "message": "@Camillo, could you PTAL at the src/d8 change? This is an extension of an old TSAN fix you suggested, using thread_local.",
       "revId": "62761b74033dfb3e0674a5024e7727d02f57999e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3314268_315ae9b5",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:34:43Z",
+      "side": 1,
+      "message": "Just to double check: This cannot happen, even in the fuzzer? (otherwise we\u0027d get crashers from fuzzing)",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 56
+      },
+      "revId": "62761b74033dfb3e0674a5024e7727d02f57999e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
