@@ -219,6 +219,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Stop collecting data and print results.
   void Stop(GarbageCollector collector);
   void StopInSafepoint();
+  void StopCycle();
+  void StopCycleIfUnfinished();
 
   void NotifySweepingCompleted();
 
@@ -494,6 +496,9 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::RingBuffer<double> recorded_survival_ratios_;
 
   bool metrics_report_pending_ = false;
+  // !!! maybe pending is a better word
+  bool current_unfinished_ = false;
+  bool previous_unfinished_ = false;
 
   v8::metrics::GarbageCollectionFullMainThreadBatchedIncrementalMark
       incremental_mark_batched_events_;

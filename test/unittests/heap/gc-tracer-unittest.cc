@@ -177,12 +177,13 @@ TEST_F(GCTracerTest, RegularScope) {
   tracer->ResetForTesting();
 
   EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
-  // Sample not added because it's not within a started tracer.
+  // Sample not added because the cycle has not started..
   tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 100);
   tracer->Start(GarbageCollector::MARK_COMPACTOR,
                 GarbageCollectionReason::kTesting, "collector unittest");
   tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 100);
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_DOUBLE_EQ(100.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
 }
 
@@ -200,6 +201,7 @@ TEST_F(GCTracerTest, IncrementalScope) {
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 100);
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_DOUBLE_EQ(
       200.0, tracer->current_.scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]);
 }
@@ -220,6 +222,7 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 100);
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_DOUBLE_EQ(
       100,
       tracer->current_
@@ -245,6 +248,7 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 122);
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_DOUBLE_EQ(
       122,
       tracer->current_
@@ -294,6 +298,7 @@ TEST_F(GCTracerTest, IncrementalMarkingSpeed) {
   EXPECT_EQ(400, tracer->incremental_marking_duration_);
   EXPECT_EQ(4000000u, tracer->incremental_marking_bytes_);
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_EQ(400, tracer->current_.incremental_marking_duration);
   EXPECT_EQ(4000000u, tracer->current_.incremental_marking_bytes);
   EXPECT_EQ(0, tracer->incremental_marking_duration_);
@@ -308,6 +313,7 @@ TEST_F(GCTracerTest, IncrementalMarkingSpeed) {
   // Switch to incremental MC.
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_DOUBLE_EQ((4000000.0 / 400 + 1000.0 / 2000) / 2,
                    static_cast<double>(
                        tracer->IncrementalMarkingSpeedInBytesPerMillisecond()));
@@ -418,6 +424,7 @@ TEST_F(GCTracerTest, BackgroundMajorMCScope) {
   tracer->AddScopeSampleBackground(
       GCTracer::Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 4);
   tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
   EXPECT_DOUBLE_EQ(
       111, tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_MARKING]);
   EXPECT_DOUBLE_EQ(
