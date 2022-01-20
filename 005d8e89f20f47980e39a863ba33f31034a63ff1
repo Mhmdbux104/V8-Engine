@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "005d8e89f20f47980e39a863ba33f31034a63ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9d693a_4df0f151",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-20T19:10:36Z",
+      "side": 1,
+      "message": "Is this really an optimization? This adds a data dependency between the two movs, so I would think that this makes it more difficult for the cpu to schedule them optimally.",
+      "revId": "005d8e89f20f47980e39a863ba33f31034a63ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
