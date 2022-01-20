@@ -83,7 +83,7 @@ int V8InspectorImpl::contextGroupId(int contextId) const {
   return it != m_contextIdToGroupIdMap.end() ? it->second : 0;
 }
 
-int V8InspectorImpl::resolveUniqueContextId(V8DebuggerId uniqueId) const {
+int V8InspectorImpl::resolveUniqueContextId(V8DebuggerIdImpl uniqueId) const {
   auto it = m_uniqueIdToContextId.find(uniqueId.pair());
   return it == m_uniqueIdToContextId.end() ? 0 : it->second;
 }
@@ -178,6 +178,13 @@ InspectedContext* V8InspectorImpl::getContext(int contextId) const {
 v8::MaybeLocal<v8::Context> V8InspectorImpl::contextById(int contextId) {
   InspectedContext* context = getContext(contextId);
   return context ? context->context() : v8::MaybeLocal<v8::Context>();
+}
+
+std::pair<int64_t, int64_t> V8InspectorImpl::uniqueDebuggerId(int contextId) {
+  InspectedContext* context = getContext(contextId);
+  V8DebuggerIdImpl unique_id;
+  if (context) unique_id = context->uniqueId();
+  return unique_id.pair();
 }
 
 void V8InspectorImpl::contextCreated(const V8ContextInfo& info) {
