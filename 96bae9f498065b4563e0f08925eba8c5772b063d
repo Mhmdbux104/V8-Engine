@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f902b1ef_6b450416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-20T05:41:21Z",
+      "side": 1,
+      "message": "done, I refactor that into a function in temporal namespace and call it from builtin instead now.",
+      "parentUuid": "14f53fbd_d29a952e",
+      "revId": "96bae9f498065b4563e0f08925eba8c5772b063d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41cdeb7d_18f02ab1",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-20T01:22:02Z",
       "side": 1,
       "message": "Three things here:\n\n- Why is this (and the other macros) macros instead of functions? If possible please make them plain functions.\n- I feel like this should also take calendar, and date_like as parameters.\n- INVOKE_CALENDAR_METHOD? It\u0027s not invoking the calendar itself.",
+      "revId": "96bae9f498065b4563e0f08925eba8c5772b063d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08dc61c_720df348",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-20T05:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cdeb7d_18f02ab1",
       "revId": "96bae9f498065b4563e0f08925eba8c5772b063d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3e20db_758aca38",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1913,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-20T05:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13efba1d_df4ac2d2",
+      "revId": "96bae9f498065b4563e0f08925eba8c5772b063d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c03e5daf_15aec36b",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-01-20T01:22:02Z",
       "side": 1,
       "message": "Hm, I\u0027d prefer to keep the macros-calling-other-macros to a minimum. This is only called in 2 places and is small, so let\u0027s just inline the throw steps into those call sites.",
+      "revId": "96bae9f498065b4563e0f08925eba8c5772b063d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71de02d_4e19e4c7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-20T05:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c03e5daf_15aec36b",
       "revId": "96bae9f498065b4563e0f08925eba8c5772b063d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
