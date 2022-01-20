@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99a84125_5d8633c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-20T09:29:02Z",
+      "side": 1,
+      "message": "Thanks for your review!",
+      "parentUuid": "4ecffc69_629daa9e",
+      "revId": "0659c33016902bc2b402b93a1ad8d3171c2bb70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afe8c1a4_4c0c19db",
@@ -119,6 +137,30 @@
       "writtenOn": "2022-01-20T08:50:59Z",
       "side": 1,
       "message": "How about clearing the original entry here without incrementing or decrementing osr_optimized_code_cache_count? This should be faster and I consider it easier to read too.",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 51
+      },
+      "revId": "0659c33016902bc2b402b93a1ad8d3171c2bb70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f68a14_c8f3751b",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-20T09:29:02Z",
+      "side": 1,
+      "message": "I uploaded patch set 4, could you please review whether it\u0027s you suggested change?",
+      "parentUuid": "afe8c1a4_4c0c19db",
       "range": {
         "startLine": 230,
         "startChar": 2,
