@@ -16,6 +16,24 @@
       "message": "How do we propose to regression-test this?",
       "revId": "c7fbac6a723070ddae7ba28713866664d574cc4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1502f0cd_3fd6818b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-20T12:32:53Z",
+      "side": 1,
+      "message": "I guess it\u0027s actually fixing this test which has been excluded at some point (flaky failure):\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/cppgc-js/unified-heap-unittest.cc;l\u003d169?q\u003dTracedReferenceRetainsFromStack\u0026ss\u003dchromium",
+      "parentUuid": "b64f554d_b9d94542",
+      "revId": "c7fbac6a723070ddae7ba28713866664d574cc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
