@@ -164,5 +164,16 @@ Stack::StackSlot Stack::GetStackStart() {
   return reinterpret_cast<void*>(buf.__pi_stackend);
 }
 
+// static
+bool OS::DecommitPages(void* address, size_t size) {
+  DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
+  DCHECK_EQ(0, size % CommitPageSize());
+  munmap(address, size);
+  void* ptr = mmap(address, size, PROT_NONE,
+                   MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+  CHECK(bit_cast<intptr_t>(ptr) != -1);
+  return ptr == address;
+}
+
 }  // namespace base
 }  // namespace v8
