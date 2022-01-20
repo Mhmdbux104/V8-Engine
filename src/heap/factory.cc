@@ -1620,30 +1620,36 @@ Handle<WasmCapiFunctionData> Factory::NewWasmCapiFunctionData(
   return handle(result, isolate());
 }
 
-Handle<WasmArray> Factory::NewWasmArray(
-    const wasm::ArrayType* type, const std::vector<wasm::WasmValue>& elements,
-    Handle<Map> map) {
-  uint32_t length = static_cast<uint32_t>(elements.size());
+Handle<WasmArray> Factory::NewWasmArrayUninitialized(uint32_t length,
+                                                     Handle<Map> map) {
   HeapObject raw =
       AllocateRaw(WasmArray::SizeFor(*map, length), AllocationType::kYoung);
   raw.set_map_after_allocation(*map);
   WasmArray result = WasmArray::cast(raw);
   result.set_raw_properties_or_hash(*empty_fixed_array(), kRelaxedStore);
   result.set_length(length);
+  return handle(result, isolate());
+}
+
+Handle<WasmArray> Factory::NewWasmArray(
+    const wasm::ArrayType* type, const std::vector<wasm::WasmValue>& elements,
+    Handle<Map> map) {
+  uint32_t length = static_cast<uint32_t>(elements.size());
+  Handle<WasmArray> result = NewWasmArrayUninitialized(length, map);
   if (type->element_type().is_numeric()) {
     for (uint32_t i = 0; i < length; i++) {
-      Address address = result.ElementAddress(i);
+      Address address = result->ElementAddress(i);
       elements[i]
           .Packed(type->element_type())
           .CopyTo(reinterpret_cast<byte*>(address));
     }
   } else {
     for (uint32_t i = 0; i < length; i++) {
-      int offset = result.element_offset(i);
-      TaggedField<Object>::store(result, offset, *elements[i].to_ref());
+      int offset = result->element_offset(i);
+      TaggedField<Object>::store(*result, offset, *elements[i].to_ref());
     }
   }
-  return handle(result, isolate());
+  return result;
 }
 
 Handle<WasmStruct> Factory::NewWasmStruct(const wasm::StructType* type,
