@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51c7147_0b48cb17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-20T10:34:05Z",
+      "side": 1,
+      "message": "Hi Leszek, thanks for the suggestion to use \u0027or\u0027. Adding you as a reviewer and as a sheriff, so please feel free to +2 this to land it atm or wait for me to correct the syntax. I\u0027ll be able to interact again in ~1 hour after an interview.",
+      "revId": "c901afe2d8c961531a2ca81311184f6469219d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
