@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78ca7ab7_fe6b28dc",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:00:09Z",
+      "side": 1,
+      "message": "nit: maybe parent_interval_... would clarify the order",
+      "range": {
+        "startLine": 500,
+        "startChar": 6,
+        "endLine": 500,
+        "endChar": 28
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "306743d1_28c9646b",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 2
@@ -36,6 +59,29 @@
         "startChar": 8,
         "endLine": 504,
         "endChar": 47
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f732df15_07e667ec",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:00:09Z",
+      "side": 1,
+      "message": "nit: \n\n  DCHECK_LT(interval.first, interval.second)\n  DCHECK_LT(current_interval_start, interval.first)",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 44
       },
       "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -106,6 +152,52 @@
         "startChar": 0,
         "endLine": 691,
         "endChar": 55
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445c1f8a_74187b05",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:00:09Z",
+      "side": 1,
+      "message": "nit: source_intervals_",
+      "range": {
+        "startLine": 221,
+        "startChar": 32,
+        "endLine": 221,
+        "endChar": 42
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16681cf6_c733cf38",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:00:09Z",
+      "side": 1,
+      "message": "micro nit: std:unordered_set/map \n\nmaybe use a bit more descriptive var name: source_to_compacted_offset_ or so (too long I know)?",
+      "range": {
+        "startLine": 224,
+        "startChar": 21,
+        "endLine": 224,
+        "endChar": 41
       },
       "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
