@@ -141,6 +141,24 @@
       "parentUuid": "92d50aaf_0499a40e",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b398e7_9482cbbd",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-20T08:08:44Z",
+      "side": 1,
+      "message": "The problem is that you\u0027d have to take the same mutex at *every mmap call in the binary* (so e.g. also in 3rd party libraries linked into the executable etc.). Otherwise you\u0027d still race with those unrelated calls.\n\nOn Linux, there is at least one alternative to the `mmap(MAP_FIXED)` call: `madvise(MADV_DONTNEED)` (https://man7.org/linux/man-pages/man2/madvise.2.html), which, on Linux, guarantees that the pages will be zero-initialized on next access (it doesn\u0027t guarantee that on e.g. macOS). If AIX has a similar feature with similar guarantees, then that might be the best alternative. If not, I would assume that it\u0027s unlikely enough for an arbitrary mmap call to obtain the address that was just munmap\u0027d (but it\u0027s also not unthinkable, e.g. if the kernel uses some kind of fifo free list for these mappings), so I\u0027d probably just try the `munmap + CHECK(mmap())` approach and see if that ever crashes.",
+      "parentUuid": "79e088df_9c3214e5",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
