@@ -25,12 +25,15 @@ namespace internal {
 namespace {
 
 void DisposeCompilationJob(OptimizedCompilationJob* job,
-                           bool restore_function_code) {
+                           bool restore_function_code, Isolate* isolate) {
   if (restore_function_code) {
     Handle<JSFunction> function = job->compilation_info()->closure();
     function->set_code(function->shared().GetCode(), kReleaseStore);
     if (function->IsInOptimizationQueue()) {
       function->ClearOptimizationMarker();
+    }
+    if (job->compilation_info()->is_osr()) {
+      isolate->set_has_background_osr(false);
     }
   }
   delete job;
@@ -137,7 +140,7 @@ void OptimizingCompileDispatcher::FlushOutputQueue(bool restore_function_code) {
       output_queue_.pop();
     }
 
-    DisposeCompilationJob(job, restore_function_code);
+    DisposeCompilationJob(job, restore_function_code, isolate_);
   }
 }
 
@@ -148,7 +151,7 @@ void OptimizingCompileDispatcher::FlushInputQueue() {
     DCHECK_NOT_NULL(job);
     input_queue_shift_ = InputQueueIndex(1);
     input_queue_length_--;
-    DisposeCompilationJob(job, true);
+    DisposeCompilationJob(job, true, isolate_);
   }
 }
 
@@ -205,13 +208,13 @@ void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
     }
     OptimizedCompilationInfo* info = job->compilation_info();
     Handle<JSFunction> function(*info->closure(), isolate_);
-    if (function->HasAvailableCodeKind(info->code_kind())) {
+    if (function->HasAvailableCodeKind(info->code_kind()) && !info->is_osr()) {
       if (FLAG_trace_concurrent_recompilation) {
         PrintF("  ** Aborting compilation for ");
         function->ShortPrint();
         PrintF(" as it has already been optimized.\n");
       }
-      DisposeCompilationJob(job, false);
+      DisposeCompilationJob(job, false, isolate_);
     } else {
       Compiler::FinalizeOptimizedCompilationJob(job, isolate_);
     }
