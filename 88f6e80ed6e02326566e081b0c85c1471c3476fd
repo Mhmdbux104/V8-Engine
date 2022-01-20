@@ -22,6 +22,30 @@
       },
       "revId": "88f6e80ed6e02326566e081b0c85c1471c3476fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd06d4e4_d2cd9dd9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-01-20T13:58:57Z",
+      "side": 1,
+      "message": "It seems unnecessary with this change, it would be equivalent of adding DCHECK(!IsCFunctionCall() \u0026\u0026 !IsJSFunctionCall()) to the else branch.",
+      "parentUuid": "bff8cc48_c47dd719",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 86
+      },
+      "revId": "88f6e80ed6e02326566e081b0c85c1471c3476fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
