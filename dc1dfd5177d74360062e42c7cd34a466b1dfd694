@@ -39,6 +39,30 @@
       },
       "revId": "dc1dfd5177d74360062e42c7cd34a466b1dfd694",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ad443e_d929a30b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-20T16:35:29Z",
+      "side": 1,
+      "message": "Good point, I had this method initially without that argument but changed this to be more uniform with the other setters. I\u0027ve changed it back to just set it to true.",
+      "parentUuid": "63f87aea_973380b3",
+      "range": {
+        "startLine": 1490,
+        "startChar": 0,
+        "endLine": 1490,
+        "endChar": 41
+      },
+      "revId": "dc1dfd5177d74360062e42c7cd34a466b1dfd694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
