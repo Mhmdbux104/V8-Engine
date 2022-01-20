@@ -1870,6 +1870,9 @@ bool Heap::CollectGarbage(AllocationSpace space,
       }
     }
 
+    if (IsYoungGenerationCollector(collector)) {
+      tracer()->StopCycle();
+    }
     tracer()->Stop(collector);
   }
 
@@ -1953,6 +1956,7 @@ void Heap::CompleteSweepingFull() {
   if (cpp_heap()) {
     CppHeap::From(cpp_heap())->FinishSweepingIfRunning();
   }
+  tracer()->StopCycleIfUnfinished();
 }
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
@@ -2152,10 +2156,14 @@ size_t Heap::PerformGarbageCollection(
   DisallowJavascriptExecution no_js(isolate());
 
   if (IsYoungGenerationCollector(collector)) {
+    // DOCUMENT !!!
+    tracer()->StartCycle();
     CompleteSweepingYoung(collector);
   } else {
+    // DOCUMENT !!!
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
+    tracer()->StartCycle();
   }
 
   // The last GC cycle is done after completing sweeping. Start the next GC

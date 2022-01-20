@@ -215,14 +215,15 @@ class V8_EXPORT_PRIVATE GCTracer {
   void Start(GarbageCollector collector, GarbageCollectionReason gc_reason,
              const char* collector_reason);
   void StartInSafepoint();
+  void StartCycle();
 
   // Stop collecting data and print results.
   void Stop(GarbageCollector collector);
   void StopInSafepoint();
+  void StopCycle();
+  void StopCycleIfUnfinished();
 
   void NotifySweepingCompleted();
-
-  void NotifyGCCompleted();
 
   void NotifyYoungGenerationHandling(
       YoungGenerationHandling young_generation_handling);
@@ -438,6 +439,9 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Previous tracer event.
   Event previous_;
 
+  // Next tracer event. !!! DOCUMENT
+  Event next_;
+
   // Size of incremental marking steps (in bytes) accumulated since the end of
   // the last mark compact GC.
   size_t incremental_marking_bytes_;
@@ -493,7 +497,9 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::RingBuffer<BytesAndDuration> recorded_embedder_generation_allocations_;
   base::RingBuffer<double> recorded_survival_ratios_;
 
-  bool metrics_report_pending_ = false;
+  // !!! maybe pending is a better word
+  bool current_unfinished_ = false;
+  bool previous_unfinished_ = false;
 
   v8::metrics::GarbageCollectionFullMainThreadBatchedIncrementalMark
       incremental_mark_batched_events_;
