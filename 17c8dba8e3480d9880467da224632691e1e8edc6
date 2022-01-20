@@ -66,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7441ace6_30758fda",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T16:02:23Z",
+      "side": 1,
+      "message": "nit: Documenting variable\n\n  int real_source_offset \u003d interval.first - current_interval_start;",
+      "range": {
+        "startLine": 509,
+        "startChar": 11,
+        "endLine": 509,
+        "endChar": 50
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f732df15_07e667ec",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 2
