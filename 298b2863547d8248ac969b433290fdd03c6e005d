@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "26cc0892_10e9eb6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:22:03Z",
+      "side": 1,
+      "message": "lgtm modulo naming nits",
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01200be2_b2d001ab",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2598,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:22:03Z",
+      "side": 1,
+      "message": "Probably shouldn\u0027t name this Map. Likelihood of confusing shadowing with the global Map in this test are very low, but who knows about folks who touch this in the future.\n\nTestMap?",
+      "range": {
+        "startLine": 2598,
+        "startChar": 10,
+        "endLine": 2598,
+        "endChar": 13
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e9d0718_f02a29fd",
         "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
         "patchSetId": 3
@@ -59,6 +99,53 @@
         "startChar": 11,
         "endLine": 1007,
         "endChar": 33
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a8f427_8575a76c",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:22:03Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "389960be_0e17c109",
+      "range": {
+        "startLine": 1007,
+        "startChar": 11,
+        "endLine": 1007,
+        "endChar": 33
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35989aae_e9b41e78",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:22:03Z",
+      "side": 1,
+      "message": "Ditto on Map name.",
+      "range": {
+        "startLine": 4697,
+        "startChar": 10,
+        "endLine": 4697,
+        "endChar": 13
       },
       "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
