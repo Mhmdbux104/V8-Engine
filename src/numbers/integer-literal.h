@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (8a18c6 Version 9.9.115.4)
 // Copyright 2022 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
@@ -150,3 +151,5 @@ IntegerLiteral operator|(const IntegerLiteral& lhs, const IntegerLiteral& rhs);
 }  // namespace internal
 }  // namespace v8
 #endif  // V8_NUMBERS_INTEGER_LITERAL_H_
+=======
+>>>>>>> CHANGE (362e26 Revert "[Torque] Generalize Torque literals to larger size")
