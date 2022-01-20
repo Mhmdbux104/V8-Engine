@@ -128,7 +128,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<Oddball> NewBasicBlockCountersMarker();
 
   // Allocates a property array initialized with undefined values.
-  Handle<PropertyArray> NewPropertyArray(int length);
+  Handle<PropertyArray> NewPropertyArray(
+      int length, AllocationType allocation = AllocationType::kYoung);
   // Tries allocating a fixed array initialized with undefined values.
   // In case of an allocation failure (OOM) an empty handle is returned.
   // The caller has to manually signal an
@@ -356,8 +357,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                    Handle<ScopeInfo> scope_info);
 
   // Create a function or eval context.
-  Handle<Context> NewFunctionContext(Handle<Context> outer,
-                                     Handle<ScopeInfo> scope_info);
+  Handle<Context> NewFunctionContext(
+      Handle<Context> outer, Handle<ScopeInfo> scope_info,
+      AllocationType allocation = AllocationType::kYoung);
 
   // Create a catch context.
   Handle<Context> NewCatchContext(Handle<Context> previous,
@@ -375,8 +377,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
                                           Handle<Context> wrapped);
 
   // Create a block context.
-  Handle<Context> NewBlockContext(Handle<Context> previous,
-                                  Handle<ScopeInfo> scope_info);
+  Handle<Context> NewBlockContext(
+      Handle<Context> previous, Handle<ScopeInfo> scope_info,
+      AllocationType allocation = AllocationType::kYoung);
 
   // Create a context that's used by builtin functions.
   //
@@ -659,8 +662,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSAsyncFromSyncIterator> NewJSAsyncFromSyncIterator(
       Handle<JSReceiver> sync_iterator, Handle<Object> next);
 
-  Handle<JSMap> NewJSMap();
-  Handle<JSSet> NewJSSet();
+  Handle<JSMap> NewJSMap(AllocationType allocation = AllocationType::kYoung);
+  Handle<JSSet> NewJSSet(AllocationType allocation = AllocationType::kYoung);
 
   // Allocates a bound function.
   MaybeHandle<JSBoundFunction> NewJSBoundFunction(
