@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e32b5d6_ac2a3c71",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:48:29Z",
+      "side": 1,
+      "message": "\u003e When I tried to accumulate the results with FixedArray, I find that the complexity of transitioning the elements kind is going beyond what the CL is trying to do:  the result array can be PACKED one whilst the original is HOLEY elements, or the result array can be arbitrary shape when switching from the fast path needs to the generic path and we have to handle the transition of elements kind without the ElementAccessor since it needs a holder object to save the tag.\n\nNot sure I follow. What is causing the result array to transition elements kind? What is the original in that context?\n\nI thought you could create the resulting JSArray for each bucket directly with factory-\u003eNewJSArrayWithElements. There\u0027s no need to modify that JSArray afterwards, right? Maybe I\u0027m missing something.",
+      "parentUuid": "0d6016e4_4602a69b",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3a8fbbc_97972ea6",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 5

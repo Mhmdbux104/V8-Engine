@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa743779_9309edb6",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:48:29Z",
+      "side": 1,
+      "message": "Nit: {} around multi-line if.",
+      "revId": "51e62907e4be6882471df824604bddd883043c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8640cf_eaea6524",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1585,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-20T00:48:29Z",
+      "side": 1,
+      "message": "I still don\u0027t understand why this function is checking against the original map instead of the initial Array.prototype. The fast path is only entered if the array has the initial prototype, so isn\u0027t the original_map here always the initial Array.prototype?",
+      "revId": "51e62907e4be6882471df824604bddd883043c5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
