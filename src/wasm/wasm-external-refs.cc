@@ -594,6 +594,74 @@ void array_copy_wrapper(Address raw_instance, Address raw_dst_array,
   }
 }
 
+Address array_init_from_data_liftoff_wrapper(Address data) {
+  ThreadNotInWasmScope thread_not_in_wasm_scope;
+  size_t offset = 0;
+  Address raw_instance = ReadAndIncrementOffset<Address>(data, &offset);
+  // The second stack argument stores both the data segment and element size.
+  uint32_t data_segment_and_element_size =
+      ReadAndIncrementOffset<uint32_t>(data, &offset);
+  constexpr uint32_t kElementSizeShift = 20;
+  uint32_t data_segment =
+      data_segment_and_element_size & ((1 << kElementSizeShift) - 1);
+  uint32_t element_size_log2 =
+      data_segment_and_element_size >> kElementSizeShift;
+  uint32_t segment_offset = ReadAndIncrementOffset<uint32_t>(data, &offset);
+  uint32_t length = ReadAndIncrementOffset<uint32_t>(data, &offset);
+  Address raw_rtt = ReadAndIncrementOffset<Address>(data, &offset);
+  return array_init_from_data_wrapper(raw_instance, data_segment,
+                                      element_size_log2, segment_offset, length,
+                                      raw_rtt);
+}
+
+// Returns
+// - the new array if the operation succeeds,
+// - Smi(0) if the requested array length is too large,
+// - Smi(1) if the data segment ran out-of-bounds.
+Address array_init_from_data_wrapper(Address raw_instance,
+                                     uint32_t data_segment,
+                                     uint32_t element_size_log2,
+                                     uint32_t offset, uint32_t length,
+                                     Address raw_rtt) {
+  // Preliminary definitions.
+  constexpr int kArrayTooLarge = 0;
+  constexpr int kSegmentOutOfBounds = 1;
+  ThreadNotInWasmScope thread_not_in_wasm_scope;
+  WasmInstanceObject instance = WasmInstanceObject::cast(Object(raw_instance));
+  Isolate* isolate = instance.GetIsolate();
+  HandleScope scope(isolate);
+  // We need a handle to this map because {NewWasmArrayUninitialized} may
+  // trigger GC.
+  Handle<Map> rtt = handle(Map::cast(Object(raw_rtt)), isolate);
+  uint32_t length_in_bytes = length << element_size_log2;
+
+  // Error handling.
+  if (length > static_cast<uint32_t>(WasmArray::MaxLength(element_size_log2))) {
+    return Internals::IntToSmi(kArrayTooLarge);
+  }
+  // Check for overflow.
+  if (length_in_bytes >> element_size_log2 != length) {
+    return Internals::IntToSmi(kSegmentOutOfBounds);
+  }
+  if (!base::IsInBounds<uint32_t>(
+          offset, length_in_bytes,
+          instance.data_segment_sizes()[data_segment])) {
+    return Internals::IntToSmi(kSegmentOutOfBounds);
+  }
+
+  // Array cretion.
+  // Make sure to access the instance before allocating the array because it
+  // might get invalidated by a GC.
+  const byte* source =
+      reinterpret_cast<byte*>(instance.data_segment_starts()[data_segment]) +
+      offset;
+  Handle<WasmArray> array_value =
+      isolate->factory()->NewWasmArrayUninitialized(length, rtt);
+  MemCopy(reinterpret_cast<void*>(array_value->ElementAddress(0)), source,
+          length_in_bytes);
+  return array_value->ptr();
+}
+
 static WasmTrapCallbackForTesting wasm_trap_callback_for_testing = nullptr;
 
 void set_trap_callback_for_testing(WasmTrapCallbackForTesting callback) {

@@ -74,6 +74,11 @@ Node* GraphAssembler::Uint64Constant(uint64_t value) {
   return AddClonedNode(mcgraph()->Uint64Constant(value));
 }
 
+Node* GraphAssembler::TaggedSignedConstant(Tagged_t value) {
+  return kTaggedSize == kInt32Size ? Int32Constant(static_cast<int32_t>(value))
+                                   : Int64Constant(static_cast<int64_t>(value));
+}
+
 Node* GraphAssembler::UniqueIntPtrConstant(intptr_t value) {
   return AddNode(graph()->NewNode(
       machine()->Is64()

@@ -154,6 +154,44 @@ void InitExprInterface::ArrayInit(FullDecoder* decoder,
                 ValueType::Ref(HeapType(imm.index), kNonNullable));
 }
 
+void InitExprInterface::ArrayInitFromData(
+    FullDecoder* decoder, const ArrayIndexImmediate<validate>& array_imm,
+    const IndexImmediate<validate>& data_segment_imm, const Value& offset_value,
+    const Value& length_value, const Value& rtt, Value* result) {
+  if (!generate_result()) return;
+
+  uint32_t length = length_value.runtime_value.to_u32();
+  uint32_t offset = offset_value.runtime_value.to_u32();
+  const WasmDataSegment& data_segment =
+      module_->data_segments[data_segment_imm.index];
+  uint32_t length_in_bytes =
+      length * array_imm.array_type->element_type().element_size_bytes();
+
+  // Error handling.
+  if (length >
+      static_cast<uint32_t>(WasmArray::MaxLength(array_imm.array_type))) {
+    error_ = "length for array.init_from_data too large";
+    return;
+  }
+  if (!base::IsInBounds<uint32_t>(offset, length_in_bytes,
+                                  data_segment.source.length())) {
+    error_ = "data segment is out of bounds";
+    return;
+  }
+
+  Handle<WasmArray> array_value =
+      isolate_->factory()->NewWasmArrayUninitialized(
+          length, Handle<Map>::cast(rtt.runtime_value.to_ref()));
+  base::Vector<const byte> module_bytes =
+      instance_->module_object().native_module()->wire_bytes();
+  const byte* source =
+      module_bytes.begin() + data_segment.source.offset() + offset;
+  MemCopy(reinterpret_cast<void*>(array_value->ElementAddress(0)), source,
+          length_in_bytes);
+  result->runtime_value = WasmValue(
+      array_value, ValueType::Ref(HeapType(array_imm.index), kNonNullable));
+}
+
 void InitExprInterface::RttCanon(FullDecoder* decoder, uint32_t type_index,
                                  Value* result) {
   if (!generate_result()) return;

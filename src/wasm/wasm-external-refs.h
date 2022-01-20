@@ -116,6 +116,15 @@ void array_copy_wrapper(Address raw_instance, Address raw_dst_array,
                         uint32_t dst_index, Address raw_src_array,
                         uint32_t src_index, uint32_t length);
 
+// This helper just unpacks arguments from the stack to and passes them to
+// {array_init_from_data_wrapper}.
+Address array_init_from_data_liftoff_wrapper(Address data);
+Address array_init_from_data_wrapper(Address raw_instance,
+                                     uint32_t data_segment,
+                                     uint32_t element_size_log2,
+                                     uint32_t offset, uint32_t length,
+                                     Address raw_rtt);
+
 using WasmTrapCallbackForTesting = void (*)();
 
 V8_EXPORT_PRIVATE void set_trap_callback_for_testing(

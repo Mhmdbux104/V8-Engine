@@ -5355,6 +5355,64 @@ class LiftoffCompiler {
     __ PushRegister(kRef, array);
   }
 
+  void ArrayInitFromData(FullDecoder* decoder,
+                         const ArrayIndexImmediate<validate>& array_imm,
+                         const IndexImmediate<validate>& data_segment,
+                         const Value& /* offset */, const Value& /* length */,
+                         const Value& /* rtt */, Value* /* result */) {
+    LiftoffRegList pinned;
+    LiftoffRegister instance = pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    __ FillInstanceInto(instance.gp());
+    LiftoffRegister rtt = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister length = pinned.set(__ PopToRegister(pinned));
+    LiftoffRegister segment_offset = pinned.set(__ PopToRegister(pinned));
+
+    // To not run out of registers, we compress the segment index and element
+    // size into a single register.
+    LiftoffRegister segment_index_and_element_size =
+        pinned.set(__ GetUnusedRegister(kGpReg, pinned));
+    constexpr uint32_t kElementSizeShift = 20;
+    STATIC_ASSERT(kV8MaxWasmDataSegments < (1 << kElementSizeShift));
+    uint32_t composite_value =
+        data_segment.index |
+        (array_imm.array_type->element_type().element_size_log2()
+         << kElementSizeShift);
+    __ LoadConstant(segment_index_and_element_size, WasmValue(composite_value));
+
+    ExternalReference ext_ref =
+        ExternalReference::wasm_array_init_from_data_liftoff();
+    auto sig = MakeSig::Returns(kRef).Params(kPointerKind, kI32, kI32, kI32,
+                                             kPointerKind);
+    LiftoffRegister args[] = {instance, segment_index_and_element_size,
+                              segment_offset, length, rtt};
+    // We don't need the instance anymore after the call. We can use the
+    // register for the result.
+    LiftoffRegister result(instance);
+    GenerateCCall(&result, &sig, kVoid, args, ext_ref);
+
+    constexpr int kArrayTooLarge = 0;
+    constexpr int kDataSegmentOutOfBounds = 1;
+
+    // Reuse the length register for error handling.
+    LiftoffRegister error_smi = length;
+    __ LoadConstant(
+        error_smi,
+        WasmValue(static_cast<Tagged_t>(Internals::IntToSmi(kArrayTooLarge))));
+    Label* trap_label_array_too_large =
+        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapArrayTooLarge);
+    __ emit_cond_jump(kEqual, trap_label_array_too_large, kRef, result.gp(),
+                      error_smi.gp());
+    __ LoadConstant(error_smi,
+                    WasmValue(static_cast<Tagged_t>(
+                        Internals::IntToSmi(kDataSegmentOutOfBounds))));
+    Label* trap_label_segment_out_of_bounds = AddOutOfLineTrap(
+        decoder, WasmCode::kThrowWasmTrapDataSegmentOutOfBounds);
+    __ emit_cond_jump(kEqual, trap_label_segment_out_of_bounds, kRef,
+                      result.gp(), error_smi.gp());
+
+    __ PushRegister(kRef, result);
+  }
+
   // 1 bit Smi tag, 31 bits Smi shift, 1 bit i31ref high-bit truncation.
   constexpr static int kI31To32BitSmiShift = 33;
 
