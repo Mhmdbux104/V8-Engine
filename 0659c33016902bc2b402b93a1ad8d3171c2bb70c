@@ -87,6 +87,46 @@
       "parentUuid": "ea85b9f0_7272bc3d",
       "revId": "0659c33016902bc2b402b93a1ad8d3171c2bb70c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecffc69_629daa9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-20T08:50:59Z",
+      "side": 1,
+      "message": "Sorry for the slow review. I like the change, I just have one minor comment.",
+      "revId": "0659c33016902bc2b402b93a1ad8d3171c2bb70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe8c1a4_4c0c19db",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-20T08:50:59Z",
+      "side": 1,
+      "message": "How about clearing the original entry here without incrementing or decrementing osr_optimized_code_cache_count? This should be faster and I consider it easier to read too.",
+      "range": {
+        "startLine": 230,
+        "startChar": 2,
+        "endLine": 231,
+        "endChar": 51
+      },
+      "revId": "0659c33016902bc2b402b93a1ad8d3171c2bb70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
