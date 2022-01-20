@@ -492,6 +492,11 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
     return true;  // madvise is not available on all systems.
   if (ret != 0 && errno == EINVAL)
     ret = madvise(reinterpret_cast<caddr_t>(address), size, MADV_DONTNEED);
+#elif defined(V8_OS_LINUX)
+  int ret = madvise(address, size, MADV_FREE);
+  if (ret) {
+    ret = madvise(address, size, MADV_DONTNEED);
+  }
 #else
   int ret = madvise(address, size, MADV_DONTNEED);
 #endif
