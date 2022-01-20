@@ -498,7 +498,11 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
   return ret == 0;
 }
 
-// static
+#if !defined(_AIX)
+// On AIX, calling mmap on a pre-designated address with MAP_FIXED will fail and
+// return -1 unless the application has requested SPEC1170 compliant behaviour.
+// Therefore an AIX specific implementation has been added under
+// platform-aix.cc. static
 bool OS::DecommitPages(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
@@ -512,6 +516,7 @@ bool OS::DecommitPages(void* address, size_t size) {
                    MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
   return ptr == address;
 }
+#endif
 
 // static
 bool OS::CanReserveAddressSpace() { return true; }
