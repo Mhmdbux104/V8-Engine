@@ -74,11 +74,11 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
   // Sets the entry at the given index to the given value.
   inline void Set(uint32_t index, Address value, ExternalPointerTag tag);
 
+  // Returns true if the entry exists and is active.
+  inline bool IsValidIndex(uint32_t index) const;
+
   // The address of the buffer backing this table. For use in JIT.
   Address buffer_address() { return buffer_; }
-
-  // Returns true if the entry exists and isn't free.
-  inline bool IsValidIndex(uint32_t index) const;
 
   // Allocates a new entry in the external pointer table. The caller must
   // initialize the entry afterwards through set(). In particular, the caller is
