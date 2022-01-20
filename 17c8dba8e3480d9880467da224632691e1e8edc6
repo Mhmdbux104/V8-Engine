@@ -62,6 +62,30 @@
       },
       "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b71e728_1171a0db",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-20T14:58:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure exactly which strategy you had in mind:\n\n  |.....................| total source\n     |xxx|  |xxx| |xx|    toplevel functions\n      |xx|                inner functions level 1\n       |x|   |x|          inner functions level 2\n       \n a)  |...............| serialize min / max\n b)  |...|  |...| |..| serialize merged ranges",
+      "parentUuid": "518ba535_4da48f57",
+      "range": {
+        "startLine": 690,
+        "startChar": 0,
+        "endLine": 691,
+        "endChar": 55
+      },
+      "revId": "17c8dba8e3480d9880467da224632691e1e8edc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
