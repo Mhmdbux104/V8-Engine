@@ -402,8 +402,9 @@ Response V8DebuggerAgentImpl::enable(Maybe<double> maxScriptsCacheSize,
                                      String16* outDebuggerId) {
   m_maxScriptCacheSize = v8::base::saturated_cast<size_t>(
       maxScriptsCacheSize.fromMaybe(std::numeric_limits<double>::max()));
-  *outDebuggerId =
-      m_debugger->debuggerIdFor(m_session->contextGroupId()).toString();
+  *outDebuggerId = m_debugger->debuggerIdFor(m_session->contextGroupId())
+                       .toString()
+                       ->string();
   if (enabled()) return Response::Success();
 
   if (!m_inspector->client()->canExecuteScripts(m_session->contextGroupId()))
@@ -845,9 +846,9 @@ Response V8DebuggerAgentImpl::getStackTrace(
   int64_t id = inStackTraceId->getId().toInteger64(&isOk);
   if (!isOk) return Response::ServerError("Invalid stack trace id");
 
-  V8DebuggerId debuggerId;
+  V8DebuggerIdImpl debuggerId;
   if (inStackTraceId->hasDebuggerId()) {
-    debuggerId = V8DebuggerId(inStackTraceId->getDebuggerId(String16()));
+    debuggerId = V8DebuggerIdImpl(inStackTraceId->getDebuggerId(String16()));
   } else {
     debuggerId = m_debugger->debuggerIdFor(m_session->contextGroupId());
   }
@@ -1521,7 +1522,8 @@ V8DebuggerAgentImpl::currentExternalStackTrace() {
   if (externalParent.IsInvalid()) return nullptr;
   return protocol::Runtime::StackTraceId::create()
       .setId(stackTraceIdToString(externalParent.id))
-      .setDebuggerId(V8DebuggerId(externalParent.debugger_id).toString())
+      .setDebuggerId(
+          V8DebuggerIdImpl(externalParent.debugger_id).toString()->string())
       .build();
 }
 
