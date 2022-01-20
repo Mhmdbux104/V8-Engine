@@ -3136,8 +3136,7 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
           kFPOnStackSize + kPCOnStackSize + kReceiverOnStackSize);
   __ movq(param_limit, param_count);
   __ shlq(param_limit, Immediate(kSystemPointerSizeLog2));
-  __ addq(param_limit,
-          Immediate(kFPOnStackSize + kPCOnStackSize + kReceiverOnStackSize));
+  __ addq(param_limit, current_param);
   const int increment = kSystemPointerSize;
   Register param = rax;
   // We have to check the types of the params. The ValueType array contains
