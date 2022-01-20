@@ -159,6 +159,24 @@
       "parentUuid": "79e088df_9c3214e5",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a91fe747_787e287f",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-20T21:04:51Z",
+      "side": 1,
+      "message": "Makes sense. Thank you for the suggestions. I have created this CL to implement the `unmap` workaround. We have not ported \"heap sandbox/ pntr cage\" to PPC yet so assuming it may not be used directly outside of unit tests:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3403045",
+      "parentUuid": "46b398e7_9482cbbd",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
