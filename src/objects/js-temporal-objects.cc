@@ -1886,9 +1886,129 @@ Maybe<int64_t> GetOffsetNanosecondsFor(Isolate* isolate,
   return Just(offset_nanoseconds_int);
 }
 
+MaybeHandle<Object> ToIntegerThrowOnInfinity(Isolate* isolate,
+                                             Handle<Object> argument);
+
 }  // namespace
 
 namespace temporal {
+MaybeHandle<Object> InvokeCalendarMethod(Isolate* isolate,
+                                         Handle<JSReceiver> calendar,
+                                         Handle<String> name,
+                                         Handle<JSReceiver> temporal_like) {
+  Handle<Object> result;
+  /* 1. Assert: Type(calendar) is Object. */
+  DCHECK(calendar->IsObject());
+  /* 2. Let result be ? Invoke(calendar, #name, « dateLike »). */
+  Handle<Object> function;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, function, Object::GetProperty(isolate, calendar, name), Object);
+  if (!function->IsCallable()) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kCalledNonCallable, name),
+                    Object);
+  }
+  Handle<Object> argv[] = {temporal_like};
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result, Execution::Call(isolate, function, calendar, 1, argv),
+      Object);
+  return result;
+}
+
+#define CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Name, name, Action)             \
+  MaybeHandle<Object> Calendar##Name(Isolate* isolate,                         \
+                                     Handle<JSReceiver> calendar,              \
+                                     Handle<JSReceiver> temporal_like) {       \
+    /* 1. Assert: Type(calendar) is Object.   */                               \
+    /* 2. Let result be ? Invoke(calendar, property, « dateLike »). */       \
+    Handle<Object> result;                                                     \
+    ASSIGN_RETURN_ON_EXCEPTION(                                                \
+        isolate, result,                                                       \
+        InvokeCalendarMethod(isolate, calendar,                                \
+                             isolate->factory()->name##_string(),              \
+                             temporal_like),                                   \
+        Object);                                                               \
+    /* 3. If result is undefined, throw a RangeError exception. */             \
+    if (result->IsUndefined()) {                                               \
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), Object); \
+    }                                                                          \
+    /* 4. Return ? ToIntegerOrInfinity(result). */                             \
+    ASSIGN_RETURN_ON_EXCEPTION(                                                \
+        isolate, result, ToIntegerThrowOnInfinity(isolate, result), Object);   \
+    return Handle<Smi>(Smi::FromInt(result->Number()), isolate);               \
+  }
+
+// #sec-temporal-calendaryear
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Year, year, ToIntegerThrowOnInfinity)
+// #sec-temporal-calendarmonth
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Month, month, ToPositiveInteger)
+// #sec-temporal-calendarday
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Day, day, ToPositiveInteger)
+// #sec-temporal-calendarmonthcode
+MaybeHandle<Object> CalendarMonthCode(Isolate* isolate,
+                                      Handle<JSReceiver> calendar,
+                                      Handle<JSReceiver> temporal_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, monthCode , « dateLike »).
+  Handle<Object> result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      InvokeCalendarMethod(isolate, calendar,
+                           isolate->factory()->monthCode_string(),
+                           temporal_like),
+      Object);
+  /* 3. If result is undefined, throw a RangeError exception. */
+  if (result->IsUndefined()) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), Object);
+  }
+  // 4. Return ? ToString(result).
+  return Object::ToString(isolate, result);
+}
+
+#ifdef V8_INTL_SUPPORT
+// #sec-temporal-calendarerayear
+MaybeHandle<Object> CalendarEraYear(Isolate* isolate,
+                                    Handle<JSReceiver> calendar,
+                                    Handle<JSReceiver> temporal_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, eraYear , « dateLike »).
+  Handle<Object> result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      InvokeCalendarMethod(isolate, calendar,
+                           isolate->factory()->eraYear_string(), temporal_like),
+      Object);
+  // 3. If result is not undefined, set result to ? ToIntegerOrInfinity(result).
+  if (!result->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result, ToIntegerThrowOnInfinity(isolate, result), Object);
+  }
+  // 4. Return result.
+  return result;
+}
+
+// #sec-temporal-calendarera
+MaybeHandle<Object> CalendarEra(Isolate* isolate, Handle<JSReceiver> calendar,
+                                Handle<JSReceiver> temporal_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, era , « dateLike »).
+  Handle<Object> result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      InvokeCalendarMethod(isolate, calendar, isolate->factory()->era_string(),
+                           temporal_like),
+      Object);
+  // 3. If result is not undefined, set result to ? ToString(result).
+  if (!result->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
+                               Object::ToString(isolate, result), Object);
+  }
+  // 4. Return result.
+  return result;
+}
+
+#endif  //  V8_INTL_SUPPORT
+
 // #sec-temporal-getiso8601calendar
 MaybeHandle<JSTemporalCalendar> GetISO8601Calendar(Isolate* isolate) {
   return CreateTemporalCalendar(isolate, isolate->factory()->iso8601_string());
