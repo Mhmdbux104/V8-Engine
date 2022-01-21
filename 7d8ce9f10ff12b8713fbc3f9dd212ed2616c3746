@@ -68,6 +68,24 @@
       "parentUuid": "f7d0f096_6237a87b",
       "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf865eaf_8e85722a",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-21T16:01:54Z",
+      "side": 1,
+      "message": "Right, that\u0027s even better, still LGTM.",
+      "parentUuid": "7435d7e3_5fb05cc8",
+      "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
