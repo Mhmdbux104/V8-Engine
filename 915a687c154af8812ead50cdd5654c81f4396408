@@ -33,6 +33,24 @@
       "message": "It looks like this should get fixed in the C-API instead? Waiting for top-tier finished does not make sense with dynamic tiering.\n+Jakob as C-API owner.\n\nAlso, can we add a regression test, since we are fixing this for the second time already?",
       "revId": "915a687c154af8812ead50cdd5654c81f4396408",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee0a3a5_38ddf18d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-21T11:04:02Z",
+      "side": 1,
+      "message": "There is the general problem in the C-API of what should actually happen in serialize and deserialize. With eager tier-up this was kind of clear, we just waited until top tier compilation finished. With dynamic tiering, it is not clear anymore: should we tier up everything for serialization? Should we serialize the current state? What should we serialize when no function has been executed yet? \n\nAt some point we should decide how we should handle serialization in the C-API, but this has low priority for now. As a quick fix we decided to disable dynamic tiering for the C-API and keep the old implementation. This old implementation needs the compilation event to be triggered here.\n\nI agree that long-term we should \"fix\" serialization for the C-API, but until then we should fix the bug that we have right now.\n\nI will try to figure out how I can write a test for this CL.",
+      "parentUuid": "cc46bcc2_3a5c074d",
+      "revId": "915a687c154af8812ead50cdd5654c81f4396408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
