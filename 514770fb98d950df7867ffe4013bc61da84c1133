@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d84c2fc_7aa82b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-21T01:24:16Z",
+      "side": 1,
+      "message": "I\u0027m having trouble reviewing CLs of this size.\n\nI see on the spec repo there are 4 different spec drafts. Is it also possible to split this CL into 4 smaller CLs, dealing with each of those sections?",
+      "revId": "514770fb98d950df7867ffe4013bc61da84c1133",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
