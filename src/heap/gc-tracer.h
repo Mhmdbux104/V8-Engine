@@ -211,13 +211,17 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   explicit GCTracer(Heap* heap);
 
-  // Start collecting data.
-  void Start(GarbageCollector collector, GarbageCollectionReason gc_reason,
-             const char* collector_reason);
-  void StartInSafepoint();
+  // Start and stop a cycle's observable (atomic) pause.
+  void StartObservablePause(GarbageCollector collector);
+  void StopObservablePause(GarbageCollector collector);
 
-  // Stop collecting data and print results.
-  void Stop(GarbageCollector collector);
+  // Start and stop a GC cycle (collecting data and reporting results).
+  void StartCycle(GarbageCollector collector, GarbageCollectionReason gc_reason,
+                  const char* collector_reason);
+  void StopCycle(GarbageCollector collector);
+  void StopCycleIfUnfinished();
+
+  void StartInSafepoint();
   void StopInSafepoint();
 
   void NotifySweepingCompleted();
@@ -494,6 +498,13 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::RingBuffer<double> recorded_survival_ratios_;
 
   bool metrics_report_pending_ = false;
+
+  // Does the current/previous event correspond to an "unfinished" full GC
+  // cycle? A full GC cycle is considered unfinished when it hasn't stopped
+  // and we are outside its observable pause (e.g., when background sweeping
+  // has not finished yet).
+  bool current_unfinished_ = false;
+  bool previous_unfinished_ = false;
 
   v8::metrics::GarbageCollectionFullMainThreadBatchedIncrementalMark
       incremental_mark_batched_events_;
