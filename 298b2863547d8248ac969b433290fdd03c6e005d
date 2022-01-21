@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9f5f6e4_78619f8a",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2598,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-21T09:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01200be2_b2d001ab",
+      "range": {
+        "startLine": 2598,
+        "startChar": 10,
+        "endLine": 2598,
+        "endChar": 13
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6e9d0718_f02a29fd",
         "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-19T21:44:42Z",
       "side": 1,
       "message": "If you wanted to simplify this, you could unconditionally use this line (because `Number(1) \u003d\u003d\u003d 1`).",
+      "range": {
+        "startLine": 2687,
+        "startChar": 6,
+        "endLine": 2687,
+        "endChar": 29
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08c7c12_71f614f4",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 2687,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-21T09:41:36Z",
+      "side": 1,
+      "message": "I had that version (in some other tests) and got terribly confused when it converted `undefined`to 0. So I\u0027m defensively using this version which doesn\u0027t. Even though it doesn\u0027t matter in this particular test, it\u0027s good to protect against copy-pasting it into a place which matters.",
+      "parentUuid": "6e9d0718_f02a29fd",
       "range": {
         "startLine": 2687,
         "startChar": 6,
@@ -128,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e474f0c_c2ade72a",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1007,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-21T09:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a8f427_8575a76c",
+      "range": {
+        "startLine": 1007,
+        "startChar": 11,
+        "endLine": 1007,
+        "endChar": 33
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35989aae_e9b41e78",
@@ -153,6 +225,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2ca53fb5_bddfd9b8",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 4697,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-21T09:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35989aae_e9b41e78",
+      "range": {
+        "startLine": 4697,
+        "startChar": 10,
+        "endLine": 4697,
+        "endChar": 13
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a12c4459_0faa6c8f",
         "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
         "patchSetId": 3
@@ -164,6 +260,30 @@
       "writtenOn": "2022-01-19T21:44:42Z",
       "side": 1,
       "message": "Or you could return `true` like in the detachment test, or `\"0\"`.\n\n(Because obviously, `0` → `0n` is a dangerous implicit conversion that absolutely must throw an error in order to prevent nasty bugs from creeping in, whereas `true` → `1n` or `\"0\"` → `0n` is totally safe and unsurprising. JavaScript ♥♥♥ )",
+      "range": {
+        "startLine": 4824,
+        "startChar": 7,
+        "endLine": 4824,
+        "endChar": 58
+      },
+      "revId": "298b2863547d8248ac969b433290fdd03c6e005d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d221b9_4c130e26",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 4824,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-21T09:41:36Z",
+      "side": 1,
+      "message": "Oops, the \"return true\" was an accidental leftover, I\u0027m trying to write these tests without relying on the confusing conversions :) So I\u0027m moving this explicit, though arguably longer, code there too.",
+      "parentUuid": "a12c4459_0faa6c8f",
       "range": {
         "startLine": 4824,
         "startChar": 7,
