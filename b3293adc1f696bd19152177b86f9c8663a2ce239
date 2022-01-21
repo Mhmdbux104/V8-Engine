@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898db57b_f5f00269",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-21T09:16:54Z",
+      "side": 1,
+      "message": "Don\u0027t we need a StartCycle() which already starts the cycle somewhere in IncrementalMarking::Start() for the full GC?",
+      "revId": "b3293adc1f696bd19152177b86f9c8663a2ce239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
