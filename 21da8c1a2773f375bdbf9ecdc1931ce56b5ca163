@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed6a621_031e2de1",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-21T12:17:30Z",
+      "side": 1,
+      "message": "Some timestamp should be saved here, to later compute the duration of the atomic\npause. The collector could also be saved.",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde8e35c_632d4147",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-21T12:17:30Z",
+      "side": 1,
+      "message": "For a young GC, StopObservablePause automatically calls StopCycle. This is not very clear. It should either be documented, or this code could be moved to a separate method.",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08d010d9_64d8df12",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-21T12:17:30Z",
+      "side": 1,
+      "message": "Oops, there\u0027s a StartObvervablePause() missing here...",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

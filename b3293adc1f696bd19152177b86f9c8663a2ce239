@@ -16,6 +16,24 @@
       "message": "Don\u0027t we need a StartCycle() which already starts the cycle somewhere in IncrementalMarking::Start() for the full GC?",
       "revId": "b3293adc1f696bd19152177b86f9c8663a2ce239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e36b006_383fdc51",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-21T12:17:30Z",
+      "side": 1,
+      "message": "The next patch will handle that.",
+      "parentUuid": "898db57b_f5f00269",
+      "revId": "b3293adc1f696bd19152177b86f9c8663a2ce239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
