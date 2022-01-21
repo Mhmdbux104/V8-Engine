@@ -16,6 +16,24 @@
       "message": "Thanks for the quick fix, I can confirm it fixed the issue for us.\n\nIs there any chance that we can get this merged into branch-heads/9.9?",
       "revId": "ca092440f3480e78c0c7c7f19fc07f3d3417e229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b474aac4_71de96d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-21T17:15:05Z",
+      "side": 1,
+      "message": "Hi Piotr,\n\nFor a merge you would have to create an issue in https://bugs.chromium.org/p/v8/issues/entry, and then we would have to make a merge request.\nJust one question, what difference would it make for you if it gets merged to 9.9 or not?",
+      "parentUuid": "3b48806b_717f6476",
+      "revId": "ca092440f3480e78c0c7c7f19fc07f3d3417e229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
