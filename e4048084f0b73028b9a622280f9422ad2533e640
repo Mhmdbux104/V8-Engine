@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a697681f_c6a95fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-01-21T17:02:17Z",
+      "side": 1,
+      "message": "\u003e Patch Set 3: -Code-Review\n\u003e \n\u003e (1 comment)\n\u003e \n\u003e By removing the Code-Review vote the following files are no longer code-owner approved by \u003cGERRIT_ACCOUNT_1180419\u003e:\n\u003e * src/compiler/linkage.h\n\u003e \n\nDid you mean the remove the +1?",
+      "revId": "e4048084f0b73028b9a622280f9422ad2533e640",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
