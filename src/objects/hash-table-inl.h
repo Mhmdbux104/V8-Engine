@@ -294,7 +294,7 @@ Handle<NameToIndexHashTable> NameToIndexHashTable::Add(
   // Validate that the key is absent.
   SLOW_DCHECK(table->FindEntry(isolate, key).is_not_found());
   // Check whether the dictionary should be extended.
-  table = EnsureCapacity(isolate, table);
+  table = EnsureCapacity(isolate, table, AllocationType::kOld);
 
   // Compute the key object.
   InternalIndex entry = table->FindInsertionEntry(isolate, key->hash());
