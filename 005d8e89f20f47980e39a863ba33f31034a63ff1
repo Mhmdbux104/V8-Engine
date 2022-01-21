@@ -51,6 +51,24 @@
       "parentUuid": "1a9d693a_4df0f151",
       "revId": "005d8e89f20f47980e39a863ba33f31034a63ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a695ad_33e30be7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-21T08:34:03Z",
+      "side": 1,
+      "message": "My thought was that this CL makes the generated code smaller, and smaller is better. I don\u0027t agree that this change would add a data dependency that could cause problems to the CPU, but I don\u0027t know. I don\u0027t really expect this change to have any measurable effect either way. It was just a drive-by change. If you don\u0027t agree, I will just abandon it.",
+      "parentUuid": "46336253_455abad1",
+      "revId": "005d8e89f20f47980e39a863ba33f31034a63ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
