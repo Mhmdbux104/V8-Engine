@@ -8485,6 +8485,58 @@ TNode<HeapObject> CodeStubAssembler::LoadName<GlobalDictionary>(
   return CAST(LoadObjectField(property_cell, PropertyCell::kNameOffset));
 }
 
+// The implementation should be in sync with NameToIndexHashTable::Lookup.
+TNode<IntPtrT> CodeStubAssembler::NameToIndexHashTableLookup(
+    TNode<NameToIndexHashTable> table, TNode<Name> name, Label* not_found) {
+  CSA_DCHECK(this, IsUniqueName(name));
+
+  // HashTable::FindEntry().
+  TNode<IntPtrT> capacity = SmiUntag(GetCapacity<NameToIndexHashTable>(table));
+  TNode<IntPtrT> count = IntPtrConstant(0);
+  TNode<Oddball> undefined = UndefinedConstant();
+
+  // HashTable::FirstProbe().
+  TNode<IntPtrT> mask = IntPtrSub(capacity, IntPtrConstant(1));
+  TNode<UintPtrT> hash = ChangeUint32ToWord(LoadNameHash(name));
+  TNode<IntPtrT> initial_entry = Signed(WordAnd(hash, mask));
+
+  TVARIABLE(IntPtrT, var_count, count);
+  TVARIABLE(IntPtrT, var_entry, initial_entry);
+  Label loop(this, {&var_count, &var_entry});
+  Label index_found(this, {&var_entry});
+
+  Goto(&loop);
+  BIND(&loop);
+  {
+    Label next_probe(this);
+
+    // HashTable::KeyAt().
+    TNode<IntPtrT> entry = var_entry.value();
+    TNode<IntPtrT> index = EntryToIndex<NameToIndexHashTable>(entry);
+    TNode<HeapObject> current = CAST(UnsafeLoadFixedArrayElement(table, index));
+
+    GotoIf(TaggedEqual(current, undefined), not_found);
+    GotoIf(TaggedEqual(current, name), &index_found);
+    var_entry = entry;
+    Goto(&next_probe);
+
+    BIND(&next_probe);
+    // HashTable::NextProbe().
+    Increment(&var_count);
+    entry = Signed(WordAnd(IntPtrAdd(entry, var_count.value()), mask));
+    var_entry = entry;
+    Goto(&loop);
+  }
+
+  BIND(&index_found);
+  // NameToIndexHashTable::IndexAt().
+  TNode<IntPtrT> index = EntryToIndex<NameToIndexHashTable>(var_entry.value());
+  TNode<Smi> value = CAST(UnsafeLoadFixedArrayElement(
+      table,
+      IntPtrAdd(index, IntPtrConstant(NameToIndexShape::kEntryValueIndex))));
+  return SmiToIntPtr(value);
+}
+
 template <typename Dictionary>
 void CodeStubAssembler::NameDictionaryLookup(
     TNode<Dictionary> dictionary, TNode<Name> unique_name, Label* if_found,
