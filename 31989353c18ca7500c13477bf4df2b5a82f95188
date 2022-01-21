@@ -16,6 +16,29 @@
       "message": "ptal, I found this is maybe the right compromise for now, wdyt?",
       "revId": "31989353c18ca7500c13477bf4df2b5a82f95188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ae0609_1725aa0c",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-21T14:53:49Z",
+      "side": 1,
+      "message": "what if we made this \"Handle\u003cSFI\u003e shared, Params\u0026\u0026... params\" to allow \"NewFeedbackVector\" to still calculate length (and it would forward \"shared, params...\" everywhere instead of \"params...\")?",
+      "range": {
+        "startLine": 147,
+        "startChar": 53,
+        "endLine": 147,
+        "endChar": 71
+      },
+      "revId": "31989353c18ca7500c13477bf4df2b5a82f95188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
