@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6102525_e0b74663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-21T14:45:52Z",
+      "side": 1,
+      "message": "ptal, I found this is maybe the right compromise for now, wdyt?",
+      "revId": "31989353c18ca7500c13477bf4df2b5a82f95188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
