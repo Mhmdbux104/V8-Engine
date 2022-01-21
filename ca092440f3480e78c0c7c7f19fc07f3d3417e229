@@ -34,6 +34,24 @@
       "parentUuid": "3b48806b_717f6476",
       "revId": "ca092440f3480e78c0c7c7f19fc07f3d3417e229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05273afa_9df4ddf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-21T17:27:09Z",
+      "side": 1,
+      "message": "In Envoy, we don\u0027t track V8\u0027s main branch. Normally, we follow Chromium\u0027s stable branch of V8 for stability and in order to get the security fixes, although right now we\u0027re tracking Chromium\u0027s beta branch due to the upcoming switch to V8\u0027s native Bazel rules.\n\nI could cherry-pick this and carry a patch, but seeing how many projects use V8 outside of Chromium, my question is why wouldn\u0027t this be automatically cherry-picked to the latest release branch? It\u0027s a clear regression that breaks use of V8 in other projects.",
+      "parentUuid": "b474aac4_71de96d7",
+      "revId": "ca092440f3480e78c0c7c7f19fc07f3d3417e229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
