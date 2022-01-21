@@ -87,6 +87,24 @@
       "parentUuid": "ae264edb_f8a80bc3",
       "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cfde28_648a45ad",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-01-21T01:55:48Z",
+      "side": 1,
+      "message": "I\u0027d rather not have an impl class in this situation, or at least not have it inherit from the public V8DebuggerInfo -- not sure I understand what we\u0027re trying to achieve with interface/impl split here, considering it\u0027s a trivial pair with a couple of helpers. Do we want to prevent client from minting their own ids? Perhaps a private constructor with a friend would suffice, just befriend methods to parse and generate them.\nAnother option, have V8DebuggerInfo as an independent class and make V8DebuggerInfoImpl aggregate it or just construct it on the fly from the pair within V8DebuggerInfoImpl.",
+      "parentUuid": "3f7b6c84_3598007c",
+      "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

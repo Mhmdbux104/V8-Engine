@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e640236_fc664d2b",
+        "filename": "src/inspector/v8-debugger-id-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-01-21T01:55:48Z",
+      "side": 1,
+      "message": "Shadowing a base class method while making it return a different return type looks somewhat unfortunate.",
+      "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
