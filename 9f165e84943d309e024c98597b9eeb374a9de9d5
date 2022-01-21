@@ -16,6 +16,29 @@
       "message": "Jakob: PTAL overall.\nTobias: Please approve graph-assembler.*.",
       "revId": "9f165e84943d309e024c98597b9eeb374a9de9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33126598_cfe25421",
+        "filename": "src/compiler/graph-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-21T17:36:04Z",
+      "side": 1,
+      "message": "It\u0027s quite confusing to have this next to SmiConstant below. Is it possible to use SmiConstant? It produces a NumberConstant node, which is supported by the InstructionSelector. Otherwise, please add a comment explaining the difference and perhaps give it a better name, like, WasmSmiConstant.",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 1
+      },
+      "revId": "9f165e84943d309e024c98597b9eeb374a9de9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
