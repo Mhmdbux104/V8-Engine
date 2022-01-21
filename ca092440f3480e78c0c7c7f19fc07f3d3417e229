@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b48806b_717f6476",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-21T17:01:22Z",
+      "side": 1,
+      "message": "Thanks for the quick fix, I can confirm it fixed the issue for us.\n\nIs there any chance that we can get this merged into branch-heads/9.9?",
+      "revId": "ca092440f3480e78c0c7c7f19fc07f3d3417e229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
