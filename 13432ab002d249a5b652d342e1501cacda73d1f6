@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be6b9796_0b854eb1",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-21T01:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d681fec1_dbf71540",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7af15c6_8ab2c623",
@@ -118,6 +136,24 @@
       "writtenOn": "2022-01-13T07:34:04Z",
       "side": 1,
       "message": "const",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeccf002_365b01f7",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-21T01:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7af15c6_8ab2c623",
       "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f975af6d_07336e80",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-21T01:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7828e7df_105f7a86",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c8f7e93_f64c4e55",
@@ -156,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deccf231_7751008c",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-21T01:29:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c8f7e93_f64c4e55",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e57a255b_2a0dbddd",
@@ -169,6 +241,24 @@
       "writtenOn": "2022-01-13T07:34:04Z",
       "side": 1,
       "message": "Why did this text change? Not sure I understand what the difference to before is / what \u0027compiling or getting optimized\u0027 means vs. just \u0027compiling\u0027.",
+      "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc07715_600c9ad0",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-21T01:29:04Z",
+      "side": 1,
+      "message": "It seems that \u0027compiling or getting optimized\u0027 may fit the behavior of GetOptimizedCodeForOSR better as it may launch compilation, or use the code in OSROptimizedCodeCache. And the original version seems a little misleading.",
+      "parentUuid": "e57a255b_2a0dbddd",
       "revId": "13432ab002d249a5b652d342e1501cacda73d1f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
