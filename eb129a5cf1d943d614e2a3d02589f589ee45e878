@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a333e3_071ea032",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-01-21T00:03:00Z",
+      "side": 1,
+      "message": "This CL breaks deserialization in another process, and V8 gets stuck forever in v8::base::Semaphore::Wait().\n\nSee the reproduction steps from when the same issue was introduced last time:\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d11024\n\nThe regression test was added as part of the fix in https://crrev.com/c/2494930, so I\u0027m not sure why it didn\u0027t catch it this time.\n\nCould we merge a fix/revert for this in v9.9 release branch that was created today?",
+      "revId": "eb129a5cf1d943d614e2a3d02589f589ee45e878",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
