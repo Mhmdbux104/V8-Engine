@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f59efde_7523ab5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-21T10:22:22Z",
+      "side": 1,
+      "message": "Thanks, looks good, only some nits!",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26adf9f6_eebcbab3",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-21T10:22:22Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it\u0027d make sense to still try the `mmap(MAP_FIXED)` first, in case e.g. `XPG_SUS_ENV\u003dON` has been specified, then only do the `munmap` + `mmap` if that fails?",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b0bd49_bc7baa05",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-21T10:22:22Z",
+      "side": 1,
+      "message": "Nit: maybe check the return value of this and `return false` if it fails (in which case, the user probably supplied an invalid address)",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c0723c_e4c3d449",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-21T10:22:22Z",
+      "side": 1,
+      "message": "Nit: Could this just become `CHECK_EQ(ptr, address)` followed by a `return true`? I think that\u0027d make it even more obvious that this `mmap` really has to succeed.",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c760e9e_6aa51f1a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-21T10:22:22Z",
+      "side": 1,
+      "message": "Nit: the \"static\" should probably be on a new line",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45a8b725_d479368a",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-21T10:22:22Z",
+      "side": 1,
+      "message": "Nit: `// !defined(_AIX)`",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
