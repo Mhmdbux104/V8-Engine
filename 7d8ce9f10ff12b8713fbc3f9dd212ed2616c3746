@@ -50,6 +50,24 @@
       "message": "Don\u0027t you need to add a \"\u0026\u0026 !sig-\u003eGetReturn(0).is_reference()\" to this condition?",
       "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7435d7e3_5fb05cc8",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-21T15:51:33Z",
+      "side": 1,
+      "message": "I wanted to delete the whole block, actually.",
+      "parentUuid": "f7d0f096_6237a87b",
+      "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
