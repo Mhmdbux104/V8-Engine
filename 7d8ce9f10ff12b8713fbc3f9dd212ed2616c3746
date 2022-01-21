@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04f0a4ce_c01d5ef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-21T14:09:17Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d0f096_6237a87b",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-21T14:09:17Z",
+      "side": 1,
+      "message": "Don\u0027t you need to add a \"\u0026\u0026 !sig-\u003eGetReturn(0).is_reference()\" to this condition?",
+      "revId": "7d8ce9f10ff12b8713fbc3f9dd212ed2616c3746",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
