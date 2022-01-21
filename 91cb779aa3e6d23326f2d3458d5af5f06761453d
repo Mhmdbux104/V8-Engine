@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0905c4ec_2b02bcc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-21T16:11:02Z",
+      "side": 1,
+      "message": "Btw, this passes all tests (gm x64.optdebug.check) when changing kScopeInfoMaxInlinedLocalNamesSize to 2 (lowest possible number, since the code relies on the fact the local names are inlined if count \u003d\u003d 1).\nI will enable the feature in a following up CL with a more realistic size. 😊 ",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
