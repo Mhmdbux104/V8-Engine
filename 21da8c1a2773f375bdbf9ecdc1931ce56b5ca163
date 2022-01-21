@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0971767a_2efe681b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Please add a description of what this CL does.",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10c90a7e_ea417f8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Thanks. I think this looks much better than the previous approach.",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bed6a621_031e2de1",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 2
@@ -14,6 +54,47 @@
       "writtenOn": "2022-01-21T12:17:30Z",
       "side": 1,
       "message": "Some timestamp should be saved here, to later compute the duration of the atomic\npause. The collector could also be saved.",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8646da_d4a22eae",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bed6a621_031e2de1",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b0adfa_f768ae24",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Please add a comment that only full GCs can be unfinished, and full GCs should interrupt each other, so previous should never be unfinished.",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 8
+      },
       "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +118,139 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4080c6f0_6044c1cd",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "I agree, it is somewhat unexpected.\nWhat was the argument against calling StopCycle for young gen after returning from StopObservablePause?\n(It seems to me that setting |current_unfinished_| for full GCs fits in StopObservablePause, but the young gen part feels a bit out of place)",
+      "parentUuid": "dde8e35c_632d4147",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc28e2c3_2fe06b20",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "nit nit: If you\u0027re considering renaming *_unfinished_ to something else, what about *_ongoing_?",
+      "range": {
+        "startLine": 385,
+        "startChar": 18,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09733fb2_c245aaea",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "I was a bit confused by this implying that we only stop finished cycles (which intuitively meant to me that they should have already been stopped). It\u0027s probably a confusion stemming from the naming.\n\nCould we set |current_unfinished_| when we start the cycle, expect here that the cycle is still unfinished, and mark it as finished as the first thing we do? Semantically I think it makes sense for a current cycle to be unfinished since it started, not just after the atomic pause.",
+      "range": {
+        "startLine": 385,
+        "startChar": 10,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f728ebe4_e59f6ec7",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Only sweeping? What about marking?",
+      "range": {
+        "startLine": 504,
+        "startChar": 68,
+        "endLine": 504,
+        "endChar": 76
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105393de_2896f288",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Something to think about: Should this be a method of GCTracer or should just use a lexical scope?",
+      "range": {
+        "startLine": 1744,
+        "startChar": 14,
+        "endLine": 1744,
+        "endChar": 34
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e914428_77dac2ae",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "nit: Inline this variable?",
+      "range": {
+        "startLine": 2292,
+        "startChar": 14,
+        "endLine": 2292,
+        "endChar": 30
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "08d010d9_64d8df12",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -48,6 +262,47 @@
       "writtenOn": "2022-01-21T12:17:30Z",
       "side": 1,
       "message": "Oops, there\u0027s a StartObvervablePause() missing here...",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0124de74_c29cdb2b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08d010d9_64d8df12",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4e5c34_42d10e6c",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-21T14:48:20Z",
+      "side": 1,
+      "message": "This seems like boilerplate. Should we define a method in GCTracerTest that calls both StartObservablePause and StartCycle (the one case above that doesn\u0027t calls the one after the other will not use that method)?\nSame for StopObservablePause and StopCycle.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
       "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
