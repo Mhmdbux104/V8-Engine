@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20afbc9d_e576ab59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-21T16:25:40Z",
+      "side": 1,
+      "message": "Thanks! LGTM, but I don\u0027t have the necessary OWNER rights.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
