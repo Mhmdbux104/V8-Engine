@@ -39,6 +39,30 @@
       },
       "revId": "62761b74033dfb3e0674a5024e7727d02f57999e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ed6f6f_69afb695",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-01-21T10:19:32Z",
+      "side": 1,
+      "message": "Yes, this cannot happen. We pass as receiver a Node built by WasmWrapperGraphBuilder::BuildReceiverNode which only returns the global proxy or the undefined node.",
+      "parentUuid": "c3314268_315ae9b5",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 56
+      },
+      "revId": "62761b74033dfb3e0674a5024e7727d02f57999e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
