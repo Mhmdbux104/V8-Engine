@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adcc550_d7b90f73",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-21T17:42:13Z",
+      "side": 1,
+      "message": "Are you sure this is necessary? C++ should automatically pick a fitting type.",
+      "range": {
+        "startLine": 962,
+        "startChar": 11,
+        "endLine": 962,
+        "endChar": 54
+      },
+      "revId": "51d623590fdd953d1406bac29581cb9825a9e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
