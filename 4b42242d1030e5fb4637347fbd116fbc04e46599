@@ -16,6 +16,23 @@
       "message": "I would say now after the branch cut is a good moment to ship this. All known issues are fixed, and we have multiple weeks now to further stabilize this.",
       "revId": "4b42242d1030e5fb4637347fbd116fbc04e46599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf96ca53_65bf4178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-21T15:58:27Z",
+      "side": 1,
+      "message": "I plan to land this next week, so it\u0027s not in the very first roll after the branch cut.",
+      "revId": "4b42242d1030e5fb4637347fbd116fbc04e46599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
