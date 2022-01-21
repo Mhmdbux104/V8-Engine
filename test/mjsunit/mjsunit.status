@@ -1035,6 +1035,9 @@
   'es6/typedarray-of': [PASS, SLOW],
   'regress/regress-crbug-854299': [PASS, SLOW],
 
+  # Tests with shared isolate may deadlock in this configuration at the moment.
+  'shared-string-in-code-object': [SKIP],
+
   # Currently d8-os generates a temporary directory name using Math.random(), so
   # we cannot run several variants of d8-os simultaneously, since all of them
   # get the same random seed and would generate the same directory name.
