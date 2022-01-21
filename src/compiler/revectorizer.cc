@@ -639,24 +639,248 @@ void SLPTree::DumpPackNodes() {
 }
 
 //////////////////////////////////////////////////////
-// test
-SLPScheduler::SLPScheduler(SLPTree* slp) { slp_ = slp; }
+SLPScheduler::SLPScheduler(SLPTree* slp) {
+  slp_ = slp;
+  ComputeDominatorsDepth();
+}
+
+void SLPScheduler::ComputeDominatorsDepth() {
+  Node* start = slp_->graph()->start();
+  SetDominatorDepth(start, 0);
+
+  // Do BFS from the start node and compute the depth of
+  // each control node (dominators).
+  std::queue<Node*> queue({start});
+  while (!queue.empty()) {
+    Node* node = queue.front();
+    int depth = GetDominatorDepth(node);
+    queue.pop();
+    for (Edge const edge : node->use_edges()) {
+      if (!NodeProperties::IsControlEdge(edge)) continue;
+      Node* use = edge.from();
+      if (dominator_depth_.find(use) == dominator_depth_.end() &&
+          use->opcode() != IrOpcode::kEnd) {
+        SetDominatorDepth(use, depth + 1);
+        queue.push(use);
+      }
+    }
+  }
+}
+
+Node* SLPScheduler::GetImmediateDominator(Node* node) {
+  DCHECK(!NodeProperties::IsControl(node));
+
+  auto it = immediate_dominator_.find(node);
+  if (it != immediate_dominator_.end()) return it->second;
+
+  Node* idom = nullptr;
+  // For phi node, the immediate dominator is its control node.
+  if (NodeProperties::IsPhi(node)) {
+    idom = NodeProperties::GetControlInput(node);
+  } else {
+    // For non-phi node, the immediate dominator is the immediate dominator
+    // of its input with maximal depth.
+    int maximal_depth = -1;
+    if (node->InputCount() == 0) {
+      idom = slp_->graph()->start();
+    }
+    for (int i = 0; i < node->InputCount(); ++i) {
+      Node* input = node->InputAt(i);
+      Node* dominator = nullptr;
+      if (NodeProperties::IsControl(input)) {
+        dominator = input;
+      } else {
+        dominator = GetImmediateDominator(input);
+      }
+      int depth = GetDominatorDepth(dominator);
+      if (depth > maximal_depth) {
+        idom = dominator;
+      }
+    }
+  }
+
+  DCHECK(idom != nullptr);
+  SetImmediateDominator(node, idom);
+  return idom;
+}
 
 bool SLPScheduler::SameBasicBlock(Node* node_a, Node* node_b) {
-  UNIMPLEMENTED();
+  if (NodeProperties::IsControl(node_a)) {
+    return node_a == node_b;
+  } else {
+    return GetImmediateDominator(node_a) == GetImmediateDominator(node_b);
+  }
 }
+
+bool SLPScheduler::InLoadEffectChain(Node* node_a, Node*& successor,
+                                                Node* node_b) {
+  DCHECK(IsLoad(node_a) && IsLoad(node_b));
+
+  Node* parent_a = NodeProperties::GetEffectInput(node_a);
+  // directly connected by effect edge is not considered as a chain.
+  if (parent_a == node_b) {
+    return false;
+  }
+
+  Node* current = parent_a;
+  while (current != node_b) {
+    if (!IsLoad(current)) return false;
+    if (!SameBasicBlock(node_a, current)) return false;
+    successor = current;
+    current = NodeProperties::GetEffectInput(current);
+  }
+
+  return true;
+}
+
+void ReorderLoad(Node* node_a, Node* successor_b, Node* node_b) {
+  Node* parent_a = NodeProperties::GetEffectInput(node_a);
+  Node* parent_b = NodeProperties::GetEffectInput(node_b);
+
+  NodeProperties::ReplaceEffectInput(node_a, node_b);
+  NodeProperties::ReplaceEffectInput(node_b, parent_a);
+  NodeProperties::ReplaceEffectInput(successor_b, parent_b);
+}
+
+bool SLPScheduler::TryReorderLoad(Node* node_a, Node* node_b) {
+  DCHECK(IsLoad(node_a) && IsLoad(node_b));
+  DCHECK(SameBasicBlock(node_a, node_b));
+
+  Node* successor;
+  if (InLoadEffectChain(node_a, successor, node_b)) {
+    ReorderLoad(node_a, successor, node_b);
+    return true;
+  } else if (InLoadEffectChain(node_b, successor, node_a)) {
+    ReorderLoad(node_b, successor, node_a);
+    return true;
+  }
+
+  return false;
+}
+
 void SLPScheduler::GetIntersection(Node* node, NodeSet& reachable_set,
                                    bool skip_effect_input) {
-  UNIMPLEMENTED();
+  Node* effect = nullptr;
+  if (node->op()->EffectInputCount())
+    effect = NodeProperties::GetEffectInput(node);
+
+  // initialize the {queue} with the direct inputs of node, and record
+  // all visited nodes in the set {visited}
+  int index = NodeProperties::FirstControlIndex(node);
+  std::deque<Node*> queue;
+  std::unordered_set<Node*> visited;
+  for (int i = 0; i < index; ++i) {
+    Node* input = node->InputAt(i);
+    queue.push_back(input);
+    visited.insert(input);
+  }
+
+  while (!queue.empty()) {
+    Node* visit = queue.front();
+    queue.pop_front();
+
+    if (visit->op()->ControlInputCount() == 0 || SameBasicBlock(node, visit)) {
+      if ((!skip_effect_input || visit != effect) && slp_->GetPackNode(visit))
+        reachable_set.insert(visit);
+      for (int i = 0; i < NodeProperties::FirstControlIndex(visit); ++i) {
+        Node* input = visit->InputAt(i);
+        if (visited.find(input) == visited.end()) {
+          queue.push_back(input);
+          visited.insert(input);
+        }
+      }
+    }
+
+    visited.insert(visit);
+  }
 }
+
 bool SLPScheduler::IsScheduleabelLeaves(Node* node_a, Node* node_b,
                                         NodeSet& reachable_a,
                                         NodeSet& reachable_b) {
-  UNIMPLEMENTED();
+  if (!IsLoad(node_a) || !IsLoad(node_b)) return false;
+  // The leaves should have same control nodes
+  if (!SameBasicBlock(node_a, node_b)) return false;
+  // If leaves are the same, fill the reachable set and return true.
+  if (node_a == node_b) {
+    NodeSet reachable;
+    GetIntersection(node_a, reachable, false);
+    reachable_a.insert(reachable.begin(), reachable.end());
+    reachable_b.insert(reachable.begin(), reachable.end());
+    return true;
+  }
+
+  // Try to reorder load effect chain
+  TryReorderLoad(node_a, node_b);
+
+  if (NodeProperties::GetEffectInput(node_a) == node_b) {
+    // node_a -> node_b, then skip node_a's effect input
+    GetIntersection(node_a, reachable_a, true);
+    GetIntersection(node_b, reachable_b, false);
+  } else if (NodeProperties::GetEffectInput(node_b) == node_a) {
+    // node_b -> node_a, then skip node_b's effect input
+    GetIntersection(node_a, reachable_a, false);
+    GetIntersection(node_b, reachable_b, true);
+  } else {
+    // not connected, don't skip effect input
+    GetIntersection(node_a, reachable_a, false);
+    GetIntersection(node_b, reachable_b, false);
+  }
+
+  return reachable_a.find(node_b) == reachable_a.end() &&
+         reachable_b.find(node_a) == reachable_b.end();
+}
+
+bool SLPScheduler::NoDependencyTo(Node* node_a, Node* node_b) {
+  DCHECK(NodeProperties::GetControlInput(node_a) ==
+             NodeProperties::GetControlInput(node_b) &&
+         NodeProperties::GetControlInput(node_a) != nullptr);
+
+  std::deque<Node*> queue;
+  std::unordered_set<Node*> visited;
+
+  for (int i = 0; i < NodeProperties::PastEffectIndex(node_a); ++i) {
+    Node* input = node_a->InputAt(i);
+    if (input == node_b) {
+      if (i < NodeProperties::FirstEffectIndex(node_a)) return false;
+    } else if (slp_->GetPackNode(input) == nullptr) {
+      queue.push_back(input);
+      visited.insert(input);
+    }
+  }
+
+  while (!queue.empty()) {
+    Node* visit = queue.front();
+    queue.pop_front();
+
+    if (visit == node_b) return false;
+
+    if ((visit->op()->ControlInputCount() == 0 ||
+         SameBasicBlock(visit, node_a)) &&
+        slp_->GetPackNode(visit) == nullptr) {
+      for (int i = 0; i < NodeProperties::FirstControlIndex(visit); ++i) {
+        Node* input = visit->InputAt(i);
+        if (visited.find(input) == visited.end()) {
+          queue.push_back(input);
+          visited.insert(input);
+        }
+      }
+    }
+
+    visited.insert(visit);
+  }
+
+  return true;
 }
 
 bool SLPScheduler::NoExternalIndirectDependency(Node* node_a, Node* node_b) {
-  UNIMPLEMENTED();
+  if (node_a == node_b) return true;
+  // The nodes should have same idom, or no control input
+  Node* control_a = NodeProperties::GetControlInput(node_a);
+  Node* control_b = NodeProperties::GetControlInput(node_b);
+  if (control_a == nullptr || !SameBasicBlock(node_a, node_b)) return false;
+
+  return NoDependencyTo(node_a, node_b) && NoDependencyTo(node_b, node_a);
 }
 
 //////////////////////////////////////////////////////

@@ -44,7 +44,38 @@ class SLPScheduler {
   bool SameBasicBlock(Node* node_a, Node* node_b);
 
  private:
+  // Try to reorder two Load in a load effect chain and make them
+  // consecutive.
+  bool TryReorderLoad(Node* node_a, Node* node_b);
+  bool InLoadEffectChain(Node* node_a, Node*& successor,
+                                    Node* node_b);
+  bool NoDependencyTo(Node* node_a, Node* node_b);
+
+  void ComputeDominatorsDepth();
+  int GetDominatorDepth(Node* dominator) const {
+    auto it = dominator_depth_.find(dominator);
+    DCHECK(it != dominator_depth_.end());
+    return it->second;
+  }
+  void SetDominatorDepth(Node* dominator, int depth) {
+    DCHECK(dominator_depth_.find(dominator) == dominator_depth_.end());
+    dominator_depth_[dominator] = depth;
+  }
+  bool IsVisitedDominator(Node* dominator) const {
+    return dominator_depth_.find(dominator) != dominator_depth_.end();
+  }
+
+  Node* GetImmediateDominator(Node* node);
+  void SetImmediateDominator(Node* node, Node* idom) {
+    immediate_dominator_[node] = idom;
+  }
+
   SLPTree* slp_;
+  // A map from a control node to the distance of its shortest path
+  // to start node following control dependencies.
+  std::unordered_map<Node*, int> dominator_depth_;
+  // A map from a non-contol node to its immediate dominator.
+  std::unordered_map<Node*, Node*> immediate_dominator_;
 };
 
 class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
