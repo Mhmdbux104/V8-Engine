@@ -16,6 +16,137 @@
       "message": "Btw, this passes all tests (gm x64.optdebug.check) when changing kScopeInfoMaxInlinedLocalNamesSize to 2 (lowest possible number, since the code relies on the fact the local names are inlined if count \u003d\u003d 1).\nI will enable the feature in a following up CL with a more realistic size. 😊 ",
       "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "555f626a_69a0f7b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "looks good, first round of comments",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc43768_c9bcb21e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8529,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "If you introduce a specialization of CodeStubAssembler::LoadName(...) for NameToIndexHashTable then the above code can be replaced with\n  TVARIABLE(IntPtrT, var_name_index);\n  NameDictionaryLookup\u003cNameToIndexHashTable\u003e(table, name, \u0026var_name_index, \u0026if_found, if_not_found, kFindExisting);",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2797a80b_6a28ca6c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8536,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "Just \n  value \u003d CAST(LoadValueByKeyIndex\u003cNameToIndexHashTable\u003e(table, var_name_index.value()));",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44003df_d30e8570",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8545,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "NameToIndexHashTable seems legitimate too.",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2a802e_531c924a",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "Just ReadOnlyRoots(isolate_).this_string_handle()",
+      "range": {
+        "startLine": 106,
+        "startChar": 60,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d055c087_de53a939",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "This argument has a meaning \"at_least_space_for\", so I\u0027m not sure we need to multiply it even further. Just passing context_local_count seems right.",
+      "range": {
+        "startLine": 192,
+        "startChar": 43,
+        "endLine": 192,
+        "endChar": 51
+      },
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7eff39c_505e2a9d",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-21T19:41:14Z",
+      "side": 1,
+      "message": "Is this field initialized to anything when has_inlined_local_names is true?",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
