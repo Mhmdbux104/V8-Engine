@@ -1289,6 +1289,9 @@ MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
                                       date_time, disambiguation, method);
 }
 
+}  // namespace
+
+namespace temporal {
 // #sec-temporal-totemporalcalendar
 MaybeHandle<JSReceiver> ToTemporalCalendar(
     Isolate* isolate, Handle<Object> temporal_calendar_like,
@@ -1361,6 +1364,9 @@ MaybeHandle<JSReceiver> ToTemporalCalendar(
   return CreateTemporalCalendar(isolate, identifier);
 }
 
+}  // namespace temporal
+
+namespace {
 // #sec-temporal-totemporalcalendarwithisodefault
 MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
     Isolate* isolate, Handle<Object> temporal_calendar_like,
@@ -1373,9 +1379,12 @@ MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
     return temporal::GetISO8601Calendar(isolate);
   }
   // 2. Return ? ToTemporalCalendar(temporalCalendarLike).
-  return ToTemporalCalendar(isolate, temporal_calendar_like, method);
+  return temporal::ToTemporalCalendar(isolate, temporal_calendar_like, method);
 }
 
+}  // namespace
+
+namespace temporal {
 // #sec-temporal-totemporaltimezone
 MaybeHandle<JSReceiver> ToTemporalTimeZone(
     Isolate* isolate, Handle<Object> temporal_time_zone_like,
@@ -1433,6 +1442,10 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
   // 4. Return ? CreateTemporalTimeZone(result).
   return temporal::CreateTemporalTimeZone(isolate, result);
 }
+
+}  // namespace temporal
+
+namespace {
 
 #define COMPARE_RESULT_TO_SIGN(r)  \
   ((r) == ComparisonResult::kEqual \
@@ -4135,7 +4148,8 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
   // 4. Let timeZone be ? ToTemporalTimeZone(timeZoneLike).
   Handle<JSReceiver> time_zone;
   ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, time_zone, ToTemporalTimeZone(isolate, time_zone_like, method),
+      isolate, time_zone,
+      temporal::ToTemporalTimeZone(isolate, time_zone_like, method),
       JSTemporalZonedDateTime);
 
   // 5. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
