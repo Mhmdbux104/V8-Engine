@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "407855e0_71fadd0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0492c8e2_636e18e3",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0976d2e1_c311b2ad",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7322ef5a_cdbde57e",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52f812a_4b35c440",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f616d8_1da09f79",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "Naming nit: I\u0027m not a fan of the [need,has]_[s,f]d variable names, it\u0027s too easy to mix them up. Can we spell them out more?",
+      "range": {
+        "startLine": 1583,
+        "startChar": 7,
+        "endLine": 1583,
+        "endChar": 13
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65939be_7eaaebd6",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "I try to keep it sync with the spec text. If we spell it differently it is harder to maintain.",
+      "parentUuid": "24f616d8_1da09f79",
       "range": {
         "startLine": 1583,
         "startChar": 7,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cdd3a5_5c524e61",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "That might come from the bug I found in the spec and Shane try to correct it in https://github.com/tc39/proposal-intl-numberformat-v3/pull/80/files",
+      "parentUuid": "8aa1f8d3_6f16859a",
+      "range": {
+        "startLine": 1598,
+        "startChar": 29,
+        "endLine": 1598,
+        "endChar": 38
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab597ea5_975e0ae9",
@@ -123,6 +219,24 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "Style nit for entire CL: Modern enum values in V8 are cased like kFooBar, not FOO_BAR.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cf6b42_11d8d798",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab597ea5_975e0ae9",
       "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f199ac8_f47bfa39",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e018ccbb_b75caa14",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f51fb427_d945c547",
@@ -157,6 +289,24 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "Why this change?",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2f991b_f00c208e",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "with the support of precision-increment in v3, we may now have number format with skeleton in the format of \"precision-increment/dddd (round to dddd, a decimal number)\" see https://unicode-org.github.io/icu/userguide/format_parse/numbers/skeletons.html#precision\n\"To round to the nearest nickel, for example, use the skeleton precision-increment/0.05.\" so we need to not only check for \u00270\u0027 but  any decimal digit)",
+      "parentUuid": "f51fb427_d945c547",
       "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +328,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea367808_7e24e0da",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "UnlocalizedNumberFormatter + Locale \u003d\u003e LocalizedNumberFormatter\n\nSee https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/classicu_1_1number_1_1UnlocalizedNumberFormatter.html\n\nWe use to have a UnlocalizedNumberFormatter then build LocalizedNumberFormatter and then passed that LocalizedNumberFormatter in and out SetDigitOptionsToFormatter, we now need to keep it as UnlocalizedNumberFormatter, pass it in and out SetDigitOptionsToFormatter and later bind to a Locale to forma LocalizedNumberFormatter.\n\nWe need to make this change to support the range format. To support range format, we need to create an UnlocalizedNumberRangeFormatter from UnlocalizedNumberFormatter, then create the LocalizedNumberRangeFormatter by binding a locale to UnlocalizedNumberRangeFormatter. Therefore we are shifting the setting the configuration which shared between LocalizedNumberRangeFormatter and LocalizedNumberFormatter to UnlocalizedNumberFormatter (from LocalizedNumberFormatter) so later we can use that for both.\n\nBefore:\n1. Create UnlocalizedNumberFormatter\n2. UnlocalizedNumberFormatter + locale \u003d\u003e LocalizedNumberFormatter\n3. apply setting to LocalizedNumberFormatter\n4. store LocalizedNumberFormatter into internal slot\n\nAfter:\n1. Create UnlocalizedNumberFormatter\n2. apply setting to UnlocalizedNumberFormatter\n3. UnlocalizedNumberFormatter + locale \u003d\u003e LocalizedNumberFormatter\n4. UnlocalizedNumberFormatter \u003d\u003e UnlocalizedNumberRangeFormatter\n5. UnlocalizedNumberRangeFormatter + locale \u003d\u003e LocalizedNumberRangeFormatter\n4. store LocalizedNumberFormatter and LocalizedNumberRangeFormatter into internal slot",
+      "parentUuid": "e1c47063_c3dfeb9a",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e606c7d_7561d15e",
@@ -195,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f28be7_02e80ed4",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e606c7d_7561d15e",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dbaa3b4_d1f5385e",
@@ -208,6 +394,24 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "Even though it\u0027ll be out of sync with spec steps, it\u0027ll be clearer if default_use_grouping is moved inside the else branch of the if (!FLAG_harmony_intl_number_format_v3) below, since it\u0027s not used for V2.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639716c4_9093aa95",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbaa3b4_d1f5385e",
       "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +439,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "738ec23f_7c639fa4",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b339dc6_20f8b4a5",
+      "range": {
+        "startLine": 1333,
+        "startChar": 5,
+        "endLine": 1333,
+        "endChar": 7
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01f489ca_96ce60c9",
@@ -252,6 +480,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "457f3e79_3b20ace4",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01f489ca_96ce60c9",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fb7de5d_451d9ddb",
@@ -265,6 +511,24 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "You don\u0027t need to do conversion here since you already checked numeric_obj-\u003eIsString(), can just cast it.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cd6310_f9e3f230",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fb7de5d_451d9ddb",
       "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -292,6 +556,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf04d364_4909837a",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a712b867_dc7de40b",
+      "range": {
+        "startLine": 1490,
+        "startChar": 10,
+        "endLine": 1490,
+        "endChar": 36
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5112a2fe_fa316d88",
@@ -305,6 +593,24 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "I don\u0027t understand this block at all. :(",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc42ae4_872b609d",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "sorry, I should take this out for the later format range support.",
+      "parentUuid": "5112a2fe_fa316d88",
       "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -326,6 +632,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "456e1e7a_3f5d5413",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "The if (FLAG_harmony_intl_number_format_v3) check is inside JSNumberFormat::SetDigitOptionsToFormatter().",
+      "parentUuid": "b424341b_66838cf8",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78ad630a_0afbce69",
@@ -339,6 +663,30 @@
       "writtenOn": "2022-01-22T00:49:48Z",
       "side": 1,
       "message": "ToCString() copies, so please flatten value_str and use the flat contents directly.",
+      "range": {
+        "startLine": 107,
+        "startChar": 39,
+        "endLine": 107,
+        "endChar": 62
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30b667b_5aebad5e",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-22T06:35:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ad630a_0afbce69",
       "range": {
         "startLine": 107,
         "startChar": 39,
