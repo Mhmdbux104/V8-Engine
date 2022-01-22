@@ -1,0 +1,352 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0492c8e2_636e18e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Typo: formatRange",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 41
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0976d2e1_c311b2ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "In addition to specific comments below, I don\u0027t really know how to review that the V2 behavior for formatToParts is unchanged. I imagine test262 has coverage that V2 usage with arguments that are legal with V2 has the same behavior. Are there tests that test V2 usage with arguments were illegal with V2 but became legal with V3 also has the same behavior?",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52f812a_4b35c440",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "It\u0027s misleading to have this be named the same as the AO. It does *not* return a mathematical value but instead returns Number | BigInt | String. It also needs a comment that strings are used to preserve arbitrary precision decimals, and are passed through to ICU (IIUC). Finally, I would prefer that this isn\u0027t on Object but an Intl helper instead.",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 53
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f616d8_1da09f79",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1583,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Naming nit: I\u0027m not a fan of the [need,has]_[s,f]d variable names, it\u0027s too easy to mix them up. Can we spell them out more?",
+      "range": {
+        "startLine": 1583,
+        "startChar": 7,
+        "endLine": 1583,
+        "endChar": 13
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa1f8d3_6f16859a",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1598,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "I don\u0027t see the hasFd check in the rendered spec draft: https://tc39.es/proposal-intl-numberformat-v3/out/numberformat/diff.html#sec-setnfdigitoptions",
+      "range": {
+        "startLine": 1598,
+        "startChar": 29,
+        "endLine": 1598,
+        "endChar": 38
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab597ea5_975e0ae9",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Style nit for entire CL: Modern enum values in V8 are cased like kFooBar, not FOO_BAR.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e018ccbb_b75caa14",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Seems unused.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f51fb427_d945c547",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Why this change?",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c47063_c3dfeb9a",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand the change from Localized to Unlocalized here. Does this change behavior?",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e606c7d_7561d15e",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Please make an enum for hide_trailing_zeros too, even though there are only two options.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbaa3b4_d1f5385e",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Even though it\u0027ll be out of sync with spec steps, it\u0027ll be clearer if default_use_grouping is moved inside the else branch of the if (!FLAG_harmony_intl_number_format_v3) below, since it\u0027s not used for V2.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b339dc6_20f8b4a5",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "19?",
+      "range": {
+        "startLine": 1333,
+        "startChar": 5,
+        "endLine": 1333,
+        "endChar": 7
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f489ca_96ce60c9",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "I\u0027d prefer the above to be structured like\n\n  Maybe\u003cSignDisplay\u003e maybe_sign_display;\n  if (FLAG_harmony_intl_number_format_v3) {\n    const vector sign_display_values \u003d {...}\n    ...\n    maybe_sign_display \u003d GetStringOption\u003cSignDisplay\u003e(..., sign_display_values);\n  } else {\n    const vector sign_display_values \u003d {...}\n    ...\n    maybe_sign_display \u003d GetStringOption\u003cSignDisplay\u003e(..., sign_display_values);\n  }",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fb7de5d_451d9ddb",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "You don\u0027t need to do conversion here since you already checked numeric_obj-\u003eIsString(), can just cast it.",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a712b867_dc7de40b",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Is it possible to not copy here? I don\u0027t know how number_format works, does it keep the C string and expect it to be alive beyond this call? If not, please flatten the string and get the flat contents directly, under a DisallowGarbageCollection.",
+      "range": {
+        "startLine": 1490,
+        "startChar": 10,
+        "endLine": 1490,
+        "endChar": 36
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5112a2fe_fa316d88",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand this block at all. :(",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b424341b_66838cf8",
+        "filename": "src/objects/js-plural-rules.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "Should this be the following?\n\n  if (FLAG_harmony_intl_number_format_v3) {\n    // Call SetDigitOptionsToFormatter\n  } else {\n    // Call SetDigitOptionsToFormatterV2\n  }\n\nIf not, could you add a comment explaining why it\u0027s okay to always call the V3 version?",
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ad630a_0afbce69",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-22T00:49:48Z",
+      "side": 1,
+      "message": "ToCString() copies, so please flatten value_str and use the flat contents directly.",
+      "range": {
+        "startLine": 107,
+        "startChar": 39,
+        "endLine": 107,
+        "endChar": 62
+      },
+      "revId": "664945badfdc5af484841d2fde1625e0e666f7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
