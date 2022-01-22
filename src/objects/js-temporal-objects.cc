@@ -95,6 +95,9 @@ V8_WARN_UNUSED_RESULT Handle<String> UnitToString(Isolate* isolate, Unit unit);
 // #sec-temporal-totemporaldisambiguation
 enum class Disambiguation { kCompatible, kEarlier, kLater, kReject };
 
+// #sec-temporal-totemporaloverflow
+enum class ShowOverflow { kConstrain, kReject };
+
 // ISO8601 String Parsing
 
 // #sec-temporal-parsetemporalcalendarstring
@@ -1287,6 +1290,16 @@ MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
   // dateTime, disambiguation).
   return DisambiguatePossibleInstants(isolate, possible_instants, time_zone,
                                       date_time, disambiguation, method);
+}
+
+// #sec-temporal-totemporaloverflow
+Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate,
+                                       Handle<JSReceiver> options,
+                                       const char* method) {
+  return GetStringOption<ShowOverflow>(
+      isolate, options, "overflow", method, {"constrain", "reject"},
+      {ShowOverflow::kConstrain, ShowOverflow::kReject},
+      ShowOverflow::kConstrain);
 }
 
 // #sec-temporal-totemporalcalendar
@@ -3621,6 +3634,352 @@ MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
         JSTemporalCalendar);
   }
   return CreateTemporalCalendar(isolate, target, new_target, identifier);
+}
+
+namespace {
+
+// The common part of PrepareTemporalFields and PreparePartialTemporalFields
+// #sec-temporal-preparetemporalfields
+// #sec-temporal-preparepartialtemporalfields
+V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> PrepareTemporalFieldsOrPartial(
+    Isolate* isolate, Handle<JSReceiver> fields, Handle<FixedArray> field_names,
+    bool require_day, bool require_time_zone, bool require_offset,
+    bool partial) {
+  TEMPORAL_ENTER_FUNC();
+
+  Factory* factory = isolate->factory();
+  // 1. Assert: Type(fields) is Object.
+  // 2. Let result be ! OrdinaryObjectCreate(%Object.prototype%).
+  Handle<JSObject> result =
+      isolate->factory()->NewJSObject(isolate->object_function());
+  // 3. For each value property of fieldNames, do
+  int length = field_names->length();
+  bool any = false;
+  for (int i = 0; i < length; i++) {
+    Handle<Object> property_obj = Handle<Object>(field_names->get(i), isolate);
+    CHECK(property_obj->IsString());
+    Handle<String> property;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, property, Object::ToString(isolate, property_obj), JSObject);
+
+    // a. Let value be ? Get(fields, property).
+    Handle<Object> value;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, value, Object::GetPropertyOrElement(isolate, fields, property),
+        JSObject);
+
+    // b. If value is undefined, then
+    if (value->IsUndefined()) {
+      // If it is not partial, then we try to check required fields.
+      if (partial) continue;
+      // i. If requiredFields contains property, then
+      if ((require_day && property->Equals(*(factory->day_string()))) ||
+          (require_time_zone &&
+           property->Equals(*(factory->timeZone_string()))) ||
+          (require_offset && property->Equals(*(factory->offset_string())))) {
+        // 1. Throw a TypeError exception.
+        THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                        JSObject);
+      }
+      // ii. Else,
+      // 1. If property is in the Property column of Table 13, then
+      // a. Set value to the corresponding Default value of the same row.
+      if (property->Equals(*(factory->hour_string())) ||
+          property->Equals(*(factory->minute_string())) ||
+          property->Equals(*(factory->second_string())) ||
+          property->Equals(*(factory->millisecond_string())) ||
+          property->Equals(*(factory->microsecond_string())) ||
+          property->Equals(*(factory->nanosecond_string()))) {
+        value = Handle<Object>(Smi::zero(), isolate);
+      }
+    } else {
+      any = partial;
+      // c. Else,
+      // i. If property is in the Property column of Table 13 and there is a
+      // Conversion value in the same row, then
+      // 1. Let Conversion represent the abstract operation named by the
+      // Conversion value of the same row.
+      // 2. Set value to ? Conversion(value).
+      if (property->Equals(*(factory->month_string())) ||
+          property->Equals(*(factory->day_string()))) {
+        ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
+                                   ToPositiveInteger(isolate, value), JSObject);
+      } else if (property->Equals(*(factory->year_string())) ||
+                 property->Equals(*(factory->hour_string())) ||
+                 property->Equals(*(factory->minute_string())) ||
+                 property->Equals(*(factory->second_string())) ||
+                 property->Equals(*(factory->millisecond_string())) ||
+                 property->Equals(*(factory->microsecond_string())) ||
+                 property->Equals(*(factory->nanosecond_string())) ||
+                 property->Equals(*(factory->eraYear_string()))) {
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, value, ToIntegerThrowOnInfinity(isolate, value), JSObject);
+      } else if (property->Equals(*(factory->monthCode_string())) ||
+                 property->Equals(*(factory->offset_string())) ||
+                 property->Equals(*(factory->era_string()))) {
+        ASSIGN_RETURN_ON_EXCEPTION(isolate, value,
+                                   Object::ToString(isolate, value), JSObject);
+      }
+    }
+
+    // d. Perform ! CreateDataPropertyOrThrow(result, property, value).
+    CHECK(JSReceiver::CreateDataProperty(isolate, result, property, value,
+                                         Just(kThrowOnError))
+              .FromJust());
+  }
+  // 5. If any is false, then
+  if (partial && !any) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(), JSObject);
+  }
+#ifdef V8_INTL_SUPPORT
+  // Step 4-6 in #sup-temporal-preparetemporalfields
+  if (!partial) {
+    // 4. Let era be ? Get(result, "era").
+    Handle<Object> era;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, era,
+        Object::GetPropertyOrElement(isolate, result, factory->era_string()),
+        JSObject);
+    // 5. Let eraYear be ? Get(result, "eraYear").
+    Handle<Object> era_year;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, era_year,
+        Object::GetPropertyOrElement(isolate, result, factory->era_string()),
+        JSObject);
+    // 6. If era is undefined and eraYear is not undefined, or if era is not
+    // undefined and eraYear is undefined, then
+    if (era->IsUndefined() != era_year->IsUndefined()) {
+      // a. Throw a RangeError exception.
+      THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), JSObject);
+    }
+  }
+#endif  // V8_INTL_SUPPORT
+  // 4. Return result.
+  return result;
+}
+
+// #sec-temporal-preparetemporalfields
+V8_WARN_UNUSED_RESULT MaybeHandle<JSObject> PrepareTemporalFields(
+    Isolate* isolate, Handle<JSReceiver> fields, Handle<FixedArray> field_names,
+    bool require_day, bool require_time_zone, bool require_offset) {
+  TEMPORAL_ENTER_FUNC();
+
+  return PrepareTemporalFieldsOrPartial(isolate, fields, field_names,
+                                        require_day, require_time_zone,
+                                        require_offset, false);
+}
+
+// #sec-temporal-regulateisodate
+Maybe<bool> RegulateISODate(Isolate* isolate, int32_t* year, int32_t* month,
+                            int32_t* day, ShowOverflow overflow) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year, month, and day are integers.
+  // 2. Assert: overflow is either "constrain" or "reject".
+  switch (overflow) {
+    // 3. If overflow is "reject", then
+    case ShowOverflow::kReject:
+      // a. If ! IsValidISODate(year, month, day) is false, throw a RangeError
+      // exception.
+      if (!IsValidISODate(isolate, *year, *month, *day)) {
+        THROW_NEW_ERROR_RETURN_VALUE(
+            isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), Nothing<bool>());
+      }
+      // b. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day
+      // }.
+      return Just(true);
+    // 4. If overflow is "constrain", then
+    case ShowOverflow::kConstrain:
+      // a. Set month to ! ConstrainToRange(month, 1, 12).
+      *month = std::max(std::min(*month, 12), 1);
+      // b. Set day to ! ConstrainToRange(day, 1, ! ISODaysInMonth(year,
+      // month)).
+      *day =
+          std::max(std::min(*day, ISODaysInMonth(isolate, *year, *month)), 1);
+      // c. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day
+      // }.
+      return Just(true);
+    default:
+      UNREACHABLE();
+  }
+}
+
+// #sec-temporal-resolveisomonth
+Maybe<int32_t> ResolveISOMonth(Isolate* isolate, Handle<JSReceiver> fields) {
+  Factory* factory = isolate->factory();
+  // 1. Let month be ? Get(fields, "month").
+  Handle<Object> month_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, month_obj,
+      Object::GetPropertyOrElement(isolate, fields, factory->month_string()),
+      Nothing<int32_t>());
+  // 2. Let monthCode be ? Get(fields, "monthCode").
+  Handle<Object> month_code_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, month_code_obj,
+      Object::GetPropertyOrElement(isolate, fields,
+                                   factory->monthCode_string()),
+      Nothing<int32_t>());
+  // 3. If monthCode is undefined, then
+  if (month_code_obj->IsUndefined(isolate)) {
+    // a. If month is undefined, throw a TypeError exception.
+    if (month_obj->IsUndefined(isolate)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(), Nothing<int32_t>());
+    }
+    // b. Return month.
+    return Just(FastD2I(floor(month_obj->Number())));
+  }
+  // 4. Assert: Type(monthCode) is String.
+  CHECK(month_code_obj->IsString());
+  Handle<String> month_code;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, month_code,
+                                   Object::ToString(isolate, month_code_obj),
+                                   Nothing<int32_t>());
+  std::unique_ptr<char[]> month_code_cstr = month_code->ToCString();
+  // 5. Let monthLength be the length of monthCode.
+  // 6. If monthLength is not 3, throw a RangeError exception.
+  if (std::strlen(month_code_cstr.get()) != 3) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                      factory->monthCode_string()),
+        Nothing<int32_t>());
+  }
+  // 7. Let numberPart be the substring of monthCode from 1.
+  // 8. Set numberPart to ! ToIntegerOrInfinity(numberPart).
+  // 9. If numberPart < 1 or numberPart > 12, throw a RangeError exception.
+  if (!((month_code_cstr[0] == 'M') &&
+        ((month_code_cstr[1] == '0' && '1' <= month_code_cstr[2] &&
+          month_code_cstr[2] <= '9') ||
+         (month_code_cstr[1] == '1' && '0' <= month_code_cstr[2] &&
+          month_code_cstr[2] <= '2')))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                      factory->monthCode_string()),
+        Nothing<int32_t>());
+  }
+  int32_t number_part = 10 * static_cast<int32_t>(month_code_cstr[1] - '0') +
+                        static_cast<int32_t>(month_code_cstr[2] - '0');
+  // 10. If month is not undefined, and month ≠ numberPart, then
+  // 11. If ! SameValueNonNumeric(monthCode, ! BuildISOMonthCode(numberPart)) is
+  // false, then a. Throw a RangeError exception.
+  if (!month_obj->IsUndefined() &&
+      FastD2I(floor(month_obj->Number())) != number_part) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                      factory->month_string()),
+        Nothing<int32_t>());
+  }
+
+  // 12. Return numberPart.
+  return Just(number_part);
+}
+
+// #sec-temporal-isodatefromfields
+Maybe<bool> ISODateFromFields(Isolate* isolate, Handle<JSReceiver> fields,
+                              Handle<JSReceiver> options, int32_t* year,
+                              int32_t* month, int32_t* day,
+                              const char* method) {
+  Factory* factory = isolate->factory();
+
+  // 1. Assert: Type(fields) is Object.
+  // 2. Let overflow be ? ToTemporalOverflow(options).
+  Maybe<ShowOverflow> maybe_overflow =
+      ToTemporalOverflow(isolate, options, method);
+  MAYBE_RETURN(maybe_overflow, Nothing<bool>());
+  // 3. Set fields to ? PrepareTemporalFields(fields, « "day", "month",
+  // "monthCode", "year" », «»).
+  Handle<FixedArray> field_names = factory->NewFixedArray(4);
+  field_names->set(0, *(factory->day_string()));
+  field_names->set(1, *(factory->month_string()));
+  field_names->set(2, *(factory->monthCode_string()));
+  field_names->set(3, *(factory->year_string()));
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, fields,
+      PrepareTemporalFields(isolate, fields, field_names, false, false, false),
+      Nothing<bool>());
+
+  // 4. Let year be ? Get(fields, "year").
+  Handle<Object> year_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, year_obj,
+      Object::GetPropertyOrElement(isolate, fields, factory->year_string()),
+      Nothing<bool>());
+  // 5. If year is undefined, throw a TypeError exception.
+  if (year_obj->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                                 Nothing<bool>());
+  }
+  *year = FastD2I(floor(year_obj->Number()));
+
+  // 6. Let month be ? ResolveISOMonth(fields).
+  Maybe<int32_t> maybe_month = ResolveISOMonth(isolate, fields);
+  MAYBE_RETURN(maybe_month, Nothing<bool>());
+  *month = maybe_month.FromJust();
+
+  // 7. Let day be ? Get(fields, "day").
+  Handle<Object> day_obj;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, day_obj,
+      Object::GetPropertyOrElement(isolate, fields, factory->day_string()),
+      Nothing<bool>());
+  // 8. If day is undefined, throw a TypeError exception.
+  if (day_obj->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                                 Nothing<bool>());
+  }
+  *day = FastD2I(floor(day_obj->Number()));
+  // 9. Return ? RegulateISODate(year, month, day, overflow).
+  return RegulateISODate(isolate, year, month, day, maybe_overflow.FromJust());
+}
+
+}  // namespace
+
+// #sec-temporal.calendar.prototype.datefromfields
+MaybeHandle<JSTemporalPlainDate> JSTemporalCalendar::DateFromFields(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> fields_obj, Handle<Object> options_obj) {
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(fields) is not Object, throw a TypeError exception.
+  const char* method = "Temporal.Calendar.prototype.dateFromFields";
+  if (!fields_obj->IsJSReceiver()) {
+    THROW_NEW_ERROR(
+        isolate,
+        NewTypeError(MessageTemplate::kCalledOnNonObject,
+                     isolate->factory()->NewStringFromAsciiChecked(method)),
+        JSTemporalPlainDate);
+  }
+  Handle<JSReceiver> fields = Handle<JSReceiver>::cast(fields_obj);
+
+  // 5. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, options_obj, method),
+                             JSTemporalPlainDate);
+  // 5. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    int32_t year;
+    int32_t month;
+    int32_t day;
+    // 6. Let result be ? ISODateFromFields(fields, options).
+    Maybe<bool> maybe_result = ISODateFromFields(isolate, fields, options,
+                                                 &year, &month, &day, method);
+    MAYBE_RETURN(maybe_result, Handle<JSTemporalPlainDate>());
+    CHECK(maybe_result.FromJust());
+    // 7. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
+    // result.[[Day]], calendar).
+    return CreateTemporalDate(isolate, year, month, day, calendar);
+  }
+  // TODO(ftang) add intl implementation inside #ifdef V8_INTL_SUPPORT
+  UNREACHABLE();
 }
 
 // #sec-temporal.calendar.prototype.tostring
