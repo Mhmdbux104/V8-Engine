@@ -145,6 +145,46 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
   SLPScheduler* scheduler_;
 };
 
+class V8_EXPORT_PRIVATE Revectorizer final
+    : public NON_EXPORTED_BASE(ZoneObject) {
+ public:
+  Revectorizer(Zone* zone, Graph* graph, MachineGraph* mcgraph)
+      : zone_(zone),
+        graph_(graph),
+        mcgraph_(mcgraph),
+        Addr2Stores_(zone),
+        Block2Stores_(zone),
+        has_avx_(false),
+        has_avx2_(false) {
+    DetectCPUFeatures();
+    R = zone_->New<SLPTree>(zone_, mcgraph_, graph);
+  }
+
+  void DetectCPUFeatures();
+  void TryRevectorize(const char* name);
+
+ private:
+  void GroupStores();
+
+  bool CollectSeedInstructions(const ZoneVector<Node*>& it);
+
+  bool vectorizeStoreChains();
+  bool vectorizeStoreChain(const std::vector<Node*>& Stores);
+
+  void PrintStores();
+  Zone* zone() const { return zone_; }
+
+  Zone* const zone_;
+  Graph* const graph_;
+  MachineGraph* const mcgraph_;
+  ZoneMap<Node*, StoreNodeSet> Addr2Stores_;  // addr->Store
+  ZoneMap<Node*, ZoneVector<Node*>> Block2Stores_;
+  SLPTree* R;
+
+  bool has_avx_;
+  bool has_avx2_;
+};
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8

@@ -14,21 +14,14 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-#ifdef DEBUG
-
-#define TRACE(...)         \
-  do {                     \
-    if (1) {               \
-      PrintF("SLP: ");     \
-      PrintF(__VA_ARGS__); \
-    }                      \
+#define TRACE(...)             \
+  do {                         \
+    if (FLAG_trace_wasm_slp) { \
+      PrintF("SLP: ");         \
+      PrintF(__VA_ARGS__);     \
+    }                          \
   } while (false)
 
-#else
-
-#define TRACE(...)
-
-#endif
 ///////////// static method
 
 static bool IsLoad(Node* node) {
@@ -621,6 +614,7 @@ Node* SLPTree::VectorizeTree(PackNode* E) { UNIMPLEMENTED(); }
 void SLPTree::DeleteTree() { NodeToPackNode.clear(); }
 
 void SLPTree::DumpPackNodes() {
+  if (!FLAG_trace_wasm_slp) return;
   std::unordered_set<PackNode const*> visited;
 
   for (auto& p : NodeToPackNode) {
@@ -659,6 +653,152 @@ bool SLPScheduler::NoExternalIndirectDependency(Node* node_a, Node* node_b) {
 }
 
 //////////////////////////////////////////////////////
+
+void Revectorizer::DetectCPUFeatures() {
+  base::CPU cpu;
+  if (cpu.has_avx() && cpu.has_osxsave()) {
+    //&& OSHasAVXSupport()) {
+    has_avx_ = true;
+  }
+  if (cpu.has_avx2()) {
+    has_avx2_ = true;
+  }
+}
+
+void Revectorizer::TryRevectorize(const char* function) {
+  char target[255];
+  snprintf(target, sizeof(target), "wasm-function#%d",
+           FLAG_wasm_slp_function_index);
+
+  if (FLAG_wasm_slp_function_index != -1 && function != nullptr &&
+      strcmp(target, function) != 0) {
+    return;
+  }
+  if (graph_->HasSimd() && (has_avx_ || has_avx2_)) {
+    PrintF("Try revectorize %s\n", function);
+    TRACE("+ %s\n", __func__);
+    GroupStores();
+    for (auto it = Block2Stores_.cbegin(); it != Block2Stores_.cend(); ++it) {
+      CollectSeedInstructions(it->second);
+      if (!Addr2Stores_.empty()) {
+        PrintStores();
+        vectorizeStoreChains();
+      }
+    }
+
+    TRACE("- %s\n", __func__);
+  }
+}
+void Revectorizer::GroupStores() {
+  for (auto it = graph_->GetStoreNodes().begin();
+       it != graph_->GetStoreNodes().end(); ++it) {
+    Node* node = *it;
+    if (node->opcode() == IrOpcode::kStore ||
+        node->opcode() == IrOpcode::kProtectedStore) {
+      Node* control = NodeProperties::GetControlInput(node, 0);
+      auto it = Block2Stores_.find(control);
+      if (it == Block2Stores_.end()) {
+        it = Block2Stores_.insert({control, ZoneVector<Node*>(zone())}).first;
+      }
+      it->second.push_back(node);
+    }
+  }
+}
+
+bool Revectorizer::CollectSeedInstructions(const ZoneVector<Node*>& it) {
+  TRACE("enter %s\n", __func__);
+  Addr2Stores_.clear();
+  for (Node* const node : it) {
+    if ((node->opcode() == IrOpcode::kStore ||
+         node->opcode() == IrOpcode::kProtectedStore) &&
+        (StoreRepresentationOf(node->op()).representation() ==
+         MachineRepresentation::kSimd128)) {
+      auto offsetval = GetMemoryOffsetValue(node);
+
+      if ((offsetval % 16) != 0) {
+        continue;
+      }
+
+      Node* addr = GetNodeAddr(node);
+      auto it = Addr2Stores_.find(addr);
+      if (it == Addr2Stores_.end()) {
+        it = Addr2Stores_.insert({addr, StoreNodeSet(zone())}).first;
+      }
+      it->second.insert(node);
+    }
+  }
+
+  return true;
+}
+
+bool Revectorizer::vectorizeStoreChains() {
+  TRACE("enter %s\n", __func__);
+
+  bool changed = false;
+
+  for (auto it = Addr2Stores_.cbegin(); it != Addr2Stores_.cend(); ++it) {
+    if (it->second.size() >= 2 && it->second.size() % 2 == 0) {
+      TRACE("seed size = %lu, >= 2\n", it->second.size());
+      std::vector<Node*> allstores(it->second.begin(), it->second.end());
+
+      for (auto it = allstores.begin(); it < allstores.end(); it = it + 2) {
+        std::vector<Node*> stores(it, it + 2);
+        if (vectorizeStoreChain(stores)) {
+          changed = true;
+        }
+      }
+    }
+  }
+
+  return changed;
+}
+
+bool Revectorizer::vectorizeStoreChain(const std::vector<Node*>& Stores) {
+  TRACE("enter %s\n", __func__);
+
+  if (!IsContinuousAccess(Stores)) {
+    return false;
+  }
+
+  SLPTree::PackNode* root = R->BuildTree(Stores);
+  if (!root) {
+    TRACE("build tree failed!\n");
+    return false;
+  }
+
+  TRACE("+After BuildTree\n");
+  R->DumpPackNodes();
+  TRACE("-After BuildTree\n");
+
+  if (R->EstimateTreeCost()) {
+    R->VectorizeTree(root);
+    R->UpdateShuffleDeps();
+    R->DumpPackNodes();
+    TRACE("\n");
+    return true;
+  }
+
+  TRACE("\n");
+  return false;
+}
+
+// utility
+void Revectorizer::PrintStores() {
+  if (!FLAG_trace_wasm_slp) return;
+  TRACE("enter %s\n", __func__);
+  for (auto it = Addr2Stores_.cbegin(); it != Addr2Stores_.cend(); ++it) {
+    if (it->second.size() > 0) {
+      TRACE("size = %lu, addr = #%d:%s \n", it->second.size(), it->first->id(),
+            it->first->op()->mnemonic());
+
+      for (auto node : it->second) {
+        TRACE("#%d:%s, ", node->id(), node->op()->mnemonic());
+      }
+
+      TRACE("\n");
+    }
+  }
+}
 
 }  // namespace compiler
 }  // namespace internal
