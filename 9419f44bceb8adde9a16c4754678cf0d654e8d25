@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8066c9_1aa04f78",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-24T09:07:23Z",
+      "side": 1,
+      "message": "So what happens when that mmap call fails? Does it return MAP_FAILED or does it allocate memory elsewhere? I would assume the former, so maybe just add a DCHECK_EQ(ptr, MAP_FAILED) here to make it clear? (Otherwise, we\u0027d have to munmap the mapping again I guess).",
+      "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4a94b7_0488602b",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-24T09:07:23Z",
+      "side": 1,
+      "message": "Nit: Maybe add something like \"Since this could cause hard-to-debug issues, potentially with security impact, and we can\u0027t recover from this, the best we can do is abort the process\" at the end.",
+      "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b227e333_66c10194",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-24T09:07:23Z",
+      "side": 1,
+      "message": "Nit: Maybe move this check (and comment) to the end of the \u0027if\u0027 (right after line 192)? To me it seems to make a bit more sense there, but either is fine for sure!",
+      "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

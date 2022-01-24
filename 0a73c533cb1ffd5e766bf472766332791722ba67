@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367371ca_b4b5fb4a",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-24T09:07:23Z",
+      "side": 1,
+      "message": "Looks good, thanks!",
+      "parentUuid": "a5f28dfe_3fe14944",
+      "revId": "0a73c533cb1ffd5e766bf472766332791722ba67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80b0bd49_bc7baa05",
