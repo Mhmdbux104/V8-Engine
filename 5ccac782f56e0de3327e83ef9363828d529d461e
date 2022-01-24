@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54866534_9e2b73df",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T22:19:58Z",
+      "side": 1,
+      "message": "I think I prefer it like this. It reflects the invariant that full GC cycles do not overlap and, if there is one pending, we don\u0027t want to start a new one. This now can happen just because of incremental marking, so we can DCHECK IncrementalMarking::WasActivated() at this point (I suppose this is the one that you meant). But I guess the invariant is more general than this.",
+      "parentUuid": "86ad499a_5bb55f48",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51647b81_e9d2eda4",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-24T12:39:45Z",
       "side": 1,
       "message": "-\u003e has",
+      "range": {
+        "startLine": 508,
+        "startChar": 46,
+        "endLine": 508,
+        "endChar": 50
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8013d211_acca37df",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T22:19:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ada9ece4_26a03059",
       "range": {
         "startLine": 508,
         "startChar": 46,
@@ -142,6 +190,30 @@
       "side": 1,
       "message": "I assume nothing, but I wasn\u0027t sure how big of a refactor it would be so I decided not to suggest that.",
       "parentUuid": "d3567eb6_b8fce41c",
+      "range": {
+        "startLine": 1948,
+        "startChar": 21,
+        "endLine": 1948,
+        "endChar": 36
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7268b2f_a263c454",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T22:19:58Z",
+      "side": 1,
+      "message": "This seems to be easy, I\u0027ll try that in a separate patch.",
+      "parentUuid": "409b8a68_1fda29a3",
       "range": {
         "startLine": 1948,
         "startChar": 21,
@@ -236,6 +308,30 @@
       "writtenOn": "2022-01-24T14:09:31Z",
       "side": 1,
       "message": "nit: Can we use methods instead of macros?",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 20
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b71f83_ea39741a",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T22:19:58Z",
+      "side": 1,
+      "message": "Do you mean private methods in GCTracer or functions in the unit test file?\n\nHow to best do this also depends on whether we\u0027ll decide on having a lexical scope for the observable pause.",
+      "parentUuid": "3382e57d_28f28f45",
       "range": {
         "startLine": 193,
         "startChar": 8,

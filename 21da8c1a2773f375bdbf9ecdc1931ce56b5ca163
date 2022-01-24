@@ -483,6 +483,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6d07ae_9bde6a9a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T22:19:58Z",
+      "side": 1,
+      "message": "I\u0027m inlining it. I don\u0027t know where I saw the two nullptrs, maybe in a previous version.",
+      "parentUuid": "a142cfe4_3bb17b79",
+      "range": {
+        "startLine": 2292,
+        "startChar": 14,
+        "endLine": 2292,
+        "endChar": 30
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d010d9_64d8df12",
