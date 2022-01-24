@@ -3224,7 +3224,8 @@ Node* WasmGraphBuilder::BuildIndirectCall(
   }
 }
 
-Node* WasmGraphBuilder::BuildUnsandboxExternalPointer(Node* external_pointer) {
+Node* WasmGraphBuilder::BuildUnsandboxExternalPointer(Node* external_pointer,
+                                                      ExternalPointerTag tag) {
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
   Node* isolate_root = BuildLoadIsolateRoot();
   Node* table =
@@ -3233,8 +3234,7 @@ Node* WasmGraphBuilder::BuildUnsandboxExternalPointer(Node* external_pointer) {
                                 Internals::kExternalPointerTableBufferOffset);
   Node* offset = gasm_->Int32Mul(external_pointer, gasm_->Int32Constant(8));
   Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), table, offset);
-  Node* tag = gasm_->IntPtrConstant(~kForeignForeignAddressTag);
-  return gasm_->WordAnd(decoded_ptr, tag);
+  return gasm_->WordAnd(decoded_ptr, gasm_->IntPtrConstant(~tag));
 #else
   return external_pointer;
 #endif
@@ -3288,11 +3288,12 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* real_sig,
         wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCodeOffset));
     Node* call_target;
     if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      CHECK(!V8_SANDBOXED_EXTERNAL_POINTERS_BOOL);  // Not supported yet.
-      call_target = gasm_->LoadImmutableFromObject(
-          MachineType::Pointer(), wrapper_code,
-          wasm::ObjectAccess::ToTagged(
-              CodeDataContainer::kCodeEntryPointOffset));
+      call_target = BuildUnsandboxExternalPointer(
+          gasm_->LoadImmutableFromObject(
+              MachineType::Pointer(), wrapper_code,
+              wasm::ObjectAccess::ToTagged(
+                  CodeDataContainer::kCodeEntryPointOffset)),
+          kCodeEntryPointTag);
 
     } else {
       call_target = gasm_->IntAdd(
