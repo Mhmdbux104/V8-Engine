@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f75f14_014c4c66",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5371,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-24T10:59:20Z",
+      "side": 1,
+      "message": "Instead of passing it along, you could retrieve the element size from the RTT on the C++ side -- the Factory already does that (via WasmArray::DecodeElementSizeFromMap).",
+      "range": {
+        "startLine": 5370,
+        "startChar": 70,
+        "endLine": 5371,
+        "endChar": 11
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e21e2ec_52747a9e",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5391,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-24T10:59:20Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure the \"fast C call\" infrastructure doesn\u0027t set things up for GC, so calls done this way must not allocate.\nThe alternative is to use CallRuntimeStub (like `ArrayNew`) -\u003e a wasm.tq builtin -\u003e a runtime function. On the bright side, that should simplify parameter passing, because you can simply refer to the values on Liftoff\u0027s stack.\n(Repro sketch: a function that puts array/struct references on the stack, then allocates (enough to cause a GC) in this manner, then tries to access the old references. With --stress-compaction, crashes should be fairly easy to reproduce.)",
+      "range": {
+        "startLine": 5391,
+        "startChar": 4,
+        "endLine": 5391,
+        "endChar": 17
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b40f81b5_cb36ebed",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-24T10:59:20Z",
+      "side": 1,
+      "message": "Please unify the three copies of this constant (maybe in wasm-engine.h or similar?).",
+      "range": {
+        "startLine": 5393,
+        "startChar": 4,
+        "endLine": 5393,
+        "endChar": 37
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad31ec7_0529dd12",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-24T10:59:20Z",
+      "side": 1,
+      "message": "equivalent: `Smi::FromInt(kArrayTooLarge).ptr()`. When you move this code to runtime-wasm.cc, that\u0027ll likely be more convenient.",
+      "range": {
+        "startLine": 640,
+        "startChar": 11,
+        "endLine": 640,
+        "endChar": 46
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c55f78e_2872a5d6",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-24T10:59:20Z",
+      "side": 1,
+      "message": "This is implied by WasmArray::MaxLength, so you can replace it with a DCHECK+comment.",
+      "range": {
+        "startLine": 643,
+        "startChar": 6,
+        "endLine": 643,
+        "endChar": 52
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
