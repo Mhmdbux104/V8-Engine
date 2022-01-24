@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e170039_a0cbc76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T10:04:55Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "59add097cc7932771b83d32865b484fca213fd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4315ae72_0b953ce6",
+        "filename": "src/codegen/optimized-compilation-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T10:04:55Z",
+      "side": 1,
+      "message": "See crrev.com/c/3400964/4/src/codegen/optimized-compilation-info.cc#b76",
+      "revId": "59add097cc7932771b83d32865b484fca213fd38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
