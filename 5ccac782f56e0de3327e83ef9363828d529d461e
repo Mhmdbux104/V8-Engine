@@ -297,6 +297,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6d63fa1_9b2cf8e2",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T22:35:55Z",
+      "side": 1,
+      "message": "Re: the other comment about refactoring the epoch, this is the only place where updating the epoch is not immediately after StartCycle. Do we want the sweeping to belong to the previous epoch?",
+      "parentUuid": "07da88d7_4fdd2cf1",
+      "range": {
+        "startLine": 2166,
+        "startChar": 4,
+        "endLine": 2166,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3382e57d_28f28f45",
         "filename": "test/unittests/heap/gc-tracer-unittest.cc",
         "patchSetId": 4
