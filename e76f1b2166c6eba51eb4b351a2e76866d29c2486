@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6b73d0_8b3177bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-24T06:56:09Z",
+      "side": 1,
+      "message": "PTAL.\n\nManos, I would be very interested in what you think about the type check in the assembler code.",
+      "revId": "e76f1b2166c6eba51eb4b351a2e76866d29c2486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
