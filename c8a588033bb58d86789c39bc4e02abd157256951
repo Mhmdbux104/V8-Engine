@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44746259_bc9b1bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-01-24T19:47:00Z",
+      "side": 1,
+      "message": "Thanks for the fix, I didn\u0027t realize we support bazel now!",
+      "revId": "c8a588033bb58d86789c39bc4e02abd157256951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
