@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5740cdad_c9019c91",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-24T15:37:47Z",
+      "side": 1,
+      "message": "As MAP_FIXED is being used, under normal usage (without SPEC1170 behaviour) this should always fail with MAP_FAILED. Under SPEC1170 behaviour it is expected the address to be the same as ptr. I have added the DCHECK to make sure of this as you have suggested.",
+      "parentUuid": "1b8066c9_1aa04f78",
+      "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c4a94b7_0488602b",
         "filename": "src/base/platform/platform-aix.cc",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2022-01-24T09:07:23Z",
       "side": 1,
       "message": "Nit: Maybe add something like \"Since this could cause hard-to-debug issues, potentially with security impact, and we can\u0027t recover from this, the best we can do is abort the process\" at the end.",
+      "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fdd474_d776d11d",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-24T15:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4a94b7_0488602b",
       "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2022-01-24T09:07:23Z",
       "side": 1,
       "message": "Nit: Maybe move this check (and comment) to the end of the \u0027if\u0027 (right after line 192)? To me it seems to make a bit more sense there, but either is fine for sure!",
+      "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f7ac83_7d487585",
+        "filename": "src/base/platform/platform-aix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-24T15:37:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b227e333_66c10194",
       "revId": "9419f44bceb8adde9a16c4754678cf0d654e8d25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
