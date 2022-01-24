@@ -7273,6 +7273,8 @@ TEST(LongTaskStatsFullAtomic) {
   for (int i = 0; i < 10; ++i) {
     CcTest::CollectAllAvailableGarbage();
   }
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  i_isolate->heap()->tracer()->StopCycleIfUnfinished();
   CHECK_LT(0u, v8::metrics::LongTaskStats::Get(isolate)
                    .gc_full_atomic_wall_clock_duration_us);
   v8::metrics::LongTaskStats::Reset(isolate);

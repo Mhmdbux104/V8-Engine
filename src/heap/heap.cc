@@ -1741,7 +1741,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
   }
 
   {
-    tracer()->Start(collector, gc_reason, collector_reason);
+    tracer()->StartObservablePause(collector);
     DCHECK(AllowGarbageCollection::IsAllowed());
     DisallowGarbageCollection no_gc_during_gc;
     GarbageCollectionPrologue();
@@ -1799,8 +1799,8 @@ bool Heap::CollectGarbage(AllocationSpace space,
       if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
         tp_heap_->CollectGarbage();
       } else {
-        freed_global_handles +=
-            PerformGarbageCollection(collector, gc_callback_flags);
+        freed_global_handles += PerformGarbageCollection(
+            collector, gc_reason, collector_reason, gc_callback_flags);
       }
       // Clear flags describing the current GC now that the current GC is
       // complete. Do this before GarbageCollectionEpilogue() since that could
@@ -1870,7 +1870,10 @@ bool Heap::CollectGarbage(AllocationSpace space,
       }
     }
 
-    tracer()->Stop(collector);
+    tracer()->StopObservablePause(collector);
+    if (IsYoungGenerationCollector(collector)) {
+      tracer()->StopCycle(collector);
+    }
   }
 
   if (collector == GarbageCollector::MARK_COMPACTOR &&
@@ -1937,9 +1940,12 @@ void Heap::StartIncrementalMarking(int gc_flags,
   VerifyCountersAfterSweeping();
 #endif
 
-  // Now that sweeping is completed, we can update the current epoch for the new
-  // full collection.
-  UpdateEpochFull();
+  // Now that sweeping is completed, we can start the next full GC cycle and
+  // update the current epoch.
+  const bool cycle_started =
+      tracer()->StartCycle(GarbageCollector::MARK_COMPACTOR, gc_reason,
+                           GarbageCollectionReasonToString(gc_reason));
+  if (cycle_started) UpdateEpochFull();
 
   set_current_gc_flags(gc_flags);
   current_gc_callback_flags_ = gc_callback_flags;
@@ -1953,6 +1959,7 @@ void Heap::CompleteSweepingFull() {
   if (cpp_heap()) {
     CppHeap::From(cpp_heap())->FinishSweepingIfRunning();
   }
+  tracer()->StopCycleIfUnfinished();
 }
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
@@ -2148,19 +2155,24 @@ GCTracer::Scope::ScopeId CollectorScopeId(GarbageCollector collector) {
 }  // namespace
 
 size_t Heap::PerformGarbageCollection(
-    GarbageCollector collector, const v8::GCCallbackFlags gc_callback_flags) {
+    GarbageCollector collector, GarbageCollectionReason gc_reason,
+    const char* collector_reason, const v8::GCCallbackFlags gc_callback_flags) {
   DisallowJavascriptExecution no_js(isolate());
 
   if (IsYoungGenerationCollector(collector)) {
+    // A young GC cycle starts immediately.
+    const bool cycle_started =
+        tracer()->StartCycle(collector, gc_reason, collector_reason);
     CompleteSweepingYoung(collector);
+    if (cycle_started) UpdateEpochYoung();
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
+    // A full GC cycle starts only after sweeping is complete.
+    const bool cycle_started =
+        tracer()->StartCycle(collector, gc_reason, collector_reason);
+    if (cycle_started) UpdateEpochFull();
   }
-
-  // The last GC cycle is done after completing sweeping. Start the next GC
-  // cycle.
-  UpdateCurrentEpoch(collector);
 
   TRACE_GC_EPOCH(tracer(), CollectorScopeId(collector), ThreadKind::kMain);
 
@@ -2285,10 +2297,7 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   v8::Locker locker(reinterpret_cast<v8::Isolate*>(isolate()));
   v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate()));
 
-  const char* collector_reason = nullptr;
-  GarbageCollector collector = GarbageCollector::MARK_COMPACTOR;
-
-  tracer()->Start(collector, gc_reason, collector_reason);
+  tracer()->StartObservablePause(GarbageCollector::MARK_COMPACTOR);
 
   DCHECK_NOT_NULL(isolate()->global_safepoint());
 
@@ -2300,9 +2309,10 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
     client->heap()->MakeHeapIterable();
   });
 
-  PerformGarbageCollection(GarbageCollector::MARK_COMPACTOR);
+  PerformGarbageCollection(GarbageCollector::MARK_COMPACTOR, gc_reason,
+                           nullptr);
 
-  tracer()->Stop(collector);
+  tracer()->StopObservablePause(collector);
 }
 
 void Heap::CompleteSweepingYoung(GarbageCollector collector) {
@@ -2339,14 +2349,7 @@ void Heap::EnsureSweepingCompleted(HeapObject object) {
   mark_compact_collector()->EnsurePageIsSwept(page);
 }
 
-void Heap::UpdateCurrentEpoch(GarbageCollector collector) {
-  if (IsYoungGenerationCollector(collector)) {
-    epoch_young_ = next_epoch();
-  } else if (incremental_marking()->IsStopped()) {
-    epoch_full_ = next_epoch();
-  }
-}
-
+void Heap::UpdateEpochYoung() { epoch_young_ = next_epoch(); }
 void Heap::UpdateEpochFull() { epoch_full_ = next_epoch(); }
 
 void Heap::RecomputeLimits(GarbageCollector collector) {
