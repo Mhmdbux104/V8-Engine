@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6838d2_582eecd0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 13855,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-24T11:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e9d092d_ced29e4a",
+      "revId": "15d02bfc48ae98560cdbf3bcdb6c0790cdea47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb4104b_b0441c2b",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-21T14:15:54Z",
       "side": 1,
       "message": "See the above comment.\n  case Operation::kShiftRight:",
+      "revId": "15d02bfc48ae98560cdbf3bcdb6c0790cdea47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ea3ffa_0c3fba2c",
+        "filename": "src/ic/binary-op-assembler.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-24T11:25:58Z",
+      "side": 1,
+      "message": "For BitwiseAnd/Or/Xor we already optimize it by performing a Smi operation (Smi And/Or/Xor Smi directly) rather than Int32 operation, so I think we no longer need to call ChangeInt32ToTagged?",
+      "parentUuid": "dbb4104b_b0441c2b",
       "revId": "15d02bfc48ae98560cdbf3bcdb6c0790cdea47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
