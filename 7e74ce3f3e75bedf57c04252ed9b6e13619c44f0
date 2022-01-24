@@ -33,6 +33,24 @@
       "message": "Looks legit.\nFor my own understanding: What\u0027s the difference between the two?",
       "revId": "7e74ce3f3e75bedf57c04252ed9b6e13619c44f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2005bd01_e7e5775c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-24T09:38:54Z",
+      "side": 1,
+      "message": "LoadImmutable has no control and effect dependencies. Different identical instances throughout the function can always be merged. This, however, can lead to more register spills or be computed in some paths where it is not required if the value is computed too early.\nLoadImmutableFromObject is like LoadFromObject, i.e., a load whose base and offset are guaranteed to be the base address of an object and an offset of its field (i.e., no pointer arithmetic), and therefore can be simplified by load elimination. It can only be simplified along the effect chain. \"Immutable\" signifies it can be simplified through arbitrary side-effects.",
+      "parentUuid": "b404dab4_5c9bf23b",
+      "revId": "7e74ce3f3e75bedf57c04252ed9b6e13619c44f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
