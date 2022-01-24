@@ -33,6 +33,29 @@
       "message": "The difference between true/false here is whether we update the epoch (again) or\nnot. If incremental marking has been started, the epoch has already been updated,\nso I think false is correct here.",
       "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ada9ece4_26a03059",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T12:39:45Z",
+      "side": 1,
+      "message": "-\u003e has",
+      "range": {
+        "startLine": 508,
+        "startChar": 46,
+        "endLine": 508,
+        "endChar": 50
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
