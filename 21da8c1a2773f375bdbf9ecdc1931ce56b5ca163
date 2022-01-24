@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2255e345_0c612a40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0971767a_2efe681b",
+      "range": {
+        "startLine": 7,
+        "startChar": 21,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "10c90a7e_ea417f8a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f5cfd6c_9e6217cd",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b0adfa_f768ae24",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 8
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde8e35c_632d4147",
@@ -130,6 +178,24 @@
       "side": 1,
       "message": "I agree, it is somewhat unexpected.\nWhat was the argument against calling StopCycle for young gen after returning from StopObservablePause?\n(It seems to me that setting |current_unfinished_| for full GCs fits in StopObservablePause, but the young gen part feels a bit out of place)",
       "parentUuid": "dde8e35c_632d4147",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99eca02_a95c5d22",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "I removed the call to StopCycle; now it has to be explicit.\nI also moved the restoring of the previous event to StopCycle.",
+      "parentUuid": "4080c6f0_6044c1cd",
       "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -182,6 +248,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03f8c3dd_edfcd214",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "No, this would change the semantics of what \"unfinished\" means, and would require several other changes in the code. The comment in gc-tracer.h says:\n\n\u003e Does the current/previous event correspond to an \"unfinished\" full GC\n\u003e cycle? A full GC cycle is considered unfinished when it hasn\u0027t stopped\n\u003e and we are outside its observable pause (e.g., when incremental marking\n\u003e has started, or when background sweeping has not finished yet).\n\nIf \"unfinished\" is not a good name for that, I suggest we find a better one, instead of changing the code.",
+      "parentUuid": "09733fb2_c245aaea",
+      "range": {
+        "startLine": 385,
+        "startChar": 10,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86b0d619_82020405",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "It\u0027s not \"ongoing\", the comment explains exactly what it is. But I agree, the name \"unfinished\" is probably confusing. Probably \"pending\" is better; something is not pending while we\u0027re at it -- it\u0027s pending when we haven\u0027t started it yet, or when we stopped it and left it unfinished. How about that?",
+      "parentUuid": "bc28e2c3_2fe06b20",
+      "range": {
+        "startLine": 385,
+        "startChar": 18,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f728ebe4_e59f6ec7",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 2
@@ -193,6 +307,30 @@
       "writtenOn": "2022-01-21T14:48:20Z",
       "side": 1,
       "message": "Only sweeping? What about marking?",
+      "range": {
+        "startLine": 504,
+        "startChar": 68,
+        "endLine": 504,
+        "endChar": 76
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612b5f61_3fef0a41",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f728ebe4_e59f6ec7",
       "range": {
         "startLine": 504,
         "startChar": 68,
@@ -228,6 +366,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c216a1_ebc8b9aa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "You\u0027re right, it can be easily made into a lexical scope now. If we don\u0027t need the flexibility to call these two independently, I\u0027ll proceed with this.",
+      "parentUuid": "105393de_2896f288",
+      "range": {
+        "startLine": 1744,
+        "startChar": 14,
+        "endLine": 1744,
+        "endChar": 34
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e914428_77dac2ae",
         "filename": "src/heap/heap.cc",
         "patchSetId": 2
@@ -239,6 +401,30 @@
       "writtenOn": "2022-01-21T14:48:20Z",
       "side": 1,
       "message": "nit: Inline this variable?",
+      "range": {
+        "startLine": 2292,
+        "startChar": 14,
+        "endLine": 2292,
+        "endChar": 30
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed6c1692_ee56e560",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "Then we\u0027d have two nullptr in the calls to StartObservablePause and PerformGarbageCollection. As it is now, is is clear that these are the collector_reason.",
+      "parentUuid": "5e914428_77dac2ae",
       "range": {
         "startLine": 2292,
         "startChar": 14,
@@ -284,6 +470,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e735151a_b916cbdb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0124de74_c29cdb2b",
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d4e5c34_42d10e6c",
@@ -297,6 +501,30 @@
       "writtenOn": "2022-01-21T14:48:20Z",
       "side": 1,
       "message": "This seems like boilerplate. Should we define a method in GCTracerTest that calls both StartObservablePause and StartCycle (the one case above that doesn\u0027t calls the one after the other will not use that method)?\nSame for StopObservablePause and StopCycle.",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62bfffb_253550be",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-24T11:55:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4e5c34_42d10e6c",
       "range": {
         "startLine": 201,
         "startChar": 0,
