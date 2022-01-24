@@ -245,6 +245,8 @@ class V8_EXPORT_PRIVATE GraphAssembler {
   Node* Uint32Constant(uint32_t value);
   Node* Int64Constant(int64_t value);
   Node* Uint64Constant(uint64_t value);
+  // Return a tagged-size signed value. Useful for creating Smi constants.
+  Node* TaggedSignedConstant(Tagged_t value);
   Node* UniqueIntPtrConstant(intptr_t value);
   Node* Float64Constant(double value);
   Node* Projection(int index, Node* value);

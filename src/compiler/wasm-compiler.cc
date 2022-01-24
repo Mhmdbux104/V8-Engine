@@ -5626,6 +5626,43 @@ Node* WasmGraphBuilder::ArrayInit(const wasm::ArrayType* type, Node* rtt,
   return array;
 }
 
+Node* WasmGraphBuilder::ArrayInitFromData(const wasm::ArrayType* type,
+                                          uint32_t data_segment, Node* offset,
+                                          Node* length, Node* rtt,
+                                          wasm::WasmCodePosition position) {
+  Node* function =
+      gasm_->ExternalConstant(ExternalReference::wasm_array_init_from_data());
+  MachineType reps[]{
+      MachineType::AnyTagged(),      // return: array (success) or smi (error),
+      MachineType::TaggedPointer(),  // instance
+      MachineType::Uint32(),         // data segment index
+      MachineType::Uint32(),         // element size log2
+      MachineType::Uint32(),         // offset in data segment
+      MachineType::Uint32(),         // length (in elements)
+      MachineType::TaggedPointer()   // rtt
+  };
+  MachineSignature sig(1, 6, reps);
+  Node* array = BuildCCall(
+      &sig, function, GetInstance(), gasm_->Uint32Constant(data_segment),
+      gasm_->Uint32Constant(type->element_type().element_size_log2()), offset,
+      length, rtt);
+  constexpr int kArrayTooLarge = 0;
+  constexpr int kDataSegmentOutOfBounds = 1;
+
+  TrapIfTrue(
+      wasm::kTrapArrayTooLarge,
+      gasm_->TaggedEqual(array, gasm_->TaggedSignedConstant(
+                                    Internals::IntToSmi(kArrayTooLarge))),
+      position);
+  TrapIfTrue(
+      wasm::kTrapDataSegmentOutOfBounds,
+      gasm_->TaggedEqual(array, gasm_->TaggedSignedConstant(Internals::IntToSmi(
+                                    kDataSegmentOutOfBounds))),
+      position);
+
+  return array;
+}
+
 Node* WasmGraphBuilder::RttCanon(uint32_t type_index) {
   Node* maps_list =
       LOAD_INSTANCE_FIELD(ManagedObjectMaps, MachineType::TaggedPointer());
