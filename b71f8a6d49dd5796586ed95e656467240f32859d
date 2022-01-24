@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9aaa8b7_b966c529",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 13858,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-24T17:22:25Z",
+      "side": 1,
+      "message": "Please move these definitions to the shift cases below.",
+      "revId": "b71f8a6d49dd5796586ed95e656467240f32859d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
