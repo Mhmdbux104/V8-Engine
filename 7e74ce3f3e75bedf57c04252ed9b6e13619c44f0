@@ -16,6 +16,23 @@
       "message": "Clemens, PTAL.",
       "revId": "7e74ce3f3e75bedf57c04252ed9b6e13619c44f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b404dab4_5c9bf23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-24T09:33:13Z",
+      "side": 1,
+      "message": "Looks legit.\nFor my own understanding: What\u0027s the difference between the two?",
+      "revId": "7e74ce3f3e75bedf57c04252ed9b6e13619c44f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
