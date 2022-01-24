@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c669fce_2bc2c284",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-24T17:26:27Z",
+      "side": 1,
+      "message": "Sorry, I take another look and find that these elements can be fixed arrays. Updated!",
+      "parentUuid": "5e32b5d6_ac2a3c71",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3a8fbbc_97972ea6",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 5
