@@ -16,6 +16,159 @@
       "message": "Thanks Jakob for looking at this change and sorry for the late response. Change has been made based on comments, and to avoid test failure. PTAL, thanks!",
       "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6256bff6_28223220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "I think we should answer a few design questions before going further in the code review. These come to mind right now:\n\n1. Optimization marker states\n- Prior to this change, the optimization marker was in a single state at a time.\n- Now, we can be in multiple, e.g. both an OSR and a whole-function optimization is in progress. Possibly even something like 2 different OSR compiles are currently in progress(?)\n- Since the optimization marker is no longer sufficient to reflect actual state, the CL currently uses global flags like isolate-\u003ehas_background_osr as part of the state. I hope we can avoid these and instead use a single source of truth.\n- Personally I\u0027m not even certain we should add the OSR process into the existing optimization marker. It\u0027s a fully separate process with a separate cache. We could steal some more bits from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/feedback-vector.tq;l\u003d11;drc\u003d6745405f4001dbfa46e34b32c673d4f6539d5c8c though.\n\n2. Entering finished OSR code on completion\n- Currently we wait for the next OSR compilation request to actually enter the finished code; on this request, we find the finished code in the OSR cache and jump to it.\n- Instead, we should enter it as soon as possible. tebbi suggests arming the back edge and entering through https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/interpreter-generator.cc;l\u003d2170;drc\u003dc7ab653f206758e37caa10927e4c7e393d9c329e.\n- Maybe this already happens by resetting osr_loop_nesting_level? If so, it\u0027d be great to make it explicit and comment thoroughly.\n\nMy suggestion would be to discuss these in the design doc, and go back to reviews once we\u0027ve agreed on solutions.",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4634cad9_d2c9269f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "I\u0027d like to understand how concurrent OSR fits into the optimization marker state transitions. With concurrent OSR, I think we can now be in multiple states at once (e.g. both OSR and whole-function optimization).\n\nOne possibility is for the OSR workflow to be completely separate; 1. we shouldn\u0027t interfere with normal whole-function tiering workflow, and 2. OSR triggers the compile job immediately instead of waiting for the next call to the function.\n\nAnother is to add additional states for the optimization marker.",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb02483_7cbcf751",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "Why is this `else` needed?",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8262a5e5_4eeeeabe",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "\u0027available\u0027 and period at the end of the comment.",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0b5619_7e214e02",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "I\u0027m not convinced this flag should exist. IIUC it\u0027s here to detect whether an OSR background compile is currently in progress? That should probably be done as part of the optimization marker, or some other function-specific state.",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54b4616_7fe82c8c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "Can we replace these by %FinalizeOptimization() and friends?",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae38077_8f73757c",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "\u0027.. determines the concurrency mode.\u0027",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bac76a_9e6a8e6e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "The point of CrashUnlessFuzzing is to gracefully handle any input types that fuzzers may generate, so instead of the CHECK I guess one could use Object::ToBoolean.",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1a4109_a471013c",
+        "filename": "test/mjsunit/regress/regress-crbug-662830.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-24T14:54:17Z",
+      "side": 1,
+      "message": "Why this change? If it\u0027s to trigger OSR earlier s.t. it finishes in time, we\u0027ll need more robust ways of handling that. Maybe using crrev.com/c/3071400/14/test/mjsunit/compiler/concurrent-invalidate-transition-map.js#59 just works?",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
