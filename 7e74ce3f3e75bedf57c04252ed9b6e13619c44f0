@@ -51,6 +51,24 @@
       "parentUuid": "b404dab4_5c9bf23b",
       "revId": "7e74ce3f3e75bedf57c04252ed9b6e13619c44f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e1b73f_8e54dfa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-24T09:43:19Z",
+      "side": 1,
+      "message": "I see, so both have pros and cons. Sounds like we eventually want LoadImmutable to be just as optimizable as LoadImmutableFromObject.\nThanks for the explanation!",
+      "parentUuid": "2005bd01_e7e5775c",
+      "revId": "7e74ce3f3e75bedf57c04252ed9b6e13619c44f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
