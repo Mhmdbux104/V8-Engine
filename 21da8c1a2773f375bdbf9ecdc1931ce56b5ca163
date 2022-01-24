@@ -296,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50c8b8da_0bc10b3b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-24T14:09:31Z",
+      "side": 1,
+      "message": "But the comment now exactly describes what I was suggesting. The current implementation set |current_unfinished_| in StartCycle, meaning it\u0027s set as long as a GC cycle is active. The only missing piece, which I think would simplify things, is unsetting it in StopCycle.",
+      "parentUuid": "03f8c3dd_edfcd214",
+      "range": {
+        "startLine": 385,
+        "startChar": 10,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f728ebe4_e59f6ec7",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 2
@@ -425,6 +449,30 @@
       "side": 1,
       "message": "Then we\u0027d have two nullptr in the calls to StartObservablePause and PerformGarbageCollection. As it is now, is is clear that these are the collector_reason.",
       "parentUuid": "5e914428_77dac2ae",
+      "range": {
+        "startLine": 2292,
+        "startChar": 14,
+        "endLine": 2292,
+        "endChar": 30
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a142cfe4_3bb17b79",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-24T14:09:31Z",
+      "side": 1,
+      "message": "StartObservablePause doesn\u0027t take the reason",
+      "parentUuid": "ed6c1692_ee56e560",
       "range": {
         "startLine": 2292,
         "startChar": 14,

@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86ad499a_5bb55f48",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-24T14:09:31Z",
+      "side": 1,
+      "message": "Couldn\u0027t you directly check whether incremental marking is on (using WasIncrementalMarking) and then DCHECK current_unfinished_ inside instead?\nWe could also check WasIncrementalMarking before calling StartCycle and then not call it at all when we enter the atomic pause.\nwdyt?",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51647b81_e9d2eda4",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 4
@@ -53,6 +76,75 @@
         "startChar": 46,
         "endLine": 508,
         "endChar": 50
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beecd4ec_ebec69d8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-24T14:09:31Z",
+      "side": 1,
+      "message": "I suppose the challenge in merging UpdateEpoch* into StartCycle is that GCTracer hasn\u0027t got access to the epoch variable, right?",
+      "range": {
+        "startLine": 1948,
+        "startChar": 21,
+        "endLine": 1948,
+        "endChar": 36
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d67ecd34_91d62ae3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-24T14:09:31Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be called before StartCycle?",
+      "range": {
+        "startLine": 2166,
+        "startChar": 4,
+        "endLine": 2166,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3382e57d_28f28f45",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-24T14:09:31Z",
+      "side": 1,
+      "message": "nit: Can we use methods instead of macros?",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 20
       },
       "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
