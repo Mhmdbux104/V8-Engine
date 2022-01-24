@@ -72,7 +72,7 @@ void OptimizedCompilationInfo::ConfigureFlags() {
         set_function_context_specializing();
       }
       if (FLAG_turbo_splitting) set_splitting();
-      V8_FALLTHROUGH;
+      break;
     case CodeKind::BYTECODE_HANDLER:
       set_called_with_code_start_register();
       if (FLAG_turbo_splitting) set_splitting();
