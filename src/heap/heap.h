@@ -550,8 +550,6 @@ class Heap {
 
   void NotifyOldGenerationExpansion(AllocationSpace space, MemoryChunk* chunk);
 
-  void UpdateCurrentEpoch(GarbageCollector collector);
-
   inline Address* NewSpaceAllocationTopAddress();
   inline Address* NewSpaceAllocationLimitAddress();
   inline Address* OldSpaceAllocationTopAddress();
@@ -1675,6 +1673,7 @@ class Heap {
   CollectionEpoch epoch_young() { return epoch_young_; }
   CollectionEpoch epoch_full() { return epoch_full_; }
 
+  void UpdateEpochYoung();
   void UpdateEpochFull();
 
   // Ensure that we have swept all spaces in such a way that we can iterate
@@ -1816,7 +1815,8 @@ class Heap {
   // Performs garbage collection in a safepoint.
   // Returns the number of freed global handles.
   size_t PerformGarbageCollection(
-      GarbageCollector collector,
+      GarbageCollector collector, GarbageCollectionReason gc_reason,
+      const char* collector_reason,
       const GCCallbackFlags gc_callback_flags = kNoGCCallbackFlags);
 
   // Performs garbage collection in the shared heap.

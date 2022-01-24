@@ -177,14 +177,33 @@ TEST_F(GCTracerTest, RegularScope) {
   tracer->ResetForTesting();
 
   EXPECT_DOUBLE_EQ(0.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
-  // Sample not added because it's not within a started tracer.
+  // Sample not added because the cycle has not started.
+  tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 10);
+  tracer->StartObservablePause(GarbageCollector::MARK_COMPACTOR);
+  // Sample not added because the cycle has not started.
   tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 100);
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
-  tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 100);
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
-  EXPECT_DOUBLE_EQ(100.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
+  tracer->StartCycle(GarbageCollector::MARK_COMPACTOR,
+                     GarbageCollectionReason::kTesting, "collector unittest");
+  tracer->AddScopeSample(GCTracer::Scope::MC_MARK, 1000);
+  tracer->StopObservablePause(GarbageCollector::MARK_COMPACTOR);
+  tracer->StopCycleIfUnfinished();
+  EXPECT_DOUBLE_EQ(1000.0, tracer->current_.scopes[GCTracer::Scope::MC_MARK]);
 }
+
+#define TRACER_START(collector)                                      \
+  do {                                                               \
+    tracer->StartObservablePause(collector);                         \
+    tracer->StartCycle(collector, GarbageCollectionReason::kTesting, \
+                       "collector unittest");                        \
+  } while (false)
+#define TRACER_STOP(collector)                       \
+  do {                                               \
+    tracer->StopObservablePause(collector);          \
+    if (Heap::IsYoungGenerationCollector(collector)) \
+      tracer->StopCycle(collector);                  \
+    else                                             \
+      tracer->StopCycleIfUnfinished();               \
+  } while (false)
 
 TEST_F(GCTracerTest, IncrementalScope) {
   GCTracer* tracer = i_isolate()->heap()->tracer();
@@ -194,12 +213,11 @@ TEST_F(GCTracerTest, IncrementalScope) {
       0.0, tracer->current_.scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]);
   // Sample is added because its ScopeId is listed as incremental sample.
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 100);
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::MARK_COMPACTOR);
   // Switch to incremental MC to enable writing back incremental scopes.
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 100);
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       200.0, tracer->current_.scopes[GCTracer::Scope::MC_INCREMENTAL_FINALIZE]);
 }
@@ -211,15 +229,13 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
   // Round 1.
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 50);
   // Scavenger has no impact on incremental marking details.
-  tracer->Start(GarbageCollector::SCAVENGER, GarbageCollectionReason::kTesting,
-                "collector unittest");
-  tracer->Stop(GarbageCollector::SCAVENGER);
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::SCAVENGER);
+  TRACER_STOP(GarbageCollector::SCAVENGER);
+  TRACER_START(GarbageCollector::MARK_COMPACTOR);
   // Switch to incremental MC to enable writing back incremental scopes.
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 100);
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       100,
       tracer->current_
@@ -239,12 +255,11 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
   // Round 2. Numbers should be reset.
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 13);
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 15);
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::MARK_COMPACTOR);
   // Switch to incremental MC to enable writing back incremental scopes.
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   tracer->AddScopeSample(GCTracer::Scope::MC_INCREMENTAL_FINALIZE, 122);
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       122,
       tracer->current_
@@ -276,24 +291,22 @@ TEST_F(GCTracerTest, IncrementalMarkingSpeed) {
   EXPECT_EQ(1000000 / 100,
             tracer->IncrementalMarkingSpeedInBytesPerMillisecond());
   // Scavenger has no impact on incremental marking details.
-  tracer->Start(GarbageCollector::SCAVENGER, GarbageCollectionReason::kTesting,
-                "collector unittest");
-  tracer->Stop(GarbageCollector::SCAVENGER);
+  TRACER_START(GarbageCollector::SCAVENGER);
+  TRACER_STOP(GarbageCollector::SCAVENGER);
   // 1000000 bytes in 100ms.
   tracer->AddIncrementalMarkingStep(100, 1000000);
   EXPECT_EQ(300, tracer->incremental_marking_duration_);
   EXPECT_EQ(3000000u, tracer->incremental_marking_bytes_);
   EXPECT_EQ(1000000 / 100,
             tracer->IncrementalMarkingSpeedInBytesPerMillisecond());
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::MARK_COMPACTOR);
   // Switch to incremental MC.
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
   // 1000000 bytes in 100ms.
   tracer->AddIncrementalMarkingStep(100, 1000000);
   EXPECT_EQ(400, tracer->incremental_marking_duration_);
   EXPECT_EQ(4000000u, tracer->incremental_marking_bytes_);
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MARK_COMPACTOR);
   EXPECT_EQ(400, tracer->current_.incremental_marking_duration);
   EXPECT_EQ(4000000u, tracer->current_.incremental_marking_bytes);
   EXPECT_EQ(0, tracer->incremental_marking_duration_);
@@ -303,11 +316,10 @@ TEST_F(GCTracerTest, IncrementalMarkingSpeed) {
 
   // Round 2.
   tracer->AddIncrementalMarkingStep(2000, 1000);
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::MARK_COMPACTOR);
   // Switch to incremental MC.
   tracer->current_.type = GCTracer::Event::INCREMENTAL_MARK_COMPACTOR;
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ((4000000.0 / 400 + 1000.0 / 2000) / 2,
                    static_cast<double>(
                        tracer->IncrementalMarkingSpeedInBytesPerMillisecond()));
@@ -352,13 +364,12 @@ TEST_F(GCTracerTest, MutatorUtilization) {
 TEST_F(GCTracerTest, BackgroundScavengerScope) {
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
-  tracer->Start(GarbageCollector::SCAVENGER, GarbageCollectionReason::kTesting,
-                "collector unittest");
+  TRACER_START(GarbageCollector::SCAVENGER);
   tracer->AddScopeSampleBackground(
       GCTracer::Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL, 10);
   tracer->AddScopeSampleBackground(
       GCTracer::Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL, 1);
-  tracer->Stop(GarbageCollector::SCAVENGER);
+  TRACER_STOP(GarbageCollector::SCAVENGER);
   EXPECT_DOUBLE_EQ(
       11, tracer->current_
               .scopes[GCTracer::Scope::SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL]);
@@ -367,8 +378,7 @@ TEST_F(GCTracerTest, BackgroundScavengerScope) {
 TEST_F(GCTracerTest, BackgroundMinorMCScope) {
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
-  tracer->Start(GarbageCollector::MINOR_MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::MINOR_MARK_COMPACTOR);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING,
                                    10);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING,
@@ -381,7 +391,7 @@ TEST_F(GCTracerTest, BackgroundMinorMCScope) {
       GCTracer::Scope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 30);
   tracer->AddScopeSampleBackground(
       GCTracer::Scope::MINOR_MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 3);
-  tracer->Stop(GarbageCollector::MINOR_MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MINOR_MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       11,
       tracer->current_.scopes[GCTracer::Scope::MINOR_MC_BACKGROUND_MARKING]);
@@ -401,14 +411,12 @@ TEST_F(GCTracerTest, BackgroundMajorMCScope) {
                                    200);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MC_BACKGROUND_MARKING, 10);
   // Scavenger should not affect the major mark-compact scopes.
-  tracer->Start(GarbageCollector::SCAVENGER, GarbageCollectionReason::kTesting,
-                "collector unittest");
-  tracer->Stop(GarbageCollector::SCAVENGER);
+  TRACER_START(GarbageCollector::SCAVENGER);
+  TRACER_STOP(GarbageCollector::SCAVENGER);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MC_BACKGROUND_SWEEPING, 20);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MC_BACKGROUND_MARKING, 1);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MC_BACKGROUND_SWEEPING, 2);
-  tracer->Start(GarbageCollector::MARK_COMPACTOR,
-                GarbageCollectionReason::kTesting, "collector unittest");
+  TRACER_START(GarbageCollector::MARK_COMPACTOR);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MC_BACKGROUND_EVACUATE_COPY,
                                    30);
   tracer->AddScopeSampleBackground(GCTracer::Scope::MC_BACKGROUND_EVACUATE_COPY,
@@ -417,7 +425,7 @@ TEST_F(GCTracerTest, BackgroundMajorMCScope) {
       GCTracer::Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 40);
   tracer->AddScopeSampleBackground(
       GCTracer::Scope::MC_BACKGROUND_EVACUATE_UPDATE_POINTERS, 4);
-  tracer->Stop(GarbageCollector::MARK_COMPACTOR);
+  TRACER_STOP(GarbageCollector::MARK_COMPACTOR);
   EXPECT_DOUBLE_EQ(
       111, tracer->current_.scopes[GCTracer::Scope::MC_BACKGROUND_MARKING]);
   EXPECT_DOUBLE_EQ(
@@ -551,6 +559,9 @@ TEST_F(GCTracerTest, RecordGCSumHistograms) {
   EXPECT_EQ(15, GcHistogram::Get("V8.GCMarkCompactor")->Total());
   GcHistogram::CleanUp();
 }
+
+#undef TRACER_START
+#undef TRACER_STOP
 
 }  // namespace internal
 }  // namespace v8
