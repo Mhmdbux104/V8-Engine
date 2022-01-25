@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbead5c9_ed6161a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-25T15:26:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "51d623590fdd953d1406bac29581cb9825a9e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8adcc550_d7b90f73",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Yes, got a respective compiler error, that\u0027s why I changed it.",
       "parentUuid": "8adcc550_d7b90f73",
+      "range": {
+        "startLine": 962,
+        "startChar": 11,
+        "endLine": 962,
+        "endChar": 54
+      },
+      "revId": "51d623590fdd953d1406bac29581cb9825a9e750",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "288ba481_37577289",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-01-25T15:26:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f0cd7cc_97f6bc3c",
       "range": {
         "startLine": 962,
         "startChar": 11,
