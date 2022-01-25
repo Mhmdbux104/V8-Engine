@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e992e3_32e3be7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-25T15:32:23Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "9959bbc87a461d0e5589a27e1e20a89ab75c81b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb875b28_8cb1ceee",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1463,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-01-25T15:32:23Z",
+      "side": 1,
+      "message": "This is a 1:1 copy of the method in Shu\u0027s CL (https://chromium-review.googlesource.com/c/v8/v8/+/3389533). I will most likely rebase my CL on that one.",
+      "revId": "9959bbc87a461d0e5589a27e1e20a89ab75c81b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
