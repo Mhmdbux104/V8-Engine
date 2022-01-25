@@ -363,6 +363,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60bc372d_2e18a052",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T09:17:24Z",
+      "side": 1,
+      "message": "\u003e If it finishes something that was started in a full GC, shouldn\u0027t it be accounted as part of the full GC?\n\nIt needs to be finished to run the Scavenger, so it should be accounted to whichever GC processes it.\n\n\u003e Re: the other comment about refactoring the epoch, this is the only place where updating the epoch is not immediately after StartCycle. Do we want the sweeping to belong to the previous epoch?\n\nI think this sweeping here should belong to the new epoch and so the epoch can be switched in StartCycle(). We can discuss offline why I think this belongs to the nw cycle as I it\u0027s obviously different than the other places.\n\n(The more I think about it: Maybe full GCs require adjusting as well at some point.)",
+      "parentUuid": "c6d63fa1_9b2cf8e2",
+      "range": {
+        "startLine": 2166,
+        "startChar": 4,
+        "endLine": 2166,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3382e57d_28f28f45",
         "filename": "test/unittests/heap/gc-tracer-unittest.cc",
         "patchSetId": 4
