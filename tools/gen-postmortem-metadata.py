@@ -310,7 +310,7 @@ extras_accessors = [
 ];
 
 #
-# The following is a whitelist of classes we expect to find when scanning the
+# The following is a allowlist of classes we expect to find when scanning the
 # source code. This list is not exhaustive, but it's still useful to identify
 # when this script gets out of sync with the source. See load_objects().
 #

@@ -333,8 +333,8 @@ class FunctionDeclarationFinder
 static bool gc_suspects_loaded = false;
 static CalleesSet gc_suspects;
 static CalleesSet gc_functions;
-static bool whitelist_loaded = false;
-static CalleesSet suspects_whitelist;
+static bool allowlist_loaded = false;
+static CalleesSet suspects_allowlist;
 
 static void LoadGCSuspects() {
   if (gc_suspects_loaded) return;
@@ -353,14 +353,14 @@ static void LoadGCSuspects() {
 }
 
 static void LoadSuspectsWhitelist() {
-  if (whitelist_loaded) return;
+  if (allowlist_loaded) return;
 
-  std::ifstream fin("tools/gcmole/suspects.whitelist");
+  std::ifstream fin("tools/gcmole/suspects.allowlist");
   std::string s;
 
-  while (fin >> s) suspects_whitelist.insert(s);
+  while (fin >> s) suspects_allowlist.insert(s);
 
-  whitelist_loaded = true;
+  allowlist_loaded = true;
 }
 
 // Looks for exact match of the mangled name.
@@ -370,8 +370,8 @@ static bool KnownToCauseGC(clang::MangleContext* ctx,
 
   if (!InV8Namespace(decl)) return false;
 
-  if (suspects_whitelist.find(decl->getNameAsString()) !=
-      suspects_whitelist.end()) {
+  if (suspects_allowlist.find(decl->getNameAsString()) !=
+      suspects_allowlist.end()) {
     return false;
   }
 
@@ -391,8 +391,8 @@ static bool SuspectedToCauseGC(clang::MangleContext* ctx,
   if (!InV8Namespace(decl)) return false;
 
   LoadSuspectsWhitelist();
-  if (suspects_whitelist.find(decl->getNameAsString()) !=
-      suspects_whitelist.end()) {
+  if (suspects_allowlist.find(decl->getNameAsString()) !=
+      suspects_allowlist.end()) {
     return false;
   }
 

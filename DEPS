@@ -9,7 +9,7 @@ gclient_gn_args = [
 ]
 
 vars = {
-  # Fetches only the SDK boot images which match at least one of the whitelist
+  # Fetches only the SDK boot images which match at least one of the allowlist
   # entries in a comma-separated list.
   #
   # Only the X64 and ARM64 QEMU images are downloaded by default. Developers

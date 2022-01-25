@@ -48,7 +48,7 @@ v8_binary_non_pointer_compression = rule(
         # The purpose of this requirement is to give the ability to restrict
         # which packages can invoke these rules, since Starlark transitions
         # make much larger graphs possible that can have memory and performance
-        # consequences for your build. The whitelist defaults to "everything".
+        # consequences for your build. The allowlist defaults to "everything".
         # But you can redefine it more strictly if you feel that's prudent.
         "_allowlist_function_transition": attr.label(
             default = "@bazel_tools//tools/allowlists/function_transition_allowlist",

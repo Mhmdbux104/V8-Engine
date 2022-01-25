@@ -13,7 +13,7 @@ group("v8_run_gcmole") {
     "gcmole-test.cc",
     "gcmole-tools/",
     "run-gcmole.py",
-    "suspects.whitelist",
+    "suspects.allowlist",
     "ignored_files",
     "test-expectations.txt",
 
