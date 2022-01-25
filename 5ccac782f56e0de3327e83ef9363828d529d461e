@@ -430,6 +430,30 @@
       },
       "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59aab156_a92ddcd2",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T09:27:23Z",
+      "side": 1,
+      "message": "Why not just free standing functions in the unit test file?",
+      "parentUuid": "86b71f83_ea39741a",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 20
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
