@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb680ba_cdc86547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T13:13:29Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "283a0966ded239689b98abccdc8347eb4d30bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0fdf7f_d22512a8",
+        "filename": "samples/cppgc/hello-world.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T13:13:29Z",
+      "side": 1,
+      "message": "I think you\u0027ve thit this issue already at some point. It\u0027s not really nice to solve because the TRACE_xxx macros hard-wire the GetPlatform() call.",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 28
+      },
+      "revId": "283a0966ded239689b98abccdc8347eb4d30bea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
