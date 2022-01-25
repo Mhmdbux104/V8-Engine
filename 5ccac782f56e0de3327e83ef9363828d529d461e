@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "574c6c5a_d54c8f6c",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T00:01:29Z",
+      "side": 1,
+      "message": "If this is still relevant, we may consider updating the full epoch here.",
+      "parentUuid": "51647b81_e9d2eda4",
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ada9ece4_26a03059",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 4
@@ -214,6 +232,30 @@
       "side": 1,
       "message": "This seems to be easy, I\u0027ll try that in a separate patch.",
       "parentUuid": "409b8a68_1fda29a3",
+      "range": {
+        "startLine": 1948,
+        "startChar": 21,
+        "endLine": 1948,
+        "endChar": 36
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1bc3d2f_37c30328",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1948,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T00:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7268b2f_a263c454",
       "range": {
         "startLine": 1948,
         "startChar": 21,
