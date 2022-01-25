@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd371b4_807cc442",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3839,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-25T15:19:57Z",
+      "side": 1,
+      "message": "This is to not clobber rax, which will contain the return value.",
+      "revId": "083e1346eaeb68ad2fbb5b43681efd9c236fb240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

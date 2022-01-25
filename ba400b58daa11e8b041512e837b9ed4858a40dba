@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ac1bfe_498e76b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-01-25T15:19:57Z",
+      "side": 1,
+      "message": "PTAL\nJakob for src/roots and src/codegen\nDominik for src/heap\nAndreas for the rest",
+      "revId": "ba400b58daa11e8b041512e837b9ed4858a40dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
