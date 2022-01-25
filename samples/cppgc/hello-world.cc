@@ -13,6 +13,10 @@
 #include <memory>
 #include <string>
 
+#if !CPPGC_IS_STANDALONE
+#include "include/v8-initialization.h"
+#endif  // !CPPGC_IS_STANDALONE
+
 /**
  * This sample program shows how to set up a stand-alone cppgc heap.
  */
@@ -45,6 +49,9 @@ int main(int argc, char* argv[]) {
   // Create a default platform that is used by cppgc::Heap for execution and
   // backend allocation.
   auto cppgc_platform = std::make_shared<cppgc::DefaultPlatform>();
+#if !CPPGC_IS_STANDALONE
+  v8::V8::InitializePlatform(cppgc_platform->GetV8Platform());
+#endif  // !CPPGC_IS_STANDALONE
   // Initialize the process. This must happen before any cppgc::Heap::Create()
   // calls.
   cppgc::DefaultPlatform::InitializeProcess(cppgc_platform.get());
