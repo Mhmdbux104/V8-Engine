@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c745353b_da6dfc9d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5371,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-25T13:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9f75f14_014c4c66",
+      "range": {
+        "startLine": 5370,
+        "startChar": 70,
+        "endLine": 5371,
+        "endChar": 11
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e21e2ec_52747a9e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfb8b0b_1bbb136f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5391,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-25T13:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e21e2ec_52747a9e",
+      "range": {
+        "startLine": 5391,
+        "startChar": 4,
+        "endLine": 5391,
+        "endChar": 17
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40f81b5_cb36ebed",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-24T10:59:20Z",
       "side": 1,
       "message": "Please unify the three copies of this constant (maybe in wasm-engine.h or similar?).",
+      "range": {
+        "startLine": 5393,
+        "startChar": 4,
+        "endLine": 5393,
+        "endChar": 37
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246ce8f5_c7b568f8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5393,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-25T13:59:54Z",
+      "side": 1,
+      "message": "Moved to wasm-contants.h.",
+      "parentUuid": "b40f81b5_cb36ebed",
       "range": {
         "startLine": 5393,
         "startChar": 4,
@@ -106,6 +178,30 @@
       "writtenOn": "2022-01-24T10:59:20Z",
       "side": 1,
       "message": "This is implied by WasmArray::MaxLength, so you can replace it with a DCHECK+comment.",
+      "range": {
+        "startLine": 643,
+        "startChar": 6,
+        "endLine": 643,
+        "endChar": 52
+      },
+      "revId": "d924d44a5184d4a522e4794652834e29dcd545da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1b7a86_d4afff59",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-25T13:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c55f78e_2872a5d6",
       "range": {
         "startLine": 643,
         "startChar": 6,
