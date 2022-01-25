@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62e3efb_0df4e524",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-25T13:30:58Z",
+      "side": 1,
+      "message": "Dominik, PTAL @ heap\nJakob, PTAL @ all",
+      "revId": "b6b9442a324907fff5223b9bfbdae06275925a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b15c16_a56ecde2",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-25T13:30:58Z",
+      "side": 1,
+      "message": "Fix (2).",
+      "revId": "b6b9442a324907fff5223b9bfbdae06275925a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc087969_8fe1a7e1",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-25T13:30:58Z",
+      "side": 1,
+      "message": "Fix (1) to ensure that the hint calculated below always falls into the area allocatable by the page allocator.",
+      "revId": "b6b9442a324907fff5223b9bfbdae06275925a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d63794ee_d805f187",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-25T13:30:58Z",
+      "side": 1,
+      "message": "Fix (3).",
+      "revId": "b6b9442a324907fff5223b9bfbdae06275925a98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
