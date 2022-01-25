@@ -58,13 +58,13 @@ double GCTracer::MonotonicallyIncreasingTimeInMs() {
   }
 }
 
-CollectionEpoch GCTracer::CurrentEpoch(Scope::ScopeId scope_id) {
-  if (Scope::NeedsYoungEpoch(scope_id)) {
-    return heap_->epoch_young();
-  } else {
-    return heap_->epoch_full();
-  }
+namespace {
+std::atomic<CollectionEpoch> global_epoch{0};
+
+CollectionEpoch next_epoch() {
+  return global_epoch.fetch_add(1, std::memory_order_relaxed) + 1;
 }
+}  // namespace
 
 GCTracer::Scope::Scope(GCTracer* tracer, ScopeId scope, ThreadKind thread_kind)
     : tracer_(tracer), scope_(scope), thread_kind_(thread_kind) {
@@ -266,52 +266,60 @@ void GCTracer::NotifyYoungGenerationHandling(
       static_cast<int>(young_generation_handling));
 }
 
-void GCTracer::Start(GarbageCollector collector,
-                     GarbageCollectionReason gc_reason,
-                     const char* collector_reason) {
+void GCTracer::StartObservablePause(GarbageCollector collector) {
   start_counter_++;
   if (start_counter_ != 1) return;
+  USE(collector);
+}
 
+void GCTracer::StartCycle(GarbageCollector collector,
+                          GarbageCollectionReason gc_reason,
+                          const char* collector_reason) {
+  if (start_counter_ > 1) return;
+
+  // If the current cycle is an unfinished full GC, don't start a new full
+  // GC cycle but resume the unfinished one. This happens in the case that
+  // incremental marking has already started.
+  if (current_unfinished_ && collector == GarbageCollector::MARK_COMPACTOR) {
+    DCHECK(current_.type == Event::INCREMENTAL_MARK_COMPACTOR ||
+           current_.type == Event::MARK_COMPACTOR);
+    return;
+  }
+
+  // Only full GC cycles can be unfinished and those cannot overlap. So the
+  // previous cycle's event will always be finished at this point.
+  DCHECK(!previous_unfinished_);
   previous_ = current_;
+  previous_unfinished_ = current_unfinished_;
 
+  Event::Type type;
   switch (collector) {
     case GarbageCollector::SCAVENGER:
-      current_ = Event(Event::SCAVENGER, gc_reason, collector_reason);
+      type = Event::SCAVENGER;
       break;
     case GarbageCollector::MINOR_MARK_COMPACTOR:
-      current_ =
-          Event(Event::MINOR_MARK_COMPACTOR, gc_reason, collector_reason);
+      type = Event::MINOR_MARK_COMPACTOR;
       break;
     case GarbageCollector::MARK_COMPACTOR:
-      if (heap_->incremental_marking()->WasActivated()) {
-        current_ = Event(Event::INCREMENTAL_MARK_COMPACTOR, gc_reason,
-                         collector_reason);
-      } else {
-        current_ = Event(Event::MARK_COMPACTOR, gc_reason, collector_reason);
-      }
+      type = heap_->incremental_marking()->WasActivated()
+                 ? Event::INCREMENTAL_MARK_COMPACTOR
+                 : Event::MARK_COMPACTOR;
       break;
   }
 
+  current_ = Event(type, gc_reason, collector_reason);
   current_.reduce_memory = heap_->ShouldReduceMemory();
   current_.start_time = MonotonicallyIncreasingTimeInMs();
-  current_.start_object_size = 0;
-  current_.start_memory_size = 0;
-  current_.start_holes_size = 0;
-  current_.young_object_size = 0;
-
-  current_.incremental_marking_bytes = 0;
-  current_.incremental_marking_duration = 0;
-
-  for (int i = 0; i < Scope::NUMBER_OF_SCOPES; i++) {
-    current_.scopes[i] = 0;
-  }
+  current_unfinished_ = false;
 
   Counters* counters = heap_->isolate()->counters();
 
   if (Heap::IsYoungGenerationCollector(collector)) {
     counters->scavenge_reason()->AddSample(static_cast<int>(gc_reason));
+    epoch_young_ = next_epoch();
   } else {
     counters->mark_compact_reason()->AddSample(static_cast<int>(gc_reason));
+    epoch_full_ = next_epoch();
 
     if (FLAG_trace_gc_freelists) {
       PrintIsolate(heap_->isolate(),
@@ -350,7 +358,7 @@ void GCTracer::StopInSafepoint() {
   current_.survived_young_object_size = heap_->SurvivedYoungObjectSize();
 }
 
-void GCTracer::Stop(GarbageCollector collector) {
+void GCTracer::StopObservablePause(GarbageCollector collector) {
   start_counter_--;
   if (start_counter_ != 0) {
     if (FLAG_trace_gc_verbose) {
@@ -361,7 +369,9 @@ void GCTracer::Stop(GarbageCollector collector) {
     return;
   }
 
-  DCHECK_LE(0, start_counter_);
+  DCHECK_EQ(0, start_counter_);
+  const bool is_young = Heap::IsYoungGenerationCollector(collector);
+
   DCHECK((collector == GarbageCollector::SCAVENGER &&
           current_.type == Event::SCAVENGER) ||
          (collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
@@ -374,85 +384,107 @@ void GCTracer::Stop(GarbageCollector collector) {
 
   AddAllocation(current_.end_time);
 
+  if (!is_young) current_unfinished_ = true;
+}
+
+void GCTracer::StopCycle(GarbageCollector collector) {
+  if (start_counter_ > 0) return;
+
+  // When we call StopCycle, the current event must not be marked unfinished.
+  // StopCycleIfUnfinished should be used for unfinished full GC cycles.
+  DCHECK(!current_unfinished_);
+  DCHECK_NE(Event::START, current_.type);
+  CHECK_GE(1, start_counter_);
+  const bool is_young = Heap::IsYoungGenerationCollector(collector);
+
+  DCHECK((collector == GarbageCollector::SCAVENGER &&
+          current_.type == Event::SCAVENGER) ||
+         (collector == GarbageCollector::MINOR_MARK_COMPACTOR &&
+          current_.type == Event::MINOR_MARK_COMPACTOR) ||
+         (collector == GarbageCollector::MARK_COMPACTOR &&
+          (current_.type == Event::MARK_COMPACTOR ||
+           current_.type == Event::INCREMENTAL_MARK_COMPACTOR)));
+
   double duration = current_.end_time - current_.start_time;
   int64_t duration_us =
       static_cast<int64_t>(duration * base::Time::kMicrosecondsPerMillisecond);
   auto* long_task_stats = heap_->isolate()->GetCurrentLongTaskStats();
 
-  switch (current_.type) {
-    case Event::SCAVENGER:
-    case Event::MINOR_MARK_COMPACTOR:
-      recorded_minor_gcs_total_.Push(
-          MakeBytesAndDuration(current_.young_object_size, duration));
-      recorded_minor_gcs_survived_.Push(
-          MakeBytesAndDuration(current_.survived_young_object_size, duration));
-      FetchBackgroundMinorGCCounters();
-      long_task_stats->gc_young_wall_clock_duration_us += duration_us;
-      break;
-    case Event::INCREMENTAL_MARK_COMPACTOR:
+  FetchBackgroundGeneralCounters();
+  if (is_young) {
+    recorded_minor_gcs_total_.Push(
+        MakeBytesAndDuration(current_.young_object_size, duration));
+    recorded_minor_gcs_survived_.Push(
+        MakeBytesAndDuration(current_.survived_young_object_size, duration));
+    FetchBackgroundMinorGCCounters();
+    long_task_stats->gc_young_wall_clock_duration_us += duration_us;
+    ReportYoungCycleToRecorder();
+  } else {
+    if (current_.type == Event::INCREMENTAL_MARK_COMPACTOR) {
       current_.incremental_marking_bytes = incremental_marking_bytes_;
       current_.incremental_marking_duration = incremental_marking_duration_;
       for (int i = 0; i < Scope::NUMBER_OF_INCREMENTAL_SCOPES; i++) {
         current_.incremental_marking_scopes[i] = incremental_marking_scopes_[i];
         current_.scopes[i] = incremental_marking_scopes_[i].duration;
       }
-
-      RecordMutatorUtilization(
-          current_.end_time, duration + current_.incremental_marking_duration);
       RecordIncrementalMarkingSpeed(current_.incremental_marking_bytes,
                                     current_.incremental_marking_duration);
       recorded_incremental_mark_compacts_.Push(
           MakeBytesAndDuration(current_.end_object_size, duration));
-      RecordGCSumCounters(duration);
-      ResetIncrementalMarkingCounters();
-      combined_mark_compact_speed_cache_ = 0.0;
-      FetchBackgroundMarkCompactCounters();
-      long_task_stats->gc_full_atomic_wall_clock_duration_us += duration_us;
-      break;
-    case Event::MARK_COMPACTOR:
+    } else {
       DCHECK_EQ(0u, current_.incremental_marking_bytes);
       DCHECK_EQ(0, current_.incremental_marking_duration);
-      RecordMutatorUtilization(
-          current_.end_time, duration + current_.incremental_marking_duration);
       recorded_mark_compacts_.Push(
           MakeBytesAndDuration(current_.end_object_size, duration));
-      RecordGCSumCounters(duration);
-      ResetIncrementalMarkingCounters();
-      combined_mark_compact_speed_cache_ = 0.0;
-      FetchBackgroundMarkCompactCounters();
-      long_task_stats->gc_full_atomic_wall_clock_duration_us += duration_us;
-      break;
-    case Event::START:
-      UNREACHABLE();
+    }
+    RecordMutatorUtilization(current_.end_time,
+                             duration + current_.incremental_marking_duration);
+    RecordGCSumCounters(duration);
+    ResetIncrementalMarkingCounters();
+    combined_mark_compact_speed_cache_ = 0.0;
+    FetchBackgroundMarkCompactCounters();
+    long_task_stats->gc_full_atomic_wall_clock_duration_us += duration_us;
+    DCHECK(!previous_unfinished_);
   }
-  FetchBackgroundGeneralCounters();
 
   heap_->UpdateTotalGCTime(duration);
 
-  if (current_.type == Event::SCAVENGER ||
-      current_.type == Event::MINOR_MARK_COMPACTOR) {
-    ReportYoungCycleToRecorder();
-    if (FLAG_trace_gc_ignore_scavenger) return;
+  if (!FLAG_trace_gc_ignore_scavenger || !is_young) {
+    if (FLAG_trace_gc_nvp) {
+      PrintNVP();
+    } else {
+      Print();
+    }
+
+    if (FLAG_trace_gc) {
+      heap_->PrintShortHeapStatistics();
+    }
+
+    if (V8_UNLIKELY(TracingFlags::gc.load(std::memory_order_relaxed) &
+                    v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
+      std::stringstream heap_stats;
+      heap_->DumpJSONHeapStatistics(heap_stats);
+
+      TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                           "V8.GC_Heap_Stats", TRACE_EVENT_SCOPE_THREAD,
+                           "stats", TRACE_STR_COPY(heap_stats.str().c_str()));
+    }
   }
 
-  if (FLAG_trace_gc_nvp) {
-    PrintNVP();
-  } else {
-    Print();
+  // If a young generation GC interrupted an unfinished full GC cycle, restore
+  // the previous event.
+  if (is_young && previous_unfinished_) {
+    std::swap(current_, previous_);
+    std::swap(current_unfinished_, previous_unfinished_);
   }
+}
 
-  if (FLAG_trace_gc) {
-    heap_->PrintShortHeapStatistics();
-  }
-
-  if (V8_UNLIKELY(TracingFlags::gc.load(std::memory_order_relaxed) &
-                  v8::tracing::TracingCategoryObserver::ENABLED_BY_TRACING)) {
-    std::stringstream heap_stats;
-    heap_->DumpJSONHeapStatistics(heap_stats);
-
-    TRACE_EVENT_INSTANT1(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GC_Heap_Stats",
-                         TRACE_EVENT_SCOPE_THREAD, "stats",
-                         TRACE_STR_COPY(heap_stats.str().c_str()));
+void GCTracer::StopCycleIfUnfinished() {
+  if (current_unfinished_) {
+    DCHECK(current_.type == Event::MARK_COMPACTOR ||
+           current_.type == Event::INCREMENTAL_MARK_COMPACTOR);
+    current_unfinished_ = false;
+    StopCycle(GarbageCollector::MARK_COMPACTOR);
   }
 }
 
@@ -528,7 +560,6 @@ void GCTracer::AddCompactionEvent(double duration,
       MakeBytesAndDuration(live_bytes_compacted, duration));
 }
 
-
 void GCTracer::AddSurvivalRatio(double promotion_ratio) {
   recorded_survival_ratios_.Push(promotion_ratio);
 }
@@ -598,7 +629,6 @@ void GCTracer::Print() const {
       Heap::GarbageCollectionReasonToString(current_.gc_reason),
       current_.collector_reason != nullptr ? current_.collector_reason : "");
 }
-
 
 void GCTracer::PrintNVP() const {
   double duration = current_.end_time - current_.start_time;
