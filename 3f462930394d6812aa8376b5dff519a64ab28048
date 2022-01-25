@@ -16,6 +16,24 @@
       "message": "Shadowing a base class method while making it return a different return type looks somewhat unfortunate.",
       "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fab612_819f6dd2",
+        "filename": "src/inspector/v8-debugger-id-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2022-01-25T23:44:03Z",
+      "side": 1,
+      "message": "Definitely, agreed. I also tried instead always returning std::unique_ptr\u003cStringBuffer\u003e, but the current users of toString() need to \u0027unwrap\u0027 it back to a String16 immediately using `toString16(string_buffer-\u003estring())`, which also seemed unfortunate.\n\nI wasn\u0027t really sure if there were any v8 conventions around these different string types and how to handle this sort of situation.",
+      "parentUuid": "7e640236_fc664d2b",
+      "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
