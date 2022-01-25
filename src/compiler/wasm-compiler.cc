@@ -3229,13 +3229,15 @@ Node* WasmGraphBuilder::BuildLoadExternalPointerFromObject(Node* object,
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
   Node* external_pointer = gasm_->LoadFromObject(
       MachineType::Uint32(), object, wasm::ObjectAccess::ToTagged(offset));
+  Node* index = gasm_->Word32Shr(
+      external_pointer, gasm_->Int32Constant(kExternalPointerIndexShift));
   Node* isolate_root = BuildLoadIsolateRoot();
   Node* table =
       gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
                             IsolateData::external_pointer_table_offset() +
                                 Internals::kExternalPointerTableBufferOffset);
-  Node* scaled_index = gasm_->Int32Mul(
-      external_pointer, gasm_->Int32Constant(kSystemPointerSize));
+  Node* scaled_index =
+      gasm_->Int32Mul(index, gasm_->Int32Constant(kSystemPointerSize));
   Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), table, scaled_index);
   Node* tag = gasm_->IntPtrConstant(~kForeignForeignAddressTag);
   return gasm_->WordAnd(decoded_ptr, tag);
