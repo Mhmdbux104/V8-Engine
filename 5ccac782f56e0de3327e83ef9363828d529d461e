@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80a00a2_1ed76c4e",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54866534_9e2b73df",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51647b81_e9d2eda4",
@@ -96,6 +120,24 @@
       "side": 1,
       "message": "If this is still relevant, we may consider updating the full epoch here.",
       "parentUuid": "51647b81_e9d2eda4",
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021579e6_88e8a9cb",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "Not relevant anymore.",
+      "parentUuid": "574c6c5a_d54c8f6c",
       "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -387,6 +429,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e3b2511_dda40e35",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "This remains to be fixed: as we agreed offline, sweeping should not be added to the young cycle.",
+      "parentUuid": "60bc372d_2e18a052",
+      "range": {
+        "startLine": 2166,
+        "startChar": 4,
+        "endLine": 2166,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3382e57d_28f28f45",
         "filename": "test/unittests/heap/gc-tracer-unittest.cc",
         "patchSetId": 4
@@ -446,6 +512,30 @@
       "side": 1,
       "message": "Why not just free standing functions in the unit test file?",
       "parentUuid": "86b71f83_ea39741a",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 20
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab8583e_25e1581f",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59aab156_a92ddcd2",
       "range": {
         "startLine": 193,
         "startChar": 8,

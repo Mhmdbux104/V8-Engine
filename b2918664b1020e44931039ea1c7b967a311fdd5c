@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db64c49d_f0521ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "There\u0027s still some work to be done here:\n- Sweeping should not be added to the young cycle.\n- Check for uses of current/previous to see what may break (e.g. atomic pause duration).",
+      "revId": "b2918664b1020e44931039ea1c7b967a311fdd5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

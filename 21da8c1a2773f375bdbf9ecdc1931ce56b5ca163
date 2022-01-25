@@ -366,6 +366,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b92088_27e8d0b9",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d9ff1c6_c91f769d",
+      "range": {
+        "startLine": 385,
+        "startChar": 18,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b1f24a_8246b7b0",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "The semantics of \"pending\" (as it is now called) has been fixed. It becomes true at StartCycle and then false at StopCycle. It\u0027s much simpler and cleaner like this, and there are no other complexities. You were right all along; I was not seeing this clearly. Thank you.",
+      "parentUuid": "dea54ec7_bafae954",
+      "range": {
+        "startLine": 385,
+        "startChar": 10,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f728ebe4_e59f6ec7",
@@ -450,6 +498,30 @@
       "side": 1,
       "message": "You\u0027re right, it can be easily made into a lexical scope now. If we don\u0027t need the flexibility to call these two independently, I\u0027ll proceed with this.",
       "parentUuid": "105393de_2896f288",
+      "range": {
+        "startLine": 1744,
+        "startChar": 14,
+        "endLine": 1744,
+        "endChar": 34
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db7d2068_33a5be16",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-25T23:56:04Z",
+      "side": 1,
+      "message": "We agreed offline to leave this for a subsequent CL.",
+      "parentUuid": "37c216a1_ebc8b9aa",
       "range": {
         "startLine": 1744,
         "startChar": 14,
