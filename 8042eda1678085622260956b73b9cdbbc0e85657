@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c592407d_d8ae7c5b",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c669fce_2bc2c284",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a8fbbc_97972ea6",
@@ -282,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8d0099_a8272ae3",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1582,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d5883e_3f13e8ec",
+      "range": {
+        "startLine": 1578,
+        "startChar": 0,
+        "endLine": 1582,
+        "endChar": 61
+      },
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "535cd4be_683f1e33",
@@ -430,6 +472,24 @@
       "side": 1,
       "message": "The map saved here is a reference to determine if the map of the array object is changed during the callbackfn.",
       "parentUuid": "2fe65c4a_3513c3a9",
+      "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb72636e_0a05dbdf",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1632,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ded5287_17e0f15f",
       "revId": "8042eda1678085622260956b73b9cdbbc0e85657",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

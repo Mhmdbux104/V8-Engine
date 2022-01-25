@@ -1,0 +1,209 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ac72ad_52a308d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Thank you very much for doing all the back-and-forth, especially this recent rewrite.\n\nA few issues here where convenience helpers can be used, as well as a correctness bug.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cb8b7b_4aebc7d6",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Sorry for not suggesting this earlier: a convenience class called ArrayList exists for uses like this. You can extract a final, shrunk-to-fit FixedArray from it too.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aecbfd2_db782cc4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1580,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Ah, I see what you mean now by your previous transitioning elements kind comment.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b4b6a8_3bca2461",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Could you add a TODO(v8:12499) (or file a new issue after this lands) for supporting unboxed double elements here?",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3da47e_1411ebc4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Resulting arrays from groupBy don\u0027t have holes, also see comment about undefined below.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61a81c70_b7f75f5a",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Same as above, result arrays here never have holes.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2148fc3a_8b1d3f0a",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Nit: Please use a 2-element enum here so the callsites are clearer to read.",
+      "range": {
+        "startLine": 1626,
+        "startChar": 0,
+        "endLine": 1626,
+        "endChar": 21
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f136b1_427dec88",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "This isn\u0027t right. groupBy doesn\u0027t create holey arrays, but instead treats holes as undefined: https://github.com/tc39/proposal-array-grouping/issues/6\n\nYou should change SMI_ELEMENTS to just ELEMENTS whenever you see an undefined, and ideally you\u0027d also keep the elements kind for each bucket separate. You should be able to reuse your \"store at last element\" trick to store a Smi of the elements kind for each bucket\u0027s ArrayList.",
+      "range": {
+        "startLine": 1666,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 5
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56678af6_7e9445af",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Nit: Please use a 2-element enum here so the callsites are clearer to read.",
+      "range": {
+        "startLine": 1679,
+        "startChar": 10,
+        "endLine": 1679,
+        "endChar": 21
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad8c37b_affb3c07",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Need same hole fix as above.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd069f8e_aed36993",
+        "filename": "test/mjsunit/harmony/array-prototype-groupby.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-25T03:14:22Z",
+      "side": 1,
+      "message": "Please add a test that arrays with holes aren\u0027t created.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
