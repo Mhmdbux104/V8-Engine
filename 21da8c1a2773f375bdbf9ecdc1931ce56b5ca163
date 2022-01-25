@@ -320,6 +320,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d9ff1c6_c91f769d",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T09:23:19Z",
+      "side": 1,
+      "message": "I like \"pending\"",
+      "parentUuid": "86b0d619_82020405",
+      "range": {
+        "startLine": 385,
+        "startChar": 18,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea54ec7_bafae954",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T09:23:19Z",
+      "side": 1,
+      "message": "\u003e But the comment now exactly describes what I was suggesting. The current implementation set |current_unfinished_| in StartCycle, meaning it\u0027s set as long as a GC cycle is active. The only missing piece, which I think would simplify things, is unsetting it in StopCycle.\n\nThis is also how I thought about unfinished GC.",
+      "parentUuid": "50c8b8da_0bc10b3b",
+      "range": {
+        "startLine": 385,
+        "startChar": 10,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "21da8c1a2773f375bdbf9ecdc1931ce56b5ca163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f728ebe4_e59f6ec7",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 2
