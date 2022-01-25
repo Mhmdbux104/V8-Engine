@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b7ba4d1_2cd7e684",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1556,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Nice to know that ArrayList exists for a while! Updated.",
+      "parentUuid": "04cb8b7b_4aebc7d6",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5aecbfd2_db782cc4",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 8
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c91572_f4861f47",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1584,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b4b6a8_3bca2461",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe3da47e_1411ebc4",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-01-25T03:14:22Z",
       "side": 1,
       "message": "Resulting arrays from groupBy don\u0027t have holes, also see comment about undefined below.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d15956a_25833c58",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe3da47e_1411ebc4",
       "revId": "23b3234b9a4124190e0c92b629830456558c512d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ae4deb_2758ce24",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61a81c70_b7f75f5a",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2148fc3a_8b1d3f0a",
@@ -116,6 +188,30 @@
       "writtenOn": "2022-01-25T03:14:22Z",
       "side": 1,
       "message": "Nit: Please use a 2-element enum here so the callsites are clearer to read.",
+      "range": {
+        "startLine": 1626,
+        "startChar": 0,
+        "endLine": 1626,
+        "endChar": 21
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768e304d_0a88219b",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2148fc3a_8b1d3f0a",
       "range": {
         "startLine": 1626,
         "startChar": 0,
@@ -151,6 +247,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fef7499d_6b722de7",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Thanks for picking out this problem!\n\nActually, I didn\u0027t find the need to store the elements kind for each groups. FastArrays that are PACKED_SMI_ELEMENTS never have elements other than SMI value. HOLEY_SMI_ELEMENTS are always converted to PACKED_ELEMENTS since their result arrays contains undefined values. Similarly, PACKED_ELEMENTS and HOLEY_ELEMENTS (and others) are converted to PACKED_ELEMENTS since that fits for all. So I just updated the DeduceKeyedGroupElementsKind to fix the issue.",
+      "parentUuid": "84f136b1_427dec88",
+      "range": {
+        "startLine": 1666,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 5
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56678af6_7e9445af",
         "filename": "src/builtins/builtins-array.cc",
         "patchSetId": 8
@@ -162,6 +282,30 @@
       "writtenOn": "2022-01-25T03:14:22Z",
       "side": 1,
       "message": "Nit: Please use a 2-element enum here so the callsites are clearer to read.",
+      "range": {
+        "startLine": 1679,
+        "startChar": 10,
+        "endLine": 1679,
+        "endChar": 21
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b688a472_6408caaa",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56678af6_7e9445af",
       "range": {
         "startLine": 1679,
         "startChar": 10,
@@ -189,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c698c21e_2fb5d8c8",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1727,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad8c37b_affb3c07",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd069f8e_aed36993",
@@ -202,6 +364,24 @@
       "writtenOn": "2022-01-25T03:14:22Z",
       "side": 1,
       "message": "Please add a test that arrays with holes aren\u0027t created.",
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7d326a_e0fbd9f4",
+        "filename": "test/mjsunit/harmony/array-prototype-groupby.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-25T16:35:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd069f8e_aed36993",
       "revId": "23b3234b9a4124190e0c92b629830456558c512d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
