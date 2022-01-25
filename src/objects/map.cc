@@ -2053,18 +2053,16 @@ Handle<Map> Map::CopyReplaceDescriptor(Isolate* isolate, Handle<Map> map,
                                 "CopyReplaceDescriptor", simple_flag);
 }
 
-int Map::Hash() {
+int Map::Hash(Isolate* isolate) {
   // For performance reasons we only hash the 2 most variable fields of a map:
-  // prototype map and bit_field2. For predictability reasons  we use objects'
-  // offsets in respective pages for hashing instead of raw addresses. We use
-  // the map of  the prototype because the prototype itself could be compacted,
-  // whereas the map will not be moved.
-  // NOTE: If we want to compact maps, this hash function won't work as intended
-  // anymore.
-
-  // Shift away the tag.
-  int hash = ObjectAddressForHashing(prototype().map().ptr()) >> 2;
-  return hash ^ bit_field2();
+  // prototype and bit_field2.
+  int prototype_hash = 1;
+  HeapObject prototype = this->prototype();
+  if (!prototype.IsNull()) {
+    JSReceiver receiver = JSReceiver::cast(prototype);
+    prototype_hash = receiver.GetOrCreateIdentityHash(isolate).value();
+  }
+  return prototype_hash ^ bit_field2();
 }
 
 namespace {
@@ -2295,7 +2293,8 @@ MaybeHandle<Map> NormalizedMapCache::Get(Handle<Map> fast_map,
                                          ElementsKind elements_kind,
                                          PropertyNormalizationMode mode) {
   DisallowGarbageCollection no_gc;
-  MaybeObject value = WeakFixedArray::Get(GetIndex(fast_map));
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  MaybeObject value = WeakFixedArray::Get(GetIndex(isolate, fast_map));
   HeapObject heap_object;
   if (!value->GetHeapObjectIfWeak(&heap_object)) {
     return MaybeHandle<Map>();
@@ -2312,7 +2311,8 @@ MaybeHandle<Map> NormalizedMapCache::Get(Handle<Map> fast_map,
 void NormalizedMapCache::Set(Handle<Map> fast_map, Handle<Map> normalized_map) {
   DisallowGarbageCollection no_gc;
   DCHECK(normalized_map->is_dictionary_map());
-  WeakFixedArray::Set(GetIndex(fast_map),
+  Isolate* isolate = GetIsolateFromWritableObject(*this);
+  WeakFixedArray::Set(GetIndex(isolate, fast_map),
                       HeapObjectReference::Weak(*normalized_map));
 }
 

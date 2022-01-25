@@ -767,7 +767,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
                                         Handle<HeapObject> prototype);
 
   // Computes a hash value for this map, to be used in HashTables and such.
-  int Hash();
+  int Hash(Isolate* isolate);
 
   // Returns the transitioned map for this map with the most generic
   // elements_kind that's found in |candidates|, or |nullptr| if no match is
@@ -968,7 +968,7 @@ class NormalizedMapCache : public WeakFixedArray {
 
   static const int kEntries = 64;
 
-  static inline int GetIndex(Handle<Map> map);
+  static inline int GetIndex(Isolate* isolate, Handle<Map> map);
 
   // The following declarations hide base class methods.
   Object get(int index);
