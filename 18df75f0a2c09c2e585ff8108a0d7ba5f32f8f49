@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5497fcb_8779dcc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-25T15:58:59Z",
+      "side": 1,
+      "message": "lgtm, please rebase on Shu\u0027s CL for the string stuff",
+      "revId": "18df75f0a2c09c2e585ff8108a0d7ba5f32f8f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
