@@ -1259,6 +1259,12 @@
 }],  # 'arch == s390x'
 
 ##############################################################################
+['arch in [ppc, ppc64, s390, s390x, mips, mips64]', {
+  # array.init_from_data not implemented for big endian.
+  'wasm/gc-nominal': [SKIP]
+}],  # 'arch in [ppc, ppc64, s390, s390x, mips, mips64]'
+
+##############################################################################
 ['variant == stress', {
   # Slow tests.
   'array-natives-elements': [SKIP],
