@@ -6,9 +6,11 @@
 
 #include "include/v8-container.h"
 #include "include/v8-context.h"
+#include "include/v8-external.h"
 #include "include/v8-function.h"
 #include "include/v8-inspector.h"
 #include "include/v8-microtask-queue.h"
+#include "include/v8-template.h"
 #include "src/base/macros.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
@@ -168,12 +170,12 @@ class ConsoleHelper {
 
 void createBoundFunctionProperty(
     v8::Local<v8::Context> context, v8::Local<v8::Object> console,
-    v8::Local<v8::Value> data, const char* name, v8::FunctionCallback callback,
+    const char* name, v8::FunctionCallback callback,
     v8::SideEffectType side_effect_type = v8::SideEffectType::kHasSideEffect) {
   v8::Local<v8::String> funcName =
       toV8StringInternalized(context->GetIsolate(), name);
   v8::Local<v8::Function> func;
-  if (!v8::Function::New(context, callback, data, 0,
+  if (!v8::Function::New(context, callback, v8::Local<v8::Value>(), 0,
                          v8::ConstructorBehavior::kThrow, side_effect_type)
            .ToLocal(&func))
     return;
@@ -792,16 +794,16 @@ void V8Console::inspectedObject(const v8::FunctionCallbackInfo<v8::Value>& info,
 void V8Console::installMemoryGetter(v8::Local<v8::Context> context,
                                     v8::Local<v8::Object> console) {
   v8::Isolate* isolate = context->GetIsolate();
-  v8::Local<v8::External> data = v8::External::New(isolate, this);
   console->SetAccessorProperty(
       toV8StringInternalized(isolate, "memory"),
       v8::Function::New(
-          context, &V8Console::call<&V8Console::memoryGetterCallback>, data, 0,
-          v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasNoSideEffect)
+          context, &V8Console::call<&V8Console::memoryGetterCallback>,
+          v8::Local<v8::Value>(), 0, v8::ConstructorBehavior::kThrow,
+          v8::SideEffectType::kHasNoSideEffect)
           .ToLocalChecked(),
-      v8::Function::New(context,
-                        &V8Console::call<&V8Console::memorySetterCallback>,
-                        data, 0, v8::ConstructorBehavior::kThrow)
+      v8::Function::New(
+          context, &V8Console::call<&V8Console::memorySetterCallback>,
+          v8::Local<v8::Value>(), 0, v8::ConstructorBehavior::kThrow)
           .ToLocalChecked(),
       static_cast<v8::PropertyAttribute>(v8::None), v8::DEFAULT);
 }
@@ -809,41 +811,40 @@ void V8Console::installMemoryGetter(v8::Local<v8::Context> context,
 void V8Console::installAsyncStackTaggingAPI(v8::Local<v8::Context> context,
                                             v8::Local<v8::Object> console) {
   v8::Isolate* isolate = context->GetIsolate();
-  v8::Local<v8::External> data = v8::External::New(isolate, this);
 
   v8::MicrotasksScope microtasksScope(isolate,
                                       v8::MicrotasksScope::kDoNotRunMicrotasks);
 
   console
       ->Set(context, toV8StringInternalized(isolate, "scheduleAsyncTask"),
-            v8::Function::New(context,
-                              &V8Console::call<&V8Console::scheduleAsyncTask>,
-                              data, 0, v8::ConstructorBehavior::kThrow,
-                              v8::SideEffectType::kHasSideEffect)
+            v8::Function::New(
+                context, &V8Console::call<&V8Console::scheduleAsyncTask>,
+                v8::Local<v8::Value>(), 0, v8::ConstructorBehavior::kThrow,
+                v8::SideEffectType::kHasSideEffect)
                 .ToLocalChecked())
       .Check();
   console
       ->Set(context, toV8StringInternalized(isolate, "startAsyncTask"),
-            v8::Function::New(context,
-                              &V8Console::call<&V8Console::startAsyncTask>,
-                              data, 0, v8::ConstructorBehavior::kThrow,
-                              v8::SideEffectType::kHasSideEffect)
+            v8::Function::New(
+                context, &V8Console::call<&V8Console::startAsyncTask>,
+                v8::Local<v8::Value>(), 0, v8::ConstructorBehavior::kThrow,
+                v8::SideEffectType::kHasSideEffect)
                 .ToLocalChecked())
       .Check();
   console
       ->Set(context, toV8StringInternalized(isolate, "finishAsyncTask"),
-            v8::Function::New(context,
-                              &V8Console::call<&V8Console::finishAsyncTask>,
-                              data, 0, v8::ConstructorBehavior::kThrow,
-                              v8::SideEffectType::kHasSideEffect)
+            v8::Function::New(
+                context, &V8Console::call<&V8Console::finishAsyncTask>,
+                v8::Local<v8::Value>(), 0, v8::ConstructorBehavior::kThrow,
+                v8::SideEffectType::kHasSideEffect)
                 .ToLocalChecked())
       .Check();
   console
       ->Set(context, toV8StringInternalized(isolate, "cancelAsyncTask"),
-            v8::Function::New(context,
-                              &V8Console::call<&V8Console::cancelAsyncTask>,
-                              data, 0, v8::ConstructorBehavior::kThrow,
-                              v8::SideEffectType::kHasSideEffect)
+            v8::Function::New(
+                context, &V8Console::call<&V8Console::cancelAsyncTask>,
+                v8::Local<v8::Value>(), 0, v8::ConstructorBehavior::kThrow,
+                v8::SideEffectType::kHasSideEffect)
                 .ToLocalChecked())
       .Check();
 }
@@ -854,71 +855,75 @@ v8::Local<v8::Object> V8Console::createCommandLineAPI(
   v8::MicrotasksScope microtasksScope(isolate,
                                       v8::MicrotasksScope::kDoNotRunMicrotasks);
 
-  v8::Local<v8::Object> commandLineAPI = v8::Object::New(isolate);
+  v8::Local<v8::ObjectTemplate> objectTemplate =
+      v8::ObjectTemplate::New(isolate);
+  objectTemplate->SetInternalFieldCount(2);
+
+  v8::Local<v8::Object> commandLineAPI =
+      objectTemplate->NewInstance(context).ToLocalChecked();
   bool success =
       commandLineAPI->SetPrototype(context, v8::Null(isolate)).FromMaybe(false);
   DCHECK(success);
   USE(success);
 
-  v8::Local<v8::ArrayBuffer> data =
-      v8::ArrayBuffer::New(isolate, sizeof(CommandLineAPIData));
-  *static_cast<CommandLineAPIData*>(data->GetBackingStore()->Data()) =
-      CommandLineAPIData(this, sessionId);
-  createBoundFunctionProperty(context, commandLineAPI, data, "dir",
+  commandLineAPI->SetAlignedPointerInInternalField(0, this);
+  commandLineAPI->SetInternalField(1, v8::Int32::New(isolate, sessionId));
+
+  createBoundFunctionProperty(context, commandLineAPI, "dir",
                               &V8Console::call<&V8Console::Dir>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "dirxml",
+  createBoundFunctionProperty(context, commandLineAPI, "dirxml",
                               &V8Console::call<&V8Console::DirXml>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "profile",
+  createBoundFunctionProperty(context, commandLineAPI, "profile",
                               &V8Console::call<&V8Console::Profile>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "profileEnd",
+  createBoundFunctionProperty(context, commandLineAPI, "profileEnd",
                               &V8Console::call<&V8Console::ProfileEnd>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "clear",
+  createBoundFunctionProperty(context, commandLineAPI, "clear",
                               &V8Console::call<&V8Console::Clear>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "table",
+  createBoundFunctionProperty(context, commandLineAPI, "table",
                               &V8Console::call<&V8Console::Table>);
 
-  createBoundFunctionProperty(context, commandLineAPI, data, "keys",
+  createBoundFunctionProperty(context, commandLineAPI, "keys",
                               &V8Console::call<&V8Console::keysCallback>,
                               v8::SideEffectType::kHasNoSideEffect);
-  createBoundFunctionProperty(context, commandLineAPI, data, "values",
+  createBoundFunctionProperty(context, commandLineAPI, "values",
                               &V8Console::call<&V8Console::valuesCallback>,
                               v8::SideEffectType::kHasNoSideEffect);
   createBoundFunctionProperty(
-      context, commandLineAPI, data, "debug",
+      context, commandLineAPI, "debug",
       &V8Console::call<&V8Console::debugFunctionCallback>);
   createBoundFunctionProperty(
-      context, commandLineAPI, data, "undebug",
+      context, commandLineAPI, "undebug",
       &V8Console::call<&V8Console::undebugFunctionCallback>);
   createBoundFunctionProperty(
-      context, commandLineAPI, data, "monitor",
+      context, commandLineAPI, "monitor",
       &V8Console::call<&V8Console::monitorFunctionCallback>);
   createBoundFunctionProperty(
-      context, commandLineAPI, data, "unmonitor",
+      context, commandLineAPI, "unmonitor",
       &V8Console::call<&V8Console::unmonitorFunctionCallback>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "inspect",
+  createBoundFunctionProperty(context, commandLineAPI, "inspect",
                               &V8Console::call<&V8Console::inspectCallback>);
-  createBoundFunctionProperty(context, commandLineAPI, data, "copy",
+  createBoundFunctionProperty(context, commandLineAPI, "copy",
                               &V8Console::call<&V8Console::copyCallback>);
   createBoundFunctionProperty(
-      context, commandLineAPI, data, "queryObjects",
+      context, commandLineAPI, "queryObjects",
       &V8Console::call<&V8Console::queryObjectsCallback>);
   createBoundFunctionProperty(
-      context, commandLineAPI, data, "$_",
+      context, commandLineAPI, "$_",
       &V8Console::call<&V8Console::lastEvaluationResultCallback>,
       v8::SideEffectType::kHasNoSideEffect);
-  createBoundFunctionProperty(context, commandLineAPI, data, "$0",
+  createBoundFunctionProperty(context, commandLineAPI, "$0",
                               &V8Console::call<&V8Console::inspectedObject0>,
                               v8::SideEffectType::kHasNoSideEffect);
-  createBoundFunctionProperty(context, commandLineAPI, data, "$1",
+  createBoundFunctionProperty(context, commandLineAPI, "$1",
                               &V8Console::call<&V8Console::inspectedObject1>,
                               v8::SideEffectType::kHasNoSideEffect);
-  createBoundFunctionProperty(context, commandLineAPI, data, "$2",
+  createBoundFunctionProperty(context, commandLineAPI, "$2",
                               &V8Console::call<&V8Console::inspectedObject2>,
                               v8::SideEffectType::kHasNoSideEffect);
-  createBoundFunctionProperty(context, commandLineAPI, data, "$3",
+  createBoundFunctionProperty(context, commandLineAPI, "$3",
                               &V8Console::call<&V8Console::inspectedObject3>,
                               v8::SideEffectType::kHasNoSideEffect);
-  createBoundFunctionProperty(context, commandLineAPI, data, "$4",
+  createBoundFunctionProperty(context, commandLineAPI, "$4",
                               &V8Console::call<&V8Console::inspectedObject4>,
                               v8::SideEffectType::kHasNoSideEffect);
 
@@ -937,7 +942,7 @@ static bool isCommandLineAPIGetter(const String16& name) {
 void V8Console::CommandLineAPIScope::accessorGetterCallback(
     v8::Local<v8::Name> name, const v8::PropertyCallbackInfo<v8::Value>& info) {
   CommandLineAPIScope* scope = *static_cast<CommandLineAPIScope**>(
-      info.Data().As<v8::ArrayBuffer>()->GetBackingStore()->Data());
+      info.Data().As<v8::External>()->Value());
   v8::Local<v8::Context> context = info.GetIsolate()->GetCurrentContext();
   if (scope == nullptr) {
     USE(info.Holder()->Delete(context, name).FromMaybe(false));
@@ -965,7 +970,7 @@ void V8Console::CommandLineAPIScope::accessorSetterCallback(
     v8::Local<v8::Name> name, v8::Local<v8::Value> value,
     const v8::PropertyCallbackInfo<void>& info) {
   CommandLineAPIScope* scope = *static_cast<CommandLineAPIScope**>(
-      info.Data().As<v8::ArrayBuffer>()->GetBackingStore()->Data());
+      info.Data().As<v8::External>()->Value());
   if (scope == nullptr) return;
   v8::Local<v8::Context> context = info.GetIsolate()->GetCurrentContext();
   if (!info.Holder()->Delete(context, name).FromMaybe(false)) return;
@@ -985,10 +990,7 @@ V8Console::CommandLineAPIScope::CommandLineAPIScope(
                                       v8::MicrotasksScope::kDoNotRunMicrotasks);
   v8::Local<v8::Array> names;
   if (!m_commandLineAPI->GetOwnPropertyNames(context).ToLocal(&names)) return;
-  m_thisReference =
-      v8::ArrayBuffer::New(context->GetIsolate(), sizeof(CommandLineAPIScope*));
-  *static_cast<CommandLineAPIScope**>(
-      m_thisReference->GetBackingStore()->Data()) = this;
+  m_thisReference = v8::External::New(context->GetIsolate(), this);
   for (uint32_t i = 0; i < names->Length(); ++i) {
     v8::Local<v8::Value> name;
     if (!names->Get(context, i).ToLocal(&name) || !name->IsName()) continue;
@@ -1013,8 +1015,6 @@ V8Console::CommandLineAPIScope::CommandLineAPIScope(
 V8Console::CommandLineAPIScope::~CommandLineAPIScope() {
   v8::MicrotasksScope microtasksScope(m_context->GetIsolate(),
                                       v8::MicrotasksScope::kDoNotRunMicrotasks);
-  *static_cast<CommandLineAPIScope**>(
-      m_thisReference->GetBackingStore()->Data()) = nullptr;
   v8::Local<v8::Array> names = m_installedMethods->AsArray();
   for (uint32_t i = 0; i < names->Length(); ++i) {
     v8::Local<v8::Value> name;

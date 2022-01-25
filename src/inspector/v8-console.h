@@ -53,7 +53,7 @@ class V8Console : public v8::debug::ConsoleDelegate {
     v8::Local<v8::Object> m_commandLineAPI;
     v8::Local<v8::Object> m_global;
     v8::Local<v8::Set> m_installedMethods;
-    v8::Local<v8::ArrayBuffer> m_thisReference;
+    v8::Local<v8::External> m_thisReference;
   };
 
   struct AsyncTaskInfo {
@@ -111,25 +111,30 @@ class V8Console : public v8::debug::ConsoleDelegate {
 
   template <void (V8Console::*func)(const v8::FunctionCallbackInfo<v8::Value>&)>
   static void call(const v8::FunctionCallbackInfo<v8::Value>& info) {
-    V8Console* console =
-        static_cast<V8Console*>(info.Data().As<v8::External>()->Value());
+    V8Console* console = static_cast<V8Console*>(
+        info.Holder().As<v8::Object>()->GetAlignedPointerFromInternalField(0));
     (console->*func)(info);
   }
-  using CommandLineAPIData = std::pair<V8Console*, int>;
+
   template <void (V8Console::*func)(const v8::FunctionCallbackInfo<v8::Value>&,
                                     int)>
   static void call(const v8::FunctionCallbackInfo<v8::Value>& info) {
-    CommandLineAPIData* data = static_cast<CommandLineAPIData*>(
-        info.Data().As<v8::ArrayBuffer>()->GetBackingStore()->Data());
-    (data->first->*func)(info, data->second);
+    V8Console* console = static_cast<V8Console*>(
+        info.Holder().As<v8::Object>()->GetAlignedPointerFromInternalField(0));
+    int sessionId = info.Holder()
+                        .As<v8::Object>()
+                        ->GetInternalField(1)
+                        .As<v8::Int32>()
+                        ->Value();
+    (console->*func)(info, sessionId);
   }
   template <void (V8Console::*func)(const v8::debug::ConsoleCallArguments&,
                                     const v8::debug::ConsoleContext&)>
   static void call(const v8::FunctionCallbackInfo<v8::Value>& info) {
-    CommandLineAPIData* data = static_cast<CommandLineAPIData*>(
-        info.Data().As<v8::ArrayBuffer>()->GetBackingStore()->Data());
+    V8Console* console = static_cast<V8Console*>(
+        info.Holder().As<v8::Object>()->GetAlignedPointerFromInternalField(0));
     v8::debug::ConsoleCallArguments args(info);
-    (data->first->*func)(args, v8::debug::ConsoleContext());
+    (console->*func)(args, v8::debug::ConsoleContext());
   }
 
   // TODO(foolip): There is no spec for the Memory Info API, see blink-dev:
