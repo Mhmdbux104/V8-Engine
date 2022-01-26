@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3511cb1b_11fc0100",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-26T11:45:28Z",
+      "side": 1,
+      "message": "This was actually a drive-by improvement for hint calculation in CodeRange::RemapEmbeddedBuiltins(). Given that we are asking BoundedPageAllocator to allocate pages it\u0027s already guaranteed that the it\u0027ll return an address from the proper code range region.\n\nI updated the CL description.",
+      "parentUuid": "bb236616_0e0d37db",
+      "revId": "f716e3a442b48f5101f0af9e40805b6e680d97c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95090f50_885a4be8",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfbd798_282aa0da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-26T11:45:28Z",
+      "side": 1,
+      "message": "Currently we use the start as a place to put the writable data page for exception handling on Windows. See the answer to you other question below.",
+      "parentUuid": "95090f50_885a4be8",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 52
+      },
+      "revId": "f716e3a442b48f5101f0af9e40805b6e680d97c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b24eba32_c42d04c2",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-01-26T08:50:40Z",
       "side": 1,
       "message": "Is this a drive-by improvement, not a fix?",
+      "revId": "f716e3a442b48f5101f0af9e40805b6e680d97c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2258dbc5_e5a0401a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-26T11:45:28Z",
+      "side": 1,
+      "message": "Yes, I updated comment.",
+      "parentUuid": "b24eba32_c42d04c2",
       "revId": "f716e3a442b48f5101f0af9e40805b6e680d97c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd0824f_a4892227",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1847,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-26T11:45:28Z",
+      "side": 1,
+      "message": "I agree. However, that\u0027ll require quite some code refactoring, so I\u0027d prefer to leave this for follow-up CLs.",
+      "parentUuid": "7dda5cf6_249a4c26",
+      "revId": "f716e3a442b48f5101f0af9e40805b6e680d97c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "810eb5a0_0866b5de",
@@ -105,6 +183,30 @@
       "writtenOn": "2022-01-26T08:50:40Z",
       "side": 1,
       "message": "Please spell out what this means, I\u0027m guessing it refers to the `bias_size\u003d\u003d0` part? And out of curiosity, what is the bias used for?",
+      "range": {
+        "startLine": 373,
+        "startChar": 51,
+        "endLine": 374,
+        "endChar": 30
+      },
+      "revId": "f716e3a442b48f5101f0af9e40805b6e680d97c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63623c4_93fdda72",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-26T11:45:28Z",
+      "side": 1,
+      "message": "One of the use cases from the past is when Isolate was allocated in front of the pointer compression cage and when the kRootRegisterBias was non-zero.\n\nRe CodeRange, this bias is non zero only on Windows - we have to create a writable data page in front of the code region in order to handle exceptions in generated code.\n\nSee usages of win64_unwindinfo::RegisterNonABICompliantCodeRange():\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/diagnostics/unwinding-info-win64.h;l\u003d51;drc\u003dc8c461cb5a5714f0c529b07913511ee54d129e7b;bpv\u003d1;bpt\u003d1?q\u003dRegisterNonABICompliantCodeRange\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "810eb5a0_0866b5de",
       "range": {
         "startLine": 373,
         "startChar": 51,
