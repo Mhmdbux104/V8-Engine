@@ -16,6 +16,23 @@
       "message": "Thanks for the quick review!",
       "revId": "ac9e4b0d5de1935123a19c1e3f0a541475f6a2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0807f692_c15f0d89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-26T19:34:45Z",
+      "side": 1,
+      "message": "lgtm, but I guess that\u0027s not enough",
+      "revId": "ac9e4b0d5de1935123a19c1e3f0a541475f6a2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
