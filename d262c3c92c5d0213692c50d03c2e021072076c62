@@ -33,6 +33,24 @@
       "message": "It took me a while to figure out this is why the skip bit is not set to false in this example - Shu, can you check if this modification is compatible with the semantics that the skip bit is intended for? (AFAICT, the bit was originally intended for the case where there is some scope between the heritage position class and the derived class, and that\u0027s why it didn\u0027t consider the case where those two are nested directly).",
       "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27eb156_2234ad10",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:41:38Z",
+      "side": 1,
+      "message": "s/not set to false/reset to false/",
+      "parentUuid": "9ffbf18e_008eb99a",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
