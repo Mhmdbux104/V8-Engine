@@ -125,109 +125,21 @@ class TypeJudgementCache {
   base::RecursiveMutex type_cache_mutex_;
 };
 
-bool ArrayEquivalentIndices(uint32_t type_index_1, uint32_t type_index_2,
-                            const WasmModule* module1,
-                            const WasmModule* module2) {
-  const ArrayType* sub_array = module1->types[type_index_1].array_type;
-  const ArrayType* super_array = module2->types[type_index_2].array_type;
-  if (sub_array->mutability() != super_array->mutability()) return false;
-
-  // Temporarily cache type equivalence for the recursive call.
-  TypeJudgementCache::instance()->cache_type_equivalence(
-      type_index_1, type_index_2, module1, module2);
-  if (EquivalentTypes(sub_array->element_type(), super_array->element_type(),
-                      module1, module2)) {
-    return true;
-  } else {
-    TypeJudgementCache::instance()->uncache_type_equivalence(
-        type_index_1, type_index_2, module1, module2);
-    // TODO(7748): Consider caching negative results as well.
-    return false;
-  }
-}
-
-bool StructEquivalentIndices(uint32_t type_index_1, uint32_t type_index_2,
-                             const WasmModule* module1,
-                             const WasmModule* module2) {
-  const StructType* sub_struct = module1->types[type_index_1].struct_type;
-  const StructType* super_struct = module2->types[type_index_2].struct_type;
-
-  if (sub_struct->field_count() != super_struct->field_count()) {
-    return false;
-  }
-
-  // Temporarily cache type equivalence for the recursive call.
-  TypeJudgementCache::instance()->cache_type_equivalence(
-      type_index_1, type_index_2, module1, module2);
-  for (uint32_t i = 0; i < sub_struct->field_count(); i++) {
-    if (sub_struct->mutability(i) != super_struct->mutability(i) ||
-        !EquivalentTypes(sub_struct->field(i), super_struct->field(i), module1,
-                         module2)) {
-      TypeJudgementCache::instance()->uncache_type_equivalence(
-          type_index_1, type_index_2, module1, module2);
-      return false;
-    }
-  }
-  return true;
-}
-
-bool FunctionEquivalentIndices(uint32_t type_index_1, uint32_t type_index_2,
-                               const WasmModule* module1,
-                               const WasmModule* module2) {
-  const FunctionSig* sig1 = module1->types[type_index_1].function_sig;
-  const FunctionSig* sig2 = module2->types[type_index_2].function_sig;
-
-  if (sig1->parameter_count() != sig2->parameter_count() ||
-      sig1->return_count() != sig2->return_count()) {
-    return false;
-  }
-
-  auto iter1 = sig1->all();
-  auto iter2 = sig2->all();
-
-  // Temporarily cache type equivalence for the recursive call.
-  TypeJudgementCache::instance()->cache_type_equivalence(
-      type_index_1, type_index_2, module1, module2);
-  for (int i = 0; i < iter1.size(); i++) {
-    if (!EquivalentTypes(iter1[i], iter2[i], module1, module2)) {
-      TypeJudgementCache::instance()->uncache_type_equivalence(
-          type_index_1, type_index_2, module1, module2);
-      return false;
-    }
-  }
-  return true;
-}
-
 V8_INLINE bool EquivalentIndices(uint32_t index1, uint32_t index2,
                                  const WasmModule* module1,
                                  const WasmModule* module2) {
   DCHECK(index1 != index2 || module1 != module2);
-  TypeDefinition::Kind kind1 = module1->types[index1].kind;
-
-  if (kind1 != module2->types[index2].kind) return false;
-
-  base::RecursiveMutexGuard type_cache_access(
-      TypeJudgementCache::instance()->type_cache_mutex());
-  if (TypeJudgementCache::instance()->is_cached_equivalent_type(
-          index1, index2, module1, module2)) {
-    return true;
-  }
-
-  if (kind1 == TypeDefinition::kStruct) {
-    return StructEquivalentIndices(index1, index2, module1, module2);
-  } else if (kind1 == TypeDefinition::kArray) {
-    return ArrayEquivalentIndices(index1, index2, module1, module2);
-  } else {
-    DCHECK_EQ(kind1, TypeDefinition::kFunction);
-    return FunctionEquivalentIndices(index1, index2, module1, module2);
-  }
+  // TODO(7748): Normalize types.
+  return false;
 }
 
-}  // namespace
+bool ValidStructSubtypeDefinition(uint32_t subtype_index,
+                                  uint32_t supertype_index,
+                                  const WasmModule* sub_module,
+                                  const WasmModule* super_module) {
+  // TODO(7748): Figure out the cross-module story.
+  if (sub_module != super_module) return false;
 
-bool StructIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
-                       const WasmModule* sub_module,
-                       const WasmModule* super_module) {
   const StructType* sub_struct = sub_module->types[subtype_index].struct_type;
   const StructType* super_struct =
       super_module->types[supertype_index].struct_type;
@@ -236,10 +148,8 @@ bool StructIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
     return false;
   }
 
-  if (!sub_module->has_supertype(subtype_index)) {
-    TypeJudgementCache::instance()->cache_subtype(
-        subtype_index, supertype_index, sub_module, super_module);
-  }
+  TypeJudgementCache::instance()->cache_subtype(subtype_index, supertype_index,
+                                                sub_module, super_module);
   for (uint32_t i = 0; i < super_struct->field_count(); i++) {
     bool sub_mut = sub_struct->mutability(i);
     bool super_mut = super_struct->mutability(i);
@@ -257,18 +167,22 @@ bool StructIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
   return true;
 }
 
-bool ArrayIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
-                      const WasmModule* sub_module,
-                      const WasmModule* super_module) {
+bool ValidArraySubtypeDefinition(uint32_t subtype_index,
+                                 uint32_t supertype_index,
+                                 const WasmModule* sub_module,
+                                 const WasmModule* super_module) {
+  // TODO(7748): Figure out the cross-module story.
+  if (sub_module != super_module) return false;
+
   const ArrayType* sub_array = sub_module->types[subtype_index].array_type;
   const ArrayType* super_array =
       super_module->types[supertype_index].array_type;
   bool sub_mut = sub_array->mutability();
   bool super_mut = super_array->mutability();
-  if (!sub_module->has_supertype(subtype_index)) {
-    TypeJudgementCache::instance()->cache_subtype(
-        subtype_index, supertype_index, sub_module, super_module);
-  }
+
+  TypeJudgementCache::instance()->cache_subtype(subtype_index, supertype_index,
+                                                sub_module, super_module);
+
   if (sub_mut != super_mut ||
       (sub_mut &&
        !EquivalentTypes(sub_array->element_type(), super_array->element_type(),
@@ -284,13 +198,13 @@ bool ArrayIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
   }
 }
 
-bool FunctionIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
-                         const WasmModule* sub_module,
-                         const WasmModule* super_module) {
-  if (!FLAG_experimental_wasm_gc) {
-    return FunctionEquivalentIndices(subtype_index, supertype_index, sub_module,
-                                     super_module);
-  }
+bool ValidFunctionSubtypeDefinition(uint32_t subtype_index,
+                                    uint32_t supertype_index,
+                                    const WasmModule* sub_module,
+                                    const WasmModule* super_module) {
+  // TODO(7748): Figure out the cross-module story.
+  if (sub_module != super_module) return false;
+
   const FunctionSig* sub_func = sub_module->types[subtype_index].function_sig;
   const FunctionSig* super_func =
       super_module->types[supertype_index].function_sig;
@@ -300,10 +214,8 @@ bool FunctionIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
     return false;
   }
 
-  if (!sub_module->has_supertype(subtype_index)) {
-    TypeJudgementCache::instance()->cache_subtype(
-        subtype_index, supertype_index, sub_module, super_module);
-  }
+  TypeJudgementCache::instance()->cache_subtype(subtype_index, supertype_index,
+                                                sub_module, super_module);
 
   for (uint32_t i = 0; i < sub_func->parameter_count(); i++) {
     // Contravariance for params.
@@ -325,6 +237,27 @@ bool FunctionIsSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
   }
 
   return true;
+}
+
+}  // namespace
+
+bool ValidSubtypeDefinition(uint32_t subtype_index, uint32_t supertype_index,
+                            const WasmModule* sub_module,
+                            const WasmModule* super_module) {
+  TypeDefinition::Kind sub_kind = sub_module->types[subtype_index].kind;
+  TypeDefinition::Kind super_kind = super_module->types[supertype_index].kind;
+  if (sub_kind != super_kind) return false;
+  switch (sub_kind) {
+    case TypeDefinition::kFunction:
+      return ValidFunctionSubtypeDefinition(subtype_index, supertype_index,
+                                            sub_module, super_module);
+    case TypeDefinition::kStruct:
+      return ValidStructSubtypeDefinition(subtype_index, supertype_index,
+                                          sub_module, super_module);
+    case TypeDefinition::kArray:
+      return ValidArraySubtypeDefinition(subtype_index, supertype_index,
+                                         sub_module, super_module);
+  }
 }
 
 V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(
@@ -426,49 +359,20 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsSubtypeOfImpl(
   // equality; here we catch (ref $x) being a subtype of (ref null $x).
   if (sub_module == super_module && sub_index == super_index) return true;
 
-  TypeDefinition::Kind sub_kind = sub_module->types[sub_index].kind;
-
-  if (sub_kind != super_module->types[super_index].kind) return false;
-
-  // Types with explicit supertypes just check those.
-  if (sub_module->has_supertype(sub_index)) {
-    // TODO(7748): Figure out cross-module story.
-    if (sub_module != super_module) return false;
-
-    uint32_t explicit_super = sub_module->supertype(sub_index);
-    while (true) {
-      if (explicit_super == super_index) return true;
-      // Reached the end of the explicitly defined inheritance chain.
-      if (explicit_super == kGenericSuperType) return false;
-      // Types without explicit supertype can't occur here, they would have
-      // failed validation.
-      DCHECK_NE(explicit_super, kNoSuperType);
-      explicit_super = sub_module->supertype(explicit_super);
-    }
-  } else {
-    // A structural type (without explicit supertype) is never a subtype of
-    // a nominal type (with explicit supertype).
-    if (super_module->has_supertype(super_index)) return false;
+  if (sub_module->types[sub_index].kind !=
+      super_module->types[super_index].kind) {
+    return false;
   }
 
-  // Accessing the caches for subtyping and equivalence from multiple background
-  // threads is protected by a lock.
-  base::RecursiveMutexGuard type_cache_access(
-      TypeJudgementCache::instance()->type_cache_mutex());
-  if (TypeJudgementCache::instance()->is_cached_subtype(
-          sub_index, super_index, sub_module, super_module)) {
-    return true;
-  }
+  // TODO(7748): Figure out cross-module story.
+  if (sub_module != super_module) return false;
 
-  switch (sub_kind) {
-    case TypeDefinition::kStruct:
-      return StructIsSubtypeOf(sub_index, super_index, sub_module,
-                               super_module);
-    case TypeDefinition::kArray:
-      return ArrayIsSubtypeOf(sub_index, super_index, sub_module, super_module);
-    case TypeDefinition::kFunction:
-      return FunctionIsSubtypeOf(sub_index, super_index, sub_module,
-                                 super_module);
+  uint32_t explicit_super = sub_module->supertype(sub_index);
+  while (true) {
+    if (explicit_super == super_index) return true;
+    // Reached the end of the explicitly defined inheritance chain.
+    if (explicit_super == kNoSuperType) return false;
+    explicit_super = sub_module->supertype(explicit_super);
   }
 }
 
