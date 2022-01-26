@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df8aa31_4f7e6bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-26T13:00:22Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nTobias, please approve node-properties.cc and loop-analysis.cc.",
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
