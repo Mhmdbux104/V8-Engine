@@ -50,6 +50,24 @@
       "message": "Please add my @chromium.org as a reviewer if there\u0027s a CL I\u0027ve missed",
       "revId": "bfe440826cb86465897d9b4eb76b939158611551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0d352a_f8ad1814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-01-26T18:23:45Z",
+      "side": 1,
+      "message": "Sorry about that.",
+      "parentUuid": "eec7f469_4a7a1500",
+      "revId": "bfe440826cb86465897d9b4eb76b939158611551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
