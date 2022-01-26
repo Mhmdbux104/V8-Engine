@@ -34,6 +34,24 @@
       "parentUuid": "7e640236_fc664d2b",
       "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a40898_672adc8e",
+        "filename": "src/inspector/v8-debugger-id-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-01-26T01:15:18Z",
+      "side": 1,
+      "message": "Yeah, I think we\u0027d rather want these conversion to be one way, i.e. from String16 to StringBuffer.\n(In general, Benedikt is a much better authority on what the v8 conventions are).",
+      "parentUuid": "d1fab612_819f6dd2",
+      "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

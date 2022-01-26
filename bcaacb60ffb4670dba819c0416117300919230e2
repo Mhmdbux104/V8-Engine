@@ -123,6 +123,24 @@
       "parentUuid": "69cfde28_648a45ad",
       "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e0acd6_fec5c68b",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-01-26T01:15:18Z",
+      "side": 1,
+      "message": "I think the simplest solution considering the actual members of the class are trivial and tiny is to the public class (V8DebuggerId) a private constructor and make V8DebuggerIdImpl a friend so it would be able to create V8DebuggerId when needed?\nIf you\u0027re trying to avoid having toString() logic twice, you can either have a standalone/static helper function that returns `String16::fromInteger64(a) + \u0027.\u0027 + String15::fromInteger64(b)` or aggregate v8DebuggerIdImpl as a member of v8DebuggerId and implement toString() of the latter by wrapping the return of toString() of the former (needles to say, this would require extra indirection, i.e. unique_ptr\u003c\u003e, but I don\u0027t think efficiency is of major concern here).",
+      "parentUuid": "e54b1ccf_57b4e88e",
+      "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
