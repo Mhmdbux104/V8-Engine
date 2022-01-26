@@ -51,6 +51,24 @@
       "parentUuid": "9cfbc56c_fb477d76",
       "revId": "76707ef4277a554550deea876be38ee221bbec64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f049cb_265d46a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-26T16:50:25Z",
+      "side": 1,
+      "message": "Oh, right, all registers will (potentially) be clobbered by the call anyway, so we can\u0027t apply the same optimization to Liftoff.\nInterestingly, this means that this \"optimization\" might also have negative side effects if TurboFan decides to spill e.g. the memory start address only to reload it later. In that case it might have been faster to just reload it from the instance, and avoid the spilling.\nBut I think overall the optimization should improve code quality, so let\u0027s land it and watch out for regressions.",
+      "parentUuid": "1c63b6e2_992e99cf",
+      "revId": "76707ef4277a554550deea876be38ee221bbec64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
