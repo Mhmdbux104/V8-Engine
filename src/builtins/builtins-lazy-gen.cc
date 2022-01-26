@@ -62,8 +62,6 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
   // all these marker values there.
   TNode<Uint32T> marker =
       DecodeWord32<FeedbackVector::OptimizationMarkerBits>(optimization_state);
-  TailCallRuntimeIfMarkerEquals(marker, OptimizationMarker::kLogFirstExecution,
-                                Runtime::kFunctionFirstExecution, function);
   TailCallRuntimeIfMarkerEquals(marker, OptimizationMarker::kCompileOptimized,
                                 Runtime::kCompileOptimized_NotConcurrent,
                                 function);
