@@ -51,6 +51,23 @@
       "parentUuid": "9ffbf18e_008eb99a",
       "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316f984f_8da34850",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5669,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:46:14Z",
+      "side": 1,
+      "message": "By the way, I wonder if we can set this bit for the nested scope and use that instead (that requires freeing up a bit from the ScopeInfo flags though, so I didn\u0027t do it in this patch), which could also be used to fix Sathya\u0027s TODO below when the initializer is also statically inlined.",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
