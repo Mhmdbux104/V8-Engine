@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76efc74a_68a92f87",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-26T16:29:56Z",
+      "side": 1,
+      "message": "Right, that was just an example. ParkedScope scope can mean anything (I\u0027m immediately with parked strings... :P). It would be nice to get a hint that this is for heaps/allocations/handles or so. \n\nBut I\u0027m just complaining without proper solutions 🔥",
+      "parentUuid": "76896d46_5055eca3",
+      "range": {
+        "startLine": 4612,
+        "startChar": 5,
+        "endLine": 4612,
+        "endChar": 16
+      },
+      "revId": "18df75f0a2c09c2e585ff8108a0d7ba5f32f8f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d40c05f_a65919cd",
