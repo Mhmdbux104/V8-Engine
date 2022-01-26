@@ -269,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28cefb2_2f813fc2",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-26T01:31:37Z",
+      "side": 1,
+      "message": "Ah, nice!",
+      "parentUuid": "fef7499d_6b722de7",
+      "range": {
+        "startLine": 1666,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 5
+      },
+      "revId": "23b3234b9a4124190e0c92b629830456558c512d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56678af6_7e9445af",
