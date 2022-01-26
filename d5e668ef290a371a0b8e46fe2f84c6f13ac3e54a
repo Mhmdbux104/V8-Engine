@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf2cd8c_e8f61549",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:19:05Z",
+      "side": 1,
+      "message": "nit: Please be more descriptive, \u0027Use the OSR cache earlier if ...\u0027",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "20afbc9d_e576ab59",
@@ -49,6 +66,74 @@
       "side": 1,
       "message": "Thanks Tobias! @Jakob, could you please have a review?",
       "parentUuid": "20afbc9d_e576ab59",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f80216_047df2a4",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:19:05Z",
+      "side": 1,
+      "message": "Note: this branch has been removed on TOT in the meantime.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a7bc880_ab03f842",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:19:05Z",
+      "side": 1,
+      "message": "nit: Store HeapObjectReference::ClearedValue(isolate) in a variable instead of calling it 3 times.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a01ef82_d2753e60",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:19:05Z",
+      "side": 1,
+      "message": "Please add a comment. Bytecode offsets for what? Also, I\u0027d suggest to pass a SharedFunctionInfo instead of Handle\u003c..\u003e, and create a DisallowGarbageCollection inside the function.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6369792f_e99ecba1",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:19:05Z",
+      "side": 1,
+      "message": "We\u0027ve careful to keep the SFI size small, please consider other solutions.",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
