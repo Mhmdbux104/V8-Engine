@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15b52ac8_b05c2c03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-26T09:30:45Z",
+      "side": 1,
+      "message": "add a comment that you\u0027re also changing Typeof on x86/x64",
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d51693f4_c137c81e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -14,6 +31,64 @@
       "writtenOn": "2022-01-26T09:11:32Z",
       "side": 1,
       "message": "Could you please help to review this CL? Thanks!\n\nI\u0027m not sure whether we can apply this optimization in other platforms except for x86, so currently I left it unchanged.\n\nI also did a scan of the rest of the baseline CallBuilitin, and found that LdaKeyedProperty encounters same issue. But considering this might also change the convention of register definition: https://source.chromium.org/chromium/chromium/src/+/master:v8/src/codegen/interface-descriptors-inl.h;l\u003d274\nDo you think we should do this optimization for LdaKeyedProperty?",
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716633dc_a0cb523e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-26T09:30:45Z",
+      "side": 1,
+      "message": "This CL makes perfect sense, thanks. Just a few comments.",
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fae7c1a_a845b319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-26T09:30:45Z",
+      "side": 1,
+      "message": "Doing this for KeyedLoadIC/KeyedLoadICBaseline makes sense too I think.",
+      "parentUuid": "d51693f4_c137c81e",
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "783f0732_0d6664a1",
+        "filename": "src/codegen/x64/interface-descriptors-x64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-26T09:30:45Z",
+      "side": 1,
+      "message": "did you check whether this affects TurboFan generated code quality?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 75
+      },
       "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
