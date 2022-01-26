@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b27a021_76d3052f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-26T17:05:59Z",
+      "side": 1,
+      "message": "We don\u0027t need to store 64-bit integers, only Smis, and Smi range is always a subset of double range.\nI\u0027ve tried it for you and it works just fine: https://chromium-review.googlesource.com/c/v8/v8/+/3416240",
+      "parentUuid": "e990c000_d0ef5312",
+      "range": {
+        "startLine": 233,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 19
+      },
+      "revId": "c108f09f6925f86b472df569794aa8ace4817c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441779d5_f8c9dc66",
