@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7d4cd2_4ed2d9a5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-26T17:03:42Z",
+      "side": 1,
+      "message": "Unfortuantely the term is overloaded (at least in Blink).\n\nAt this point it\u0027s actually Isolate::ParkedScope, as it parks an Isolate for use wrt to garbage collection. At some point if we move towards a global heap it could be Heap::ParkedScope.",
+      "parentUuid": "76efc74a_68a92f87",
+      "range": {
+        "startLine": 4612,
+        "startChar": 5,
+        "endLine": 4612,
+        "endChar": 16
+      },
+      "revId": "18df75f0a2c09c2e585ff8108a0d7ba5f32f8f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d40c05f_a65919cd",
