@@ -50,6 +50,86 @@
       "message": "src/heap LGTM",
       "revId": "ba400b58daa11e8b041512e837b9ed4858a40dba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed91754f_805a6cbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-26T08:03:30Z",
+      "side": 1,
+      "message": "I\u0027m nearly finished with the review, but not just yet. It looks good so far, just some minor nits.",
+      "revId": "ba400b58daa11e8b041512e837b9ed4858a40dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938e46f7_1bad7fbe",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3844,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-26T08:03:30Z",
+      "side": 1,
+      "message": "Here you use rbx instead of rax to avoid overwriting the return value, don\u0027t you?",
+      "revId": "ba400b58daa11e8b041512e837b9ed4858a40dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75fd300_8dd87079",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-26T08:03:30Z",
+      "side": 1,
+      "message": "You could also just pass the instance as a parameter to the runtime function. Then you would not have to change GetWasminstanceOnStackTop.",
+      "range": {
+        "startLine": 777,
+        "startChar": 29,
+        "endLine": 777,
+        "endChar": 37
+      },
+      "revId": "ba400b58daa11e8b041512e837b9ed4858a40dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7d0d7e_da6ec071",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 781,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-01-26T08:03:30Z",
+      "side": 1,
+      "message": "Is it okay to just set the context here, instead of using SaveAndSwitchContext? Is it not necessary here to restore the original context eventually?",
+      "range": {
+        "startLine": 781,
+        "startChar": 11,
+        "endLine": 781,
+        "endChar": 22
+      },
+      "revId": "ba400b58daa11e8b041512e837b9ed4858a40dba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
