@@ -233,6 +233,14 @@ constexpr auto BinaryOp_BaselineDescriptor::registers() {
 }
 
 // static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  // x1: left operand
+  // x0: right operand
+  // x2: feedback slot
+  return RegisterArray(x1, x0, x2);
+}
+
+// static
 constexpr auto ApiCallbackDescriptor::registers() {
   return RegisterArray(x1,   // kApiFunctionAddress
                        x2,   // kArgc
