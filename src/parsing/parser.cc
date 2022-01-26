@@ -881,7 +881,7 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
   scanner_.Initialize();
 
   FunctionLiteral* result;
-  if (V8_UNLIKELY(shared_info->private_name_lookup_skips_outer_class() &&
+  if (V8_UNLIKELY(shared_info->private_name_context_skips_outer_class() &&
                   original_scope_->is_class_scope())) {
     // If the function skips the outer class and the outer scope is a class, the
     // function is in heritage position. Otherwise the function scope's skip bit
@@ -3423,7 +3423,7 @@ void Parser::ParseOnBackground(LocalIsolate* isolate, ParseInfo* info,
       result = DoParseProgram(/* isolate = */ nullptr, info);
     } else {
       base::Optional<ClassScope::HeritageParsingScope> heritage;
-      if (V8_UNLIKELY(flags().private_name_lookup_skips_outer_class() &&
+      if (V8_UNLIKELY(flags().private_name_context_skips_outer_class() &&
                       original_scope_->is_class_scope())) {
         // If the function skips the outer class and the outer scope is a class,
         // the function is in heritage position. Otherwise the function scope's

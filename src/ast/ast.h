@@ -2252,7 +2252,7 @@ class FunctionLiteral final : public Expression {
     return ClassScopeHasPrivateBrandField::decode(bit_field_);
   }
 
-  bool private_name_lookup_skips_outer_class() const;
+  bool private_name_context_skips_outer_class() const;
 
   ProducedPreparseData* produced_preparse_data() const {
     return produced_preparse_data_;

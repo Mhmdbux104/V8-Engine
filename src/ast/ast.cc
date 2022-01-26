@@ -264,8 +264,8 @@ std::unique_ptr<char[]> FunctionLiteral::GetDebugName() const {
   return result;
 }
 
-bool FunctionLiteral::private_name_lookup_skips_outer_class() const {
-  return scope()->private_name_lookup_skips_outer_class();
+bool FunctionLiteral::private_name_context_skips_outer_class() const {
+  return scope()->private_name_context_skips_outer_class();
 }
 
 ObjectLiteralProperty::ObjectLiteralProperty(Expression* key, Expression* value,
