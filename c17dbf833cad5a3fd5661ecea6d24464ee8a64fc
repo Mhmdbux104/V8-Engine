@@ -16,6 +16,23 @@
       "message": "Hi, shu, would you mind take another quick look on the nit picking? Thanks!",
       "revId": "c17dbf833cad5a3fd5661ecea6d24464ee8a64fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a58706de_c2841062",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-26T16:27:20Z",
+      "side": 1,
+      "message": "Still lgtm with one small nit.",
+      "revId": "c17dbf833cad5a3fd5661ecea6d24464ee8a64fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

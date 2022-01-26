@@ -127,6 +127,30 @@
       },
       "revId": "2015110e13f39fcbf737ab380de83f8e96aa8f1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf2d599_751f7aed",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-26T16:27:20Z",
+      "side": 1,
+      "message": "Nit: `enum class` would be preferred still, I see you already use the values fully qualified with GroupByMode::",
+      "parentUuid": "1e0c5727_e6f4d5a0",
+      "range": {
+        "startLine": 1607,
+        "startChar": 19,
+        "endLine": 1607,
+        "endChar": 36
+      },
+      "revId": "2015110e13f39fcbf737ab380de83f8e96aa8f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
