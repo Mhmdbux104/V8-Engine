@@ -39,6 +39,30 @@
       },
       "revId": "25199ac8c84852e3270978518c05edcb820272ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763d6cba_18e124a9",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-1.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-26T16:26:36Z",
+      "side": 1,
+      "message": "right, I think for now we don\u0027t add more. I might refactor this later.",
+      "parentUuid": "983926c1_66dde6c1",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "25199ac8c84852e3270978518c05edcb820272ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
