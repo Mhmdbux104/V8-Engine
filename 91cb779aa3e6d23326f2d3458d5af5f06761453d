@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff57014_a0d59652",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8529,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-26T11:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebc43768_c9bcb21e",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2797a80b_6a28ca6c",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-01-21T19:41:14Z",
       "side": 1,
       "message": "Just \n  value \u003d CAST(LoadValueByKeyIndex\u003cNameToIndexHashTable\u003e(table, var_name_index.value()));",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e62c768_c58e5aa3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8536,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-26T11:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2797a80b_6a28ca6c",
       "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9659cc44_a2a46901",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 8545,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-26T11:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44003df_d30e8570",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e2a802e_531c924a",
@@ -99,6 +153,30 @@
       "writtenOn": "2022-01-21T19:41:14Z",
       "side": 1,
       "message": "Just ReadOnlyRoots(isolate_).this_string_handle()",
+      "range": {
+        "startLine": 106,
+        "startChar": 60,
+        "endLine": 106,
+        "endChar": 68
+      },
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e680600a_c82e742c",
+        "filename": "src/debug/debug-stack-trace-iterator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-26T11:12:35Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "5e2a802e_531c924a",
       "range": {
         "startLine": 106,
         "startChar": 60,
@@ -132,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c29090_7bc05fa6",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-26T11:12:35Z",
+      "side": 1,
+      "message": "Fair enough. Thanks.",
+      "parentUuid": "d055c087_de53a939",
+      "range": {
+        "startLine": 192,
+        "startChar": 43,
+        "endLine": 192,
+        "endChar": 51
+      },
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7eff39c_505e2a9d",
@@ -145,6 +247,24 @@
       "writtenOn": "2022-01-21T19:41:14Z",
       "side": 1,
       "message": "Is this field initialized to anything when has_inlined_local_names is true?",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b15fe9ab_2be315b1",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-26T11:12:35Z",
+      "side": 1,
+      "message": "No, the field only exists if `!has_inlined_local_names`.\nSee scope-info.tq with ? mark.\nIn practice when we allocate a ScopeInfo object, we add the local name count to the object length if `has_inlined_local_names` or 1 otherwise (the hash table pointer).",
+      "parentUuid": "c7eff39c_505e2a9d",
       "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
