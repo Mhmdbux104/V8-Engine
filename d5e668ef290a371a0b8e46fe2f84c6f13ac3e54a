@@ -89,6 +89,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d8ad6d3_7b2190f5",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:46:46Z",
+      "side": 1,
+      "message": "This block is really worth a comment that explains what it does and why.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6598c9b_e987efe5",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:46:46Z",
+      "side": 1,
+      "message": "We could create the iterator outside the loop and set the offset in each iteration.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd28846_36cd08aa",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:46:46Z",
+      "side": 1,
+      "message": "nit: Using \u003c and \u003e in the two consecutive conditions is pretty hard to read for me. Mind flipping them around to be (x \u003c\u003d y \u0026\u0026 y \u003c\u003d z) for both? \n\nWhy do we need both? For JumpLoop, the jump target is always before the jump, no?",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d53ebc_aa8d61bd",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-26T09:46:46Z",
+      "side": 1,
+      "message": "For my understanding, this triggers the early OSR, and the next line schedules a normal TF optimize job?",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a7bc880_ab03f842",
         "filename": "src/objects/osr-optimized-code-cache.cc",
         "patchSetId": 6
