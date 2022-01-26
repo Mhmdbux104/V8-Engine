@@ -35,6 +35,7 @@ namespace internal {
   V(BigIntToI64)                         \
   V(BinaryOp)                            \
   V(BinaryOp_Baseline)                   \
+  V(BinarySmiOp_Baseline)                \
   V(BinaryOp_WithFeedback)               \
   V(CallForwardVarargs)                  \
   V(CallFunctionTemplate)                \
@@ -1464,6 +1465,18 @@ class BinaryOp_BaselineDescriptor
                          MachineType::AnyTagged(),  // kRight
                          MachineType::UintPtr())    // kSlot
   DECLARE_DESCRIPTOR(BinaryOp_BaselineDescriptor)
+
+  static constexpr inline auto registers();
+};
+
+class BinarySmiOp_BaselineDescriptor
+    : public StaticCallInterfaceDescriptor<BinarySmiOp_BaselineDescriptor> {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kLeft, kRight, kSlot)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),     // kLeft
+                         MachineType::TaggedSigned(),  // kRight
+                         MachineType::UintPtr())       // kSlot
+  DECLARE_DESCRIPTOR(BinarySmiOp_BaselineDescriptor)
 
   static constexpr inline auto registers();
 };

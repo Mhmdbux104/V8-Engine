@@ -225,6 +225,12 @@ constexpr auto BinaryOp_BaselineDescriptor::registers() {
 }
 
 // static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  // TODO(v8:11421): Implement on this platform.
+  return DefaultRegisterArray();
+}
+
+// static
 constexpr auto ApiCallbackDescriptor::registers() {
   return RegisterArray(r4,   // kApiFunctionAddress
                        r5,   // kArgc
