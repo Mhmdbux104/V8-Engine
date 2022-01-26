@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75054fc_ee1ce949",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Sounds good, removed the TODO",
+      "parentUuid": "0c39ec8b_9e539417",
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eeb461b_92f180bb",
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c66a8eb5_159a392e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Yeah it looks like that (LSR in a MemOperand) isn\u0027t currently supported: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/assembler-arm64-inl.h;l\u003d412;drc\u003d695afbff178da933c1d5ead4487f52fb39965c62 :(",
+      "parentUuid": "7eeb461b_92f180bb",
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3e0a6e4_0bb19b0e",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 5
@@ -82,6 +118,30 @@
       "writtenOn": "2022-01-26T12:12:50Z",
       "side": 1,
       "message": "It seems that shifting should be a part of this conversion operation.",
+      "range": {
+        "startLine": 1662,
+        "startChar": 6,
+        "endLine": 1662,
+        "endChar": 35
+      },
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b78a9a_8760f8da",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1662,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Good idea! I did that now and also changed the s/UInt32T/Index in the method names which I think makes it a little clearer what they do",
+      "parentUuid": "f3e0a6e4_0bb19b0e",
       "range": {
         "startLine": 1662,
         "startChar": 6,
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b7c122_571baba8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1679,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0472e2b3_217d8255",
+      "range": {
+        "startLine": 1679,
+        "startChar": 33,
+        "endLine": 1679,
+        "endChar": 62
+      },
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150e6239_df2c1366",
@@ -132,6 +216,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af49890_96e1a3c0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1682,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150e6239_df2c1366",
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6bd5c8f_6c88dfc1",
@@ -145,6 +247,24 @@
       "writtenOn": "2022-01-26T12:12:50Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4208c4ec_c81b1d8c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6bd5c8f_6c88dfc1",
       "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +292,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "858cd909_a574c7ca",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eedb3a59_3e07b927",
+      "range": {
+        "startLine": 423,
+        "startChar": 47,
+        "endLine": 423,
+        "endChar": 73
+      },
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a2675d4_2ef68426",
@@ -185,6 +329,30 @@
       "writtenOn": "2022-01-26T12:12:50Z",
       "side": 1,
       "message": "Ditto.",
+      "range": {
+        "startLine": 3233,
+        "startChar": 45,
+        "endLine": 3233,
+        "endChar": 71
+      },
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d034da9_1b53e01b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3233,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-01-26T19:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a2675d4_2ef68426",
       "range": {
         "startLine": 3233,
         "startChar": 45,
