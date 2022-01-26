@@ -1459,7 +1459,7 @@ Handle<ScopeInfo> WebSnapshotDeserializer::CreateScopeInfo(
       ScopeInfo::HasOuterScopeInfoBit::encode(has_parent) |
       ScopeInfo::IsDebugEvaluateScopeBit::encode(false) |
       ScopeInfo::ForceContextAllocationBit::encode(false) |
-      ScopeInfo::PrivateNameLookupSkipsOuterClassBit::encode(false) |
+      ScopeInfo::PrivateNameContextSkipsOuterClassBit::encode(false) |
       ScopeInfo::HasContextExtensionSlotBit::encode(false) |
       ScopeInfo::IsReplModeScopeBit::encode(false) |
       ScopeInfo::HasLocalsBlockListBit::encode(false);

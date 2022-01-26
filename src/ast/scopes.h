@@ -388,8 +388,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   bool inner_scope_calls_eval() const { return inner_scope_calls_eval_; }
-  bool private_name_lookup_skips_outer_class() const {
-    return private_name_lookup_skips_outer_class_;
+  bool private_name_context_skips_outer_class() const {
+    return private_name_context_skips_outer_class_;
   }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -453,6 +453,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
     // Recurse/descend into inner scopes.
     kDescend
   };
+
+  bool IsConstructorScope() const;
 
   // Check is this scope is an outer scope of the given scope.
   bool IsOuterScopeOf(Scope* other) const;
@@ -548,6 +550,11 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // Find the first (non-arrow) function or script scope.  This is where
   // 'this' is bound, and what determines the function kind.
   DeclarationScope* GetReceiverScope();
+
+  // Find the first constructor scope. Its outer scope is where the instance
+  // members that should be initialized right after super() is called
+  // are declared.
+  DeclarationScope* GetConstructorScope();
 
   // Find the first class scope or object literal block scope. This is where
   // 'super' is bound.
@@ -825,7 +832,7 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // True if the outer scope is a class scope and should be skipped when
   // resolving private names, i.e. if the scope is in a class heritage
   // expression.
-  bool private_name_lookup_skips_outer_class_ : 1;
+  bool private_name_context_skips_outer_class_ : 1;
 
   bool must_use_preparsed_scope_data_ : 1;
 
@@ -1233,6 +1240,8 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
   // Re-writes the {VariableLocation} of top-level 'let' bindings from CONTEXT
   // to REPL_GLOBAL. Should only be called on REPL scripts.
   void RewriteReplGlobalVariables();
+
+  void RecordNestedSuperCall();
 
  private:
   V8_INLINE void AllocateParameter(Variable* var, int index);

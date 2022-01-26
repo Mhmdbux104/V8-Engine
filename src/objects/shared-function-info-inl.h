@@ -291,8 +291,8 @@ BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, is_toplevel,
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags, properties_are_final,
                     SharedFunctionInfo::PropertiesAreFinalBit)
 BIT_FIELD_ACCESSORS(SharedFunctionInfo, relaxed_flags,
-                    private_name_lookup_skips_outer_class,
-                    SharedFunctionInfo::PrivateNameLookupSkipsOuterClassBit)
+                    private_name_context_skips_outer_class,
+                    SharedFunctionInfo::PrivateNameContextSkipsOuterClassBit)
 
 bool SharedFunctionInfo::optimization_disabled() const {
   return disabled_optimization_reason() != BailoutReason::kNoReason;

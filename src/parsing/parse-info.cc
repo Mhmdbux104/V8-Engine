@@ -136,8 +136,8 @@ void UnoptimizedCompileFlags::SetFlagsFromFunction(T function) {
   set_class_scope_has_private_brand(function->class_scope_has_private_brand());
   set_has_static_private_methods_or_accessors(
       function->has_static_private_methods_or_accessors());
-  set_private_name_lookup_skips_outer_class(
-      function->private_name_lookup_skips_outer_class());
+  set_private_name_context_skips_outer_class(
+      function->private_name_context_skips_outer_class());
   set_is_toplevel(function->is_toplevel());
 }
 

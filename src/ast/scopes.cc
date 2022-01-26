@@ -107,7 +107,7 @@ Scope::Scope(Zone* zone, Scope* outer_scope, ScopeType scope_type)
   DCHECK_NE(SCRIPT_SCOPE, scope_type);
   SetDefaults();
   set_language_mode(outer_scope->language_mode());
-  private_name_lookup_skips_outer_class_ =
+  private_name_context_skips_outer_class_ =
       outer_scope->is_class_scope() &&
       outer_scope->AsClassScope()->IsParsingHeritage();
   outer_scope_->AddInnerScope(this);
@@ -248,8 +248,8 @@ Scope::Scope(Zone* zone, ScopeType scope_type,
 #endif
   set_language_mode(scope_info->language_mode());
   DCHECK_EQ(ContextHeaderLength(), num_heap_slots_);
-  private_name_lookup_skips_outer_class_ =
-      scope_info->PrivateNameLookupSkipsOuterClass();
+  private_name_context_skips_outer_class_ =
+      scope_info->PrivateNameContextSkipsOuterClass();
   // We don't really need to use the preparsed scope data; this is just to
   // shorten the recursion in SetMustUsePreparseData.
   must_use_preparsed_scope_data_ = true;
@@ -362,7 +362,7 @@ void Scope::SetDefaults() {
 
   is_declaration_scope_ = false;
 
-  private_name_lookup_skips_outer_class_ = false;
+  private_name_context_skips_outer_class_ = false;
 
   must_use_preparsed_scope_data_ = false;
   is_repl_mode_scope_ = false;
@@ -1015,6 +1015,14 @@ Variable* DeclarationScope::DeclareParameter(const AstRawString* name,
   return var;
 }
 
+void DeclarationScope::RecordNestedSuperCall() {
+  // This can be called when the class is parsed for the first time and the
+  // derived class scope has not done parsing yet so we don't know if
+  // it needs a context or not. Record a recalculation bit now so that it
+  // gets calculated when we finish parsing the class scope.
+  RecordNeedsPrivateNameContextChainRecalc();
+}
+
 void DeclarationScope::RecordParameter(bool is_rest) {
   DCHECK(!already_resolved_);
   DCHECK(is_function_scope() || is_module_scope());
@@ -1471,6 +1479,17 @@ DeclarationScope* Scope::GetReceiverScope() {
   return scope->AsDeclarationScope();
 }
 
+DeclarationScope* Scope::GetConstructorScope() {
+  Scope* scope = this;
+  while (scope != nullptr && !scope->IsConstructorScope()) {
+    scope = scope->outer_scope();
+  }
+  if (scope == nullptr || !scope->IsConstructorScope()) {
+    return nullptr;
+  }
+  return scope->AsDeclarationScope();
+}
+
 Scope* Scope::GetHomeObjectScope() {
   Scope* scope = this;
   while (scope != nullptr && !scope->is_home_object_scope()) {
@@ -1484,7 +1503,7 @@ Scope* Scope::GetHomeObjectScope() {
         return nullptr;
       }
     }
-    if (scope->private_name_lookup_skips_outer_class()) {
+    if (scope->private_name_context_skips_outer_class()) {
       DCHECK(scope->outer_scope()->is_class_scope());
       scope = scope->outer_scope()->outer_scope();
     } else {
@@ -1536,6 +1555,11 @@ void Scope::ForEach(FunctionType callback) {
       scope = scope->sibling_;
     }
   }
+}
+
+bool Scope::IsConstructorScope() const {
+  return is_declaration_scope() &&
+         IsClassConstructor(AsDeclarationScope()->function_kind());
 }
 
 bool Scope::IsOuterScopeOf(Scope* other) const {
@@ -1899,7 +1923,7 @@ void Scope::Print(int n) {
       AsDeclarationScope()->sloppy_eval_can_extend_vars()) {
     Indent(n1, "// scope calls sloppy 'eval'\n");
   }
-  if (private_name_lookup_skips_outer_class()) {
+  if (private_name_context_skips_outer_class()) {
     Indent(n1, "// scope skips outer class for #-names\n");
   }
   if (inner_scope_calls_eval_) Indent(n1, "// inner scope calls 'eval'\n");
@@ -2613,12 +2637,18 @@ void DeclarationScope::RecalcPrivateNameContextChain() {
   // This method fixes both cases by, in outermost to innermost order, copying
   // the value of the skip bit from outer scopes that don't require a Context.
   DCHECK(needs_private_name_context_chain_recalc_);
+
   this->ForEach([](Scope* scope) {
     Scope* outer = scope->outer_scope();
     if (!outer) return Iteration::kDescend;
-    if (!outer->NeedsContext()) {
-      scope->private_name_lookup_skips_outer_class_ =
-          outer->private_name_lookup_skips_outer_class();
+    // When the class scopes are directly nested, like this
+    // class A extends class B { /* something that requires context */ } {}
+    // We shouldn't reset B's skip bit with A's bit.
+    if (!outer->NeedsContext() &&
+        !(scope->is_class_scope() &&
+          scope->private_name_context_skips_outer_class())) {
+      scope->private_name_context_skips_outer_class_ =
+          outer->private_name_context_skips_outer_class();
     }
     if (!scope->is_function_scope() ||
         scope->AsDeclarationScope()->ShouldEagerCompile()) {
@@ -3051,7 +3081,7 @@ void PrivateNameScopeIterator::Next() {
   Scope* scope = inner->outer_scope();
   while (scope != nullptr) {
     if (scope->is_class_scope()) {
-      if (!inner->private_name_lookup_skips_outer_class()) {
+      if (!inner->private_name_context_skips_outer_class()) {
         current_scope_ = scope;
         return;
       }

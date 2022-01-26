@@ -215,8 +215,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
         IsDebugEvaluateScopeBit::encode(scope->is_debug_evaluate_scope()) |
         ForceContextAllocationBit::encode(
             scope->ForceContextForLanguageMode()) |
-        PrivateNameLookupSkipsOuterClassBit::encode(
-            scope->private_name_lookup_skips_outer_class()) |
+        PrivateNameContextSkipsOuterClassBit::encode(
+            scope->private_name_context_skips_outer_class()) |
         HasContextExtensionSlotBit::encode(scope->HasContextExtensionSlot()) |
         IsReplModeScopeBit::encode(scope->is_repl_mode_scope()) |
         HasLocalsBlockListBit::encode(false);
@@ -403,7 +403,7 @@ Handle<ScopeInfo> ScopeInfo::CreateForWithScope(
       HasOuterScopeInfoBit::encode(has_outer_scope_info) |
       IsDebugEvaluateScopeBit::encode(false) |
       ForceContextAllocationBit::encode(false) |
-      PrivateNameLookupSkipsOuterClassBit::encode(false) |
+      PrivateNameContextSkipsOuterClassBit::encode(false) |
       HasContextExtensionSlotBit::encode(true) |
       IsReplModeScopeBit::encode(false) | HasLocalsBlockListBit::encode(false);
   scope_info->set_flags(flags);
@@ -479,7 +479,7 @@ Handle<ScopeInfo> ScopeInfo::CreateForBootstrapping(Isolate* isolate,
       HasOuterScopeInfoBit::encode(false) |
       IsDebugEvaluateScopeBit::encode(false) |
       ForceContextAllocationBit::encode(false) |
-      PrivateNameLookupSkipsOuterClassBit::encode(false) |
+      PrivateNameContextSkipsOuterClassBit::encode(false) |
       HasContextExtensionSlotBit::encode(is_native_context) |
       IsReplModeScopeBit::encode(false) | HasLocalsBlockListBit::encode(false);
   scope_info->set_flags(flags);
@@ -745,8 +745,8 @@ void ScopeInfo::SetIsDebugEvaluateScope() {
   set_flags(Flags() | IsDebugEvaluateScopeBit::encode(true));
 }
 
-bool ScopeInfo::PrivateNameLookupSkipsOuterClass() const {
-  return PrivateNameLookupSkipsOuterClassBit::decode(Flags());
+bool ScopeInfo::PrivateNameContextSkipsOuterClass() const {
+  return PrivateNameContextSkipsOuterClassBit::decode(Flags());
 }
 
 bool ScopeInfo::IsReplModeScope() const {
