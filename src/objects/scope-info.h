@@ -237,8 +237,9 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   V8_EXPORT_PRIVATE StringSet LocalsBlockList() const;
 
   // Returns true if this ScopeInfo was created for a scope that skips the
-  // closest outer class when resolving private names.
-  bool PrivateNameLookupSkipsOuterClass() const;
+  // closest outer class when resolving private names and looking
+  // for private brands.
+  bool PrivateNameContextSkipsOuterClass() const;
 
   // REPL mode scopes allow re-declaraction of let and const variables. They
   // come from debug evaluate but are different to IsDebugEvaluateScope().

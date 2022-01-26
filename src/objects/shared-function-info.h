@@ -492,7 +492,7 @@ class SharedFunctionInfo
 
   // Indicates that the private name lookups inside the function skips the
   // closest outer class scope.
-  DECL_BOOLEAN_ACCESSORS(private_name_lookup_skips_outer_class)
+  DECL_BOOLEAN_ACCESSORS(private_name_context_skips_outer_class)
 
   inline FunctionKind kind() const;
 

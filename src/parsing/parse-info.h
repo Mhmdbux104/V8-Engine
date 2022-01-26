@@ -52,7 +52,7 @@ class Zone;
   V(block_coverage_enabled, bool, 1, _)                         \
   V(is_asm_wasm_broken, bool, 1, _)                             \
   V(class_scope_has_private_brand, bool, 1, _)                  \
-  V(private_name_lookup_skips_outer_class, bool, 1, _)          \
+  V(private_name_context_skips_outer_class, bool, 1, _)         \
   V(requires_instance_members_initializer, bool, 1, _)          \
   V(has_static_private_methods_or_accessors, bool, 1, _)        \
   V(might_always_opt, bool, 1, _)                               \
