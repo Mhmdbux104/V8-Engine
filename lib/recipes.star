@@ -39,7 +39,6 @@ def define_all_recipes():
         "v8/presubmit",
         "v8/spike",
         "v8/test_tools",
-        "v8/verify_flakes",
     ]
     for recipe in build_recipes:
         build_recipe(name = "recipe:" + recipe)
@@ -47,6 +46,7 @@ def define_all_recipes():
     py3_build_recipes = [
         "chromium",
         "chromium_trybot",
+        "v8/verify_flakes",
     ]
     for recipe in py3_build_recipes:
         build_recipe(name = "recipe:" + recipe, use_python3 = True)
