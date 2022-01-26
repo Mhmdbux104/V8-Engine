@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e990c000_d0ef5312",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-26T07:14:21Z",
+      "side": 1,
+      "message": "A 64-bit integer is not always representable by a double.",
+      "parentUuid": "a8a55484_f44a12c8",
+      "range": {
+        "startLine": 233,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 19
+      },
+      "revId": "c108f09f6925f86b472df569794aa8ace4817c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441779d5_f8c9dc66",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-25T20:47:13Z",
       "side": 1,
       "message": "nit: outdated/useless comment. (You could even consider dropping the comments in lines 715 and 727 as well, it\u0027s obvious enough what the code does.)",
+      "range": {
+        "startLine": 703,
+        "startChar": 2,
+        "endLine": 703,
+        "endChar": 29
+      },
+      "revId": "c108f09f6925f86b472df569794aa8ace4817c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff6e6d5_233618f4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-26T07:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "441779d5_f8c9dc66",
       "range": {
         "startLine": 703,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6220c95e_c4cc9ae7",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5383,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-26T07:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3579ac4_f04987e7",
+      "range": {
+        "startLine": 5383,
+        "startChar": 7,
+        "endLine": 5383,
+        "endChar": 19
+      },
+      "revId": "c108f09f6925f86b472df569794aa8ace4817c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b1117e_0d293442",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-01-25T20:47:13Z",
       "side": 1,
       "message": "That\u0027s the `\u0027byteorder \u003d\u003d big\u0027` section in line 543.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 2,
+        "endLine": 1262,
+        "endChar": 49
+      },
+      "revId": "c108f09f6925f86b472df569794aa8ace4817c8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2584b10a_4c958663",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 5
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-26T07:14:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62b1117e_0d293442",
       "range": {
         "startLine": 1262,
         "startChar": 2,
