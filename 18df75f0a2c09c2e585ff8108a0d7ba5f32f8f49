@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76896d46_5055eca3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-26T12:33:52Z",
+      "side": 1,
+      "message": "Why LocalHeap specifically?\n\nIt\u0027s currently used for shared heap and LocalHeap already. There may be more in future.",
+      "parentUuid": "f66c67d9_3d81b1f3",
+      "range": {
+        "startLine": 4612,
+        "startChar": 5,
+        "endLine": 4612,
+        "endChar": 16
+      },
+      "revId": "18df75f0a2c09c2e585ff8108a0d7ba5f32f8f49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d40c05f_a65919cd",
