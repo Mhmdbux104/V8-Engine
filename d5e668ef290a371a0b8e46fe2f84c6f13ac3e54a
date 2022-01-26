@@ -136,6 +136,24 @@
       "message": "We\u0027ve careful to keep the SFI size small, please consider other solutions.",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d354c40e_65e0a2c6",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-26T09:37:10Z",
+      "side": 1,
+      "message": "What\u0027s wrong with merging this with the feedback vector optimization marker?",
+      "parentUuid": "6369792f_e99ecba1",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
