@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6528c7a_92255325",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1550,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-26T16:18:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc89e8d_32cd4193",
+      "range": {
+        "startLine": 1549,
+        "startChar": 0,
+        "endLine": 1550,
+        "endChar": 23
+      },
+      "revId": "2015110e13f39fcbf737ab380de83f8e96aa8f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e293ab0c_cfa6f831",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-26T01:31:37Z",
       "side": 1,
       "message": "Style nit\n\n  enum class GroupByMode { kToObject, kToMap }",
+      "range": {
+        "startLine": 1607,
+        "startChar": 19,
+        "endLine": 1607,
+        "endChar": 36
+      },
+      "revId": "2015110e13f39fcbf737ab380de83f8e96aa8f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0c5727_e6f4d5a0",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-01-26T16:18:01Z",
+      "side": 1,
+      "message": "I was following the pattern https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/fixed-array.h;l\u003d494?q\u003dSearchMode. But seems like most of the code base is using kCamelCase style. Updated!",
+      "parentUuid": "e293ab0c_cfa6f831",
       "range": {
         "startLine": 1607,
         "startChar": 19,
