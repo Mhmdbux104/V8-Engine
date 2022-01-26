@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3bea3d2_48d5c9c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-26T15:06:28Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "25199ac8c84852e3270978518c05edcb820272ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "983926c1_66dde6c1",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-1.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-01-26T15:06:28Z",
+      "side": 1,
+      "message": "nit: this function and takeAndUseWebSnapshot could as well be part of a web-snapshot-helpers.js, but if we don\u0027t expect to add any more common functionality between the two test suites, we could leave them as they are.",
+      "range": {
+        "startLine": 8,
+        "startChar": 9,
+        "endLine": 8,
+        "endChar": 12
+      },
+      "revId": "25199ac8c84852e3270978518c05edcb820272ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
