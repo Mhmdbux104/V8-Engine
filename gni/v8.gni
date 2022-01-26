@@ -86,6 +86,9 @@ declare_args() {
 
   cppgc_is_standalone = false
 
+  # Enable object names in cppgc for debug purposes.
+  cppgc_enable_object_names = false
+
   # Enable advanced BigInt algorithms, costing about 10-30 KB binary size
   # depending on platform. Disabled on Android to save binary size.
   v8_advanced_bigint_algorithms = !is_android
