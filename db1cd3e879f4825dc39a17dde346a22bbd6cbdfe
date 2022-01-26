@@ -73,6 +73,30 @@
       },
       "revId": "db1cd3e879f4825dc39a17dde346a22bbd6cbdfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f63e85_636f475f",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-01-26T14:55:34Z",
+      "side": 1,
+      "message": "Thanks for reviewing, i\u0027ve updated the comment.",
+      "parentUuid": "1dce469a_025179fb",
+      "range": {
+        "startLine": 502,
+        "startChar": 1,
+        "endLine": 505,
+        "endChar": 19
+      },
+      "revId": "db1cd3e879f4825dc39a17dde346a22bbd6cbdfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
