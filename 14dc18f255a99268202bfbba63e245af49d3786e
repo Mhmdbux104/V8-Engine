@@ -134,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b24f62_55269d0c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:40:00Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, replaced with a IsConstructorScope() helper and made the conditions clearer.",
+      "parentUuid": "a94c0bb7_d956949d",
+      "range": {
+        "startLine": 1438,
+        "startChar": 11,
+        "endLine": 1438,
+        "endChar": 27
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b75e464_f5006ea9",
@@ -147,6 +171,24 @@
       "writtenOn": "2021-11-12T21:45:50Z",
       "side": 1,
       "message": "Nit: In the comment, capitalize \u0027We\u0027 and end with period.",
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed3706d_cd5527ac",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b75e464_f5006ea9",
       "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c91d98_52781cc7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5615,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:40:00Z",
+      "side": 1,
+      "message": "I have restructured the conditions here to make it clearer and modified the calculation of the skip bit to make it more reliable for nested supers.",
+      "parentUuid": "d93a5c22_9ceb79f3",
+      "range": {
+        "startLine": 5615,
+        "startChar": 6,
+        "endLine": 5615,
+        "endChar": 65
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b353790c_84eabfed",
@@ -283,6 +349,30 @@
       "writtenOn": "2021-11-12T07:39:48Z",
       "side": 1,
       "message": "Could this if clause be an \"else\" for the \"if (info()-\u003eliteral()-\u003eclass_scope_has_private_brand())\" above? Here it looks like we might overwrite class_scope_with_brand, except that this DCHECK assures us we won\u0027t.",
+      "range": {
+        "startLine": 5616,
+        "startChar": 4,
+        "endLine": 5616,
+        "endChar": 64
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916670db_e3476769",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5616,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:40:00Z",
+      "side": 1,
+      "message": "I restructured the conditions here to be primarily based on IsClassConstructor(), and added some comments, hopefully it\u0027s clearer now.",
+      "parentUuid": "b353790c_84eabfed",
       "range": {
         "startLine": 5616,
         "startChar": 4,
@@ -316,6 +406,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "381bef82_1c181f9a",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ba42fc_a51acaf8",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 22
+      },
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f50ecb_a38c4e71",
@@ -329,6 +443,24 @@
       "writtenOn": "2021-11-12T21:45:50Z",
       "side": 1,
       "message": "Nit: extra empty line at the top.",
+      "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a1963be_feb403eb",
+        "filename": "test/mjsunit/harmony/private-brand-nested-super.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-01-26T15:40:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f50ecb_a38c4e71",
       "revId": "14dc18f255a99268202bfbba63e245af49d3786e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
