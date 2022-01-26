@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL.",
       "revId": "6b86724851ec7c59d684c7cf45bf5d5d0e7aa712",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757eeab2_a85c622e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-26T17:03:41Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "6b86724851ec7c59d684c7cf45bf5d5d0e7aa712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3d1b85_e1690a67",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-26T17:03:41Z",
+      "side": 1,
+      "message": "nit: The old code needed 13 bytes per type. As written, this struct needs 24 bytes (due to padding-to-alignment of each field). You can bring its size down to 16 bytes by reordering its fields: full pointer first, enum+uint32 after, so that the latter two can get packed tightly.\n\n(In theory we could squeeze them even more: 20 bits are enough for the supertype (capped to 1M per spec), 2 bits for the kind, but that won\u0027t change overall object size, so we can keep it simple instead.)",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 21
+      },
+      "revId": "6b86724851ec7c59d684c7cf45bf5d5d0e7aa712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
