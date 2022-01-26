@@ -247,6 +247,9 @@ consts_misc = [
   'value': 'SimpleNumberDictionaryShape::kEntrySize' },
 
     { 'name': 'type_JSError__JS_ERROR_TYPE', 'value': 'JS_ERROR_TYPE' },
+
+    { 'name': 'class_MegaDomHandler__accessor__weak',
+  'value': 'MegaDomHandler::kAccessorOffset'},
 ];
 
 #

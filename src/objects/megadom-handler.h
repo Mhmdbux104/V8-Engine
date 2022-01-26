@@ -21,6 +21,8 @@ class MegaDomHandler
   void BriefPrintDetails(std::ostream& os);
   class BodyDescriptor;
 
+  DECL_ACCESSORS(accessor, MaybeObject)
+
   TQ_OBJECT_CONSTRUCTORS(MegaDomHandler)
 };
 
