@@ -267,6 +267,24 @@
       "parentUuid": "c7eff39c_505e2a9d",
       "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98d5ce7_cbaf137c",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b15fe9ab_2be315b1",
+      "revId": "91cb779aa3e6d23326f2d3458d5af5f06761453d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

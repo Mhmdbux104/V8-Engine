@@ -33,6 +33,195 @@
       "message": "owner lgtm for ast/debug etc. Please wait for Igor\u0027s review.",
       "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2bb8f2_06a9d127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "058b66b0_d2766aae",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Just IsName(key).\n// We never delete entries from the NameToIndexHashTable, so the key\n// is never the hole.",
+      "range": {
+        "startLine": 8527,
+        "startChar": 44,
+        "endLine": 8527,
+        "endChar": 55
+      },
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d428665b_d81fb5ce",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6274,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Does it make sense to add DCHECK_LE(0, Smi::ToInt(value)) ?",
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b4e608_389d9fc2",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "This could be just an InternalIndex to avoid conversions back and forth.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 7
+      },
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7598c61_cc8b49f0",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Just GetReadOnlyRoots().",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715e96d9_541b2ea2",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Given the complexity of the method I\u0027d suggest to hoist the max_index computation out of the loop.",
+      "range": {
+        "startLine": 100,
+        "startChar": 22,
+        "endLine": 100,
+        "endChar": 41
+      },
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a52052f_38c786d5",
+        "filename": "src/objects/scope-info-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Please hoist this out of the loop. You could even inline the roots() method.",
+      "range": {
+        "startLine": 102,
+        "startChar": 26,
+        "endLine": 102,
+        "endChar": 33
+      },
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6b38f42_847964e0",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Add() returns a potentially reallocated table. Please add a (D)CHECK that the reallocation didn\u0027t actually happen (because we allocated it big enough for all the elements we\u0027d like to put there).",
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f4fe32_b2358884",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T15:46:49Z",
+      "side": 1,
+      "message": "Idea for further improvement: it might help hoisting cage_base computation out of the loop and passing it to ContextInlinedLocalName().",
+      "range": {
+        "startLine": 931,
+        "startChar": 40,
+        "endLine": 931,
+        "endChar": 41
+      },
+      "revId": "da9e2f99700e2f58840d45d01403dba5140a8fb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
