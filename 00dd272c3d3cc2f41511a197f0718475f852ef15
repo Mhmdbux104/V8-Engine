@@ -16,6 +16,24 @@
       "message": "Notice, on later CLs, we will reuse this macro and add the following two lines\nIMPL_FROM_FIELDS_ABSTRACT_OPERATION(YearMonth, yearMonth)\nIMPL_FROM_FIELDS_ABSTRACT_OPERATION(MonthDay, monthDay)\nI cannot add it here in this CL because they are not used in this CLs.",
       "revId": "00dd272c3d3cc2f41511a197f0718475f852ef15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d520f4be_02d85dd3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-27T17:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ee159b_7e0142d2",
+      "revId": "00dd272c3d3cc2f41511a197f0718475f852ef15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
