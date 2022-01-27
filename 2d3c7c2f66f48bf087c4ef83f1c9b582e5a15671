@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9115629e_92aecfb2",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f84fe5_68958a09",
+      "range": {
+        "startLine": 624,
+        "startChar": 19,
+        "endLine": 624,
+        "endChar": 30
+      },
+      "revId": "2d3c7c2f66f48bf087c4ef83f1c9b582e5a15671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db7a538c_09ca58b6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-27T09:31:15Z",
       "side": 1,
       "message": "you don\u0027t need these asserts, KeyedLoadICTrampolineDescriptor::registers() is already checked to not have overlap.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "2d3c7c2f66f48bf087c4ef83f1c9b582e5a15671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fc517f_4e49d5b9",
+        "filename": "src/codegen/x64/interface-descriptors-x64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T10:25:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db7a538c_09ca58b6",
       "range": {
         "startLine": 92,
         "startChar": 2,
