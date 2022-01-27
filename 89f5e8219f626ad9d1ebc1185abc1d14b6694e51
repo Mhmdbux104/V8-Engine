@@ -56,6 +56,30 @@
       },
       "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9202b4_140c9d00",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-27T19:18:24Z",
+      "side": 1,
+      "message": "I think this is where it\u0027s allowed \"globally\" (in the baseline policy):\nhttps://source.chromium.org/chromium/chromium/src/+/main:sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc;l\u003d138;drc\u003dc67d9954482723e16d0abc8ca2a648b1c44207d5\n\nI\u0027ll see if I can compile a custom chromium and run that in a PKU-enabled VM.",
+      "parentUuid": "b18f1452_2ee7d212",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
