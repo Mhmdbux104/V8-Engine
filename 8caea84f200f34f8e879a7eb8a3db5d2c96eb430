@@ -16,6 +16,322 @@
       "message": "Jakob, PTAL.\nTobias, please approve node-properties.cc and loop-analysis.cc.",
       "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dc0f26_436c4a0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "LGTM with a bunch of mostly minor comments.",
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc8a7cc_09ddf334",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "Couldn\u0027t you make this unconditional if you moved this line right before the call in line 733?\nAs it stands, IIUC, there\u0027s a semantic difference between an explicit and implicit 1-element recgroups (at the supertype check in line 660), which seems surprising.",
+      "range": {
+        "startLine": 563,
+        "startChar": 6,
+        "endLine": 563,
+        "endChar": 44
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dcfd976_39014311",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "nit: let\u0027s be consistent here with lines 572 and 576: either call them all `type`, or `f`/`s`/`a` (for Function, Struct, Array), or `sig`/`type`/`type` (as the respective second half of the class name, like in `consume_nominal_type_definition` below).",
+      "range": {
+        "startLine": 568,
+        "startChar": 27,
+        "endLine": 568,
+        "endChar": 28
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c664d7_a2e5b661",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "nit: since there\u0027s only one non-default case, I\u0027d find\n\n  if (kind \u003d\u003d kWasmSubtypeCode) {\n    ...\n  } else {\n    ...\n  }\n\nslightly simpler, but I don\u0027t feel strongly about it if you prefer to keep the `switch`.",
+      "range": {
+        "startLine": 652,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 17
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9ae50a5_de54f97d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "Please provide a description, e.g. `(1, \"supertypes\")`",
+      "range": {
+        "startLine": 654,
+        "startChar": 21,
+        "endLine": 654,
+        "endChar": 24
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae7dd36_1e779388",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "nit: here, too, consider if/else instead of single-case switch.",
+      "range": {
+        "startLine": 712,
+        "startChar": 10,
+        "endLine": 712,
+        "endChar": 23
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99acb0a_0ad8255d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "This is indeed *extremely* unlikely, as it\u0027s ruled out by lines 678 and 687 :-)",
+      "range": {
+        "startLine": 714,
+        "startChar": 14,
+        "endLine": 714,
+        "endChar": 61
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288fcb2f_81defb3c",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "Please provide a description, e.g. `(1, \"rec group\")`. That\u0027s helpful when staring at `--trace-wasm-decoder` output.",
+      "range": {
+        "startLine": 720,
+        "startChar": 27,
+        "endLine": 720,
+        "endChar": 30
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ff660e_d7ecaf97",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "We\u0027ll need an additional check for the overall types count (across all groups), maybe:\n\n  if (module_-\u003etypes.size() + group_size \u003e kV8MaxWasmTypes) {\n    errorf(...);\n  }",
+      "range": {
+        "startLine": 722,
+        "startChar": 56,
+        "endLine": 722,
+        "endChar": 71
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edd5d70b_a3d7972b",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "nit: this part of the comment doesn\u0027t seem to apply? Which kinda makes the entire comment useless.",
+      "range": {
+        "startLine": 293,
+        "startChar": 22,
+        "endLine": 293,
+        "endChar": 47
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee15089_139ab816",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "no, this isn\u0027t the count",
+      "range": {
+        "startLine": 605,
+        "startChar": 58,
+        "endLine": 605,
+        "endChar": 63
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6820f33a_e10190fc",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "What does \"Abs\" mean? Do you mean \"Impl\"?",
+      "range": {
+        "startLine": 186,
+        "startChar": 21,
+        "endLine": 186,
+        "endChar": 24
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1515c949_5c16eea8",
+        "filename": "test/inspector/debugger/wasm-gc-breakpoints.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "groups?",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7614ab93_4645fee9",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T12:54:06Z",
+      "side": 1,
+      "message": "Impl?",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 21
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
