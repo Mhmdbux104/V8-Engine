@@ -16,6 +16,69 @@
       "message": "PTAL. This is a refactoring to prepare the next CL, but I also like it in isolation :) ",
       "revId": "7c9a30fd89b2b115db996e0b1b15fa2c7e98cfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725d0f93_8e5fee02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T17:10:11Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "7c9a30fd89b2b115db996e0b1b15fa2c7e98cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44687b42_e0a39444",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T17:10:11Z",
+      "side": 1,
+      "message": "nit: consider reversing the condition to reduce indentation:\n\n  if (!pkey_alloc) return kNoMemoryProtectionKey;\n  // If there is...\n\n(I don\u0027t feel strongly about this.)",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 19
+      },
+      "revId": "7c9a30fd89b2b115db996e0b1b15fa2c7e98cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d286401a_c8717f93",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T17:10:11Z",
+      "side": 1,
+      "message": "Why is this `#if` still needed, contrary to all the others?",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 53
+      },
+      "revId": "7c9a30fd89b2b115db996e0b1b15fa2c7e98cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
