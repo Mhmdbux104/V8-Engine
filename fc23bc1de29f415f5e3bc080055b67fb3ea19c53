@@ -16,6 +16,24 @@
       "message": "Hi Shu-yu,\n\nUsing the `--shared-string-table` flag on PPC/S390 crashes d8 with a segfault, I believe it might be due to not having shared-cage ported over yet?\n\nOn a debug build this check will fail: https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/execution/isolate.cc#3101\n\nShould we just skip the newly added `shared-string.js` test for now or a different workaround is needed?\n",
       "revId": "fc23bc1de29f415f5e3bc080055b67fb3ea19c53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35628ded_35409e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-27T17:30:41Z",
+      "side": 1,
+      "message": "Hi Milad, sorry for the inconvenience. I\u0027m working on a fix CL right now to correctly skip the test on build configs that won\u0027t support JS shared memory features.",
+      "parentUuid": "119b5e7a_d530adff",
+      "revId": "fc23bc1de29f415f5e3bc080055b67fb3ea19c53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
