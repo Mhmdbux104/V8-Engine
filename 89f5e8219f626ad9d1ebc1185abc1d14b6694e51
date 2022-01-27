@@ -16,6 +16,46 @@
       "message": "PTAL. I didn\u0027t find a way to check for Linux vs ChromeOS. For some reason only ChromeOS seems affected by the issue. We probably do not lose much by also excluding Linux users on a kernel \u003c5.13, but it might still be quite a few (e.g. on Ubuntu 20.04 LTS).",
       "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e921898e_80aaf201",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T19:14:33Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18f1452_2ee7d212",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-27T19:14:33Z",
+      "side": 1,
+      "message": "This syscall appears to be allowed by the renderer sandbox:\nhttps://source.chromium.org/chromium/chromium/src/+/main:sandbox/policy/linux/bpf_renderer_policy_linux.cc;l\u003d99?q\u003d__NR_uname\u0026ss\u003dchromium%2Fchromium%2Fsrc\u0026start\u003d21\nBut it might make sense to manually test that before landing this CL. I guess we\u0027ll also have to worry about non-renderer processes that run V8 (the proxy resolver comes to mind; does pdfium run in a renderer or elsewhere?).",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
