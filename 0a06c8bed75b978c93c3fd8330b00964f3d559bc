@@ -93,6 +93,30 @@
       },
       "revId": "0a06c8bed75b978c93c3fd8330b00964f3d559bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ebeda4_0678b8cc",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T15:22:53Z",
+      "side": 1,
+      "message": "Previously I thought we can make \"KeyedLoad\" a base version, \"KeyedLoadBaseline\" and \"KeyedLoadWithVector\" depends on its registers allocations. But in PS 11 I make \"KeyedLoadBaseline\" the base version because this is where we want to match the accumulator register.\n\nSo \"KeyedHasIC\" is no longer required because \"KeyedHasICWithVector\" depends directly on \"KeyedHasICBaseline\". Does this make sense?",
+      "parentUuid": "f71a775b_a98225da",
+      "range": {
+        "startLine": 660,
+        "startChar": 26,
+        "endLine": 660,
+        "endChar": 36
+      },
+      "revId": "0a06c8bed75b978c93c3fd8330b00964f3d559bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
