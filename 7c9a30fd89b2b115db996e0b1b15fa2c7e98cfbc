@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483973fa_2e204b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-27T13:53:37Z",
+      "side": 1,
+      "message": "PTAL. This is a refactoring to prepare the next CL, but I also like it in isolation :) ",
+      "revId": "7c9a30fd89b2b115db996e0b1b15fa2c7e98cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
