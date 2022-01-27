@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef3ad5f_3768e6f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162220
+      },
+      "writtenOn": "2022-01-27T21:46:37Z",
+      "side": 1,
+      "message": "Is this ready for review? I was wondering why I didn\u0027t get an email for this, and I think the reason is that this is set as Work In Progress. When this is ready, please remove the WIP from the UI so I can get notified. Thanks!",
+      "revId": "12b657a3b75d34fa196c9ce7973cb2191a2829ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
