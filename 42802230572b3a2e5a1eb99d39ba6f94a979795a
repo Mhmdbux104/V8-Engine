@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ceac16_0ed88d1a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T09:00:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b52ac8_b05c2c03",
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d51693f4_c137c81e",
@@ -72,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c31feea_d7c8a4ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T09:00:12Z",
+      "side": 1,
+      "message": "Done for KeyedLoadIC/KeyedLoadICBaseline, KeyedHasIC/KeyedHasICBaseline",
+      "parentUuid": "9fae7c1a_a845b319",
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "783f0732_0d6664a1",
         "filename": "src/codegen/x64/interface-descriptors-x64-inl.h",
         "patchSetId": 4
@@ -83,6 +119,30 @@
       "writtenOn": "2022-01-26T09:30:45Z",
       "side": 1,
       "message": "did you check whether this affects TurboFan generated code quality?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 75
+      },
+      "revId": "42802230572b3a2e5a1eb99d39ba6f94a979795a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afc77cd_e5a05d1c",
+        "filename": "src/codegen/x64/interface-descriptors-x64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T09:00:12Z",
+      "side": 1,
+      "message": "I checked the JITed code of below JS function\n\nfunction foo(a){ return Typeof(a); }\n\nAnd there is no difference except for the allocated register.",
+      "parentUuid": "783f0732_0d6664a1",
       "range": {
         "startLine": 134,
         "startChar": 0,
