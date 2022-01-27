@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2ca7a24_244cc63d",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-01-27T13:16:21Z",
+      "side": 1,
+      "message": "Ouch, that\u0027s unfortunate. Then you can change the TODO comment above to an explanatory one.\n\nNot sure what\u0027s faster, but probably doing less work is better and thus it might still make sense to do LSR by lesser amount and don\u0027t do LSL in the load operation.",
+      "parentUuid": "c66a8eb5_159a392e",
+      "revId": "9a4a57b270cc9999ae81df5169449f730e3c3d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3e0a6e4_0bb19b0e",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 5
