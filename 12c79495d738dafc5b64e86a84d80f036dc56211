@@ -34,6 +34,24 @@
       "parentUuid": "1b593421_a948fdd9",
       "revId": "12c79495d738dafc5b64e86a84d80f036dc56211",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb91003_f899169f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-01-27T06:49:12Z",
+      "side": 0,
+      "message": "Ack, thanks! still lgtm.",
+      "parentUuid": "e6ae92d7_c85b5843",
+      "revId": "12c79495d738dafc5b64e86a84d80f036dc56211",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
