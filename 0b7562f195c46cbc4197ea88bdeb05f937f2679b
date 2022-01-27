@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71c99b58_5b253bba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-27T05:28:08Z",
+      "side": 1,
+      "message": "ishell@ for main review, marja@ for OWNER stamp\n\nThis is a workaround that fixes the external code space bot failure: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20external%20code%20space%20-%20debug/2929/overview\n\nishell@, the bug is that for short builtin calls, we decide to remap builtins depending on how much memory the Isolate\u0027s heap has. If we have a shared Isolate, that\u0027s always created first. If it happens the shared Isolate doesn\u0027t have its heap configured to be large enough to remap builtins for short builtin calls, and subsequent client Isolates *do* have their heaps configured large enough, it\u0027s the case with ext-code-space that the shared Isolate\u0027s CodeDataContainers\u0027 code_entry_point() point to un-remapped builtins, which end up causing the DCHECK to fail on teardown because the underlying Code objects point to the remapped builtins.\n\nThis CL works around by configuring the shared Isolate to have higher heap limits.\n\nWhat do you think a proper fix entails? Should we just CHECK on client Isolate creation that its enable_short_builtin_calls_ value must match the shared Isolate\u0027s, otherwise it\u0027s user error?",
+      "revId": "0b7562f195c46cbc4197ea88bdeb05f937f2679b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
