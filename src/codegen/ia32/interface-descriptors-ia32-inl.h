@@ -60,6 +60,34 @@ constexpr Register LoadDescriptor::SlotRegister() { return eax; }
 constexpr Register LoadWithVectorDescriptor::VectorRegister() { return no_reg; }
 
 // static
+constexpr Register KeyedLoadICDescriptor::ReceiverRegister() { return edx; }
+// static
+constexpr Register KeyedLoadICDescriptor::NameRegister() {
+  return kInterpreterAccumulatorRegister;
+}
+// static
+constexpr Register KeyedLoadICDescriptor::SlotRegister() { return ecx; }
+
+// static
+constexpr Register KeyedLoadICWithVectorDescriptor::VectorRegister() {
+  return no_reg;
+}
+
+// static
+constexpr Register KeyedHasICDescriptor::ReceiverRegister() {
+  return kInterpreterAccumulatorRegister;
+}
+// static
+constexpr Register KeyedHasICDescriptor::NameRegister() { return edx; }
+// static
+constexpr Register KeyedHasICDescriptor::SlotRegister() { return ecx; }
+
+// static
+constexpr Register KeyedHasICWithVectorDescriptor::VectorRegister() {
+  return no_reg;
+}
+
+// static
 constexpr Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return edi;
@@ -105,7 +133,7 @@ constexpr Register BaselineLeaveFrameDescriptor::WeightRegister() {
 constexpr Register TypeConversionDescriptor::ArgumentRegister() { return eax; }
 
 // static
-constexpr auto TypeofDescriptor::registers() { return RegisterArray(ecx); }
+constexpr auto TypeofDescriptor::registers() { return RegisterArray(eax); }
 
 // static
 constexpr auto CallTrampolineDescriptor::registers() {
@@ -220,6 +248,11 @@ constexpr auto BinaryOpDescriptor::registers() {
 // static
 constexpr auto BinaryOp_BaselineDescriptor::registers() {
   return RegisterArray(edx, eax, ecx);
+}
+
+// static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  return RegisterArray(eax, edx, ecx);
 }
 
 // static
