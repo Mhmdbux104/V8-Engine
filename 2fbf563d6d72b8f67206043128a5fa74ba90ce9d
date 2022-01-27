@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ca59a9_093f0314",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-27T12:41:47Z",
+      "side": 1,
+      "message": "consistent with LoadIC would be \"KeyedLoadWithVector\"",
+      "range": {
+        "startLine": 624,
+        "startChar": 19,
+        "endLine": 624,
+        "endChar": 40
+      },
+      "revId": "2fbf563d6d72b8f67206043128a5fa74ba90ce9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
