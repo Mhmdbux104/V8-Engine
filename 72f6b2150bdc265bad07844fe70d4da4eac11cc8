@@ -22,6 +22,30 @@
       },
       "revId": "72f6b2150bdc265bad07844fe70d4da4eac11cc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914fceed_464fa216",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 0,
+      "message": "Subtyping of reference types will never happen without at least typed-funcref. The distinction existed because typed-funcref does not include function subtyping. I think we should drop that distinction to make our lives easier.",
+      "parentUuid": "32b3c237_720173b8",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 23
+      },
+      "revId": "72f6b2150bdc265bad07844fe70d4da4eac11cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

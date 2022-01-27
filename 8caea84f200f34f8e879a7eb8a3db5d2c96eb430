@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028aed9d_b1c3db08",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. In fact, this should be removed altogether, because even a single type is not self-recursive unless wrapped in a recursive group.",
+      "parentUuid": "4bc8a7cc_09ddf334",
+      "range": {
+        "startLine": 563,
+        "startChar": 6,
+        "endLine": 563,
+        "endChar": 44
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dcfd976_39014311",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-27T12:54:06Z",
       "side": 1,
       "message": "nit: let\u0027s be consistent here with lines 572 and 576: either call them all `type`, or `f`/`s`/`a` (for Function, Struct, Array), or `sig`/`type`/`type` (as the respective second half of the class name, like in `consume_nominal_type_definition` below).",
+      "range": {
+        "startLine": 568,
+        "startChar": 27,
+        "endLine": 568,
+        "endChar": 28
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc939e83_0f4e117d",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dcfd976_39014311",
       "range": {
         "startLine": 568,
         "startChar": 27,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60b0012a_19a88a49",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32c664d7_a2e5b661",
+      "range": {
+        "startLine": 652,
+        "startChar": 4,
+        "endLine": 652,
+        "endChar": 17
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9ae50a5_de54f97d",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-01-27T12:54:06Z",
       "side": 1,
       "message": "Please provide a description, e.g. `(1, \"supertypes\")`",
+      "range": {
+        "startLine": 654,
+        "startChar": 21,
+        "endLine": 654,
+        "endChar": 24
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c3d5c9_89c1e627",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9ae50a5_de54f97d",
       "range": {
         "startLine": 654,
         "startChar": 21,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce8572f_2d017455",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cae7dd36_1e779388",
+      "range": {
+        "startLine": 712,
+        "startChar": 10,
+        "endLine": 712,
+        "endChar": 23
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99acb0a_0ad8255d",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-01-27T12:54:06Z",
       "side": 1,
       "message": "This is indeed *extremely* unlikely, as it\u0027s ruled out by lines 678 and 687 :-)",
+      "range": {
+        "startLine": 714,
+        "startChar": 14,
+        "endLine": 714,
+        "endChar": 61
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07729e7_c3f25913",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d99acb0a_0ad8255d",
       "range": {
         "startLine": 714,
         "startChar": 14,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e344704_0bbc8630",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288fcb2f_81defb3c",
+      "range": {
+        "startLine": 720,
+        "startChar": 27,
+        "endLine": 720,
+        "endChar": 30
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ff660e_d7ecaf97",
@@ -209,6 +377,30 @@
       "writtenOn": "2022-01-27T12:54:06Z",
       "side": 1,
       "message": "We\u0027ll need an additional check for the overall types count (across all groups), maybe:\n\n  if (module_-\u003etypes.size() + group_size \u003e kV8MaxWasmTypes) {\n    errorf(...);\n  }",
+      "range": {
+        "startLine": 722,
+        "startChar": 56,
+        "endLine": 722,
+        "endChar": 71
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b742cac9_26eadc57",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ff660e_d7ecaf97",
       "range": {
         "startLine": 722,
         "startChar": 56,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80698ab_73c5d856",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edd5d70b_a3d7972b",
+      "range": {
+        "startLine": 293,
+        "startChar": 22,
+        "endLine": 293,
+        "endChar": 47
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cee15089_139ab816",
@@ -255,6 +471,30 @@
       "writtenOn": "2022-01-27T12:54:06Z",
       "side": 1,
       "message": "no, this isn\u0027t the count",
+      "range": {
+        "startLine": 605,
+        "startChar": 58,
+        "endLine": 605,
+        "endChar": 63
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6ebf13_f66c11a3",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee15089_139ab816",
       "range": {
         "startLine": 605,
         "startChar": 58,
@@ -288,6 +528,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "988b5b8c_c7ce91a4",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "\"Abs\" as in abstract, but I agree that Impl is better.",
+      "parentUuid": "6820f33a_e10190fc",
+      "range": {
+        "startLine": 186,
+        "startChar": 21,
+        "endLine": 186,
+        "endChar": 24
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1515c949_5c16eea8",
@@ -311,6 +575,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3368a144_d6f989b4",
+        "filename": "test/inspector/debugger/wasm-gc-breakpoints.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Elements of the type section can be groups or individual types. Changing it to \"type section entries\".",
+      "parentUuid": "1515c949_5c16eea8",
+      "range": {
+        "startLine": 18,
+        "startChar": 22,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7614ab93_4645fee9",
@@ -324,6 +612,30 @@
       "writtenOn": "2022-01-27T12:54:06Z",
       "side": 1,
       "message": "Impl?",
+      "range": {
+        "startLine": 179,
+        "startChar": 18,
+        "endLine": 179,
+        "endChar": 21
+      },
+      "revId": "8caea84f200f34f8e879a7eb8a3db5d2c96eb430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcd5c80_68b9bef2",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-27T16:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7614ab93_4645fee9",
       "range": {
         "startLine": 179,
         "startChar": 18,
