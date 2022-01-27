@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "838086ce77b7ffef06d32866123575d986887e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4b7b3d_a9b224f6",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-27T09:19:43Z",
+      "side": 1,
+      "message": "This uses the old Map for iteration, right? Maybe wee should add a comment here and in the CODE_SPACE branch that this is intentional and fine as the contents are the same?",
+      "range": {
+        "startLine": 1559,
+        "startChar": 26,
+        "endLine": 1559,
+        "endChar": 29
+      },
+      "revId": "838086ce77b7ffef06d32866123575d986887e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238224b3_f56b97d9",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-27T09:19:43Z",
+      "side": 1,
+      "message": "This should break? SizeFromMap(fwd) should not work?",
+      "range": {
+        "startLine": 392,
+        "startChar": 22,
+        "endLine": 392,
+        "endChar": 33
+      },
+      "revId": "838086ce77b7ffef06d32866123575d986887e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
