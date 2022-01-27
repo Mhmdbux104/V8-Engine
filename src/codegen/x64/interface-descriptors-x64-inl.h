@@ -88,6 +88,48 @@ constexpr Register LoadDescriptor::SlotRegister() { return rax; }
 constexpr Register LoadWithVectorDescriptor::VectorRegister() { return rbx; }
 
 // static
+constexpr Register KeyedLoadICTrampolineDescriptor::ReceiverRegister() {
+  STATIC_ASSERT(rdx != kInterpreterAccumulatorRegister);
+  return rdx;
+}
+// static
+constexpr Register KeyedLoadICTrampolineDescriptor::NameRegister() {
+  return kInterpreterAccumulatorRegister;
+}
+// static
+constexpr Register KeyedLoadICTrampolineDescriptor::SlotRegister() {
+  STATIC_ASSERT(rcx != kInterpreterAccumulatorRegister);
+  return rcx;
+}
+
+// static
+constexpr Register KeyedLoadICDescriptor::VectorRegister() {
+  STATIC_ASSERT(rbx != kInterpreterAccumulatorRegister);
+  return rbx;
+}
+
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::ReceiverRegister() {
+  return kInterpreterAccumulatorRegister;
+}
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::NameRegister() {
+  STATIC_ASSERT(rdx != kInterpreterAccumulatorRegister);
+  return rdx;
+}
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::SlotRegister() {
+  STATIC_ASSERT(rcx != kInterpreterAccumulatorRegister);
+  return rcx;
+}
+
+// static
+constexpr Register KeyedHasICDescriptor::VectorRegister() {
+  STATIC_ASSERT(rbx != kInterpreterAccumulatorRegister);
+  return rbx;
+}
+
+// static
 constexpr Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return rdi;
@@ -131,7 +173,7 @@ constexpr Register BaselineLeaveFrameDescriptor::WeightRegister() {
 constexpr Register TypeConversionDescriptor::ArgumentRegister() { return rax; }
 
 // static
-constexpr auto TypeofDescriptor::registers() { return RegisterArray(rbx); }
+constexpr auto TypeofDescriptor::registers() { return RegisterArray(rax); }
 
 // static
 constexpr auto CallTrampolineDescriptor::registers() {
@@ -245,6 +287,11 @@ constexpr auto Compare_BaselineDescriptor::registers() {
 // static
 constexpr auto BinaryOp_BaselineDescriptor::registers() {
   return RegisterArray(rdx, rax, rbx);
+}
+
+// static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  return RegisterArray(rax, rdx, rbx);
 }
 
 // static
