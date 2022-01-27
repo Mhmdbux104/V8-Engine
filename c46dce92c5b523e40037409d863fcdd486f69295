@@ -16,6 +16,23 @@
       "message": "PTAL (still catching up with previous releases)",
       "revId": "c46dce92c5b523e40037409d863fcdd486f69295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d6fae3_ed988b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-27T08:00:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c46dce92c5b523e40037409d863fcdd486f69295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
