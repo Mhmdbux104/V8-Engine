@@ -212,8 +212,7 @@ class BuiltinWasmWrapperConstants : public TypedFrameConstants {
       TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
 };
 
-class ReturnPromiseOnSuspendFrameConstants
-    : public BuiltinWasmWrapperConstants {
+class StackSwitchFrameConstants : public BuiltinWasmWrapperConstants {
  public:
   static constexpr int kParamCountOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
   static constexpr int kSpillAreaSize =
