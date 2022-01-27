@@ -141,6 +141,30 @@
       },
       "revId": "0a06c8bed75b978c93c3fd8330b00964f3d559bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b3e45b_3c870290",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-01-27T16:09:41Z",
+      "side": 1,
+      "message": "Before this CL KeyedHasIC used LoadWithVectorDescriptor which has a context, and KeyedHasICBaseline used LoadBaselineDescriptor which doesn\u0027t. \n\nIn this CL I did not change this in the added Descriptors KeyedHasICWithVectorDescriptor and KeyedHasICBaselineDescriptor, and just make former one use the defined registers in the latter:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3416544/11/src/codegen/interface-descriptors-inl.h#483",
+      "parentUuid": "4bbe946f_cb16ab40",
+      "range": {
+        "startLine": 660,
+        "startChar": 26,
+        "endLine": 660,
+        "endChar": 36
+      },
+      "revId": "0a06c8bed75b978c93c3fd8330b00964f3d559bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
