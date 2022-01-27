@@ -60,6 +60,42 @@ constexpr Register LoadDescriptor::SlotRegister() { return eax; }
 constexpr Register LoadWithVectorDescriptor::VectorRegister() { return no_reg; }
 
 // static
+constexpr Register KeyedLoadICTrampolineDescriptor::ReceiverRegister() {
+  STATIC_ASSERT(edx != kInterpreterAccumulatorRegister);
+  return edx;
+}
+// static
+constexpr Register KeyedLoadICTrampolineDescriptor::NameRegister() {
+  return kInterpreterAccumulatorRegister;
+}
+// static
+constexpr Register KeyedLoadICTrampolineDescriptor::SlotRegister() {
+  STATIC_ASSERT(ecx != kInterpreterAccumulatorRegister);
+  return ecx;
+}
+
+// static
+constexpr Register KeyedLoadICDescriptor::VectorRegister() { return no_reg; }
+
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::ReceiverRegister() {
+  return kInterpreterAccumulatorRegister;
+}
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::NameRegister() {
+  STATIC_ASSERT(edx != kInterpreterAccumulatorRegister);
+  return edx;
+}
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::SlotRegister() {
+  STATIC_ASSERT(ecx != kInterpreterAccumulatorRegister);
+  return ecx;
+}
+
+// static
+constexpr Register KeyedHasICDescriptor::VectorRegister() { return no_reg; }
+
+// static
 constexpr Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return edi;
@@ -105,7 +141,7 @@ constexpr Register BaselineLeaveFrameDescriptor::WeightRegister() {
 constexpr Register TypeConversionDescriptor::ArgumentRegister() { return eax; }
 
 // static
-constexpr auto TypeofDescriptor::registers() { return RegisterArray(ecx); }
+constexpr auto TypeofDescriptor::registers() { return RegisterArray(eax); }
 
 // static
 constexpr auto CallTrampolineDescriptor::registers() {
@@ -220,6 +256,11 @@ constexpr auto BinaryOpDescriptor::registers() {
 // static
 constexpr auto BinaryOp_BaselineDescriptor::registers() {
   return RegisterArray(edx, eax, ecx);
+}
+
+// static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  return RegisterArray(eax, edx, ecx);
 }
 
 // static

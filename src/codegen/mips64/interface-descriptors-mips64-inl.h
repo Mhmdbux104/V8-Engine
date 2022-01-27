@@ -61,6 +61,32 @@ constexpr Register LoadDescriptor::NameRegister() { return a2; }
 constexpr Register LoadDescriptor::SlotRegister() { return a0; }
 
 // static
+constexpr Register KeyedLoadICTrampolineDescriptor::ReceiverRegister() {
+  LoadDescriptor::ReceiverRegister();
+}
+// static
+constexpr Register KeyedLoadICTrampolineDescriptor::NameRegister() {
+  LoadDescriptor::NameRegister();
+}
+// static
+constexpr Register KeyedLoadICTrampolineDescriptor::SlotRegister() {
+  LoadDescriptor::SlotRegister();
+}
+
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::ReceiverRegister() {
+  LoadDescriptor::ReceiverRegister();
+}
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::NameRegister() {
+  LoadDescriptor::NameRegister();
+}
+// static
+constexpr Register KeyedHasICTrampolineDescriptor::SlotRegister() {
+  LoadDescriptor::SlotRegister();
+}
+
+// static
 constexpr Register LoadWithVectorDescriptor::VectorRegister() { return a3; }
 
 // static
@@ -222,6 +248,11 @@ constexpr auto BinaryOp_BaselineDescriptor::registers() {
   // a0: right operand
   // a2: feedback slot
   return RegisterArray(a1, a0, a2);
+}
+
+// static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  return BinaryOp_BaselineDescriptor::registers();
 }
 
 // static
