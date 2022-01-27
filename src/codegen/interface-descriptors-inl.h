@@ -457,6 +457,32 @@ constexpr auto LoadWithVectorDescriptor::registers() {
 }
 
 // static
+constexpr auto KeyedLoadICTrampolineDescriptor::registers() {
+  return RegisterArray(ReceiverRegister(), NameRegister(), SlotRegister());
+}
+
+// static
+constexpr auto KeyedLoadICDescriptor::registers() {
+  return RegisterArray(KeyedLoadICTrampolineDescriptor::ReceiverRegister(),
+                       KeyedLoadICTrampolineDescriptor::NameRegister(),
+                       KeyedLoadICTrampolineDescriptor::SlotRegister(),
+                       VectorRegister());
+}
+
+// static
+constexpr auto KeyedHasICTrampolineDescriptor::registers() {
+  return RegisterArray(ReceiverRegister(), NameRegister(), SlotRegister());
+}
+
+// static
+constexpr auto KeyedHasICDescriptor::registers() {
+  return RegisterArray(KeyedHasICTrampolineDescriptor::ReceiverRegister(),
+                       KeyedHasICTrampolineDescriptor::NameRegister(),
+                       KeyedHasICTrampolineDescriptor::SlotRegister(),
+                       VectorRegister());
+}
+
+// static
 constexpr auto StoreWithVectorDescriptor::registers() {
   return RegisterArray(StoreDescriptor::ReceiverRegister(),
                        StoreDescriptor::NameRegister(),
