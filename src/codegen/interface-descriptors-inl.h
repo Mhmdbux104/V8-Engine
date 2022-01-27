@@ -457,6 +457,30 @@ constexpr auto LoadWithVectorDescriptor::registers() {
 }
 
 // static
+constexpr auto KeyedLoadDescriptor::registers() {
+  return RegisterArray(ReceiverRegister(), NameRegister(), SlotRegister());
+}
+
+// static
+constexpr auto KeyedLoadWithVectorDescriptor::registers() {
+  return RegisterArray(KeyedLoadDescriptor::ReceiverRegister(),
+                       KeyedLoadDescriptor::NameRegister(),
+                       KeyedLoadDescriptor::SlotRegister(), VectorRegister());
+}
+
+// static
+constexpr auto KeyedHasICDescriptor::registers() {
+  return RegisterArray(ReceiverRegister(), NameRegister(), SlotRegister());
+}
+
+// static
+constexpr auto KeyedHasICWithVectorDescriptor::registers() {
+  return RegisterArray(KeyedHasICDescriptor::ReceiverRegister(),
+                       KeyedHasICDescriptor::NameRegister(),
+                       KeyedHasICDescriptor::SlotRegister(), VectorRegister());
+}
+
+// static
 constexpr auto StoreWithVectorDescriptor::registers() {
   return RegisterArray(StoreDescriptor::ReceiverRegister(),
                        StoreDescriptor::NameRegister(),

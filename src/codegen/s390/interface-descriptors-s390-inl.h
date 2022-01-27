@@ -64,6 +64,42 @@ constexpr Register LoadDescriptor::SlotRegister() { return r2; }
 constexpr Register LoadWithVectorDescriptor::VectorRegister() { return r5; }
 
 // static
+constexpr Register KeyedLoadDescriptor::ReceiverRegister() {
+  return LoadDescriptor::ReceiverRegister();
+}
+// static
+constexpr Register KeyedLoadDescriptor::NameRegister() {
+  return LoadDescriptor::NameRegister();
+}
+// static
+constexpr Register KeyedLoadDescriptor::SlotRegister() {
+  return LoadDescriptor::SlotRegister();
+}
+
+// static
+constexpr Register KeyedLoadWithVectorDescriptor::VectorRegister() {
+  return LoadWithVectorDescriptor::VectorRegister()
+}
+
+// static
+constexpr Register KeyedHasICDescriptor::ReceiverRegister() {
+  return LoadDescriptor::ReceiverRegister();
+}
+// static
+constexpr Register KeyedHasICDescriptor::NameRegister() {
+  return LoadDescriptor::NameRegister();
+}
+// static
+constexpr Register KeyedHasICDescriptor::SlotRegister() {
+  return LoadDescriptor::SlotRegister();
+}
+
+// static
+constexpr Register KeyedHasICWithVectorDescriptor::VectorRegister() {
+  return LoadWithVectorDescriptor::VectorRegister()
+}
+
+// static
 constexpr Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return r6;
@@ -220,6 +256,11 @@ constexpr auto BinaryOpDescriptor::registers() { return RegisterArray(r3, r2); }
 // static
 constexpr auto BinaryOp_BaselineDescriptor::registers() {
   return RegisterArray(r3, r2, r4);
+}
+
+// static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  return BinaryOp_BaselineDescriptor::registers();
 }
 
 // static
