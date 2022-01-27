@@ -16,6 +16,40 @@
       "message": "This fixes the flake shared-string.js test under --stress-snapshot, and should only affect testing code.",
       "revId": "4b201a044d5f5268b46b2ef2faa4aef5ffd5b9be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1726727_fcb8acc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-27T08:36:12Z",
+      "side": 1,
+      "message": "This makes sense, thanks. One optional nit.",
+      "revId": "4b201a044d5f5268b46b2ef2faa4aef5ffd5b9be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e90ecff_d37772a2",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-01-27T08:36:12Z",
+      "side": 1,
+      "message": "consistency nit: this reconstruct is outside of the \"main\" shared_heap_serializer logic, but the reconstruct for read_only_serializer is part of SerializeReadOnlyRoots. Maybe both should be explicit here? Or the shared_heap_serializer one should be part of the SharedHeapSerializer constructor?",
+      "revId": "4b201a044d5f5268b46b2ef2faa4aef5ffd5b9be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
