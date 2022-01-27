@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b22be5b_8ce29c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-27T04:05:13Z",
+      "side": 1,
+      "message": "This fixes the flake shared-string.js test under --stress-snapshot, and should only affect testing code.",
+      "revId": "4b201a044d5f5268b46b2ef2faa4aef5ffd5b9be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
