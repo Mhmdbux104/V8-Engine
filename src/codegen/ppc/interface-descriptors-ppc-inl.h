@@ -64,6 +64,42 @@ constexpr Register LoadDescriptor::SlotRegister() { return r3; }
 constexpr Register LoadWithVectorDescriptor::VectorRegister() { return r6; }
 
 // static
+constexpr Register KeyedLoadBaselineDescriptor::ReceiverRegister() {
+  return LoadDescriptor::ReceiverRegister();
+}
+// static
+constexpr Register KeyedLoadBaselineDescriptor::NameRegister() {
+  return LoadDescriptor::NameRegister();
+}
+// static
+constexpr Register KeyedLoadBaselineDescriptor::SlotRegister() {
+  return LoadDescriptor::SlotRegister();
+}
+
+// static
+constexpr Register KeyedLoadWithVectorDescriptor::VectorRegister() {
+  return LoadWithVectorDescriptor::VectorRegister()
+}
+
+// static
+constexpr Register KeyedHasICBaselineDescriptor::ReceiverRegister() {
+  return LoadDescriptor::ReceiverRegister();
+}
+// static
+constexpr Register KeyedHasICBaselineDescriptor::NameRegister() {
+  return LoadDescriptor::NameRegister();
+}
+// static
+constexpr Register KeyedHasICBaselineDescriptor::SlotRegister() {
+  return LoadDescriptor::SlotRegister();
+}
+
+// static
+constexpr Register KeyedHasICWithVectorDescriptor::VectorRegister() {
+  return LoadWithVectorDescriptor::VectorRegister()
+}
+
+// static
 constexpr Register
 LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister() {
   return r7;
@@ -222,6 +258,11 @@ constexpr auto BinaryOpDescriptor::registers() { return RegisterArray(r4, r3); }
 constexpr auto BinaryOp_BaselineDescriptor::registers() {
   // TODO(v8:11421): Implement on this platform.
   return DefaultRegisterArray();
+}
+
+// static
+constexpr auto BinarySmiOp_BaselineDescriptor::registers() {
+  return BinaryOp_BaselineDescriptor::registers();
 }
 
 // static
