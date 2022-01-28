@@ -271,7 +271,11 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
         allocation = code_space_->AllocateRawUnaligned(size_in_bytes);
       }
     } else if (AllocationType::kMap == type) {
-      allocation = map_space_->AllocateRawUnaligned(size_in_bytes);
+      if (FLAG_map_space) {
+        allocation = map_space_->AllocateRawUnaligned(size_in_bytes);
+      } else {
+        allocation = old_space_->AllocateRawUnaligned(size_in_bytes);
+      }
     } else if (AllocationType::kReadOnly == type) {
       DCHECK(!large_object);
       DCHECK(CanAllocateInReadOnlySpace());
@@ -281,8 +285,13 @@ AllocationResult Heap::AllocateRaw(int size_in_bytes, AllocationType type,
       allocation =
           shared_old_allocator_->AllocateRaw(size_in_bytes, alignment, origin);
     } else if (AllocationType::kSharedMap == type) {
-      allocation =
-          shared_map_allocator_->AllocateRaw(size_in_bytes, alignment, origin);
+      if (shared_map_allocator_) {
+        allocation = shared_map_allocator_->AllocateRaw(size_in_bytes,
+                                                        alignment, origin);
+      } else {
+        allocation = shared_old_allocator_->AllocateRaw(size_in_bytes,
+                                                        alignment, origin);
+      }
     } else {
       UNREACHABLE();
     }

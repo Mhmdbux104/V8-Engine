@@ -718,6 +718,9 @@ void PagedSpace::Verify(Isolate* isolate, ObjectVisitor* visitor) {
     external_space_bytes[static_cast<ExternalBackingStoreType>(i)] = 0;
   }
 
+  PagedSpace* map_space = isolate->heap()->map_space();
+  if (!map_space) map_space = isolate->heap()->old_space();
+
   PtrComprCageBase cage_base(isolate);
   for (Page* page : *this) {
     CHECK_EQ(page->owner(), this);
@@ -741,8 +744,7 @@ void PagedSpace::Verify(Isolate* isolate, ObjectVisitor* visitor) {
       // be in map space.
       Map map = object.map(cage_base);
       CHECK(map.IsMap(cage_base));
-      CHECK(ReadOnlyHeap::Contains(map) ||
-            isolate->heap()->map_space()->Contains(map));
+      CHECK(ReadOnlyHeap::Contains(map) || map_space->Contains(map));
 
       // Perform space-specific object verification.
       VerifyObject(object);

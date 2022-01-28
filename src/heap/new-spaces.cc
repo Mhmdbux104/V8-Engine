@@ -704,6 +704,9 @@ void NewSpace::Verify(Isolate* isolate) {
     external_space_bytes[static_cast<ExternalBackingStoreType>(i)] = 0;
   }
 
+  PagedSpace* map_space = isolate->heap()->map_space();
+  if (!map_space) map_space = isolate->heap()->old_space();
+
   PtrComprCageBase cage_base(isolate);
   while (current != top()) {
     if (!Page::IsAlignedToPageSize(current)) {
@@ -717,7 +720,7 @@ void NewSpace::Verify(Isolate* isolate) {
       // be in map space or read-only space.
       Map map = object.map(cage_base);
       CHECK(map.IsMap(cage_base));
-      CHECK(ReadOnlyHeap::Contains(map) || heap()->map_space()->Contains(map));
+      CHECK(ReadOnlyHeap::Contains(map) || map_space->Contains(map));
 
       // The object should not be code or a map.
       CHECK(!object.IsMap(cage_base));
