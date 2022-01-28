@@ -16,6 +16,74 @@
       "message": "ping",
       "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8aa775_e56e1d33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:52:55Z",
+      "side": 1,
+      "message": "Mostly lgtm, but would like to see the rename of ToIntlMathematicalValue.",
+      "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7e84ab_374790b1",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:52:55Z",
+      "side": 1,
+      "message": "Please add a comment like \"ICU accepts UTF8 string, so if the source is two-byte encoded, copy into a UTF8 string via ToCString\"",
+      "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1350baf6_e733668f",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:52:55Z",
+      "side": 1,
+      "message": "Might as well use strcmp I guess, since strcmp needs to walk str_values.at(i) anyway.",
+      "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b05b3ecd_ff30e626",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:52:55Z",
+      "side": 1,
+      "message": "Is this branch necessary? That is, will str_values ever contain non-ASCII options?",
+      "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
