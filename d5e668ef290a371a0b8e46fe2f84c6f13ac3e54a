@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9ae24e_024b43ab",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "I\u0027ll modify commit log in the next patch set.",
+      "parentUuid": "dcf2cd8c_e8f61549",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "20afbc9d_e576ab59",
@@ -70,6 +88,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee64baa_e3e1c078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "Thanks for Jakob and Leszek\u0027s review comment and sorry for late response! I took some time confirming some detail.\nI\u0027ll take a long term national holiday and personal holiday to Feb. 7, I\u0027ll handle have not handled and new review comments right after the holiday. Sorry for inconvenience!",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88f80216_047df2a4",
@@ -83,6 +118,24 @@
       "writtenOn": "2022-01-26T09:19:05Z",
       "side": 1,
       "message": "Note: this branch has been removed on TOT in the meantime.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07157507_72a31951",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "I see, I\u0027ll rebase in the next patch set.",
+      "parentUuid": "88f80216_047df2a4",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +159,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "280d21a9_03820e5c",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "I\u0027ll add a comment to explain in the next patch set.",
+      "parentUuid": "2d8ad6d3_7b2190f5",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6598c9b_e987efe5",
         "filename": "src/execution/runtime-profiler.cc",
         "patchSetId": 6
@@ -117,6 +188,24 @@
       "writtenOn": "2022-01-26T09:46:46Z",
       "side": 1,
       "message": "We could create the iterator outside the loop and set the offset in each iteration.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a6c1d5e_3da1d1d9",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll modify in the next patch set.",
+      "parentUuid": "b6598c9b_e987efe5",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +229,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8183081b_18c11626",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "Yes, JumpLoop always jump backward and jump target is always before the jump currently.\nI thought checking both backward and forward is independent on Ignition Interpreter current implementation. I\u0027m ok change to check backward only for simple match Ignition Interpreter current implementation.",
+      "parentUuid": "1fd28846_36cd08aa",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4d53ebc_aa8d61bd",
         "filename": "src/execution/runtime-profiler.cc",
         "patchSetId": 6
@@ -151,6 +258,24 @@
       "writtenOn": "2022-01-26T09:46:46Z",
       "side": 1,
       "message": "For my understanding, this triggers the early OSR, and the next line schedules a normal TF optimize job?",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e445203c_60ed8cec",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "Yes, you are right.",
+      "parentUuid": "d4d53ebc_aa8d61bd",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -174,6 +299,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73ef8c6c_9b85e85a",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "It depends on review comment of SFI.tq, I\u0027ll handle after that.",
+      "parentUuid": "4a7bc880_ab03f842",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a01ef82_d2753e60",
         "filename": "src/objects/osr-optimized-code-cache.h",
         "patchSetId": 6
@@ -185,6 +328,24 @@
       "writtenOn": "2022-01-26T09:19:05Z",
       "side": 1,
       "message": "Please add a comment. Bytecode offsets for what? Also, I\u0027d suggest to pass a SharedFunctionInfo instead of Handle\u003c..\u003e, and create a DisallowGarbageCollection inside the function.",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "116d8f53_f29e0bbc",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "Bytecode offsets are for found OSR entries, these entries will be later used for checking whether entering OSR code caches related loops.\nI\u0027ll handle other review comment in the next patch set.",
+      "parentUuid": "3a01ef82_d2753e60",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +381,24 @@
       "side": 1,
       "message": "What\u0027s wrong with merging this with the feedback vector optimization marker?",
       "parentUuid": "6369792f_e99ecba1",
+      "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9446a59e_2fede87a",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-01-28T02:13:08Z",
+      "side": 1,
+      "message": "I knew SFI should be as small as possible.\nI considered record osr_optimized_code_cache_count in FeedbackVector, the main reason I record this member in SFI is SFI may be shared by multiple JSFunction instances and JSFunction’s FeedbackVector instances. There is not existing way for communicating between multiple FeedbackVector instances which share same SFI. Example:\n  1st JSFunction instance:\t\t1st OSR (cached)\t2nd OSR (hit) \n  2nd JSFunction instance:\t\t\t\t\t1st OSR (hit)\n\nRecord osr_optimized_code_cache_count in SFI, all later OSR can use my patch to use OSR code cache earlier.\nRecord osr_optimized_code_cache_count in FeedbackVector, 1st OSR of 2nd JSFunction instance can not use my patch to use OSR code cache earlier.\nI know the multiple JSFunction instances is unusual case, I’m ok if you prefer not adding anything to SFI, or merge osr_optimized_code_cache_count in existing member for not increasing total size of SFI. How do you think?\nAs for feedback vector optimization marker, same reason as upper, another reason is, it’s enum value, every marker should be mutex, it’s possible the osr_optimized_code_cache_count and another marker e.g. kCompileOptimized should be set at the same time.",
+      "parentUuid": "d354c40e_65e0a2c6",
       "revId": "d5e668ef290a371a0b8e46fe2f84c6f13ac3e54a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
