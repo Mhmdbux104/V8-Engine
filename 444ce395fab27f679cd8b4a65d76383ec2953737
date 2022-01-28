@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f988542_f4351f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-28T13:11:07Z",
+      "side": 1,
+      "message": "lgtm, awesome",
+      "revId": "444ce395fab27f679cd8b4a65d76383ec2953737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367f7843_df7fec6a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-28T13:11:07Z",
+      "side": 1,
+      "message": "Don\u0027t forget to turn off before landing :)",
+      "range": {
+        "startLine": 1321,
+        "startChar": 31,
+        "endLine": 1321,
+        "endChar": 35
+      },
+      "revId": "444ce395fab27f679cd8b4a65d76383ec2953737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

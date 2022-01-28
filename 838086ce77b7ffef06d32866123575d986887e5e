@@ -110,6 +110,30 @@
       },
       "revId": "838086ce77b7ffef06d32866123575d986887e5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7002314e_e530b25f",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-28T13:11:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b32ab9e_6ea622fe",
+      "range": {
+        "startLine": 392,
+        "startChar": 22,
+        "endLine": 392,
+        "endChar": 33
+      },
+      "revId": "838086ce77b7ffef06d32866123575d986887e5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
