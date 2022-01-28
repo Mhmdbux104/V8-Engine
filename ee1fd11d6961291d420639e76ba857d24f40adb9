@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e739c6_afde69c3",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-01-28T23:42:34Z",
+      "side": 1,
+      "message": "It need to be a strncmp not a strcmp because char_buffer is not null terminated. strcmp may buffer overrun char_buffer and it will neither return 0 while the two string are equal since strcmp will see the null in str_values.at(i)[length] but possible not null in char_buffer[length].",
+      "parentUuid": "dd31d3ca_97faa812",
+      "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b05b3ecd_ff30e626",
