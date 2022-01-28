@@ -7004,6 +7004,9 @@ TEST(Regress978156) {
   i::IncrementalMarking* marking = heap->incremental_marking();
   if (marking->IsStopped()) {
     SafepointScope scope(heap);
+    heap->tracer()->StartCycle(GarbageCollector::MARK_COMPACTOR,
+                               GarbageCollectionReason::kTesting,
+                               "collector cctest");
     marking->Start(i::GarbageCollectionReason::kTesting);
   }
   IncrementalMarking::MarkingState* marking_state = marking->marking_state();
@@ -7273,6 +7276,8 @@ TEST(LongTaskStatsFullAtomic) {
   for (int i = 0; i < 10; ++i) {
     CcTest::CollectAllAvailableGarbage();
   }
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  i_isolate->heap()->tracer()->StopCycleIfPending();
   CHECK_LT(0u, v8::metrics::LongTaskStats::Get(isolate)
                    .gc_full_atomic_wall_clock_duration_us);
   v8::metrics::LongTaskStats::Reset(isolate);
@@ -7293,6 +7298,8 @@ TEST(LongTaskStatsFullIncremental) {
     heap::SimulateIncrementalMarking(CcTest::heap());
     CcTest::CollectAllAvailableGarbage();
   }
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  i_isolate->heap()->tracer()->StopCycleIfPending();
   CHECK_LT(0u, v8::metrics::LongTaskStats::Get(isolate)
                    .gc_full_incremental_wall_clock_duration_us);
   v8::metrics::LongTaskStats::Reset(isolate);
@@ -7313,6 +7320,8 @@ TEST(LongTaskStatsYoung) {
   for (int i = 0; i < 10; ++i) {
     CcTest::CollectGarbage(NEW_SPACE);
   }
+  Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+  i_isolate->heap()->tracer()->StopCycleIfPending();
   CHECK_LT(
       0u,
       v8::metrics::LongTaskStats::Get(isolate).gc_young_wall_clock_duration_us);
