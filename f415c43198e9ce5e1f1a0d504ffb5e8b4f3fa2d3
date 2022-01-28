@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "f415c43198e9ce5e1f1a0d504ffb5e8b4f3fa2d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0643b43_5f14ba69",
+        "filename": "gni/v8.cmx",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-01-28T15:05:05Z",
+      "side": 1,
+      "message": "Follow-ups for another CL:\n\n1. These need to be expressed in the fuchsia.test facet for the target suite to be able to run under run-test-component - Chromium provides a set of \"shards\" for this purpose, which provide _both_ the \"services\" listings _and_ the fuchsia.test facet contents - see https://source.chromium.org/chromium/chromium/src/+/main:build/config/fuchsia/test/.  Best-practice is to either:\n  - For tests, use the test() GN template, and use these test shards in the additional_manifest_fragments to add necessary sandbox, feature and test facet entries.\n  - For non-tests (e.g. d8) spell out exactly what the Component needs, explicitly, in a dedicated manifest file.\n\n2. This set of services seems excessive, e.g. surely there is nothing in the v8 unit-tests that needs fuchsia.web.ContextProvider...?\n\n3. We will soon need to provide Component Framework v2 manifests for these (i.e. CML files).",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "f415c43198e9ce5e1f1a0d504ffb5e8b4f3fa2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dcec00d_7882fff8",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-01-28T15:05:05Z",
+      "side": 1,
+      "message": "Ouch! zx::resource is an owning container, i.e. you\u0027ll get a handle use-after-free if you do this :P\n\nIs there a reason you can\u0027t just have base::NoDestructor\u003czx::resource\u003e for this global?\n\nIf for some reason that is unacceptable then you will need to use a zx::unowned_resource() here to express that you\u0027re just wrapping a handle that the calling code will continue to own.",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 61
+      },
+      "revId": "f415c43198e9ce5e1f1a0d504ffb5e8b4f3fa2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
