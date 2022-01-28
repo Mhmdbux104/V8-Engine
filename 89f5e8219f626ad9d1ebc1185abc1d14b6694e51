@@ -80,6 +80,30 @@
       },
       "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90dcb9fc_bd30a58a",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-28T14:32:04Z",
+      "side": 1,
+      "message": "I tested on my workstation (without PKU) and in a PKU VM, both seems to work. Will land this once the previous CL rolled into chromium (to make bisection easier :) ).",
+      "parentUuid": "4a9202b4_140c9d00",
+      "range": {
+        "startLine": 74,
+        "startChar": 14,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "89f5e8219f626ad9d1ebc1185abc1d14b6694e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
