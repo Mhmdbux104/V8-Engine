@@ -83,8 +83,8 @@ class StackMemory {
 
   // This constructor allocates a new stack segment.
   explicit StackMemory(Isolate* isolate) : isolate_(isolate), owned_(true) {
-    static int next_id = 1;
-    id_ = next_id++;
+    static std::atomic<int> next_id(1);
+    id_ = next_id.fetch_add(1);
     PageAllocator* allocator = GetPlatformPageAllocator();
     int kJsStackSizeKB = 4;
     size_ = (kJsStackSizeKB + kJSLimitOffsetKB) * KB;
