@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cc757c0_ce639e8b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-28T11:01:35Z",
+      "side": 1,
+      "message": "Descriptor::DataField currently needs a handle, I will try to hack this in a separate CL since it involves changing more places",
+      "parentUuid": "7351a9d8_d8d74586",
+      "range": {
+        "startLine": 1335,
+        "startChar": 6,
+        "endLine": 1335,
+        "endChar": 20
+      },
+      "revId": "9c975e0f86821ba8d64f6bae34e9350bf4ab5191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c61187a6_bd71fdac",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 10
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-28T10:41:48Z",
       "side": 1,
       "message": "Should there be a DisallowHeapAllocation here to guard the raw ptr (here and elsehwere)?",
+      "range": {
+        "startLine": 1819,
+        "startChar": 4,
+        "endLine": 1819,
+        "endChar": 5
+      },
+      "revId": "9c975e0f86821ba8d64f6bae34e9350bf4ab5191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6248708_191e5bc1",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-01-28T11:01:35Z",
+      "side": 1,
+      "message": "DONE, made explicit",
+      "parentUuid": "c61187a6_bd71fdac",
       "range": {
         "startLine": 1819,
         "startChar": 4,
