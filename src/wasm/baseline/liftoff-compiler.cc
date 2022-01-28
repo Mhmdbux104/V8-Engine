@@ -4826,6 +4826,32 @@ class LiftoffCompiler {
 
   void AtomicFence(FullDecoder* decoder) { __ AtomicFence(); }
 
+  // Convert some registers holding memory indexes (i32 or i64, depending on
+  // {Wasmmodule::is_memory64}) to intptr_t.
+  Label* ConvertMemTypeToIntptrForCCallOrOOBTrap(FullDecoder* decoder,
+                                                 LiftoffRegList registers) {
+    Label* trap_label =
+        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+
+    // Convert all memory indexes to ptrsize, bounds-checking the high words
+    // on 32-bit systems for memory64.
+    if (env_->module->is_memory64 && kSystemPointerSize == kInt32Size) {
+      DCHECK_GE(kMaxUInt32, env_->max_memory_size);
+      for (LiftoffRegister reg : registers) {
+        __ emit_cond_jump(kNotEqualZero, trap_label, kI32, reg.high_gp());
+      }
+    } else if (!env_->module->is_memory64 && kSystemPointerSize == kInt64Size) {
+      // Zero-extend all unique registers; note that the register might be used
+      // for other live data as well, but since it's of i32 type, zero extension
+      // never destroys any data we still need.
+      for (LiftoffRegister reg : registers) {
+        __ emit_u32_to_uintptr(reg.gp(), reg.gp());
+      }
+    }
+
+    return trap_label;
+  }
+
   void MemoryInit(FullDecoder* decoder,
                   const MemoryInitImmediate<validate>& imm, const Value&,
                   const Value&, const Value&) {
@@ -4841,18 +4867,19 @@ class LiftoffCompiler {
         pinned.set(__ GetUnusedRegister(kGpReg, pinned));
     __ LoadConstant(segment_index, WasmValue(imm.data_segment.index));
 
-    ExternalReference ext_ref = ExternalReference::wasm_memory_init();
-    auto sig =
-        MakeSig::Returns(kI32).Params(kPointerKind, kI32, kI32, kI32, kI32);
+    // TODO(manoskouk): Also throw kDataSegmentOutOfBounds.
+    Label* trap_label = ConvertMemTypeToIntptrForCCallOrOOBTrap(
+        decoder, LiftoffRegList::ForRegs(dst));
+
+    auto sig = MakeSig::Returns(kI32).Params(kPointerKind, kPointerKind, kI32,
+                                             kI32, kI32);
     LiftoffRegister args[] = {LiftoffRegister(instance), dst, src,
                               segment_index, size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
     LiftoffRegister result(instance);
-    GenerateCCall(&result, &sig, kVoid, args, ext_ref);
-    // TODO(manoskouk): Also throw kDataSegmentOutOfBounds.
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+    GenerateCCall(&result, &sig, kVoid, args,
+                  ExternalReference::wasm_memory_init());
     __ emit_cond_jump(kEqual, trap_label, kI32, result.gp());
   }
 
@@ -4885,15 +4912,18 @@ class LiftoffCompiler {
     LiftoffRegister dst = pinned.set(__ PopToRegister(pinned));
     Register instance = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     __ FillInstanceInto(instance);
-    ExternalReference ext_ref = ExternalReference::wasm_memory_copy();
-    auto sig = MakeSig::Returns(kI32).Params(kPointerKind, kI32, kI32, kI32);
+
+    Label* trap_label = ConvertMemTypeToIntptrForCCallOrOOBTrap(
+        decoder, LiftoffRegList::ForRegs(dst, src, size));
+
+    auto sig = MakeSig::Returns(kI32).Params(kPointerKind, kPointerKind,
+                                             kPointerKind, kPointerKind);
     LiftoffRegister args[] = {LiftoffRegister(instance), dst, src, size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
     LiftoffRegister result(instance);
-    GenerateCCall(&result, &sig, kVoid, args, ext_ref);
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+    GenerateCCall(&result, &sig, kVoid, args,
+                  ExternalReference::wasm_memory_copy());
     __ emit_cond_jump(kEqual, trap_label, kI32, result.gp());
   }
 
@@ -4906,15 +4936,19 @@ class LiftoffCompiler {
     LiftoffRegister dst = pinned.set(__ PopToRegister(pinned));
     Register instance = pinned.set(__ GetUnusedRegister(kGpReg, pinned)).gp();
     __ FillInstanceInto(instance);
-    ExternalReference ext_ref = ExternalReference::wasm_memory_fill();
-    auto sig = MakeSig::Returns(kI32).Params(kPointerKind, kI32, kI32, kI32);
+
+    // TODO(manoskouk): Also throw kDataSegmentOutOfBounds.
+    Label* trap_label = ConvertMemTypeToIntptrForCCallOrOOBTrap(
+        decoder, LiftoffRegList::ForRegs(dst, size));
+
+    auto sig = MakeSig::Returns(kI32).Params(kPointerKind, kPointerKind, kI32,
+                                             kPointerKind);
     LiftoffRegister args[] = {LiftoffRegister(instance), dst, value, size};
     // We don't need the instance anymore after the call. We can use the
     // register for the result.
     LiftoffRegister result(instance);
-    GenerateCCall(&result, &sig, kVoid, args, ext_ref);
-    Label* trap_label =
-        AddOutOfLineTrap(decoder, WasmCode::kThrowWasmTrapMemOutOfBounds);
+    GenerateCCall(&result, &sig, kVoid, args,
+                  ExternalReference::wasm_memory_fill());
     __ emit_cond_jump(kEqual, trap_label, kI32, result.gp());
   }
 
