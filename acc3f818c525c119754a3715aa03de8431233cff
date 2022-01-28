@@ -39,6 +39,30 @@
       },
       "revId": "acc3f818c525c119754a3715aa03de8431233cff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3965b8_76dbe472",
+        "filename": "src/snapshot/serializer-deserializer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T16:09:49Z",
+      "side": 1,
+      "message": "Accident from debugging 😞 Will fix in followup.",
+      "parentUuid": "606e10df_d05e564a",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "acc3f818c525c119754a3715aa03de8431233cff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
