@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2d6d0a_948dc5e4",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-28T16:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe72a1d7_332139f6",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e24476445e25ffbbff14ec214d315c9874d4d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e8a161d_65b548e2",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-28T09:27:59Z",
       "side": 1,
       "message": "nit: Since we are not invalidating the marking state after one use, we should probably do something like\n\n  auto tmp \u003d std::move(references_);\n  references_.clear();\n  return tmp;\n  \n(Generally std::move() leaves the moved-from objectin valid but unspecified state, not sure std::unordered set provides better guarantees.)",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 10
+      },
+      "revId": "e24476445e25ffbbff14ec214d315c9874d4d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9364917f_d1eb8582",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-28T16:15:01Z",
+      "side": 1,
+      "message": "Good point, thank you.",
+      "parentUuid": "3e8a161d_65b548e2",
       "range": {
         "startLine": 34,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b5ff51c_67a5edee",
+        "filename": "src/heap/reference-summarizer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-28T16:15:01Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "85f28dc0_7affa064",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "e24476445e25ffbbff14ec214d315c9874d4d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "359062e2_e3354067",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-01-28T09:27:59Z",
       "side": 1,
       "message": "I think we used to have kNullAddress or something similar.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "e24476445e25ffbbff14ec214d315c9874d4d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3b6f9d_6165c027",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-28T16:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359062e2_e3354067",
       "range": {
         "startLine": 237,
         "startChar": 0,
@@ -144,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e702e1_4b91ed9d",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-28T16:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c92e72e_925bfa70",
+      "revId": "e24476445e25ffbbff14ec214d315c9874d4d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7649d397_3694a837",
@@ -157,6 +271,30 @@
       "writtenOn": "2022-01-28T09:27:59Z",
       "side": 1,
       "message": "super-nit: Maybe move this one below to verifier_ and add a new line and a comment that these are used for verification only.",
+      "range": {
+        "startLine": 620,
+        "startChar": 7,
+        "endLine": 620,
+        "endChar": 20
+      },
+      "revId": "e24476445e25ffbbff14ec214d315c9874d4d4d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d33572_10561eed",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-01-28T16:15:01Z",
+      "side": 1,
+      "message": "I like that idea, thanks.",
+      "parentUuid": "7649d397_3694a837",
       "range": {
         "startLine": 620,
         "startChar": 7,
