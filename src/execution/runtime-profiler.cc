@@ -159,6 +159,7 @@ void RuntimeProfiler::MaybeOptimizeFrame(JSFunction function,
 }
 
 bool RuntimeProfiler::MaybeOSR(JSFunction function, UnoptimizedFrame* frame) {
+  if (function.shared().osr_is_in_optimization_queue()) return false;
   int ticks = function.feedback_vector().profiler_ticks();
   if (function.IsMarkedForOptimization() ||
       function.IsMarkedForConcurrentOptimization() ||

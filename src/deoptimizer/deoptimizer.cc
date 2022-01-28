@@ -454,6 +454,7 @@ void Deoptimizer::DeoptimizeFunction(JSFunction function, Code code) {
     // this call from here.
     OSROptimizedCodeCache::Compact(
         Handle<NativeContext>(function.context().native_context(), isolate));
+    function.shared().GetBytecodeArray(isolate).set_osr_loop_nesting_level(0);
   }
 }
 
