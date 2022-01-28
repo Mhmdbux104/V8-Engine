@@ -451,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "156000fd_db42047a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2166,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-28T19:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e3b2511_dda40e35",
+      "range": {
+        "startLine": 2166,
+        "startChar": 4,
+        "endLine": 2166,
+        "endChar": 25
+      },
+      "revId": "5ccac782f56e0de3327e83ef9363828d529d461e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3382e57d_28f28f45",
