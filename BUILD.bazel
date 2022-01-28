@@ -1418,6 +1418,8 @@ filegroup(
         "src/heap/read-only-heap.h",
         "src/heap/read-only-spaces.cc",
         "src/heap/read-only-spaces.h",
+        "src/heap/reference-summarizer.cc",
+        "src/heap/reference-summarizer.h",
         "src/heap/remembered-set-inl.h",
         "src/heap/remembered-set.h",
         "src/heap/safepoint.cc",
