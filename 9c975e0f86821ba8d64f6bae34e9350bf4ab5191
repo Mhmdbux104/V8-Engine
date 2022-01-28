@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "9c975e0f86821ba8d64f6bae34e9350bf4ab5191",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe0ae58_bbc12541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-28T10:41:48Z",
+      "side": 1,
+      "message": "lgtm, nice!",
+      "revId": "9c975e0f86821ba8d64f6bae34e9350bf4ab5191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7351a9d8_d8d74586",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-28T10:41:48Z",
+      "side": 1,
+      "message": "Does this need to be a handle? We only do descriptors-\u003eSet and that won\u0027t allocate",
+      "range": {
+        "startLine": 1335,
+        "startChar": 6,
+        "endLine": 1335,
+        "endChar": 20
+      },
+      "revId": "9c975e0f86821ba8d64f6bae34e9350bf4ab5191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61187a6_bd71fdac",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-01-28T10:41:48Z",
+      "side": 1,
+      "message": "Should there be a DisallowHeapAllocation here to guard the raw ptr (here and elsehwere)?",
+      "range": {
+        "startLine": 1819,
+        "startChar": 4,
+        "endLine": 1819,
+        "endChar": 5
+      },
+      "revId": "9c975e0f86821ba8d64f6bae34e9350bf4ab5191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
