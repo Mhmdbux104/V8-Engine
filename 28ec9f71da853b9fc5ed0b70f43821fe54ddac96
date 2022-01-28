@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ccdff13_86f2ad70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-28T14:12:32Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "28ec9f71da853b9fc5ed0b70f43821fe54ddac96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6072b048_d843ee52",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-01-28T14:12:32Z",
+      "side": 1,
+      "message": "I think this has to take `depth` into account, see `pc + *length` in the old code line 335.",
+      "range": {
+        "startLine": 340,
+        "startChar": 44,
+        "endLine": 340,
+        "endChar": 45
+      },
+      "revId": "28ec9f71da853b9fc5ed0b70f43821fe54ddac96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
