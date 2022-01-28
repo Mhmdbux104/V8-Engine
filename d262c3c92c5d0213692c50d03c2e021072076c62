@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf1a3ea_3097a044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:09:28Z",
+      "side": 1,
+      "message": "Retracting the +1 because I think the current PS is incorrect, though I might be misunderstanding.",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33db80a7_89de6059",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:09:28Z",
+      "side": 1,
+      "message": "Isn\u0027t it the case here that if `scope !\u003d nullptr`, `scope-\u003eisConstructorScope()`? That is, isn\u0027t `if (scope \u003d\u003d nullptr)` sufficient? Could add `DCHECK(scope-\u003eIsConstructorScope())` after the nullptr branch for readability.",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ffbf18e_008eb99a",
@@ -55,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6f83e7a_a3917921",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:09:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand why it\u0027s correct to not reset in this case. In your example, if A doesn\u0027t have a context, and B\u0027s skip bit is currently true, suppose there\u0027s another outer class to A (call it C) that *does* have a context, wouldn\u0027t B incorrectly skip C when looking up private names?",
+      "parentUuid": "e27eb156_2234ad10",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "316f984f_8da34850",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 5
@@ -66,6 +118,23 @@
       "writtenOn": "2022-01-26T15:46:14Z",
       "side": 1,
       "message": "By the way, I wonder if we can set this bit for the nested scope and use that instead (that requires freeing up a bit from the ScopeInfo flags though, so I didn\u0027t do it in this patch), which could also be used to fix Sathya\u0027s TODO below when the initializer is also statically inlined.",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "879ba690_d9337644",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-28T19:09:28Z",
+      "side": 1,
+      "message": "This is tricky, let me first make sure I understand correctly. The case where a class constructor\u0027s outer scope is a class scope that is itself in heritage position is during a lazy compile where the class constructor\u0027s class itself doesn\u0027t need a context, so it\u0027s not on the scope chain right now?\n\nI might be missing something, but it seems wrong to use the \"skip outer class\" bit for this. The property you want isn\u0027t whether private name lookups should skip the outer class, which is a transitive thing on the entire scope chain. But instead \"whether the outer class scope in this chain is actually my class, or it\u0027s another class because my class scope didn\u0027t need a context and disappeared\", which is a local property of the constructor scope.\n\nI\u0027m not sure how to best fix this yet.\n\nIn the case of eval, does that force the nearest class scope to allocate a context?\n\nIn the case of nested arrow, we might need to track a bit in the arrow scope whether the nearest class scope has a brand...",
       "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
