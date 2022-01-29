@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e949d895_75bc2314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-01-29T01:09:04Z",
+      "side": 1,
+      "message": "Thanks Jakob and Leszek for reviewing this change! The lastest patchset sepearte the osr state with the OptimizationMarker. PTAL, Thanks!",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
