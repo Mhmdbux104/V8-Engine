@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e01db2a_fd837b38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T14:16:05Z",
+      "side": 1,
+      "message": "If the epilogue callback trigger a GC, I assume it will simply finish sweeping the previous one before starting a new one. Right?\n\n(and the Prologue callbacks are only called for atomic GC so we won\u0027t have any if we started incremental GC?)",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "83474e18c7523ac0cad516a78c0b2402a5006212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ad2823_fce5b1ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T14:16:05Z",
+      "side": 1,
+      "message": "lgtm.",
+      "revId": "83474e18c7523ac0cad516a78c0b2402a5006212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6cb1bea_73694aca",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T14:16:05Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ(0, start_counter_); before you increment?",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 31
+      },
+      "revId": "83474e18c7523ac0cad516a78c0b2402a5006212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
