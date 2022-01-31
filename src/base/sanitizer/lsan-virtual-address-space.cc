@@ -44,6 +44,29 @@ bool LsanVirtualAddressSpace::FreePages(Address address, size_t size) {
   return result;
 }
 
+Address LsanVirtualAddressSpace::AllocateSharedPages(
+    Address hint, size_t size, PagePermissions permissions,
+    PlatformSharedMemoryHandle handle, size_t offset) {
+  Address result =
+      vas_->AllocateSharedPages(hint, size, permissions, handle, offset);
+#if defined(LEAK_SANITIZER)
+  if (result != 0) {
+    __lsan_register_root_region(reinterpret_cast<void*>(result), size);
+  }
+#endif  // defined(LEAK_SANITIZER)
+  return result;
+}
+
+bool LsanVirtualAddressSpace::FreeSharedPages(Address address, size_t size) {
+  bool result = vas_->FreeSharedPages(address, size);
+#if defined(LEAK_SANITIZER)
+  if (result) {
+    __lsan_unregister_root_region(reinterpret_cast<void*>(address), size);
+  }
+#endif  // defined(LEAK_SANITIZER)
+  return result;
+}
+
 std::unique_ptr<VirtualAddressSpace> LsanVirtualAddressSpace::AllocateSubspace(
     Address hint, size_t size, size_t alignment,
     PagePermissions max_permissions) {
