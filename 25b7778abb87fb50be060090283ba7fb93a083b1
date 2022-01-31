@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "854343a8_f6698dfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-31T17:20:46Z",
+      "side": 1,
+      "message": "PTAL - both Jakob and Michael. I couldn\u0027t measure a difference in reported live memory neither on Linux nor on Windows. But looking at the implementation of DiscardSystemPages and DecommitPages, it seems like decommitting is what we actually want to do (even though the difference is subtle).\nNote that we don\u0027t ever use the memory again until we finally free it via FreePages.",
+      "revId": "25b7778abb87fb50be060090283ba7fb93a083b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
