@@ -33,6 +33,24 @@
       "message": "Very nice, thanks! The loop-unrolling change is not very clear to me, so relying on Tobias\u0027 review for that.",
       "revId": "c565b75d26972aae610ad01e40e2af81397043b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef36287d_49277738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-01-31T12:29:27Z",
+      "side": 1,
+      "message": "Basically, we relax the DCHECKs for loop unrolling stack guard removal. The reason is that the effect chain above the right-hand side of the EffectPhi might now contain additional nodes to reload the memory size from the instance.",
+      "parentUuid": "e56b0af4_606e2190",
+      "revId": "c565b75d26972aae610ad01e40e2af81397043b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
