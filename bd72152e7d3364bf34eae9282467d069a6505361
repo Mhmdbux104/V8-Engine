@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73eda7c_4419a687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-01-31T02:50:02Z",
+      "side": 1,
+      "message": "Thank you for working on this Paolo ❤️",
+      "revId": "bd72152e7d3364bf34eae9282467d069a6505361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cea331e_fee0392d",
