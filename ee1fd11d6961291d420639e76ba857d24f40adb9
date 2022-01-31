@@ -156,6 +156,24 @@
       "parentUuid": "b05b3ecd_ff30e626",
       "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "807ffa4c_c4d44218",
+        "filename": "src/objects/option-utils.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-01-31T17:44:14Z",
+      "side": 1,
+      "message": "In that case you still don\u0027t need to copy, and can instead use CompareCharsEqual from src/utils/utils.h, which can compare between uint8 and uint16 chars. Should be able to collapse the two branches into the same code, too.",
+      "parentUuid": "270244b8_237497c8",
+      "revId": "ee1fd11d6961291d420639e76ba857d24f40adb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
