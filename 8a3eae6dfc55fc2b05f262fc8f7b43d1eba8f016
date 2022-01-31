@@ -51,6 +51,24 @@
       "parentUuid": "cb182052_96f1b7b6",
       "revId": "8a3eae6dfc55fc2b05f262fc8f7b43d1eba8f016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "245ed898_bb239084",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T19:15:33Z",
+      "side": 1,
+      "message": "We currently use observable pause only for the atomic parts. Let\u0027s keep it that way for now.",
+      "parentUuid": "31c10b49_b016d687",
+      "revId": "8a3eae6dfc55fc2b05f262fc8f7b43d1eba8f016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

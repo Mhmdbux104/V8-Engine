@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62672fd_07c2ed37",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T19:15:33Z",
+      "side": 1,
+      "message": "Looks good.",
+      "parentUuid": "65119214_03fef16c",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 22
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0728f9a4_b0179fca",
@@ -237,6 +261,30 @@
       "side": 1,
       "message": "Would making |current_pending_| a field of |Event| (and renaming to is_pending_) makes things simpler/cleaner?\n(e.g. |young_gc_while_full_gc| could become |previous_.is_pending_|.)",
       "parentUuid": "77eaf115_9e9140f8",
+      "range": {
+        "startLine": 540,
+        "startChar": 7,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d47c898_6b8e61da",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T19:15:33Z",
+      "side": 1,
+      "message": "I\u0027d avoid \"previous_.is_pending_\" as it doesn\u0027t actually tell us what is going on. \n\nI\u0027d suggest using something that is descriptive in a way that we know what is going to see the invariants that should hold.",
+      "parentUuid": "bf572047_9970697c",
       "range": {
         "startLine": 540,
         "startChar": 7,
