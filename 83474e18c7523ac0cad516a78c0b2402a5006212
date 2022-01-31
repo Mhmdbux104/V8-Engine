@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc64274a_8038aec8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T16:36:35Z",
+      "side": 1,
+      "message": "I\u0027d like to think about all of this differently: The observable pause doesn\u0027t include callbacks of any sort, so there treated like any other workload.\n\nIn other words, GCs may be started and finished in all callbacks following the regular semantics:\n1. If we are still sweeping, we finish sweeping and start a new GC.\n2. If we are marking, then we would generally just finish marking and trigger the atomic pause.\n3. Scavenges can interrupt marking.",
+      "parentUuid": "45f0cce5_75f8f018",
+      "range": {
+        "startLine": 16,
+        "startChar": 26,
+        "endLine": 16,
+        "endChar": 41
+      },
+      "revId": "83474e18c7523ac0cad516a78c0b2402a5006212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "26ad2823_fce5b1ce",
