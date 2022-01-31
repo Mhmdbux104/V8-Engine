@@ -16,6 +16,138 @@
       "message": "Finally passing the tests...",
       "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2af47ad_826902a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T08:34:46Z",
+      "side": 1,
+      "message": "Thanks, I think this can work now.",
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93297416_20e5acea",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T08:34:46Z",
+      "side": 1,
+      "message": "Do we need to set the time here and override it below?\n\nWe can just unconditionally set the start time below, no?",
+      "range": {
+        "startLine": 264,
+        "startChar": 11,
+        "endLine": 264,
+        "endChar": 21
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea43595_44302dbb",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T08:34:46Z",
+      "side": 1,
+      "message": "Do we need those getters?",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 22
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0728f9a4_b0179fca",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T08:34:46Z",
+      "side": 1,
+      "message": "Do we still have nested GCs now that the callbacks are reordered?\n\nFrom my understanding, we have interleaved (young interrupts full) GCs but no nesting anymore.",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4b3e0c_7b823274",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T08:34:46Z",
+      "side": 1,
+      "message": "I\u0027d suggest the following for current_pending:\n\n  An onging GC cycle is considered pending if it was started with `StartCycle()` but has not yet been finished with `StopCycle()`.",
+      "range": {
+        "startLine": 540,
+        "startChar": 7,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ce7087_e5cc3851",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-01-31T08:34:46Z",
+      "side": 1,
+      "message": "I would rename this to `young_gc_while_full_gc_` with a comment that in that case the `previous_` event is used as temporary storage for `current_` of the full GC.",
+      "range": {
+        "startLine": 541,
+        "startChar": 7,
+        "endLine": 541,
+        "endChar": 24
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
