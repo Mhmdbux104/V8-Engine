@@ -5,20 +5,18 @@
 // Platform-specific code for MacOS goes here. For the POSIX-compatible
 // parts, the implementation is in platform-posix.cc.
 
-#include <dlfcn.h>
-#include <mach/mach_init.h>
-#include <mach-o/dyld.h>
-#include <mach-o/getsect.h>
-#include <sys/mman.h>
-#include <unistd.h>
-
 #include <AvailabilityMacros.h>
-
+#include <dlfcn.h>
 #include <errno.h>
 #include <libkern/OSAtomic.h>
+#include <mach-o/dyld.h>
+#include <mach-o/getsect.h>
 #include <mach/mach.h>
+#include <mach/mach_init.h>
+#include <mach/mach_vm.h>
 #include <mach/semaphore.h>
 #include <mach/task.h>
+#include <mach/vm_map.h>
 #include <mach/vm_statistics.h>
 #include <pthread.h>
 #include <semaphore.h>
@@ -26,10 +24,12 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/mman.h>
 #include <sys/resource.h>
 #include <sys/sysctl.h>
 #include <sys/time.h>
 #include <sys/types.h>
+#include <unistd.h>
 
 #include <cmath>
 
@@ -97,6 +97,71 @@ std::vector<OS::MemoryRange> OS::GetFreeMemoryRangesWithin(
     OS::Address boundary_start, OS::Address boundary_end, size_t minimum_size,
     size_t alignment) {
   return {};
+}
+
+namespace {
+
+vm_prot_t GetVMProtFromMemoryPermission(OS::MemoryPermission access) {
+  switch (access) {
+    case OS::MemoryPermission::kNoAccess:
+    case OS::MemoryPermission::kNoAccessWillJitLater:
+      return VM_PROT_NONE;
+    case OS::MemoryPermission::kRead:
+      return VM_PROT_READ;
+    case OS::MemoryPermission::kReadWrite:
+      return VM_PROT_READ | VM_PROT_WRITE;
+    case OS::MemoryPermission::kReadWriteExecute:
+      return VM_PROT_READ | VM_PROT_WRITE | VM_PROT_EXECUTE;
+    case OS::MemoryPermission::kReadExecute:
+      return VM_PROT_READ | VM_PROT_EXECUTE;
+  }
+  UNREACHABLE();
+}
+
+kern_return_t mach_vm_map_wrapper(mach_vm_address_t* address,
+                                  mach_vm_size_t size, int flags,
+                                  mach_port_t port,
+                                  memory_object_offset_t offset,
+                                  vm_prot_t prot) {
+  vm_prot_t current_prot = prot;
+  vm_prot_t maximum_prot = current_prot;
+  return mach_vm_map(mach_task_self(), address, size, 0, flags, port, offset,
+                     FALSE, current_prot, maximum_prot, VM_INHERIT_NONE);
+}
+
+}  // namespace
+
+// static
+void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
+                         mach_port_t port, uint64_t offset) {
+  DCHECK_EQ(0, size % AllocatePageSize());
+
+  mach_vm_address_t addr = reinterpret_cast<mach_vm_address_t>(hint);
+  vm_prot_t prot = GetVMProtFromMemoryPermission(access);
+  kern_return_t kr =
+      mach_vm_map_wrapper(&addr, size, VM_FLAGS_FIXED, port, offset, prot);
+
+  if (kr != KERN_SUCCESS) {
+    // Retry without hint.
+    kr =
+        mach_vm_map_wrapper(&addr, size, VM_FLAGS_ANYWHERE, port, offset, prot);
+  }
+
+  if (kr != KERN_SUCCESS) return nullptr;
+  return reinterpret_cast<void*>(addr);
+}
+
+bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
+                                             OS::MemoryPermission access,
+                                             mach_port_t port,
+                                             uint64_t offset) {
+  DCHECK(Contains(address, size));
+
+  vm_prot_t prot = GetVMProtFromMemoryPermission(access);
+  mach_vm_address_t addr = reinterpret_cast<mach_vm_address_t>(address);
+  kern_return_t kr = mach_vm_map_wrapper(
+      &addr, size, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE, port, offset, prot);
+  return kr == KERN_SUCCESS;
 }
 
 // static
