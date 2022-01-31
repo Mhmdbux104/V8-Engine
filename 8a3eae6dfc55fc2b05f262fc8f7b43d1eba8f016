@@ -33,6 +33,24 @@
       "message": "I suppose a cycle needs to start here too.",
       "revId": "8a3eae6dfc55fc2b05f262fc8f7b43d1eba8f016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c10b49_b016d687",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T18:44:58Z",
+      "side": 1,
+      "message": "Not sure. If it\u0027s an atomic GC, it should be called from PerformGarbageCollection. If it\u0027s an incremental GC, it would have already been called if I\u0027m not mistaken.",
+      "parentUuid": "cb182052_96f1b7b6",
+      "revId": "8a3eae6dfc55fc2b05f262fc8f7b43d1eba8f016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

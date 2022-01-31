@@ -225,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf572047_9970697c",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T18:44:58Z",
+      "side": 1,
+      "message": "Would making |current_pending_| a field of |Event| (and renaming to is_pending_) makes things simpler/cleaner?\n(e.g. |young_gc_while_full_gc| could become |previous_.is_pending_|.)",
+      "parentUuid": "77eaf115_9e9140f8",
+      "range": {
+        "startLine": 540,
+        "startChar": 7,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13ce7087_e5cc3851",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 20

@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c356b9_631bb1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T18:44:58Z",
+      "side": 1,
+      "message": "Looks much better. Thanks. Waiting for the rebase on top of crrev.com/c/3427199.",
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e1e92b_4bb760ca",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T18:44:58Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this condition always be true now?",
+      "range": {
+        "startLine": 302,
+        "startChar": 17,
+        "endLine": 302,
+        "endChar": 36
+      },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33154f7_77325778",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T18:44:58Z",
+      "side": 1,
+      "message": "I believe that in the current implementation this condition should never be true. I assume this was used to bail out when starting an atomic pause after incremental marking, but that is not handled externally. I think you can replace the condition with a DCHECK.",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 336,
+        "endChar": 24
+      },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58593f18_7a24c02b",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-01-31T18:44:58Z",
+      "side": 1,
+      "message": "nit: new line to visually separate comment from previous variable.",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 4
+      },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
