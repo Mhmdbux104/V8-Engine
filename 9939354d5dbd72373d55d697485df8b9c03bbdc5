@@ -51,6 +51,24 @@
       "parentUuid": "2798079b_ade93f11",
       "revId": "9939354d5dbd72373d55d697485df8b9c03bbdc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5c0bad_bbccdbef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-31T13:09:28Z",
+      "side": 1,
+      "message": "That\u0027s correct, but IIUC then decommitting still keeps the reservation. Basically:\ndiscard \u003c decommit \u003c free\n\nDiscarding is more a hint to the OS, whereas decommit more explicitly releases the underlying physical pages (while still not freeing the reservation!).\n\nOn Linux, discard uses madvice(MADV_DONTNEED), where decommit mmaps a new anonymous mapping over the same range, effectively freeing all previous pages there.\nOn Windows, it\u0027s `DiscardVirtualMemory` vs `VirtualFree(MEM_DECOMMIT)`. VirtualFree says: \"If a page is decommitted but not released, its state changes to reserved. Subsequently, you can call VirtualAlloc to commit it, or VirtualFree to release it. Attempts to read from or write to a reserved page results in an access violation exception.\"\nThat sounds pretty much like what we want to do.",
+      "parentUuid": "41ca27f7_2ad81bce",
+      "revId": "9939354d5dbd72373d55d697485df8b9c03bbdc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
