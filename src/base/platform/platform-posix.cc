@@ -434,6 +434,25 @@ bool OS::Free(void* address, const size_t size) {
   return munmap(address, size) == 0;
 }
 
+// macOS specific implementation in platform-macos.cc.
+#if !defined(V8_OS_MACOSX)
+// static
+void* OS::AllocateShared(void* hint, size_t size, MemoryPermission access,
+                         int fd, uint64_t offset) {
+  DCHECK_EQ(0, size % AllocatePageSize());
+  int prot = GetProtectionFromMemoryPermission(access);
+  void* result = mmap(hint, size, prot, MAP_SHARED, fd, offset);
+  if (result == MAP_FAILED) return nullptr;
+  return result;
+}
+#endif  // !defined(V8_OS_MACOSX)
+
+// static
+bool OS::FreeShared(void* address, size_t size) {
+  DCHECK_EQ(0, size % AllocatePageSize());
+  return munmap(address, size) == 0;
+}
+
 // static
 bool OS::Release(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
@@ -904,6 +923,24 @@ bool AddressSpaceReservation::Allocate(void* address, size_t size,
 bool AddressSpaceReservation::Free(void* address, size_t size) {
   DCHECK(Contains(address, size));
   return OS::DecommitPages(address, size);
+}
+
+// macOS specific implementation in platform-macos.cc.
+#if !defined(V8_OS_MACOSX)
+bool AddressSpaceReservation::AllocateShared(void* address, size_t size,
+                                             OS::MemoryPermission access,
+                                             int fd, uint64_t offset) {
+  DCHECK(Contains(address, size));
+  int prot = GetProtectionFromMemoryPermission(access);
+  return mmap(address, size, prot, MAP_SHARED | MAP_FIXED, fd, offset) !=
+         MAP_FAILED;
+}
+#endif  // !defined(V8_OS_MACOSX)
+
+bool AddressSpaceReservation::FreeShared(void* address, size_t size) {
+  DCHECK(Contains(address, size));
+  return mmap(address, size, PROT_NONE, MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE,
+              -1, 0) == address;
 }
 
 bool AddressSpaceReservation::SetPermissions(void* address, size_t size,
