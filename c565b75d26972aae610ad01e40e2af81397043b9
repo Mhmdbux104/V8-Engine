@@ -16,6 +16,23 @@
       "message": "Clemens: PTAL overall.\nTobias: Please approve loop-unrolling.cc.",
       "revId": "c565b75d26972aae610ad01e40e2af81397043b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56b0af4_606e2190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-01-31T12:09:02Z",
+      "side": 1,
+      "message": "Very nice, thanks! The loop-unrolling change is not very clear to me, so relying on Tobias\u0027 review for that.",
+      "revId": "c565b75d26972aae610ad01e40e2af81397043b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
