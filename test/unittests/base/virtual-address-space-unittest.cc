@@ -7,6 +7,14 @@
 #include "src/base/emulated-virtual-address-subspace.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
+// For creating shared memory.
+#if V8_OS_LINUX
+#include <fcntl.h>
+#include <sys/mman.h>
+#elif V8_OS_WIN
+#include <windows.h>
+#endif
+
 namespace v8 {
 namespace base {
 
@@ -98,12 +106,56 @@ void TestParentSpaceCannotAllocateInChildSpace(v8::VirtualAddressSpace* parent,
   }
 }
 
+void TestSharedPageAllocation(v8::VirtualAddressSpace* space) {
+  const size_t size = 2 * space->allocation_granularity();
+
+  VirtualAddressSpace::PlatformSharedMemoryHandle handle;
+#if V8_OS_LINUX
+  const char* shm_name = "/V8_TestSharedPageAllocation";
+  handle = shm_open(shm_name, O_RDWR | O_CREAT, S_IREAD | S_IWRITE);
+  if (handle <= 0) return;
+  ASSERT_EQ(0, ftruncate(handle, size));
+  ASSERT_EQ(0, shm_unlink(shm_name));
+#elif V8_OS_WIN
+  handle = CreateFileMapping(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0,
+                             size, nullptr);
+  ASSERT_NE(NULL, handle);
+#else
+  // Skip this test
+  return;
+#endif
+
+  Address mapping1 =
+      space->AllocateSharedPages(VirtualAddressSpace::kNoHint, size,
+                                 PagePermissions::kReadWrite, handle, 0);
+  ASSERT_NE(kNullAddress, mapping1);
+  Address mapping2 =
+      space->AllocateSharedPages(VirtualAddressSpace::kNoHint, size,
+                                 PagePermissions::kReadWrite, handle, 0);
+  ASSERT_NE(kNullAddress, mapping2);
+
+  int value = 0x42;
+  EXPECT_EQ(0, *reinterpret_cast<int*>(mapping2));
+  *reinterpret_cast<int*>(mapping1) = value;
+  EXPECT_EQ(value, *reinterpret_cast<int*>(mapping2));
+
+  ASSERT_TRUE(space->FreeSharedPages(mapping1, size));
+  ASSERT_TRUE(space->FreeSharedPages(mapping2, size));
+
+#if V8_OS_LINUX
+  ASSERT_EQ(0, close(handle));
+#elif V8_OS_WIN
+  ASSERT_TRUE(CloseHandle(handle));
+#endif
+}
+
 TEST(VirtualAddressSpaceTest, TestRootSpace) {
   VirtualAddressSpace rootspace;
 
   TestRandomPageAddressGeneration(&rootspace);
   TestBasicPageAllocation(&rootspace);
   TestPageAllocationAlignment(&rootspace);
+  TestSharedPageAllocation(&rootspace);
 }
 
 TEST(VirtualAddressSpaceTest, TestSubspace) {
@@ -125,6 +177,7 @@ TEST(VirtualAddressSpaceTest, TestSubspace) {
   TestBasicPageAllocation(subspace.get());
   TestPageAllocationAlignment(subspace.get());
   TestParentSpaceCannotAllocateInChildSpace(&rootspace, subspace.get());
+  TestSharedPageAllocation(subspace.get());
 
   // Test sub-subspaces
   if (!subspace->CanAllocateSubspaces()) return;
@@ -140,6 +193,7 @@ TEST(VirtualAddressSpaceTest, TestSubspace) {
   TestBasicPageAllocation(subsubspace.get());
   TestPageAllocationAlignment(subsubspace.get());
   TestParentSpaceCannotAllocateInChildSpace(subspace.get(), subsubspace.get());
+  TestSharedPageAllocation(subsubspace.get());
 }
 
 TEST(VirtualAddressSpaceTest, TestEmulatedSubspace) {
@@ -186,6 +240,7 @@ TEST(VirtualAddressSpaceTest, TestEmulatedSubspace) {
   TestPageAllocationAlignment(&subspace);
   // An emulated subspace does *not* guarantee that the parent space cannot
   // allocate pages in it, so no TestParentSpaceCannotAllocateInChildSpace.
+  TestSharedPageAllocation(&subspace);
 }
 
 }  // namespace base
