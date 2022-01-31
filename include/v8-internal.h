@@ -350,9 +350,12 @@ class Internals {
   static const int kJSObjectHeaderSize = 3 * kApiTaggedSize;
   static const int kFixedArrayHeaderSize = 2 * kApiTaggedSize;
   static const int kEmbedderDataArrayHeaderSize = 2 * kApiTaggedSize;
-  static const int kEmbedderDataSlotSize = kApiSystemPointerSize;
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  static const int kEmbedderDataSlotRawPayloadOffset = kApiTaggedSize;
+  // EmbedderDataSlots either store a tagged or a 32-bit index into an external
+  // pointer table.
+  static const int kEmbedderDataSlotSize = kApiInt32Size;
+#else
+  static const int kEmbedderDataSlotSize = kApiSystemPointerSize;
 #endif
   static const int kNativeContextEmbedderDataOffset = 6 * kApiTaggedSize;
   static const int kStringRepresentationAndEncodingMask = 0x0f;
@@ -595,9 +598,7 @@ class Internals {
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
     internal::ExternalPointer_t encoded_value =
         ReadRawField<uint32_t>(heap_object_ptr, offset);
-    // We currently have to treat zero as nullptr in embedder slots.
-    return encoded_value ? DecodeExternalPointer(isolate, encoded_value, tag)
-                         : 0;
+    return DecodeExternalPointer(isolate, encoded_value, tag);
 #else
     return ReadRawField<Address>(heap_object_ptr, offset);
 #endif

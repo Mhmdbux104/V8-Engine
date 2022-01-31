@@ -2961,6 +2961,9 @@ TEST(InternalFieldsSubclassing) {
       i_value->map().HeapObjectVerify(i_isolate);
       i_value->map().FindRootMap(i_isolate).HeapObjectVerify(i_isolate);
 #endif
+      // TODO(saelo) Figure out why this check fails when sandboxed external
+      // pointers are enabled (and so EmbedderDataSlots are 32 bits large). The
+      // actual count is always one bigger than the expected one.
       CHECK_EQ(nof_embedder_fields, value->InternalFieldCount());
       if (in_object_only) {
         CHECK_LE(nof_properties, i_value->map().GetInObjectProperties());

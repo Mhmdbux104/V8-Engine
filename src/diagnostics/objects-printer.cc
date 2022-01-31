@@ -495,7 +495,7 @@ void PrintEmbedderData(Isolate* isolate, std::ostream& os,
   Object value = slot.load_tagged();
   os << Brief(value);
   void* raw_pointer;
-  if (slot.ToAlignedPointer(isolate, &raw_pointer)) {
+  if (slot.ToAlignedPointerSafe(isolate, &raw_pointer)) {
     os << ", aligned pointer: " << raw_pointer;
   }
 }

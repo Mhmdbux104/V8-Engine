@@ -29,10 +29,33 @@ class Object;
 // store_XX() methods.
 // Storing heap object through this slot may require triggering write barriers
 // so this operation must be done via static store_tagged() methods.
+//
+// When sandboxed external pointers are enabled, EmbedderDataSlots either
+// contain a tagged value (Smi or HeapObject) or an external pointer, i.e. a
+// left-shifted index into an external pointer table, which also looks like a
+// Smi. That way, EmbedderDataSlots are only 32 bits large. Since Smis and
+// external pointers are not distinguishable, it is up to the user to remember
+// what kind of data was put into a slot. However, the external pointer table
+// and the pointer tagging scheme help to ensure memory safety even if these
+// slots are corrupted by an attacker. The only exception to this is Smi::zero,
+// which also represents a nullptr external pointer. Whenever an external
+// pointer is written into a slot, a new entry in the corresponding external
+// pointer table is allocated, as the slot cannot know whether it already has
+// an allocated entry.
+#if defined(V8_SANDBOXED_EXTERNAL_POINTERS)
+#define EMBEDDER_DATA_SLOT_BASE_DATA_TYPE uint32_t
+static_assert(
+    kExternalPointerIndexShift > 0,
+    "Sandboxed external pointers must look like Smis for EmbedderDataSlots");
+#else
+#define EMBEDDER_DATA_SLOT_BASE_DATA_TYPE Address
+#endif
+
 class EmbedderDataSlot
-    : public SlotBase<EmbedderDataSlot, Address, kTaggedSize> {
+    : public SlotBase<EmbedderDataSlot, EMBEDDER_DATA_SLOT_BASE_DATA_TYPE,
+                      kTaggedSize> {
  public:
-  using EmbedderDataSlotSnapshot = Address;
+  using EmbedderDataSlotSnapshot = EMBEDDER_DATA_SLOT_BASE_DATA_TYPE;
   V8_INLINE static void PopulateEmbedderDataSnapshot(Map map,
                                                      JSObject js_object,
                                                      int entry_index,
@@ -43,26 +66,22 @@ class EmbedderDataSlot
   V8_INLINE EmbedderDataSlot(JSObject object, int embedder_field_index);
   V8_INLINE explicit EmbedderDataSlot(const EmbedderDataSlotSnapshot& snapshot);
 
-#if defined(V8_TARGET_BIG_ENDIAN) && defined(V8_COMPRESS_POINTERS)
+#if defined(V8_TARGET_BIG_ENDIAN) && defined(V8_COMPRESS_POINTERS) && \
+    !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   static constexpr int kTaggedPayloadOffset = kTaggedSize;
 #else
   static constexpr int kTaggedPayloadOffset = 0;
 #endif
 
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   // The raw payload is located in the other "tagged" part of the full pointer
   // and cotains the upper part of aligned address. The raw part is not expected
   // to look like a tagged value.
-  // When V8_SANDBOXED_EXTERNAL_POINTERS is defined the raw payload contains an
-  // index into the external pointer table.
+  // When V8_SANDBOXED_EXTERNAL_POINTERS, slots are only 32 bits in size and so
+  // this offset does not exist.
   static constexpr int kRawPayloadOffset = kTaggedSize - kTaggedPayloadOffset;
 #endif
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;
-
-  // Opaque type used for storing raw embedder data.
-  using RawData = Address;
-
-  V8_INLINE void AllocateExternalPointerEntry(Isolate* isolate);
 
   V8_INLINE Object load_tagged() const;
   V8_INLINE void store_smi(Smi value);
@@ -75,22 +94,21 @@ class EmbedderDataSlot
   static V8_INLINE void store_tagged(JSObject object, int embedder_field_index,
                                      Object value);
 
-  // Tries reinterpret the value as an aligned pointer and sets *out_result to
-  // the pointer-like value. Note, that some Smis could still look like an
+  // Tries to reinterpret the value as an aligned pointer and sets *out_result
+  // to the pointer-like value. Note, that some Smis could still look like an
   // aligned pointers.
   // Returns true on success.
-  // When sandboxed external pointers are enabled, calling this method when the
-  // raw part of the slot does not contain valid external pointer table index
-  // is undefined behaviour and most likely result in crashes.
+  // If sandboxed external pointers are enabled, calling this function when the
+  // slot does not contain an external pointer might lead to a crash. Use
+  // ToAlignedPointerSafe if unsure.
   V8_INLINE bool ToAlignedPointer(Isolate* isolate, void** out_result) const;
 
   // Same as ToAlignedPointer() but with a workaround for sandboxed external
-  // pointers.  When sandboxed external pointers are enabled, this method
-  // doesn't crash when the raw part of the slot contains "undefined" instead
-  // of a correct external table entry index (see
-  // Factory::InitializeJSObjectBody() for details).  Returns true when the
-  // external pointer table index was pointing to a valid entry, otherwise
-  // false.
+  // pointers. When sandboxed external pointers are enabled, this method
+  // doesn't crash when the slot doesn't contain an external pointer, which is
+  // e.g. the case after initialization (see Factory::InitializeJSObjectBody()
+  // for details). Returns true when the external pointer table index was
+  // pointing to a valid entry, otherwise false.
   //
   // Call this function if you are not sure whether the slot contains valid
   // external pointer or not.
@@ -102,6 +120,14 @@ class EmbedderDataSlot
   V8_INLINE V8_WARN_UNUSED_RESULT bool store_aligned_pointer(Isolate* isolate,
                                                              void* ptr);
 
+  // Opaque type used for storing raw embedder data.
+#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
+  using RawData = uint32_t;
+#else
+  using RawData = Address;
+#endif
+
+  // Used during serialization/deserialization.
   V8_INLINE RawData load_raw(Isolate* isolate,
                              const DisallowGarbageCollection& no_gc) const;
   V8_INLINE void store_raw(Isolate* isolate, RawData data,
