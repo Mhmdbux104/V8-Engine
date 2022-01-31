@@ -33,6 +33,24 @@
       "message": "nit: DCHECK_EQ",
       "revId": "a879f1b51f2d15b607ecfc4fc408069786925276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc0c3f2_39647e26",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-31T16:53:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6e1cb2_2d4fb4cd",
+      "revId": "a879f1b51f2d15b607ecfc4fc408069786925276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
