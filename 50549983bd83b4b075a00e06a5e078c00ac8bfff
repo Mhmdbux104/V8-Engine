@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e19f52_bae4db78",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-31T10:44:53Z",
+      "side": 1,
+      "message": "Done. Notice though that if an event is created at StartCycle, it will not have a start_time until StartObservablePause is called. I added that in a comment.",
+      "parentUuid": "93297416_20e5acea",
+      "range": {
+        "startLine": 264,
+        "startChar": 11,
+        "endLine": 264,
+        "endChar": 21
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ea43595_44302dbb",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-01-31T08:34:46Z",
       "side": 1,
       "message": "Do we need those getters?",
+      "range": {
+        "startLine": 222,
+        "startChar": 20,
+        "endLine": 223,
+        "endChar": 22
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65119214_03fef16c",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-31T10:44:53Z",
+      "side": 1,
+      "message": "I\u0027m removing both: epoch_young was not needed but epoch_full was used at 3 places for tracing purposes (with TRACE_EVENT1). I\u0027m replacing those calls with CurrentEpoch.\n\nPTAL if you prefer this.",
+      "parentUuid": "9ea43595_44302dbb",
       "range": {
         "startLine": 222,
         "startChar": 20,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b9e4e2c_eddaaca5",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-31T10:44:53Z",
+      "side": 1,
+      "message": "Yes, it seems that we still have nesting. There are other sorts of prologue/epilogue callbacks, like, e.g., weak callbacks. See the CQ dry run on patchset 19 where cctest/test-api/GCFromWeakCallbacks fails.\n\nLet\u0027s talk about this offline; It could be that the test is wrong.",
+      "parentUuid": "0728f9a4_b0179fca",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae4b3e0c_7b823274",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 20
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77eaf115_9e9140f8",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-31T10:44:53Z",
+      "side": 1,
+      "message": "That is not entirely true; current_pending_ is set to true in NewCurrentEventIfNeeded, which is called from both StartObservablePause and StartCycle, whichever comes first.\n\nIn case StartObservablePause comes before StartCycle, the latter will be called not long afterwards, when PerformGarbageCollection is called. In between, we could argue that there will be no callbacks and no nested GC, so it probably wouldn\u0027t matter if we set pending to true in StartCycle.\n\nI think it\u0027s better to think of the event being pending, not the GC cycle, but I rephrased it as you suggested, on the grounds that the above is rather a technical detail.",
+      "parentUuid": "ae4b3e0c_7b823274",
+      "range": {
+        "startLine": 540,
+        "startChar": 7,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "13ce7087_e5cc3851",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 20
@@ -140,6 +236,30 @@
       "writtenOn": "2022-01-31T08:34:46Z",
       "side": 1,
       "message": "I would rename this to `young_gc_while_full_gc_` with a comment that in that case the `previous_` event is used as temporary storage for `current_` of the full GC.",
+      "range": {
+        "startLine": 541,
+        "startChar": 7,
+        "endLine": 541,
+        "endChar": 24
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99baca1f_d109b221",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-01-31T10:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13ce7087_e5cc3851",
       "range": {
         "startLine": 541,
         "startChar": 7,
