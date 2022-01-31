@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cfca98_1d89f010",
+        "filename": "gni/v8.cmx",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-31T09:03:34Z",
+      "side": 1,
+      "message": "Thanks.\n\n1. Unfortunately, as far as I understand, the GN `test()` template, that understands the manifest shards, is only available in `//testing/test.gni`, which is not sourced when checking out only V8 (https://source.chromium.org/chromium/chromium/src/+/main:v8/DEPS). I\u0027ll check it out with infra if there is any objection in sourcing this as well.\n\n2. Yes, my plan was to remove these \"services\" in a follow-up CL. Most of them are definitely not used in d8 nor v8-unittests.\n\n3. Add a bug issue to track this: https://crbug.com/v8/12589",
+      "parentUuid": "c0643b43_5f14ba69",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "f415c43198e9ce5e1f1a0d504ffb5e8b4f3fa2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dcec00d_7882fff8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-01-28T15:05:05Z",
       "side": 1,
       "message": "Ouch! zx::resource is an owning container, i.e. you\u0027ll get a handle use-after-free if you do this :P\n\nIs there a reason you can\u0027t just have base::NoDestructor\u003czx::resource\u003e for this global?\n\nIf for some reason that is unacceptable then you will need to use a zx::unowned_resource() here to express that you\u0027re just wrapping a handle that the calling code will continue to own.",
+      "range": {
+        "startLine": 109,
+        "startChar": 32,
+        "endLine": 109,
+        "endChar": 61
+      },
+      "revId": "f415c43198e9ce5e1f1a0d504ffb5e8b4f3fa2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a080ff9_a03454fb",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-01-31T09:03:34Z",
+      "side": 1,
+      "message": "Thanks for catching this!\n\n`base::NoDestructor` is not available in V8. We don\u0027t have access to `chromium/src/base`, since V8 has its own `src/base`.\n\nI think it is a bit excessive to copy (and maintain) the NoDestructor class for one use case, I\u0027d rather use zx::unowned_resource.",
+      "parentUuid": "9dcec00d_7882fff8",
       "range": {
         "startLine": 109,
         "startChar": 32,
