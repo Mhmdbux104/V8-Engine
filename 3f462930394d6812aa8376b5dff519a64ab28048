@@ -87,6 +87,24 @@
       "parentUuid": "b7a40898_672adc8e",
       "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd81fccf_b9593685",
+        "filename": "src/inspector/v8-debugger-id-impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2022-02-01T21:32:38Z",
+      "side": 1,
+      "message": "Given the recent separation of classes, I\u0027ve gone with the public class returning that and the internal class unwrapping it, see line 49. (This avoids the users from having to do the unwrapping themselves.) Wdyt?",
+      "parentUuid": "0f920fc1_684e4cae",
+      "revId": "3f462930394d6812aa8376b5dff519a64ab28048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

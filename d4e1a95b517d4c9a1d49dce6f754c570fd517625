@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f742f86_eaa47908",
+        "filename": "src/inspector/v8-debugger-id-impl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2022-02-01T21:32:38Z",
+      "side": 1,
+      "message": "This name doesn\u0027t make much sense now. Would it make sense to instead make this v8::internal::V8DebuggerId?",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "d4e1a95b517d4c9a1d49dce6f754c570fd517625",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

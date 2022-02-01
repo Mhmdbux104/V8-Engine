@@ -141,6 +141,24 @@
       "parentUuid": "e54b1ccf_57b4e88e",
       "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17bba91_7d300557",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1363998
+      },
+      "writtenOn": "2022-02-01T21:32:38Z",
+      "side": 1,
+      "message": "Had a go having two separate classes. I went with the internal class having the public one as a member to avoid having identical implementations of isValid(), etc. Would appreciate any thoughts",
+      "parentUuid": "49e0acd6_fec5c68b",
+      "revId": "bcaacb60ffb4670dba819c0416117300919230e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
