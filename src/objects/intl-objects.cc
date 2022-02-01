@@ -2918,5 +2918,45 @@ MaybeHandle<Object> Intl::ToIntlMathematicalValueAsNumberBigIntOrString(
   return input;
 }
 
+Intl::SourceTracker::SourceTracker() {
+  start_[0] = start_[1] = limit_[0] = limit_[1] = 0;
+}
+
+void Intl::SourceTracker::Add(int32_t field, int32_t start, int32_t limit) {
+  DCHECK_LT(field, 2);
+  start_[field] = start;
+  limit_[field] = limit;
+}
+
+Intl::Source Intl::SourceTracker::GetSource(int32_t start,
+                                            int32_t limit) const {
+  Source source = Source::kShared;
+  if (FieldContains(0, start, limit)) {
+    source = Source::kStartRange;
+  } else if (FieldContains(1, start, limit)) {
+    source = Source::kEndRange;
+  }
+  return source;
+}
+
+bool Intl::SourceTracker::FieldContains(int32_t field, int32_t start,
+                                        int32_t limit) const {
+  DCHECK_LT(field, 2);
+  return (start_[field] <= start) && (start <= limit_[field]) &&
+         (start_[field] <= limit) && (limit <= limit_[field]);
+}
+
+Handle<String> Intl::SourceString(Isolate* isolate, Source source) {
+  switch (source) {
+    case Source::kShared:
+      return ReadOnlyRoots(isolate).shared_string_handle();
+    case Source::kStartRange:
+      return ReadOnlyRoots(isolate).startRange_string_handle();
+    case Source::kEndRange:
+      return ReadOnlyRoots(isolate).endRange_string_handle();
+      UNREACHABLE();
+  }
+}
+
 }  // namespace internal
 }  // namespace v8

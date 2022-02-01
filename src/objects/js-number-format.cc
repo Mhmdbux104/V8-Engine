@@ -20,6 +20,7 @@
 #include "unicode/currunit.h"
 #include "unicode/locid.h"
 #include "unicode/numberformatter.h"
+#include "unicode/numberrangeformatter.h"
 #include "unicode/numsys.h"
 #include "unicode/ucurr.h"
 #include "unicode/uloc.h"
@@ -409,6 +410,35 @@ bool UseGroupingFromSkeleton(const icu::UnicodeString& skeleton) {
   return skeleton.indexOf("group-off") == -1;
 }
 
+Handle<Object> UseGroupingFromSkeleton(Isolate* isolate,
+                                       const icu::UnicodeString& skeleton) {
+  Factory* factory = isolate->factory();
+  static const char* group = "group-";
+  int32_t start = skeleton.indexOf(group);
+  if (start >= 0) {
+    DCHECK_EQ(6, strlen(group));
+    icu::UnicodeString check = skeleton.tempSubString(start + 6);
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-off
+    if (check.startsWith("off")) {
+      return factory->false_value();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-min2
+    if (check.startsWith("min2")) {
+      return ReadOnlyRoots(isolate).min2_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up group-on-aligned
+    if (check.startsWith("on-aligned")) {
+      return ReadOnlyRoots(isolate).always_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
 // Parse currency code from skeleton. For example, skeleton as
 // "currency/TWD .00 rounding-mode-half-up unit-width-full-name;"
 const icu::UnicodeString CurrencyFromSkeleton(
@@ -516,6 +546,7 @@ Handle<String> CompactDisplayString(Isolate* isolate,
 // Return SignDisplay as string based on skeleton.
 Handle<String> SignDisplayString(Isolate* isolate,
                                  const icu::UnicodeString& skeleton) {
+  std::string utf8;
   // Ex: skeleton as
   // "currency/TWD .00 rounding-mode-half-up sign-never"
   if (skeleton.indexOf("sign-never") >= 0) {
@@ -541,6 +572,109 @@ Handle<String> SignDisplayString(Isolate* isolate,
   if (skeleton.indexOf("sign-accounting-negative") >= 0 ||
       skeleton.indexOf("sign-negative") >= 0) {
     return ReadOnlyRoots(isolate).negative_string_handle();
+  }
+  return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
+// Return RoundingMode as string based on skeleton.
+Handle<String> RoundingModeString(Isolate* isolate,
+                                  const icu::UnicodeString& skeleton) {
+  static const char* rounding_mode = "rounding-mode-";
+  int32_t start = skeleton.indexOf(rounding_mode);
+  if (start >= 0) {
+    DCHECK_EQ(14, strlen(rounding_mode));
+    icu::UnicodeString check = skeleton.tempSubString(start + 14);
+
+    // Ex: skeleton as
+    // .### rounding-mode-ceiling
+    if (check.startsWith("ceiling")) {
+      return ReadOnlyRoots(isolate).ceil_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-down
+    if (check.startsWith("down")) {
+      return ReadOnlyRoots(isolate).trunc_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-floor
+    if (check.startsWith("floor")) {
+      return ReadOnlyRoots(isolate).floor_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-ceiling
+    if (check.startsWith("half-ceiling")) {
+      return ReadOnlyRoots(isolate).halfCeil_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-down
+    if (check.startsWith("half-down")) {
+      return ReadOnlyRoots(isolate).halfTrunc_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-floor
+    if (check.startsWith("half-floor")) {
+      return ReadOnlyRoots(isolate).halfFloor_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-half-up
+    if (check.startsWith("half-up")) {
+      return ReadOnlyRoots(isolate).halfExpand_string_handle();
+    }
+    // Ex: skeleton as
+    // .### rounding-mode-up
+    if (check.startsWith("up")) {
+      return ReadOnlyRoots(isolate).expand_string_handle();
+    }
+  }
+  // Ex: skeleton as
+  // .###
+  return ReadOnlyRoots(isolate).halfEven_string_handle();
+}
+
+Handle<Object> RoundingIncrement(Isolate* isolate,
+                                 const icu::UnicodeString& skeleton) {
+  int32_t cur = skeleton.indexOf(u"precision-increment/");
+  if (cur < 0) return isolate->factory()->NewNumberFromInt(1);
+  cur += 20;  // length of "precision-increment/"
+  int32_t increment = 0;
+  while (cur < skeleton.length()) {
+    char16_t c = skeleton[cur++];
+    if (c == u'.') continue;
+    if (!IsDecimalDigit(c)) break;
+    increment = increment * 10 + (c - '0');
+  }
+  return isolate->factory()->NewNumberFromInt(increment);
+}
+
+// Return RoundingPriority as string based on skeleton.
+Handle<String> RoundingPriorityString(Isolate* isolate,
+                                      const icu::UnicodeString& skeleton) {
+  int32_t found;
+  // If #r or @r is followed by a SPACE or in the end of line.
+  if ((found = skeleton.indexOf("#r")) >= 0 ||
+      (found = skeleton.indexOf("@r")) >= 0) {
+    if (found + 2 == skeleton.length() || skeleton[found + 2] == ' ') {
+      return ReadOnlyRoots(isolate).morePrecision_string_handle();
+    }
+  }
+  // If #s or @s is followed by a SPACE or in the end of line.
+  if ((found = skeleton.indexOf("#s")) >= 0 ||
+      (found = skeleton.indexOf("@s")) >= 0) {
+    if (found + 2 == skeleton.length() || skeleton[found + 2] == ' ') {
+      return ReadOnlyRoots(isolate).morePrecision_string_handle();
+    }
+  }
+  return ReadOnlyRoots(isolate).auto_string_handle();
+}
+
+// Return trailingZeroDisplay as string based on skeleton.
+Handle<String> TrailingZeroDisplayString(Isolate* isolate,
+                                         const icu::UnicodeString& skeleton) {
+  int32_t found;
+  if ((found = skeleton.indexOf("/w")) >= 0) {
+    if (found + 2 == skeleton.length() || skeleton[found + 2] == ' ') {
+      return ReadOnlyRoots(isolate).stripIfInteger_string_handle();
+    }
   }
   return ReadOnlyRoots(isolate).auto_string_handle();
 }
@@ -813,6 +947,11 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
   //    [[Notation]]                    "notation"
   //    [[CompactDisplay]]              "compactDisplay"
   //    [[SignDisplay]]                 "signDisplay"
+  //
+  // For v3
+  //    [[RoundingMode]]                "roundingMode"
+  //    [[RoundingIncrement]]           "roundingIncrement"
+  //    [[TrailingZeroDisplay]]         "trailingZeroDisplay"
 
   CHECK(JSReceiver::CreateDataProperty(isolate, options,
                                        factory->locale_string(), locale,
@@ -893,12 +1032,18 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
               .FromJust());
   }
 
-  CHECK(JSReceiver::CreateDataProperty(
-            isolate, options, factory->useGrouping_string(),
-            factory->ToBoolean(UseGroupingFromSkeleton(skeleton)),
-            Just(kDontThrow))
-            .FromJust());
-
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->useGrouping_string(),
+              UseGroupingFromSkeleton(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  } else {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->useGrouping_string(),
+              factory->ToBoolean(UseGroupingFromSkeleton(skeleton)),
+              Just(kDontThrow))
+              .FromJust());
+  }
   Notation notation = NotationFromSkeleton(skeleton);
   CHECK(JSReceiver::CreateDataProperty(
             isolate, options, factory->notation_string(),
@@ -915,6 +1060,24 @@ Handle<JSObject> JSNumberFormat::ResolvedOptions(
             isolate, options, factory->signDisplay_string(),
             SignDisplayString(isolate, skeleton), Just(kDontThrow))
             .FromJust());
+  if (FLAG_harmony_intl_number_format_v3) {
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->roundingMode_string(),
+              RoundingModeString(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->roundingIncrement_string(),
+              RoundingIncrement(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->trailingZeroDisplay_string(),
+              TrailingZeroDisplayString(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+    CHECK(JSReceiver::CreateDataProperty(
+              isolate, options, factory->roundingPriority_string(),
+              RoundingPriorityString(isolate, skeleton), Just(kDontThrow))
+              .FromJust());
+  }
   return options;
 }
 
@@ -1328,6 +1491,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   MAYBE_RETURN(maybe_compact_display, MaybeHandle<JSNumberFormat>());
   CompactDisplay compact_display = maybe_compact_display.FromJust();
 
+  // 19. Set numberFormat.[[Notation]] to notation.
   // The default notation in ICU is Simple, which mapped from STANDARD
   // so we can skip setting it.
   if (notation != Notation::STANDARD) {
@@ -1444,11 +1608,23 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   icu::number::LocalizedNumberFormatter icu_number_formatter =
       settings.locale(icu_locale);
 
+  icu::number::LocalizedNumberRangeFormatter icu_number_range_formatter =
+      icu::number::UnlocalizedNumberRangeFormatter()
+          .numberFormatterBoth(settings)
+          .locale(icu_locale);
+
   Handle<Managed<icu::number::LocalizedNumberFormatter>>
       managed_number_formatter =
           Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
               isolate, 0,
               new icu::number::LocalizedNumberFormatter(icu_number_formatter));
+
+  Handle<Managed<icu::number::LocalizedNumberRangeFormatter>>
+      managed_number_range_formatter =
+          Managed<icu::number::LocalizedNumberRangeFormatter>::FromRawPtr(
+              isolate, 0,
+              new icu::number::LocalizedNumberRangeFormatter(
+                  icu_number_range_formatter));
 
   // Now all properties are ready, so we can allocate the result object.
   Handle<JSNumberFormat> number_format = Handle<JSNumberFormat>::cast(
@@ -1457,6 +1633,8 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   number_format->set_locale(*locale_str);
 
   number_format->set_icu_number_formatter(*managed_number_formatter);
+  number_format->set_icu_number_range_formatter(
+      *managed_number_range_formatter);
   number_format->set_bound_format(*factory->undefined_value());
 
   // 31. Return numberFormat.
@@ -1519,6 +1697,47 @@ Maybe<bool> IcuFormatNumber(
         isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<bool>());
   }
   return Just(true);
+}
+
+Maybe<icu::Formattable> ToFormattable(Isolate* isolate, Handle<Object> obj,
+                                      const char* field) {
+  if (obj->IsBigInt()) {
+    Handle<BigInt> big_int = Handle<BigInt>::cast(obj);
+    Handle<String> big_int_string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, big_int_string,
+                                     BigInt::ToString(isolate, big_int),
+                                     Nothing<icu::Formattable>());
+    UErrorCode status = U_ZERO_ERROR;
+    icu::Formattable result(
+        {big_int_string->ToCString().get(), big_int_string->length()}, status);
+    if (U_FAILURE(status)) {
+      THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                   NewTypeError(MessageTemplate::kIcuError),
+                                   Nothing<icu::Formattable>());
+    }
+    return Just(result);
+  }
+  if (obj->IsString()) {
+    Handle<String> string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, string,
+                                     Object::ToString(isolate, obj),
+                                     Nothing<icu::Formattable>());
+    UErrorCode status = U_ZERO_ERROR;
+    icu::Formattable result({string->ToCString().get(), string->length()},
+                            status);
+    if (U_FAILURE(status)) {
+      THROW_NEW_ERROR_RETURN_VALUE(
+          isolate,
+          NewRangeError(MessageTemplate::kInvalid,
+                        isolate->factory()->NewStringFromAsciiChecked(field),
+                        obj),
+          Nothing<icu::Formattable>());
+    }
+    return Just(result);
+  }
+  // FormatRange(|ToParts) does not allow NaN
+  DCHECK(!obj->IsNaN());
+  return Just(icu::Formattable(obj->Number()));
 }
 
 bool cmp_NumberFormatSpan(const NumberFormatSpan& a,
@@ -1631,7 +1850,7 @@ std::vector<NumberFormatSpan> FlattenRegionsToParts(
 namespace {
 Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
                           Handle<JSArray> result, int start_index,
-                          bool style_is_unit, bool is_nan) {
+                          bool style_is_unit, bool is_nan, bool output_source) {
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString formatted_text = formatted->toString(status);
   if (U_FAILURE(status)) {
@@ -1648,12 +1867,20 @@ Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
   // there's another field with exactly the same begin and end as this backdrop,
   // in which case the backdrop's field_id of -1 will give it lower priority.
   regions.push_back(NumberFormatSpan(-1, 0, formatted_text.length()));
+  Intl::SourceTracker tracker;
   {
-    icu::ConstrainedFieldPosition cfp;
-    cfp.constrainCategory(UFIELD_CATEGORY_NUMBER);
-    while (formatted->nextPosition(cfp, status)) {
-      regions.push_back(
-          NumberFormatSpan(cfp.getField(), cfp.getStart(), cfp.getLimit()));
+    icu::ConstrainedFieldPosition cfpos;
+    while (formatted->nextPosition(cfpos, status)) {
+      int32_t category = cfpos.getCategory();
+      int32_t field = cfpos.getField();
+      int32_t start = cfpos.getStart();
+      int32_t limit = cfpos.getLimit();
+      if (category == UFIELD_CATEGORY_NUMBER_RANGE_SPAN) {
+        DCHECK_LE(field, 2);
+        tracker.Add(field, start, limit);
+      } else {
+        regions.push_back(NumberFormatSpan(field, start, limit));
+      }
     }
   }
 
@@ -1678,11 +1905,123 @@ Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
         Intl::ToString(isolate, formatted_text, part.begin_pos, part.end_pos),
         Nothing<int>());
 
-    Intl::AddElement(isolate, result, index, field_type_string, substring);
+    if (output_source) {
+      Intl::AddElement(
+          isolate, result, index, field_type_string, substring,
+          isolate->factory()->source_string(),
+          Intl::SourceString(isolate,
+                             tracker.GetSource(part.begin_pos, part.end_pos)));
+    } else {
+      Intl::AddElement(isolate, result, index, field_type_string, substring);
+    }
     ++index;
   }
   JSObject::ValidateElements(*result);
   return Just(index);
+}
+
+template <typename T>
+MaybeHandle<T> FormatRange(Isolate* isolate,
+                           Handle<JSNumberFormat> number_format,
+                           Handle<Object> start, Handle<Object> end,
+                           const char* func_name,
+                           MaybeHandle<T> (*formatToResult)(
+                               Isolate*, icu::FormattedValue*,
+                               const icu::number::LocalizedNumberFormatter*,
+                               bool)) {
+  Factory* factory = isolate->factory();
+
+  // 3. If start is undefined or end is undefined, throw a TypeError exception.
+  if (start->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewTypeError(MessageTemplate::kInvalid,
+                     factory->NewStringFromStaticChars("start"), start),
+        MaybeHandle<T>());
+  }
+  if (end->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewTypeError(MessageTemplate::kInvalid,
+                     factory->NewStringFromStaticChars("end"), end),
+        MaybeHandle<T>());
+  }
+
+  Handle<Object> x;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, x, Object::ToIntlMathematicalValue(isolate, start),
+      MaybeHandle<T>());
+
+  Handle<Object> y;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, y, Object::ToIntlMathematicalValue(isolate, end),
+      MaybeHandle<T>());
+
+  // 6. If x is NaN or y is NaN, throw a RangeError exception.
+  if (x->IsNaN() ||
+      (x->IsString() && String::Equals(isolate, Handle<String>::cast(x),
+                                       isolate->factory()->NaN_string()))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start"), start),
+        MaybeHandle<T>());
+  }
+  if (y->IsNaN() ||
+      (y->IsString() && String::Equals(isolate, Handle<String>::cast(y),
+                                       isolate->factory()->NaN_string()))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("end"), end),
+        MaybeHandle<T>());
+  }
+  // 7. If x is a non-finite Number and y is a non-finite Number, throw a
+  // RangeError exception.
+  if (x->IsNumber() && !std::isfinite(x->Number()) && y->IsNumber() &&
+      !std::isfinite(y->Number())) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kInvalid,
+            factory->NewStringFromStaticChars("start and end"),
+            factory->NewStringFromStaticChars("both are non-finite Number")),
+        MaybeHandle<T>());
+  }
+
+  // 8. If x is greater than y, throw a RangeError exception.
+  Maybe<ComparisonResult> comparison = Object::Compare(isolate, x, y);
+  if (comparison.IsNothing() ||
+      comparison.FromJust() == ComparisonResult::kGreaterThan) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start and end"),
+                      factory->NewStringFromStaticChars("start > end")),
+        MaybeHandle<T>());
+  }
+
+  // 9. Return ? FormatNumericRange(|ToParts)(nf, x, y).
+  Maybe<icu::Formattable> maybe_x = ToFormattable(isolate, x, "start");
+  MAYBE_RETURN(maybe_x, MaybeHandle<T>());
+
+  Maybe<icu::Formattable> maybe_y = ToFormattable(isolate, y, "end");
+  MAYBE_RETURN(maybe_y, MaybeHandle<T>());
+
+  icu::number::LocalizedNumberRangeFormatter* nrfmt =
+      number_format->icu_number_range_formatter().raw();
+  CHECK_NOT_NULL(nrfmt);
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::FormattedNumberRange formatted = nrfmt->formatFormattableRange(
+      maybe_x.FromJust(), maybe_y.FromJust(), status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), MaybeHandle<T>());
+  }
+
+  return formatToResult(isolate, &formatted,
+                        number_format->icu_number_formatter().raw(),
+                        false /* is_nan */);
 }
 
 MaybeHandle<String> FormatToString(Isolate* isolate,
@@ -1699,17 +2038,24 @@ MaybeHandle<String> FormatToString(Isolate* isolate,
 
 MaybeHandle<JSArray> FormatToJSArray(
     Isolate* isolate, icu::FormattedValue* formatted,
-    const icu::number::LocalizedNumberFormatter* nfmt, bool is_nan) {
+    const icu::number::LocalizedNumberFormatter* nfmt, bool is_nan,
+    bool output_source) {
   UErrorCode status = U_ZERO_ERROR;
   bool is_unit = Style::UNIT == StyleFromSkeleton(nfmt->toSkeleton(status));
   CHECK(U_SUCCESS(status));
 
   Factory* factory = isolate->factory();
   Handle<JSArray> result = factory->NewJSArray(0);
-  Maybe<int> maybe_format_to_parts =
-      ConstructParts(isolate, formatted, result, 0, is_unit, is_nan);
+  Maybe<int> maybe_format_to_parts = ConstructParts(
+      isolate, formatted, result, 0, is_unit, is_nan, output_source);
   MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
   return result;
+}
+
+MaybeHandle<JSArray> FormatRangeToJSArray(
+    Isolate* isolate, icu::FormattedValue* formatted,
+    const icu::number::LocalizedNumberFormatter* nfmt, bool is_nan) {
+  return FormatToJSArray(isolate, formatted, nfmt, is_nan, true);
 }
 
 }  // namespace
@@ -1742,7 +2088,23 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
       IcuFormatNumber(isolate, *fmt, numeric_obj, &formatted);
   MAYBE_RETURN(maybe_format, Handle<JSArray>());
 
-  return FormatToJSArray(isolate, &formatted, fmt, numeric_obj->IsNaN());
+  return FormatToJSArray(isolate, &formatted, fmt, numeric_obj->IsNaN(), false);
+}
+
+MaybeHandle<String> JSNumberFormat::FormatNumericRange(
+    Isolate* isolate, Handle<JSNumberFormat> number_format,
+    Handle<Object> x_obj, Handle<Object> y_obj) {
+  return FormatRange<String>(isolate, number_format, x_obj, y_obj,
+                             "Intl.NumberFormat.prototype.formatRange",
+                             FormatToString);
+}
+
+MaybeHandle<JSArray> JSNumberFormat::FormatNumericRangeToParts(
+    Isolate* isolate, Handle<JSNumberFormat> number_format,
+    Handle<Object> x_obj, Handle<Object> y_obj) {
+  return FormatRange<JSArray>(isolate, number_format, x_obj, y_obj,
+                              "Intl.NumberFormat.prototype.formatRangeToParts",
+                              FormatRangeToJSArray);
 }
 
 namespace {
