@@ -209,6 +209,26 @@ class V8_BASE_EXPORT OS {
     kNoAccessWillJitLater
   };
 
+  // Platform-specific shared memory type.
+#if V8_OS_MACOSX
+  using SharedMemoryHandle = mach_port_t;
+  static constexpr SharedMemoryHandle kInvalidSharedMemoryHandle = -1;
+#elif V8_OS_FUCHSIA
+  using SharedMemoryHandle = zx_handle_t;
+  static constexpr SharedMemoryHandle kInvalidSharedMemoryHandle =
+      ZX_HANDLE_INVALID;
+#elif V8_OS_WIN
+  using SharedMemoryHandle = HANDLE;
+  static constexpr SharedMemoryHandle kInvalidSharedMemoryHandle = nullptr;
+#else
+  using SharedMemoryHandle = int;
+  static constexpr SharedMemoryHandle kInvalidSharedMemoryHandle = -1;
+#endif
+
+  // Helpers to create shared memory objects. Currently only used for testing.
+  static SharedMemoryHandle CreateSharedMemoryHandleForTesting(size_t size);
+  static void DestroySharedMemoryHandle(SharedMemoryHandle handle);
+
   static bool HasLazyCommits();
 
   // Sleep for a specified time interval.
@@ -336,7 +356,13 @@ class V8_BASE_EXPORT OS {
                                                  void* new_address,
                                                  size_t size);
 
-  V8_WARN_UNUSED_RESULT static bool Free(void* address, const size_t size);
+  V8_WARN_UNUSED_RESULT static bool Free(void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT static void* AllocateShared(
+      void* address, size_t size, OS::MemoryPermission access,
+      OS::SharedMemoryHandle handle, uint64_t offset);
+
+  V8_WARN_UNUSED_RESULT static bool FreeShared(void* address, size_t size);
 
   V8_WARN_UNUSED_RESULT static bool Release(void* address, size_t size);
 
@@ -405,6 +431,13 @@ class V8_BASE_EXPORT AddressSpaceReservation {
                                       OS::MemoryPermission access);
 
   V8_WARN_UNUSED_RESULT bool Free(void* address, size_t size);
+
+  V8_WARN_UNUSED_RESULT bool AllocateShared(void* address, size_t size,
+                                            OS::MemoryPermission access,
+                                            OS::SharedMemoryHandle handle,
+                                            uint64_t offset);
+
+  V8_WARN_UNUSED_RESULT bool FreeShared(void* address, size_t size);
 
   V8_WARN_UNUSED_RESULT bool SetPermissions(void* address, size_t size,
                                             OS::MemoryPermission access);
