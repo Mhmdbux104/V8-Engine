@@ -200,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2e94d9_c4acbed9",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "This will also change in the rebase, we don\u0027t have nested tracers anymore.",
+      "parentUuid": "1b9e4e2c_eddaaca5",
+      "range": {
+        "startLine": 252,
+        "startChar": 4,
+        "endLine": 252,
+        "endChar": 19
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4b3e0c_7b823274",
@@ -285,6 +309,30 @@
       "side": 1,
       "message": "I\u0027d avoid \"previous_.is_pending_\" as it doesn\u0027t actually tell us what is going on. \n\nI\u0027d suggest using something that is descriptive in a way that we know what is going to see the invariants that should hold.",
       "parentUuid": "bf572047_9970697c",
+      "range": {
+        "startLine": 540,
+        "startChar": 7,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "50549983bd83b4b075a00e06a5e078c00ac8bfff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd2bd1a_13705190",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "We can make it a field of |Event| but (in patchset 21) I have already renamed |previous_pending_| as Michael suggested. I agree that it\u0027s clearer like this.",
+      "parentUuid": "5d47c898_6b8e61da",
       "range": {
         "startLine": 540,
         "startChar": 7,

@@ -69,6 +69,24 @@
       "parentUuid": "31c10b49_b016d687",
       "revId": "8a3eae6dfc55fc2b05f262fc8f7b43d1eba8f016",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b521401_6a9a3736",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2307,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "Omer is right that StartCycle will be called from PerformGarbageCollection if necessary and, as we\u0027re performing a full GC here, StopCycle will be called when the cycle is complete.",
+      "parentUuid": "245ed898_bb239084",
+      "revId": "8a3eae6dfc55fc2b05f262fc8f7b43d1eba8f016",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

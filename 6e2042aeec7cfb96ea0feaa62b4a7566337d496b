@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fea62b_c5264651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "I\u0027m still working on the rebase, some tests are failing.",
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80e1e92b_4bb760ca",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-01-31T18:44:58Z",
       "side": 1,
       "message": "Wouldn\u0027t this condition always be true now?",
+      "range": {
+        "startLine": 302,
+        "startChar": 17,
+        "endLine": 302,
+        "endChar": 36
+      },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b19dd70_1e99ed46",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "Right, it will change with the rebase.",
+      "parentUuid": "80e1e92b_4bb760ca",
       "range": {
         "startLine": 302,
         "startChar": 17,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd03c23_bc2fac67",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "Right, it will change with the rebase.",
+      "parentUuid": "d33154f7_77325778",
+      "range": {
+        "startLine": 336,
+        "startChar": 6,
+        "endLine": 336,
+        "endChar": 24
+      },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58593f18_7a24c02b",
@@ -83,6 +148,47 @@
         "endLine": 539,
         "endChar": 4
       },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278b4491_39b962c5",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58593f18_7a24c02b",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 4
+      },
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e809e6ff_1c83e6c0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:08:45Z",
+      "side": 1,
+      "message": "The reason we are giving here is not the same as the one that was given before (\"allocation limit\" vs \"allocation failure; Incremental marking needs finalization\"). If we want to keep the same reason, we should update that too at StartObservablePause.",
       "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
