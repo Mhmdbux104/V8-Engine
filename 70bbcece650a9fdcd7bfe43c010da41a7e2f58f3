@@ -16,6 +16,75 @@
       "message": "Thanks Wez! PTAL again!",
       "revId": "70bbcece650a9fdcd7bfe43c010da41a7e2f58f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f362544_5af11d57",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-02-01T11:03:15Z",
+      "side": 1,
+      "message": "nit: Let\u0027s add a TODO() to remove this once Chromium no longer needs the deprecated... form?",
+      "range": {
+        "startLine": 361,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 32
+      },
+      "revId": "70bbcece650a9fdcd7bfe43c010da41a7e2f58f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b926717_0b4b75f7",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-02-01T11:03:15Z",
+      "side": 1,
+      "message": "DCHECK that g_vmex_resource is not valid, here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
+      },
+      "revId": "70bbcece650a9fdcd7bfe43c010da41a7e2f58f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd4e35c_a6b44e43",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-02-01T11:03:15Z",
+      "side": 1,
+      "message": "nit: Recommend just putting the name in the string directly - Name_ is really just provided for templated methods like Connect() to use.",
+      "range": {
+        "startLine": 31,
+        "startChar": 37,
+        "endLine": 31,
+        "endChar": 73
+      },
+      "revId": "70bbcece650a9fdcd7bfe43c010da41a7e2f58f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
