@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df3c790_0ead3860",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-02-01T18:26:33Z",
+      "side": 1,
+      "message": "Does this work? IIRC, relaxed-simd ops aren\u0027t implemented on liftoff yet. We could probably remove this altogether, but if we\u0027re still using the interpreter for fuzzing relaxed-simd ops we should probably test them too. One other thing to do if we\u0027d rather not interpreter tests on some relaxed SIMD ops is to define a different macro `WASM_RELAXED_SIMD_TURBOFAN_TEST` and use that to run those tests.",
+      "revId": "0c1e7fd359de979610739eacf7f7f9e139a0e3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
