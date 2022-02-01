@@ -178,6 +178,10 @@ v8_executable("unittests") {
     "//testing/gtest",
   ]
 
+  if (is_fuchsia) {
+    deps += [ "//third_party/fuchsia-sdk/sdk/pkg/zx" ]
+  }
+
   if (!cppgc_is_standalone) {
     deps += [ ":cppgc_unittests_sources" ]
   }
