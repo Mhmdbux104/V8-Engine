@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nDo I understand correctly that this doesn\u0027t affect Chrome and we can\u0027t test it in d8 because only Node uses `Isolate::SetPrepareStackTraceCallback`?\nDo you think it\u0027d be worth adding a test in `test/cctest/test-api-stack-traces.cc` to make sure this won\u0027t regress?",
       "revId": "0e19291e760d66a4a7baba2376d88cf2e6c04e39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0630d4aa_6cd35352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2022-02-01T15:47:07Z",
+      "side": 1,
+      "message": "can you check chromium gchat? i\u0027d like to clarify something",
+      "parentUuid": "06f888e6_7c226c86",
+      "revId": "0e19291e760d66a4a7baba2376d88cf2e6c04e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
