@@ -191,6 +191,24 @@
       "message": "The reason we are giving here is not the same as the one that was given before (\"allocation limit\" vs \"allocation failure; Incremental marking needs finalization\"). If we want to keep the same reason, we should update that too at StartObservablePause.",
       "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "055bd6af_98f900ce",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-01T10:30:10Z",
+      "side": 1,
+      "message": "Ideally I would record both reasons. I.e. one reason to start an incremental gc and one reason to force finalize it.\nFor now, you can override the reason to maintain the current behavior. We can consider changing it later.",
+      "parentUuid": "e809e6ff_1c83e6c0",
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
