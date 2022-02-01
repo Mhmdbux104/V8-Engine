@@ -209,6 +209,24 @@
       "parentUuid": "e809e6ff_1c83e6c0",
       "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8945628f_f27f91b8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-01T10:50:07Z",
+      "side": 1,
+      "message": "We agreed offline to update on StartObservablePause, it will be in the rebase as well.",
+      "parentUuid": "055bd6af_98f900ce",
+      "revId": "6e2042aeec7cfb96ea0feaa62b4a7566337d496b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
