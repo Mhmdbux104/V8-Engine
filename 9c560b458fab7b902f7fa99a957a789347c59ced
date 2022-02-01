@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14126721_86dbce0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-01T16:05:39Z",
+      "side": 1,
+      "message": "Note that this broke the fuchsia compile bot, blocking LKGR: https://ci.chromium.org/p/v8/builders/ci/V8%20Fuchsia%20-%20builder",
+      "revId": "9c560b458fab7b902f7fa99a957a789347c59ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
