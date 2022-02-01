@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf9b8aa_19f18f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-01T13:49:19Z",
+      "side": 1,
+      "message": "Hi! I think this is ready for a first round of review.\n\nWe will need to be able to allocate shared memory pages inside the V8 sandbox for ArrayBuffers created by WebGPU and shared with the GPU process. This CL implements that.",
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
