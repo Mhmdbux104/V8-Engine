@@ -753,6 +753,9 @@ icu::number::UnlocalizedNumberFormatter SetDigitOptionsToFormatterV3(
   if (rounding_increment != 1) {
     double icu_increment = rounding_increment *
                            std::pow(10, -digit_options.maximum_fraction_digits);
+
+    printf("rounding_increment=%d icu_increment=%f\n", rounding_increment,
+           icu_increment);
     precision = ::icu::number::Precision::increment(icu_increment)
                     .withMinFraction(digit_options.minimum_fraction_digits);
   }
@@ -1475,6 +1478,10 @@ Maybe<bool> IcuFormatNumber(
     Handle<Object> numeric_obj, icu::number::FormattedNumber* formatted) {
   // If it is BigInt, handle it differently.
   UErrorCode status = U_ZERO_ERROR;
+  icu::UnicodeString skeleton = number_format.toSkeleton(status);
+  CHECK(U_SUCCESS(status));
+  std::string utf8;
+  printf("skeleton = '%s'\n", skeleton.toUTF8String<std::string>(utf8).c_str());
   if (numeric_obj->IsBigInt()) {
     Handle<BigInt> big_int = Handle<BigInt>::cast(numeric_obj);
     Handle<String> big_int_string;
