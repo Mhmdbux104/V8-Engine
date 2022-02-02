@@ -18,6 +18,86 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fcf8c4_03e143a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-02T23:12:13Z",
+      "side": 1,
+      "message": "overall looks good, just suggestions and Qs",
+      "revId": "ae5f272c1ff9a6952c235b2d823073691fda8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66201e9_ffa9f688",
+        "filename": "src/objects/embedder-data-slot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-02T23:12:13Z",
+      "side": 1,
+      "message": "I\u0027m not fully sure the memory savings worth these complications. \nWe could have kept storing the external pointer index in the kRawPayloadOffset part while storing the tagged value in kTaggedPayloadOffset and thus we would knew exactly when we should or should not allocate an entry.\nWDYT?",
+      "range": {
+        "startLine": 39,
+        "startChar": 64,
+        "endLine": 42,
+        "endChar": 45
+      },
+      "revId": "ae5f272c1ff9a6952c235b2d823073691fda8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8bb030_92915808",
+        "filename": "src/objects/embedder-data-slot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-02T23:12:13Z",
+      "side": 1,
+      "message": "Could you please define this type as EmbedderDataSlotData_t or something?",
+      "range": {
+        "startLine": 55,
+        "startChar": 40,
+        "endLine": 55,
+        "endChar": 73
+      },
+      "revId": "ae5f272c1ff9a6952c235b2d823073691fda8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff123bd5_363f7d5d",
+        "filename": "src/objects/embedder-data-slot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-02T23:12:13Z",
+      "side": 1,
+      "message": "This definition finally seems to converge to EMBEDDER_DATA_SLOT_BASE_DATA_TYPE.",
+      "revId": "ae5f272c1ff9a6952c235b2d823073691fda8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "586852b5_9782c84e",
@@ -31,6 +111,24 @@
       "writtenOn": "2022-01-31T20:07:25Z",
       "side": 1,
       "message": "I\u0027ll do some digging into why this fails next week. Any pointers to the respective logic (subclassing + embedder data slot counts) appreciated though :)",
+      "revId": "ae5f272c1ff9a6952c235b2d823073691fda8966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fd6924_47b84b95",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2967,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-02T23:12:13Z",
+      "side": 1,
+      "message": "Not sure what\u0027s happening here. The calculations should depend on the value of kEmbedderDataSlotSizeInTaggedSlots which you updated accordingly in this CL.",
+      "parentUuid": "586852b5_9782c84e",
       "revId": "ae5f272c1ff9a6952c235b2d823073691fda8966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
