@@ -22,6 +22,7 @@
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/code-object-registry.h"
+#include "src/heap/concurrent-allocator.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking-inl.h"
@@ -1596,7 +1597,8 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
         record_visitor_(record_visitor) {
     if (FLAG_shared_string_table && heap->isolate()->shared_isolate()) {
       shared_string_table_ = true;
-      shared_old_allocator_ = heap_->shared_old_allocator_.get();
+      shared_old_allocator_.reset(
+          new ConcurrentAllocator(nullptr, heap_->shared_old_space()));
     }
     migration_function_ = RawMigrateObject<MigrationMode::kFast>;
   }
@@ -1671,7 +1673,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
 
   Heap* heap_;
   EvacuationAllocator* local_allocator_;
-  ConcurrentAllocator* shared_old_allocator_ = nullptr;
+  std::unique_ptr<ConcurrentAllocator> shared_old_allocator_;
   RecordMigratedSlotVisitor* record_visitor_;
   std::vector<MigrationObserver*> observers_;
   MigrateFunction migration_function_;
