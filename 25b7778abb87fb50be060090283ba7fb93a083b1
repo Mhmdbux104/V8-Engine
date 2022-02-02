@@ -16,6 +16,41 @@
       "message": "PTAL - both Jakob and Michael. I couldn\u0027t measure a difference in reported live memory neither on Linux nor on Windows. But looking at the implementation of DiscardSystemPages and DecommitPages, it seems like decommitting is what we actually want to do (even though the difference is subtle).\nNote that we don\u0027t ever use the memory again until we finally free it via FreePages.",
       "revId": "25b7778abb87fb50be060090283ba7fb93a083b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cf16de_d9d0326d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T20:02:33Z",
+      "side": 1,
+      "message": "Difference is indeed subtle and Decommit makes it more likely that the memory is actually reclaimed.",
+      "parentUuid": "854343a8_f6698dfc",
+      "revId": "25b7778abb87fb50be060090283ba7fb93a083b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d186c18b_476270f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T20:02:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "25b7778abb87fb50be060090283ba7fb93a083b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
