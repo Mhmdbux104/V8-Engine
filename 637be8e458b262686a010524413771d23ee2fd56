@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0131051_7468295f",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T12:28:21Z",
+      "side": 1,
+      "message": "OK. I think the enum is the best of the two.",
+      "parentUuid": "35b95827_28dba370",
+      "range": {
+        "startLine": 234,
+        "startChar": 18,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d6e289_bd4bcc27",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-02T11:16:16Z",
       "side": 1,
       "message": "nit: If this is only meant to be used in DCHECKs, you can wrap it in a `#if DEBUG` block to indicate the intention.",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a31a9de_48d21c39",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T12:28:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d6e289_bd4bcc27",
       "range": {
         "startLine": 249,
         "startChar": 7,
