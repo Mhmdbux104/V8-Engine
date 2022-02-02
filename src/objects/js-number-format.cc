@@ -751,8 +751,17 @@ icu::number::UnlocalizedNumberFormatter SetDigitOptionsToFormatterV3(
       break;
   }
   if (rounding_increment != 1) {
-    double icu_increment = rounding_increment *
-                           std::pow(10, -digit_options.maximum_fraction_digits);
+    int exp = -digit_options.maximum_fraction_digits;
+#if V8_TARGET_ARCH_ARM64
+    // We hit a precision issue in arm64-n5x build which require the following
+    // code to work around.
+    while (rounding_increment % 10 == 0) {
+      rounding_increment /= 10;
+      exp++;
+    }
+#endif  // V8_TARGET_ARCH_ARM64
+    double icu_increment = rounding_increment * std::pow(10, exp);
+
     precision = ::icu::number::Precision::increment(icu_increment)
                     .withMinFraction(digit_options.minimum_fraction_digits);
   }
