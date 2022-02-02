@@ -20,6 +20,7 @@
 #include "unicode/currunit.h"
 #include "unicode/locid.h"
 #include "unicode/numberformatter.h"
+#include "unicode/numberrangeformatter.h"
 #include "unicode/numsys.h"
 #include "unicode/ucurr.h"
 #include "unicode/uloc.h"
@@ -1448,11 +1449,23 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   icu::number::LocalizedNumberFormatter icu_number_formatter =
       settings.locale(icu_locale);
 
+  icu::number::LocalizedNumberRangeFormatter icu_number_range_formatter =
+      icu::number::UnlocalizedNumberRangeFormatter()
+          .numberFormatterBoth(settings)
+          .locale(icu_locale);
+
   Handle<Managed<icu::number::LocalizedNumberFormatter>>
       managed_number_formatter =
           Managed<icu::number::LocalizedNumberFormatter>::FromRawPtr(
               isolate, 0,
               new icu::number::LocalizedNumberFormatter(icu_number_formatter));
+
+  Handle<Managed<icu::number::LocalizedNumberRangeFormatter>>
+      managed_number_range_formatter =
+          Managed<icu::number::LocalizedNumberRangeFormatter>::FromRawPtr(
+              isolate, 0,
+              new icu::number::LocalizedNumberRangeFormatter(
+                  icu_number_range_formatter));
 
   // Now all properties are ready, so we can allocate the result object.
   Handle<JSNumberFormat> number_format = Handle<JSNumberFormat>::cast(
@@ -1461,6 +1474,8 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   number_format->set_locale(*locale_str);
 
   number_format->set_icu_number_formatter(*managed_number_formatter);
+  number_format->set_icu_number_range_formatter(
+      *managed_number_range_formatter);
   number_format->set_bound_format(*factory->undefined_value());
 
   // 31. Return numberFormat.
@@ -1523,6 +1538,67 @@ Maybe<bool> IcuFormatNumber(
         isolate, NewTypeError(MessageTemplate::kIcuError), Nothing<bool>());
   }
   return Just(true);
+}
+
+Maybe<icu::Formattable> ToFormattable(Isolate* isolate, Handle<Object> obj,
+                                      const char* field) {
+  if (obj->IsBigInt()) {
+    Handle<BigInt> big_int = Handle<BigInt>::cast(obj);
+    Handle<String> big_int_string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, big_int_string,
+                                     BigInt::ToString(isolate, big_int),
+                                     Nothing<icu::Formattable>());
+    big_int_string = String::Flatten(isolate, big_int_string);
+    {
+      DisallowGarbageCollection no_gc;
+      const String::FlatContent& flat = big_int_string->GetFlatContent(no_gc);
+      int32_t length = big_int_string->length();
+      DCHECK(flat.IsOneByte());
+      const char* char_buffer =
+          reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
+      UErrorCode status = U_ZERO_ERROR;
+      icu::Formattable result({char_buffer, length}, status);
+      if (U_SUCCESS(status)) return Just(result);
+    }
+    THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                 NewTypeError(MessageTemplate::kIcuError),
+                                 Nothing<icu::Formattable>());
+  }
+  if (obj->IsString()) {
+    Handle<String> string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, string,
+                                     Object::ToString(isolate, obj),
+                                     Nothing<icu::Formattable>());
+    {
+      DisallowGarbageCollection no_gc;
+      const String::FlatContent& flat = string->GetFlatContent(no_gc);
+      int32_t length = string->length();
+      UErrorCode status = U_ZERO_ERROR;
+      // We may have two bytes string such as "漢 123456789".substring(2)
+      // The value will be "123456789" only in ASCII range, but encoded
+      // in two bytes string.
+      // ICU accepts UTF8 string, so if the source is two-byte encoded,
+      // copy into a UTF8 string via ToCString.
+      // Notice the Formattable constructed with UnicodeString does not work.
+      // See https://unicode-org.atlassian.net/browse/ICU-21902 for details.
+      icu::Formattable result(
+          {flat.IsOneByte()
+               ? reinterpret_cast<const char*>(flat.ToOneByteVector().begin())
+               : string->ToCString().get(),
+           length},
+          status);
+      if (U_SUCCESS(status)) return Just(result);
+    }
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      isolate->factory()->NewStringFromAsciiChecked(field),
+                      obj),
+        Nothing<icu::Formattable>());
+  }
+  // FormatRange(|ToParts) does not allow NaN
+  DCHECK(!obj->IsNaN());
+  return Just(icu::Formattable(obj->Number()));
 }
 
 bool cmp_NumberFormatSpan(const NumberFormatSpan& a,
@@ -1635,7 +1711,7 @@ std::vector<NumberFormatSpan> FlattenRegionsToParts(
 namespace {
 Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
                           Handle<JSArray> result, int start_index,
-                          bool style_is_unit, bool is_nan) {
+                          bool style_is_unit, bool is_nan, bool output_source) {
   UErrorCode status = U_ZERO_ERROR;
   icu::UnicodeString formatted_text = formatted->toString(status);
   if (U_FAILURE(status)) {
@@ -1652,12 +1728,20 @@ Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
   // there's another field with exactly the same begin and end as this backdrop,
   // in which case the backdrop's field_id of -1 will give it lower priority.
   regions.push_back(NumberFormatSpan(-1, 0, formatted_text.length()));
+  Intl::SourceTracker tracker;
   {
-    icu::ConstrainedFieldPosition cfp;
-    cfp.constrainCategory(UFIELD_CATEGORY_NUMBER);
-    while (formatted->nextPosition(cfp, status)) {
-      regions.push_back(
-          NumberFormatSpan(cfp.getField(), cfp.getStart(), cfp.getLimit()));
+    icu::ConstrainedFieldPosition cfpos;
+    while (formatted->nextPosition(cfpos, status)) {
+      int32_t category = cfpos.getCategory();
+      int32_t field = cfpos.getField();
+      int32_t start = cfpos.getStart();
+      int32_t limit = cfpos.getLimit();
+      if (category == UFIELD_CATEGORY_NUMBER_RANGE_SPAN) {
+        DCHECK_LE(field, 2);
+        tracker.Add(field, start, limit);
+      } else {
+        regions.push_back(NumberFormatSpan(field, start, limit));
+      }
     }
   }
 
@@ -1682,11 +1766,125 @@ Maybe<int> ConstructParts(Isolate* isolate, icu::FormattedValue* formatted,
         Intl::ToString(isolate, formatted_text, part.begin_pos, part.end_pos),
         Nothing<int>());
 
-    Intl::AddElement(isolate, result, index, field_type_string, substring);
+    if (output_source) {
+      Intl::AddElement(
+          isolate, result, index, field_type_string, substring,
+          isolate->factory()->source_string(),
+          Intl::SourceString(isolate,
+                             tracker.GetSource(part.begin_pos, part.end_pos)));
+    } else {
+      Intl::AddElement(isolate, result, index, field_type_string, substring);
+    }
     ++index;
   }
   JSObject::ValidateElements(*result);
   return Just(index);
+}
+
+template <typename T>
+MaybeHandle<T> FormatRange(Isolate* isolate,
+                           Handle<JSNumberFormat> number_format,
+                           Handle<Object> start, Handle<Object> end,
+                           const char* func_name,
+                           MaybeHandle<T> (*formatToResult)(
+                               Isolate*, icu::FormattedValue*,
+                               const icu::number::LocalizedNumberFormatter*,
+                               bool)) {
+  Factory* factory = isolate->factory();
+
+  // 3. If start is undefined or end is undefined, throw a TypeError exception.
+  if (start->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewTypeError(MessageTemplate::kInvalid,
+                     factory->NewStringFromStaticChars("start"), start),
+        MaybeHandle<T>());
+  }
+  if (end->IsUndefined(isolate)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewTypeError(MessageTemplate::kInvalid,
+                     factory->NewStringFromStaticChars("end"), end),
+        MaybeHandle<T>());
+  }
+
+  Handle<Object> x;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, x,
+      Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, start),
+      MaybeHandle<T>());
+
+  Handle<Object> y;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, y,
+      Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, end),
+      MaybeHandle<T>());
+
+  // 6. If x is NaN or y is NaN, throw a RangeError exception.
+  if (x->IsNaN() ||
+      (x->IsString() && String::Equals(isolate, Handle<String>::cast(x),
+                                       isolate->factory()->NaN_string()))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start"), start),
+        MaybeHandle<T>());
+  }
+  if (y->IsNaN() ||
+      (y->IsString() && String::Equals(isolate, Handle<String>::cast(y),
+                                       isolate->factory()->NaN_string()))) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("end"), end),
+        MaybeHandle<T>());
+  }
+  // 7. If x is a non-finite Number and y is a non-finite Number, throw a
+  // RangeError exception.
+  if (x->IsNumber() && !std::isfinite(x->Number()) && y->IsNumber() &&
+      !std::isfinite(y->Number())) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(
+            MessageTemplate::kInvalid,
+            factory->NewStringFromStaticChars("start and end"),
+            factory->NewStringFromStaticChars("both are non-finite Number")),
+        MaybeHandle<T>());
+  }
+
+  // 8. If x is greater than y, throw a RangeError exception.
+  Maybe<ComparisonResult> comparison = Object::Compare(isolate, x, y);
+  if (comparison.IsNothing() ||
+      comparison.FromJust() == ComparisonResult::kGreaterThan) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalid,
+                      factory->NewStringFromStaticChars("start and end"),
+                      factory->NewStringFromStaticChars("start > end")),
+        MaybeHandle<T>());
+  }
+
+  // 9. Return ? FormatNumericRange(|ToParts)(nf, x, y).
+  Maybe<icu::Formattable> maybe_x = ToFormattable(isolate, x, "start");
+  MAYBE_RETURN(maybe_x, MaybeHandle<T>());
+
+  Maybe<icu::Formattable> maybe_y = ToFormattable(isolate, y, "end");
+  MAYBE_RETURN(maybe_y, MaybeHandle<T>());
+
+  icu::number::LocalizedNumberRangeFormatter* nrfmt =
+      number_format->icu_number_range_formatter().raw();
+  CHECK_NOT_NULL(nrfmt);
+  UErrorCode status = U_ZERO_ERROR;
+  icu::number::FormattedNumberRange formatted = nrfmt->formatFormattableRange(
+      maybe_x.FromJust(), maybe_y.FromJust(), status);
+  if (U_FAILURE(status)) {
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate, NewTypeError(MessageTemplate::kIcuError), MaybeHandle<T>());
+  }
+
+  return formatToResult(isolate, &formatted,
+                        number_format->icu_number_formatter().raw(),
+                        false /* is_nan */);
 }
 
 MaybeHandle<String> FormatToString(Isolate* isolate,
@@ -1703,17 +1901,24 @@ MaybeHandle<String> FormatToString(Isolate* isolate,
 
 MaybeHandle<JSArray> FormatToJSArray(
     Isolate* isolate, icu::FormattedValue* formatted,
-    const icu::number::LocalizedNumberFormatter* nfmt, bool is_nan) {
+    const icu::number::LocalizedNumberFormatter* nfmt, bool is_nan,
+    bool output_source) {
   UErrorCode status = U_ZERO_ERROR;
   bool is_unit = Style::UNIT == StyleFromSkeleton(nfmt->toSkeleton(status));
   CHECK(U_SUCCESS(status));
 
   Factory* factory = isolate->factory();
   Handle<JSArray> result = factory->NewJSArray(0);
-  Maybe<int> maybe_format_to_parts =
-      ConstructParts(isolate, formatted, result, 0, is_unit, is_nan);
+  Maybe<int> maybe_format_to_parts = ConstructParts(
+      isolate, formatted, result, 0, is_unit, is_nan, output_source);
   MAYBE_RETURN(maybe_format_to_parts, Handle<JSArray>());
   return result;
+}
+
+MaybeHandle<JSArray> FormatRangeToJSArray(
+    Isolate* isolate, icu::FormattedValue* formatted,
+    const icu::number::LocalizedNumberFormatter* nfmt, bool is_nan) {
+  return FormatToJSArray(isolate, formatted, nfmt, is_nan, true);
 }
 
 }  // namespace
@@ -1746,7 +1951,23 @@ MaybeHandle<JSArray> JSNumberFormat::FormatToParts(
       IcuFormatNumber(isolate, *fmt, numeric_obj, &formatted);
   MAYBE_RETURN(maybe_format, Handle<JSArray>());
 
-  return FormatToJSArray(isolate, &formatted, fmt, numeric_obj->IsNaN());
+  return FormatToJSArray(isolate, &formatted, fmt, numeric_obj->IsNaN(), false);
+}
+
+MaybeHandle<String> JSNumberFormat::FormatNumericRange(
+    Isolate* isolate, Handle<JSNumberFormat> number_format,
+    Handle<Object> x_obj, Handle<Object> y_obj) {
+  return FormatRange<String>(isolate, number_format, x_obj, y_obj,
+                             "Intl.NumberFormat.prototype.formatRange",
+                             FormatToString);
+}
+
+MaybeHandle<JSArray> JSNumberFormat::FormatNumericRangeToParts(
+    Isolate* isolate, Handle<JSNumberFormat> number_format,
+    Handle<Object> x_obj, Handle<Object> y_obj) {
+  return FormatRange<JSArray>(isolate, number_format, x_obj, y_obj,
+                              "Intl.NumberFormat.prototype.formatRangeToParts",
+                              FormatRangeToJSArray);
 }
 
 namespace {
