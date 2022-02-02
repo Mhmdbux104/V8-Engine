@@ -91,6 +91,30 @@
       },
       "revId": "afe9d6678eaf6257c1f0c81e25228f0c36690726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6783b677_2715abb3",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-02T16:51:03Z",
+      "side": 1,
+      "message": "That\u0027s the idea, yes. It\u0027s somewhat arbitrarily chosen, with the intention being that tuples that easily fit in the new space get allocated there, otherwise in the old space. We could also go for a forth, or the total young space capacity, but I don\u0027t think the precise limit matters too much.\n\nI\u0027ll wait for some more investigation by Michael before proceeding with this CL.",
+      "parentUuid": "c73090ae_d5cc8d09",
+      "range": {
+        "startLine": 1899,
+        "startChar": 42,
+        "endLine": 1899,
+        "endChar": 45
+      },
+      "revId": "afe9d6678eaf6257c1f0c81e25228f0c36690726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
