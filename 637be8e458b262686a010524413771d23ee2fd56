@@ -110,6 +110,30 @@
       },
       "revId": "637be8e458b262686a010524413771d23ee2fd56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f3fc4a_6bb39c05",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T13:16:44Z",
+      "side": 1,
+      "message": "You wrapped `IsYoungGenerationEvent` with the `#if DEBUG` block. Was that intentional?\nAlso, is `IsYoungGenerationEvent` even used? I\u0027m not seeing it anywhere else in the code.",
+      "parentUuid": "6a31a9de_48d21c39",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
