@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c37cc7d_d8b4d176",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T09:47:15Z",
+      "side": 1,
+      "message": "Done. I also added the forgotten trailing underscore to young_gc_while_full_gc_.",
+      "parentUuid": "c5240622_3e20d1bc",
+      "range": {
+        "startLine": 473,
+        "startChar": 11,
+        "endLine": 473,
+        "endChar": 15
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1760225e_711eee40",
@@ -104,6 +128,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4209598a_3d95be88",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T09:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45010e1_e0418535",
+      "range": {
+        "startLine": 149,
+        "startChar": 16,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7215c31a_0e914f32",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T09:47:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1760225e_711eee40",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 15
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db2e1fd_ca08bd29",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-02-02T09:09:51Z",
       "side": 1,
       "message": "Why do we need those calls here?",
+      "range": {
+        "startLine": 7279,
+        "startChar": 31,
+        "endLine": 7279,
+        "endChar": 49
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa2bea4f_77ca2c76",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 7279,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T09:47:15Z",
+      "side": 1,
+      "message": "You\u0027re right, we don\u0027t need them. They were needed in a previous patchset, where the collection of long task stats was done in StopCycle. I\u0027m removing them.",
+      "parentUuid": "1db2e1fd_ca08bd29",
       "range": {
         "startLine": 7279,
         "startChar": 31,
