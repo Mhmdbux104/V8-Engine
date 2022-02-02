@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a50b2b_ceac9823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T18:49:38Z",
+      "side": 1,
+      "message": "Thanks Omer and Michi for taking a look! The Omer\u0027s suggestion about AdditionalBytes helped to find the issue with HoH::SetAllocatedSize() + YoungGen enabled.",
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c03fca_a4d15452",
@@ -108,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d444ce9_efc5b912",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T18:49:38Z",
+      "side": 1,
+      "message": "Do you mean no *remembered* slots are pointing to the freed region? That would be with limited coverage however, since we would only check slots in the old generation.\n\n(added the check as I understood it)",
+      "parentUuid": "4a7ade29_b207990d",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c017db2_1f99c72d",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 2
@@ -119,6 +160,30 @@
       "writtenOn": "2022-02-02T16:38:56Z",
       "side": 1,
       "message": "Is this doing a DCHECK against free space internally? If not, please add that here.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5160bd8d_150828b0",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T18:49:38Z",
+      "side": 1,
+      "message": "It does (its counterpart TryObjectHeader... doesn\u0027t).",
+      "parentUuid": "5c017db2_1f99c72d",
       "range": {
         "startLine": 71,
         "startChar": 10,
@@ -142,6 +207,30 @@
       "writtenOn": "2022-02-02T15:36:01Z",
       "side": 1,
       "message": "Why is this needed for the test to pass?",
+      "range": {
+        "startLine": 295,
+        "startChar": 19,
+        "endLine": 295,
+        "endChar": 24
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac15ec15_61bbdf56",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T18:49:38Z",
+      "side": 1,
+      "message": "It was not needed, I just didn\u0027t want to leave the object in non-destructed state, before freeing memory. Since this was misleading, I\u0027ll remove it.",
+      "parentUuid": "0e3bdd81_35a8f204",
       "range": {
         "startLine": 295,
         "startChar": 19,
@@ -188,6 +277,30 @@
       "writtenOn": "2022-02-02T16:38:56Z",
       "side": 1,
       "message": "+1, let\u0027s not violate our own API descriptions. (Even though this probably just works here.)",
+      "parentUuid": "27e53eb0_1b841498",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 8
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea50033d_afc29175",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T18:49:38Z",
+      "side": 1,
+      "message": "Thanks, fixed it!",
       "parentUuid": "27e53eb0_1b841498",
       "range": {
         "startLine": 296,
