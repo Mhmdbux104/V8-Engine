@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83bb98b_be397a93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-02T04:50:58Z",
+      "side": 1,
+      "message": "Thanks for catching the bug, Shu, I updated the patch to extend the existing has_class_brand bit on the ScopeFlags instead of the private_name_lookup_skips_outer_context bit.",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33db80a7_89de6059",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-01-28T19:09:28Z",
       "side": 1,
       "message": "Isn\u0027t it the case here that if `scope !\u003d nullptr`, `scope-\u003eisConstructorScope()`? That is, isn\u0027t `if (scope \u003d\u003d nullptr)` sufficient? Could add `DCHECK(scope-\u003eIsConstructorScope())` after the nullptr branch for readability.",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c51226_3faa6e83",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1487,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-02T04:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33db80a7_89de6059",
       "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d025c26_b6540e38",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-02T04:50:58Z",
+      "side": 1,
+      "message": "Ah, makes sense, I didn\u0027t test the private name lookups when they *are* valid. I added a test for this and updated the patch to use a the class_scope_has_private_brand bit instead.",
+      "parentUuid": "c6f83e7a_a3917921",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "316f984f_8da34850",
@@ -122,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21056a89_a0c5bc22",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5669,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-02T04:50:58Z",
+      "side": 1,
+      "message": "I realized that we can extend the has_class_brand to save this in the ScopeFlags, so I did it in this patch.",
+      "parentUuid": "316f984f_8da34850",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "879ba690_d9337644",
@@ -135,6 +206,24 @@
       "writtenOn": "2022-01-28T19:09:28Z",
       "side": 1,
       "message": "This is tricky, let me first make sure I understand correctly. The case where a class constructor\u0027s outer scope is a class scope that is itself in heritage position is during a lazy compile where the class constructor\u0027s class itself doesn\u0027t need a context, so it\u0027s not on the scope chain right now?\n\nI might be missing something, but it seems wrong to use the \"skip outer class\" bit for this. The property you want isn\u0027t whether private name lookups should skip the outer class, which is a transitive thing on the entire scope chain. But instead \"whether the outer class scope in this chain is actually my class, or it\u0027s another class because my class scope didn\u0027t need a context and disappeared\", which is a local property of the constructor scope.\n\nI\u0027m not sure how to best fix this yet.\n\nIn the case of eval, does that force the nearest class scope to allocate a context?\n\nIn the case of nested arrow, we might need to track a bit in the arrow scope whether the nearest class scope has a brand...",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec87ff48_ea8559e4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-02T04:50:58Z",
+      "side": 1,
+      "message": "I realized that we can use the class_scope_has_private_brand bit for this - it is already tracked in SFI, in the ScopeInfo we can track this with the existing has_class_brand, which is currently only set for class scopes to indicate that the class has a brand. We can extend it to mean whether a declaration scope needs private brand initialization (and guard it with a IsClassConstructor() DCHECK). The constructor scope should always have a context because it\u0027s a function scope, so we can always rely on this bit.",
+      "parentUuid": "879ba690_d9337644",
       "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
