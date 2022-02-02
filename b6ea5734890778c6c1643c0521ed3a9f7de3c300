@@ -86,6 +86,30 @@
       },
       "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e49e716c_0c110076",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T20:07:14Z",
+      "side": 1,
+      "message": "Consider the following example:\n```\nPersistent\u003cHeapVector\u003cMember\u003e\u003e old_vector \u003d\n    MakeGarbageCollected\u003cHeapVector\u003cMember\u003e\u003e();\nCollectMinor();\nvector-\u003epush_back(young);\n```\n\nThis will create a reference from old space to young space using the placement ctor for Member.\nThis should be in the remembered set.\nMaybe we need the generation barrier for some ctors as well.",
+      "parentUuid": "3080c467_4714a8ff",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 32
+      },
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
