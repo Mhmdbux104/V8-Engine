@@ -58,6 +58,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d683ec87_3bcb56da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "I\u0027ve just tried a local x64 release build and this CL bumps the d8 binary size from 23614K to 23656K.\n\nGiven that this is a DCHECK-like feature, how about we put this completely behind #ifdef DEBUG and keep the release binary size and compile-times a bit lower?",
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e73738d_fc5f55eb",
@@ -76,6 +93,76 @@
         "startChar": 43,
         "endLine": 1639,
         "endChar": 53
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3613f1f7_20cfa705",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "nit: Maybe heap_snapshot_verify is a bit easier (no strong opinion though).",
+      "range": {
+        "startLine": 1639,
+        "startChar": 12,
+        "endLine": 1639,
+        "endChar": 41
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a883029c_851c2fd8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "ok, I think I misunderstood the overhead (maybe put that in the CL description)",
+      "parentUuid": "4e73738d_fc5f55eb",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c68e12_31a7a781",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "nit: please make a separate helper with this comment",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 34
       },
       "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -129,6 +216,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b2f7ed4_e4ba6aad",
+        "filename": "src/heap/reference-summarizer.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "nit: make a class and also add DISALLOW_GARBAGE_COLLECTION(no_gc) for documentation",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdfdfee1_b515dd93",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 14
@@ -152,6 +262,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5211af59_39552aab",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "You can drop the comment, the CHECK_GE documents this perfectly.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 27
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ea6702a_84d3835b",
         "filename": "src/profiler/heap-snapshot-generator.cc",
         "patchSetId": 14
@@ -163,6 +296,29 @@
       "writtenOn": "2022-02-02T22:04:00Z",
       "side": 1,
       "message": "nit: please add DISALLOW_GARBAGE_COLLECTION(no_gc)",
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09918c2f_218f6881",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:40:23Z",
+      "side": 1,
+      "message": "uber-nit: formatting",
+      "range": {
+        "startLine": 151,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 6
+      },
       "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
