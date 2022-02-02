@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dcde3fa_7b2f3957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-02T19:46:40Z",
+      "side": 1,
+      "message": "lgtm, thanks!\n\nI\u0027m not comfortable +1ing the debugger tests, though. +bmeurer@ for test/inspector/debugger/ tests.",
+      "revId": "9f170cafa0847696a8824933d22f9140644e55fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52ae1e43_ce3e05db",
+        "filename": "test/cctest/interpreter/test-bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2622,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-02T19:46:40Z",
+      "side": 1,
+      "message": "Nit: This test doesn\u0027t need a ctor argument.",
+      "range": {
+        "startLine": 2622,
+        "startChar": 21,
+        "endLine": 2622,
+        "endChar": 24
+      },
+      "revId": "9f170cafa0847696a8824933d22f9140644e55fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
