@@ -16,6 +16,115 @@
       "message": "The rebase is complete and everything seems to be working.\nPTAL, hopefully the last one for this CL.",
       "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74694728_b3cea9bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T09:09:51Z",
+      "side": 1,
+      "message": "Almost there, see below for a question in unittests",
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5240622_3e20d1bc",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T09:09:51Z",
+      "side": 1,
+      "message": "nit: I think this would be clearer with making this explicit\n  young_gc_while_full_gc_ \u003d false;\n  current_pending_ \u003d true;",
+      "range": {
+        "startLine": 473,
+        "startChar": 11,
+        "endLine": 473,
+        "endChar": 15
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1760225e_711eee40",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T09:09:51Z",
+      "side": 1,
+      "message": "nit: static constexpr ...?",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 15
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45010e1_e0418535",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T09:09:51Z",
+      "side": 1,
+      "message": "nit: move up after enum (decl order)",
+      "range": {
+        "startLine": 149,
+        "startChar": 16,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db2e1fd_ca08bd29",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 7279,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T09:09:51Z",
+      "side": 1,
+      "message": "Why do we need those calls here?",
+      "range": {
+        "startLine": 7279,
+        "startChar": 31,
+        "endLine": 7279,
+        "endChar": 49
+      },
+      "revId": "d49e0f0d6bd0b3060eabb58902852aeb87e751e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
