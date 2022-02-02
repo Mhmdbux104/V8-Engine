@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f67e6c8_5f2c860a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T19:42:33Z",
+      "side": 1,
+      "message": "lgtm % comment in the unittest",
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f6392f_e2573713",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T19:42:33Z",
+      "side": 1,
+      "message": "nit: Please add a comment that this dance is needed because the object may be marked.",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 36
+      },
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa06f67f_63924633",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T19:42:33Z",
+      "side": 1,
+      "message": "If you set the Member during construction (`new (\u0026get_member(i)) Member(young);`) would it still work? If not I suspect there would be uses with collections (e.g. `HeapVector\u003cMember\u003e vector; vector.push_back(young);`).",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 32
+      },
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

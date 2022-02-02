@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3d1129_241a4385",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T19:42:33Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I meant. Thanks.\nI agree it\u0027s limited coverage but it\u0027s still more coverage than we have right now.",
+      "parentUuid": "5d444ce9_efc5b912",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c017db2_1f99c72d",
