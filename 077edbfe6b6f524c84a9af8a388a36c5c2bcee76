@@ -56,6 +56,30 @@
       },
       "revId": "077edbfe6b6f524c84a9af8a388a36c5c2bcee76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91090f39_bb4b3054",
+        "filename": "src/heap/object-stats.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T23:03:57Z",
+      "side": 1,
+      "message": "Oh, that\u0027s actually much easier... :)",
+      "parentUuid": "402927a5_b1c3b5d9",
+      "range": {
+        "startLine": 746,
+        "startChar": 19,
+        "endLine": 746,
+        "endChar": 59
+      },
+      "revId": "077edbfe6b6f524c84a9af8a388a36c5c2bcee76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
