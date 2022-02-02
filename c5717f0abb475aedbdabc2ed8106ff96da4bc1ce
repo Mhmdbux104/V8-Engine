@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a7ade29_b207990d",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T16:46:39Z",
+      "side": 1,
+      "message": "Slow DCHECK sgtm",
+      "parentUuid": "42715f43_e23a3fcf",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c017db2_1f99c72d",
         "filename": "src/heap/cppgc/marker.cc",
         "patchSetId": 2
