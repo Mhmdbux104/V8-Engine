@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2b6c70_a0f8ef4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "Could this be summarised as \"The verifier ensures that HeapGraphEdges are only created for strong references.\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 41,
+        "endLine": 16,
+        "endChar": 52
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0ab06322_1e5417fc",
@@ -31,6 +54,132 @@
       "writtenOn": "2022-02-02T20:39:04Z",
       "side": 1,
       "message": "Hello Camillo, would you please review the changes to src/profiler? Thanks!",
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e73738d_fc5f55eb",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "From the overhead this generates, I think this should be only an implication on FLAG_enable_slow_asserts.\n\nMaybe we can add a couple of explicit heap snapshot tests that always run with the heap_snapshot_verifier",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb81f6c_dbe38157",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "nit: can we make this a static function on  ReferenceSummarizerMarkingState? It\u0027s a bit uncommon to have free-floating functions like this.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 68
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce1c720_01cbf9b1",
+        "filename": "src/heap/reference-summarizer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "Can we make these members of ReferenceSummarizerMarkingState given that these helpers aren\u0027t used without an actual ReferenceSummarizerMarkingState instance.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfdfee1_b515dd93",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "nit: FATAL(\"Could not....\")",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea6702a_84d3835b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "nit: please add DISALLOW_GARBAGE_COLLECTION(no_gc)",
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "315e851e_c0167dc5",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-02T22:04:00Z",
+      "side": 1,
+      "message": "Please add DISALLOW_GARBAGE_COLLECTION(no_gc) as we keep keep references to HeapObjects",
       "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
