@@ -62,6 +62,30 @@
       },
       "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3080c467_4714a8ff",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T19:50:52Z",
+      "side": 1,
+      "message": "Objects are always allocated in the young generation. Otherwise, we\u0027d need barriers in ctors.",
+      "parentUuid": "fa06f67f_63924633",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 32
+      },
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
