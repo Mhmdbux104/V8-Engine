@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8e2956_f49660b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T23:45:03Z",
+      "side": 1,
+      "message": "Addressed, the rest, thanks!",
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1f6392f_e2573713",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-02-02T19:42:33Z",
       "side": 1,
       "message": "nit: Please add a comment that this dance is needed because the object may be marked.",
+      "range": {
+        "startLine": 237,
+        "startChar": 15,
+        "endLine": 237,
+        "endChar": 36
+      },
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fceb87_15501460",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-02T23:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1f6392f_e2573713",
       "range": {
         "startLine": 237,
         "startChar": 15,
