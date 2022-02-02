@@ -176,6 +176,7 @@ class ZoneForwardList;
   V(JSWeakRef)                                 \
   V(JSWeakMap)                                 \
   V(JSWeakSet)                                 \
+  V(JSWrappedFunction)                         \
   V(LoadHandler)                               \
   V(Map)                                       \
   V(MapCache)                                  \
