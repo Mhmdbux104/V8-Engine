@@ -226,6 +226,24 @@
       "parentUuid": "879ba690_d9337644",
       "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4846caa9_fe9954d4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5678,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-02T08:20:06Z",
+      "side": 1,
+      "message": "Correction: the constructor scope may not have a context but NeedsScopeInfo should always return true for it (since it\u0027s a function scope), so we can rely on the bit of the scope info to check if it\u0027s necessary to initialize the brand. The context chain mismatch can be handled in the slow path in BuildPrivateBrandInitialization().",
+      "parentUuid": "ec87ff48_ea8559e4",
+      "revId": "d262c3c92c5d0213692c50d03c2e021072076c62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
