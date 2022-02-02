@@ -5,6 +5,7 @@
 #if defined(CPPGC_YOUNG_GENERATION)
 
 #include "include/cppgc/allocation.h"
+#include "include/cppgc/explicit-management.h"
 #include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/internal/caged-heap-local-data.h"
 #include "include/cppgc/persistent.h"
@@ -32,7 +33,7 @@ class SimpleGCedBase : public GarbageCollected<SimpleGCedBase> {
 size_t SimpleGCedBase::destructed_objects;
 
 template <size_t Size>
-class SimpleGCed final : public SimpleGCedBase {
+class SimpleGCed : public SimpleGCedBase {
   char array[Size];
 };
 
@@ -65,6 +66,12 @@ class MinorGCTest : public testing::TestWithHeap {
     Heap::From(GetHeap())->CollectGarbage(
         Heap::Config::MinorPreciseAtomicConfig());
   }
+
+  void CollectMinorWithStack() {
+    Heap::From(GetHeap())->CollectGarbage(
+        Heap::Config::MinorConservativeAtomicConfig());
+  }
+
   void CollectMajor() {
     Heap::From(GetHeap())->CollectGarbage(Heap::Config::PreciseAtomicConfig());
   }
@@ -237,6 +244,69 @@ TYPED_TEST(MinorGCTestForType, OmitGenerationalBarrierForSentinels) {
   old->next = static_cast<Type*>(kSentinelPointer);
   EXPECT_EQ(set_size_before_barrier, set.size());
 }
+
+template <typename From, typename To>
+void TestRememberedSetInvalidation(MinorGCTest& test) {
+  Persistent<From> old = MakeGarbageCollected<From>(test.GetAllocationHandle());
+
+  test.CollectMinor();
+
+  auto* young = MakeGarbageCollected<To>(test.GetAllocationHandle());
+
+  const auto& set = Heap::From(test.GetHeap())->remembered_slots();
+  const size_t set_size_before_barrier = set.size();
+
+  // Issue the generational barrier.
+  old->next = young;
+  EXPECT_EQ(set_size_before_barrier + 1, set.size());
+
+  // Release the persistent and free the old object.
+  auto* old_raw = old.Release();
+  subtle::FreeUnreferencedObject(test.GetHeapHandle(), *old_raw);
+  // Check that the reference was invalidated.
+  EXPECT_EQ(set_size_before_barrier, set.size());
+
+  // Visiting remembered slots must not fail.
+  test.CollectMinor();
+}
+
+TYPED_TEST(MinorGCTestForType, RememberedSetInvalidationOnPromptlyFree) {
+  using Type1 = typename TestFixture::Type;
+  using Type2 = typename OtherType<Type1>::Type;
+  TestRememberedSetInvalidation<Type1, Type1>(*this);
+  TestRememberedSetInvalidation<Type1, Type2>(*this);
+}
+
+TEST_F(MinorGCTest, RememberedSetInvalidationOnShrink) {
+  using Type = struct SimpledGCedWithMemberAtEnd : SimpleGCed<256> {
+    Member<SimpleGCedBase> next_at_end;
+  };
+
+  Persistent<Type> old =
+      MakeGarbageCollected<Type>(this->GetAllocationHandle());
+
+  CollectMinor();
+
+  auto* young = MakeGarbageCollected<Type>(GetAllocationHandle());
+
+  const auto& set = Heap::From(GetHeap())->remembered_slots();
+  const size_t set_size_before_barrier = set.size();
+
+  // Issue the generational barrier.
+  old->next_at_end = young;
+  EXPECT_EQ(set_size_before_barrier + 1, set.size());
+
+  // Clear the reference (for correctness) and shrink the buffer for old object.
+  old->next_at_end.Clear();
+  Resize(old.Get(), sizeof(Type) / 2);
+
+  // Check that the reference was invalidated.
+  EXPECT_EQ(set_size_before_barrier, set.size());
+
+  // Visiting remembered slots must not fail.
+  CollectMinor();
+}
+
 }  // namespace internal
 }  // namespace cppgc
 
