@@ -158,6 +158,30 @@
       },
       "revId": "637be8e458b262686a010524413771d23ee2fd56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a904f11d_99751672",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-02T13:25:48Z",
+      "side": 1,
+      "message": "Wrapping IsYoungGenerationEvent was not intentional, I indeed intended to wrap IsConsistentWithCollector. The former is only used in DCHECKs, so I\u0027m leaving that wrapped as well. Thanks, good catch, sorry about this.",
+      "parentUuid": "e5f39543_7a4a4d35",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
