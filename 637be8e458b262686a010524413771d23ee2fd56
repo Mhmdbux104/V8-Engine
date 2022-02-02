@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff28792_fa7e6be6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T11:16:16Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b95827_28dba370",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T11:16:16Z",
+      "side": 1,
+      "message": "Right now the caller just pass `true` or `false` which doesn\u0027t tell the reader what that value means (without looking at the definition of `StartCycle`). We can make the usages of this method clearer by either:\n1) Replace bool if an enum (e.g. `enum class MarkingType { kAtomic, kIncremental };`), or\n2) Adding a comment to callsites (e.g. `StartCycle(..., false /* is_incremental */);`).",
+      "range": {
+        "startLine": 234,
+        "startChar": 18,
+        "endLine": 234,
+        "endChar": 22
+      },
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d6e289_bd4bcc27",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T11:16:16Z",
+      "side": 1,
+      "message": "nit: If this is only meant to be used in DCHECKs, you can wrap it in a `#if DEBUG` block to indicate the intention.",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "637be8e458b262686a010524413771d23ee2fd56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
