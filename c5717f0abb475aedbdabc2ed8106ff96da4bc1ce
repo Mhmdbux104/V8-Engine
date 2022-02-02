@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916acdbd_51357a9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T15:36:01Z",
+      "side": 1,
+      "message": "A few drive-by comments",
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c03fca_a4d15452",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T15:36:01Z",
+      "side": 1,
+      "message": "nit: Can we also DCHECK that no slot is pointing to the freed region? In case we free/shrink an object in young space.\nGenerally the api requires the user to \"guarantee\" that the object is not referenced, but this specific case is something I think we can relatively easily validate.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e3bdd81_35a8f204",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T15:36:01Z",
+      "side": 1,
+      "message": "Why is this needed for the test to pass?",
+      "range": {
+        "startLine": 295,
+        "startChar": 19,
+        "endLine": 295,
+        "endChar": 24
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27e53eb0_1b841498",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-02T15:36:01Z",
+      "side": 1,
+      "message": "You\u0027re misusing this api imo. It was intended to be used for objects allocated with AdditionalBytes. I.e. you should be able to shrink up to sizeof(Type). The usage here violates that and it may indicate that shrink implementation is broken.",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 8
+      },
+      "revId": "c5717f0abb475aedbdabc2ed8106ff96da4bc1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
