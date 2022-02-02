@@ -110,6 +110,30 @@
       },
       "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65726325_efc27a75",
+        "filename": "test/unittests/heap/cppgc/minor-gc-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-02T20:19:27Z",
+      "side": 1,
+      "message": "That example should use the ConstructTraits that issue a write barrier which should lead to a generational write barrier as well.\n\nAt least that\u0027s the idea :) \n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/heap/member.h;l\u003d176?q\u003dConstructTraits\u0026ss\u003dchromium",
+      "parentUuid": "e49e716c_0c110076",
+      "range": {
+        "startLine": 303,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 32
+      },
+      "revId": "b6ea5734890778c6c1643c0521ed3a9f7de3c300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
