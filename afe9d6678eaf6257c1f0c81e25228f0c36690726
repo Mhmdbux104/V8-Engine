@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aedf3eb_0e8e6821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-02T15:13:08Z",
+      "side": 1,
+      "message": "This is a change which would give us the best performance for both small and big tables. I am not sure if it\u0027s worth it though, as we need to pass along the AllocationType through quite some methods.\nPlease let me know what you think.",
+      "revId": "afe9d6678eaf6257c1f0c81e25228f0c36690726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
