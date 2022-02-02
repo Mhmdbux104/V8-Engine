@@ -39,6 +39,15 @@ void ScriptContextTable::set_used(int used, ReleaseStoreTag tag) {
   set(kUsedSlotIndex, Smi::FromInt(used), tag);
 }
 
+NameToIndexHashTable ScriptContextTable::names_to_context_index() const {
+  return NameToIndexHashTable::cast(get(kHashTableIndex));
+}
+
+void ScriptContextTable::set_names_to_context_index(
+    NameToIndexHashTable table) {
+  set(kHashTableIndex, table, WriteBarrierMode::UPDATE_WRITE_BARRIER);
+}
+
 // static
 Handle<Context> ScriptContextTable::GetContext(Isolate* isolate,
                                                Handle<ScriptContextTable> table,
