@@ -47,13 +47,15 @@ const kMaxCachedArrayIndexLength: constexpr uint32
 const kMaxArrayIndexSize: constexpr uint32
     generates 'Name::kMaxArrayIndexSize';
 const kNofHashBitFields: constexpr int31
-    generates 'Name::kNofHashBitFields';
+    generates 'Name::HashFieldTypeBits::kSize';
 const kArrayIndexValueBits: constexpr int31
     generates 'Name::kArrayIndexValueBits';
 const kDoesNotContainCachedArrayIndexMask: constexpr uint32
     generates 'Name::kDoesNotContainCachedArrayIndexMask';
-const kIsNotIntegerIndexMask: constexpr uint32
-    generates 'Name::kIsNotIntegerIndexMask';
+const kHashType: constexpr uint32
+    generates 'Name::kHashType';
+const kIntegerIndexType: constexpr uint32
+    generates 'Name::kIntegerIndexType';
 
 macro ContainsCachedArrayIndex(hash: uint32): bool {
   return (hash & kDoesNotContainCachedArrayIndexMask) == 0;
@@ -80,7 +82,7 @@ macro MakeArrayIndexHash(value: uint32, length: uint32): NameHash {
   let hash: uint32 = value;
   hash = (hash << kArrayIndexValueBitsShift) |
       (length << kArrayIndexLengthBitsShift);
-  dcheck((hash & kIsNotIntegerIndexMask) == 0);
+  dcheck((hash & kHashType) == kIntegerIndexType);
   dcheck(
       (length <= kMaxCachedArrayIndexLength) == ContainsCachedArrayIndex(hash));
   return %RawDownCast<NameHash>(hash);
