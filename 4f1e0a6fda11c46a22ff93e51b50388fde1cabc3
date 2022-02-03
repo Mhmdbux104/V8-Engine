@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6937b2c_f2e72fd4",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2022-02-03T11:41:57Z",
+      "side": 1,
+      "message": "I think it\u0027d be better to put --enable_mega_dom_ic under --future rather than just the TF inlining.",
+      "parentUuid": "c23ab9da_fae42ee1",
+      "range": {
+        "startLine": 1040,
+        "startChar": 0,
+        "endLine": 1040,
+        "endChar": 69
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9f35349_fcc7d8ed",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 22
