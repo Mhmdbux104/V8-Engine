@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b129a84_c1cdf6c1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-03T13:13:29Z",
+      "side": 1,
+      "message": "Yeah, I meant the whole enable_mega_dom_ic flag indeed. But we still better have the dependency invalidation first, right? And your plan originally was to develop it as a separate CL (I guess for better chunkability of the work)?",
+      "parentUuid": "e6937b2c_f2e72fd4",
+      "range": {
+        "startLine": 1040,
+        "startChar": 0,
+        "endLine": 1040,
+        "endChar": 69
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9f35349_fcc7d8ed",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 22
