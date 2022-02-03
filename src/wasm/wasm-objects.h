@@ -202,11 +202,10 @@ class WasmTableObject
                                      uint32_t count);
 
   // TODO(wasm): Unify these three methods into one.
-  static void UpdateDispatchTables(Isolate* isolate,
-                                   Handle<WasmTableObject> table,
+  static void UpdateDispatchTables(Isolate* isolate, WasmTableObject table,
                                    int entry_index,
                                    const wasm::FunctionSig* sig,
-                                   Handle<WasmInstanceObject> target_instance,
+                                   WasmInstanceObject target_instance,
                                    int target_func_index);
   static void UpdateDispatchTables(Isolate* isolate,
                                    Handle<WasmTableObject> table,
@@ -1005,8 +1004,8 @@ class WasmContinuationObject
  public:
   static Handle<WasmContinuationObject> New(
       Isolate* isolate, std::unique_ptr<wasm::StackMemory> stack);
-  static Handle<WasmContinuationObject> New(Isolate* isolate,
-                                            WasmContinuationObject parent);
+  static Handle<WasmContinuationObject> New(
+      Isolate* isolate, Handle<WasmContinuationObject> parent);
 
   DECL_PRINTER(WasmContinuationObject)
 
@@ -1015,7 +1014,7 @@ class WasmContinuationObject
  private:
   static Handle<WasmContinuationObject> New(
       Isolate* isolate, std::unique_ptr<wasm::StackMemory> stack,
-      HeapObject parent);
+      Handle<HeapObject> parent);
 
   TQ_OBJECT_CONSTRUCTORS(WasmContinuationObject)
 };
