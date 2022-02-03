@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ba12a9_d89edb9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-03T16:59:56Z",
+      "side": 1,
+      "message": "Thanks for the comments, guys! I\u0027ll temporarily put this back to WIP and ping you again when I\u0027ve implemented the builtin call and also extended the tests to make use of v8::Signature, to more precisely simulate what Blink uses.",
+      "revId": "6041a417ba5d56f0b081b1ba9ab7f1d018b4540e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "800dcc83_7ba4a5c4",
@@ -95,6 +112,30 @@
       "writtenOn": "2022-02-03T13:48:07Z",
       "side": 1,
       "message": "The signature check is the instance type check equivalent (the JS_API_OBJECT type check is too coarse, we need something fine grained, which is why the blink embedder instance types will help here by making this check fast) -- we shouldn\u0027t allow these API functions to be called on non compatible API receivers.",
+      "parentUuid": "5c130683_89b53b18",
+      "range": {
+        "startLine": 1083,
+        "startChar": 10,
+        "endLine": 1083,
+        "endChar": 23
+      },
+      "revId": "6041a417ba5d56f0b081b1ba9ab7f1d018b4540e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b9a204_9a6ee270",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-03T16:59:56Z",
+      "side": 1,
+      "message": "Thanks for the explanation, Sathya!\n\nIndeed accessors like nodeType [1] require the receiver/signature check, which is later [2] used when creating the corresponding FunctionTemplate. So I think we won\u0027t be able to get away without it.\n\nFrom what I see, CallApiCallback doesn\u0027t do a compatible receiver checks on its own, e.g. when used in another builtin CallFunctionTemplate [3] the checks are done separately. Looks like here we might need to introduce a builtin call too, similar to what JSCallReducer::ReduceCallApiFunction does for calls to API functions (that are not property getters/setters). According to the comment there, this is still way faster than the generic call sequence, probably because we don\u0027t generate a loop through the prototype chain but just check for equality.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:out/win-Debug/gen/third_party/blink/renderer/bindings/core/v8/v8_node.cc;l\u003d1172;drc\u003dcba00174ca338153b9c4f0c31ddbabaac7dd38c7\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/bindings/idl_member_installer.cc;l\u003d202;drc\u003d11e4cd2b1f70dc251211097092c59f358cc74fa0\n[3] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-call-gen.cc;l\u003d674;drc\u003dcba00174ca338153b9c4f0c31ddbabaac7dd38c7",
       "parentUuid": "5c130683_89b53b18",
       "range": {
         "startLine": 1083,
