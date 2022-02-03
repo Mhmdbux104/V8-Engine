@@ -52,6 +52,11 @@ class JSTemporalCalendar
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> identifier);
 
+  // #sec-temporal.calendar.prototype.mergefields
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> MergeFields(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> fields, Handle<Object> additional_fields);
+
   // #sec-temporal.calendar.prototype.tostring
   static MaybeHandle<String> ToString(Isolate* isolate,
                                       Handle<JSTemporalCalendar> calendar,

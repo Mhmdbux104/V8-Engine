@@ -397,7 +397,6 @@
   'built-ins/Temporal/PlainDateTime/prototype/until/largestunit-undefined': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11544
-  'built-ins/Temporal/Calendar/prototype/mergeFields/arguments-not-object': [FAIL],
   'built-ins/Temporal/Duration/prototype/add/balance-negative-time-units': [FAIL],
   'built-ins/Temporal/Duration/prototype/add/calendar-dateuntil-called-with-singular-largestunit': [SKIP],
   'built-ins/Temporal/Duration/prototype/add/relativeto-string-zoneddatetime': [SKIP],
@@ -591,8 +590,6 @@
   'built-ins/Temporal/Calendar/prototype/inLeapYear/calendar-fields-iterable': [FAIL],
   'built-ins/Temporal/Calendar/prototype/inLeapYear/calendar-temporal-object': [FAIL],
   'built-ins/Temporal/Calendar/prototype/inLeapYear/infinity-throws-rangeerror': [FAIL],
-  'built-ins/Temporal/Calendar/prototype/mergeFields/arguments-empty-object': [FAIL],
-  'built-ins/Temporal/Calendar/prototype/mergeFields/branding': [FAIL],
   'built-ins/Temporal/Calendar/prototype/month/argument-string-with-utc-designator': [FAIL],
   'built-ins/Temporal/Calendar/prototype/month/argument-zoneddatetime-timezone-getoffsetnanosecondsfor-non-integer': [FAIL],
   'built-ins/Temporal/Calendar/prototype/month/argument-zoneddatetime-timezone-getoffsetnanosecondsfor-not-callable': [FAIL],
