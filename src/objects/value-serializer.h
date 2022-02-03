@@ -153,9 +153,11 @@ class ValueSerializer {
    * Asks the delegate to handle an error that occurred during data cloning, by
    * throwing an exception appropriate for the host.
    */
-  void ThrowDataCloneError(MessageTemplate template_index);
-  V8_NOINLINE void ThrowDataCloneError(MessageTemplate template_index,
-                                       Handle<Object> arg0);
+  V8_NOINLINE Maybe<bool> ThrowDataCloneError(MessageTemplate template_index)
+      V8_WARN_UNUSED_RESULT;
+  V8_NOINLINE Maybe<bool> ThrowDataCloneError(MessageTemplate template_index,
+                                              Handle<Object> arg0)
+      V8_WARN_UNUSED_RESULT;
 
   Maybe<bool> ThrowIfOutOfMemory();
 
@@ -243,7 +245,9 @@ class ValueDeserializer {
   void ConsumeTag(SerializationTag peeked_tag);
   Maybe<SerializationTag> ReadTag() V8_WARN_UNUSED_RESULT;
   template <typename T>
-  Maybe<T> ReadVarint() V8_WARN_UNUSED_RESULT;
+  V8_INLINE Maybe<T> ReadVarint() V8_WARN_UNUSED_RESULT;
+  template <typename T>
+  V8_NOINLINE Maybe<T> ReadVarintLoop() V8_WARN_UNUSED_RESULT;
   template <typename T>
   Maybe<T> ReadZigZag() V8_WARN_UNUSED_RESULT;
   Maybe<double> ReadDouble() V8_WARN_UNUSED_RESULT;
