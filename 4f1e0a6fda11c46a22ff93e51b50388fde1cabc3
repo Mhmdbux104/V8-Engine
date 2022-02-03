@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c23ab9da_fae42ee1",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-03T10:59:16Z",
+      "side": 1,
+      "message": "Good idea! I think we can do this after the third CL (one that Sathya had planned, but I\u0027m not sure if we wanted it to be part of this one instead of a separate), which implements the dependency invalidation he mentioned. Basically what he explains here: https://docs.google.com/document/d/1cefv63merCcAHDmyyEH7gBzEdeTSy--IjqtLxgdl6tk/edit#heading\u003dh.vpdrb0b1usqw",
+      "parentUuid": "dc66aa8b_24ffa3d4",
+      "range": {
+        "startLine": 1040,
+        "startChar": 0,
+        "endLine": 1040,
+        "endChar": 69
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9f35349_fcc7d8ed",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 22
@@ -77,6 +101,30 @@
       "writtenOn": "2022-02-03T10:35:47Z",
       "side": 1,
       "message": "this is unused for now, is this on purpose?",
+      "range": {
+        "startLine": 646,
+        "startChar": 31,
+        "endLine": 646,
+        "endChar": 34
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f9c24e_90e08a6e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-03T10:59:16Z",
+      "side": 1,
+      "message": "Good catch, I think the fti needs to be stored as the accessor. In the else branch, it\u0027s the same object, so I think the cast doesn\u0027t make a difference. But in the if branch, we\u0027re dealing with a JS function (could it be provided by the user?) so we read the original API function provided by the embedder. Is that a sensible explanation?\nRunning the tests locally didn\u0027t provide any errors with or without this fix, so maybe we also need stricter testing before we go on with shipping it. 😊",
+      "parentUuid": "95b99ec4_7d4053d2",
       "range": {
         "startLine": 646,
         "startChar": 31,
