@@ -21,6 +21,7 @@ class GlobalAccessFeedback;
 class InstanceOfFeedback;
 class LiteralFeedback;
 class MinimorphicLoadPropertyAccessFeedback;
+class MegaDOMPropertyAccessFeedback;
 class NamedAccessFeedback;
 class RegExpLiteralFeedback;
 class TemplateObjectFeedback;
@@ -38,6 +39,7 @@ class ProcessedFeedback : public ZoneObject {
     kInstanceOf,
     kLiteral,
     kMinimorphicPropertyAccess,
+    kMegaDOMPropertyAccess,
     kNamedAccess,
     kRegExpLiteral,
     kTemplateObject,
@@ -57,6 +59,7 @@ class ProcessedFeedback : public ZoneObject {
   NamedAccessFeedback const& AsNamedAccess() const;
   MinimorphicLoadPropertyAccessFeedback const& AsMinimorphicPropertyAccess()
       const;
+  MegaDOMPropertyAccessFeedback const& AsMegaDOMPropertyAccess() const;
   LiteralFeedback const& AsLiteral() const;
   RegExpLiteralFeedback const& AsRegExpLiteral() const;
   TemplateObjectFeedback const& AsTemplateObject() const;
@@ -192,6 +195,17 @@ class MinimorphicLoadPropertyAccessFeedback : public ProcessedFeedback {
   Handle<Object> const handler_;
   ZoneVector<MapRef> const maps_;
   bool const has_migration_target_maps_;
+};
+
+class MegaDOMPropertyAccessFeedback : public ProcessedFeedback {
+ public:
+  MegaDOMPropertyAccessFeedback(FunctionTemplateInfoRef info_ref,
+                                FeedbackSlotKind slot_kind);
+
+  FunctionTemplateInfoRef const& info() const { return info_; }
+
+ private:
+  FunctionTemplateInfoRef const info_;
 };
 
 class CallFeedback : public ProcessedFeedback {
