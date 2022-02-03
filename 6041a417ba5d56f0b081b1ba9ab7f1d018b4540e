@@ -80,6 +80,30 @@
       },
       "revId": "6041a417ba5d56f0b081b1ba9ab7f1d018b4540e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27baf955_c9017efc",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2022-02-03T13:48:07Z",
+      "side": 1,
+      "message": "The signature check is the instance type check equivalent (the JS_API_OBJECT type check is too coarse, we need something fine grained, which is why the blink embedder instance types will help here by making this check fast) -- we shouldn\u0027t allow these API functions to be called on non compatible API receivers.",
+      "parentUuid": "5c130683_89b53b18",
+      "range": {
+        "startLine": 1083,
+        "startChar": 10,
+        "endLine": 1083,
+        "endChar": 23
+      },
+      "revId": "6041a417ba5d56f0b081b1ba9ab7f1d018b4540e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

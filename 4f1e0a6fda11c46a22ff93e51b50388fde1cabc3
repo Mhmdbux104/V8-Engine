@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8281ce7_1e6f20f8",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2022-02-03T13:48:07Z",
+      "side": 1,
+      "message": "\u003e But we still better have the dependency invalidation first, right?\n\nYes!\n\n\u003e And your plan originally was to develop it as a separate CL (I guess for better chunkability of the work)?\n\nYes! Definitely makes sense to do this incrementally.",
+      "parentUuid": "8b129a84_c1cdf6c1",
+      "range": {
+        "startLine": 1040,
+        "startChar": 0,
+        "endLine": 1040,
+        "endChar": 69
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e9f35349_fcc7d8ed",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 22
