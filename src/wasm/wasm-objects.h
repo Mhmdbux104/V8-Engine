@@ -600,6 +600,10 @@ class WasmExportedFunction : public JSFunction {
       Isolate* isolate, Handle<WasmInstanceObject> instance, int func_index,
       int arity, Handle<CodeT> export_wrapper);
 
+  V8_EXPORT_PRIVATE static Handle<WasmExportedFunction> New(
+      Isolate* isolate, Handle<WasmInstanceObject> instance, int func_index,
+      int arity, Handle<CodeT> export_wrapper, const wasm::FunctionSig* sig);
+
   Address GetWasmCallTarget();
 
   V8_EXPORT_PRIVATE const wasm::FunctionSig* sig();
@@ -632,6 +636,8 @@ class WasmJSFunction : public JSFunction {
   // that lifetime of the signature is hence directly coupled to the zone.
   const wasm::FunctionSig* GetSignature(Zone* zone);
   bool MatchesSignature(const wasm::FunctionSig* sig);
+  // Special typing rule for imports wrapped by a Suspender.
+  bool MatchesSignatureForSuspend(const wasm::FunctionSig* sig);
 
   DECL_CAST(WasmJSFunction)
   OBJECT_CONSTRUCTORS(WasmJSFunction, JSFunction);
