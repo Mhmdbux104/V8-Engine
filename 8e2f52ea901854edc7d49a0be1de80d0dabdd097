@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e995c1_d81abae8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-03T09:36:03Z",
+      "side": 1,
+      "message": "FYI, this line was triggering a GC while the \"result\" object was not fully initialized.",
+      "revId": "8e2f52ea901854edc7d49a0be1de80d0dabdd097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
