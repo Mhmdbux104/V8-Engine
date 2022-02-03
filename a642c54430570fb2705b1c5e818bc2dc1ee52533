@@ -632,6 +632,24 @@
       "parentUuid": "315e851e_c0167dc5",
       "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fca3ee7_74dbe9b4",
+        "filename": "src/profiler/heap-snapshot-generator.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-02-03T21:30:27Z",
+      "side": 1,
+      "message": "Turns out we can\u0027t do that here, because HeapSnapshotGenerator::GenerateSnapshot() starts by running the GC. It only fills these maps (the new reverse_entries_map_ and the existing entries_map_) after the GC step, but the generator already exists when the GC happens.",
+      "parentUuid": "ae6fad8b_bd2cc178",
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
