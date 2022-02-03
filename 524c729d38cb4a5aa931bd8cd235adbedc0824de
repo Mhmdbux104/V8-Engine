@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4cca45_0d04a89f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-03T09:57:41Z",
+      "side": 1,
+      "message": "We start reading the accessor from the background compilation thread in JSHeapBroker::ReadFeedbackForPropertyAccess, so we use stricter memory order.",
+      "range": {
+        "startLine": 3473,
+        "startChar": 34,
+        "endLine": 3473,
+        "endChar": 47
+      },
+      "revId": "524c729d38cb4a5aa931bd8cd235adbedc0824de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
