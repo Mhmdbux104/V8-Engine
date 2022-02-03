@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea2bf30_66a966bd",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-03T09:49:53Z",
+      "side": 1,
+      "message": "final",
+      "revId": "f9636c4bfd8c81ef555ab4890b105198666f1513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
