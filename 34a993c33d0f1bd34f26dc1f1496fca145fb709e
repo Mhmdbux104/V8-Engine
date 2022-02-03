@@ -39,6 +39,30 @@
       },
       "revId": "34a993c33d0f1bd34f26dc1f1496fca145fb709e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bee87c_9a78cfc4",
+        "filename": "src/heap/concurrent-allocator.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-03T09:04:26Z",
+      "side": 1,
+      "message": "Good point, this is something we need to be careful about. I\u0027ve taken a look at RawRefillLabBackground and it seems we don\u0027t use the LocalHeap a lot in there. I\u0027ve removed the LocalHeap argument from two methods where it wasn\u0027t used anymore.",
+      "parentUuid": "e4e9b169_616d2256",
+      "range": {
+        "startLine": 136,
+        "startChar": 6,
+        "endLine": 136,
+        "endChar": 17
+      },
+      "revId": "34a993c33d0f1bd34f26dc1f1496fca145fb709e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
