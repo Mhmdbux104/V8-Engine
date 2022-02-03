@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d83d1c_eea0b018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-03T10:50:40Z",
+      "side": 1,
+      "message": "Hi Shu, this CL bootstraps ShadowRealm evaluate and WrappedFunction support. It wires up the basic features (covered by test262). But it is not covering every corner of the WrappedFunction (like their name and length, as https://github.com/tc39/proposal-shadowrealm/pull/348 is still pending reviews).\n\nAlso, the abstract type JSFunctionOrBoundFunction may be renamed to better one to reflect that it is an abstract class for JS function object types. However, that can change lots of the code base, so I didn\u0027t rename it in this CL.\n\nWould you mind taking a look at it? Thanks!",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
