@@ -16,6 +16,230 @@
       "message": "PTAL",
       "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9264dbf3_934e1e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "a couple of notes, generally lgtm.",
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "390a97be_2c48a392",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "why not kMask?",
+      "range": {
+        "startLine": 1115,
+        "startChar": 61,
+        "endLine": 1115,
+        "endChar": 65
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edc911f_d05ce391",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "should you use the Bitfield here?",
+      "range": {
+        "startLine": 92,
+        "startChar": 27,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09eccf05_1e18ee9d",
+        "filename": "src/objects/name.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "maybe STATIC_ASSERT that this is correct for the below types?",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 43
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6214e39_aef20870",
+        "filename": "src/objects/name.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "can you define this using HashFieldTypeBits?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 49
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "137b4a6e_91ad9936",
+        "filename": "src/objects/name.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "Should these be defined using HashFieldTypeBits too? In case e.g. there were ever a shift for it.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6c9027_a2cd04de",
+        "filename": "src/objects/name.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "maybe you can \"static assert\" here (can you do that in torque) that the type shift is zero?",
+      "range": {
+        "startLine": 78,
+        "startChar": 21,
+        "endLine": 78,
+        "endChar": 39
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2da1fae_49a95ead",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "kMask?",
+      "range": {
+        "startLine": 33,
+        "startChar": 71,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f34c1a_6de96bd3",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "maybe this can be simplified now to String::kMaxLength \u003c\u003d String::HashBits::kMax?",
+      "range": {
+        "startLine": 43,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 40
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da3d8e9_a7184f0e",
+        "filename": "test/cctest/test-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-03T09:01:59Z",
+      "side": 1,
+      "message": "kMask?",
+      "range": {
+        "startLine": 229,
+        "startChar": 52,
+        "endLine": 229,
+        "endChar": 56
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
