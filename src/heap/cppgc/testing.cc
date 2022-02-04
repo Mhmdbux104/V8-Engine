@@ -54,5 +54,9 @@ void StandaloneTestingHeap::ForceCompactionForNextGarbageCollection() {
       .EnableForNextGCForTesting();
 }
 
+bool IsHeapObjectOld(void* object) {
+  return internal::HeapObjectHeader::FromObject(object).IsMarked();
+}
+
 }  // namespace testing
 }  // namespace cppgc
