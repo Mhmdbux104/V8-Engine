@@ -16,6 +16,229 @@
       "message": "PTAL!",
       "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a58d20_680aab33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "looks good, mostly nits",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31f41463_e31028e1",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "If you define kHashTableOffset as OffsetOfElementAt(kHashTableIndex) in the header file then you can use existing macro\n  ACCESSORS(ScriptContextTable, names_to_context_index, NameToIndexHashTable, kHashTableOffset)\n  \nThe benefit is that we\u0027ll get uniformly defined accessors and both cage-less and cage-full getters.",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ec69b2_246e6116",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "Maybe script_context_index?",
+      "range": {
+        "startLine": 19,
+        "startChar": 64,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8291967_cc7ec57b",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "PtrComprCageBase cage_base(isolate);",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a29400_3a7760f2",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "cage_base",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7ce631_c40460e8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "cage_base",
+      "range": {
+        "startLine": 22,
+        "startChar": 57,
+        "endLine": 22,
+        "endChar": 59
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9892b3_a7005ad5",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "Idea for follow-up CL: you can also pass cage_base through the name() method.",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e1d860_fbc44a92",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "cage_base",
+      "range": {
+        "startLine": 25,
+        "startChar": 46,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1880982_93670c03",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "Since we know the number of elements we are going to add, we could call EnsureCapacity() before the loop to avoid reallocations inside the loop.",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e690bbd7_41909ba6",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "Please use DECL_ACCESSOR macro.",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff5fc62_723b7582",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T16:54:42Z",
+      "side": 1,
+      "message": "Please explain in the comment what does this parameter mean or rename it to script_context_index.",
+      "range": {
+        "startLine": 395,
+        "startChar": 60,
+        "endLine": 395,
+        "endChar": 71
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
