@@ -16,6 +16,23 @@
       "message": "Hello Victor, please help review this cl. Thank you!",
       "revId": "b0fd2ddebb4fa3cef5c74921eee3f9372631863e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac978ea0_77cafffc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-04T18:15:38Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "b0fd2ddebb4fa3cef5c74921eee3f9372631863e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
