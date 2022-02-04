@@ -95,6 +95,8 @@ V8_WARN_UNUSED_RESULT Handle<String> UnitToString(Isolate* isolate, Unit unit);
 // #sec-temporal-totemporaldisambiguation
 enum class Disambiguation { kCompatible, kEarlier, kLater, kReject };
 
+enum class Precision { k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, kAuto, kMinute };
+
 // ISO8601 String Parsing
 
 // #sec-temporal-parsetemporalcalendarstring
@@ -983,6 +985,146 @@ DateTimeRecordCommon BalanceISODateTime(Isolate* isolate, int32_t year,
           balanced_time.millisecond,
           balanced_time.microsecond,
           balanced_time.nanosecond};
+}
+
+#define ADD_DURATION_PART(builder, name, tag)        \
+  do {                                               \
+    if (dur.name != 0) {                             \
+      int64_t part = std::abs(dur.name);             \
+      builder.AppendInt(static_cast<int32_t>(part)); \
+      builder.AppendCStringLiteral(tag);             \
+    }                                                \
+  } while (false)
+
+// #sec-temporal-temporaldurationtostring
+MaybeHandle<String> TemporalDurationToString(Isolate* isolate,
+                                             const DurationRecord& input,
+                                             Precision precision) {
+  IncrementalStringBuilder builder(isolate);
+  DurationRecord dur = input;
+  // 1. Assert: precision is not "minute".
+  DCHECK(precision != Precision::kMinute);
+  // 2. Set seconds to the mathematical value of seconds.
+  // 3. Set milliseconds to the mathematical value of milliseconds.
+  // 4. Set microseconds to the mathematical value of microseconds.
+  // 5. Set nanoseconds to the mathematical value of nanoseconds.
+  // 6. Let sign be ! DurationSign(years, months, weeks, days, hours, minutes,
+  // seconds, milliseconds, microseconds, nanoseconds).
+  int32_t sign = DurationSign(isolate, input);
+
+  // 7. Set microseconds to microseconds + the integral part of nanoseconds /
+  // 1000.
+  dur.microseconds += static_cast<int>(dur.nanoseconds / 1000);
+  // 8. Set nanoseconds to remainder(nanoseconds, 1000).
+  dur.nanoseconds = remainder(dur.nanoseconds, 1000);
+  // 9. Set milliseconds to milliseconds + the integral part of microseconds /
+  // 1000.
+  dur.milliseconds += static_cast<int>(dur.microseconds / 1000);
+  // 10. Set microseconds to microseconds modulo 1000.
+  dur.microseconds = remainder(dur.microseconds, 1000);
+  // 11. Set seconds to seconds + the integral part of milliseconds / 1000.
+  dur.seconds += static_cast<int>(dur.milliseconds / 1000);
+  // 12. Set milliseconds to milliseconds modulo 1000.
+  dur.milliseconds = remainder(dur.milliseconds, 1000);
+  builder.AppendCString((sign < 0) ? "-P" : "P");
+  // 13. Let datePart be "".
+  // 14. If years is not 0, then
+  // a. Set datePart to the string concatenation of abs(years) formatted as a
+  // decimal number and the code unit 0x0059 (LATIN CAPITAL LETTER Y).
+  ADD_DURATION_PART(builder, years, "Y");
+  // 15. If months is not 0, then
+  // a. Set datePart to the string concatenation of datePart,
+  // abs(months) formatted as a decimal number, and the code unit
+  // 0x004D (LATIN CAPITAL LETTER M).
+  ADD_DURATION_PART(builder, months, "M");
+  // 16. If weeks is not 0, then
+  // a. Set datePart to the string concatenation of datePart,
+  // abs(weeks) formatted as a decimal number, and the code unit
+  // 0x0057 (LATIN CAPITAL LETTER W).
+  ADD_DURATION_PART(builder, weeks, "W");
+  // 17. If days is not 0, then
+  // a. Set datePart to the string concatenation of datePart,
+  // abs(days) formatted as a decimal number, and the code unit 0x0044
+  // (LATIN CAPITAL LETTER D).
+  ADD_DURATION_PART(builder, days, "D");
+  // 18. Let timePart be "".
+  IncrementalStringBuilder time_part(isolate);
+  // 19. If hours is not 0, then
+  // a. Set timePart to the string concatenation of abs(hours) formatted as a
+  // decimal number and the code unit 0x0048 (LATIN CAPITAL LETTER H).
+  ADD_DURATION_PART(time_part, hours, "H");
+  // 20. If minutes is not 0, then
+  // a. Set timePart to the string concatenation of timePart,
+  // abs(minutes) formatted as a decimal number, and the code unit
+  // 0x004D (LATIN CAPITAL LETTER M).
+  ADD_DURATION_PART(time_part, minutes, "M");
+  // 21. If any of seconds, milliseconds, microseconds, and nanoseconds are not
+  // 0; or years, months, weeks, days, hours, and minutes are all 0, then
+  if ((dur.seconds != 0 || dur.milliseconds != 0 || dur.microseconds != 0 ||
+       dur.nanoseconds != 0) ||
+      (dur.years == 0 && dur.months == 0 && dur.weeks == 0 && dur.days == 0 &&
+       dur.hours == 0 && dur.minutes == 0)) {
+    // a. Let fraction be abs(milliseconds) × 10^6 + abs(microseconds) × 10^3 +
+    // abs(nanoseconds).
+    int64_t fraction = std::abs(dur.milliseconds) * 1000000 +
+                       std::abs(dur.microseconds) * 1000 +
+                       std::abs(dur.nanoseconds);
+    // b. Let decimalPart be fraction formatted as a nine-digit decimal number,
+    // padded to the left with zeroes if necessary.
+    // e. Let secondsPart be abs(seconds) formatted as a decimal number.
+    {
+      int64_t seconds = std::abs(dur.seconds);
+      time_part.AppendInt(static_cast<int32_t>(seconds));
+    }
+    // 7. If precision is "auto", then
+    int64_t divisor = 100000000;
+    bool output_period = true;
+    if (precision == Precision::kAuto) {
+      // a. Set fraction to the
+      // longest possible substring of fraction starting at position 0 and not
+      // ending with the code unit 0x0030 (DIGIT ZERO).
+      while (fraction > 0) {
+        if (output_period) {
+          time_part.AppendCStringLiteral(".");
+          output_period = false;
+        }
+        time_part.AppendInt(static_cast<int32_t>(fraction / divisor));
+        fraction %= divisor;
+        divisor /= 10;
+      }
+    } else {
+      // c. Set fraction to the substring of fraction from 0 to precision.
+      int32_t len = 0;
+      int32_t precision_len = static_cast<int32_t>(precision);
+      while (len++ < precision_len) {
+        if (output_period) {
+          time_part.AppendCStringLiteral(".");
+          output_period = false;
+        }
+        time_part.AppendInt(static_cast<int32_t>(fraction / divisor));
+        fraction %= divisor;
+        divisor /= 10;
+      }
+    }
+    // g. Set timePart to the string concatenation of timePart, secondsPart, and
+    // the code unit 0x0053 (LATIN CAPITAL LETTER S).
+    time_part.AppendCStringLiteral("S");
+  }
+  // 22. Let signPart be the code unit 0x002D (HYPHEN-MINUS) if sign < 0, and
+  // otherwise the empty String.
+  // 23. Let result be the string concatenation of signPart, the code unit
+  // 0x0050 (LATIN CAPITAL LETTER P) and datePart.
+  // 24. If timePart is not "", then
+  if (time_part.Length() > 0) {
+    // a. Set result to the string concatenation of result, the code unit 0x0054
+    // (LATIN CAPITAL LETTER T), and timePart.
+    Handle<String> time_part_string;
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, time_part_string, time_part.Finish(),
+                               String);
+    builder.AppendCStringLiteral("T");
+    builder.AppendString(time_part_string);
+  }
+  return builder.Finish();
 }
 
 }  // namespace
@@ -3602,6 +3744,30 @@ MaybeHandle<Oddball> JSTemporalDuration::Blank(
        NumberToInt64(duration->nanoseconds())});
   return sign == 0 ? isolate->factory()->true_value()
                    : isolate->factory()->false_value();
+}
+
+// #sec-temporal.duration.prototype.tojson
+MaybeHandle<String> JSTemporalDuration::ToJSON(
+    Isolate* isolate, Handle<JSTemporalDuration> duration) {
+  // 1. Let duration be the this value.
+  // 2. Perform ? RequireInternalSlot(duration,
+  // [[InitializedTemporalDuration]]).
+  // 3. Return ! TemporalDurationToString(duration.[[Years]],
+  // duration.[[Months]], duration.[[Weeks]], duration.[[Days]],
+  // duration.[[Hours]], duration.[[Minutes]], duration.[[Seconds]],
+  // duration.[[Milliseconds]], duration.[[Microseconds]],
+  // duration.[[Nanoseconds]], "auto").
+
+  return TemporalDurationToString(
+      isolate,
+      {NumberToInt64(duration->years()), NumberToInt64(duration->months()),
+       NumberToInt64(duration->weeks()), NumberToInt64(duration->days()),
+       NumberToInt64(duration->hours()), NumberToInt64(duration->minutes()),
+       NumberToInt64(duration->seconds()),
+       NumberToInt64(duration->milliseconds()),
+       NumberToInt64(duration->microseconds()),
+       NumberToInt64(duration->nanoseconds())},
+      Precision::kAuto);
 }
 
 // #sec-temporal.calendar
