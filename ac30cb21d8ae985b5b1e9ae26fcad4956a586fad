@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc97fde_69bb9235",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-04T10:38:23Z",
+      "side": 1,
+      "message": "ups.... profiling code :)",
+      "parentUuid": "b793f149_2408fb61",
+      "range": {
+        "startLine": 1444,
+        "startChar": 4,
+        "endLine": 1444,
+        "endChar": 35
+      },
+      "revId": "ac30cb21d8ae985b5b1e9ae26fcad4956a586fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48b4b6b_bc42a18a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2743d80_d76267b1",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-04T10:38:23Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "e48b4b6b_bc42a18a",
+      "range": {
+        "startLine": 1234,
+        "startChar": 43,
+        "endLine": 1234,
+        "endChar": 52
+      },
+      "revId": "ac30cb21d8ae985b5b1e9ae26fcad4956a586fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b6c9add_fe862546",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-04T07:02:48Z",
       "side": 1,
       "message": "I\u0027m not sure this is correct... why would this DCHECK be always true? Esp for web snapshots where we can\u0027t trust the data?\n\n(Here and below)",
+      "range": {
+        "startLine": 1519,
+        "startChar": 2,
+        "endLine": 1519,
+        "endChar": 11
+      },
+      "revId": "ac30cb21d8ae985b5b1e9ae26fcad4956a586fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d11d5d_f7e3ae72",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-04T10:38:23Z",
+      "side": 1,
+      "message": "- Added a clarifying comment here as well.\n- Changed ReadRawBytes to use size_t instead of int\n\nReadRawBytes does already an explicit range check [1], and thus utf8_length has to be less than std::numeric_limits\u003cint32_t\u003e::max() for ReadRawBytes to succeed.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/value-serializer.cc;l\u003d1272?q\u003dValueDeserializer::ReadRawByte",
+      "parentUuid": "4b6c9add_fe862546",
       "range": {
         "startLine": 1519,
         "startChar": 2,
