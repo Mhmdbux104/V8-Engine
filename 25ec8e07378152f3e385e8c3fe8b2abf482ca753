@@ -16,6 +16,63 @@
       "message": "Thank you for the feedback, Igor!",
       "revId": "25ec8e07378152f3e385e8c3fe8b2abf482ca753",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d347c241_0bebae95",
+        "filename": "src/objects/name.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "According to the comment we can probably just say:\n  STATIC_ASSERT(HashFieldType::kIntegerIndex \u003d\u003d 0)\n...",
+      "revId": "25ec8e07378152f3e385e8c3fe8b2abf482ca753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd3d442_1e8f2f97",
+        "filename": "test/cctest/test-descriptor-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "Here and below: Maybe something like\n  \"This test might require updating if more HashFieldType values are introduced\"\n.. to give a hint what has to be done.",
+      "range": {
+        "startLine": 222,
+        "startChar": 17,
+        "endLine": 222,
+        "endChar": 41
+      },
+      "revId": "25ec8e07378152f3e385e8c3fe8b2abf482ca753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438985dd_2079d102",
+        "filename": "test/cctest/test-descriptor-array.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "Here and below: I think you can remove this and the next asserts as NewNameWithHash uses the helper method Name::CreateHashFieldValue().",
+      "revId": "25ec8e07378152f3e385e8c3fe8b2abf482ca753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

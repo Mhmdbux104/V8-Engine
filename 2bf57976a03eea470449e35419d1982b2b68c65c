@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "898ad98f_54f5e170",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ee76b9c8_ee182e73",
+      "range": {
+        "startLine": 1115,
+        "startChar": 61,
+        "endLine": 1115,
+        "endChar": 65
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9edc911f_d05ce391",
         "filename": "src/objects/name-inl.h",
         "patchSetId": 2
@@ -366,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e5f51a4_bc831203",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "484fc7de_63c05208",
+      "range": {
+        "startLine": 33,
+        "startChar": 71,
+        "endLine": 33,
+        "endChar": 75
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29f34c1a_6de96bd3",
         "filename": "src/strings/string-hasher-inl.h",
         "patchSetId": 2
@@ -448,6 +496,30 @@
       "side": 1,
       "message": "same as in factory.cc",
       "parentUuid": "3da3d8e9_a7184f0e",
+      "range": {
+        "startLine": 229,
+        "startChar": 52,
+        "endLine": 229,
+        "endChar": 56
+      },
+      "revId": "2bf57976a03eea470449e35419d1982b2b68c65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695459ee_87c88afb",
+        "filename": "test/cctest/test-descriptor-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "9d2365c5_6a2a33e1",
       "range": {
         "startLine": 229,
         "startChar": 52,

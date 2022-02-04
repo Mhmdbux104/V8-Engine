@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e781594d_a2c4a11b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "looks good, a couple of more comments.",
+      "revId": "8c6bdf4aaa1c637bdca567c971b3d974888c53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "747b3ff1_ada18a5d",
+        "filename": "src/objects/name.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T19:03:46Z",
+      "side": 1,
+      "message": "... and here you can replace this with HashFieldTypeBits::kMax.\nBasically, anything else than kIntegerIndex value mean that the hash does not contain cached array index.",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "8c6bdf4aaa1c637bdca567c971b3d974888c53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
