@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b1774f_7bbb8cf4",
+        "filename": "include/v8-message.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-04T14:24:31Z",
+      "side": 0,
+      "message": "Let\u0027s follow process (although it doesn\u0027t fully matter here): V8_DEPRECATE_SOON\n\nThen I\u0027ll have it on my radar for future deprecation.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 15
+      },
+      "revId": "f733dc0f314939a8ebb645b16d528b3c29ca1340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
