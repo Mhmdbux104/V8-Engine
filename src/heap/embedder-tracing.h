@@ -23,7 +23,14 @@ class V8_EXPORT_PRIVATE DefaultEmbedderRootsHandler final
     : public EmbedderRootsHandler {
  public:
   bool IsRoot(const v8::TracedReference<v8::Value>& handle) final;
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(V8_CC_MSVC)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(V8_CC_MSVC)
   bool IsRoot(const v8::TracedGlobal<v8::Value>& handle) final;
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(V8_CC_MSVC)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(V8_CC_MSVC)
   void ResetRoot(const v8::TracedReference<v8::Value>& handle) final;
 
   void SetTracer(EmbedderHeapTracer* tracer) { tracer_ = tracer; }
