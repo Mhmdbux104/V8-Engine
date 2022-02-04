@@ -219,6 +219,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da19d53e_cc6a77f7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T14:01:33Z",
+      "side": 1,
+      "message": "Also the externref return type is not supposed to match the type declared in the module for this import. The return type declared in the module corresponds to the value that the promise resolves to, not to the promise itself.",
+      "parentUuid": "cc35edb3_eb72896a",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09630f53_3e819fd5",
         "filename": "test/mjsunit/wasm/stack-switching.js",
         "patchSetId": 6
