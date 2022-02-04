@@ -16,6 +16,23 @@
       "message": "Hey \nPlease review my CL :) \nSuggestion on improving CL is welcome as this is my first CL",
       "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8295d0_29c718db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-04T10:07:50Z",
+      "side": 1,
+      "message": "Thanks for cleaning up. LGTM from my side, but this needs Camillo\u0027s review anyway.",
+      "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
