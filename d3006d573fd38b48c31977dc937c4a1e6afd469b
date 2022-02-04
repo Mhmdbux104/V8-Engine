@@ -87,6 +87,24 @@
       "parentUuid": "5047b5d6_c4ec6e74",
       "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24460e8_659bb741",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460877
+      },
+      "writtenOn": "2022-02-04T11:07:58Z",
+      "side": 1,
+      "message": "Ah, thanks for the info! I think Camillo turned V8_DEPRECATE_SOON -\u003e V8_DEPRECATED in v9.6 - https://chromium-review.googlesource.com/c/v8/v8/+/3275564, not in v9.7 - https://chromium-review.googlesource.com/c/v8/v8/+/3395880. So since V8 is v9.8 now, this is safe to land, right? I\u0027m assuming branch \u003d new V8 version?",
+      "parentUuid": "0ac50a21_02440ac8",
+      "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
