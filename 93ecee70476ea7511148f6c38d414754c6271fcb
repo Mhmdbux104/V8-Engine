@@ -56,6 +56,30 @@
       },
       "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0fa5c11_673b9a06",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T20:46:39Z",
+      "side": 1,
+      "message": "Note that there is an overload of suspendOnReturnedPromise which takes a JSFunction [1], I just haven\u0027t implemented it yet. When I do I\u0027ll simplify the tests. This overload also returns a JSFunction, so we wouldn\u0027t need to attach a signature at all.\n\nThe overload that takes a WebAssembly.Function makes sense for the case where you wrap an actual wasm exported function and not a JS function. This case is also not implemented yet, but has lower priority at the moment.\n\nI do agree that giving a signature to the WebAssembly.Function returned by suspendOnReturnedPromise is a bit awkward, because it can return either a Promise or a value of the type that the wasm module expects. I would be in favor of returning a JSFunction for this overload.\n\n[1] https://github.com/WebAssembly/js-promise-integration/blob/main/proposals/js-promise-integration/Overview.md#interface",
+      "parentUuid": "a68671eb_259fab27",
+      "range": {
+        "startLine": 181,
+        "startChar": 44,
+        "endLine": 181,
+        "endChar": 68
+      },
+      "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
