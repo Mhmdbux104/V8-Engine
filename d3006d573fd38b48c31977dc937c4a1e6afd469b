@@ -51,6 +51,24 @@
       "parentUuid": "fe8295d0_29c718db",
       "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5047b5d6_c4ec6e74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460877
+      },
+      "writtenOn": "2022-02-04T10:33:08Z",
+      "side": 1,
+      "message": "I deprecated this in https://chromium-review.googlesource.com/c/v8/v8/+/3112985, which happened before the CL you shared landed. Should this still be waiting then?",
+      "parentUuid": "1042fb15_cc160ade",
+      "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
