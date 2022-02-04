@@ -51,6 +51,23 @@
       "parentUuid": "0d344c8a_eae88573",
       "revId": "2ef89f1eb846cc78dd229007d9a9047861251048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b26699_94b209c2",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-02-04T18:02:58Z",
+      "side": 1,
+      "message": "Although this isn\u0027t due to your CL; you could add a console_string() by adding it to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/heap-symbols.h.",
+      "revId": "2ef89f1eb846cc78dd229007d9a9047861251048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
