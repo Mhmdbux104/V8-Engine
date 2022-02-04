@@ -16,6 +16,23 @@
       "message": "PTAL. I was wondering if there was any reason for having a custom scope, so let me know if there is one. We should document this in the code in that case.",
       "revId": "1333f89c90a4ff3b2176e34bfd86b417021c790e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36111e60_bb48b152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T11:18:58Z",
+      "side": 1,
+      "message": "I think I just did not know better. I think I copied the code from somewhere else. I think originally the code used a high precision timer. Would a custom scope then be necessary?",
+      "revId": "1333f89c90a4ff3b2176e34bfd86b417021c790e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
