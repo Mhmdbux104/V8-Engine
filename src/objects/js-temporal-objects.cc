@@ -278,10 +278,22 @@ MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
     const char* method);
 
 // #sec-temporal-totemporaldate
-MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
-                                                Handle<Object> item_obj,
-                                                Handle<JSReceiver> options,
-                                                const char* method);
+V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> ToTemporalDate(
+    Isolate* isolate, Handle<Object> item_obj, Handle<JSReceiver> options,
+    const char* method);
+
+#define TO_TEMPORAL_WITH_UNDEFINED(T, N)                                 \
+  MaybeHandle<JSTemporal##T> ToTemporal##N(                              \
+      Isolate* isolate, Handle<Object> item, const char* method) {       \
+    /* 1. If options is not present, set options to */                   \
+    /* ! OrdinaryObjectCreate(null). */                                  \
+    return ToTemporal##N(isolate, item,                                  \
+                         isolate->factory()->NewJSObjectWithNullProto(), \
+                         method);                                        \
+  }
+
+TO_TEMPORAL_WITH_UNDEFINED(PlainDate, Date)
+#undef TO_TEMPORAL_WITH_UNDEFINED
 
 // #sec-temporal-isbuiltincalendar
 bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id);
@@ -4155,6 +4167,38 @@ MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
         JSTemporalCalendar);
   }
   return CreateTemporalCalendar(isolate, target, new_target, identifier);
+}
+
+// #sec-temporal.calendar.prototype.daysinweek
+MaybeHandle<Smi> JSTemporalCalendar::DaysInWeek(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.daysInWeek";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. Perform ? ToTemporalDate(temporalDateLike).
+  Handle<JSTemporalPlainDate> date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date, ToTemporalDate(isolate, temporal_date_like, method), Smi);
+  int32_t days_in_week = 7;
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    // a. Let daysInWeek be 7.
+    days_in_week = 7;
+    // 5. Else,
+  } else {
+    // a. Let daysInWeek be the result of implementation-defined processing of
+    // temporalDate and calendar.[[Identifier]].
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) Add intl code
+#else   // V8_INTL_SUPPORT
+    UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
+  }
+  // Return 𝔽(daysInWeek).
+  return Handle<Smi>(Smi::FromInt(days_in_week), isolate);
 }
 
 // #sec-temporal.calendar.prototype.tostring
