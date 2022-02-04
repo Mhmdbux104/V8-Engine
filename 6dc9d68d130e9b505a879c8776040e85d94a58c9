@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96ca8a0_4203e6da",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5326,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-02-04T15:23:57Z",
+      "side": 1,
+      "message": "When we don\u0027t have a FastApiCallbackOptions a possible fix is to behave as there was one with dummy values?",
+      "range": {
+        "startLine": 5317,
+        "startChar": 2,
+        "endLine": 5326,
+        "endChar": 78
+      },
+      "revId": "6dc9d68d130e9b505a879c8776040e85d94a58c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab60f8be_88fd52ed",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-02-04T15:23:57Z",
+      "side": 1,
+      "message": "This function is supposed to be called directly from Wasm code and from this reason it does not have a FastApiCallbackOptions argument.\nHowever, being part of FastCApiObject, it can be called from JS (especially in fuzzing code). In this case the receiver we get is the actual FastCApiObject object.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "6dc9d68d130e9b505a879c8776040e85d94a58c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

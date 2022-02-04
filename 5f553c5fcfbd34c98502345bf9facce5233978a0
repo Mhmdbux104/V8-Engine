@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6882e593_1647489f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-02-04T15:23:57Z",
+      "side": 1,
+      "message": "Not sure what this code is doing... Is it checking the result of the fastcall, but why should it fail if zero?",
+      "range": {
+        "startLine": 5468,
+        "startChar": 0,
+        "endLine": 5469,
+        "endChar": 47
+      },
+      "revId": "5f553c5fcfbd34c98502345bf9facce5233978a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
