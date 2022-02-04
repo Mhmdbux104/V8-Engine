@@ -278,10 +278,22 @@ MaybeHandle<JSReceiver> ToTemporalCalendarWithISODefault(
     const char* method);
 
 // #sec-temporal-totemporaldate
-MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
-                                                Handle<Object> item_obj,
-                                                Handle<JSReceiver> options,
-                                                const char* method);
+V8_WARN_UNUSED_RESULT MaybeHandle<JSTemporalPlainDate> ToTemporalDate(
+    Isolate* isolate, Handle<Object> item_obj, Handle<JSReceiver> options,
+    const char* method);
+
+#define TO_TEMPORAL_WITH_UNDEFINED(T, N)                                 \
+  MaybeHandle<JSTemporal##T> ToTemporal##N(                              \
+      Isolate* isolate, Handle<Object> item, const char* method) {       \
+    /* 1. If options is not present, set options to */                   \
+    /* ! OrdinaryObjectCreate(null). */                                  \
+    return ToTemporal##N(isolate, item,                                  \
+                         isolate->factory()->NewJSObjectWithNullProto(), \
+                         method);                                        \
+  }
+
+TO_TEMPORAL_WITH_UNDEFINED(PlainDate, Date)
+#undef TO_TEMPORAL_WITH_UNDEFINED
 
 // #sec-temporal-isbuiltincalendar
 bool IsBuiltinCalendar(Isolate* isolate, Handle<String> id);
@@ -4155,6 +4167,435 @@ MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
         JSTemporalCalendar);
   }
   return CreateTemporalCalendar(isolate, target, new_target, identifier);
+}
+
+#define CAST_AND_GET(t, T, y, m, d)                                     \
+  {                                                                     \
+    Handle<JSTemporalPlain##T> c = Handle<JSTemporalPlain##T>::cast(t); \
+    (y) = c->iso_year();                                                \
+    (m) = c->iso_month();                                               \
+    (d) = c->iso_day();                                                 \
+  }
+
+#define TO_TEMPORAL_GET(t, y, m, d, RT)                                   \
+  {                                                                       \
+    /* a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike). */  \
+    Handle<JSTemporalPlainDate> date;                                     \
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, date,                             \
+                               ToTemporalDate(isolate, (t), method), RT); \
+    (y) = date->iso_year();                                               \
+    (m) = date->iso_month();                                              \
+    (d) = date->iso_day();                                                \
+  }
+
+#define GET_YEAR_MONTH_DAY_FROM_DATE_AND_YEAR_MONTH(t, y, m, d, RT) \
+  if ((t)->IsJSTemporalPlainDate())                                 \
+    CAST_AND_GET(t, Date, y, m, d)                                  \
+  else if ((t)->IsJSTemporalPlainDateTime())                        \
+    CAST_AND_GET(t, DateTime, y, m, d)                              \
+  else if ((t)->IsJSTemporalPlainYearMonth())                       \
+    CAST_AND_GET(t, YearMonth, y, m, d)                             \
+  else                                                              \
+    TO_TEMPORAL_GET((t), (y), (m), (d), RT)
+
+#define GET_YEAR_MONTH_DAY_FROM_DATE_AND_MONTH_DAY(t, y, m, d, RT) \
+  if ((t)->IsJSTemporalPlainDate())                                \
+    CAST_AND_GET(t, Date, y, m, d)                                 \
+  else if ((t)->IsJSTemporalPlainDateTime())                       \
+    CAST_AND_GET(t, DateTime, y, m, d)                             \
+  else if ((t)->IsJSTemporalPlainMonthDay())                       \
+    CAST_AND_GET(t, MonthDay, y, m, d)                             \
+  else                                                             \
+    TO_TEMPORAL_GET((t), (y), (m), (d), RT)
+
+// #sec-temporal.calendar.prototype.year
+MaybeHandle<Smi> JSTemporalCalendar::Year(Isolate* isolate,
+                                          Handle<JSTemporalCalendar> calendar,
+                                          Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.year";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
+  // or [[InitializedTemporalYearMonth]]
+  // internal slot, then
+  // a. Let year be ! ISOYear(temporalDateLike).
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  GET_YEAR_MONTH_DAY_FROM_DATE_AND_YEAR_MONTH(temporal_date_like, year, month,
+                                              day, Smi)
+#ifdef V8_INTL_SUPPORT
+  // TODO(ftang) add intl code
+#endif  // V8_INTL_SUPPORT
+  // 7. Return 𝔽(year).
+  return Handle<Smi>(Smi::FromInt(year), isolate);
+}
+
+// #sec-temporal.calendar.prototype.month
+MaybeHandle<Smi> JSTemporalCalendar::Month(Isolate* isolate,
+                                           Handle<JSTemporalCalendar> calendar,
+                                           Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.month";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is Object and temporalDateLike has an
+  // [[InitializedTemporalMonthDay]] internal slot, then
+  if (temporal_date_like->IsJSTemporalPlainMonthDay()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(), Smi);
+  }
+  // 5. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
+  // or [[InitializedTemporalYearMonth]]
+  // internal slot, then
+  // 6. Return ! ISOMonth(temporalDateLike).
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  GET_YEAR_MONTH_DAY_FROM_DATE_AND_YEAR_MONTH(temporal_date_like, year, month,
+                                              day, Smi)
+#ifdef V8_INTL_SUPPORT
+  // TODO(ftang) add intl code
+#endif  // V8_INTL_SUPPORT
+  // 7. Return 𝔽(month).
+  return Handle<Smi>(Smi::FromInt(month), isolate);
+}
+
+// #sec-temporal.calendar.prototype.monthcode
+MaybeHandle<String> JSTemporalCalendar::MonthCode(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.monthCode";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]],
+  // [[InitializedTemporalMonthDay]], or
+  // [[InitializedTemporalYearMonth]] internal slot, then
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  if (temporal_date_like->IsJSTemporalPlainMonthDay())
+    CAST_AND_GET(temporal_date_like, MonthDay, year, month, day)
+  else if (temporal_date_like->IsJSTemporalPlainDate())
+    CAST_AND_GET(temporal_date_like, Date, year, month, day)
+  else if (temporal_date_like->IsJSTemporalPlainDateTime())
+    CAST_AND_GET(temporal_date_like, DateTime, year, month, day)
+  else if (temporal_date_like->IsJSTemporalPlainYearMonth())
+    CAST_AND_GET(temporal_date_like, YearMonth, year, month, day)
+  else
+    TO_TEMPORAL_GET(temporal_date_like, year, month, day, String)
+    // 4. If calendar.[[Identifier]] is "iso8601", then
+    // a. Let monthCode be ! ISOMonthCode(temporalDateLike).
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) add intl code
+#endif  // V8_INTL_SUPPORT
+  IncrementalStringBuilder builder(isolate);
+  builder.AppendCString((month < 10) ? "M0" : "M");
+  builder.AppendInt(month);
+  // 6. Return monthCode.
+  return builder.Finish();
+}
+
+// #sec-temporal.calendar.prototype.day
+MaybeHandle<Smi> JSTemporalCalendar::Day(Isolate* isolate,
+                                         Handle<JSTemporalCalendar> calendar,
+                                         Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.day";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]] or [[InitializedTemporalMonthDay]]
+  // internal slot, then
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  // a. Let day be ! ISODay(temporalDateLike).
+  GET_YEAR_MONTH_DAY_FROM_DATE_AND_MONTH_DAY(temporal_date_like, year, month,
+                                             day, Smi)
+#ifdef V8_INTL_SUPPORT
+  // TODO(ftang) add intl code
+#endif  // V8_INTL_SUPPORT
+  // 6. Return ! ISOMonth(temporalDateLike).
+  return Handle<Smi>(Smi::FromInt(day), isolate);
+}
+
+// #sec-temporal-toisodayofweek
+int32_t ToISODayOfWeek(Isolate* isolate, int32_t year, int32_t month,
+                       int32_t day) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year is an integer.
+  // 2. Assert: month is an integer.
+  // 3. Assert: day is an integer.
+  // 4. Let date be the date given by year, month, and day.
+  // 5. Return date's day of the week according to ISO-8601.
+  int32_t weekday = isolate->date_cache()->Weekday(
+      isolate->date_cache()->DaysFromYearMonth(year, month - 1) + day - 1);
+  return weekday == 0 ? 7 : weekday;
+}
+
+// #sec-temporal-toisodayofyear
+int32_t ToISODayOfYear(Isolate* isolate, int32_t year, int32_t month,
+                       int32_t day) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year is an integer.
+  // 2. Assert: month is an integer.
+  // 3. Assert: day is an integer.
+  // 4. Let date be the date given by year, month, and day.
+  // 5. Return date's ordinal date in the year according to ISO-8601.
+  return day + isolate->date_cache()->DaysFromYearMonth(year, month - 1) -
+         isolate->date_cache()->DaysFromYearMonth(year, 0);
+}
+
+// #sec-temporal-toisoweekofyear
+int32_t ToISOWeekOfYear(Isolate* isolate, int32_t year, int32_t month,
+                        int32_t day) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year is an integer.
+  // 2. Assert: month is an integer.
+  // 3. Assert: day is an integer.
+  // 4. Let date be the date given by year, month, and day.
+  // 5. Return date's week number according to ISO-8601.
+  int32_t first_day_in_month =
+      isolate->date_cache()->DaysFromYearMonth(year, month - 1);
+  int32_t weekday =
+      isolate->date_cache()->Weekday(first_day_in_month + day - 1);
+  int32_t w = (10 + day + first_day_in_month -
+               isolate->date_cache()->DaysFromYearMonth(year, 0) -
+               (weekday == 0 ? 7 : weekday)) /
+              7;
+  int32_t p = (year + year / 4 - year / 100 + year / 400) % 7;
+  int32_t p1 =
+      (year - 1 + (year - 1) / 4 - (year - 1) / 100 + (year - 1) / 400) % 7;
+  int32_t p2 =
+      (year - 2 + (year - 2) / 4 - (year - 2) / 100 + (year - 2) / 400) % 7;
+  int32_t weeks = 52 + ((p == 4 || p1 == 3) ? 1 : 0);
+  int32_t weeks1 = 52 + ((p1 == 4 || p2 == 3) ? 1 : 0);
+  return (w < 1) ? weeks1 : ((w > weeks) ? 1 : w);
+}
+
+#define TO_ISO_OR_INTL(name, Name)                                          \
+  MaybeHandle<Smi> JSTemporalCalendar::Name(                                \
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,                \
+      Handle<Object> temporal_date_like) {                                  \
+    const char* method = "Temporal.Calendar.prototype" #name;               \
+    /* 1. Let calendar be the this value. */                                \
+    /* 2. Perform ? RequireInternalSlot(calendar, */                        \
+    /* [[InitializedTemporalCalendar]]). */                                 \
+    /* 3. Assert: calendar.[[Identifier]] is "iso8601". */                  \
+    /* 4. Let temporalDate be ? ToTemporalDate(temporalDateLike). */        \
+    Handle<JSTemporalPlainDate> date;                                       \
+    ASSIGN_RETURN_ON_EXCEPTION(                                             \
+        isolate, date, ToTemporalDate(isolate, temporal_date_like, method), \
+        Smi);                                                               \
+    /* a. Let value be ! ToISO##Name(temporalDate.[[ISOYear]], */           \
+    /* temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]). */              \
+    int32_t name;                                                           \
+    name = ToISO##Name(isolate, date->iso_year(), date->iso_month(),        \
+                       date->iso_day());                                    \
+    return Handle<Smi>(Smi::FromInt(name), isolate);                        \
+  }
+
+// #sec-temporal.calendar.prototype.dayofweek
+TO_ISO_OR_INTL(dayOfWeek, DayOfWeek)
+// #sec-temporal.calendar.prototype.dayofyear
+TO_ISO_OR_INTL(dayOfYear, DayOfYear)
+// #sec-temporal.calendar.prototype.weekofyear
+TO_ISO_OR_INTL(weekOfYear, WeekOfYear)
+
+#undef TO_ISO
+
+// #sec-temporal.calendar.prototype.daysinweek
+MaybeHandle<Smi> JSTemporalCalendar::DaysInWeek(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.daysInWeek";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. Perform ? ToTemporalDate(temporalDateLike).
+  Handle<JSTemporalPlainDate> date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date, ToTemporalDate(isolate, temporal_date_like, method), Smi);
+  int32_t days_in_week = 7;
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    // a. Let daysInWeek be 7.
+    days_in_week = 7;
+    // 5. Else,
+  } else {
+    // a. Let daysInWeek be the result of implementation-defined processing of
+    // temporalDate and calendar.[[Identifier]].
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) Add intl code
+#else   // V8_INTL_SUPPORT
+    UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
+  }
+  // Return 𝔽(daysInWeek).
+  return Handle<Smi>(Smi::FromInt(days_in_week), isolate);
+}
+
+// #sec-temporal.calendar.prototype.daysinmonth
+MaybeHandle<Smi> JSTemporalCalendar::DaysInMonth(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.daysInMonth";
+  // 1 Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  int32_t year;
+  int32_t month;
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]] or [[InitializedTemporalYearMonth]]
+  // internal slots, then
+  if (temporal_date_like->IsJSTemporalPlainDate()) {
+    year = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_year();
+    month = Handle<JSTemporalPlainDate>::cast(temporal_date_like)->iso_month();
+  } else if (temporal_date_like->IsJSTemporalPlainYearMonth()) {
+    year =
+        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_year();
+    month =
+        Handle<JSTemporalPlainYearMonth>::cast(temporal_date_like)->iso_month();
+  } else {
+    // a. Set temporalDateLike to ? ToTemporalDate(temporalDateLike).
+    Handle<JSTemporalPlainDate> date;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, date, ToTemporalDate(isolate, temporal_date_like, method),
+        Smi);
+    year = date->iso_year();
+    month = date->iso_month();
+  }
+  int32_t days_in_month = 0;
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    // a. Let daysInMonth be ! ISODaysInMonth(temporalDateLike.[[ISOYear]],
+    // temporalDateLike.[[ISOMonth]]).
+
+    days_in_month = ISODaysInMonth(isolate, year, month);
+  } else {
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) add intl code
+#else   // V8_INTL_SUPPORT
+    UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
+  }
+  // 6. Return 𝔽(daysInMonth).
+  return Handle<Smi>(Smi::FromInt(days_in_month), isolate);
+}
+
+// #sec-temporal.calendar.prototype.daysinyear
+MaybeHandle<Smi> JSTemporalCalendar::DaysInYear(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.daysInYear";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]] or
+  // [[InitializedTemporalYearMonth]] internal slot, then
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  GET_YEAR_MONTH_DAY_FROM_DATE_AND_YEAR_MONTH(temporal_date_like, year, month,
+                                              day, Smi)
+
+  int32_t days_in_year = 365;
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    // a. Let daysInYear be ! ISODaysInYear(temporalDateLike.[[ISOYear]]).
+    days_in_year = ISODaysInYear(isolate, year);
+  } else {
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) add intl code
+#else   // V8_INTL_SUPPORT
+    UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
+  }
+  return Handle<Smi>(Smi::FromInt(days_in_year), isolate);
+}
+
+// #sec-temporal.calendar.prototype.monthsinyear
+MaybeHandle<Smi> JSTemporalCalendar::MonthsInYear(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.monthsInYear";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]], or
+  // [[InitializedTemporalYearMonth]] internal slot, then
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  GET_YEAR_MONTH_DAY_FROM_DATE_AND_YEAR_MONTH(temporal_date_like, year, month,
+                                              day, Smi)
+  int32_t months_in_year = 12;
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    // a. Let monthsInYear be 12.
+    months_in_year = 12;
+  } else {
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) add intl code
+#else   // V8_INTL_SUPPORT
+    UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
+  }
+  // 6. Return 𝔽(monthsInYear).
+  return Handle<Smi>(Smi::FromInt(months_in_year), isolate);
+}
+
+// #sec-temporal.calendar.prototype.inleapyear
+MaybeHandle<Oddball> JSTemporalCalendar::InLeapYear(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  const char* method = "Temporal.Calendar.prototype.inLeapYear";
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. If Type(temporalDateLike) is not Object or temporalDateLike does not
+  // have an [[InitializedTemporalDate]], [[InitializedTemporalDateTime]], or
+  // [[InitializedTemporalYearMonth]] internal slot, then
+  int32_t year;
+  int32_t month;
+  int32_t day;
+  GET_YEAR_MONTH_DAY_FROM_DATE_AND_YEAR_MONTH(temporal_date_like, year, month,
+                                              day, Oddball)
+  bool in_leap_year = false;
+  // 4. If calendar.[[Identifier]] is "iso8601", then
+  if (calendar->calendar_index() == 0) {
+    // a. Let inLeapYear be ! IsISOLeapYear(temporalDateLike.[[ISOYear]]).
+    in_leap_year = IsISOLeapYear(isolate, year);
+  } else {
+#ifdef V8_INTL_SUPPORT
+    // TODO(ftang) add intl code
+#else   // V8_INTL_SUPPORT
+    UNREACHABLE();
+#endif  // V8_INTL_SUPPORT
+  }
+  // 6. Return inLeapYear.
+  Factory* factory = isolate->factory();
+  return in_leap_year ? factory->true_value() : factory->false_value();
 }
 
 // #sec-temporal.calendar.prototype.tostring
