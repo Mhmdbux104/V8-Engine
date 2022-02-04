@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6fa70b_afdbf96f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "What is ti?",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f954cdd_6217cc70",
@@ -14,6 +37,137 @@
       "writtenOn": "2022-02-04T09:17:09Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b2a443_2cd8d246",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "I don\u0027t like \"auto\" so much. It makes code navigation for the reader much more difficult. For sfi it may be okay, but for \"data\" below it would definitely be good to have the type. \"data\" is used and accessed, and it\u0027s not obvious for me where I could find the definition of its type.",
+      "range": {
+        "startLine": 1915,
+        "startChar": 4,
+        "endLine": 1915,
+        "endChar": 9
+      },
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c334a5c_f15d97b3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "Is this really better than the old \"i::Handle\u003ci::WasmExportedFunction\u003e::cast(arg0)-\u003esig()\"?\n\nYou could put the WasmExportedFunction into a variable, then you don\u0027t have to cast twice.",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f81d96_e20d7926",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "Please use a DisallowHeapAllocation scope if you keep references on the stack without handle.",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c824dad_091be1d5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "I don\u0027t understand the code here. Doesn\u0027t \"serialized_signature().matches(...)\" compare the whole signature, returns and parameters? But when you do \"expected + return_count\", don\u0027t you just compare the parameters?\n\nMaybe I just don\u0027t get it. I wonder if a comment could be useful.",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09630f53_3e819fd5",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "nit: newline at 80.",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f53b275_70b61210",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "This import could just be ignored, can it not? I don\u0027t see where you define the import above.",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63646de0_45f700d8",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T10:09:22Z",
+      "side": 1,
+      "message": "nit: Can you format this test file?",
       "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
