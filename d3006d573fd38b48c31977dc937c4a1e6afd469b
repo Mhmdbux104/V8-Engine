@@ -69,6 +69,24 @@
       "parentUuid": "1042fb15_cc160ade",
       "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac50a21_02440ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-04T10:46:43Z",
+      "side": 1,
+      "message": "The correct order is (see https://v8.dev/docs/api):\nV8_DEPRECATE_SOON -\u003e branch -\u003e V8_DEPRECATED -\u003e branch -\u003e remove function\n\nYour CL added V8_DEPRECATE_SOON, Camillo\u0027s (which I linked) changed to V8_DEPRECATED. But that still happened in v100, which is the current version, so we have to wait until the branch but on February 17th before we can remove the function.",
+      "parentUuid": "5047b5d6_c4ec6e74",
+      "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
