@@ -51,7 +51,18 @@ class V8_EXPORT EmbedderRootsHandler {
    * being treated as roots.
    */
   virtual bool IsRoot(const v8::TracedReference<v8::Value>& handle) = 0;
-  virtual bool IsRoot(const v8::TracedGlobal<v8::Value>& handle) = 0;
+
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+  V8_DEPRECATE_SOON("See v8::TracedGlobal class comment.")
+  virtual bool IsRoot(const v8::TracedGlobal<v8::Value>& handle) {
+    return true;
+  }
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
 
   /**
    * Used in combination with |IsRoot|. Called by V8 when an
@@ -88,7 +99,15 @@ class V8_EXPORT EmbedderHeapTracer {
   class V8_EXPORT TracedGlobalHandleVisitor {
    public:
     virtual ~TracedGlobalHandleVisitor() = default;
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+    V8_DEPRECATE_SOON("See v8::TracedGlobal class comment.")
     virtual void VisitTracedGlobalHandle(const TracedGlobal<Value>& handle) {}
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
     virtual void VisitTracedReference(const TracedReference<Value>& handle) {}
   };
 
@@ -189,8 +208,15 @@ class V8_EXPORT EmbedderHeapTracer {
    */
   virtual bool IsRootForNonTracingGC(
       const v8::TracedReference<v8::Value>& handle);
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+  V8_DEPRECATE_SOON("See v8::TracedGlobal class comment.")
   virtual bool IsRootForNonTracingGC(const v8::TracedGlobal<v8::Value>& handle);
-
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
   /**
    * See documentation on EmbedderRootsHandler.
    */

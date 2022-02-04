@@ -219,10 +219,17 @@ bool DefaultEmbedderRootsHandler::IsRoot(
   return !tracer_ || tracer_->IsRootForNonTracingGC(handle);
 }
 
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
 bool DefaultEmbedderRootsHandler::IsRoot(
     const v8::TracedGlobal<v8::Value>& handle) {
   return !tracer_ || tracer_->IsRootForNonTracingGC(handle);
 }
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS)
 
 void DefaultEmbedderRootsHandler::ResetRoot(
     const v8::TracedReference<v8::Value>& handle) {
