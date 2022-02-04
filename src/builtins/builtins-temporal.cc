@@ -105,8 +105,6 @@ TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToPlainDateTime)
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToZonedDateTime)
 /* Temporal #sec-temporal.plaintime.prototype.tostring */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToString)
-/* Temporal #sec-temporal.plaindtimeprototype.tojson */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToJSON)
 
 /* Temporal.PlaneDateTime */
 /* Temporal #sec-temporal.plaindatetime.from */
@@ -603,6 +601,7 @@ BUILTIN(TemporalPlainTimeConstructor) {
 TEMPORAL_GET(PlainTime, Calendar, calendar)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainTime)
+TEMPORAL_PROTOTYPE_METHOD0(PlainTime, ToJSON, toJSON)
 
 // PlainDateTime
 BUILTIN(TemporalPlainDateTimeConstructor) {

@@ -95,6 +95,8 @@ V8_WARN_UNUSED_RESULT Handle<String> UnitToString(Isolate* isolate, Unit unit);
 // #sec-temporal-totemporaldisambiguation
 enum class Disambiguation { kCompatible, kEarlier, kLater, kReject };
 
+enum class Precision { k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, kAuto, kMinute };
+
 // ISO8601 String Parsing
 
 // #sec-temporal-parsetemporalcalendarstring
@@ -983,6 +985,81 @@ DateTimeRecordCommon BalanceISODateTime(Isolate* isolate, int32_t year,
           balanced_time.millisecond,
           balanced_time.microsecond,
           balanced_time.nanosecond};
+}
+
+// #sec-temporal-formatsecondsstringpart
+void FormatSecondsStringPart(IncrementalStringBuilder* builder, int32_t second,
+                             int32_t millisecond, int32_t microsecond,
+                             int32_t nanosecond, Precision precision) {
+  // 1. Assert: second, millisecond, microsecond and nanosecond are integers.
+  // 2. If precision is "minute", return "".
+  if (precision == Precision::kMinute) {
+    return;
+  }
+  // 3. Let secondsString be the string-concatenation of the code unit 0x003A
+  // (COLON) and second formatted as a two-digit decimal number, padded to the
+  // left with zeroes if necessary.
+  builder->AppendCString((second < 10) ? ":0" : ":");
+  builder->AppendInt(second);
+  // 4. Let fraction be millisecond × 10^6 + microsecond × 10^3 + nanosecond.
+  int32_t fraction = millisecond * 1000000 + microsecond * 1000 + nanosecond;
+  // 5. If fraction is 0, return secondsString.
+  if (fraction == 0) return;
+  // 6. Set fraction to fraction formatted as a nine-digit decimal number,
+  // padded to the left with zeroes if necessary.
+  builder->AppendCStringLiteral(".");
+  // 7. If precision is "auto", then
+  int32_t divisor = 100000000;
+  if (precision == Precision::kAuto) {
+    // a. Set fraction to the
+    // longest possible substring of fraction starting at position 0 and not
+    // ending with the code unit 0x0030 (DIGIT ZERO).
+    do {
+      builder->AppendInt(fraction / divisor);
+      fraction %= divisor;
+      divisor /= 10;
+    } while (fraction > 0);
+  } else {
+    // c. Set fraction to the substring of fraction from 0 to precision.
+    int32_t len = 0;
+    int32_t precision_len = static_cast<int32_t>(precision);
+    while (len++ < precision_len) {
+      builder->AppendInt(fraction / divisor);
+      fraction %= divisor;
+      divisor /= 10;
+    }
+  }
+  // 7. Return the string-concatenation of secondsString, the code unit 0x002E
+  // (FULL STOP), and fraction.
+}
+
+// #sec-temporal-temporaltimetostring
+MaybeHandle<String> TemporalTimeToString(Isolate* isolate, int32_t hour,
+                                         int32_t minute, int32_t second,
+                                         int32_t millisecond,
+                                         int32_t microsecond,
+                                         int32_t nanosecond,
+                                         Precision precision) {
+  IncrementalStringBuilder builder(isolate);
+  // 1. Assert: hour, minute, second, millisecond, microsecond and nanosecond
+  // are integers.
+  // 2. Let hour be hour formatted as a two-digit decimal number, padded to the
+  // left with a zero if necessary.
+  if (hour < 10) {
+    builder.AppendCStringLiteral("0");
+  }
+  builder.AppendInt(hour);
+  // 3. Let minute be minute formatted as a two-digit decimal number, padded to
+  // the left with a zero if necessary.
+  builder.AppendCString((minute < 10) ? ":0" : ":");
+  builder.AppendInt(minute);
+  // 4. Let seconds be ! FormatSecondsStringPart(second, millisecond,
+  // microsecond, nanosecond, precision).
+  // 5. Return the string-concatenation of hour, the code unit 0x003A (COLON),
+  // minute, and seconds.
+  FormatSecondsStringPart(&builder, second, millisecond, microsecond,
+                          nanosecond, precision);
+  return builder.Finish();
 }
 
 }  // namespace
@@ -4158,6 +4235,16 @@ MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
   DEFINE_INT_FIELD(fields, isoSecond, iso_second, temporal_time)
   // 11. Return fields.
   return fields;
+}
+
+// #sec-temporal.plaintime.prototype.tojson
+MaybeHandle<String> JSTemporalPlainTime::ToJSON(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time) {
+  return TemporalTimeToString(
+      isolate, temporal_time->iso_hour(), temporal_time->iso_minute(),
+      temporal_time->iso_second(), temporal_time->iso_millisecond(),
+      temporal_time->iso_microsecond(), temporal_time->iso_nanosecond(),
+      Precision::kAuto);
 }
 
 // #sec-temporal.zoneddatetime
