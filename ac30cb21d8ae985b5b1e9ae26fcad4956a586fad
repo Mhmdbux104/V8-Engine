@@ -140,6 +140,30 @@
       },
       "revId": "ac30cb21d8ae985b5b1e9ae26fcad4956a586fad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94484b8_1c5e1555",
+        "filename": "src/objects/value-serializer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-04T11:08:05Z",
+      "side": 1,
+      "message": "Offline discussion -\u003e convinced Camillo this DCHECK is indeed wrong.",
+      "parentUuid": "52d11d5d_f7e3ae72",
+      "range": {
+        "startLine": 1519,
+        "startChar": 2,
+        "endLine": 1519,
+        "endChar": 11
+      },
+      "revId": "ac30cb21d8ae985b5b1e9ae26fcad4956a586fad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
