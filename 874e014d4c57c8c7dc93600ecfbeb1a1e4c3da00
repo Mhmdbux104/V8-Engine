@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c70f5f82_502980c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "ti can be any type. [ti*] is the list of parameter types (taken from the notation used in the proposal).",
+      "parentUuid": "8d6fa70b_afdbf96f",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 3
+      },
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f954cdd_6217cc70",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36287d4_bbf5b5c3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b2a443_2cd8d246",
+      "range": {
+        "startLine": 1915,
+        "startChar": 4,
+        "endLine": 1915,
+        "endChar": 9
+      },
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c334a5c_f15d97b3",
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c127fdf7_b7dce8fa",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c334a5c_f15d97b3",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49f81d96_e20d7926",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-02-04T10:09:22Z",
       "side": 1,
       "message": "Please use a DisallowHeapAllocation scope if you keep references on the stack without handle.",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8037a53_2842ae94",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2148,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f81d96_e20d7926",
       "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +201,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc35edb3_eb72896a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Yes, by doing {expected + return_count} and using {parameter_count} as the length I intentionally compare the parameters only.\nI tried to explain it in the comment a few lines above: we know that the return type is externref, because this was type-checked by suspendOnReturnedPromise, so we can just DCHECK it here.",
+      "parentUuid": "7c824dad_091be1d5",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09630f53_3e819fd5",
         "filename": "test/mjsunit/wasm/stack-switching.js",
         "patchSetId": 6
@@ -128,6 +230,24 @@
       "writtenOn": "2022-02-04T10:09:22Z",
       "side": 1,
       "message": "nit: newline at 80.",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8ee231_2864ed9a",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09630f53_3e819fd5",
       "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +275,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2c5f69_a34f9a43",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f53b275_70b61210",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63646de0_45f700d8",
@@ -168,6 +312,24 @@
       "writtenOn": "2022-02-04T10:09:22Z",
       "side": 1,
       "message": "nit: Can you format this test file?",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a103556_d5d9aeb0",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-04T13:58:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63646de0_45f700d8",
       "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
