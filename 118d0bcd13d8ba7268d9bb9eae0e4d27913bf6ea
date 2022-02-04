@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c93a41d0_fef3dc4e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5477,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2022-02-04T22:30:02Z",
+      "side": 1,
+      "message": "There must be a better way to do this, but I could not make this work with a Goto(\u0026if_success), without using the \u0027if_error\u0027 label.",
+      "range": {
+        "startLine": 5476,
+        "startChar": 0,
+        "endLine": 5477,
+        "endChar": 53
+      },
+      "revId": "118d0bcd13d8ba7268d9bb9eae0e4d27913bf6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
