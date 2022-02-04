@@ -237,6 +237,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db4e40d0_c1593a3a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2158,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T15:48:58Z",
+      "side": 1,
+      "message": "What I don\u0027t understand is: serialized_signature().get(0) is the return type. why does serialized_signature().matches(...) ignore the first value (.get(0)) and only compares the parameters afterwards?",
+      "parentUuid": "da19d53e_cc6a77f7",
+      "revId": "874e014d4c57c8c7dc93600ecfbeb1a1e4c3da00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09630f53_3e819fd5",
         "filename": "test/mjsunit/wasm/stack-switching.js",
         "patchSetId": 6
