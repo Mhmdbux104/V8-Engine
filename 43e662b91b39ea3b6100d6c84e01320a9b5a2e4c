@@ -33,6 +33,171 @@
       "message": "profiler LGTM",
       "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd78a77b_a1edaa73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "some suggestions",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a5df0a_758afd24",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "Now that we have bit field definitions we can use\n  return DecodeWord32\u003cName::HashBits\u003e(hash_field);",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bc7ae3_610af836",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab81e16_6aa42625",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "Just\n  return Word32BinaryNot(IsEqualInWord32(word32, value));",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54da125c_a7890a73",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "uint32_t hash, HashType type",
+      "range": {
+        "startLine": 103,
+        "startChar": 36,
+        "endLine": 103,
+        "endChar": 65
+      },
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38fdb623_56ace486",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "Maybe just\n  return HashBits::encode(...) | HashFieldTypeBits::encode(type);",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9426303_0df6df76",
+        "filename": "src/objects/name.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "How about adding a bit of type safety and introduce an enum HashType?",
+      "range": {
+        "startLine": 96,
+        "startChar": 43,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4374a04e_ad48f810",
+        "filename": "src/objects/name.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "I think you should not call encode in all the above constant definitions. Otherwise it\u0027s confusing why do we encode type value in CreateHashFieldValue() twice.",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041485c8_54df8cfe",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-04T14:28:03Z",
+      "side": 1,
+      "message": "While you are here, please add a comment that this (kZeroHash \u0026 mask) thing ensures that the hash becomes kZeroHash if the hash is zero.",
+      "revId": "43e662b91b39ea3b6100d6c84e01320a9b5a2e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
