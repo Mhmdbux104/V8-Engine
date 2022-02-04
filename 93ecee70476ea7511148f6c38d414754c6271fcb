@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3181d0a2_fa393cc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T18:57:01Z",
+      "side": 1,
+      "message": "LGTM with question about the spec.",
+      "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a68671eb_259fab27",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-04T18:57:01Z",
+      "side": 1,
+      "message": "Question for the proposal: at the moment you always first have to wrap a JS function in a WebAssembly.Function, just so that you can then call suspendOnReturnedPromise on it. Wouldn\u0027t it be easier to just add the signature as a parameter to suspendOnReturnedPromise? Why is the signature even needed for suspendOnReturnedPromise?\n\nI just stumbled over this, because here you define wasm_js_import with a signature that does not match the signature required by the import anyways. And you don\u0027t know what kind of value to expect when the result of js_import() is not a promise.\n\nAnyways, the whole typing here seems weird an unnecessary to me.",
+      "range": {
+        "startLine": 181,
+        "startChar": 44,
+        "endLine": 181,
+        "endChar": 68
+      },
+      "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
