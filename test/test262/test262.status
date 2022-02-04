@@ -2019,8 +2019,6 @@
   'built-ins/Temporal/TimeZone/prototype/getPreviousTransition/argument-zoneddatetime': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPreviousTransition/branding': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/getPreviousTransition/instant-string': [FAIL],
-  'built-ins/Temporal/TimeZone/prototype/toJSON/tostring-call': [FAIL],
-  'built-ins/Temporal/TimeZone/prototype/toJSON/tostring-undefined-custom': [FAIL],
   'built-ins/Temporal/TimeZone/prototype/toJSON/tostring-undefined': [FAIL],
   'built-ins/Temporal/ZonedDateTime/compare/argument-propertybag-timezone-getoffsetnanosecondsfor-non-integer': [FAIL],
   'built-ins/Temporal/ZonedDateTime/compare/argument-propertybag-timezone-getoffsetnanosecondsfor-not-callable': [FAIL],

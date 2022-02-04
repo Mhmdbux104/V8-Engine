@@ -349,8 +349,6 @@ TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPossibleInstantsFor)
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetNextTransition)
 /* Temporal #sec-temporal.timezone.prototype.getprevioustransition */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPreviousTransition)
-/* Temporal #sec-temporal.timezone.prototype.tojson */
-TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeToJSON)
 
 /* Temporal.Calendar */
 /* Temporal #sec-temporal.calendar.from */
@@ -391,8 +389,6 @@ TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMonthsInYear)
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeInLeapYear)
 /* Temporal #sec-temporal.calendar.prototype.mergefields */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMergeFields)
-/* Temporal #sec-temporal.calendar.prototype.tojson */
-TO_BE_IMPLEMENTED(TemporalCalendarPrototypeToJSON)
 
 // to be switch to TFJ later
 /* Temporal #sec-temporal.calendar.prototype.fields */
@@ -453,6 +449,15 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                             \
         isolate, ret, JSTemporal##T::ToString(isolate, t, method)); \
     return *ret;                                                    \
+  }
+
+#define TEMPORAL_TO_JSON_BY_TO_STRING(T)                            \
+  BUILTIN(Temporal##T##PrototypeToJSON) {                           \
+    HandleScope scope(isolate);                                     \
+    Handle<String> json;                                            \
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                             \
+        isolate, json, Object::ToString(isolate, args.receiver())); \
+    return *json;                                                   \
   }
 
 #define TEMPORAL_PROTOTYPE_METHOD0(T, METHOD, name)                          \
@@ -792,11 +797,13 @@ TEMPORAL_GET_BIGINT_AFTER_DIVID(Instant, EpochMicroseconds, nanoseconds, 1000,
 // Calendar
 TEMPORAL_CONSTRUCTOR1(Calendar)
 TEMPORAL_ID_BY_TO_STRING(Calendar)
+TEMPORAL_TO_JSON_BY_TO_STRING(Calendar)
 TEMPORAL_TO_STRING(Calendar)
 
 // TimeZone
 TEMPORAL_CONSTRUCTOR1(TimeZone)
 TEMPORAL_ID_BY_TO_STRING(TimeZone)
+TEMPORAL_TO_JSON_BY_TO_STRING(TimeZone)
 TEMPORAL_TO_STRING(TimeZone)
 
 #ifdef V8_INTL_SUPPORT
