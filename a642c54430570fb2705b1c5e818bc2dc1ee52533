@@ -235,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e35a0f_61a0aea5",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1639,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-02-04T00:23:57Z",
+      "side": 1,
+      "message": "Your initial evaluation was accurate; this verification adds substantial time. I measured on several sites in a couple of build configurations and saw the verifier increase the time of HeapSnapshotGenerator::GenerateSnapshot() by 25% to 80%. I\u0027ve updated the flag to be an implication of enable_slow_asserts, as you suggested. Thanks!",
+      "parentUuid": "2f8a75c4_726237a2",
+      "range": {
+        "startLine": 1639,
+        "startChar": 43,
+        "endLine": 1639,
+        "endChar": 53
+      },
+      "revId": "a642c54430570fb2705b1c5e818bc2dc1ee52533",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86c68e12_31a7a781",
