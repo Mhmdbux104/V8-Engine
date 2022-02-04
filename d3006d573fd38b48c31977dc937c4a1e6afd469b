@@ -105,6 +105,24 @@
       "parentUuid": "0ac50a21_02440ac8",
       "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02517e39_b3e732f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-04T11:21:29Z",
+      "side": 1,
+      "message": "Ah, right, the CL I linked has nothing to do with this method. Don\u0027t know how I found it :/ \n\nIndeed, https://crrev.com/c/3275564 deprecated it, and that was in v9.8 (branched on 9th of December), so we can safely remove it now.\n\nThanks for double-checking!",
+      "parentUuid": "a24460e8_659bb741",
+      "revId": "d3006d573fd38b48c31977dc937c4a1e6afd469b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
