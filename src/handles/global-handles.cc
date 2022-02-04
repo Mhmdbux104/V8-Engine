@@ -1282,8 +1282,15 @@ void GlobalHandles::IdentifyWeakUnmodifiedObjects(
       if (is_unmodified(node->location())) {
         v8::Value* value = ToApi<v8::Value>(node->handle());
         if (node->has_destructor()) {
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
           node->set_root(handler->IsRoot(
               *reinterpret_cast<v8::TracedGlobal<v8::Value>*>(&value)));
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
         } else {
           node->set_root(handler->IsRoot(
               *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value)));
@@ -1667,8 +1674,15 @@ void GlobalHandles::IterateTracedNodes(
     if (node->IsInUse()) {
       v8::Value* value = ToApi<v8::Value>(node->handle());
       if (node->has_destructor()) {
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
         visitor->VisitTracedGlobalHandle(
             *reinterpret_cast<v8::TracedGlobal<v8::Value>*>(&value));
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
       } else {
         visitor->VisitTracedReference(
             *reinterpret_cast<v8::TracedReference<v8::Value>*>(&value));

@@ -36,6 +36,12 @@
 #include "test/cctest/cctest.h"
 #include "test/cctest/heap/heap-utils.h"
 
+// Allow testing deprecated APIs.
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+
 namespace v8 {
 namespace internal {
 
@@ -726,3 +732,7 @@ TEST(TotalSizeTracedNode) {
 
 }  // namespace internal
 }  // namespace v8
+
+#if defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
+#pragma GCC diagnostic pop
+#endif  // defined(V8_IMMINENT_DEPRECATION_WARNINGS) && !defined(_MSC_VER)
