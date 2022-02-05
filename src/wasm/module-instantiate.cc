@@ -1909,7 +1909,7 @@ V8_INLINE void SetFunctionTablePlaceholder(Isolate* isolate,
                                 *wasm_internal_function.ToHandleChecked());
   }
   WasmTableObject::UpdateDispatchTables(isolate, *table_object, entry_index,
-                                        function, *instance);
+                                        function->sig, *instance, func_index);
 }
 
 V8_INLINE void SetFunctionTableNullEntry(Isolate* isolate,

@@ -578,10 +578,6 @@ void TurboAssembler::Move(DoubleRegister dst, DoubleRegister src) {
   }
 }
 
-void TurboAssembler::Move(Register dst, const MemOperand& src) {
-  LoadU64(dst, src);
-}
-
 // Wrapper around Assembler::mvc (SS-a format)
 void TurboAssembler::MoveChar(const MemOperand& opnd1, const MemOperand& opnd2,
                               const Operand& length) {
@@ -1104,7 +1100,6 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
 }
 
 void TurboAssembler::PushCommonFrame(Register marker_reg) {
-  ASM_CODE_COMMENT(this);
   int fp_delta = 0;
   CleanseP(r14);
   if (marker_reg.is_valid()) {
@@ -1458,7 +1453,6 @@ void TurboAssembler::DropArgumentsAndPushNewReceiver(Register argc,
 
 void TurboAssembler::EnterFrame(StackFrame::Type type,
                                 bool load_constant_pool_pointer_reg) {
-  ASM_CODE_COMMENT(this);
   // We create a stack frame with:
   //    Return Addr <-- old sp
   //    Old FP      <-- new fp
@@ -1466,19 +1460,14 @@ void TurboAssembler::EnterFrame(StackFrame::Type type,
   //    type
   //    CodeObject  <-- new sp
 
-  Register scratch = no_reg;
-  if (!StackFrame::IsJavaScript(type)) {
-    scratch = ip;
-    mov(scratch, Operand(StackFrame::TypeToMarker(type)));
-  }
-  PushCommonFrame(scratch);
+  mov(ip, Operand(StackFrame::TypeToMarker(type)));
+  PushCommonFrame(ip);
 #if V8_ENABLE_WEBASSEMBLY
   if (type == StackFrame::WASM) Push(kWasmInstanceRegister);
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
 
 int TurboAssembler::LeaveFrame(StackFrame::Type type, int stack_adjustment) {
-  ASM_CODE_COMMENT(this);
   // Drop the execution stack down to the frame pointer and restore
   // the caller frame pointer, return address and constant pool pointer.
   LoadU64(r14, MemOperand(fp, StandardFrameConstants::kCallerPCOffset));
@@ -5348,52 +5337,50 @@ SIMD_BINOP_LIST_VRR_B(EMIT_SIMD_BINOP_VRR_B)
 #undef EMIT_SIMD_BINOP_VRR_B
 #undef SIMD_BINOP_LIST_VRR_B
 
-#define SIMD_BINOP_LIST_VRR_C(V)           \
-  V(F64x2Add, vfa, 0, 0, 3)                \
-  V(F64x2Sub, vfs, 0, 0, 3)                \
-  V(F64x2Mul, vfm, 0, 0, 3)                \
-  V(F64x2Div, vfd, 0, 0, 3)                \
-  V(F64x2Min, vfmin, 1, 0, 3)              \
-  V(F64x2Max, vfmax, 1, 0, 3)              \
-  V(F64x2Eq, vfce, 0, 0, 3)                \
-  V(F64x2Pmin, vfmin, 3, 0, 3)             \
-  V(F64x2Pmax, vfmax, 3, 0, 3)             \
-  V(F32x4Add, vfa, 0, 0, 2)                \
-  V(F32x4Sub, vfs, 0, 0, 2)                \
-  V(F32x4Mul, vfm, 0, 0, 2)                \
-  V(F32x4Div, vfd, 0, 0, 2)                \
-  V(F32x4Min, vfmin, 1, 0, 2)              \
-  V(F32x4Max, vfmax, 1, 0, 2)              \
-  V(F32x4Eq, vfce, 0, 0, 2)                \
-  V(F32x4Pmin, vfmin, 3, 0, 2)             \
-  V(F32x4Pmax, vfmax, 3, 0, 2)             \
-  V(I64x2Add, va, 0, 0, 3)                 \
-  V(I64x2Sub, vs, 0, 0, 3)                 \
-  V(I32x4Add, va, 0, 0, 2)                 \
-  V(I32x4Sub, vs, 0, 0, 2)                 \
-  V(I32x4Mul, vml, 0, 0, 2)                \
-  V(I32x4MinS, vmn, 0, 0, 2)               \
-  V(I32x4MinU, vmnl, 0, 0, 2)              \
-  V(I32x4MaxS, vmx, 0, 0, 2)               \
-  V(I32x4MaxU, vmxl, 0, 0, 2)              \
-  V(I16x8Add, va, 0, 0, 1)                 \
-  V(I16x8Sub, vs, 0, 0, 1)                 \
-  V(I16x8Mul, vml, 0, 0, 1)                \
-  V(I16x8MinS, vmn, 0, 0, 1)               \
-  V(I16x8MinU, vmnl, 0, 0, 1)              \
-  V(I16x8MaxS, vmx, 0, 0, 1)               \
-  V(I16x8MaxU, vmxl, 0, 0, 1)              \
-  V(I16x8RoundingAverageU, vavgl, 0, 0, 1) \
-  V(I8x16Add, va, 0, 0, 0)                 \
-  V(I8x16Sub, vs, 0, 0, 0)                 \
-  V(I8x16MinS, vmn, 0, 0, 0)               \
-  V(I8x16MinU, vmnl, 0, 0, 0)              \
-  V(I8x16MaxS, vmx, 0, 0, 0)               \
-  V(I8x16MaxU, vmxl, 0, 0, 0)              \
-  V(I8x16RoundingAverageU, vavgl, 0, 0, 0) \
-  V(S128And, vn, 0, 0, 0)                  \
-  V(S128Or, vo, 0, 0, 0)                   \
-  V(S128Xor, vx, 0, 0, 0)                  \
+#define SIMD_BINOP_LIST_VRR_C(V) \
+  V(F64x2Add, vfa, 0, 0, 3)      \
+  V(F64x2Sub, vfs, 0, 0, 3)      \
+  V(F64x2Mul, vfm, 0, 0, 3)      \
+  V(F64x2Div, vfd, 0, 0, 3)      \
+  V(F64x2Min, vfmin, 1, 0, 3)    \
+  V(F64x2Max, vfmax, 1, 0, 3)    \
+  V(F64x2Eq, vfce, 0, 0, 3)      \
+  V(F64x2Pmin, vfmin, 3, 0, 3)   \
+  V(F64x2Pmax, vfmax, 3, 0, 3)   \
+  V(F32x4Add, vfa, 0, 0, 2)      \
+  V(F32x4Sub, vfs, 0, 0, 2)      \
+  V(F32x4Mul, vfm, 0, 0, 2)      \
+  V(F32x4Div, vfd, 0, 0, 2)      \
+  V(F32x4Min, vfmin, 1, 0, 2)    \
+  V(F32x4Max, vfmax, 1, 0, 2)    \
+  V(F32x4Eq, vfce, 0, 0, 2)      \
+  V(F32x4Pmin, vfmin, 3, 0, 2)   \
+  V(F32x4Pmax, vfmax, 3, 0, 2)   \
+  V(I64x2Add, va, 0, 0, 3)       \
+  V(I64x2Sub, vs, 0, 0, 3)       \
+  V(I32x4Add, va, 0, 0, 2)       \
+  V(I32x4Sub, vs, 0, 0, 2)       \
+  V(I32x4Mul, vml, 0, 0, 2)      \
+  V(I32x4MinS, vmn, 0, 0, 2)     \
+  V(I32x4MinU, vmnl, 0, 0, 2)    \
+  V(I32x4MaxS, vmx, 0, 0, 2)     \
+  V(I32x4MaxU, vmxl, 0, 0, 2)    \
+  V(I16x8Add, va, 0, 0, 1)       \
+  V(I16x8Sub, vs, 0, 0, 1)       \
+  V(I16x8Mul, vml, 0, 0, 1)      \
+  V(I16x8MinS, vmn, 0, 0, 1)     \
+  V(I16x8MinU, vmnl, 0, 0, 1)    \
+  V(I16x8MaxS, vmx, 0, 0, 1)     \
+  V(I16x8MaxU, vmxl, 0, 0, 1)    \
+  V(I8x16Add, va, 0, 0, 0)       \
+  V(I8x16Sub, vs, 0, 0, 0)       \
+  V(I8x16MinS, vmn, 0, 0, 0)     \
+  V(I8x16MinU, vmnl, 0, 0, 0)    \
+  V(I8x16MaxS, vmx, 0, 0, 0)     \
+  V(I8x16MaxU, vmxl, 0, 0, 0)    \
+  V(S128And, vn, 0, 0, 0)        \
+  V(S128Or, vo, 0, 0, 0)         \
+  V(S128Xor, vx, 0, 0, 0)        \
   V(S128AndNot, vnc, 0, 0, 0)
 
 #define EMIT_SIMD_BINOP_VRR_C(name, op, c1, c2, c3)                    \
@@ -5482,21 +5469,6 @@ SIMD_EXT_MUL_LIST(EMIT_SIMD_EXT_MUL)
 SIMD_ALL_TRUE_LIST(EMIT_SIMD_ALL_TRUE)
 #undef EMIT_SIMD_ALL_TRUE
 #undef SIMD_ALL_TRUE_LIST
-
-#define SIMD_QFM_LIST(V) \
-  V(F64x2Qfma, vfma, 3)  \
-  V(F64x2Qfms, vfnms, 3) \
-  V(F32x4Qfma, vfma, 2)  \
-  V(F32x4Qfms, vfnms, 2)
-
-#define EMIT_SIMD_QFM(name, op, c1)                                       \
-  void TurboAssembler::name(Simd128Register dst, Simd128Register src1,    \
-                            Simd128Register src2, Simd128Register src3) { \
-    op(dst, src2, src3, src1, Condition(c1), Condition(0));               \
-  }
-SIMD_QFM_LIST(EMIT_SIMD_QFM)
-#undef EMIT_SIMD_QFM
-#undef SIMD_QFM_LIST
 
 void TurboAssembler::I64x2Mul(Simd128Register dst, Simd128Register src1,
                               Simd128Register src2) {

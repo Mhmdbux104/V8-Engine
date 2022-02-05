@@ -52,6 +52,11 @@ class JSTemporalCalendar
       Isolate* isolate, Handle<JSFunction> target,
       Handle<HeapObject> new_target, Handle<Object> identifier);
 
+  // #sec-temporal.calendar.prototype.daysinmonth
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Smi> DaysInMonth(
+      Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+      Handle<Object> temporal_date_like);
+
   // #sec-temporal.calendar.prototype.tostring
   static MaybeHandle<String> ToString(Isolate* isolate,
                                       Handle<JSTemporalCalendar> calendar,
@@ -293,12 +298,6 @@ class JSTemporalZonedDateTime
                Handle<JSTemporalZonedDateTime> zoned_date_time,
                Handle<Object> calendar_like);
 
-  // #sec-temporal.zoneddatetime.prototype.withtimezone
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime>
-  WithTimeZone(Isolate* isolate,
-               Handle<JSTemporalZonedDateTime> zoned_date_time,
-               Handle<Object> time_zone_like);
-
   // #sec-temporal.zoneddatetime.prototype.getisofields
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> GetISOFields(
       Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time);
@@ -349,14 +348,6 @@ BuiltinTimeZoneGetPlainDateTimeFor(Isolate* isolate,
 V8_WARN_UNUSED_RESULT MaybeHandle<Object> InvokeCalendarMethod(
     Isolate* isolate, Handle<JSReceiver> calendar, Handle<String> name,
     Handle<JSReceiver> temporal_like);
-
-V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> ToTemporalCalendar(
-    Isolate* isolate, Handle<Object> temporal_calendar_like,
-    const char* method);
-
-V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> ToTemporalTimeZone(
-    Isolate* isolate, Handle<Object> temporal_time_zone_like,
-    const char* method);
 
 }  // namespace temporal
 }  // namespace internal

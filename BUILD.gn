@@ -342,9 +342,6 @@ declare_args() {
   # When it's disabled, the --turbo-allocation-folding runtime flag will be ignored.
   v8_enable_allocation_folding = true
 
-  # Enable runtime verification of heap snapshots produced for devtools.
-  v8_enable_heap_snapshot_verify = ""
-
   # Enable global allocation site tracking.
   v8_allocation_site_tracking = true
 
@@ -387,10 +384,6 @@ if (v8_enable_test_features == "") {
 }
 if (v8_enable_v8_checks == "") {
   v8_enable_v8_checks = v8_enable_debugging_features
-}
-if (v8_enable_heap_snapshot_verify == "") {
-  v8_enable_heap_snapshot_verify =
-      v8_enable_debugging_features || dcheck_always_on
 }
 if (v8_enable_snapshot_code_comments) {
   assert(v8_code_comments == true || v8_code_comments == "",
@@ -897,9 +890,6 @@ config("features") {
   }
   if (v8_enable_debug_code) {
     defines += [ "V8_ENABLE_DEBUG_CODE" ]
-  }
-  if (v8_enable_heap_snapshot_verify) {
-    defines += [ "V8_ENABLE_HEAP_SNAPSHOT_VERIFY" ]
   }
   if (v8_enable_snapshot_native_code_counters) {
     defines += [ "V8_SNAPSHOT_NATIVE_CODE_COUNTERS" ]
@@ -2390,8 +2380,6 @@ v8_source_set("v8_initializers") {
     "src/interpreter/interpreter-generator.h",
     "src/interpreter/interpreter-intrinsics-generator.cc",
     "src/interpreter/interpreter-intrinsics-generator.h",
-    "src/numbers/integer-literal-inl.h",
-    "src/numbers/integer-literal.h",
   ]
 
   if (v8_enable_webassembly) {
@@ -2739,7 +2727,6 @@ v8_header_set("v8_internal_headers") {
     "src/codegen/tnode.h",
     "src/codegen/turbo-assembler.h",
     "src/codegen/unoptimized-compilation-info.h",
-    "src/common/allow-deprecated.h",
     "src/common/assert-scope.h",
     "src/common/checks.h",
     "src/common/high-allocation-throughput-scope.h",
@@ -3580,10 +3567,6 @@ v8_header_set("v8_internal_headers") {
       "src/debug/wasm/gdb-server/transport.h",
       "src/debug/wasm/gdb-server/wasm-module-debug.h",
     ]
-  }
-
-  if (v8_enable_heap_snapshot_verify) {
-    sources += [ "src/heap/reference-summarizer.h" ]
   }
 
   if (v8_current_cpu == "x86") {
@@ -4527,10 +4510,6 @@ v8_source_set("v8_base_without_compiler") {
     ]
   }
 
-  if (v8_enable_heap_snapshot_verify) {
-    sources += [ "src/heap/reference-summarizer.cc" ]
-  }
-
   if (v8_current_cpu == "x86") {
     sources += [  ### gcmole(arch:ia32) ###
       "src/codegen/ia32/assembler-ia32.cc",
@@ -4893,8 +4872,6 @@ v8_source_set("torque_base") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
   sources = [
-    "src/numbers/integer-literal-inl.h",
-    "src/numbers/integer-literal.h",
     "src/torque/ast.h",
     "src/torque/cc-generator.cc",
     "src/torque/cc-generator.h",

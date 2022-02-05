@@ -77,7 +77,7 @@ MaybeHandle<Object> Runtime::HasProperty(Isolate* isolate,
                              Object);
 
   // Lookup the {name} on {receiver}.
-  Maybe<bool> maybe = JSReceiver::HasProperty(isolate, receiver, name);
+  Maybe<bool> maybe = JSReceiver::HasProperty(receiver, name);
   if (maybe.IsNothing()) return MaybeHandle<Object>();
   return maybe.FromJust() ? ReadOnlyRoots(isolate).true_value_handle()
                           : ReadOnlyRoots(isolate).false_value_handle();
@@ -589,9 +589,8 @@ RUNTIME_FUNCTION(Runtime_InternalSetPrototype) {
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, obj, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, prototype, 1);
-  MAYBE_RETURN(
-      JSReceiver::SetPrototype(isolate, obj, prototype, false, kThrowOnError),
-      ReadOnlyRoots(isolate).exception());
+  MAYBE_RETURN(JSReceiver::SetPrototype(obj, prototype, false, kThrowOnError),
+               ReadOnlyRoots(isolate).exception());
   return *obj;
 }
 
@@ -716,9 +715,8 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfThrow) {
   CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, proto, 1);
 
-  MAYBE_RETURN(
-      JSReceiver::SetPrototype(isolate, object, proto, true, kThrowOnError),
-      ReadOnlyRoots(isolate).exception());
+  MAYBE_RETURN(JSReceiver::SetPrototype(object, proto, true, kThrowOnError),
+               ReadOnlyRoots(isolate).exception());
 
   return *object;
 }
@@ -731,7 +729,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
   CONVERT_ARG_HANDLE_CHECKED(Object, proto, 1);
 
   Maybe<bool> result =
-      JSReceiver::SetPrototype(isolate, object, proto, true, kDontThrow);
+      JSReceiver::SetPrototype(object, proto, true, kDontThrow);
   MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
@@ -969,7 +967,7 @@ RUNTIME_FUNCTION(Runtime_HasProperty) {
                                      Object::ToName(isolate, key));
 
   // Lookup the {name} on {receiver}.
-  Maybe<bool> maybe = JSReceiver::HasProperty(isolate, receiver, name);
+  Maybe<bool> maybe = JSReceiver::HasProperty(receiver, name);
   if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
   return isolate->heap()->ToBoolean(maybe.FromJust());
 }
@@ -1158,7 +1156,7 @@ RUNTIME_FUNCTION(Runtime_CollectTypeProfile) {
   Handle<String> type = Object::TypeOf(isolate, value);
   if (value->IsJSReceiver()) {
     Handle<JSReceiver> object = Handle<JSReceiver>::cast(value);
-    type = JSReceiver::GetConstructorName(isolate, object);
+    type = JSReceiver::GetConstructorName(object);
   } else if (value->IsNull(isolate)) {
     // typeof(null) is object. But it's more user-friendly to annotate
     // null as type "null".

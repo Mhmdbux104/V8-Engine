@@ -471,7 +471,7 @@ Handle<Object> CallSiteInfo::GetTypeName(Handle<CallSiteInfo> info) {
   if (receiver->IsJSProxy()) {
     return isolate->factory()->Proxy_string();
   }
-  return JSReceiver::GetConstructorName(isolate, receiver);
+  return JSReceiver::GetConstructorName(receiver);
 }
 
 #if V8_ENABLE_WEBASSEMBLY
