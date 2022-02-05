@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4066ea03_7bca4c67",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-05T00:56:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand this. Could you expand the comment to explain why it\u0027s needed for all ARM64?",
+      "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
