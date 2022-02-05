@@ -288,6 +288,13 @@ inline int64_t modulo(int64_t a, int64_t b) {
       MessageTemplate::kInvalidTimeValueForTemporal, \
       isolate->factory()->NewStringFromStaticChars(TEMPORAL_DEBUG_INFO))
 
+// #sec-defaulttimezone
+MaybeHandle<String> DefaultTimeZone(Isolate* isolate) {
+  TEMPORAL_ENTER_FUNC();
+  // For now, always return "UTC"
+  return isolate->factory()->UTC_string();
+}
+
 // #sec-temporal-isodatetimewithinlimits
 bool ISODateTimeWithinLimits(Isolate* isolate, int32_t year, int32_t month,
                              int32_t day, int32_t hour, int32_t minute,
@@ -366,6 +373,32 @@ bool ISOYearMonthWithinLimits(int32_t year, int32_t month) {
       JSFunction::cast(                                                      \
           isolate->context().native_context().temporal_##name##_function()), \
       isolate)
+
+// #sec-temporal-systemutcepochnanoseconds
+MaybeHandle<BigInt> SystemUTCEpochNanoseconds(Isolate* isolate) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. Let ns be the approximate current UTC date and time, in nanoseconds
+  // since the epoch.
+  double ms = V8::GetCurrentPlatform()->CurrentClockTimeMillis();
+  // 2. Set ns to the result of clamping ns between −8.64 × 10^21 and 8.64 ×
+  // 10^21.
+
+  // 3. Return ℤ(ns).
+
+  // Value between −8.64 × 10^21 and 8.64 × 10^21 require total 74 bits to
+  // present in integer. Since we only have int64_t, we will use int64_t if it
+  // fit and use double if dot does not.
+  if (-9.223371e12 < ms && ms < 9.223371e12) {
+    int64_t ns = ms;
+    ns *= 1000000;
+    return BigInt::FromInt64(isolate, ns);
+  }
+
+  // fallback to use double
+  double ns = ms * 1000000.0;
+  ns = std::floor(std::max(-8.64e21, std::min(ns, 8.64e21)));
+  return BigInt::FromNumber(isolate, isolate->factory()->NewNumber(ns));
+}
 
 // #sec-temporal-createtemporalcalendar
 MaybeHandle<JSTemporalCalendar> CreateTemporalCalendar(
@@ -581,7 +614,16 @@ MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
   // 12. Return object.
   return object;
 }
+MaybeHandle<JSTemporalPlainTime> CreateTemporalTime(
+    Isolate* isolate, int32_t hour, int32_t minute, int32_t second,
+    int32_t millisecond, int32_t microsecond, int32_t nanosecond) {
+  TEMPORAL_ENTER_FUNC();
+  return CreateTemporalTime(isolate, CONSTRUCTOR(plain_time),
+                            CONSTRUCTOR(plain_time), hour, minute, second,
+                            millisecond, microsecond, nanosecond);
+}
 
+// #sec-temporal-createtemporalmonthday
 MaybeHandle<JSTemporalPlainMonthDay> CreateTemporalMonthDay(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
     int32_t iso_month, int32_t iso_day, Handle<JSReceiver> calendar,
@@ -677,7 +719,6 @@ MaybeHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
   // 10. Return object.
   return object;
 }
-
 MaybeHandle<JSTemporalZonedDateTime> CreateTemporalZonedDateTime(
     Isolate* isolate, Handle<BigInt> epoch_nanoseconds,
     Handle<JSReceiver> time_zone, Handle<JSReceiver> calendar) {
@@ -872,6 +913,26 @@ MaybeHandle<JSTemporalTimeZone> CreateTemporalTimeZone(
 }  // namespace temporal
 
 namespace {
+
+// #sec-temporal-systeminstant
+MaybeHandle<JSTemporalInstant> SystemInstant(Isolate* isolate) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. Let ns be ! SystemUTCEpochNanoseconds().
+  Handle<BigInt> ns;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, ns, SystemUTCEpochNanoseconds(isolate),
+                             JSTemporalInstant);
+  // 2. Return ? CreateTemporalInstant(ns).
+  return temporal::CreateTemporalInstant(isolate, ns);
+}
+
+// #sec-temporal-systemtimezone
+MaybeHandle<JSTemporalTimeZone> SystemTimeZone(Isolate* isolate) {
+  TEMPORAL_ENTER_FUNC();
+  Handle<String> default_time_zone;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, default_time_zone,
+                             DefaultTimeZone(isolate), JSTemporalTimeZone);
+  return temporal::CreateTemporalTimeZone(isolate, default_time_zone);
+}
 
 Maybe<DateTimeRecordCommon> GetISOPartsFromEpoch(
     Isolate* isolate, Handle<BigInt> epoch_nanoseconds) {
@@ -1457,6 +1518,74 @@ MaybeHandle<JSReceiver> ToTemporalTimeZone(
 }  // namespace temporal
 
 namespace {
+// #sec-temporal-systemdatetime
+MaybeHandle<JSTemporalPlainDateTime> SystemDateTime(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like,
+    Handle<Object> calendar_like, const char* method) {
+  TEMPORAL_ENTER_FUNC();
+
+  Handle<JSReceiver> time_zone;
+  // 1. 1. If temporalTimeZoneLike is undefined, then
+  if (temporal_time_zone_like->IsUndefined()) {
+    // a. Let timeZone be ! SystemTimeZone().
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone, SystemTimeZone(isolate),
+                               JSTemporalPlainDateTime);
+  } else {
+    // 2. Else,
+    // a. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, time_zone,
+        temporal::ToTemporalTimeZone(isolate, temporal_time_zone_like, method),
+        JSTemporalPlainDateTime);
+  }
+  Handle<JSReceiver> calendar;
+  // 3. Let calendar be ? ToTemporalCalendar(calendarLike).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      temporal::ToTemporalCalendar(isolate, calendar_like, method),
+      JSTemporalPlainDateTime);
+  // 4. Let instant be ! SystemInstant().
+  Handle<JSTemporalInstant> instant;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, instant, SystemInstant(isolate),
+                             JSTemporalPlainDateTime);
+  // 5. Return ? BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant,
+  // calendar).
+  return temporal::BuiltinTimeZoneGetPlainDateTimeFor(
+      isolate, time_zone, instant, calendar, method);
+}
+
+MaybeHandle<JSTemporalZonedDateTime> SystemZonedDateTime(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like,
+    Handle<Object> calendar_like, const char* method) {
+  TEMPORAL_ENTER_FUNC();
+
+  Handle<JSReceiver> time_zone;
+  // 1. 1. If temporalTimeZoneLike is undefined, then
+  if (temporal_time_zone_like->IsUndefined()) {
+    // a. Let timeZone be ! SystemTimeZone().
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone, SystemTimeZone(isolate),
+                               JSTemporalZonedDateTime);
+  } else {
+    // 2. Else,
+    // a. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, time_zone,
+        temporal::ToTemporalTimeZone(isolate, temporal_time_zone_like, method),
+        JSTemporalZonedDateTime);
+  }
+  Handle<JSReceiver> calendar;
+  // 3. Let calendar be ? ToTemporalCalendar(calendarLike).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      temporal::ToTemporalCalendar(isolate, calendar_like, method),
+      JSTemporalZonedDateTime);
+  // 4. Let ns be ! SystemUTCEpochNanoseconds().
+  Handle<BigInt> ns;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, ns, SystemUTCEpochNanoseconds(isolate),
+                             JSTemporalZonedDateTime);
+  // Return ? CreateTemporalZonedDateTime(ns, timeZone, calendar).
+  return CreateTemporalZonedDateTime(isolate, ns, time_zone, calendar);
+}
 
 #define COMPARE_RESULT_TO_SIGN(r)  \
   ((r) == ComparisonResult::kEqual \
@@ -3653,6 +3782,11 @@ MaybeHandle<String> JSTemporalCalendar::ToString(
   return CalendarIdentifier(isolate, calendar->calendar_index());
 }
 
+// #sec-temporal.now.timezone
+MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Now(Isolate* isolate) {
+  return SystemTimeZone(isolate);
+}
+
 // #sec-temporal.timezone
 MaybeHandle<JSTemporalTimeZone> JSTemporalTimeZone::Constructor(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
@@ -3806,6 +3940,46 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::WithCalendar(
                             temporal_date->iso_day(), calendar);
 }
 
+// #sec-temporal.now.plaindate
+MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Now(
+    Isolate* isolate, Handle<Object> calendar_like,
+    Handle<Object> temporal_time_zone_like) {
+  const char* method = "Temporal.Now.plainDate";
+  // 1. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendarLike).
+  Handle<JSTemporalPlainDateTime> date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time,
+      SystemDateTime(isolate, temporal_time_zone_like, calendar_like, method),
+      JSTemporalPlainDate);
+  // 2. Return ! CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
+  // dateTime.[[ISODay]], dateTime.[[Calendar]]).
+  return CreateTemporalDate(isolate, date_time->iso_year(),
+                            date_time->iso_month(), date_time->iso_day(),
+                            Handle<JSReceiver>(date_time->calendar(), isolate));
+}
+
+// #sec-temporal.now.plaindateiso
+MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::NowISO(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+  const char* method = "Temporal.Now.plainDateISO";
+  // 1. Let calendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             temporal::GetISO8601Calendar(isolate),
+                             JSTemporalPlainDate);
+  // 2. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendar).
+  Handle<JSTemporalPlainDateTime> date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time,
+      SystemDateTime(isolate, temporal_time_zone_like, calendar, method),
+      JSTemporalPlainDate);
+  // 3. Return ! CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
+  // dateTime.[[ISODay]], dateTime.[[Calendar]]).
+  return CreateTemporalDate(isolate, date_time->iso_year(),
+                            date_time->iso_month(), date_time->iso_day(),
+                            Handle<JSReceiver>(date_time->calendar(), isolate));
+}
+
 #define DEFINE_INT_FIELD(obj, str, field, item)                \
   CHECK(JSReceiver::CreateDataProperty(                        \
             isolate, obj, factory->str##_string(),             \
@@ -3910,6 +4084,29 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
       date_time->iso_day(), date_time->iso_hour(), date_time->iso_minute(),
       date_time->iso_second(), date_time->iso_millisecond(),
       date_time->iso_microsecond(), date_time->iso_nanosecond(), calendar);
+}
+
+// #sec-temporal.now.plaindatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Now(
+    Isolate* isolate, Handle<Object> calendar_like,
+    Handle<Object> temporal_time_zone_like) {
+  const char* method = "Temporal.Now.plainDateTime";
+  // 1. Return ? SystemDateTime(temporalTimeZoneLike, calendarLike).
+  return SystemDateTime(isolate, temporal_time_zone_like, calendar_like,
+                        method);
+}
+
+// #sec-temporal.now.plaindatetimeiso
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::NowISO(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+  const char* method = "Temporal.Now.plainDateTimeISO";
+  // 1. Let calendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             temporal::GetISO8601Calendar(isolate),
+                             JSTemporalPlainDateTime);
+  // 2. Return ? SystemDateTime(temporalTimeZoneLike, calendar).
+  return SystemDateTime(isolate, temporal_time_zone_like, calendar, method);
 }
 
 // #sec-temporal.plaindatetime.prototype.getisofields
@@ -4134,6 +4331,31 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
                             millisecond, microsecond, nanosecond);
 }
 
+// #sec-temporal.now.plaintimeiso
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+  const char* method = "Temporal.Now.plainTimeISO";
+  // 1. Let calendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             temporal::GetISO8601Calendar(isolate),
+                             JSTemporalPlainTime);
+  // 2. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendar).
+  Handle<JSTemporalPlainDateTime> date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time,
+      SystemDateTime(isolate, temporal_time_zone_like, calendar, method),
+      JSTemporalPlainTime);
+  // 3. Return ! CreateTemporalTime(dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]]).
+  return CreateTemporalTime(
+      isolate, date_time->iso_hour(), date_time->iso_minute(),
+      date_time->iso_second(), date_time->iso_millisecond(),
+      date_time->iso_microsecond(), date_time->iso_nanosecond());
+}
+
 // #sec-temporal.plaintime.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
     Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time) {
@@ -4272,6 +4494,31 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithTimeZone(
   return CreateTemporalZonedDateTime(isolate, nanoseconds, time_zone, calendar);
 }
 
+// #sec-temporal.now.zoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Now(
+    Isolate* isolate, Handle<Object> calendar_like,
+    Handle<Object> temporal_time_zone_like) {
+  const char* method = "Temporal.Now.zonedDateTime";
+  // 1. Return ? SystemZonedDateTime(temporalTimeZoneLike, calendarLike).
+  return SystemZonedDateTime(isolate, temporal_time_zone_like, calendar_like,
+                             method);
+}
+
+// #sec-temporal.now.zoneddatetimeiso
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::NowISO(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Now.zonedDateTimeISO";
+  // 1. Let calendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             temporal::GetISO8601Calendar(isolate),
+                             JSTemporalZonedDateTime);
+  // 2. Return ? SystemZonedDateTime(temporalTimeZoneLike, calendar).
+  return SystemZonedDateTime(isolate, temporal_time_zone_like, calendar,
+                             method);
+}
+
 // #sec-temporal.zoneddatetime.prototype.getisofields
 MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
     Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
@@ -4352,6 +4599,12 @@ MaybeHandle<JSReceiver> JSTemporalZonedDateTime::GetISOFields(
   DEFINE_STRING_FIELD(fields, timeZone, time_zone)
   // 21. Return fields.
   return fields;
+}
+
+// #sec-temporal.now.instant
+MaybeHandle<JSTemporalInstant> JSTemporalInstant::Now(Isolate* isolate) {
+  TEMPORAL_ENTER_FUNC();
+  return SystemInstant(isolate);
 }
 
 // #sec-temporal.instant
