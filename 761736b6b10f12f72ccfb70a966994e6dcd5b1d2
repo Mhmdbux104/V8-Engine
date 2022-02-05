@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand this. Could you expand the comment to explain why it\u0027s needed for all ARM64?",
       "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14de5e2e_3a604526",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-05T04:33:01Z",
+      "side": 1,
+      "message": "We saw the issue in ARM64 N5X. I am not sure it is needed for *ALL* ARM64. Is there a way I can #if on just N5X?\nSomehow in N5X while  \nrounding_increment is 1000 and exp is -5 \ndouble icu_increment \u003d rounding_increment * std::pow(10, exp) become\n0.009999999999999998\nbut that does not happen in other platform.\nSo the loop change \nrounding_increment is 1000 and exp is -5 \nto\nrounding_increment is 1 and exp is -2 \nI think what happen is the rounding error in n5x got multiplied 1000 times in that operation.\nSee https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8823365896480305985/+/u/Test262_-_default/format-rounding-increment-1000",
+      "parentUuid": "4066ea03_7bca4c67",
+      "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
