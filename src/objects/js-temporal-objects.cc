@@ -69,6 +69,14 @@ struct DateTimeRecordCommon {
   int32_t nanosecond;
 };
 
+struct InstantRecord : public DateTimeRecordCommon {
+  Handle<String> offset_string;
+};
+
+struct DateTimeRecord : public DateTimeRecordCommon {
+  Handle<String> calendar;
+};
+
 struct DurationRecord {
   int64_t years;
   int64_t months;
@@ -105,9 +113,18 @@ V8_WARN_UNUSED_RESULT MaybeHandle<String> ParseTemporalCalendarString(
 V8_WARN_UNUSED_RESULT MaybeHandle<String> ParseTemporalTimeZone(
     Isolate* isolate, Handle<String> string);
 
+// #sec-temporal-parsetemporaltimezonestring
+V8_WARN_UNUSED_RESULT Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(
+    Isolate* isolate, Handle<String> iso_string);
+
+// #sec-temporal-parsetimezoneoffsetstring
 V8_WARN_UNUSED_RESULT Maybe<int64_t> ParseTimeZoneOffsetString(
     Isolate* isolate, Handle<String> offset_string,
     bool throwIfNotSatisfy = true);
+
+// #sec-temporal-parsetemporalinstant
+V8_WARN_UNUSED_RESULT MaybeHandle<BigInt> ParseTemporalInstant(
+    Isolate* isolate, Handle<String> iso_string);
 
 void BalanceISODate(Isolate* isolate, int32_t* year, int32_t* month,
                     int32_t* day);
@@ -1298,6 +1315,41 @@ MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
                                       date_time, disambiguation, method);
 }
 
+// #sec-temporal-createtemporalcalendar
+MaybeHandle<JSTemporalInstant> ToTemporalInstant(Isolate* isolate,
+                                                 Handle<Object> item,
+                                                 const char* method) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. If Type(item) is Object, then
+  // a. If item has an [[InitializedTemporalInstant]] internal slot, then
+  if (item->IsJSTemporalInstant()) {
+    // i. Return item.
+    Handle<JSTemporalInstant> instant = Handle<JSTemporalInstant>::cast(item);
+    return instant;
+  }
+  // b. If item has an [[InitializedTemporalZonedDateTime]] internal slot, then
+  if (item->IsJSTemporalZonedDateTime()) {
+    // i. Return ! CreateTemporalInstant(item.[[Nanoseconds]]).
+    Handle<BigInt> nanoseconds = Handle<BigInt>(
+        JSTemporalZonedDateTime::cast(*item).nanoseconds(), isolate);
+    return temporal::CreateTemporalInstant(isolate, nanoseconds);
+  }
+  // 2. Let string be ? ToString(item).
+  Handle<String> string;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, string, Object::ToString(isolate, item),
+                             JSTemporalInstant);
+
+  // 3. Let epochNanoseconds be ? ParseTemporalInstant(string).
+  Handle<BigInt> epoch_nanoseconds;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, epoch_nanoseconds,
+                             ParseTemporalInstant(isolate, string),
+                             JSTemporalInstant);
+
+  // 4. Return ? CreateTemporalInstant(ℤ(epochNanoseconds)).
+  return temporal::CreateTemporalInstant(isolate, epoch_nanoseconds);
+}
+
 // #sec-temporal-totemporalcalendar
 MaybeHandle<JSReceiver> ToTemporalCalendar(
     Isolate* isolate, Handle<Object> temporal_calendar_like,
@@ -1523,6 +1575,199 @@ MaybeHandle<String> BuiltinTimeZoneGetOffsetStringFor(
   return FormatTimeZoneOffsetString(isolate, offset_nanoseconds);
 }
 
+// #sec-temporal-parsetemporalinstant
+Maybe<DateTimeRecord> ParseISODateTime(Isolate* isolate,
+                                       Handle<String> iso_string,
+                                       const ParsedISO8601Result& parsed) {
+  TEMPORAL_ENTER_FUNC();
+
+  DateTimeRecord result;
+  // 5. Set year to ! ToIntegerOrInfinity(year).
+  result.year = parsed.date_year;
+  // 6. If month is undefined, then
+  if (parsed.date_month_is_undefined()) {
+    // a. Set month to 1.
+    result.month = 1;
+    // 7. Else,
+  } else {
+    // a. Set month to ! ToIntegerOrInfinity(month).
+    result.month = parsed.date_month;
+  }
+
+  // 8. If day is undefined, then
+  if (parsed.date_day_is_undefined()) {
+    // a. Set day to 1.
+    result.day = 1;
+    // 9. Else,
+  } else {
+    // a. Set day to ! ToIntegerOrInfinity(day).
+    result.day = parsed.date_day;
+  }
+  // 10. Set hour to ! ToIntegerOrInfinity(hour).
+  result.hour = parsed.time_hour_is_undefined() ? 0 : parsed.time_hour;
+  // 11. Set minute to ! ToIntegerOrInfinity(minute).
+  result.minute = parsed.time_minute_is_undefined() ? 0 : parsed.time_minute;
+  // 12. Set second to ! ToIntegerOrInfinity(second).
+  result.second = parsed.time_second_is_undefined() ? 0 : parsed.time_second;
+  // 13. If second is 60, then
+  if (result.second == 60) {
+    // a. Set second to 59.
+    result.second = 59;
+  }
+  // 14. If fraction is not undefined, then
+  if (!parsed.time_nanosecond_is_undefined()) {
+    // a. Set fraction to the string-concatenation of the previous value of
+    // fraction and the string "000000000".
+    // b. Let millisecond be the String value equal to the substring of fraction
+    // from 0 to 3. c. Set millisecond to ! ToIntegerOrInfinity(millisecond).
+    result.millisecond = parsed.time_nanosecond / 1000000;
+    // d. Let microsecond be the String value equal to the substring of fraction
+    // from 3 to 6. e. Set microsecond to ! ToIntegerOrInfinity(microsecond).
+    result.microsecond = (parsed.time_nanosecond / 1000) % 1000;
+    // f. Let nanosecond be the String value equal to the substring of fraction
+    // from 6 to 9. g. Set nanosecond to ! ToIntegerOrInfinity(nanosecond).
+    result.nanosecond = (parsed.time_nanosecond % 1000);
+    // 15. Else,
+  } else {
+    // a. Let millisecond be 0.
+    result.millisecond = 0;
+    // b. Let microsecond be 0.
+    result.microsecond = 0;
+    // c. Let nanosecond be 0.
+    result.nanosecond = 0;
+  }
+  // 16. If ! IsValidISODate(year, month, day) is false, throw a RangeError
+  // exception.
+  if (!IsValidISODate(isolate, result.year, result.month, result.day)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DateTimeRecord>());
+  }
+  // 17. If ! IsValidTime(hour, minute, second, millisecond, microsecond,
+  // nanosecond) is false, throw a RangeError exception.
+  if (!IsValidTime(isolate, result.hour, result.minute, result.second,
+                   result.millisecond, result.microsecond, result.nanosecond)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DateTimeRecord>());
+  }
+  // 18. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day,
+  // [[Hour]]: hour, [[Minute]]: minute, [[Second]]: second, [[Millisecond]]:
+  // millisecond, [[Microsecond]]: microsecond, [[Nanosecond]]: nanosecond,
+  // [[Calendar]]: calendar }.
+  if (parsed.calendar_name_length == 0) {
+    result.calendar = isolate->factory()->empty_string();
+  } else {
+    result.calendar = isolate->factory()->NewSubString(
+        iso_string, parsed.calendar_name_start,
+        parsed.calendar_name_start + parsed.calendar_name_length);
+  }
+  return Just(result);
+}
+// #sec-temporal-parsetemporalinstantstring
+Maybe<InstantRecord> ParseTemporalInstantString(Isolate* isolate,
+                                                Handle<String> iso_string) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: Type(isoString) is String.
+  // 2. If isoString does not satisfy the syntax of a TemporalInstantString
+  // (see 13.33), then
+  Maybe<ParsedISO8601Result> maybe_parsed =
+      TemporalParser::ParseTemporalInstantString(isolate, iso_string);
+  if (maybe_parsed.IsNothing()) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<InstantRecord>());
+  }
+  MAYBE_RETURN(maybe_parsed, Nothing<InstantRecord>());
+
+  // 3. Let result be ! ParseISODateTime(isoString).
+  Maybe<DateTimeRecord> maybe_result =
+      ParseISODateTime(isolate, iso_string, maybe_parsed.FromJust());
+
+  MAYBE_RETURN(maybe_result, Nothing<InstantRecord>());
+  DateTimeRecord result = maybe_result.FromJust();
+
+  // 4. Let timeZoneResult be ? ParseTemporalTimeZoneString(isoString).
+  Maybe<TimeZoneRecord> maybe_time_zone_result =
+      ParseTemporalTimeZoneString(isolate, iso_string);
+  MAYBE_RETURN(maybe_time_zone_result, Nothing<InstantRecord>());
+  TimeZoneRecord time_zone_result = maybe_time_zone_result.FromJust();
+  // 5. Let offsetString be timeZoneResult.[[OffsetString]].
+  Handle<String> offset_string = time_zone_result.offset_string;
+  // 6. If timeZoneResult.[[Z]] is true, then
+  if (time_zone_result.z) {
+    // a. Set offsetString to "+00:00".
+    offset_string = isolate->factory()->NewStringFromStaticChars("+00:00");
+  }
+  // 7. Assert: offsetString is not undefined.
+  CHECK_GT(offset_string->length(), 0);
+
+  // 6. Return the new Record { [[Year]]: result.[[Year]],
+  // [[Month]]: result.[[Month]], [[Day]]: result.[[Day]],
+  // [[Hour]]: result.[[Hour]], [[Minute]]: result.[[Minute]],
+  // [[Second]]: result.[[Second]],
+  // [[Millisecond]]: result.[[Millisecond]],
+  // [[Microsecond]]: result.[[Microsecond]],
+  // [[Nanosecond]]: result.[[Nanosecond]],
+  // [[TimeZoneOffsetString]]: offsetString }.
+  InstantRecord record;
+  record.year = result.year;
+  record.month = result.month;
+  record.day = result.day;
+  record.hour = result.hour;
+  record.minute = result.minute;
+  record.second = result.second;
+  record.millisecond = result.millisecond;
+  record.microsecond = result.microsecond;
+  record.nanosecond = result.nanosecond;
+  record.offset_string = offset_string;
+  return Just(record);
+}
+// #sec-temporal-parsetemporalinstant
+MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
+                                         Handle<String> iso_string) {
+  TEMPORAL_ENTER_FUNC();
+
+  Factory* factory = isolate->factory();
+  // 1. Assert: Type(isoString) is String.
+  // 2. Let result be ? ParseTemporalInstantString(isoString).
+  Maybe<InstantRecord> maybe_result =
+      ParseTemporalInstantString(isolate, iso_string);
+  MAYBE_RETURN(maybe_result, Handle<BigInt>());
+  InstantRecord result = maybe_result.FromJust();
+
+  // 3. Let offsetString be result.[[TimeZoneOffsetString]].
+  // 4. Assert: offsetString is not undefined.
+  CHECK_NE(result.offset_string->length(), 0);
+
+  // 5. Let utc be ? GetEpochFromISOParts(result.[[Year]], result.[[Month]],
+  // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
+  // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]]).
+  Handle<BigInt> utc;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, utc,
+      GetEpochFromISOParts(isolate, result.year, result.month, result.day,
+                           result.hour, result.minute, result.second,
+                           result.millisecond, result.microsecond,
+                           result.nanosecond),
+      BigInt);
+
+  // 6. If utc < −8.64 × 10^21 or utc > 8.64 × 10^21, then
+  if ((BigInt::CompareToNumber(utc, factory->NewNumber(-8.64e21)) ==
+       ComparisonResult::kLessThan) ||
+      (BigInt::CompareToNumber(utc, factory->NewNumber(8.64e21)) ==
+       ComparisonResult::kGreaterThan)) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), BigInt);
+  }
+  // 7. Let offsetNanoseconds be ? ParseTimeZoneOffsetString(offsetString).
+  Maybe<int64_t> maybe_offset_nanoseconds =
+      ParseTimeZoneOffsetString(isolate, result.offset_string);
+  MAYBE_RETURN(maybe_offset_nanoseconds, Handle<BigInt>());
+  int64_t offset_nanoseconds = maybe_offset_nanoseconds.FromJust();
+
+  // 8. Return utc − offsetNanoseconds.
+  return BigInt::Subtract(isolate, utc,
+                          BigInt::FromInt64(isolate, offset_nanoseconds));
+}
 // #sec-temporal-parsetemporaltimezonestring
 Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(Isolate* isolate,
                                                   Handle<String> iso_string) {
@@ -4365,6 +4610,23 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
   // 4. Return ? CreateTemporalInstant(epochNanoseconds, NewTarget).
   return temporal::CreateTemporalInstant(isolate, target, new_target,
                                          epoch_nanoseconds);
+}
+
+// #sec-temporal.instant.from
+MaybeHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
+                                                       Handle<Object> item) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Instant.from";
+  //  1. If Type(item) is Object and item has an [[InitializedTemporalInstant]]
+  //  internal slot, then
+  if (item->IsJSTemporalInstant()) {
+    // a. Return ? CreateTemporalInstant(item.[[Nanoseconds]]).
+    Handle<BigInt> nanoseconds =
+        Handle<BigInt>(JSTemporalInstant::cast(*item).nanoseconds(), isolate);
+    return temporal::CreateTemporalInstant(isolate, nanoseconds);
+  }
+  // 2. Return ? ToTemporalInstant(item).
+  return ToTemporalInstant(isolate, item, method);
 }
 
 }  // namespace internal
