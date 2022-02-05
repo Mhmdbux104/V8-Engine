@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee78104e_56ef38c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-05T00:44:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e2707323aae53ff465327b5da82394532ee93563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af6e1bb_a89f685e",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-05T00:44:03Z",
+      "side": 1,
+      "message": "Maybe TEMPORAL_GET_SMI?",
+      "range": {
+        "startLine": 476,
+        "startChar": 21,
+        "endLine": 476,
+        "endChar": 24
+      },
+      "revId": "e2707323aae53ff465327b5da82394532ee93563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
