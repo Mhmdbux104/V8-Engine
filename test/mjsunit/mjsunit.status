@@ -64,7 +64,6 @@
   'temporal/calendar-year-month-from-fields': [FAIL],
   'temporal/duration-abs': [FAIL],
   'temporal/duration-add': [FAIL],
-  'temporal/duration-from': [FAIL],
   'temporal/duration-negated': [FAIL],
   'temporal/duration-to-json': [FAIL],
   'temporal/duration-with': [FAIL],
