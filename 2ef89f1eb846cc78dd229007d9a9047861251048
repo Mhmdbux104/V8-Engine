@@ -68,6 +68,24 @@
       "message": "Although this isn\u0027t due to your CL; you could add a console_string() by adding it to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/heap-symbols.h.",
       "revId": "2ef89f1eb846cc78dd229007d9a9047861251048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ef7de7_a26d4754",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4338,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-06T15:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b26699_94b209c2",
+      "revId": "2ef89f1eb846cc78dd229007d9a9047861251048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
