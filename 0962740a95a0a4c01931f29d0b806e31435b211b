@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a1bb84_1fdc97a9",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f41463_e31028e1",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87ec69b2_246e6116",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-02-04T16:54:42Z",
       "side": 1,
       "message": "Maybe script_context_index?",
+      "range": {
+        "startLine": 19,
+        "startChar": 64,
+        "endLine": 19,
+        "endChar": 69
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa31a0b8_6e4246d8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87ec69b2_246e6116",
       "range": {
         "startLine": 19,
         "startChar": 64,
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "422a2d8a_60c0a6ef",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8291967_cc7ec57b",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a29400_3a7760f2",
@@ -105,6 +165,30 @@
       "writtenOn": "2022-02-04T16:54:42Z",
       "side": 1,
       "message": "cage_base",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed33292f_ae4a7d3a",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a29400_3a7760f2",
       "range": {
         "startLine": 21,
         "startChar": 50,
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e3981f_3f2a866e",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f7ce631_c40460e8",
+      "range": {
+        "startLine": 22,
+        "startChar": 57,
+        "endLine": 22,
+        "endChar": 59
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da9892b3_a7005ad5",
@@ -151,6 +259,30 @@
       "writtenOn": "2022-02-04T16:54:42Z",
       "side": 1,
       "message": "Idea for follow-up CL: you can also pass cage_base through the name() method.",
+      "range": {
+        "startLine": 24,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de10ef21_3381cbc8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "+1 Thanks!",
+      "parentUuid": "da9892b3_a7005ad5",
       "range": {
         "startLine": 24,
         "startChar": 30,
@@ -184,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d64911_5409ac50",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done.\nFor that we need to calculate `roots` and `hash` before `FindEntry`.",
+      "parentUuid": "49e1d860_fbc44a92",
+      "range": {
+        "startLine": 25,
+        "startChar": 46,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1880982_93670c03",
@@ -197,6 +353,24 @@
       "writtenOn": "2022-02-04T16:54:42Z",
       "side": 1,
       "message": "Since we know the number of elements we are going to add, we could call EnsureCapacity() before the loop to avoid reallocations inside the loop.",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e6ad95_4bf91b0f",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Nice! Well caught!",
+      "parentUuid": "a1880982_93670c03",
       "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +392,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a1cd68_d9682f04",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e690bbd7_41909ba6",
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ff5fc62_723b7582",
@@ -231,6 +423,30 @@
       "writtenOn": "2022-02-04T16:54:42Z",
       "side": 1,
       "message": "Please explain in the comment what does this parameter mean or rename it to script_context_index.",
+      "range": {
+        "startLine": 395,
+        "startChar": 60,
+        "endLine": 395,
+        "endChar": 71
+      },
+      "revId": "0962740a95a0a4c01931f29d0b806e31435b211b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f212b943_2dbbbe10",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T15:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ff5fc62_723b7582",
       "range": {
         "startLine": 395,
         "startChar": 60,
