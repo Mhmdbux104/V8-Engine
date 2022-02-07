@@ -33,6 +33,138 @@
       "message": "Hi Victor, PTAL at platform-fuchsia.cc. Thanks! :)",
       "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8233b60d_db08f402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T17:18:56Z",
+      "side": 1,
+      "message": "platform-fuchsia.cc lgtm % a suggestion.",
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f429f2d_391f7426",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T17:18:56Z",
+      "side": 1,
+      "message": "If we use `zx::vmo` as `SharedMemoryHandle`, we don\u0027t need to wrap around `zx::ownonwed_vmo`.",
+      "range": {
+        "startLine": 267,
+        "startChar": 25,
+        "endLine": 267,
+        "endChar": 45
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5386926_1ea83000",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T17:18:56Z",
+      "side": 1,
+      "message": "Why not `zx_handle_close(handle)` ?\n\nIf we use `zx::vmo` as `SharedMemoryHandle`, then we could just do a\n```\nDCHECK(vmo.is_valid());\nUSE(vmo);\n```",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 22
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fea236_706c063c",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T17:18:56Z",
+      "side": 1,
+      "message": "Follow-up CL idea: we could actually use `zx::vmar` as well in `AddressSpaceReservation` instead of the `zx_handle_t`.",
+      "range": {
+        "startLine": 407,
+        "startChar": 7,
+        "endLine": 407,
+        "endChar": 30
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7495d24d_404dd9a7",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T17:18:56Z",
+      "side": 1,
+      "message": "Why don\u0027t we use `zx::vmo` here, wdyt?",
+      "range": {
+        "startLine": 217,
+        "startChar": 28,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dfcd87_4cb29686",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-07T17:18:56Z",
+      "side": 1,
+      "message": "If we do that, we don\u0027t need `kInvalidSharedMemoryHandle`.",
+      "range": {
+        "startLine": 218,
+        "startChar": 38,
+        "endLine": 218,
+        "endChar": 64
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
