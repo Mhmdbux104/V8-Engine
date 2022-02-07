@@ -5,6 +5,44 @@
 const { session, contextGroup, Protocol } = InspectorTest.start(
     'Debugger.setInstrumentationBreakpoint');
 
+// Helper function to check if we can successfully set and evaluate breakpoints
+// on an instrumentation pause.
+async function runSetBreakpointOnInstrumentationTest(condition) {
+  await Protocol.Runtime.enable();
+  await Protocol.Debugger.enable();
+
+  Protocol.Debugger.onPaused(async msg => {
+    const url = msg.params.callFrames[0].url;
+    const reason = msg.params.reason;
+    if (reason === 'instrumentation' && url.startsWith('wasm://')) {
+      const topCallFrame = msg.params.callFrames[0];
+      const scriptId = topCallFrame.location.scriptId;
+      const columnNumber = topCallFrame.location.columnNumber;
+
+      InspectorTest.log('Setting breakpoint at instrumentation break location');
+      const breakpointInfo = {
+        'location': {scriptId, 'lineNumber': 0, columnNumber}
+      };
+      if (condition) {
+        breakpointInfo.condition = condition;
+      }
+      await Protocol.Debugger.setBreakpoint(breakpointInfo);
+    } else {
+      const hitBreakpoints = msg.params.hitBreakpoints;
+      InspectorTest.log(
+          `paused with reason: ${reason} on breakpoint ${hitBreakpoints}`);
+    }
+    Protocol.Debugger.resume();
+  });
+
+  InspectorTest.log('set breakpoint and evaluate script..');
+  await Protocol.Debugger.setInstrumentationBreakpoint(
+      {instrumentation: 'beforeScriptExecution'});
+  await Protocol.Runtime.evaluate({expression: '//# sourceURL=foo.js'});
+  await Protocol.Runtime.disable();
+  await Protocol.Debugger.disable();
+}
+
 InspectorTest.runAsyncTestSuite([
   async function testSetTwice() {
     await Protocol.Debugger.enable();
@@ -83,9 +121,8 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Debugger.enable();
     await Protocol.Debugger.setBlackboxPatterns({patterns: ['foo\.js']});
     InspectorTest.log('set breakpoint and evaluate blackboxed script..');
-    const { result : firstResult } = await Protocol.Debugger.setInstrumentationBreakpoint({
-      instrumentation: 'beforeScriptExecution'
-    });
+    await Protocol.Debugger.setInstrumentationBreakpoint(
+        {instrumentation: 'beforeScriptExecution'});
     await Protocol.Runtime.evaluate({expression: '//# sourceURL=foo.js'});
     InspectorTest.log('evaluate not blackboxed script..');
     Protocol.Runtime.evaluate({expression: '//# sourceURL=bar.js'});
@@ -110,9 +147,8 @@ InspectorTest.runAsyncTestSuite([
     await Protocol.Runtime.enable();
     await Protocol.Debugger.enable();
     InspectorTest.log('set breakpoint for scriptWithSourceMapParsed..');
-    const { result : firstResult } = await Protocol.Debugger.setInstrumentationBreakpoint({
-      instrumentation: 'beforeScriptWithSourceMapExecution'
-    });
+    await Protocol.Debugger.setInstrumentationBreakpoint(
+        {instrumentation: 'beforeScriptWithSourceMapExecution'});
     InspectorTest.log('compile script with sourceMappingURL..');
     const { result: { scriptId } } = await Protocol.Runtime.compileScript({
       expression: '//# sourceMappingURL=boo.js', sourceURL: 'foo.js', persistScript: true });
@@ -127,5 +163,19 @@ InspectorTest.runAsyncTestSuite([
     }
     await Protocol.Debugger.disable();
     await Protocol.Runtime.disable();
-  }
+  },
+
+  async function testSetBreakpointOnInstrumentationPause() {
+    await runSetBreakpointOnInstrumentationTest();
+  },
+
+  async function
+      testSetConditionalBreakpointTrueConditionOnInstrumentationPause() {
+        await runSetBreakpointOnInstrumentationTest('4 > 3');
+      },
+
+  async function
+      testSetConditionalBreakpointFalseConditionOnInstrumentationPause() {
+        await runSetBreakpointOnInstrumentationTest('3 > 4');
+      }
 ]);
