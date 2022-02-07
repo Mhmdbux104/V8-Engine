@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1bd513_247d4497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-07T09:36:02Z",
+      "side": 1,
+      "message": "Ptal. If the overall approach looks fine, I\u0027ll add unittests.",
+      "revId": "b9a17991f0dd731813f8d8824e258f5986383761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
