@@ -68,11 +68,12 @@ void StartTracing(GCTracer* tracer, GarbageCollector collector,
       tracer->StartObservablePause(collector, GarbageCollectionReason::kTesting,
                                    "collector unittest");
       tracer->StartCycle(collector, GarbageCollectionReason::kTesting,
-                         GCTracer::MarkingType::kAtomic);
+                         "collector unittest", GCTracer::MarkingType::kAtomic);
       break;
     case GCTracer::MarkingType::kIncremental:
       DCHECK(!Heap::IsYoungGenerationCollector(collector));
       tracer->StartCycle(collector, GarbageCollectionReason::kTesting,
+                         "collector unittest",
                          GCTracer::MarkingType::kIncremental);
       tracer->StartObservablePause(collector, GarbageCollectionReason::kTesting,
                                    "collector unittest");

@@ -155,9 +155,11 @@ bool GCTracer::Scope::NeedsYoungEpoch(ScopeId id) {
   UNREACHABLE();
 }
 
-GCTracer::Event::Event(Type type, GarbageCollectionReason gc_reason,
+GCTracer::Event::Event(Type type, Status status,
+                       GarbageCollectionReason gc_reason,
                        const char* collector_reason)
     : type(type),
+      status(status),
       gc_reason(gc_reason),
       collector_reason(collector_reason),
       start_time(0.0),
@@ -195,7 +197,8 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
 
 GCTracer::GCTracer(Heap* heap)
     : heap_(heap),
-      current_(Event::START, GarbageCollectionReason::kUnknown, nullptr),
+      current_(Event::START, Event::Status::START,
+               GarbageCollectionReason::kUnknown, nullptr),
       previous_(current_),
       incremental_marking_bytes_(0),
       incremental_marking_duration_(0.0),
@@ -227,32 +230,12 @@ GCTracer::GCTracer(Heap* heap)
   }
 }
 
-void GCTracer::NewCurrentEvent(Event::Type type,
-                               GarbageCollectionReason gc_reason,
-                               const char* collector_reason) {
-  // If the current event is pending, we can only create a new one if
-  // a young generation GC is interrupting a full GC.
-  DCHECK_IMPLIES(current_pending_,
-                 Event::IsYoungGenerationEvent(type) &&
-                     !Event::IsYoungGenerationEvent(current_.type));
-
-  // We cannot start a new cycle while a young generation GC cycle has
-  // already interrupted a full GC cycle.
-  DCHECK(!young_gc_while_full_gc_);
-
-  previous_ = current_;
-  young_gc_while_full_gc_ = current_pending_;
-
-  current_ = Event(type, gc_reason, collector_reason);
-  current_.reduce_memory = heap_->ShouldReduceMemory();
-  current_pending_ = true;
-}
-
 void GCTracer::ResetForTesting() {
-  current_ = Event(Event::START, GarbageCollectionReason::kTesting, nullptr);
-  current_pending_ = false;
+  current_ = Event(Event::START, Event::Status::START,
+                   GarbageCollectionReason::kTesting, nullptr);
   current_.end_time = MonotonicallyIncreasingTimeInMs();
   previous_ = current_;
+  start_of_observable_pause_ = 0.0;
   young_gc_while_full_gc_ = false;
   ResetIncrementalMarkingCounters();
   allocation_time_ms_ = 0.0;
@@ -295,30 +278,24 @@ void GCTracer::StartObservablePause(GarbageCollector collector,
   DCHECK_EQ(0, start_counter_);
   start_counter_++;
 
-  if (!Heap::IsYoungGenerationCollector(collector) && current_pending_) {
-    // For incremental marking, the event has already been created and we need
-    // to update the GC reason here.
+  DCHECK_EQ(0.0, start_of_observable_pause_);
+
+  if (!Heap::IsYoungGenerationCollector(collector) &&
+      current_.status == Event::Status::BEFORE_OBSERVABLE_PAUSE) {
+    // For incremental marking, the event has already been created and we just
+    // need to update a few fields.
+    DCHECK_EQ(Event::INCREMENTAL_MARK_COMPACTOR, current_.type);
+    current_.status = Event::Status::INSIDE_OBSERVABLE_PAUSE;
     current_.gc_reason = gc_reason;
     current_.collector_reason = collector_reason;
+    current_.start_time = MonotonicallyIncreasingTimeInMs();
+    current_.reduce_memory = heap_->ShouldReduceMemory();
   } else {
-    // An event needs to be created here and, in case we are in a full GC
-    // cycle, it is not incremental.
-    switch (collector) {
-      case GarbageCollector::SCAVENGER:
-        NewCurrentEvent(Event::SCAVENGER, gc_reason, collector_reason);
-        break;
-      case GarbageCollector::MINOR_MARK_COMPACTOR:
-        NewCurrentEvent(Event::MINOR_MARK_COMPACTOR, gc_reason,
-                        collector_reason);
-        break;
-      case GarbageCollector::MARK_COMPACTOR:
-        NewCurrentEvent(Event::MARK_COMPACTOR, gc_reason, collector_reason);
-        break;
-    }
+    DCHECK(!current_.IsInsideObservablePause());
+    // We store the starting time of the observable pause, to be used later when
+    // the event is created.
+    start_of_observable_pause_ = MonotonicallyIncreasingTimeInMs();
   }
-  current_.start_time = MonotonicallyIncreasingTimeInMs();
-
-  DCHECK(IsConsistentWithCollector(collector));
 
   Counters* counters = heap_->isolate()->counters();
 
@@ -337,17 +314,46 @@ void GCTracer::StartObservablePause(GarbageCollector collector,
 
 void GCTracer::StartCycle(GarbageCollector collector,
                           GarbageCollectionReason gc_reason,
-                          MarkingType marking) {
-  // We need to create an event only if incremental marking starts a full GC
-  // cycle. Otherwise, we're inside the observable pause and the event has
-  // already been created.
+                          const char* collector_reason, MarkingType marking) {
+  // We cannot start a new cycle while a young generation GC cycle has
+  // already interrupted a full GC cycle.
+  DCHECK(!young_gc_while_full_gc_);
+
+  young_gc_while_full_gc_ = current_.IsOutsideObservablePause();
+  DCHECK_IMPLIES(young_gc_while_full_gc_,
+                 Heap::IsYoungGenerationCollector(collector) &&
+                     !Event::IsYoungGenerationEvent(current_.type));
+
+  previous_ = current_;
+
   switch (marking) {
     case MarkingType::kAtomic:
-      DCHECK(IsConsistentWithCollector(collector));
+      Event::Type type;
+      switch (collector) {
+        case GarbageCollector::SCAVENGER:
+          type = Event::SCAVENGER;
+          break;
+        case GarbageCollector::MINOR_MARK_COMPACTOR:
+          type = Event::MINOR_MARK_COMPACTOR;
+          break;
+        case GarbageCollector::MARK_COMPACTOR:
+          type = Event::MARK_COMPACTOR;
+          break;
+      }
+      current_ = Event(type, Event::Status::INSIDE_OBSERVABLE_PAUSE, gc_reason,
+                       collector_reason);
+      current_.reduce_memory = heap_->ShouldReduceMemory();
+      current_.start_time = start_of_observable_pause_;
+      DCHECK_LT(0.0, start_of_observable_pause_);
+      start_of_observable_pause_ = 0.0;
       break;
     case MarkingType::kIncremental:
+      // This event will be populated later when StartObservablePause is called.
       DCHECK(!Heap::IsYoungGenerationCollector(collector));
-      NewCurrentEvent(Event::INCREMENTAL_MARK_COMPACTOR, gc_reason, nullptr);
+      DCHECK_EQ(0.0, start_of_observable_pause_);
+      current_ =
+          Event(Event::INCREMENTAL_MARK_COMPACTOR,
+                Event::Status::BEFORE_OBSERVABLE_PAUSE, gc_reason, nullptr);
       break;
   }
 
@@ -390,6 +396,11 @@ void GCTracer::StopInSafepoint() {
 void GCTracer::StopObservablePause(GarbageCollector collector) {
   start_counter_--;
   DCHECK_EQ(0, start_counter_);
+
+  DCHECK(current_.IsInsideObservablePause());
+  current_.status = (current_.status == Event::Status::AFTER_CYCLE)
+                        ? Event::Status::FINISHED
+                        : Event::Status::AFTER_OBSERVABLE_PAUSE;
 
   const bool is_young = Heap::IsYoungGenerationCollector(collector);
   DCHECK(IsConsistentWithCollector(collector));
@@ -464,8 +475,10 @@ void GCTracer::StopObservablePause(GarbageCollector collector) {
 }
 
 void GCTracer::StopCycle(GarbageCollector collector) {
-  DCHECK(current_pending_);
-  current_pending_ = false;
+  DCHECK(current_.IsCyclePending());
+  current_.status = (current_.status == Event::Status::AFTER_OBSERVABLE_PAUSE)
+                        ? Event::Status::FINISHED
+                        : Event::Status::AFTER_CYCLE;
 
   DCHECK(IsConsistentWithCollector(collector));
 
@@ -475,18 +488,18 @@ void GCTracer::StopCycle(GarbageCollector collector) {
     // the event corresponding to the full GC cycle.
     if (young_gc_while_full_gc_) {
       std::swap(current_, previous_);
-      current_pending_ = true;
       young_gc_while_full_gc_ = false;
     }
   }
 }
 
 void GCTracer::StopCycleIfPending() {
-  if (!current_pending_) return;
+  if (!current_.IsCyclePending()) return;
   StopCycle(GarbageCollector::MARK_COMPACTOR);
 }
 
 void GCTracer::NotifySweepingCompleted() {
+  DCHECK(IsConsistentWithCollector(GarbageCollector::MARK_COMPACTOR));
   if (FLAG_trace_gc_freelists) {
     PrintIsolate(heap_->isolate(),
                  "FreeLists statistics after sweeping completed:\n");
