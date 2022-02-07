@@ -324,13 +324,19 @@ HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
   DCHECK(AllowHeapAllocation::IsAllowed());
   DCHECK_EQ(gc_state(), NOT_IN_GC);
   Heap* heap = isolate()->heap();
-  if (allocation == AllocationType::kYoung &&
-      alignment == AllocationAlignment::kTaggedAligned &&
+  if (alignment == AllocationAlignment::kTaggedAligned &&
       size <= MaxRegularHeapObjectSize(allocation) &&
       V8_LIKELY(!FLAG_single_generation && FLAG_inline_new &&
                 FLAG_gc_interval == -1)) {
-    Address* top = heap->NewSpaceAllocationTopAddress();
-    Address* limit = heap->NewSpaceAllocationLimitAddress();
+    Address* top = reinterpret_cast<Address*>(&size);
+    Address* limit = reinterpret_cast<Address*>(&size);
+    if (allocation == AllocationType::kYoung) {
+      top = heap->NewSpaceAllocationTopAddress();
+      limit = heap->NewSpaceAllocationLimitAddress();
+    } else if (allocation == AllocationType::kOld) {
+      top = heap->OldSpaceAllocationTopAddress();
+      limit = heap->OldSpaceAllocationLimitAddress();
+    }
     if (*limit - *top >= static_cast<unsigned>(size)) {
       DCHECK(IsAligned(size, kTaggedSize));
       HeapObject obj = HeapObject::FromAddress(*top);
