@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5bb79dd_11aaae19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-02-07T21:30:51Z",
+      "side": 1,
+      "message": "Hello Liviu, would you please review the changes to v8.gni? Thanks!",
+      "revId": "c5941aab8e57c87873affeb5cc2c3a85f206b999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
