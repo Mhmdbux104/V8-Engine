@@ -39,6 +39,30 @@
       },
       "revId": "8c6bdf4aaa1c637bdca567c971b3d974888c53c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4845db4_8847a865",
+        "filename": "src/objects/name.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-02-07T08:44:05Z",
+      "side": 1,
+      "message": "Done\nHere kMask and not kMax would be correct though IMO.",
+      "parentUuid": "747b3ff1_ada18a5d",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 162,
+        "endChar": 53
+      },
+      "revId": "8c6bdf4aaa1c637bdca567c971b3d974888c53c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
