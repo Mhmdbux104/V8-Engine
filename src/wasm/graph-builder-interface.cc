@@ -696,6 +696,14 @@ class WasmGraphBuildingInterface {
              expected_function_index);
     }
 
+    if (FLAG_wasm_inlining_misspeculation_never_happens) {
+      builder_->TrapIfInternalFunctionAtIndexDoesntMatch(
+          func_ref.node, expected_function_index, decoder->position());
+      DoCall(decoder, CallInfo::CallDirect(expected_function_index),
+             decoder->module_->signature(sig_index), args, returns);
+      return;
+    }
+
     TFNode* success_control;
     TFNode* failure_control;
     builder_->CompareToInternalFunctionAtIndex(
