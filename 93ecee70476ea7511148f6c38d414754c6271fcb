@@ -80,6 +80,30 @@
       },
       "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7fd03e_205465f8",
+        "filename": "test/mjsunit/wasm/stack-switching.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-07T11:10:33Z",
+      "side": 1,
+      "message": "Thanks for the information. Still LGTM",
+      "parentUuid": "b0fa5c11_673b9a06",
+      "range": {
+        "startLine": 181,
+        "startChar": 44,
+        "endLine": 181,
+        "endChar": 68
+      },
+      "revId": "93ecee70476ea7511148f6c38d414754c6271fcb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
