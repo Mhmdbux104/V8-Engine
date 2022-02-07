@@ -17,6 +17,12 @@
 #include "cppgc/trace-trait.h"
 #include "cppgc/type-traits.h"
 
+// Due to the overhead of an additional virtual call, we only allow slot
+// visitation when young generation is enabled.
+#if defined(CPPGC_YOUNG_GENERATION)
+#define CPPGC_VISIT_SLOTS 1
+#endif
+
 namespace cppgc {
 
 namespace internal {
@@ -85,6 +91,10 @@ class V8_EXPORT Visitor {
    */
   template <typename T>
   void Trace(const Member<T>& member) {
+#if defined(CPPGC_VISIT_SLOTS)
+    const T** slot = member.GetSlot();
+    VisitSlot(reinterpret_cast<const void**>(slot));
+#endif
     const T* value = member.GetRawAtomic();
     CPPGC_DCHECK(value != kSentinelPointer);
     Trace(value);
@@ -102,6 +112,11 @@ class V8_EXPORT Visitor {
                   "T must be GarbageCollected or GarbageCollectedMixin type");
     static_assert(!internal::IsAllocatedOnCompactableSpace<T>::value,
                   "Weak references to compactable objects are not allowed");
+
+#if defined(CPPGC_VISIT_SLOTS)
+    const T** slot = weak_member.GetSlot();
+    VisitWeakSlot(reinterpret_cast<const void**>(slot));
+#endif
 
     const T* value = weak_member.GetRawAtomic();
 
@@ -295,6 +310,10 @@ class V8_EXPORT Visitor {
 
  protected:
   virtual void Visit(const void* self, TraceDescriptor) {}
+#if defined(CPPGC_VISIT_SLOTS)
+  virtual void VisitSlot(const void** slot) {}
+  virtual void VisitWeakSlot(const void** slot) {}
+#endif
   virtual void VisitWeak(const void* self, TraceDescriptor, WeakCallback,
                          const void* weak_member) {}
   virtual void VisitRoot(const void*, TraceDescriptor, const SourceLocation&) {}

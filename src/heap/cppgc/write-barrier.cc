@@ -140,6 +140,53 @@ void WriteBarrier::GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
   // Record slot.
   local_data.heap_base.remembered_slots().insert(const_cast<void*>(slot));
 }
+
+// static
+void WriteBarrier::GenerationalBarrierRangeSlow(
+    const CagedHeapLocalData& local_data, const AgeTable& age_table,
+    const void* first_element, size_t element_size, size_t number_of_elements,
+    TraceCallback trace_callback) {
+  // The visitor for slot fields in traced types.
+  struct GenerationalBarrierVisitor final : Visitor {
+    GenerationalBarrierVisitor(const AgeTable& age_table,
+                               const CagedHeapLocalData& local_data)
+        : Visitor(internal::VisitorFactory::CreateKey()),
+          age_table_(age_table),
+          remembered_slots_(local_data.heap_base.remembered_slots()) {}
+
+   private:
+    void VisitSlot(const void** slot) override {
+      DCHECK(slot);
+      const void* value = *slot;
+
+      const uintptr_t value_offset =
+          reinterpret_cast<uintptr_t>(value) &
+          (api_constants::kCagedHeapReservationAlignment - 1);
+
+      if (value_offset > 0 && age_table_[value_offset] == AgeTable::Age::kOld)
+        return;
+
+      // Record slot.
+      remembered_slots_.insert(reinterpret_cast<void*>(slot));
+    }
+
+    const AgeTable& age_table_;
+    std::set<void*>& remembered_slots_;
+  } visitor(age_table, local_data);
+
+  auto& heap_base = local_data.heap_base;
+  // Marking should not be in progress.
+  DCHECK(!heap_base.marker());
+  // No write barriers should be executed from atomic pause marking.
+  DCHECK(!heap_base.in_atomic_pause());
+
+  cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(heap_base);
+  const char* array = static_cast<const char*>(first_element);
+  while (number_of_elements-- > 0) {
+    trace_callback(&visitor, array);
+    array += element_size;
+  }
+}
 #endif  // CPPGC_YOUNG_GENERATION
 
 #if V8_ENABLE_CHECKS

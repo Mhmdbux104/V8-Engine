@@ -10,6 +10,7 @@
 #include "cppgc/internal/write-barrier.h"
 #include "cppgc/macros.h"
 #include "cppgc/trace-trait.h"
+#include "cppgc/visitor.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
@@ -147,6 +148,31 @@ class HeapConsistency final {
   static V8_INLINE void GenerationalBarrier(const WriteBarrierParams& params,
                                             const void* slot) {
     internal::WriteBarrier::GenerationalBarrier(params, slot);
+  }
+
+  /**
+   * Generational barrier for range of slot elements.
+   *
+   * \param params The parameters retrieved from `GetWriteBarrierType()`.
+   * \param slot Slot containing the pointer to the object. The slot itself
+   *   must reside in an object that has been allocated using
+   *   `MakeGarbageCollected()`.
+   *
+   * \param first_element Pointer to the first slot-like element that should be
+   *   processed.
+   * \param element_size Size of the element in bytes.
+   * \param number_of_elements Number of elements that should be processed,
+   *   starting with `first_element`.
+   * \param trace_callback The trace callback that should be invoked for each
+   *   element if necessary.
+   */
+  static V8_INLINE void GenerationalBarrierRange(
+      const WriteBarrierParams& params, const void* first_element,
+      size_t element_size, size_t number_of_elements,
+      TraceCallback trace_callback) {
+    internal::WriteBarrier::GenerationalBarrierRange(
+        params, first_element, element_size, number_of_elements,
+        trace_callback);
   }
 
  private:
