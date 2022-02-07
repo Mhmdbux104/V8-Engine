@@ -16,6 +16,23 @@
       "message": "As always great tips, thanks Igor! PTAL again.",
       "revId": "2cd70b6eabeae86923c099b2d18d33e32fe50770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b0ef65_9a44c134",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-07T15:20:13Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2cd70b6eabeae86923c099b2d18d33e32fe50770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
