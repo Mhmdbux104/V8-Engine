@@ -662,7 +662,7 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
         .ptr();
   }
 
-  if (Name::IsIntegerIndex(raw_hash_field)) {
+  if ((raw_hash_field & Name::kIsNotIntegerIndexMask) == 0) {
     // It is an index, but it's not cached.
     return Smi::FromInt(ResultSentinel::kUnsupported).ptr();
   }
