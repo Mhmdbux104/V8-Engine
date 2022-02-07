@@ -80,9 +80,19 @@ class V8_EXPORT WriteBarrier final {
 #if defined(CPPGC_YOUNG_GENERATION)
   static V8_INLINE void GenerationalBarrier(const Params& params,
                                             const void* slot);
-#else   // !CPPGC_YOUNG_GENERATION
+  static V8_INLINE void GenerationalBarrierRange(const Params& params,
+                                                 const void* first_element,
+                                                 size_t element_size,
+                                                 size_t number_of_elements,
+                                                 TraceCallback);
+#else  // !CPPGC_YOUNG_GENERATION
   static V8_INLINE void GenerationalBarrier(const Params& params,
                                             const void* slot) {}
+  static V8_INLINE void GenerationalBarrierRange(const Params& params,
+                                                 const void* first_element,
+                                                 size_t element_size,
+                                                 size_t number_of_elements,
+                                                 TraceCallback) {}
 #endif  // CPPGC_YOUNG_GENERATION
 
 #if V8_ENABLE_CHECKS
@@ -120,8 +130,14 @@ class V8_EXPORT WriteBarrier final {
 #if defined(CPPGC_YOUNG_GENERATION)
   static CagedHeapLocalData& GetLocalData(HeapHandle&);
   static void GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
-                                      const AgeTable& ageTable,
+                                      const AgeTable& age_table,
                                       const void* slot, uintptr_t value_offset);
+  static void GenerationalBarrierRangeSlow(const CagedHeapLocalData& local_data,
+                                           const AgeTable& age_table,
+                                           const void* first_element,
+                                           size_t element_size,
+                                           size_t number_of_elements,
+                                           TraceCallback trace_callback);
 #endif  // CPPGC_YOUNG_GENERATION
 
   static AtomicEntryFlag incremental_or_concurrent_marking_flag_;
@@ -402,6 +418,26 @@ void WriteBarrier::GenerationalBarrier(const Params& params, const void* slot) {
   if (V8_LIKELY(age_table[params.slot_offset] == AgeTable::Age::kYoung)) return;
 
   GenerationalBarrierSlow(local_data, age_table, slot, params.value_offset);
+}
+
+// static
+void WriteBarrier::GenerationalBarrierRange(const Params& params,
+                                            const void* first_element,
+                                            size_t element_size,
+                                            size_t number_of_elements,
+                                            TraceCallback trace_callback) {
+  CheckParams(Type::kGenerational, params);
+
+  const CagedHeapLocalData& local_data = params.caged_heap();
+  const AgeTable& age_table = local_data.age_table;
+
+  // Assume that if the first element is in young generation, the whole range is
+  // in young generation.
+  if (V8_LIKELY(age_table[params.slot_offset] == AgeTable::Age::kYoung)) return;
+
+  GenerationalBarrierRangeSlow(local_data, age_table, first_element,
+                               element_size, number_of_elements,
+                               trace_callback);
 }
 
 #endif  // !CPPGC_YOUNG_GENERATION
