@@ -399,7 +399,6 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<BreakPointInfo> NewBreakPointInfo(int source_position);
   Handle<BreakPoint> NewBreakPoint(int id, Handle<String> condition);
-
   Handle<CallSiteInfo> NewCallSiteInfo(Handle<Object> receiver_or_instance,
                                        Handle<Object> function,
                                        Handle<HeapObject> code_object,
