@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08064861_11f97ca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-07T20:29:01Z",
+      "side": 1,
+      "message": "PTAL, Patchset 2..6 contain the changes to the last CL.\n\nStarting to think whether we should move those checks into e.g. MarkObject itself, such that we don\u0027t need to perform those checks each time we invoke such a method. Another problem that have this problem are WeakMaps. I will address those issues\nin a follow-up CL.",
+      "revId": "fad99c3fedc12552de5885ee1638ff3c07ef27ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5bd98ef_dac26e7e",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-07T20:29:01Z",
+      "side": 1,
+      "message": "Only relevant for retaining path, objects referenced from client heap should be considered roots.",
+      "revId": "b49ac29ea964e7cf92d48ea91890c7450349d1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
