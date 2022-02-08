@@ -2493,7 +2493,6 @@ void Heap::MarkCompact() {
 }
 
 void Heap::MinorMarkCompact() {
-#ifdef ENABLE_MINOR_MC
   DCHECK(FLAG_minor_mc);
   DCHECK(new_space());
 
@@ -2514,9 +2513,6 @@ void Heap::MinorMarkCompact() {
   minor_mark_compact_collector()->CollectGarbage();
 
   SetGCState(NOT_IN_GC);
-#else
-  UNREACHABLE();
-#endif  // ENABLE_MINOR_MC
 }
 
 void Heap::MarkCompactEpilogue() {
@@ -4582,9 +4578,7 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
   void VisitEphemeron(HeapObject host, int index, ObjectSlot key,
                       ObjectSlot target) override {
     VisitPointer(host, target);
-#ifdef ENABLE_MINOR_MC
     if (FLAG_minor_mc) return;
-#endif  // ENABLE_MINOR_MC
     // Keys are handled separately and should never appear in this set.
     CHECK(!InUntypedSet(key));
     Object k = *key;
@@ -5642,15 +5636,11 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
 
   mark_compact_collector_.reset(new MarkCompactCollector(this));
 
-#ifdef ENABLE_MINOR_MC
   if (FLAG_minor_mc) {
     minor_mark_compact_collector_.reset(new MinorMarkCompactCollector(this));
   } else {
     scavenger_collector_.reset(new ScavengerCollector(this));
   }
-#else
-  scavenger_collector_.reset(new ScavengerCollector(this));
-#endif  // ENABLE_MINOR_MC
 
   incremental_marking_.reset(
       new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
@@ -5763,11 +5753,9 @@ void Heap::SetUpSpaces(LinearAllocationArea* new_allocation_info,
   LOG(isolate_, IntPtrTEvent("heap-available", Available()));
 
   mark_compact_collector()->SetUp();
-#ifdef ENABLE_MINOR_MC
   if (minor_mark_compact_collector()) {
     minor_mark_compact_collector()->SetUp();
   }
-#endif  // ENABLE_MINOR_MC
 
   if (new_space()) {
     scavenge_job_.reset(new ScavengeJob());
@@ -6055,11 +6043,9 @@ void Heap::TearDown() {
     mark_compact_collector_.reset();
   }
 
-#ifdef ENABLE_MINOR_MC
   if (minor_mark_compact_collector_) {
     minor_mark_compact_collector_->TearDown();
   }
-#endif  // ENABLE_MINOR_MC
 
   minor_mark_compact_collector_.reset();
   scavenger_collector_.reset();

@@ -4781,8 +4781,6 @@ void MarkCompactCollector::StartSweepSpaces() {
   }
 }
 
-#ifdef ENABLE_MINOR_MC
-
 namespace {
 
 #ifdef VERIFY_HEAP
@@ -5951,8 +5949,6 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
     TraceEvacuation(isolate(), pages_count, wanted_num_tasks, live_bytes, 0);
   }
 }
-
-#endif  // ENABLE_MINOR_MC
 
 }  // namespace internal
 }  // namespace v8
