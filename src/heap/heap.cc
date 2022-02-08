@@ -1837,6 +1837,10 @@ bool Heap::CollectGarbage(AllocationSpace space,
     }
 
     tracer()->StopObservablePause(collector);
+    // Young generation cycles finish atomically. It is important here that
+    // StopObservablePause is called before StopCycle, because the former uses
+    // information from the current event and the latter may replace the current
+    // event with that of an interrupted full cycle.
     if (IsYoungGenerationCollector(collector)) {
       tracer()->StopCycle(collector);
     }
@@ -1936,7 +1940,7 @@ void Heap::StartIncrementalMarking(int gc_flags,
 #endif
 
   // Now that sweeping is completed, we can start the next full GC cycle.
-  tracer()->StartCycle(GarbageCollector::MARK_COMPACTOR, gc_reason,
+  tracer()->StartCycle(GarbageCollector::MARK_COMPACTOR, gc_reason, nullptr,
                        GCTracer::MarkingType::kIncremental);
 
   set_current_gc_flags(gc_flags);
@@ -2153,14 +2157,15 @@ size_t Heap::PerformGarbageCollection(
 
   if (IsYoungGenerationCollector(collector)) {
     CompleteSweepingYoung(collector);
-    tracer()->StartCycle(collector, gc_reason, GCTracer::MarkingType::kAtomic);
+    tracer()->StartCycle(collector, gc_reason, collector_reason,
+                         GCTracer::MarkingType::kAtomic);
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     CompleteSweepingFull();
     // If incremental marking has been activated, the full GC cycle has already
     // started, so don't start a new one.
     if (!incremental_marking_->WasActivated()) {
-      tracer()->StartCycle(collector, gc_reason,
+      tracer()->StartCycle(collector, gc_reason, collector_reason,
                            GCTracer::MarkingType::kAtomic);
     }
   }
