@@ -5,6 +5,7 @@
 #include "src/inspector/v8-debugger-agent-impl.h"
 
 #include <algorithm>
+#include <iostream>
 
 #include "../../third_party/inspector_protocol/crdtp/json.h"
 #include "include/v8-context.h"
@@ -1472,6 +1473,8 @@ Response V8DebuggerAgentImpl::currentCallFrames(
     if (scriptIterator != m_scripts.end()) {
       url = scriptIterator->second->sourceURL();
     }
+    std::cerr << "no such script: " << location->getScriptId().utf8().c_str()
+              << std::endl;
 
     auto frame = CallFrame::create()
                      .setCallFrameId(callFrameId)
@@ -1617,6 +1620,7 @@ void V8DebuggerAgentImpl::didParseSource(
   // Release the strong reference to get notified when debugger is the only
   // one that holds the script. Has to be done after script added to m_scripts.
   m_scripts[scriptId]->MakeWeak();
+  std::cerr << "setting scriptId: " << scriptId << std::endl;
 
   ScriptsMap::iterator scriptIterator = m_scripts.find(scriptId);
   DCHECK(scriptIterator != m_scripts.end());
@@ -1740,7 +1744,7 @@ void V8DebuggerAgentImpl::setScriptInstrumentationBreakpointIfNeeded(
     if (!breakpoints->get(breakpointId)) return;
   }
   v8::debug::BreakpointId debuggerBreakpointId;
-  if (!scriptRef->setBreakpointOnRun(&debuggerBreakpointId)) return;
+  if (!scriptRef->setInstrumentationBreakpoint(&debuggerBreakpointId)) return;
   std::unique_ptr<protocol::DictionaryValue> data =
       protocol::DictionaryValue::create();
   data->setString("url", scriptRef->sourceURL());
@@ -1751,6 +1755,26 @@ void V8DebuggerAgentImpl::setScriptInstrumentationBreakpointIfNeeded(
   m_debuggerBreakpointIdToBreakpointId[debuggerBreakpointId] = breakpointId;
   m_breakpointIdToDebuggerBreakpointIds[breakpointId].push_back(
       debuggerBreakpointId);
+}
+
+void V8DebuggerAgentImpl::didPauseOnInstrumentation(
+    int contextId, v8::debug::BreakpointId instrumentationId) {
+  String16 breakReason = protocol::Debugger::Paused::ReasonEnum::Other;
+  std::unique_ptr<protocol::DictionaryValue> breakAuxData;
+  auto it = m_breakpointsOnScriptRun.find(instrumentationId);
+  if (it != m_breakpointsOnScriptRun.end()) {
+    breakReason = protocol::Debugger::Paused::ReasonEnum::Instrumentation;
+    breakAuxData = std::move(it->second);
+  }
+  std::unique_ptr<Array<CallFrame>> protocolCallFrames;
+  Response response = currentCallFrames(&protocolCallFrames);
+  if (!response.IsSuccess())
+    protocolCallFrames = std::make_unique<Array<CallFrame>>();
+
+  m_frontend.paused(std::move(protocolCallFrames), breakReason,
+                    std::move(breakAuxData),
+                    std::make_unique<Array<String16>>(),
+                    currentAsyncStackTrace(), currentExternalStackTrace());
 }
 
 void V8DebuggerAgentImpl::didPause(
@@ -1793,25 +1817,9 @@ void V8DebuggerAgentImpl::didPause(
   }
 
   auto hitBreakpointIds = std::make_unique<Array<String16>>();
-  bool hitInstrumentationBreakpoint = false;
   bool hitRegularBreakpoint = false;
   for (const auto& id : hitBreakpoints) {
-    auto it = m_breakpointsOnScriptRun.find(id);
-    if (it != m_breakpointsOnScriptRun.end()) {
-      if (!hitInstrumentationBreakpoint) {
-        // We may hit several instrumentation breakpoints: 1. they are
-        // kept around, and 2. each session may set their own.
-        // Only report one.
-        // TODO(kimanh): This will not be needed anymore if we
-        // make sure that we can only hit an instrumentation
-        // breakpoint once. This workaround is currently for wasm.
-        hitInstrumentationBreakpoint = true;
-        hitReasons.push_back(std::make_pair(
-            protocol::Debugger::Paused::ReasonEnum::Instrumentation,
-            std::move(it->second)));
-      }
-      continue;
-    }
+    DCHECK(m_breakpointsOnScriptRun.find(id) == m_breakpointsOnScriptRun.end());
     auto breakpointIterator = m_debuggerBreakpointIdToBreakpointId.find(id);
     if (breakpointIterator == m_debuggerBreakpointIdToBreakpointId.end()) {
       continue;
