@@ -4583,8 +4583,8 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
                       ObjectSlot target) override {
     VisitPointer(host, target);
 #ifdef ENABLE_MINOR_MC
-    if (FLAG_minor_mc) return VisitPointer(host, target);
-#endif
+    if (FLAG_minor_mc) return;
+#endif  // ENABLE_MINOR_MC
     // Keys are handled separately and should never appear in this set.
     CHECK(!InUntypedSet(key));
     Object k = *key;
@@ -5642,7 +5642,15 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
 
   mark_compact_collector_.reset(new MarkCompactCollector(this));
 
+#ifdef ENABLE_MINOR_MC
+  if (FLAG_minor_mc) {
+    minor_mark_compact_collector_.reset(new MinorMarkCompactCollector(this));
+  } else {
+    scavenger_collector_.reset(new ScavengerCollector(this));
+  }
+#else
   scavenger_collector_.reset(new ScavengerCollector(this));
+#endif  // ENABLE_MINOR_MC
 
   incremental_marking_.reset(
       new IncrementalMarking(this, mark_compact_collector_->weak_objects()));
@@ -5739,11 +5747,6 @@ void Heap::SetUpSpaces(LinearAllocationArea* new_allocation_info,
   }
 
   tracer_.reset(new GCTracer(this));
-#ifdef ENABLE_MINOR_MC
-  minor_mark_compact_collector_ = new MinorMarkCompactCollector(this);
-#else
-  minor_mark_compact_collector_ = nullptr;
-#endif  // ENABLE_MINOR_MC
   array_buffer_sweeper_.reset(new ArrayBufferSweeper(this));
   gc_idle_time_handler_.reset(new GCIdleTimeHandler());
   memory_measurement_.reset(new MemoryMeasurement(isolate()));
@@ -5761,7 +5764,7 @@ void Heap::SetUpSpaces(LinearAllocationArea* new_allocation_info,
 
   mark_compact_collector()->SetUp();
 #ifdef ENABLE_MINOR_MC
-  if (minor_mark_compact_collector() != nullptr) {
+  if (minor_mark_compact_collector()) {
     minor_mark_compact_collector()->SetUp();
   }
 #endif  // ENABLE_MINOR_MC
@@ -6053,13 +6056,12 @@ void Heap::TearDown() {
   }
 
 #ifdef ENABLE_MINOR_MC
-  if (minor_mark_compact_collector_ != nullptr) {
+  if (minor_mark_compact_collector_) {
     minor_mark_compact_collector_->TearDown();
-    delete minor_mark_compact_collector_;
-    minor_mark_compact_collector_ = nullptr;
   }
 #endif  // ENABLE_MINOR_MC
 
+  minor_mark_compact_collector_.reset();
   scavenger_collector_.reset();
   array_buffer_sweeper_.reset();
   incremental_marking_.reset();
