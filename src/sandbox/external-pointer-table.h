@@ -8,6 +8,7 @@
 #include "include/v8config.h"
 #include "src/base/atomicops.h"
 #include "src/base/memory.h"
+#include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
 
 #ifdef V8_SANDBOX_IS_AVAILABLE
@@ -174,6 +175,9 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
 
   // The index of the first entry on the freelist or zero if the list is empty.
   uint32_t freelist_head_ = 0;
+
+  // Lock protecting the slow path for entry allocation.
+  base::Mutex mutex_;
 };
 
 }  // namespace internal
