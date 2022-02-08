@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47cd3b95_ce37f93a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-08T18:48:58Z",
+      "side": 1,
+      "message": "Clarification: Is this still compatible to Py2? We\u0027d need to go step by step as otherwise the predictable bot in production just breaks.",
+      "revId": "2ab042cd6850be6902f6bddc485ac2934cee8282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b1996e0_67576c88",
+        "filename": "tools/predictable_wrapper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-08T18:48:58Z",
+      "side": 1,
+      "message": "hmm, so the line is actually bytes? Wouldn\u0027t it be more intuitive to decode the line? Though, maybe this is faster?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 13
+      },
+      "revId": "2ab042cd6850be6902f6bddc485ac2934cee8282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
