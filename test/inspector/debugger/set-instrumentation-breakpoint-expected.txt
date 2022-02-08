@@ -87,3 +87,15 @@ paused with reason: instrumentation
     sourceMapURL : boo.js
     url : foo.js
 }
+
+Running test: testSetBreakpointOnInstrumentationPause
+set breakpoint and evaluate script..
+paused with reason: instrumentation on breakpoint 
+
+Running test: testSetConditionalBreakpointTrueConditionOnInstrumentationPause
+set breakpoint and evaluate script..
+paused with reason: instrumentation on breakpoint 
+
+Running test: testSetConditionalBreakpointFalseConditionOnInstrumentationPause
+set breakpoint and evaluate script..
+paused with reason: instrumentation on breakpoint 
