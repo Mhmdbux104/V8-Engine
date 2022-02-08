@@ -16,6 +16,24 @@
       "message": "Only relevant for retaining path, objects referenced from client heap should be considered roots.",
       "revId": "b49ac29ea964e7cf92d48ea91890c7450349d1a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c80dda5_db807237",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-08T13:24:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e5bd98ef_dac26e7e",
+      "revId": "b49ac29ea964e7cf92d48ea91890c7450349d1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
