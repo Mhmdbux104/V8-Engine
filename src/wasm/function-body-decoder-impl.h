@@ -4715,35 +4715,59 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
         Push(result_on_fallthrough);
         return pc_offset;
       }
-#define ABSTRACT_TYPE_CHECK(heap_type)                                  \
-  case kExprRefIs##heap_type: {                                         \
-    NON_CONST_ONLY                                                      \
-    Value arg = Peek(0, 0, kWasmAnyRef);                                \
-    Value result = CreateValue(kWasmI32);                               \
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(RefIs##heap_type, arg, &result); \
-    Drop(arg);                                                          \
-    Push(result);                                                       \
-    return opcode_length;                                               \
+#define ABSTRACT_TYPE_CHECK(heap_type)                                        \
+  case kExprRefIs##heap_type: {                                               \
+    NON_CONST_ONLY                                                            \
+    Value arg = Peek(0, 0, kWasmAnyRef);                                      \
+    Value result = CreateValue(kWasmI32);                                     \
+    ValueType non_nullable_abstract_type =                                    \
+        ValueType::Ref(HeapType::k##heap_type, kNonNullable);                 \
+    if (V8_LIKELY(current_code_reachable_and_ok_)) {                          \
+      if (IsSubtypeOf(arg.type, non_nullable_abstract_type, this->module_)) { \
+        CALL_INTERFACE(Drop);                                                 \
+        CALL_INTERFACE(I32Const, &result, 1);                                 \
+        /* In combination with the previous check, checks that types are      \
+         * unrelated */                                                       \
+      } else if (!IsSubtypeOf(non_nullable_abstract_type, arg.type,           \
+                              this->module_)) {                               \
+        CALL_INTERFACE(Drop);                                                 \
+        CALL_INTERFACE(I32Const, &result, 0);                                 \
+      } else {                                                                \
+        CALL_INTERFACE(RefIs##heap_type, arg, &result);                       \
+      }                                                                       \
+    }                                                                         \
+    Drop(arg);                                                                \
+    Push(result);                                                             \
+    return opcode_length;                                                     \
   }
-
         ABSTRACT_TYPE_CHECK(Data)
         ABSTRACT_TYPE_CHECK(Func)
         ABSTRACT_TYPE_CHECK(I31)
         ABSTRACT_TYPE_CHECK(Array)
 #undef ABSTRACT_TYPE_CHECK
 
-#define ABSTRACT_TYPE_CAST(heap_type)                                      \
-  case kExprRefAs##heap_type: {                                            \
-    NON_CONST_ONLY                                                         \
-    Value arg = Peek(0, 0, kWasmAnyRef);                                   \
-    Value result =                                                         \
-        CreateValue(ValueType::Ref(HeapType::k##heap_type, kNonNullable)); \
-    CALL_INTERFACE_IF_OK_AND_REACHABLE(RefAs##heap_type, arg, &result);    \
-    Drop(arg);                                                             \
-    Push(result);                                                          \
-    return opcode_length;                                                  \
+#define ABSTRACT_TYPE_CAST(heap_type)                                         \
+  case kExprRefAs##heap_type: {                                               \
+    NON_CONST_ONLY                                                            \
+    Value arg = Peek(0, 0, kWasmAnyRef);                                      \
+    ValueType non_nullable_abstract_type =                                    \
+        ValueType::Ref(HeapType::k##heap_type, kNonNullable);                 \
+    Value result = CreateValue(non_nullable_abstract_type);                   \
+    if (IsSubtypeOf(arg.type, non_nullable_abstract_type, this->module_)) {   \
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(Forward, arg, &result);              \
+    } else if (!IsSubtypeOf(non_nullable_abstract_type, arg.type,             \
+                            this->module_)) {                                 \
+      /* In combination with the previous check, checks that types are        \
+       * unrelated */                                                         \
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(Trap, TrapReason::kTrapIllegalCast); \
+      EndControl();                                                           \
+    } else {                                                                  \
+      CALL_INTERFACE_IF_OK_AND_REACHABLE(RefAs##heap_type, arg, &result);     \
+    }                                                                         \
+    Drop(arg);                                                                \
+    Push(result);                                                             \
+    return opcode_length;                                                     \
   }
-
         ABSTRACT_TYPE_CAST(Data)
         ABSTRACT_TYPE_CAST(Func)
         ABSTRACT_TYPE_CAST(I31)
