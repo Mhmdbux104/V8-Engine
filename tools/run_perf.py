@@ -119,8 +119,6 @@ import sys
 import time
 import traceback
 
-import numpy
-
 from testrunner.local import android
 from testrunner.local import command
 from testrunner.local import utils
@@ -264,9 +262,13 @@ class ResultTracker(object):
                     len(results), MIN_RUNS_FOR_CONFIDENCE)
       return False
 
+    # NOTE: added import here to prevent breakages during the py2/3 migration,
+    # once we enable python3 only, we can move the import up
+    import statistics
+    import math
     logging.debug('  Results: %d entries', len(results))
-    mean = numpy.mean(results)
-    mean_stderr = numpy.std(results) / numpy.sqrt(len(results))
+    mean = statistics.mean(results)
+    mean_stderr = statistics.stdev(results) / math.sqrt(len(results))
     logging.debug('  Mean: %.2f, mean_stderr: %.2f', mean, mean_stderr)
     logging.info('>>> Confidence level is %.2f', mean / (1000.0 * mean_stderr))
     return confidence_level * mean_stderr < mean / 1000.0
