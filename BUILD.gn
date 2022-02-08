@@ -419,8 +419,7 @@ if (v8_enable_zone_compression == "") {
   v8_enable_zone_compression = false
 }
 if (v8_enable_short_builtin_calls == "") {
-  v8_enable_short_builtin_calls =
-      v8_current_cpu == "x64" || (!is_android && v8_current_cpu == "arm64")
+  v8_enable_short_builtin_calls = v8_current_cpu == "x64"
 }
 if (v8_enable_external_code_space == "") {
   # Can't use !is_android here, because Torque toolchain is affected by
