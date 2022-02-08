@@ -69,6 +69,24 @@
       "parentUuid": "14de5e2e_3a604526",
       "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbea8dc_d8e56c39",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-08T21:58:15Z",
+      "side": 1,
+      "message": "Chatted with Jakob Kummerow, who ended up doing a lot of investigation here. Findings are:\n\n1. The difference you\u0027re seeing between the Nexus 5X bots and others is likely due different libcs being used, and thus different implementations of std::pow. N5X bots are running on Android, which uses bionic libc, while other bots are using whatever\u0027s shipping with Linux.\n\n2. icu::number::Precision::increment seems to be designed incorrectly because it\u0027s taking in the increment argument as a double. IEEE754 doubles can\u0027t exactly represent 10^-5, in the example. This API should be redesigned if it wants exact representation of the increment. The spec calls for \"mathematical values\" in https://tc39.es/proposal-intl-numberformat-v3/out/numberformat/proposed.html#sec-torawfixed, which is, again, not possible with doubles.\n\nI think the proper next steps here are:\n\nA. For now, use base::ieee754::pow instead of std::pow on all platforms. It\u0027ll still be imprecise, but we\u0027ll be imprecise in exactly the same way across all our platforms instead of having these differences.\n\nB. File ICU bug for icu::number::Precision::increment, since the spec for this feature seem to want arbitrary precision, which ICU cannot provide.",
+      "parentUuid": "151aa91c_c24e69aa",
+      "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
