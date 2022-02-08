@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "fad99c3fedc12552de5885ee1638ff3c07ef27ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400c60d9_ae374b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-08T15:12:52Z",
+      "side": 1,
+      "message": "d8 LGTM",
+      "revId": "fad99c3fedc12552de5885ee1638ff3c07ef27ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
