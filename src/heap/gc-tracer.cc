@@ -155,10 +155,11 @@ bool GCTracer::Scope::NeedsYoungEpoch(ScopeId id) {
   UNREACHABLE();
 }
 
-GCTracer::Event::Event(Type type, Status status,
+GCTracer::Event::Event(Type type, State state, Status status,
                        GarbageCollectionReason gc_reason,
                        const char* collector_reason)
     : type(type),
+      state(state),
       status(status),
       gc_reason(gc_reason),
       collector_reason(collector_reason),
@@ -197,7 +198,7 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
 
 GCTracer::GCTracer(Heap* heap)
     : heap_(heap),
-      current_(Event::START, Event::Status::START,
+      current_(Event::START, Event::State::NOT_RUNNING, Event::Status::START,
                GarbageCollectionReason::kUnknown, nullptr),
       previous_(current_),
       incremental_marking_bytes_(0),
@@ -231,8 +232,9 @@ GCTracer::GCTracer(Heap* heap)
 }
 
 void GCTracer::ResetForTesting() {
-  current_ = Event(Event::START, Event::Status::START,
-                   GarbageCollectionReason::kTesting, nullptr);
+  current_ =
+      Event(Event::START, Event::State::NOT_RUNNING, Event::Status::START,
+            GarbageCollectionReason::kTesting, nullptr);
   current_.end_time = MonotonicallyIncreasingTimeInMs();
   previous_ = current_;
   start_of_observable_pause_ = 0.0;
@@ -273,29 +275,13 @@ void GCTracer::NotifyYoungGenerationHandling(
 }
 
 void GCTracer::StartObservablePause(GarbageCollector collector,
-                                    GarbageCollectionReason gc_reason,
-                                    const char* collector_reason) {
+                                    GarbageCollectionReason gc_reason) {
   DCHECK_EQ(0, start_counter_);
   start_counter_++;
 
   DCHECK_EQ(0.0, start_of_observable_pause_);
-
-  if (!Heap::IsYoungGenerationCollector(collector) &&
-      current_.status == Event::Status::BEFORE_OBSERVABLE_PAUSE) {
-    // For incremental marking, the event has already been created and we just
-    // need to update a few fields.
-    DCHECK_EQ(Event::INCREMENTAL_MARK_COMPACTOR, current_.type);
-    current_.status = Event::Status::INSIDE_OBSERVABLE_PAUSE;
-    current_.gc_reason = gc_reason;
-    current_.collector_reason = collector_reason;
-    current_.start_time = MonotonicallyIncreasingTimeInMs();
-    current_.reduce_memory = heap_->ShouldReduceMemory();
-  } else {
-    DCHECK(!current_.IsInsideObservablePause());
-    // We store the starting time of the observable pause, to be used later when
-    // the event is created.
-    start_of_observable_pause_ = MonotonicallyIncreasingTimeInMs();
-  }
+  DCHECK(!current_.IsInsideObservablePause());
+  start_of_observable_pause_ = MonotonicallyIncreasingTimeInMs();
 
   Counters* counters = heap_->isolate()->counters();
 
@@ -310,6 +296,19 @@ void GCTracer::StartObservablePause(GarbageCollector collector,
       heap_->PrintFreeListsStats();
     }
   }
+}
+
+void GCTracer::UpdateCurrentEvent(GarbageCollectionReason gc_reason,
+                                  const char* collector_reason) {
+  // For incremental marking, the event has already been created and we just
+  // need to update a few fields.
+  DCHECK_EQ(Event::Status::BEFORE_OBSERVABLE_PAUSE, current_.status);
+  DCHECK_EQ(Event::INCREMENTAL_MARK_COMPACTOR, current_.type);
+  current_.status = Event::Status::INSIDE_OBSERVABLE_PAUSE;
+  current_.gc_reason = gc_reason;
+  current_.collector_reason = collector_reason;
+  current_.start_time = MonotonicallyIncreasingTimeInMs();
+  current_.reduce_memory = heap_->ShouldReduceMemory();
 }
 
 void GCTracer::StartCycle(GarbageCollector collector,
@@ -340,19 +339,19 @@ void GCTracer::StartCycle(GarbageCollector collector,
           type = Event::MARK_COMPACTOR;
           break;
       }
-      current_ = Event(type, Event::Status::INSIDE_OBSERVABLE_PAUSE, gc_reason,
+      current_ = Event(type, Event::State::ATOMIC,
+                       Event::Status::INSIDE_OBSERVABLE_PAUSE, gc_reason,
                        collector_reason);
       current_.reduce_memory = heap_->ShouldReduceMemory();
-      current_.start_time = start_of_observable_pause_;
       DCHECK_LT(0.0, start_of_observable_pause_);
-      start_of_observable_pause_ = 0.0;
+      current_.start_time = start_of_observable_pause_;
       break;
     case MarkingType::kIncremental:
       // This event will be populated later when StartObservablePause is called.
       DCHECK(!Heap::IsYoungGenerationCollector(collector));
       DCHECK_EQ(0.0, start_of_observable_pause_);
       current_ =
-          Event(Event::INCREMENTAL_MARK_COMPACTOR,
+          Event(Event::INCREMENTAL_MARK_COMPACTOR, Event::State::MARKING,
                 Event::Status::BEFORE_OBSERVABLE_PAUSE, gc_reason, nullptr);
       break;
   }
@@ -396,6 +395,9 @@ void GCTracer::StopInSafepoint() {
 void GCTracer::StopObservablePause(GarbageCollector collector) {
   start_counter_--;
   DCHECK_EQ(0, start_counter_);
+
+  DCHECK_LT(0.0, start_of_observable_pause_);
+  start_of_observable_pause_ = 0.0;
 
   DCHECK(current_.IsInsideObservablePause());
   current_.status = (current_.status == Event::Status::AFTER_CYCLE)

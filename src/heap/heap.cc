@@ -1779,7 +1779,11 @@ bool Heap::CollectGarbage(AllocationSpace space,
   }
 
   {
-    tracer()->StartObservablePause(collector, gc_reason, collector_reason);
+    tracer()->StartObservablePause(collector, gc_reason);
+    if (!Heap::IsYoungGenerationCollector(collector) &&
+        incremental_marking_->WasActivated()) {
+      tracer()->UpdateCurrentEvent(gc_reason, collector_reason);
+    }
     DCHECK(AllowGarbageCollection::IsAllowed());
     DisallowGarbageCollection no_gc_during_gc;
     GarbageCollectionPrologue();
@@ -2309,8 +2313,11 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   v8::Locker locker(reinterpret_cast<v8::Isolate*>(isolate()));
   v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate()));
 
-  tracer()->StartObservablePause(GarbageCollector::MARK_COMPACTOR, gc_reason,
-                                 nullptr);
+  tracer()->StartObservablePause(GarbageCollector::MARK_COMPACTOR, gc_reason);
+  DCHECK(!incremental_marking_->WasActivated());
+  if (incremental_marking_->WasActivated()) {
+    tracer()->UpdateCurrentEvent(gc_reason, nullptr);
+  }
 
   DCHECK_NOT_NULL(isolate()->global_safepoint());
 

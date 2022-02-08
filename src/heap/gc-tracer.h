@@ -139,6 +139,8 @@ class V8_EXPORT_PRIVATE GCTracer {
       START = 4
     };
 
+    enum class State { NOT_RUNNING, MARKING, ATOMIC, SWEEPING };
+
     // Events are created at StartCycle. At any time, an event's status can be
     // one of the following:
     //
@@ -170,8 +172,8 @@ class V8_EXPORT_PRIVATE GCTracer {
     }
 #endif
 
-    Event(Type type, Status status, GarbageCollectionReason gc_reason,
-          const char* collector_reason);
+    Event(Type type, State state, Status status,
+          GarbageCollectionReason gc_reason, const char* collector_reason);
 
     // Returns a string describing the event type.
     const char* TypeName(bool short_name) const;
@@ -201,6 +203,9 @@ class V8_EXPORT_PRIVATE GCTracer {
 
     // Type of the event.
     Type type;
+
+    // State of the cycle corresponding to the event.
+    State state;
 
     // Status of the event.
     Status status;
@@ -276,9 +281,12 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Start and stop a cycle's observable (atomic) pause.
   void StartObservablePause(GarbageCollector collector,
-                            GarbageCollectionReason gc_reason,
-                            const char* collector_reason);
+                            GarbageCollectionReason gc_reason);
   void StopObservablePause(GarbageCollector collector);
+
+  // Update the current event if it precedes the start of the observable pause.
+  void UpdateCurrentEvent(GarbageCollectionReason gc_reason,
+                          const char* collector_reason);
 
   enum class MarkingType { kAtomic, kIncremental };
 
