@@ -25,7 +25,7 @@ bool InGC(HeapHandle& heap_handle) {
          heap.sweeper().IsSweepingInProgress();
 }
 
-void InvalidateRememberedSlots(HeapBase& heap, void* begin, void* end) {
+void InvalidateRememberedSlotsInRange(HeapBase& heap, void* begin, void* end) {
 #if defined(CPPGC_YOUNG_GENERATION)
   // Invalidate slots that reside within |object|.
   auto& remembered_slots = heap.remembered_slots();
@@ -86,8 +86,11 @@ void ExplicitManagementImpl::FreeUnreferencedObject(HeapHandle& heap_handle,
       // list entry.
     }
   }
-  InvalidateRememberedSlots(HeapBase::From(heap_handle), object,
-                            reinterpret_cast<uint8_t*>(object) + object_size);
+  auto& heap_base = HeapBase::From(heap_handle);
+  InvalidateRememberedSlotsInRange(
+      heap_base, object, reinterpret_cast<uint8_t*>(object) + object_size);
+  // If this object was registered as a remembered range, remove it.
+  heap_base.remembered_ranges().erase(object);
 }
 
 namespace {
@@ -136,8 +139,8 @@ bool Shrink(HeapObjectHeader& header, BasePage& base_page, size_t new_size,
     NormalPage::From(&base_page)->object_start_bitmap().SetBit(free_start);
     header.SetAllocatedSize(new_size);
   }
-  InvalidateRememberedSlots(base_page.heap(), free_start,
-                            free_start + size_delta);
+  InvalidateRememberedSlotsInRange(base_page.heap(), free_start,
+                                   free_start + size_delta);
   // Return success in any case, as we want to avoid that embedders start
   // copying memory because of small deltas.
   return true;
