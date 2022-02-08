@@ -4,6 +4,7 @@
 
 #include "src/heap/invalidated-slots.h"
 
+#include "src/common/globals.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/spaces.h"
@@ -24,7 +25,8 @@ InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToNew(MemoryChunk* chunk) {
 
 InvalidatedSlotsFilter::InvalidatedSlotsFilter(
     MemoryChunk* chunk, InvalidatedSlots* invalidated_slots,
-    RememberedSetType remembered_set_type) {
+    RememberedSetType remembered_set_type)
+    : cage_base_(chunk->heap()->isolate()) {
   USE(remembered_set_type);
   invalidated_slots = invalidated_slots ? invalidated_slots : &empty_;
 

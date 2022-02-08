@@ -512,8 +512,9 @@ void MarkCompactCollector::TearDown() {
 }
 
 // static
-bool MarkCompactCollector::IsMapOrForwardedMap(Map map) {
-  MapWord map_word = map.map_word(kRelaxedLoad);
+bool MarkCompactCollector::IsMapOrForwardedMap(PtrComprCageBase cage_base,
+                                               Map map) {
+  MapWord map_word = map.map_word(cage_base, kRelaxedLoad);
 
   if (map_word.IsForwardingAddress()) {
     return map_word.ToForwardingAddress().IsMap();
@@ -3168,7 +3169,8 @@ static inline SlotCallbackResult UpdateSlot(PtrComprCageBase cage_base,
     DCHECK(!Heap::InFromPage(target));
     DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
   } else {
-    DCHECK(MarkCompactCollector::IsMapOrForwardedMap(map_word.ToMap()));
+    DCHECK(
+        MarkCompactCollector::IsMapOrForwardedMap(cage_base, map_word.ToMap()));
   }
   // OLD_TO_OLD slots are always removed after updating.
   return REMOVE_SLOT;
