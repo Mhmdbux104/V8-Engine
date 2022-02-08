@@ -1056,8 +1056,11 @@ MaybeHandle<String> Factory::NewExternalStringFromOneByte(
   Handle<Map> map = resource->IsCacheable()
                         ? external_one_byte_string_map()
                         : uncached_external_one_byte_string_map();
+  AllocationType type = isolate()->OwnsStringTable()
+                            ? AllocationType::kOld
+                            : AllocationType::kSharedOld;
   ExternalOneByteString external_string =
-      ExternalOneByteString::cast(New(map, AllocationType::kOld));
+      ExternalOneByteString::cast(New(map, type));
   DisallowGarbageCollection no_gc;
   external_string.AllocateExternalPointerEntries(isolate());
   external_string.set_length(static_cast<int>(length));
