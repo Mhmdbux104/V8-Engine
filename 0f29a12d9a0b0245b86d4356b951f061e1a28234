@@ -123,6 +123,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67648c23_6cf64084",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "We also reach it when `!CodeKindIsStoredInOptimizedCodeCache(code_kind)`. Intended?",
+      "parentUuid": "aad7edd0_f7a9e458",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8262a5e5_4eeeeabe",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 9
@@ -152,6 +170,24 @@
       "side": 1,
       "message": "Removed in patchset 10.",
       "parentUuid": "8262a5e5_4eeeeabe",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d532e9_83bf0e0d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1005,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "606042bb_84509bf1",
       "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8d887e_bbecec4e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b3e46ec_b72a76e9",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f54b4616_7fe82c8c",
@@ -240,6 +294,24 @@
       "side": 1,
       "message": "It seems that there are quite a lot of tests that only make sense with concurrent osr disabled currently. As they assume the compilation block the execution and should be finished before the next iteration. I have serveral questiones on those test cases.\n1. Is it acceptable to leave those tests under nonconcurrent osr? By explicit runtime flag configuration on tests or this force_nonconcurrent_osr_for_test modified by %OptimizeOSR.\n2. If not, there may need some changes on test, e.g. using the combination of %OptimizeOSR and %FinalizeOptimization. It seems that two iterations are needed to start and finish the optimization. eg.\n  loop body: {\n    if (i \u003d\u003d 0) %OptimizeOSR();\n    if (i \u003d\u003d 1) %FinalizeOptimization();\n  }\n  \nMany changes on tests may be needed as the number of tests using %OptimizeOSR is large.",
       "parentUuid": "f54b4616_7fe82c8c",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55cc6c10_93844941",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "IMO tests should exercise the concurrent paths as much as possible (otherwise we lack test coverage). Using `%OptimizeOSR(); %FinalizeOptimization()` sounds reasonable to me if precise/deterministic OSR behavior is needed.\n\nIdeally without the cumbersome `if (i \u003d\u003d 0) if (i \u003d\u003d1)` pattern.\n\nI think we should should find a solution for this and update tests in this CL.",
+      "parentUuid": "7bb0de78_7ceb949c",
       "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -340,6 +412,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86b8635a_f146bb7d",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "It\u0027s a bit surprising that this path only \u0027succeeds\u0027 on a cache hit. Sounds worth a comment.",
+      "parentUuid": "b3196540_bd90a51f",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 335,
+        "endChar": 57
+      },
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ae38077_8f73757c",
         "filename": "src/runtime/runtime-test.cc",
         "patchSetId": 9
@@ -369,6 +465,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "1ae38077_8f73757c",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c186f192_54f39be8",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "501a28cc_821d6d99",
       "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -404,6 +518,24 @@
       "side": 1,
       "message": "Thanks for the suggestion. Done.",
       "parentUuid": "82bac76a_9e6a8e6e",
+      "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13dc9ee_b32a3761",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ccb86ee6_9b6820b7",
       "revId": "0f29a12d9a0b0245b86d4356b951f061e1a28234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

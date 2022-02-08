@@ -16,6 +16,295 @@
       "message": "Thanks Jakob and Leszek for reviewing this change! The lastest patchset sepearte the osr state with the OptimizationMarker. PTAL, Thanks!",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a50e732_1748a4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Hi Fanchen, thanks for the updates. More comments below, and I also have a general request for performance data. How does this CL change Jetstream2/Speedometer2/Octane?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6977e09_b8a64564",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "What about \n\n PrintTracePrefix(...)\n PrintF(\"osr target offset ...\")\n \nto avoid the code duplication?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae122f0_2caf4f2c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Please introduce a named constant for the -1.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66578540_21eb94aa",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40441b3e_aea828c5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316e6519_02752657",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Please define a PrintFoo helper.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93ad77c3_89a23d7d",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Let\u0027s explain here why we return {} and what happens after. Note {} usually signals failure so I\u0027m not super happy with returning it on this path.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a45afa7_e9baee35",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Please explain what the effect of setting the nesting level is.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba5f4c8_9726571c",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Same here, use the named constant.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afeab610_7535066f",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Explain why.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542e491e_a911ad51",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "With changes suggested elsewhere, we can remove this predicate.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36582ee3_b2391646",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Use the named constant.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756786ce_d7e32b31",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Is this still necessary now that the OSR marker is separate?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bbdf69_496d0d14",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8a3b36_5cd31015",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Instead of bool True/False, please pass the \"concurrent\" string like we do in OptimizeFunctionOnNextCall. Let\u0027s extract the argument handling code to a helper function.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18756ed6_e2e8103b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Can we get rid of this field?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4050851d_b7ccc2a0",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-08T10:18:38Z",
+      "side": 1,
+      "message": "Please don\u0027t duplicate the entire block; the only differences are the message and the concurrency mode, right?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
