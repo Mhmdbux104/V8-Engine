@@ -9,6 +9,7 @@
 #include <stack>
 
 #include "src/base/atomic-utils.h"
+#include "src/common/globals.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/objects/heap-object.h"
 #include "src/utils/allocation.h"
@@ -48,6 +49,7 @@ class V8_EXPORT_PRIVATE InvalidatedSlotsFilter {
   Address next_invalidated_start_;
   int invalidated_size_;
   InvalidatedSlots empty_;
+  PtrComprCageBase cage_base_;
 #ifdef DEBUG
   Address last_slot_;
   RememberedSetType remembered_set_type_;

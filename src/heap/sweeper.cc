@@ -388,7 +388,7 @@ int Sweeper::RawSweep(
     }
     Map map = object.map(cage_base, kAcquireLoad);
     // Map might be forwarded during GC.
-    DCHECK(MarkCompactCollector::IsMapOrForwardedMap(map));
+    DCHECK(MarkCompactCollector::IsMapOrForwardedMap(cage_base, map));
     int size = object.SizeFromMap(map);
     live_bytes += size;
     free_start = free_end + size;
