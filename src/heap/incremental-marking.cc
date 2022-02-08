@@ -441,10 +441,8 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
 
   Map filler_map = ReadOnlyRoots(heap_).one_pointer_filler_map();
 
-#ifdef ENABLE_MINOR_MC
   MinorMarkCompactCollector::MarkingState* minor_marking_state =
       heap()->minor_mark_compact_collector()->marking_state();
-#endif  // ENABLE_MINOR_MC
 
   collector_->local_marking_worklists()->Publish();
   MarkingBarrier::PublishAll(heap());
@@ -454,15 +452,18 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
                                               // this is referred inside DCHECK.
                                               this,
 #endif
-#ifdef ENABLE_MINOR_MC
-                                              minor_marking_state,
-#endif  // ENABLE_MINOR_MC
-                                              cage_base, filler_map](
+                                              minor_marking_state, cage_base,
+                                              filler_map](
                                               HeapObject obj,
                                               HeapObject* out) -> bool {
     DCHECK(obj.IsHeapObject());
     // Only pointers to from space have to be updated.
     if (Heap::InFromPage(obj)) {
+      if constexpr (FLAG_minor_mc_sweeping) {
+        DCHECK(marking_state()->IsWhite(obj));
+        DCHECK(minor_marking_state->IsWhite(obj));
+        return false;
+      }
       MapWord map_word = obj.map_word(cage_base, kRelaxedLoad);
       if (!map_word.IsForwardingAddress()) {
         // There may be objects on the marking deque that do not exist
@@ -481,24 +482,20 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
       // new space.
       DCHECK(Heap::IsLargeObject(obj) || Page::FromHeapObject(obj)->IsFlagSet(
                                              Page::PAGE_NEW_NEW_PROMOTION));
-#ifdef ENABLE_MINOR_MC
       if (minor_marking_state->IsWhite(obj)) {
         return false;
       }
-#endif  // ENABLE_MINOR_MC
-        // Either a large object or an object marked by the minor
-        // mark-compactor.
+      // Either a large object or an object marked by the minor
+      // mark-compactor.
       *out = obj;
       return true;
     } else {
       // The object may be on a page that was moved from new to old space.
       // Only applicable during minor MC garbage collections.
       if (Page::FromHeapObject(obj)->IsFlagSet(Page::PAGE_NEW_OLD_PROMOTION)) {
-#ifdef ENABLE_MINOR_MC
         if (minor_marking_state->IsWhite(obj)) {
           return false;
         }
-#endif  // ENABLE_MINOR_MC
         *out = obj;
         return true;
       }
