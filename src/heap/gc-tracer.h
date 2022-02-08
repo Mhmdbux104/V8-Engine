@@ -139,6 +139,31 @@ class V8_EXPORT_PRIVATE GCTracer {
       START = 4
     };
 
+    enum class State { NOT_RUNNING, MARKING, ATOMIC, SWEEPING };
+
+    // Events are created at StartCycle. At any time, an event's status can be
+    // one of the following:
+    //
+    // BEFORE_OBSERVABLE_PAUSE: after StartCycle, before StartObservablePause
+    //   incremental marking has started
+    // INSIDE_OBSERVABLE_PAUSE: after StartCycle, after StartObservablePause
+    //   properly inside a cycle's atomic pause
+    // AFTER_OBSERVABLE_PAUSE: after StopObservablePause, before StopCycle
+    //   concurrent sweeping is in progress
+    // AFTER CYCLE: after StopCycle, before StopObservablePause
+    //   the cycle finished atomically but is still in the atomic pause
+    // FINISHED: after both StopObservablePause and StopCycle
+    //   the cycle has finished completely
+    // START: just used for the dummy START event
+    enum class Status {
+      BEFORE_OBSERVABLE_PAUSE,
+      INSIDE_OBSERVABLE_PAUSE,
+      AFTER_OBSERVABLE_PAUSE,
+      AFTER_CYCLE,
+      FINISHED,
+      START
+    };
+
 #ifdef DEBUG
     // Returns true if the event corresponds to a young generation GC.
     static constexpr bool IsYoungGenerationEvent(Type type) {
@@ -147,14 +172,43 @@ class V8_EXPORT_PRIVATE GCTracer {
     }
 #endif
 
-    Event(Type type, GarbageCollectionReason gc_reason,
-          const char* collector_reason);
+    Event(Type type, State state, Status status,
+          GarbageCollectionReason gc_reason, const char* collector_reason);
 
     // Returns a string describing the event type.
     const char* TypeName(bool short_name) const;
 
-    // Type of event
+#ifdef DEBUG
+    // Returns true if the event corresponds to a cycle (finished or unfinished)
+    // that is still inside its observable pause.
+    bool IsInsideObservablePause() const {
+      return status == Status::INSIDE_OBSERVABLE_PAUSE ||
+             status == Status::AFTER_CYCLE;
+    }
+#endif
+
+    // Returns true if the event corresponds to a cycle that has not yet
+    // finished and is outside its observable pause (either before, or after).
+    bool IsOutsideObservablePause() const {
+      return status == Status::BEFORE_OBSERVABLE_PAUSE ||
+             status == Status::AFTER_OBSERVABLE_PAUSE;
+    }
+
+    // Returns true if the event corresponds to a cycle that has started its
+    // observable pause and has not yet finished.
+    bool IsCyclePending() const {
+      return status == Status::AFTER_OBSERVABLE_PAUSE ||
+             status == Status::INSIDE_OBSERVABLE_PAUSE;
+    }
+
+    // Type of the event.
     Type type;
+
+    // State of the cycle corresponding to the event.
+    State state;
+
+    // Status of the event.
+    Status status;
 
     GarbageCollectionReason gc_reason;
     const char* collector_reason;
@@ -227,15 +281,18 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Start and stop a cycle's observable (atomic) pause.
   void StartObservablePause(GarbageCollector collector,
-                            GarbageCollectionReason gc_reason,
-                            const char* collector_reason);
+                            GarbageCollectionReason gc_reason);
   void StopObservablePause(GarbageCollector collector);
+
+  // Update the current event if it precedes the start of the observable pause.
+  void UpdateCurrentEvent(GarbageCollectionReason gc_reason,
+                          const char* collector_reason);
 
   enum class MarkingType { kAtomic, kIncremental };
 
   // Start and stop a GC cycle (collecting data and reporting results).
   void StartCycle(GarbageCollector collector, GarbageCollectionReason gc_reason,
-                  MarkingType marking);
+                  const char* collector_reason, MarkingType marking);
   void StopCycle(GarbageCollector collector);
   void StopCycleIfPending();
 
@@ -259,6 +316,9 @@ class V8_EXPORT_PRIVATE GCTracer {
            (collector == GarbageCollector::MARK_COMPACTOR &&
             (current_.type == Event::MARK_COMPACTOR ||
              current_.type == Event::INCREMENTAL_MARK_COMPACTOR));
+  }
+  bool IsInsideAtomicPause() const {
+    return current_.status == Event::Status::INSIDE_OBSERVABLE_PAUSE;
   }
 #endif
 
@@ -461,9 +521,6 @@ class V8_EXPORT_PRIVATE GCTracer {
   void ReportIncrementalMarkingStepToRecorder();
   void ReportYoungCycleToRecorder();
 
-  void NewCurrentEvent(Event::Type type, GarbageCollectionReason gc_reason,
-                       const char* collector_reason);
-
   // Pointer to the heap that owns this tracer.
   Heap* heap_;
 
@@ -473,6 +530,11 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Previous tracer event.
   Event previous_;
+
+  // The starting time of the observable pause.  This is used when
+  // StartObservablePause is called before StartCycle, and only in this
+  // interval.
+  double start_of_observable_pause_ = 0.0;
 
   // We need two epochs, since there can be scavenges during incremental
   // marking.
@@ -535,10 +597,6 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::RingBuffer<double> recorded_survival_ratios_;
 
   bool metrics_report_pending_ = false;
-
-  // An ongoing GC cycle is considered pending if it has been started with
-  // |StartCycle()| but has not yet been finished with |StopCycle()|.
-  bool current_pending_ = false;
 
   // When a full GC cycle is interrupted by a young generation GC cycle, the
   // |previous_| event is used as temporary storage for the |current_| event
