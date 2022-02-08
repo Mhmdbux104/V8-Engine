@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14f3e0fa_64979154",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4729,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-08T16:06:17Z",
+      "side": 1,
+      "message": "I think the code is correct here. In combination with the previous check, this checks if types are completely unrelated. The case you mentioned will be caught by the previous `if`.\nI am adding a comment to make sure it\u0027s understandable.",
+      "parentUuid": "9ec9378c_f41a8572",
+      "range": {
+        "startLine": 4729,
+        "startChar": 17,
+        "endLine": 4729,
+        "endChar": 67
+      },
+      "revId": "9632eee55c15340d5fe073277a809c1a642b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1eee085_436b1067",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-08T14:36:49Z",
       "side": 1,
       "message": "nit: could dedupe this with line 4752, e.g. by swapping them and then `Value result \u003d CreateValue(non_nullable_abstract_type)`.",
+      "range": {
+        "startLine": 4754,
+        "startChar": 8,
+        "endLine": 4754,
+        "endChar": 60
+      },
+      "revId": "9632eee55c15340d5fe073277a809c1a642b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e28718_c60842bf",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4754,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-08T16:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1eee085_436b1067",
       "range": {
         "startLine": 4754,
         "startChar": 8,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b9642cc_c70c32ed",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4757,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-08T16:06:17Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "c9626bcc_888300ff",
+      "range": {
+        "startLine": 4757,
+        "startChar": 15,
+        "endLine": 4757,
+        "endChar": 65
+      },
+      "revId": "9632eee55c15340d5fe073277a809c1a642b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c240cbb_3ac797c1",
         "filename": "test/cctest/wasm/test-gc.cc",
         "patchSetId": 2
@@ -117,6 +189,30 @@
       "writtenOn": "2022-02-08T14:36:49Z",
       "side": 1,
       "message": "A variant of this test would cover the case I described above:\n\n  tester.sigs.i_v(), {ValueType::Ref(type_index, kNullable)},\n      {WASM_LOCAL_SET(\n           0, WASM_ARRAY_NEW_DEFAULT_WITH_RTT(\n                  type_index, WASM_I32V(10), WASM_RTT_CANON(type_index))),\n       WASM_REF_IS_ARRAY(WASM_LOCAL_GET(0)), kExprEnd}\n\nand we\u0027d expect that to return `1`.",
+      "range": {
+        "startLine": 1622,
+        "startChar": 6,
+        "endLine": 1626,
+        "endChar": 54
+      },
+      "revId": "9632eee55c15340d5fe073277a809c1a642b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef60217_88e27ccb",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-08T16:06:17Z",
+      "side": 1,
+      "message": "This is covered by `kIsArrayUpcast`.",
+      "parentUuid": "3c240cbb_3ac797c1",
       "range": {
         "startLine": 1622,
         "startChar": 6,
