@@ -87,6 +87,24 @@
       "parentUuid": "151aa91c_c24e69aa",
       "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec813596_4c3dd05b",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-09T02:27:03Z",
+      "side": 1,
+      "message": "\u003e A. For now, use base::ieee754::pow instead of std::pow on all platforms. It\u0027ll still be imprecise, but we\u0027ll be imprecise in exactly the same way across all our platforms instead of having these differences.\n\nThat will make all platform fail those tests (and more).",
+      "parentUuid": "2dbea8dc_d8e56c39",
+      "revId": "761736b6b10f12f72ccfb70a966994e6dcd5b1d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
