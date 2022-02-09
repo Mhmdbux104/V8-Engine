@@ -140,6 +140,22 @@ void WriteBarrier::GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
   // Record slot.
   local_data.heap_base.remembered_slots().insert(const_cast<void*>(slot));
 }
+
+// static
+void WriteBarrier::GenerationalBarrierRangeSlow(HeapBase& heap_base,
+                                                const void* first_element,
+                                                size_t element_size,
+                                                TraceCallback trace_callback) {
+  // Marking should not be in progress.
+  DCHECK(!heap_base.marker());
+  // No write barriers should be executed from atomic pause marking.
+  DCHECK(!heap_base.in_atomic_pause());
+
+  // Record the range.
+  heap_base.remembered_ranges().emplace(
+      const_cast<void*>(first_element),
+      RememberedRangeData{element_size, trace_callback});
+}
 #endif  // CPPGC_YOUNG_GENERATION
 
 #if V8_ENABLE_CHECKS

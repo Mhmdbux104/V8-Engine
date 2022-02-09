@@ -149,6 +149,23 @@ class HeapConsistency final {
     internal::WriteBarrier::GenerationalBarrier(params, slot);
   }
 
+  /**
+   * Generational barrier for range of slot elements.
+   *
+   * \param params The parameters retrieved from `GetWriteBarrierType()`.
+   * \param first_element Pointer to the first slot-like element that should be
+   *   processed.
+   * \param element_size Size of the element in bytes.
+   * \param trace_callback The trace callback that should be invoked for each
+   *   element if necessary.
+   */
+  static V8_INLINE void GenerationalBarrierRange(
+      const WriteBarrierParams& params, const void* first_element,
+      size_t element_size, TraceCallback trace_callback) {
+    internal::WriteBarrier::GenerationalBarrierRange(
+        params, first_element, element_size, trace_callback);
+  }
+
  private:
   HeapConsistency() = delete;
 };
