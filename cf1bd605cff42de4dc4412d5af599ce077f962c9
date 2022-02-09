@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "653b156a_90f32693",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-09T07:52:21Z",
+      "side": 1,
+      "message": "JFYI: this was taken out of GetHitBreakpointsAtCurrentStatement to be reused",
+      "revId": "cf1bd605cff42de4dc4412d5af599ce077f962c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

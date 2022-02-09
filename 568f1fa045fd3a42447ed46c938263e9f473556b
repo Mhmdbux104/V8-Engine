@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec02f46_cc4cfdf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-09T07:52:21Z",
+      "side": 1,
+      "message": "Hi Jaro, hi Benedikt,\n\nthis is the CL to change the way we handle conditional breakpoints. PTAL!",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
