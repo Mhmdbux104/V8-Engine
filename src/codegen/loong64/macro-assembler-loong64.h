@@ -609,6 +609,7 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
     }
   }
 
+  void Move(Register dst, double imm);
   void Move(FPURegister dst, float imm) { Move(dst, bit_cast<uint32_t>(imm)); }
   void Move(FPURegister dst, double imm) { Move(dst, bit_cast<uint64_t>(imm)); }
   void Move(FPURegister dst, uint32_t src);
