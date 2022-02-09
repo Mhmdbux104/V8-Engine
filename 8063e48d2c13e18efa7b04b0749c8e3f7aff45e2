@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc31ffc_f79a2788",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-09T08:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "373ce05f_26511d80",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 35
+      },
+      "revId": "8063e48d2c13e18efa7b04b0749c8e3f7aff45e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1e61581_f510c880",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It just points to itself.",
       "parentUuid": "a1e61581_f510c880",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "8063e48d2c13e18efa7b04b0749c8e3f7aff45e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbb74ff_369ef4ff",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-09T08:37:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a399c7e2_a707db10",
       "range": {
         "startLine": 44,
         "startChar": 6,
