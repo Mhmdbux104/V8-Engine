@@ -24,7 +24,7 @@ Page* SemiSpace::InitializePage(MemoryChunk* chunk) {
   Page* page = static_cast<Page*>(chunk);
   page->SetYoungGenerationPageFlags(heap()->incremental_marking()->IsMarking());
   page->list_node().Initialize();
-  if (FLAG_minor_mc) {
+  if constexpr (FLAG_minor_mc) {
     page->AllocateYoungGenerationBitmap();
     heap()
         ->minor_mark_compact_collector()

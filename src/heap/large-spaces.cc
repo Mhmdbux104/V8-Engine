@@ -489,7 +489,7 @@ AllocationResult NewLargeObjectSpace::AllocateRaw(int object_size) {
   page->SetYoungGenerationPageFlags(heap()->incremental_marking()->IsMarking());
   page->SetFlag(MemoryChunk::TO_PAGE);
   UpdatePendingObject(result);
-  if (FLAG_minor_mc) {
+  if constexpr (FLAG_minor_mc) {
     page->AllocateYoungGenerationBitmap();
     heap()
         ->minor_mark_compact_collector()

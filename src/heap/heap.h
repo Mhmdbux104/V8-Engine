@@ -483,8 +483,10 @@ class Heap {
   }
 
   static inline GarbageCollector YoungGenerationCollector() {
-    return (FLAG_minor_mc) ? GarbageCollector::MINOR_MARK_COMPACTOR
-                           : GarbageCollector::SCAVENGER;
+    if constexpr (FLAG_minor_mc)
+      return GarbageCollector::MINOR_MARK_COMPACTOR;
+    else
+      return GarbageCollector::SCAVENGER;
   }
 
   static inline const char* CollectorName(GarbageCollector collector) {

@@ -1558,7 +1558,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       // In case the object's map gets relocated during GC we load the old map
       // here. This is fine since they store the same content.
       dst.IterateFast(dst.map(cage_base), size, base->record_visitor_);
-      if (V8_UNLIKELY(FLAG_minor_mc)) {
+      if constexpr (FLAG_minor_mc) {
         base->record_visitor_->MarkArrayBufferExtensionPromoted(dst);
       }
     } else if (dest == MAP_SPACE) {
@@ -1819,7 +1819,7 @@ class EvacuateNewSpacePageVisitor final : public HeapObjectVisitor {
       DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !IsCodeSpaceObject(object));
       PtrComprCageBase cage_base = GetPtrComprCageBase(object);
       object.IterateFast(cage_base, record_visitor_);
-      if (V8_UNLIKELY(FLAG_minor_mc)) {
+      if constexpr (FLAG_minor_mc) {
         record_visitor_->MarkArrayBufferExtensionPromoted(object);
       }
     }
