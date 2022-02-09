@@ -12,6 +12,12 @@
 namespace v8 {
 namespace internal {
 
+enum OSRCodeCacheStatus : uint8_t {
+  kNoOSRCodeCache,
+  kUniqueOSRCodeCache,
+  kMultiOSRCodeCache,
+};
+
 class V8_EXPORT OSROptimizedCodeCache : public WeakFixedArray {
  public:
   DECL_CAST(OSROptimizedCodeCache)
@@ -47,6 +53,10 @@ class V8_EXPORT OSROptimizedCodeCache : public WeakFixedArray {
 
   // Remove all code objects marked for deoptimization from OSR code cache.
   void EvictMarkedCode(Isolate* isolate);
+
+  // Returns vector of bytecode offsets corresponding to the shared function
+  // |shared|
+  std::vector<int> GetBytecodeOffsetsFromSFI(SharedFunctionInfo shared);
 
  private:
   // Functions that implement heuristics on when to grow / shrink the cache.
