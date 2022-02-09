@@ -1859,6 +1859,8 @@ DEFINE_BOOL(trace_minor_mc_parallel_marking, false,
             "trace parallel marking for the young generation")
 DEFINE_BOOL_READONLY(minor_mc, false,
                      "perform young generation mark compact GCs")
+DEFINE_BOOL_READONLY(minor_mc_sweeping, false,
+                     "perform sweeping in young generation mark compact GCs")
 
 //
 // Dev shell flags

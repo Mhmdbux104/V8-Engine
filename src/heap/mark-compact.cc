@@ -5818,7 +5818,7 @@ void MinorMarkCompactCollector::Evacuate() {
     EvacuatePagesInParallel();
   }
 
-  UpdatePointersAfterEvacuation();
+  if constexpr (!FLAG_minor_mc_sweeping) UpdatePointersAfterEvacuation();
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MINOR_MC_EVACUATE_REBALANCE);
@@ -5881,9 +5881,13 @@ void YoungGenerationEvacuator::RawEvacuatePage(MemoryChunk* chunk,
   *live_bytes = marking_state->live_bytes(chunk);
   switch (ComputeEvacuationMode(chunk)) {
     case kObjectsNewToOld:
-      LiveObjectVisitor::VisitGreyObjectsNoFail(
-          chunk, marking_state, &new_space_visitor_,
-          LiveObjectVisitor::kClearMarkbits);
+      if constexpr (FLAG_minor_mc_sweeping) {
+        UNREACHABLE();
+      } else {
+        LiveObjectVisitor::VisitGreyObjectsNoFail(
+            chunk, marking_state, &new_space_visitor_,
+            LiveObjectVisitor::kClearMarkbits);
+      }
       break;
     case kPageNewToOld:
       LiveObjectVisitor::VisitGreyObjectsNoFail(
@@ -5934,7 +5938,15 @@ void MinorMarkCompactCollector::EvacuatePagesInParallel() {
     intptr_t live_bytes_on_page = non_atomic_marking_state()->live_bytes(page);
     if (live_bytes_on_page == 0) continue;
     live_bytes += live_bytes_on_page;
-    if (ShouldMovePage(page, live_bytes_on_page, AlwaysPromoteYoung::kNo)) {
+    bool should_move_page;
+    if constexpr (FLAG_minor_mc_sweeping) {
+      DCHECK(!heap()->ShouldReduceMemory());
+      should_move_page = true;
+    } else {
+      should_move_page =
+          ShouldMovePage(page, live_bytes_on_page, AlwaysPromoteYoung::kNo);
+    }
+    if (should_move_page) {
       if (page->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK)) {
         EvacuateNewSpacePageVisitor<NEW_TO_OLD>::Move(page);
       } else {
