@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069eabc8_4da94d02",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2022-02-09T13:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef5bc115_ff5a1b9d",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 21
+      },
+      "revId": "46fcc68cf1c384f6173f50558c116fc59f00853c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9acde077_77db5fe9",
@@ -61,6 +85,24 @@
       "writtenOn": "2022-02-08T18:59:59Z",
       "side": 1,
       "message": "So, the premise is that this evaluates to False on CI bots, right?",
+      "revId": "46fcc68cf1c384f6173f50558c116fc59f00853c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d410b0b9_4f5e53b9",
+        "filename": "tools/run_perf.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1316073
+      },
+      "writtenOn": "2022-02-09T13:10:20Z",
+      "side": 1,
+      "message": "Precisely! this line/flag was added when implementing the trybots",
+      "parentUuid": "9acde077_77db5fe9",
       "revId": "46fcc68cf1c384f6173f50558c116fc59f00853c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
