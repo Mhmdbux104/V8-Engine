@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d72d13_010ed1c3",
+        "filename": "src/heap/cppgc/explicit-management.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-09T15:51:23Z",
+      "side": 1,
+      "message": "Couldn\u0027t the address in |remembered_ranges| be an inner pointer?\nThe marker assumes it is, and in that case you won\u0027t find the object address in the map.",
+      "range": {
+        "startLine": 94,
+        "startChar": 32,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "5c157e2aa2495add95f866d4dc9554cdc4854765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
