@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "4ff069434156ccd7a7271d421ce74ad33a8cf6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2888fcde_af7b4f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-09T19:25:46Z",
+      "side": 1,
+      "message": "LGTM with a strictly optional suggestion.\n\nSpec feedback: it baffles me that people were wise enough to skip the species lookup for GSABs, but didn\u0027t extend this improvement to RABs.",
+      "revId": "4ff069434156ccd7a7271d421ce74ad33a8cf6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b088d140_e60a2dc4",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-09T19:25:46Z",
+      "side": 1,
+      "message": "cleanup idea to reduce boilerplate:\n```\nfunction allCombinations(testfunc) {\n  for (let targetCtor of ctors) {\n    for (let sourceCtor of ctors) {\n      if (IsBig...) continue;\n      testfunc(targetCtor, sourceCtor);\n    }\n  }\n}\n\nallCombinations((targetCtor, sourceCtor) \u003d\u003e {\n  rab \u003d CreateRabForTest(sourceCtor);\n  const fixedLength \u003d ...\n  ...\n});\n```",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 33
+      },
+      "revId": "4ff069434156ccd7a7271d421ce74ad33a8cf6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
