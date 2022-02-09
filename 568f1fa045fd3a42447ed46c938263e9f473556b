@@ -16,6 +16,138 @@
       "message": "Hi Jaro, hi Benedikt,\n\nthis is the CL to change the way we handle conditional breakpoints. PTAL!",
       "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c353c2b3_d4a45085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-09T16:57:44Z",
+      "side": 1,
+      "message": "Overall looks really good! I just have some questions below.",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4dc9a6a_f2cc2093",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-09T16:57:44Z",
+      "side": 1,
+      "message": "Nit: Let us be consistent: breakPoint -\u003e break_point.",
+      "range": {
+        "startLine": 615,
+        "startChar": 29,
+        "endLine": 615,
+        "endChar": 39
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0101d77_df091b00",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-09T16:57:44Z",
+      "side": 1,
+      "message": "Out of curiosity, is not there a problem with removing breakpoints? It seems like removing an instrumentation breakpoint will remove all instrumentation breakpoints.\n\nOr is the idea that we essentially never remove instrumentation breakpoints, so this does not matter?",
+      "range": {
+        "startLine": 878,
+        "startChar": 4,
+        "endLine": 878,
+        "endChar": 28
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29d97dd8_36e79049",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-09T16:57:44Z",
+      "side": 1,
+      "message": "I am wondering - what if we only stopped on instrumentation breakpoint? Should not this skip stopping (after invoking OnInstrumentationBreak)?\n\n(As far as I can see, this code will stop on instrumentation breakpoint because is_muted would be false, no?)",
+      "range": {
+        "startLine": 2519,
+        "startChar": 8,
+        "endLine": 2519,
+        "endChar": 67
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc96bf8_9eb84224",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-09T16:57:44Z",
+      "side": 1,
+      "message": "Do we need to pass the instrumentationID around? Won\u0027t it be always kInstrumentationId?",
+      "range": {
+        "startLine": 501,
+        "startChar": 3,
+        "endLine": 501,
+        "endChar": 45
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4320742f_b06d3d19",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-09T16:57:44Z",
+      "side": 1,
+      "message": "Why is this set to true again? As far as I can see, this is not checked later.\n\nAlternatively, could not you just remove the first forEachSession and then check hasAgents after this forEachSession?",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 27
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
