@@ -16,6 +16,63 @@
       "message": "PTAL, not 100% sure the atomic Allocate is correct ... :D",
       "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc71e3c_11724ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-09T19:35:09Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f3b04a_b456937a",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-09T19:35:09Z",
+      "side": 1,
+      "message": "Beware, this might break the cross platform builds but IsolateData::AssertPredictableLayout() should probably catch that. In case of breakage we\u0027ll probably have to move the mutex out of the ExternalPointerTable somehow or get rid of it completely.\n\nAlso, please add \n  STATIC_ASSERT(IsAligned(sizeof(base::Mutex), kSystemPointerSize);",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 77
+      },
+      "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "069aacf2_815afa7e",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-09T19:35:09Z",
+      "side": 1,
+      "message": "The implementation looks good to me, but let Michael look at it too.\nAlternatively, we could start with just a simple implementation that does the whole work behind the lock.",
+      "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
