@@ -60,12 +60,40 @@ bool ExitIncrementalMarkingIfNeeded(Marker::MarkingConfig config,
   return false;
 }
 
+// Visits ranges that were recorded in the generational barrier for ranges.
+void VisitRememberedRanges(HeapBase& heap, Visitor& visitor) {
+#if defined(CPPGC_YOUNG_GENERATION)
+  for (const auto& [begin, range_data] : heap.remembered_ranges()) {
+    // begin must always point to a valid, not freed object.
+    const auto& range_header = BasePage::FromInnerAddress(&heap, begin)
+                                   ->ObjectHeaderFromInnerAddress(begin);
+    // Since age checking with the age-table is imprecise, the range could still
+    // be young.
+    if (range_header.IsYoung()) continue;
+    const size_t object_size = range_header.IsLargeObject()
+                                   ? reinterpret_cast<const LargePage*>(
+                                         BasePage::FromPayload(&range_header))
+                                         ->PayloadSize()
+                                   : range_header.ObjectSize();
+
+    cppgc::subtle::DisallowGarbageCollectionScope disallow_gc_scope(heap);
+    const char* array = static_cast<const char*>(begin);
+    size_t num_elements = object_size / range_data.element_size;
+    while (num_elements-- > 0) {
+      range_data.trace_callback(&visitor, array);
+      array += range_data.element_size;
+    }
+  }
+#endif
+}
+
 // Visit remembered set that was recorded in the generational barrier.
-void VisitRememberedSlots(HeapBase& heap,
+void VisitRememberedSlots(HeapBase& heap, Visitor& visitor,
                           MutatorMarkingState& mutator_marking_state) {
 #if defined(CPPGC_YOUNG_GENERATION)
   StatsCollector::EnabledScope stats_scope(
       heap.stats_collector(), StatsCollector::kMarkVisitRememberedSets);
+  // First, visit remembered slots.
   for (void* slot : heap.remembered_slots()) {
     // Slot must always point to a valid, not freed object.
     auto& slot_header = BasePage::FromInnerAddress(&heap, slot)
@@ -90,6 +118,8 @@ void VisitRememberedSlots(HeapBase& heap,
 
     mutator_marking_state.DynamicallyMarkAddress(static_cast<Address>(value));
   }
+  // Then, visit remembered ranges.
+  VisitRememberedRanges(heap, visitor);
 #endif
 }
 
@@ -386,7 +416,7 @@ void MarkerBase::VisitRoots(MarkingConfig::StackState stack_state) {
     heap().stack()->IteratePointers(&stack_visitor());
   }
   if (config_.collection_type == MarkingConfig::CollectionType::kMinor) {
-    VisitRememberedSlots(heap(), mutator_marking_state_);
+    VisitRememberedSlots(heap(), visitor(), mutator_marking_state_);
   }
 }
 

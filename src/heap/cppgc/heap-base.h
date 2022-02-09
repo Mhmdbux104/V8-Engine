@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_CPPGC_HEAP_BASE_H_
 #define V8_HEAP_CPPGC_HEAP_BASE_H_
 
+#include <map>
 #include <memory>
 #include <set>
 
@@ -61,6 +62,13 @@ class V8_EXPORT HeapHandle {
 };
 
 namespace internal {
+
+#if defined(CPPGC_YOUNG_GENERATION)
+struct RememberedRangeData {
+  size_t element_size = 0;
+  TraceCallback trace_callback;
+};
+#endif
 
 class FatalOutOfMemoryHandler;
 class PageBackend;
@@ -163,6 +171,9 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
 #if defined(CPPGC_YOUNG_GENERATION)
   std::set<void*>& remembered_slots() { return remembered_slots_; }
+  std::map<void*, RememberedRangeData>& remembered_ranges() {
+    return remembered_ranges_;
+  }
 #endif  // defined(CPPGC_YOUNG_GENERATION)
 
   size_t ObjectPayloadSize() const;
@@ -260,6 +271,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
       allocation_observer_for_PROCESS_HEAP_STATISTICS_;
 #if defined(CPPGC_YOUNG_GENERATION)
   std::set<void*> remembered_slots_;
+  std::map<void*, RememberedRangeData> remembered_ranges_;
 #endif
 
   size_t no_gc_scope_ = 0;
