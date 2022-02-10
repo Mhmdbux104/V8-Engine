@@ -52,6 +52,24 @@
       "parentUuid": "a9e0c0d6_efd81d4c",
       "revId": "c906d09e58a10dc1e52ea49a808b8a1b3d0e5471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe9bbed_8f220517",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-10T21:46:36Z",
+      "side": 1,
+      "message": "Good suggestion. I added UnsafeDisableChecksumVerification for RegExp. For uri.cc I was able to refactor it to avoid the problem by throwing the exception outside of the DisallowGC loop.",
+      "parentUuid": "14c46dd7_8bd06646",
+      "revId": "c906d09e58a10dc1e52ea49a808b8a1b3d0e5471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
