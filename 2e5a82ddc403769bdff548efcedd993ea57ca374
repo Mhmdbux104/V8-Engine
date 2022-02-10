@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b06c16_aaf1e9a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-10T07:56:55Z",
+      "side": 1,
+      "message": "Thanks Jakob! I think this patch introduces negligible overhead in general, and significantly improves performance in a very specialized case that function\u0027s SFI has OSR cache.\nI created two pinpoint jobs for JetStream2/Speedometer2 test result just now, let\u0027s wait for the test result.\nhttps://pinpoint-dot-chromeperf.appspot.com/job/149420dc8a0000\nhttps://pinpoint-dot-chromeperf.appspot.com/job/1544597c8a0000",
+      "parentUuid": "adb02bdc_c7501004",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79438c0_4c92316b",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-10T07:00:14Z",
       "side": 1,
       "message": "I\u0027m a bit concerned the work done in this new branch will slow down the runtime profiler in the general case, and only a very specialized case will benefit. What do JetStream2/Speedometer2 results look like?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a832ee_62d9965b",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-10T07:56:55Z",
+      "side": 1,
+      "message": "In the general case, the function\u0027s SFI doesn\u0027t have OSR cache, the overhead is executing \"if (V8_UNLIKELY(function.shared().osr_code_cache_status() \u003e kNoOSRCodeCache) \u0026\u0026 frame-\u003eis_unoptimized())\" per profiler tick, I think it\u0027s not so heavy overhead.\nI didn\u0027t see big performance impact to overall score of JetStream2/Speedometer2 in my local test, as said in git commit log, JetStream2 case gaussian-blur can be improved by ~3%.",
+      "parentUuid": "f79438c0_4c92316b",
       "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
