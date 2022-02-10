@@ -84,6 +84,24 @@
       "message": "I guess once you acquired the lock CAS loop is no longer necessary and you can already return the result.",
       "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3226e7_b8bc60d0",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T09:46:21Z",
+      "side": 1,
+      "message": "Ah yes, good point! Although then I\u0027d need to duplicate the allocation logic (i.e. load the next freelist head from the current element). Not sure it\u0027s worth the additional LoCs?",
+      "parentUuid": "80f3bdb1_0717df5a",
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
