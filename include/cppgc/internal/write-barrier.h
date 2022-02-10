@@ -80,9 +80,19 @@ class V8_EXPORT WriteBarrier final {
 #if defined(CPPGC_YOUNG_GENERATION)
   static V8_INLINE void GenerationalBarrier(const Params& params,
                                             const void* slot);
-#else   // !CPPGC_YOUNG_GENERATION
+  static V8_INLINE void GenerationalBarrierForObject(const Params& params,
+                                                     const void* object,
+                                                     TraceCallback);
+  static V8_INLINE void GenerationalBarrierForPotentiallyLargeObject(
+      const Params& params, const void* object);
+#else  // !CPPGC_YOUNG_GENERATION
   static V8_INLINE void GenerationalBarrier(const Params& params,
                                             const void* slot) {}
+  static V8_INLINE void GenerationalBarrierForObject(const Params& params,
+                                                     const void* object,
+                                                     TraceCallback) {}
+  static V8_INLINE void GenerationalBarrierForPotentiallyLargeObject(
+      const Params& params, const void* object) {}
 #endif  // CPPGC_YOUNG_GENERATION
 
 #if V8_ENABLE_CHECKS
@@ -120,8 +130,13 @@ class V8_EXPORT WriteBarrier final {
 #if defined(CPPGC_YOUNG_GENERATION)
   static CagedHeapLocalData& GetLocalData(HeapHandle&);
   static void GenerationalBarrierSlow(const CagedHeapLocalData& local_data,
-                                      const AgeTable& ageTable,
+                                      const AgeTable& age_table,
                                       const void* slot, uintptr_t value_offset);
+  static void GenerationalBarrierForObjectSlow(
+      const CagedHeapLocalData& local_data, const AgeTable& age_table,
+      const void* object, TraceCallback trace_callback);
+  static void GenerationalBarrierForPotentiallyLargeObjectSlow(
+      const CagedHeapLocalData& local_data, const void* object);
 #endif  // CPPGC_YOUNG_GENERATION
 
   static AtomicEntryFlag incremental_or_concurrent_marking_flag_;
@@ -402,6 +417,37 @@ void WriteBarrier::GenerationalBarrier(const Params& params, const void* slot) {
   if (V8_LIKELY(age_table[params.slot_offset] == AgeTable::Age::kYoung)) return;
 
   GenerationalBarrierSlow(local_data, age_table, slot, params.value_offset);
+}
+
+// static
+void WriteBarrier::GenerationalBarrierForObject(const Params& params,
+                                                const void* object,
+                                                TraceCallback trace_callback) {
+  CheckParams(Type::kGenerational, params);
+
+  const CagedHeapLocalData& local_data = params.caged_heap();
+  const AgeTable& age_table = local_data.age_table;
+
+  // Bail out if the slot is in young generation.
+  if (V8_LIKELY(age_table[params.slot_offset] == AgeTable::Age::kYoung)) return;
+
+  GenerationalBarrierForObjectSlow(local_data, age_table, object,
+                                   trace_callback);
+}
+
+// static
+void WriteBarrier::GenerationalBarrierForPotentiallyLargeObject(
+    const Params& params, const void* object) {
+  CheckParams(Type::kGenerational, params);
+
+  const CagedHeapLocalData& local_data = params.caged_heap();
+  const AgeTable& age_table = local_data.age_table;
+
+  // Assume that if the first element is in young generation, the whole range is
+  // in young generation.
+  if (V8_LIKELY(age_table[params.slot_offset] == AgeTable::Age::kYoung)) return;
+
+  GenerationalBarrierForPotentiallyLargeObjectSlow(local_data, object);
 }
 
 #endif  // !CPPGC_YOUNG_GENERATION

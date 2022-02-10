@@ -149,6 +149,36 @@ class HeapConsistency final {
     internal::WriteBarrier::GenerationalBarrier(params, slot);
   }
 
+  /**
+   * Generational barrier for object containing slots. The object is traced
+   * using the custom trace-callback.
+   *
+   * \param params The parameters retrieved from `GetWriteBarrierType()`.
+   * \param object Object containing slots.
+   * \param trace_callback The custom trace callback invoked for the object.
+   */
+  static V8_INLINE void GenerationalBarrierForObject(
+      const WriteBarrierParams& params, const void* object,
+      TraceCallback trace_callback) {
+    internal::WriteBarrier::GenerationalBarrierForObject(params, object,
+                                                         trace_callback);
+  }
+
+  /**
+   * Generational barrier for potentially large objects that contain slots.
+   *
+   * \param params The parameters retrieved from `GetWriteBarrierType()`.
+   * \param first_element Pointer to the first slot-like element that should be
+   *   processed.
+   * \param element_size Size of the element in bytes.
+   * \param trace_callback The trace callback invoked for each element.
+   */
+  static V8_INLINE void GenerationalBarrierForPotentiallyLargeObject(
+      const WriteBarrierParams& params, const void* object) {
+    internal::WriteBarrier::GenerationalBarrierForPotentiallyLargeObject(
+        params, object);
+  }
+
  private:
   HeapConsistency() = delete;
 };

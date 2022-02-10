@@ -321,6 +321,73 @@ TEST_F(MinorGCTest, RememberedSetInvalidationOnShrink) {
   CollectMinor();
 }
 
+namespace {
+
+struct InlinedObject {
+  void Trace(cppgc::Visitor* v) const { v->Trace(ref); }
+
+  Member<Small> ref;
+};
+
+class GCedWithInlinedArray : public GarbageCollected<GCedWithInlinedArray> {
+ public:
+  static constexpr size_t kNumReferences = 4;
+
+  void SetInPlace(Small* value) { new (&objects[2].ref) Member<Small>(value); }
+
+  void Trace(cppgc::Visitor* v) const {
+    for (size_t i = 0; i < kNumReferences; ++i) {
+      v->Trace(objects[i]);
+    }
+  }
+
+  InlinedObject objects[kNumReferences];
+};
+
+using WriteBarrierParams = subtle::HeapConsistency::WriteBarrierParams;
+using WriteBarrierType = subtle::HeapConsistency::WriteBarrierType;
+using subtle::HeapConsistency;
+
+}  // namespace
+
+TEST_F(MinorGCTest, GenerationalBarrierRangeTriggersWhenMarkingIsOff) {
+  Persistent<GCedWithInlinedArray> object1 =
+      MakeGarbageCollected<GCedWithInlinedArray>(GetAllocationHandle());
+  auto& object1_hoh = HeapObjectHeader::FromObject(object1);
+  EXPECT_TRUE(object1_hoh.IsYoung());
+
+  CollectMinor();
+
+  EXPECT_FALSE(object1_hoh.IsYoung());
+
+  WriteBarrierParams params;
+  {
+    EXPECT_EQ(WriteBarrierType::kGenerational,
+              HeapConsistency::GetWriteBarrierType(
+                  object1->objects, params, [this]() -> HeapHandle& {
+                    return GetHeap()->GetHeapHandle();
+                  }));
+  }
+
+  auto* object2 = MakeGarbageCollected<Small>(GetAllocationHandle());
+  object1->SetInPlace(object2);
+
+  const auto& remembered_objects = Heap::From(GetHeap())->remembered_objects();
+  EXPECT_EQ(0u, remembered_objects.count(object1));
+
+  HeapConsistency::GenerationalBarrierForPotentiallyLargeObject(
+      params, object1->objects);
+  EXPECT_EQ(1u, remembered_objects.count(object1->objects));
+
+  auto& object2_hoh = HeapObjectHeader::FromObject(object2);
+  EXPECT_TRUE(object2_hoh.IsYoung());
+
+  CollectMinor();
+
+  EXPECT_EQ(0u, remembered_objects.count(object1));
+  EXPECT_FALSE(object2_hoh.IsYoung());
+}
+
 }  // namespace internal
 }  // namespace cppgc
 
