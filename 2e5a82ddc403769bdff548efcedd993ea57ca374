@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6599c60_db21cbcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-10T01:43:25Z",
+      "side": 1,
+      "message": "Hi Jakob, Leszek, I handled your review comments, could you please have a review?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
