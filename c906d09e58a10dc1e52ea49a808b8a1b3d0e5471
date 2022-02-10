@@ -16,6 +16,24 @@
       "message": "jgruber@, I\u0027d like to be able to land this slow DCHECK that asserts that the contents of a FlatContent doesn\u0027t change during its lifetime. But I\u0027m not sure if it\u0027s possible with the way RegExp interrupts work.\n\nFor example, https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8822657399119023441/+/u/Check/RegExpInterruptAndMakeSubjectOne... fails because IrregexpInterpreter::MatchInternal has a reference to a FlatContent whose owner string gets migrated to an external string while the reference is still held. How is this supposed to work?",
       "revId": "c906d09e58a10dc1e52ea49a808b8a1b3d0e5471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e0c0d6_efd81d4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-10T01:42:37Z",
+      "side": 1,
+      "message": "The link above failed to auto-link correctly. The \u0027...\u0027 is actually part of the URL.",
+      "parentUuid": "8418dcde_cd314b3b",
+      "revId": "c906d09e58a10dc1e52ea49a808b8a1b3d0e5471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
