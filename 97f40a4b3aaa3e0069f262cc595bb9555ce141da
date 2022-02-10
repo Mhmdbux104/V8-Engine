@@ -16,6 +16,167 @@
       "message": "PTAL again.",
       "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb272e3e_1e807815",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "Not for this CL: Is |start_counter_| still needed? Can we use |start_of_observable_pause_| instead? We can remove it in a followup if it\u0027s not needed.",
+      "range": {
+        "startLine": 270,
+        "startChar": 15,
+        "endLine": 270,
+        "endChar": 29
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57df31e_4a6b5609",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "Can these updates move to StartAtomicPause (or some other method)?",
+      "range": {
+        "startLine": 284,
+        "startChar": 41,
+        "endLine": 284,
+        "endChar": 49
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28b3af5_6ac3c40d",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "nit: current_.state !\u003d Event::State::NOT_RUNNING?",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 67
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8613c64_80b558a9",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "Please add a TODO that we should change this later (ok to keep it for now so let the tests pass).",
+      "range": {
+        "startLine": 347,
+        "startChar": 28,
+        "endLine": 347,
+        "endChar": 54
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e62c65_8fa271de",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "The current event should not rely on StartObservablePause anymore. See comment in heap.cc.",
+      "range": {
+        "startLine": 351,
+        "startChar": 57,
+        "endLine": 351,
+        "endChar": 77
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e38f1be_39f14513",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "Please add a TODO here as well that we should set this field in StopCycle.",
+      "range": {
+        "startLine": 409,
+        "startChar": 11,
+        "endLine": 409,
+        "endChar": 19
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2566a17_edb7c1f5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T11:40:06Z",
+      "side": 1,
+      "message": "Can we call this from/after StartAtomicPause? The cycle should not rely on observable pause.\nnit: Then you could also call it without checking if incremental marking was running because at worst it would just overwrite the fields with the exact same values.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 16,
+        "endLine": 1756,
+        "endChar": 34
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
