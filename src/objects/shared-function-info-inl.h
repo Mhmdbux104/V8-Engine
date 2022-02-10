@@ -302,6 +302,16 @@ BailoutReason SharedFunctionInfo::disabled_optimization_reason() const {
   return DisabledOptimizationReasonBits::decode(flags(kRelaxedLoad));
 }
 
+OSRCodeCacheStatus SharedFunctionInfo::osr_code_cache_status() const {
+  return OsrCodeCacheStatusBits::decode(flags(kRelaxedLoad));
+}
+
+void SharedFunctionInfo::set_osr_code_cache_status(OSRCodeCacheStatus status) {
+  int hints = flags(kRelaxedLoad);
+  hints = OsrCodeCacheStatusBits::update(hints, status);
+  set_flags(hints, kRelaxedStore);
+}
+
 LanguageMode SharedFunctionInfo::language_mode() const {
   STATIC_ASSERT(LanguageModeSize == 2);
   return construct_language_mode(IsStrictBit::decode(flags(kRelaxedLoad)));
