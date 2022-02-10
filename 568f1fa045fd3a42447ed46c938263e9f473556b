@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54216390_4cadebd5",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-10T05:56:00Z",
+      "side": 1,
+      "message": "Style nit:\n\n```\nHandle\u003cBreakPoint\u003e instrumentation_break_point;\nif (GetInstrumentationBreakPoint(debug_info, \u0026location).ToHandle(\u0026instrumentation_break_point)) {\n  OnInstrumentationBreak(instrumentation_break_point);\n}\n```",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16e52bb4_0cbcf4c2",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-10T05:56:00Z",
+      "side": 1,
+      "message": "Nit: Can we pass `location` as `const BreakLocation\u0026` instead? I was a bit confused at the call site why we pass it by non-const pointer, wondering why this function has to be able to mutate.",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4dc9a6a_f2cc2093",
         "filename": "src/debug/debug.cc",
         "patchSetId": 17
@@ -100,6 +134,23 @@
         "endLine": 2519,
         "endChar": 67
       },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ef6803b_e7088e13",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-10T05:56:00Z",
+      "side": 1,
+      "message": "Maybe we should use `-1` here to leave the positive range for regular breakpoint IDs.",
       "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
