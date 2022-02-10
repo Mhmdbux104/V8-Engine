@@ -16,6 +16,24 @@
       "message": "I wanted to use the \"real\" types here (mach_port_t, zx_handle_t, HANDLE), but those require pulling in quite a few header files. Additionally, pulling in \u003cwindows.h\u003e causes build failures because some unrelated type in V8 then collides with something defined in windows.h...",
       "revId": "b6d9f23bae8574c8a5b02c06b522f1d3ad779ee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a68c23b_f30d9b44",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T08:19:31Z",
+      "side": 1,
+      "message": "On this CL it seems fine as it is used in an opague way.\n\nI wonder how this will used externally though, see below.",
+      "parentUuid": "4f15e9da_1b387701",
+      "revId": "b6d9f23bae8574c8a5b02c06b522f1d3ad779ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

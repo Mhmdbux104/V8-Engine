@@ -52,6 +52,92 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3e4672_2a2d2a34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T08:19:31Z",
+      "side": 1,
+      "message": "Looking good, only have questions around the API",
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287c7816_8ae2049a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T08:19:31Z",
+      "side": 1,
+      "message": "I don\u0027t see a way to create this from the API. I guess eventually embedders need to find a way to create this handle?\n\nMaybe we should just desribe the types they should map to, and internally assert that sizeof() matches? (I guess we have no problem including the headers internally.)",
+      "range": {
+        "startLine": 718,
+        "startChar": 22,
+        "endLine": 718,
+        "endChar": 48
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62fee388_55ce5111",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T08:19:31Z",
+      "side": 1,
+      "message": "I cannot follow this one here :)",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab5594c_0bfd700f",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T08:19:31Z",
+      "side": 1,
+      "message": "While this should have a bound (depending on the rng), it seems that it could take some unpredictable amount of time. Should we also cap this one?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f429f2d_391f7426",
@@ -162,6 +248,29 @@
         "startChar": 38,
         "endLine": 218,
         "endChar": 64
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90be4990_c89423a9",
+        "filename": "src/base/sanitizer/lsan-virtual-address-space.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T08:19:31Z",
+      "side": 1,
+      "message": "nit: kNullAddress (or just `if (result) {}`)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 16
       },
       "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
