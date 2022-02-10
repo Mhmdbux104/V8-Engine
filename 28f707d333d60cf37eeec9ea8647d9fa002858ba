@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90f31b95_338ae3a7",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:11:41Z",
+      "side": 1,
+      "message": "... and because it\u0027s hard to believe that all of this actually matters, here\u0027s a fix where I got it wrong myself: https://chromium-review.googlesource.com/c/v8/v8/+/3132264\n\nIn this fix I changed (1) from relaxed to acquire, because even without being pedantic about synchronize-with pairing, not having acquire here will allow other stuff to be reordered which can lead to data races in the general case.",
+      "parentUuid": "9475ad86_c0aaf2a6",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "28f707d333d60cf37eeec9ea8647d9fa002858ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d13ce6d3_82290516",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 4
