@@ -120,6 +120,24 @@
       "parentUuid": "4f3226e7_b8bc60d0",
       "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5080e30b_1ef3944e",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T10:27:42Z",
+      "side": 1,
+      "message": "Ah yes, indeed. Another thread not taking the lock could interfere so we still need the CAS. Thanks for checking! :)",
+      "parentUuid": "f4b60ac6_f89073e5",
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
