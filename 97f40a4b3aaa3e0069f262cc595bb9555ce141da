@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3f159d6_318badb7",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T13:18:22Z",
+      "side": 1,
+      "message": "Now that we actually update the reason in `UpdateCurrentEvent()` I think this can actually be reported around `StopCycle()`.",
+      "parentUuid": "b57df31e_4a6b5609",
+      "range": {
+        "startLine": 284,
+        "startChar": 41,
+        "endLine": 284,
+        "endChar": 49
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d28b3af5_6ac3c40d",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 9
