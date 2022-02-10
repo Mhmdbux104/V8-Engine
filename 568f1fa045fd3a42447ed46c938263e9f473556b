@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20dc326_5ac9bf00",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "The function changed a bit now.",
+      "parentUuid": "54216390_4cadebd5",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16e52bb4_0cbcf4c2",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f322719d_f4d7df1d",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16e52bb4_0cbcf4c2",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4dc9a6a_f2cc2093",
@@ -82,6 +118,30 @@
       "writtenOn": "2022-02-09T16:57:44Z",
       "side": 1,
       "message": "Nit: Let us be consistent: breakPoint -\u003e break_point.",
+      "range": {
+        "startLine": 615,
+        "startChar": 29,
+        "endLine": 615,
+        "endChar": 39
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14f8593_653a98f4",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4dc9a6a_f2cc2093",
       "range": {
         "startLine": 615,
         "startChar": 29,
@@ -117,6 +177,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b0d9e96_1f0e8090",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Yes, we essentially never remove instrumentation breakpoints. Or, if we remove it (on the DevTools front-end side), we remove it for all.\n\nHowever, we need to take care of the m_breakpointsOnScriptRun since it is now (as discussed offline), in the way it is at the moment, incorrect. I\u0027ve looked up the usages of instrumentation breakpoints in the vscode extension, and they use the \u0027sourceMapURL\u0027 and the \u0027scriptId\u0027 field of the auxiliary data. For compatibilty we will need to support them still, even if the data is redundant (at script parsed, we already get that info, and the scriptId can be taken from the callframe that is sent).\n\nI\u0027ve moved that logic to assemble the data to the point were we hit the instrumentation breakpoint now (in didPauseOnInstrumentation) and removed the m_breakpointsOnScriptRun.",
+      "parentUuid": "d0101d77_df091b00",
+      "range": {
+        "startLine": 878,
+        "startChar": 4,
+        "endLine": 878,
+        "endChar": 28
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29d97dd8_36e79049",
         "filename": "src/debug/debug.cc",
         "patchSetId": 17
@@ -140,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab52c4d4_95d2c3fd",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "If we only stop on an instrumentation breakpoint, then we take a different path (Break): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/debug.cc;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add;l\u003d446. \n\nWe only get to this path if we come from BreakRightNow (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-debug.cc;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add;l\u003d136) or HandleDebuggerStatement (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-debug.cc;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add;l\u003d136). This happens if there was another reason for triggering the break (e.g. EventListener breakpoint, debugger statement, ..).\n\nSo, if I\u0027m not mistaken we definitely want to stop (except if is_muted \u003d true).",
+      "parentUuid": "29d97dd8_36e79049",
+      "range": {
+        "startLine": 2519,
+        "startChar": 8,
+        "endLine": 2519,
+        "endChar": 67
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ef6803b_e7088e13",
         "filename": "src/debug/debug.h",
         "patchSetId": 17
@@ -151,6 +259,24 @@
       "writtenOn": "2022-02-10T05:56:00Z",
       "side": 1,
       "message": "Maybe we should use `-1` here to leave the positive range for regular breakpoint IDs.",
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e241bf3_e63cb456",
+        "filename": "src/debug/debug.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ef6803b_e7088e13",
       "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +306,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a2e6b6a_cee6f52c",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Yes, it\u0027s always kInstrumentationId. I have removed passing it around before this point, but I still pass it in here. It feels like it\u0027s an implementation detail that we use kInstrumentationId for this (in the back-end) that I don\u0027t want to reveal here. But if you want, I can also remove it here and move the definition of kInstrumentationId to debug-interface.h so that it is accessible.",
+      "parentUuid": "9fc96bf8_9eb84224",
+      "range": {
+        "startLine": 501,
+        "startChar": 3,
+        "endLine": 501,
+        "endChar": 45
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4320742f_b06d3d19",
         "filename": "src/inspector/v8-debugger.cc",
         "patchSetId": 17
@@ -191,6 +341,30 @@
       "writtenOn": "2022-02-09T16:57:44Z",
       "side": 1,
       "message": "Why is this set to true again? As far as I can see, this is not checked later.\n\nAlternatively, could not you just remove the first forEachSession and then check hasAgents after this forEachSession?",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 27
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb3343c9_7b35a511",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "This is a left over, removed it!\n\nI previously merged these two \u0027forEachSessions\u0027 together (that\u0027s why I have the left over here). The reason that I decided to split it again was the `m_pausedContextGroupId` (see ll. 514) setting, which should only be set if we really have agents that are accepting a pause.",
+      "parentUuid": "4320742f_b06d3d19",
       "range": {
         "startLine": 519,
         "startChar": 10,

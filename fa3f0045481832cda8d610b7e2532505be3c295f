@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8da888_cb5939a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Thanks a lot for the thorough reviews! I\u0027ve addressed the comments / added replies. Will add more tests for removing instrumentation breakpoints in a follow up patch (as discussed offline with Benedikt).",
+      "revId": "fa3f0045481832cda8d610b7e2532505be3c295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be29d3e_899b0cd9",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-10T13:30:46Z",
+      "side": 1,
+      "message": "Currently the VS code extension only uses scriptId and sourceMapURL, so we might want to remove url in a separate (follow up) CL, since this info is redundant.",
+      "revId": "fa3f0045481832cda8d610b7e2532505be3c295f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
