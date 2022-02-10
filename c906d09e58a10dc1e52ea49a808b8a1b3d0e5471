@@ -34,6 +34,24 @@
       "parentUuid": "8418dcde_cd314b3b",
       "revId": "c906d09e58a10dc1e52ea49a808b8a1b3d0e5471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c46dd7_8bd06646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T06:22:05Z",
+      "side": 1,
+      "message": "See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-interpreter.cc;l\u003d1081;drc\u003df5274dfe75ea315203cada7ebfe4216cebe19ef3 and https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-interpreter.cc;l\u003d236;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add. We manually relocate the string pointers. After GC the FlatContent is in an invalid state, but is never accessed again. Very similar to the uri.cc situation.\n\nSince these two special cases exist (manual relocs in regexp and exceptions in uri.cc) perhaps we could add a FlatContent::DisableConsistencyCheckForCrazyString()?",
+      "parentUuid": "a9e0c0d6_efd81d4c",
+      "revId": "c906d09e58a10dc1e52ea49a808b8a1b3d0e5471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
