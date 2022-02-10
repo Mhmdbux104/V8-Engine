@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9687c286_7315d205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-10T01:09:12Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "4ff069434156ccd7a7271d421ce74ad33a8cf6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b088d140_e60a2dc4",
         "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
         "patchSetId": 3
