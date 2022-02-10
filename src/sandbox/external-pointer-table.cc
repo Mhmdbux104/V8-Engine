@@ -15,6 +15,8 @@
 namespace v8 {
 namespace internal {
 
+STATIC_ASSERT(sizeof(ExternalPointerTable) == ExternalPointerTable::kSize);
+
 // static
 uint32_t ExternalPointerTable::AllocateEntry(ExternalPointerTable* table) {
   return table->Allocate();
@@ -54,9 +56,11 @@ uint32_t ExternalPointerTable::Sweep(Isolate* isolate) {
   return num_active_entries;
 }
 
-void ExternalPointerTable::Grow() {
+uint32_t ExternalPointerTable::Grow() {
   // Freelist should be empty.
   DCHECK_EQ(0, freelist_head_);
+  // Mutex must be held when calling this method.
+  DCHECK(!mutex_->TryLock());
 
   // Grow the table by one block.
   uint32_t old_capacity = capacity_;
@@ -78,7 +82,9 @@ void ExternalPointerTable::Grow() {
     store(i, make_freelist_entry(i + 1));
   }
   store(last, make_freelist_entry(0));
+
   freelist_head_ = start;
+  return freelist_head_;
 }
 
 }  // namespace internal
