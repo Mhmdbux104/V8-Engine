@@ -124,6 +124,35 @@ BreakLocation BreakLocation::FromFrame(Handle<DebugInfo> debug_info,
   return it.GetBreakLocation();
 }
 
+MaybeHandle<FixedArray> Debug::CheckBreakPointsForLocations(
+    Handle<DebugInfo> debug_info, std::vector<BreakLocation>& break_locations,
+    bool* has_break_points) {
+  Handle<FixedArray> break_points_hit = isolate_->factory()->NewFixedArray(
+      debug_info->GetBreakPointCount(isolate_));
+  int break_points_hit_count = 0;
+  bool has_break_points_at_all = false;
+  for (size_t i = 0; i < break_locations.size(); i++) {
+    bool location_has_break_points;
+    MaybeHandle<FixedArray> check_result = CheckBreakPoints(
+        debug_info, &break_locations[i], &location_has_break_points);
+    has_break_points_at_all |= location_has_break_points;
+    if (!check_result.is_null()) {
+      Handle<FixedArray> break_points_current_hit =
+          check_result.ToHandleChecked();
+      int num_objects = break_points_current_hit->length();
+      for (int j = 0; j < num_objects; ++j) {
+        break_points_hit->set(break_points_hit_count++,
+                              break_points_current_hit->get(j));
+      }
+    }
+  }
+  *has_break_points = has_break_points_at_all;
+  if (break_points_hit_count == 0) return {};
+
+  break_points_hit->Shrink(isolate_, break_points_hit_count);
+  return break_points_hit;
+}
+
 void BreakLocation::AllAtCurrentStatement(
     Handle<DebugInfo> debug_info, JavaScriptFrame* frame,
     std::vector<BreakLocation>* result_out) {
@@ -443,6 +472,18 @@ void Debug::Unload() {
   debug_delegate_ = nullptr;
 }
 
+void Debug::OnInstrumentationBreak() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
+  if (!debug_delegate_) return;
+  DCHECK(in_debug_scope());
+  HandleScope scope(isolate_);
+  DisableBreak no_recursive_break(this);
+
+  Handle<Context> native_context(isolate_->native_context());
+  debug_delegate_->BreakOnInstrumentation(v8::Utils::ToLocal(native_context),
+                                          kInstrumentationId);
+}
+
 void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   // Just continue if breaks are disabled or debugger cannot be loaded.
@@ -461,10 +502,14 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
 
   // Find the break location where execution has stopped.
   BreakLocation location = BreakLocation::FromFrame(debug_info, frame);
+  if (IsBreakOnInstrumentation(debug_info, location)) {
+    OnInstrumentationBreak();
+  }
 
   // Find actual break points, if any, and trigger debug break event.
+  bool has_break_points;
   MaybeHandle<FixedArray> break_points_hit =
-      CheckBreakPoints(debug_info, &location);
+      CheckBreakPoints(debug_info, &location, &has_break_points);
   if (!break_points_hit.is_null() || break_on_next_function_call()) {
     StepAction lastStepAction = last_step_action();
     // Clear all current stepping setup.
@@ -552,19 +597,54 @@ void Debug::Break(JavaScriptFrame* frame, Handle<JSFunction> break_target) {
   }
 }
 
+bool Debug::IsBreakOnInstrumentation(Handle<DebugInfo> debug_info,
+                                     const BreakLocation& location) {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
+  bool has_break_points_to_check =
+      break_points_active_ && location.HasBreakPoint(isolate_, debug_info);
+  if (!has_break_points_to_check) return {};
+
+  Handle<Object> break_points =
+      debug_info->GetBreakPoints(isolate_, location.position());
+  DCHECK(!break_points->IsUndefined(isolate_));
+  if (!break_points->IsFixedArray()) {
+    const Handle<BreakPoint> break_point =
+        Handle<BreakPoint>::cast(break_points);
+    if (break_point->id() == kInstrumentationId) {
+      return true;
+    }
+    return false;
+  }
+
+  Handle<FixedArray> array(FixedArray::cast(*break_points), isolate_);
+  for (int i = 0; i < array->length(); ++i) {
+    const Handle<BreakPoint> break_point =
+        Handle<BreakPoint>::cast(handle(array->get(i), isolate_));
+    if (break_point->id() == kInstrumentationId) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // Find break point objects for this location, if any, and evaluate them.
 // Return an array of break point objects that evaluated true, or an empty
 // handle if none evaluated true.
+// has_break_points will be true, if there is any (non-instrumentation)
+// breakpoint.
 MaybeHandle<FixedArray> Debug::CheckBreakPoints(Handle<DebugInfo> debug_info,
                                                 BreakLocation* location,
                                                 bool* has_break_points) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   bool has_break_points_to_check =
       break_points_active_ && location->HasBreakPoint(isolate_, debug_info);
-  if (has_break_points) *has_break_points = has_break_points_to_check;
-  if (!has_break_points_to_check) return {};
+  if (!has_break_points_to_check) {
+    *has_break_points = false;
+    return {};
+  }
 
-  return Debug::GetHitBreakPoints(debug_info, location->position());
+  return Debug::GetHitBreakPoints(debug_info, location->position(),
+                                  has_break_points);
 }
 
 bool Debug::IsMutedAtCurrentLocation(JavaScriptFrame* frame) {
@@ -595,31 +675,8 @@ MaybeHandle<FixedArray> Debug::GetHitBreakpointsAtCurrentStatement(
   DebugScope debug_scope(this);
   std::vector<BreakLocation> break_locations;
   BreakLocation::AllAtCurrentStatement(debug_info, frame, &break_locations);
-
-  Handle<FixedArray> break_points_hit = isolate_->factory()->NewFixedArray(
-      debug_info->GetBreakPointCount(isolate_));
-  int break_points_hit_count = 0;
-  bool has_break_points_at_all = false;
-  for (size_t i = 0; i < break_locations.size(); i++) {
-    bool location_has_break_points;
-    MaybeHandle<FixedArray> check_result = CheckBreakPoints(
-        debug_info, &break_locations[i], &location_has_break_points);
-    has_break_points_at_all |= location_has_break_points;
-    if (!check_result.is_null()) {
-      Handle<FixedArray> break_points_current_hit =
-          check_result.ToHandleChecked();
-      int num_objects = break_points_current_hit->length();
-      for (int j = 0; j < num_objects; ++j) {
-        break_points_hit->set(break_points_hit_count++,
-                              break_points_current_hit->get(j));
-      }
-    }
-  }
-  *has_break_points = has_break_points_at_all;
-  if (break_points_hit_count == 0) return {};
-
-  break_points_hit->Shrink(isolate_, break_points_hit_count);
-  return break_points_hit;
+  return CheckBreakPointsForLocations(debug_info, break_locations,
+                                      has_break_points);
 }
 
 // Check whether a single break point object is triggered.
@@ -627,6 +684,11 @@ bool Debug::CheckBreakPoint(Handle<BreakPoint> break_point,
                             bool is_break_at_entry) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   HandleScope scope(isolate_);
+
+  // Instrumentation breakpoints are handled separately.
+  if (break_point->id() == kInstrumentationId) {
+    return false;
+  }
 
   if (!break_point->condition().length()) return true;
   Handle<String> condition(break_point->condition(), isolate_);
@@ -805,9 +867,14 @@ int Debug::GetFunctionDebuggingId(Handle<JSFunction> function) {
 }
 
 bool Debug::SetBreakpointForFunction(Handle<SharedFunctionInfo> shared,
-                                     Handle<String> condition, int* id) {
+                                     Handle<String> condition, int* id,
+                                     BreakPointKind kind) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
-  *id = ++thread_local_.last_breakpoint_id_;
+  if (kind == kInstrumentation) {
+    *id = kInstrumentationId;
+  } else {
+    *id = ++thread_local_.last_breakpoint_id_;
+  }
   Handle<BreakPoint> breakpoint =
       isolate_->factory()->NewBreakPoint(*id, condition);
   int source_position = 0;
@@ -834,14 +901,16 @@ void Debug::RemoveBreakpoint(int id) {
 }
 
 #if V8_ENABLE_WEBASSEMBLY
-void Debug::SetOnEntryBreakpointForWasmScript(Handle<Script> script, int* id) {
+void Debug::SetInstrumentationBreakpointForWasmScript(Handle<Script> script,
+                                                      int* id) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   DCHECK_EQ(Script::TYPE_WASM, script->type());
-  *id = ++thread_local_.last_breakpoint_id_;
+  *id = kInstrumentationId;
+
   Handle<BreakPoint> break_point = isolate_->factory()->NewBreakPoint(
       *id, isolate_->factory()->empty_string());
   RecordWasmScriptWithBreakpoints(script);
-  WasmScript::SetBreakPointOnEntry(script, break_point);
+  WasmScript::SetInstrumentationBreakpoint(script, break_point);
 }
 
 void Debug::RemoveBreakpointForWasmScript(Handle<Script> script, int id) {
@@ -942,14 +1011,17 @@ bool Debug::IsBreakOnException(ExceptionBreakType type) {
 }
 
 MaybeHandle<FixedArray> Debug::GetHitBreakPoints(Handle<DebugInfo> debug_info,
-                                                 int position) {
+                                                 int position,
+                                                 bool* has_break_points) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   Handle<Object> break_points = debug_info->GetBreakPoints(isolate_, position);
   bool is_break_at_entry = debug_info->BreakAtEntry();
   DCHECK(!break_points->IsUndefined(isolate_));
   if (!break_points->IsFixedArray()) {
-    if (!CheckBreakPoint(Handle<BreakPoint>::cast(break_points),
-                         is_break_at_entry)) {
+    const Handle<BreakPoint> break_point =
+        Handle<BreakPoint>::cast(break_points);
+    *has_break_points = break_point->id() != kInstrumentationId;
+    if (!CheckBreakPoint(break_point, is_break_at_entry)) {
       return {};
     }
     Handle<FixedArray> break_points_hit = isolate_->factory()->NewFixedArray(1);
@@ -962,10 +1034,12 @@ MaybeHandle<FixedArray> Debug::GetHitBreakPoints(Handle<DebugInfo> debug_info,
   Handle<FixedArray> break_points_hit =
       isolate_->factory()->NewFixedArray(num_objects);
   int break_points_hit_count = 0;
+  *has_break_points = false;
   for (int i = 0; i < num_objects; ++i) {
-    Handle<Object> break_point(array->get(i), isolate_);
-    if (CheckBreakPoint(Handle<BreakPoint>::cast(break_point),
-                        is_break_at_entry)) {
+    Handle<BreakPoint> break_point =
+        Handle<BreakPoint>::cast(handle(array->get(i), isolate_));
+    *has_break_points |= break_point->id() != kInstrumentationId;
+    if (CheckBreakPoint(break_point, is_break_at_entry)) {
       break_points_hit->set(break_points_hit_count++, *break_point);
     }
   }
@@ -2416,12 +2490,29 @@ void Debug::HandleDebugBreak(IgnoreBreakMode ignore_break_mode,
                               ? IsBlackboxed(shared)
                               : AllFramesOnStackAreBlackboxed();
       if (ignore_break) return;
-      // Don't stop if the break location is muted.
-      bool has_break_points;
-      break_points =
-          GetHitBreakpointsAtCurrentStatement(it.frame(), &has_break_points);
-      bool is_muted = has_break_points && break_points.is_null();
-      if (is_muted) return;
+      if (function->shared().HasBreakInfo()) {
+        Handle<DebugInfo> debug_info(function->shared().GetDebugInfo(),
+                                     isolate_);
+        // Enter the debugger.
+        DebugScope debug_scope(this);
+
+        std::vector<BreakLocation> break_locations;
+        BreakLocation::AllAtCurrentStatement(debug_info, it.frame(),
+                                             &break_locations);
+
+        for (size_t i = 0; i < break_locations.size(); i++) {
+          if (IsBreakOnInstrumentation(debug_info, break_locations[i])) {
+            OnInstrumentationBreak();
+            break;
+          }
+        }
+
+        bool has_break_points;
+        break_points = CheckBreakPointsForLocations(debug_info, break_locations,
+                                                    &has_break_points);
+        bool is_muted = has_break_points && break_points.is_null();
+        if (is_muted) return;
+      }
     }
   }
 
