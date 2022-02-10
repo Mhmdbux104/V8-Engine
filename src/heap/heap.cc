@@ -726,9 +726,11 @@ class Heap::AllocationTrackerForDebugging final
 
   explicit AllocationTrackerForDebugging(Heap* heap) : heap_(heap) {
     CHECK(IsNeeded());
+    heap_->AddHeapObjectAllocationTracker(this);
   }
 
   ~AllocationTrackerForDebugging() final {
+    heap_->RemoveHeapObjectAllocationTracker(this);
     if (FLAG_verify_predictable || FLAG_fuzzer_gc_analysis) {
       PrintAllocationsHash();
     }
