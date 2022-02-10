@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40cc4ec5_e24ccafa",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T08:36:54Z",
+      "side": 1,
+      "message": "Makes sense, thanks! So my cheap fix is to just turn it into base::Mutex* and so we again have kSystemPointerSize. What do you think of that?",
+      "parentUuid": "a6115c8d_2cc09e21",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 77
+      },
+      "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "069aacf2_815afa7e",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 2
