@@ -728,6 +728,40 @@ String::FlatContent String::GetFlatContent(
   return GetFlatContent(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
+String::FlatContent::FlatContent(const uint8_t* start, int length,
+                                 const DisallowGarbageCollection& no_gc)
+    : onebyte_start(start), length_(length), state_(ONE_BYTE), no_gc_(no_gc) {
+#ifdef ENABLE_SLOW_DCHECKS
+  checksum_ = ComputeChecksum();
+#endif
+}
+
+String::FlatContent::FlatContent(const base::uc16* start, int length,
+                                 const DisallowGarbageCollection& no_gc)
+    : twobyte_start(start), length_(length), state_(TWO_BYTE), no_gc_(no_gc) {
+#ifdef ENABLE_SLOW_DCHECKS
+  checksum_ = ComputeChecksum();
+#endif
+}
+
+String::FlatContent::~FlatContent() {
+  // When ENABLE_SLOW_DCHECKS, check the string contents did not change during
+  // the lifetime of the FlatContent. To avoid extra memory use, only the hash
+  // is checked instead of snapshotting the full character data.
+  SLOW_DCHECK(checksum_ == ComputeChecksum());
+}
+
+uint32_t String::FlatContent::ComputeChecksum() const {
+#ifdef ENABLE_SLOW_DCHECKS
+  constexpr uint64_t hashseed = 0;
+  if (state_ == ONE_BYTE) {
+    return StringHasher::HashSequentialString(onebyte_start, length_, hashseed);
+  }
+  DCHECK_EQ(TWO_BYTE, state_);
+  return StringHasher::HashSequentialString(twobyte_start, length_, hashseed);
+#endif
+}
+
 String::FlatContent String::GetFlatContent(
     const DisallowGarbageCollection& no_gc,
     const SharedStringAccessGuardIfNeeded& access_guard) {
