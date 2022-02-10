@@ -16,6 +16,23 @@
       "message": "Still need a LGTM from ast owners - Marja, can you take a look again? Thanks!",
       "revId": "02731b5f9165f0aa6c2103c0ef58a78accef9e77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f6d883_db78c7c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-10T07:25:07Z",
+      "side": 1,
+      "message": "ast rubberstamp lgtm",
+      "revId": "02731b5f9165f0aa6c2103c0ef58a78accef9e77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
