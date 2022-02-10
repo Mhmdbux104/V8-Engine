@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71928939_d4eac8d9",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T16:27:36Z",
+      "side": 1,
+      "message": "I agree that callbacks should come back inside the observable pause, but they should all be part of the same observable pause. We should not have nested observable pauses. We can discuss this further after we\u0027re done with this CL.",
+      "parentUuid": "cd705f9b_9671d5ae",
+      "range": {
+        "startLine": 270,
+        "startChar": 15,
+        "endLine": 270,
+        "endChar": 29
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b57df31e_4a6b5609",
@@ -138,6 +162,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2feb587b_d7cf5a04",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T16:27:36Z",
+      "side": 1,
+      "message": "We should definitely move them and decouple reporting from the observable pause (let\u0027s try to treat the observable pause as only a timer if we can).\n\nPersonally, I think it makes sense to report in StopCycle since that\u0027s where we\u0027ll report everything else.\nWhat is the downside of that?",
+      "parentUuid": "5c0085c5_e5cf1a60",
+      "range": {
+        "startLine": 284,
+        "startChar": 41,
+        "endLine": 284,
+        "endChar": 49
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d28b3af5_6ac3c40d",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 9
@@ -173,6 +221,30 @@
       "side": 1,
       "message": "I believe this will work too. In case `current_.state \u003d\u003d Event::State::ATOMIC` at this point, we have a bug. I\u0027ll add that as a separate `DCHECK`.",
       "parentUuid": "d28b3af5_6ac3c40d",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 67
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc83df3a_92972924",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T16:27:36Z",
+      "side": 1,
+      "message": "If we can trigger a scavenge from the full gc atomic pause (or from another scavenge) then that is indeed a bug, but I assume it should already be caught elsewhere regardless of this DCHECK (assuming it\u0027s even technically possible). You can leave this DCHECK as is if that\u0027s not the case and you think it\u0027s more valuable like that.",
+      "parentUuid": "4c3d2d1b_5d621761",
       "range": {
         "startLine": 319,
         "startChar": 28,
@@ -361,6 +433,30 @@
       "side": 1,
       "message": "I don\u0027t think we can call it without checking, because if incremental marking has not been activated, `StartCycle` has not been called yet and the current event is obsolete. We don\u0027t want to update it then.\n\nRegarding moving this to `StartAtomicPause`, I\u0027m not sure and I wouldn\u0027t suggest it for now, unless we have a good reason. This call updates `start_time` and `should_reduce_memory` which in general affect the scheduling of GC.",
       "parentUuid": "d2566a17_edb7c1f5",
+      "range": {
+        "startLine": 1756,
+        "startChar": 16,
+        "endLine": 1756,
+        "endChar": 34
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87990510_99668c51",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-10T16:27:36Z",
+      "side": 1,
+      "message": "The reason for moving this call near `StartAtomicPause` is that the current event should not depend on the observable pause.\n`start_time` should not actually be updated after it is set in `StartCycle`. We only update it right now temporarily since we update it to the start of the observable pause to keep from breaking some tests.\nRegardless, When we get here, we are entering the atomic pause of a full GC and it shouldn\u0027t matter when you update these fields during the atomic pause since we won\u0027t be scheduling another GC during that time.\n\n`StartCycle` should always be called before `StartAtomicPause`. Otherwise you violate the state machine. Given that, if we call `UpdateCurrentEvent` from/after `StartAtomicPause`, we should always have a valid current event.",
+      "parentUuid": "22fb002d_bec35f58",
       "range": {
         "startLine": 1756,
         "startChar": 16,
