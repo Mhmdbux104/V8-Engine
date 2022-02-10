@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9392ed_c657780e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "I left three unresolved comments, in case you want to follow up.\nI also added some `DCHECK`s that we discussed offline.",
+      "revId": "6b3decdb6eb1fc3ae1e57dee72d738917a5aa712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cada8671_969951a6",
@@ -81,6 +98,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae1f1ce_81a32070",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a317b034_0e99e382",
+      "range": {
+        "startLine": 341,
+        "startChar": 14,
+        "endLine": 341,
+        "endChar": 22
+      },
+      "revId": "6b3decdb6eb1fc3ae1e57dee72d738917a5aa712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd45dec_8e31434b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cada8671_969951a6",
+      "range": {
+        "startLine": 341,
+        "startChar": 2,
+        "endLine": 341,
+        "endChar": 11
+      },
+      "revId": "6b3decdb6eb1fc3ae1e57dee72d738917a5aa712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2a2d8c_cdd721ad",
@@ -94,6 +159,30 @@
       "writtenOn": "2022-02-10T11:40:06Z",
       "side": 1,
       "message": "nit:\n```\nbool IsInObservablePause() const {\n  return 0.0 \u003c start_of_observable_pause_;\n}\n```",
+      "range": {
+        "startLine": 346,
+        "startChar": 21,
+        "endLine": 346,
+        "endChar": 47
+      },
+      "revId": "6b3decdb6eb1fc3ae1e57dee72d738917a5aa712",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccbfc3f7_237a3909",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2a2d8c_cdd721ad",
       "range": {
         "startLine": 346,
         "startChar": 21,

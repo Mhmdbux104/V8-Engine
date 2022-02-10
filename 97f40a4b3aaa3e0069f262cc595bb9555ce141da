@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd705f9b_9671d5ae",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "We can remove it, unless we want to put back the prologue/epilogue callbacks inside the observable pause. I kept it because I think that putting the callbacks back is the right thing to do. Then, we will have again nested tracers and we will need a counter; `start_of_observable_pause_` will not be enough.",
+      "parentUuid": "cb272e3e_1e807815",
+      "range": {
+        "startLine": 270,
+        "startChar": 15,
+        "endLine": 270,
+        "endChar": 29
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b57df31e_4a6b5609",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 9
@@ -90,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c0085c5_e5cf1a60",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "I agree with moving them to `StartAtomicPause`, the reason will definitely have been updated there. I think `StopCycle` is too late and I don\u0027t see the reason to wait so long.\n\nLet me know if you want me to move them. This method\u0027s parameters will be removed and they will be added to `StartAtomicPause`.",
+      "parentUuid": "b3f159d6_318badb7",
+      "range": {
+        "startLine": 284,
+        "startChar": 41,
+        "endLine": 284,
+        "endChar": 49
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d28b3af5_6ac3c40d",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 9
@@ -101,6 +149,30 @@
       "writtenOn": "2022-02-10T11:40:06Z",
       "side": 1,
       "message": "nit: current_.state !\u003d Event::State::NOT_RUNNING?",
+      "range": {
+        "startLine": 319,
+        "startChar": 28,
+        "endLine": 319,
+        "endChar": 67
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3d2d1b_5d621761",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "I believe this will work too. In case `current_.state \u003d\u003d Event::State::ATOMIC` at this point, we have a bug. I\u0027ll add that as a separate `DCHECK`.",
+      "parentUuid": "d28b3af5_6ac3c40d",
       "range": {
         "startLine": 319,
         "startChar": 28,
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ed001a0_74a3c31c",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "Done. I did the same in `GCTracer::UpdateCurrentEvent` (line 308 in this patchset).",
+      "parentUuid": "f8613c64_80b558a9",
+      "range": {
+        "startLine": 347,
+        "startChar": 28,
+        "endLine": 347,
+        "endChar": 54
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88e62c65_8fa271de",
@@ -147,6 +243,30 @@
       "writtenOn": "2022-02-10T11:40:06Z",
       "side": 1,
       "message": "The current event should not rely on StartObservablePause anymore. See comment in heap.cc.",
+      "range": {
+        "startLine": 351,
+        "startChar": 57,
+        "endLine": 351,
+        "endChar": 77
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1f48d8_935acd6d",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "I\u0027m removing the reference to `StartObservablePause` from here.",
+      "parentUuid": "88e62c65_8fa271de",
       "range": {
         "startLine": 351,
         "startChar": 57,
@@ -180,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eee411_ca2c07ef",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e38f1be_39f14513",
+      "range": {
+        "startLine": 409,
+        "startChar": 11,
+        "endLine": 409,
+        "endChar": 19
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2566a17_edb7c1f5",
@@ -193,6 +337,30 @@
       "writtenOn": "2022-02-10T11:40:06Z",
       "side": 1,
       "message": "Can we call this from/after StartAtomicPause? The cycle should not rely on observable pause.\nnit: Then you could also call it without checking if incremental marking was running because at worst it would just overwrite the fields with the exact same values.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 16,
+        "endLine": 1756,
+        "endChar": 34
+      },
+      "revId": "97f40a4b3aaa3e0069f262cc595bb9555ce141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fb002d_bec35f58",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-10T16:08:27Z",
+      "side": 1,
+      "message": "I don\u0027t think we can call it without checking, because if incremental marking has not been activated, `StartCycle` has not been called yet and the current event is obsolete. We don\u0027t want to update it then.\n\nRegarding moving this to `StartAtomicPause`, I\u0027m not sure and I wouldn\u0027t suggest it for now, unless we have a good reason. This call updates `start_time` and `should_reduce_memory` which in general affect the scheduling of GC.",
+      "parentUuid": "d2566a17_edb7c1f5",
       "range": {
         "startLine": 1756,
         "startChar": 16,
