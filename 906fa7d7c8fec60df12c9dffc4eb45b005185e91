@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263dbbd2_ca1709a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-10T13:09:04Z",
+      "side": 1,
+      "message": "PTAL. This is the only other python script directly switched by the v8.scripts experiment.",
+      "revId": "906fa7d7c8fec60df12c9dffc4eb45b005185e91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
