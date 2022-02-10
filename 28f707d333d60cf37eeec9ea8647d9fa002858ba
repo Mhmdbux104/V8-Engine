@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc81501e_a2742b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:03:32Z",
+      "side": 1,
+      "message": "The joy of lock free programming :)",
+      "revId": "28f707d333d60cf37eeec9ea8647d9fa002858ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9475ad86_c0aaf2a6",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:03:32Z",
+      "side": 1,
+      "message": "You are using double-checked locking pattern (DCLP), which requires acquire/release semantics to be fully correct. Fortuntaly, this can be achieved with C++11: https://preshing.com/20130930/double-checked-locking-is-fixed-in-cpp11/\n\nThe article also links more articles and is generally a good page to explain all the subtleties around synchronization.\n\nThe fixed pattern should be something like:\n\n```\na \u003d load(acquire).          // (1)\nif (!a) {\n  Lock lock;\n  a \u003d load(relaxed)\n  if (!a) {\n    tmp \u003d CreateA();\n    a.store(tmp, release);  // (2)\n  }\n}\n```\n\nThe (very short) tl;dr:\n- We need a synchronize-with relationship.\n- This works using (a) fences or (b) atomic operations on memory locations using e.g. acq/rel. (No they are not equal.)\n- There\u0027s no synchronize-with relationship between e.g. relaxed/release or acquire/relaxed.\n- (a) isn\u0027t understood by TSAN, so we generally need (b).\n- The store of free list pointer must actually be a release store to prevent reordering of the free list init code (see other comment). This is (2)\n- A release store requires a matching acquire load for a synchronize-with relationship. This is (1).\n\nI am pretty sure we don\u0027t always get it right in (many) other places but for DCLP we there\u0027s good docs on how to get it right with portable C++11, so we should use that.",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "28f707d333d60cf37eeec9ea8647d9fa002858ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d13ce6d3_82290516",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:03:32Z",
+      "side": 1,
+      "message": "This must be a release store, otherwise it may be reordered till at least L79 (not imagining what CPUs can actually do here).",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "28f707d333d60cf37eeec9ea8647d9fa002858ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

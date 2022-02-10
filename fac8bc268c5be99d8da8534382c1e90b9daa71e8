@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d146765_b2c175a3",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:03:32Z",
+      "side": 1,
+      "message": "I see what you mean (exlusiveness). I\u0027d keep it as relaxed read, as it will result in the same instructions anyway and don\u0027t need to tinker with changing between non-atomic and atomic ops on the same memory location which should be UB (internals of std::atomic are generally not known :)) \n\nBefore you ask: Yes we use that actually in many places despite generally being UB, because we don\u0027t have `std::atomic_ref` yet and there\u0027s no good way to do this otherwise. (We do that when we benefit from TSAN reporting non-atomic operations which is not the case here as it\u0027s guarded by a lock.)",
+      "parentUuid": "0abc7906_3bf2b4c8",
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80f3bdb1_0717df5a",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 3
@@ -136,6 +154,52 @@
       "side": 1,
       "message": "Ah yes, indeed. Another thread not taking the lock could interfere so we still need the CAS. Thanks for checking! :)",
       "parentUuid": "f4b60ac6_f89073e5",
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58511548_0209ff4e",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:03:32Z",
+      "side": 1,
+      "message": "nit: `mutex_-\u003eAssertHeld()`?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 8
+      },
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf9b44f_146d04dd",
+        "filename": "src/sandbox/external-pointer-table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-10T12:03:32Z",
+      "side": 1,
+      "message": "nit (feel free to ignore): In other components we sometimes use the suffix \"Safe\" or some other way to denote that the methods are safe to be called from other threads.",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 20
+      },
       "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
