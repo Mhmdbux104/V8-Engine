@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ae8524_16e423b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-10T09:37:49Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0abc7906_3bf2b4c8",
@@ -48,6 +65,23 @@
       "writtenOn": "2022-02-10T08:39:57Z",
       "side": 1,
       "message": "I guess strictly speaking this doesn\u0027t need to be an atomic load since the lock is held. But I guess it doesn\u0027t really matter?",
+      "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80f3bdb1_0717df5a",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-10T09:37:49Z",
+      "side": 1,
+      "message": "I guess once you acquired the lock CAS loop is no longer necessary and you can already return the result.",
       "revId": "fac8bc268c5be99d8da8534382c1e90b9daa71e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
