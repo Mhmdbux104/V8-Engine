@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d6421ef_d08fdf03",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T10:15:17Z",
+      "side": 1,
+      "message": "Ah yep! Is that roughly what you had in mind: https://chromium-review.googlesource.com/c/v8/v8/+/3448381/3..4 ?",
+      "parentUuid": "0147f2e6_fa2e5736",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 77
+      },
+      "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "069aacf2_815afa7e",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 2
