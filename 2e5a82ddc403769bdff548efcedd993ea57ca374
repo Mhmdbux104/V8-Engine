@@ -16,6 +16,108 @@
       "message": "Hi Jakob, Leszek, I handled your review comments, could you please have a review?",
       "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb02bdc_c7501004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T07:00:14Z",
+      "side": 1,
+      "message": "Thanks Tao. I have more comments below, but before you address them, let\u0027s please make sure this actually improves performance in general (my first comment below).",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79438c0_4c92316b",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T07:00:14Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned the work done in this new branch will slow down the runtime profiler in the general case, and only a very specialized case will benefit. What do JetStream2/Speedometer2 results look like?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b94ac3_daf81723",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T07:00:14Z",
+      "side": 1,
+      "message": "Why fetch the bytecode from `function.shared().GetBytecodeArray` instead of using the `bytecode` parameter?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9789e35d_fd7dfff6",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T07:00:14Z",
+      "side": 1,
+      "message": "The initial OSR compilation already requested non-concurrent optimization. Why request optimization here again?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48e08f4_ac92738b",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T07:00:14Z",
+      "side": 1,
+      "message": "Should this be \u0027\u003d\u003d shared\u0027? If not, I don\u0027t understand why we are counting cache entries *not* belonging to this SFI.",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42129c72_a9373a08",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-10T07:00:14Z",
+      "side": 1,
+      "message": "Please add a comment (what does unique/multi mean? what does it refer to (\u003d how often an SFI is present in the OSR cache)). And also explain in the comment why this enum exists. If I understand correctly, it\u0027s a performance optimization for ClearEntry? I\u0027d also suggest to change the names to\n\n kNotCached,\n kCachedOnce,\n kCachedMultiple,",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
