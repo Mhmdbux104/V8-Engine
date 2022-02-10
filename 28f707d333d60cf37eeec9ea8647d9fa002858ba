@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33353cb1_ca32dce0",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T15:41:14Z",
+      "side": 1,
+      "message": "Awesome, thanks for the detailed explanation and links! PTAL at the updated logic (and comments)",
+      "parentUuid": "90f31b95_338ae3a7",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 47
+      },
+      "revId": "28f707d333d60cf37eeec9ea8647d9fa002858ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d13ce6d3_82290516",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 4
@@ -78,6 +102,30 @@
       "writtenOn": "2022-02-10T12:03:32Z",
       "side": 1,
       "message": "This must be a release store, otherwise it may be reordered till at least L79 (not imagining what CPUs can actually do here).",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 16
+      },
+      "revId": "28f707d333d60cf37eeec9ea8647d9fa002858ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de725ab_34cddcac",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T15:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d13ce6d3_82290516",
       "range": {
         "startLine": 86,
         "startChar": 2,

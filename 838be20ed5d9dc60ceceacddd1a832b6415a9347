@@ -241,6 +241,24 @@
       "message": "The implementation looks good to me, but let Michael look at it too.\nAlternatively, we could start with just a simple implementation that does the whole work behind the lock.",
       "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c85183ca_e0a50191",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-10T15:41:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "069aacf2_815afa7e",
+      "revId": "838be20ed5d9dc60ceceacddd1a832b6415a9347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
