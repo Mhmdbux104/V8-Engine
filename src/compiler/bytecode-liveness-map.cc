@@ -27,6 +27,24 @@ const BytecodeLiveness& BytecodeLivenessMap::GetLiveness(int offset) const {
   return liveness_map_.Lookup(offset, OffsetHash(offset))->value;
 }
 
+std::string ToString(const BytecodeLivenessState& liveness) {
+  std::string out;
+  out.resize(liveness.register_count() + 1);
+  for (int i = 0; i < liveness.register_count(); ++i) {
+    if (liveness.RegisterIsLive(i)) {
+      out[i] = 'L';
+    } else {
+      out[i] = '.';
+    }
+  }
+  if (liveness.AccumulatorIsLive()) {
+    out[liveness.register_count()] = 'L';
+  } else {
+    out[liveness.register_count()] = '.';
+  }
+  return out;
+}
+
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
