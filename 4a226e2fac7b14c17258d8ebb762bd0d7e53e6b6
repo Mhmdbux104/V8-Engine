@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7065c5b9_c5e0dfb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-11T01:55:23Z",
+      "side": 1,
+      "message": "jkummerow@, are you up for doing a first pass review of the shared structs prototype? In particular, since you worked on Wasm structs and we have a long-term vision of unifying JS structs with Wasm structs, I\u0027d like your thoughts on ways to make sure the prototyping of JS shared structs doesn\u0027t diverge *too* far so as to be irreconcilable down the road.\n\nI looked briefly at the Wasm struct implementation and didn\u0027t see much I could leverage, since, well, it focuses on Wasm. JS shared structs, on the other hand, are very close to fixed layout JS objects with an extra write barrier.",
+      "revId": "4a226e2fac7b14c17258d8ebb762bd0d7e53e6b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
