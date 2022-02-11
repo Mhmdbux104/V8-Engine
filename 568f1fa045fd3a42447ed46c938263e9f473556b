@@ -318,6 +318,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f301020_fff780f6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-11T13:49:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "322db478_b6cb014c",
+      "range": {
+        "startLine": 2519,
+        "startChar": 8,
+        "endLine": 2519,
+        "endChar": 67
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ef6803b_e7088e13",
