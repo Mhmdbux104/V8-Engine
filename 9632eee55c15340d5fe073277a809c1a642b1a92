@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "261858d8_20007551",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4729,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-11T11:12:14Z",
+      "side": 1,
+      "message": "After offline discussion, I realized you were right about this. I think this is easier to express in terms of heap types. PTAL.",
+      "parentUuid": "14f3e0fa_64979154",
+      "range": {
+        "startLine": 4729,
+        "startChar": 17,
+        "endLine": 4729,
+        "endChar": 67
+      },
+      "revId": "9632eee55c15340d5fe073277a809c1a642b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1eee085_436b1067",
         "filename": "src/wasm/function-body-decoder-impl.h",
         "patchSetId": 2
