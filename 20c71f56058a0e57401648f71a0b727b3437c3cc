@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6bc2cb_e5f8f991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-11T11:53:38Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "20c71f56058a0e57401648f71a0b727b3437c3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255c8c37_930ad05d",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-11T11:53:38Z",
+      "side": 1,
+      "message": "Restricting worked better in the local benchmark (wasm) I was using, likely because the trampoline stays smaller and the other types are not used there.\n\nI think we should experiment with somehow restricting AllocationType where we know it. Once AllocationType is known statically, inlining + dead code elimination gets rid of all the unnecessary code. (Maybe templates can do even better but so far it seemed already okay.)",
+      "range": {
+        "startLine": 325,
+        "startChar": 43,
+        "endLine": 325,
+        "endChar": 47
+      },
+      "revId": "20c71f56058a0e57401648f71a0b727b3437c3cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
