@@ -199,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e427fa51_6e5e292e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-11T06:54:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5b0d9e96_1f0e8090",
+      "range": {
+        "startLine": 878,
+        "startChar": 4,
+        "endLine": 878,
+        "endChar": 28
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29d97dd8_36e79049",
@@ -236,6 +260,30 @@
       "side": 1,
       "message": "If we only stop on an instrumentation breakpoint, then we take a different path (Break): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/debug/debug.cc;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add;l\u003d446. \n\nWe only get to this path if we come from BreakRightNow (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-debug.cc;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add;l\u003d136) or HandleDebuggerStatement (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-debug.cc;drc\u003d2efae6f74f98ae428f6339635beaa13e6a084add;l\u003d136). This happens if there was another reason for triggering the break (e.g. EventListener breakpoint, debugger statement, ..).\n\nSo, if I\u0027m not mistaken we definitely want to stop (except if is_muted \u003d true).",
       "parentUuid": "29d97dd8_36e79049",
+      "range": {
+        "startLine": 2519,
+        "startChar": 8,
+        "endLine": 2519,
+        "endChar": 67
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b592edb8_bf7bf817",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-11T06:54:35Z",
+      "side": 1,
+      "message": "Ack. Could we have a comment explaining that this is handling the case where we have a debugger statement with a breakpoint with false condition (in which case we are, somewhat surprisingly, not supposed to stop)?",
+      "parentUuid": "ab52c4d4_95d2c3fd",
       "range": {
         "startLine": 2519,
         "startChar": 8,
@@ -328,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd255f8_978a3845",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-11T06:54:35Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "7a2e6b6a_cee6f52c",
+      "range": {
+        "startLine": 501,
+        "startChar": 3,
+        "endLine": 501,
+        "endChar": 45
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4320742f_b06d3d19",
@@ -365,6 +437,30 @@
       "side": 1,
       "message": "This is a left over, removed it!\n\nI previously merged these two \u0027forEachSessions\u0027 together (that\u0027s why I have the left over here). The reason that I decided to split it again was the `m_pausedContextGroupId` (see ll. 514) setting, which should only be set if we really have agents that are accepting a pause.",
       "parentUuid": "4320742f_b06d3d19",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 27
+      },
+      "revId": "568f1fa045fd3a42447ed46c938263e9f473556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e9a477_fa7b02c9",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-11T06:54:35Z",
+      "side": 1,
+      "message": "Thanks for the explanation!",
+      "parentUuid": "bb3343c9_7b35a511",
       "range": {
         "startLine": 519,
         "startChar": 10,
