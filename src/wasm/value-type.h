@@ -93,10 +93,10 @@ class HeapType {
     }
   }
 
-  explicit constexpr HeapType(Representation repr) : representation_(repr) {
+  constexpr explicit HeapType(Representation repr) : representation_(repr) {
     DCHECK(is_bottom() || is_valid());
   }
-  explicit constexpr HeapType(uint32_t repr)
+  constexpr explicit HeapType(uint32_t repr)
       : HeapType(static_cast<Representation>(repr)) {}
 
   constexpr bool operator==(HeapType other) const {
