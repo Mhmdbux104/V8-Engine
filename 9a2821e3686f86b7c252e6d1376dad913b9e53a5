@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6b5ac1_f29c196a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-11T20:30:02Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "9a2821e3686f86b7c252e6d1376dad913b9e53a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e3e4ce_fdf4918f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4728,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-11T20:30:02Z",
+      "side": 1,
+      "message": "We want to produce 0 or 1, not a non-null reference or a trap. There should be a test covering this.",
+      "range": {
+        "startLine": 4728,
+        "startChar": 31,
+        "endLine": 4728,
+        "endChar": 48
+      },
+      "revId": "9a2821e3686f86b7c252e6d1376dad913b9e53a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

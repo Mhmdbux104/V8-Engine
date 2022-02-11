@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cff4942_b493086b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4729,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-11T20:30:02Z",
+      "side": 1,
+      "message": "Ack. For posterity: my specific comment above was also incorrect, but on a high level patch set 2 did need changes. I like the new approach, modulo the comment there.",
+      "parentUuid": "261858d8_20007551",
+      "range": {
+        "startLine": 4729,
+        "startChar": 17,
+        "endLine": 4729,
+        "endChar": 67
+      },
+      "revId": "9632eee55c15340d5fe073277a809c1a642b1a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1eee085_436b1067",
