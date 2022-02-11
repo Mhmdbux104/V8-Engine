@@ -358,11 +358,10 @@ STATIC_ASSERT(kExternalPointerSize == kTaggedSize);
 STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
 #endif
 
-constexpr int kEmbedderDataSlotSize = kSystemPointerSize;
+constexpr int kEmbedderDataSlotSize = kExternalPointerSize;
 
 constexpr int kEmbedderDataSlotSizeInTaggedSlots =
     kEmbedderDataSlotSize / kTaggedSize;
-STATIC_ASSERT(kEmbedderDataSlotSize >= kSystemPointerSize);
 
 constexpr int kExternalAllocationSoftLimit =
     internal::Internals::kExternalAllocationSoftLimit;

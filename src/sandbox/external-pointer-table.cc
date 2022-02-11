@@ -44,6 +44,7 @@ uint32_t ExternalPointerTable::Sweep(Isolate* isolate) {
       current_freelist_head = i;
       freelist_size++;
     } else {
+      DCHECK(!is_free(entry));
       store(i, clear_mark_bit(entry));
     }
   }
