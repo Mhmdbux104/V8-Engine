@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d727100a_7a2210c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-11T13:34:17Z",
+      "side": 1,
+      "message": "Thanks a lot for the review! I\u0027ve now also added tests for removing breakpoints at different points for JS, as requested by Benedikt. There\u0027s potentially an issue with removing instrumentation breakpoints for wasm scripts that I\u0027m looking at right now (unrelated to my change), so I\u0027d add wasm tests to a separate CL.",
+      "revId": "f123484456594a4a82fd170ec6798a993fe414a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
