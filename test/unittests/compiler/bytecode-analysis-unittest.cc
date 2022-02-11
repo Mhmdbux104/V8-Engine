@@ -42,21 +42,6 @@ class BytecodeAnalysisTest : public TestWithIsolateAndZone {
     save_flags_ = nullptr;
   }
 
-  std::string ToLivenessString(const BytecodeLivenessState* liveness) const {
-    const BitVector& bit_vector = liveness->bit_vector();
-
-    std::string out;
-    out.resize(bit_vector.length());
-    for (int i = 0; i < bit_vector.length(); ++i) {
-      if (bit_vector.Contains(i)) {
-        out[i] = 'L';
-      } else {
-        out[i] = '.';
-      }
-    }
-    return out;
-  }
-
   void EnsureLivenessMatches(
       Handle<BytecodeArray> bytecode,
       const std::vector<std::pair<std::string, std::string>>&
@@ -69,12 +54,13 @@ class BytecodeAnalysisTest : public TestWithIsolateAndZone {
       ss << std::setw(4) << iterator.current_offset() << " : ";
       iterator.PrintTo(ss);
 
-      EXPECT_EQ(liveness.first, ToLivenessString(analysis.GetInLivenessFor(
-                                    iterator.current_offset())))
+      EXPECT_EQ(liveness.first,
+                ToString(*analysis.GetInLivenessFor(iterator.current_offset())))
           << " at bytecode " << ss.str();
 
-      EXPECT_EQ(liveness.second, ToLivenessString(analysis.GetOutLivenessFor(
-                                     iterator.current_offset())))
+      EXPECT_EQ(
+          liveness.second,
+          ToString(*analysis.GetOutLivenessFor(iterator.current_offset())))
           << " at bytecode " << ss.str();
 
       iterator.Advance();
