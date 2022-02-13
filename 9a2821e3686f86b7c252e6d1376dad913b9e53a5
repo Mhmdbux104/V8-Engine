@@ -39,6 +39,30 @@
       },
       "revId": "9a2821e3686f86b7c252e6d1376dad913b9e53a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee726ba_2a29b602",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 4728,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-13T22:59:14Z",
+      "side": 1,
+      "message": "This is correct: Like in the implementation of kExprRefTest, we abuse ref.as_non_null, which isn\u0027t otherwise used as a unary operator, as a sentinel for the negation of ref.is_null. I added a comment explaining that.",
+      "parentUuid": "75e3e4ce_fdf4918f",
+      "range": {
+        "startLine": 4728,
+        "startChar": 31,
+        "endLine": 4728,
+        "endChar": 48
+      },
+      "revId": "9a2821e3686f86b7c252e6d1376dad913b9e53a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
