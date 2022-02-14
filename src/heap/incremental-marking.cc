@@ -459,6 +459,11 @@ void IncrementalMarking::UpdateMarkingWorklistAfterYoungGenGC() {
     DCHECK(obj.IsHeapObject());
     // Only pointers to from space have to be updated.
     if (Heap::InFromPage(obj)) {
+      if (FLAG_minor_mc_sweeping) {
+        DCHECK(marking_state()->IsWhite(obj));
+        DCHECK(minor_marking_state->IsWhite(obj));
+        return false;
+      }
       MapWord map_word = obj.map_word(cage_base, kRelaxedLoad);
       if (!map_word.IsForwardingAddress()) {
         // There may be objects on the marking deque that do not exist
