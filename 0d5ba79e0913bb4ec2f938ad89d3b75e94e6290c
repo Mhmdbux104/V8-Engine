@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "510d600f_5755d69a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Nice work! Some comments (of greatly varying severity).",
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8a2741_b1f5c2ef",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "nit: please rename this too",
+      "range": {
+        "startLine": 126,
+        "startChar": 61,
+        "endLine": 126,
+        "endChar": 76
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830c830a_68f6bb5a",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "No need to attempt to be scalable here; `NewDescriptorArray` below casts this to `int` anyway, and DescriptorArray only uses an int16 for its own length, and we don\u0027t support more than 1020 properties in a \"fast\" object (`kMaxNumberOfDescriptors` in property-details.h). I\u0027d add an explicit range check here (`num_properties \u003e\u003d 0 \u0026\u0026 num_properties \u003c 1000` or so, throw a TypeError otherwise) and then cast to `int` right away. The loop in line 35 can then also use an `int`.\n(FWIW, Wasm structs can have at most 999 fields currently; no use cases are known that come anywhere close to that number. JS objects typically only grow bigger when they\u0027re (ab)used as maps, which isn\u0027t a viable use case for Shared Structs due to their fixed shape.)",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c41d1c_1821352c",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Don\u0027t forget to drop this cast when changing `i`\u0027s type.",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c52f70_72fcba10",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Why do you set the length to `0` here, and then to `1` in the bootstrapper?",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7a1762_51e25f21",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "FYI, this will `CHECK`-fail if there are more than 1020 descriptors.",
+      "range": {
+        "startLine": 75,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 37
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb6cff5_d3ae672f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3061,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Here, too, please add a comment stating why it\u0027s fine to skip the write barrier.",
+      "range": {
+        "startLine": 3061,
+        "startChar": 26,
+        "endLine": 3061,
+        "endChar": 40
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae5fa12b_29c69def",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6773,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Note that CodeStubAssembler::* only runs at mksnapshot time, so by reading the value of this flag here, you\u0027re effectively making that a compile-time flag. Would be good to change it to `DEFINE_BOOL_READONLY` in flag-definitions.h to reflect that -- which may well collide with the flag implication you\u0027re defining there, and certainly collides with the ability to enable the flag in mjsunit tests. (If the existing tests are indeed passing despite using builtins that had this flag off at mksnapshot time, that points to a gap in test coverage.)\n\nAlternatively (and likely preferably), find some way to make CSA-generated builtins work correctly regardless of the flag\u0027s value.",
+      "range": {
+        "startLine": 6773,
+        "startChar": 6,
+        "endLine": 6773,
+        "endChar": 30
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a8ebeb_6a1e7845",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Please add a comment stating the reason why skipping the write barrier is okay.",
+      "range": {
+        "startLine": 1818,
+        "startChar": 42,
+        "endLine": 1818,
+        "endChar": 67
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c7e0ba_322d2a8e",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "nit: Heap",
+      "range": {
+        "startLine": 450,
+        "startChar": 15,
+        "endLine": 450,
+        "endChar": 22
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402f27c3_268ada65",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "nit: I find the number of CSA_DCHECKs in this file a bit excessive. For example: this second check is implied by the first; the 3rd through 6th are guaranteed by the Factory and verified by object verification.\nAt this stage of prototyping, I\u0027m okay with a desire to \"be extra safe\"; longer-term I\u0027d vote for reducing the number of redundant assertions a bit.",
+      "range": {
+        "startLine": 1710,
+        "startChar": 2,
+        "endLine": 1710,
+        "endChar": 59
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ad9a43_1a8430a1",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Is the Shared Old space not subject to incremental marking?\n\nnit: trailing punctuation please.",
+      "range": {
+        "startLine": 1763,
+        "startChar": 7,
+        "endLine": 1763,
+        "endChar": 71
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb414619_5518d79b",
+        "filename": "src/objects/js-struct.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b1d0c6_4071c7d5",
+        "filename": "test/mjsunit/shared-memory/shared-struct-workers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-14T10:43:05Z",
+      "side": 1,
+      "message": "Oh no, this will timeout on single-core systems with non-preemptive kernels!\n\u003c/just kidding, we don\u0027t care about those\u003e",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
