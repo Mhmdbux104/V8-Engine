@@ -865,8 +865,7 @@ class MinorMarkCompactCollector final : public MarkCompactCollectorBase {
   void TearDown() override;
   void CollectGarbage() override;
 
-  void MakeIterable(Page* page, MarkingTreatmentMode marking_mode,
-                    FreeSpaceTreatmentMode free_space_mode);
+  void MakeIterable(Page* page, FreeSpaceTreatmentMode free_space_mode);
   void CleanupSweepToIteratePages();
 
  private:
