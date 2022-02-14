@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bf3ab42_8f1cbf73",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-14T07:26:22Z",
+      "side": 1,
+      "message": "On pinpoint I would look only at the line items marked as reliable; \n\nJetstream2 (higher is better):\n\ncdjs +21.7%\nfirst-inspector-code-load +1.7%\ndate-format-xparb-SP -4.1%\ndate-format-tofte-SP -6.0%\n\nS2 (lower is better):\n\njQuery-TodoMVC -1.5%",
+      "parentUuid": "b3691d24_df52d1d3",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b94ac3_daf81723",
