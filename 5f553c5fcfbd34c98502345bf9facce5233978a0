@@ -22,6 +22,30 @@
       },
       "revId": "5f553c5fcfbd34c98502345bf9facce5233978a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f38d484_9a229b5c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5469,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-14T15:07:42Z",
+      "side": 1,
+      "message": "This looks like a bug I introduced with another CL: https://chromium-review.googlesource.com/c/v8/v8/+/3244421\nThe first use of the no FastApiCallbackOptions case in V8 is the entry from Wasm, so this branch of the code was not thoroughly tested back then. I misused the fact that FastCallback1TypedArray and FastCallback2JSArray from test/cctest/test-api.cc don\u0027t require a fallback and attempted to test both the overload resolution and the no-fallback cases at once (bad idea, as the latter got slower due to my \"fix\").",
+      "parentUuid": "6882e593_1647489f",
+      "range": {
+        "startLine": 5468,
+        "startChar": 0,
+        "endLine": 5469,
+        "endChar": 47
+      },
+      "revId": "5f553c5fcfbd34c98502345bf9facce5233978a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

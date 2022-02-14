@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "822d0973_4c2b8ef2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5326,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-14T15:07:42Z",
+      "side": 1,
+      "message": "That\u0027s possible if we want to keep how `EffectControlLinearizer::LowerFastApiCall` is currently structured (we first decide whether to generate only the slow path based on overload needs and then we unconditionally generate a merge even when fallback is not needed, which is the `!c_signature-\u003eHasOptions()` case). But in this way we do extra work at runtime even in the no fallback case.\n\nSo if we get the function back to the state before my \"fix\" from above, but instead extend the early return for generating only the fast path to something like\n\n`if (!c_signature-\u003eHasOptions() \u0026\u0026 !generate_overloads) return fast_call_result;`\n\nwhere `generate_overloads` would be a flag we set in the `overloads_resolution_result.is_valid()` case, then we\u0027ll skip generating the merge altogether in case we know a fallback won\u0027t be used (because it\u0027s not supported by the embedder callback).",
+      "parentUuid": "f96ca8a0_4203e6da",
+      "range": {
+        "startLine": 5317,
+        "startChar": 2,
+        "endLine": 5326,
+        "endChar": 78
+      },
+      "revId": "6dc9d68d130e9b505a879c8776040e85d94a58c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab60f8be_88fd52ed",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-04T15:23:57Z",
       "side": 1,
       "message": "This function is supposed to be called directly from Wasm code and from this reason it does not have a FastApiCallbackOptions argument.\nHowever, being part of FastCApiObject, it can be called from JS (especially in fuzzing code). In this case the receiver we get is the actual FastCApiObject object.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 18
+      },
+      "revId": "6dc9d68d130e9b505a879c8776040e85d94a58c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e1fd67_7c0c377c",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-14T15:07:42Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Exposing it to JS makes the code of the function somewhat more defensive, but exposing it to the fuzzers found this otherwise not extensively tested path in TF, so I think it was a good idea to reuse the FastCApiObject class.",
+      "parentUuid": "ab60f8be_88fd52ed",
       "range": {
         "startLine": 99,
         "startChar": 4,

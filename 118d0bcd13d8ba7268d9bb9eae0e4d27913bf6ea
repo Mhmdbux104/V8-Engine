@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4618a9_e16834d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-14T15:07:42Z",
+      "side": 1,
+      "message": "Thanks for the investigation and sorry for not getting this correct before!\n\nLet\u0027s try to restructure LowerFastApiCall in a way it covers overloads and no-fallback cases separately. We could also reland this work as-is with the \"if true\" workaround and I could do the restructuring in a follow-up CL.",
+      "revId": "118d0bcd13d8ba7268d9bb9eae0e4d27913bf6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c93a41d0_fef3dc4e",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-04T22:30:02Z",
       "side": 1,
       "message": "There must be a better way to do this, but I could not make this work with a Goto(\u0026if_success), without using the \u0027if_error\u0027 label.",
+      "range": {
+        "startLine": 5476,
+        "startChar": 0,
+        "endLine": 5477,
+        "endChar": 53
+      },
+      "revId": "118d0bcd13d8ba7268d9bb9eae0e4d27913bf6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b1357f_1cd13e31",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5477,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-14T15:07:42Z",
+      "side": 1,
+      "message": "That\u0027s because we generate a merge unconditionally (please see my other comment).",
+      "parentUuid": "c93a41d0_fef3dc4e",
       "range": {
         "startLine": 5476,
         "startChar": 0,
