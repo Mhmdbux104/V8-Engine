@@ -34,6 +34,24 @@
       "parentUuid": "4f15e9da_1b387701",
       "revId": "b6d9f23bae8574c8a5b02c06b522f1d3ad779ee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fceca78_c40b92ad",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "Sounds good. I\u0027ve now tried another approach with these: instead of just using typedef\u0027s, I\u0027m now using an opaque PlatformSharedMemoryHandle type that\u0027s always just an int64_t and have created conversion routines like SharedMemoryHandleFromVMO or SharedMemoryHandleFromFileMapping which make it explicit what the input type is supposed to be. I think those will make the embedder code easier to understand. See for example the implementations of CreateSharedMemoryHandleForTesting.\n\nWDYT?",
+      "parentUuid": "6a68c23b_f30d9b44",
+      "revId": "b6d9f23bae8574c8a5b02c06b522f1d3ad779ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4681c43_638e0fad",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "So the idea is that the embedder gets such a handle from here: https://source.chromium.org/chromium/chromium/src/+/main:base/memory/platform_shared_memory_region.h;l\u003d209;drc\u003d67fdda9dc856d77ebb3f4dca20cdd6027d14d54a. For example in the case of WebGPU (or MojoJS), the embedder will own a SharedMemoryRegion which it needs to map into the sandbox. It can then do so by extracting the handle and calling this API.\n\nRoughly the way I imagine this to work is that somewhere on the v8 \u003c-\u003e blink layer (so maybe in gin/) we have a `MakeV8SharedMemoryHandleFromSharedMemoryRegion(const SharedMemoryRegion\u0026)` which has a few #ifdefs by platform and returns the correct handle type which can then be passed into this API:\n\n```\nv8::PlatformSharedMemoryHandle MakeV8SharedMemoryHandleFromSharedMemoryRegion(const PlatformSharedMemoryRegion\u0026 region) {\n\n#if BUILDFLAG(IS_WIN)\n  return v8::SharedMemoryHandleFromFileMapping(region.GetPlatformHandle());\n#elif BUILDFLAG(IS_FUCHSIA)\n  return v8::SharedMemoryHandleFromVMO(region.GetPlatformHandle().get());\n#elif\n  ...\n#endif\n}\n```",
+      "parentUuid": "287c7816_8ae2049a",
+      "range": {
+        "startLine": 718,
+        "startChar": 22,
+        "endLine": 718,
+        "endChar": 48
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62fee388_55ce5111",
         "filename": "src/base/emulated-virtual-address-subspace.cc",
         "patchSetId": 19
@@ -117,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84ff824e_ce13099c",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "Yep, indeed this is the wrong comment. Added more comments now, let me know if it\u0027s more clear!",
+      "parentUuid": "62fee388_55ce5111",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cab5594c_0bfd700f",
         "filename": "src/base/emulated-virtual-address-subspace.cc",
         "patchSetId": 19
@@ -128,6 +176,30 @@
       "writtenOn": "2022-02-10T08:19:31Z",
       "side": 1,
       "message": "While this should have a bound (depending on the rng), it seems that it could take some unpredictable amount of time. Should we also cap this one?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "494f8a10_61c9af18",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "See new comments",
+      "parentUuid": "cab5594c_0bfd700f",
       "range": {
         "startLine": 115,
         "startChar": 4,
@@ -184,6 +256,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a49400_453fcc26",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5386926_1ea83000",
+      "range": {
+        "startLine": 340,
+        "startChar": 2,
+        "endLine": 340,
+        "endChar": 22
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fea236_706c063c",
@@ -209,6 +305,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8398014b_2bd1cd86",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "So I had considered that before, but the issue is that it doesn\u0027t quite match the semantics of `AddressSpaceReservation`. A `zx::vmar` is owned, will close the underlying handle on destruction, and forbids copying. A `AddressSpaceReservation` on the other hand currently behaves more like a file descriptor: it can be copied around freely and must be explicitly destroyed by passing it to its parent\u0027s FreeSubReservation. Since it requires a reference to its parent for proper cleanup, it\u0027s going to be a bit tricky to change its semantics, and it would essentially duplicate the logic in `VirtualAddressSubspace`, which keeps a reference to the parent space.",
+      "parentUuid": "89fea236_706c063c",
+      "range": {
+        "startLine": 407,
+        "startChar": 7,
+        "endLine": 407,
+        "endChar": 30
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7495d24d_404dd9a7",
         "filename": "src/base/platform/platform.h",
         "patchSetId": 19
@@ -220,6 +340,30 @@
       "writtenOn": "2022-02-07T17:18:56Z",
       "side": 1,
       "message": "Why don\u0027t we use `zx::vmo` here, wdyt?",
+      "range": {
+        "startLine": 217,
+        "startChar": 28,
+        "endLine": 217,
+        "endChar": 41
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c434f4_e562e4c3",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "So with the current implementation, the platform shared memory type must be castable to an int64 type, and so it\u0027d have to be zx_handle_t. But see also this comment: https://chromium-review.googlesource.com/c/v8/v8/+/3383777/comments/4f15e9da_1b387701. I\u0027d also prefer to keep the external API as simple as possible without pulling in additional dependencies (e.g. the fuchsia sdk), but no strong opinions there.",
+      "parentUuid": "7495d24d_404dd9a7",
       "range": {
         "startLine": 217,
         "startChar": 28,
@@ -266,6 +410,30 @@
       "writtenOn": "2022-02-10T08:19:31Z",
       "side": 1,
       "message": "nit: kNullAddress (or just `if (result) {}`)",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 16
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3d9852_d475ad6e",
+        "filename": "src/base/sanitizer/lsan-virtual-address-space.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-14T15:24:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90be4990_c89423a9",
       "range": {
         "startLine": 53,
         "startChar": 0,
