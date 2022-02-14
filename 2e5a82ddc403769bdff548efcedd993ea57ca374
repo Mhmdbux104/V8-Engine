@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be16318_7c57901a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-14T03:26:10Z",
+      "side": 1,
+      "message": "Thanks Jokob for your detail review comments! Could you please review again?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f79438c0_4c92316b",
@@ -88,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3691d24_df52d1d3",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-14T03:26:10Z",
+      "side": 1,
+      "message": "Summary of JetStream2/Speedometer2 Pinpoint test result:\n\nJetStream2 Score: 150.337 -\u003e 151.345, improved by 0.67%\n\u003e\u003ehash-map.First: 148.955 -\u003e 160.282, improved by 7.60%\n\u003e\u003egaussian-blur.First: 230.519 -\u003e 241.667, improved by 4.83%\nSpeedometer2 Total: 3426.514 ms -\u003e 3337.329 ms, improved by 2.60%\n\u003e\u003eVanilla-TodoMVC: 209.348 ms -\u003e 128.898 ms, improved by 38.42%\nThere is almost not OSR compilation in Speedometer2, the improvement of Speedometer2 and case Vanilla-TodoMVC should be variance. The key information is no obvious regression.\nSome cases of JetStream2 are actually improved. The Pinpoint test result matches my local test.",
+      "parentUuid": "76a832ee_62d9965b",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b94ac3_daf81723",
@@ -101,6 +136,24 @@
       "writtenOn": "2022-02-10T07:00:14Z",
       "side": 1,
       "message": "Why fetch the bytecode from `function.shared().GetBytecodeArray` instead of using the `bytecode` parameter?",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eef7d50_ab582875",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-14T03:26:10Z",
+      "side": 1,
+      "message": "Thanks for your code simplification idea! I followed.",
+      "parentUuid": "38b94ac3_daf81723",
       "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfcebfe_e3c9026a",
+        "filename": "src/execution/runtime-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-14T03:26:10Z",
+      "side": 1,
+      "message": "The initial requested non-concurrent optimization will be cleared, reference code in runtime-compiler.cc:\n  RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {\n    ...\n        if (function-\u003efeedback_vector().invocation_count() \u003c\u003d 1 \u0026\u0026\n            function-\u003eHasOptimizationMarker()) {\n          ...\n          function-\u003eClearOptimizationMarker();\n        }\n    ...\n  }",
+      "parentUuid": "9789e35d_fd7dfff6",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b48e08f4_ac92738b",
@@ -139,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ae0e02_5a2db6aa",
+        "filename": "src/objects/osr-optimized-code-cache.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-14T03:26:10Z",
+      "side": 1,
+      "message": "Yes, thanks for correcting me!",
+      "parentUuid": "b48e08f4_ac92738b",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42129c72_a9373a08",
@@ -152,6 +241,24 @@
       "writtenOn": "2022-02-10T07:00:14Z",
       "side": 1,
       "message": "Please add a comment (what does unique/multi mean? what does it refer to (\u003d how often an SFI is present in the OSR cache)). And also explain in the comment why this enum exists. If I understand correctly, it\u0027s a performance optimization for ClearEntry? I\u0027d also suggest to change the names to\n\n kNotCached,\n kCachedOnce,\n kCachedMultiple,",
+      "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a12444a5_8896eee7",
+        "filename": "src/objects/osr-optimized-code-cache.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-14T03:26:10Z",
+      "side": 1,
+      "message": "I added a comment and changed the names as your suggested.\nYou are right, unique means one OSR code cache, multi means multiple OSR code cache. It\u0027s a trade-off between keeping SFI size small and not always doing time-consuming loop check all OSR code cache entries in ClearEntry. That is, only very unlikely state change from kMultiOSRCodeCache to other states need to do loop check all OSR code cache entries.",
+      "parentUuid": "42129c72_a9373a08",
       "revId": "2e5a82ddc403769bdff548efcedd993ea57ca374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
