@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de172682_be2b94d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-14T15:25:35Z",
+      "side": 1,
+      "message": "On experiments with Maglev, I saw something like a ~10-15% reduction in overall liveness analysis time.",
+      "parentUuid": "92b010a5_ae9e0aef",
+      "revId": "85141e87caac973d048889b8e5c9eab849c8b616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5bc2c42_b5e4a963",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-02-14T13:26:22Z",
       "side": 1,
       "message": "What is this doing?",
+      "range": {
+        "startLine": 249,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 23
+      },
+      "revId": "85141e87caac973d048889b8e5c9eab849c8b616",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56aca81_e04df633",
+        "filename": "src/compiler/bytecode-analysis.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-14T15:25:35Z",
+      "side": 1,
+      "message": "It\u0027s being deleted :)",
+      "parentUuid": "d5bc2c42_b5e4a963",
       "range": {
         "startLine": 249,
         "startChar": 0,
