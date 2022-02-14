@@ -16,6 +16,23 @@
       "message": "Hi Jakob, could you please have a review?",
       "revId": "bc0c674bfa3785040723838b3bbe5d982501f65c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e1a95e_e7152657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-14T07:30:47Z",
+      "side": 1,
+      "message": "What\u0027s the motivation for this? Lazy feedback allocation is the production mode and we usually don\u0027t optimize for non-production configurations.\n\nBy the way, is there more work on OSR in the pipeline? If so, it would be good to tell us/V8 in advance so that we know what to expect.",
+      "revId": "bc0c674bfa3785040723838b3bbe5d982501f65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
