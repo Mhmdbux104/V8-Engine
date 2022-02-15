@@ -81,25 +81,25 @@ class BasicMemoryChunk {
 
     // |INCREMENTAL_MARKING|: Indicates whether incremental marking is currently
     // enabled.
-    INCREMENTAL_MARKING = 1u << 17,
-    NEW_SPACE_BELOW_AGE_MARK = 1u << 18,
+    INCREMENTAL_MARKING = 1u << 18,
+    NEW_SPACE_BELOW_AGE_MARK = 1u << 19,
 
     // The memory chunk freeing bookkeeping has been performed but the chunk has
     // not yet been freed.
-    UNREGISTERED = 1u << 19,
+    UNREGISTERED = 1u << 20,
 
     // The memory chunk belongs to the read-only heap and does not participate
     // in garbage collection. This is used instead of owner for identity
     // checking since read-only chunks have no owner once they are detached.
-    READ_ONLY_HEAP = 1u << 20,
+    READ_ONLY_HEAP = 1u << 21,
 
     // The memory chunk is pinned in memory and can't be moved. This is likely
     // because there exists a potential pointer to somewhere in the chunk which
     // can't be updated.
-    PINNED = 1u << 21,
+    PINNED = 1u << 22,
 
     // This page belongs to a shared heap.
-    IN_SHARED_HEAP = 1u << 22,
+    IN_SHARED_HEAP = 1u << 23,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
