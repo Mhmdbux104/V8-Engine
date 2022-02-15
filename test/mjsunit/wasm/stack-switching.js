@@ -193,3 +193,26 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   // TODO(thibaudm): Check the result's value once this is supported.
   assertEquals(42, instance.exports.g.value);
 })();
+
+(function TestStackSwitchReturnFloat() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  import_index = builder.addImport('m', 'import', kSig_f_v);
+  builder.addFunction("test", kSig_f_v)
+      .addBody([
+          kExprCallFunction, import_index, // suspend
+      ]).exportFunc();
+  let suspender = new WebAssembly.Suspender();
+  function js_import() {
+    return Promise.resolve(42);
+  };
+  let wasm_js_import = new WebAssembly.Function(
+      {parameters: [], results: ['externref']}, js_import);
+  let suspending_wasm_js_import =
+      suspender.suspendOnReturnedPromise(wasm_js_import);
+
+  let instance = builder.instantiate({m: {import: suspending_wasm_js_import}});
+  let wrapped_export = suspender.returnPromiseOnSuspend(instance.exports.test);
+  let combined_promise = wrapped_export();
+  combined_promise.then(v => assertEquals(42, v));
+})();
