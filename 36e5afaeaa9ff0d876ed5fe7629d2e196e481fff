@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e04eed4_e6f7a802",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T09:54:59Z",
+      "side": 1,
+      "message": "This is why my previous attempts were failing. It was missing. Turns out we generally remove the PAGE_NEW_OLD_PROMOTION before the end of GC (both for full and minor), but the tagging is kept for large pages.\nI suspect this was an oversight, so I have a followup CL to remove the tagging from all pages by the end of GC: crrev.com/c/3460413.",
+      "range": {
+        "startLine": 495,
+        "startChar": 10,
+        "endLine": 495,
+        "endChar": 35
+      },
+      "revId": "36e5afaeaa9ff0d876ed5fe7629d2e196e481fff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
