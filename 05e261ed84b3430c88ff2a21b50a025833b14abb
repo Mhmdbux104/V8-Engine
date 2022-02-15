@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8310172f_211f2713",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-15T13:32:33Z",
+      "side": 1,
+      "message": "Is this the only place this \"maybe optimized\" bit is used? I feel like the TierUpCheck was only for TP, maybe we can remove it entirely?",
+      "range": {
+        "startLine": 3600,
+        "startChar": 30,
+        "endLine": 3600,
+        "endChar": 46
+      },
+      "revId": "05e261ed84b3430c88ff2a21b50a025833b14abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9893cda0_5b7d61de",
+        "filename": "src/objects/feedback-vector.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-15T13:32:33Z",
+      "side": 1,
+      "message": "this is when code dies because it\u0027s a weak pointer, right? if yes, maybe make that explicit?",
+      "range": {
+        "startLine": 10,
+        "startChar": 23,
+        "endLine": 11,
+        "endChar": 22
+      },
+      "revId": "05e261ed84b3430c88ff2a21b50a025833b14abb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
