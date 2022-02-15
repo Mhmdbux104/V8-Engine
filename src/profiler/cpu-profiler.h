@@ -240,6 +240,7 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
 
   sampler::Sampler* sampler() { return sampler_.get(); }
   base::TimeDelta period() const { return period_; }
+  bool using_high_resolution_timer() const {return using_high_resolution_timer_;}
 
  private:
   SampleProcessingResult ProcessOneSample() override;
@@ -254,6 +255,7 @@ class V8_EXPORT_PRIVATE SamplingEventsProcessor
   base::TimeDelta period_;           // Samples & code events processing period.
   const bool use_precise_sampling_;  // Whether or not busy-waiting is used for
                                      // low sampling intervals on Windows.
+  bool using_high_resolution_timer_ = false;
 };
 
 // Builds and maintains a CodeMap tracking code objects on the VM heap. While

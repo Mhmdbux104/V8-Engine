@@ -4624,6 +4624,38 @@ TEST(SkipEstimatedSizeWhenActiveProfiling) {
   CHECK_GT(profiler.GetEstimatedMemoryUsage(), 0);
 }
 
+TEST(WindowsSetHighResTimerBelow16MsPeriod) {
+  TestSetup test_setup;
+  LocalContext env;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  i::Handle<i::AbstractCode> code(CreateCode(isolate, &env), isolate);
+
+  CodeEntryStorage storage;
+  CpuProfilesCollection* profiles = new CpuProfilesCollection(isolate);
+  ProfilerCodeObserver* code_observer =
+      new ProfilerCodeObserver(isolate, storage);
+  Symbolizer* symbolizer = new Symbolizer(code_observer->code_map());
+  SamplingEventsProcessor* processor = new SamplingEventsProcessor(
+      CcTest::i_isolate(), symbolizer, code_observer, profiles,
+      v8::base::TimeDelta::FromMicroseconds(100), true);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
+                       symbolizer, processor, code_observer);
+
+  CHECK(!processor->using_high_resolution_timer());
+  profiles->StartProfiling("");
+#ifdef V8_OS_WIN
+  CHECK(processor->using_high_resolution_timer());
+#else
+  CHECK(!processor->using_high_resolution_timer());
+#endif
+
+  profiles->StopProfiling("");
+  CHECK(!processor->using_high_resolution_timer());
+}
+
+
 }  // namespace test_cpu_profiler
 }  // namespace internal
 }  // namespace v8
