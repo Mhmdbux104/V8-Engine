@@ -211,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3439284_b5f4ca3e",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-15T12:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d5f737_bdd82631",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cab5594c_0bfd700f",
@@ -295,6 +319,30 @@
       "writtenOn": "2022-02-07T17:18:56Z",
       "side": 1,
       "message": "If we use `zx::vmo` as `SharedMemoryHandle`, we don\u0027t need to wrap around `zx::ownonwed_vmo`.",
+      "range": {
+        "startLine": 267,
+        "startChar": 25,
+        "endLine": 267,
+        "endChar": 45
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ca240a_13e77633",
+        "filename": "src/base/platform/platform-fuchsia.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-15T12:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f429f2d_391f7426",
       "range": {
         "startLine": 267,
         "startChar": 25,
@@ -507,6 +555,30 @@
       "writtenOn": "2022-02-07T17:18:56Z",
       "side": 1,
       "message": "If we do that, we don\u0027t need `kInvalidSharedMemoryHandle`.",
+      "range": {
+        "startLine": 218,
+        "startChar": 38,
+        "endLine": 218,
+        "endChar": 64
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463904fd_71f0e668",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-15T12:22:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9dfcd87_4cb29686",
       "range": {
         "startLine": 218,
         "startChar": 38,
