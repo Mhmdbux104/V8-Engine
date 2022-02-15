@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "449422ea_e6c6fe22",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-15T11:16:25Z",
+      "side": 1,
+      "message": "I suspect we can skip this whole collector_-\u003emarking_worklists()-\u003eUpdate() with your flag. Then we don\u0027t need this branch in here for each individual slot.",
+      "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ccf6dd0_18e9ddcf",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 8
