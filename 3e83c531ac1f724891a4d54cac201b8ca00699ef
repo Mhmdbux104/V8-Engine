@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbddfd97_57d221fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-15T10:13:40Z",
+      "side": 1,
+      "message": "Add test for correcting \u0027Promise.allSettled.call()\u0027 error message",
+      "revId": "3e83c531ac1f724891a4d54cac201b8ca00699ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
