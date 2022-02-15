@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccf6dd0_18e9ddcf",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5915,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-15T10:44:49Z",
+      "side": 1,
+      "message": "Nit: `DCHECK(!FLAG_minor_mc_sweeping)`",
+      "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
