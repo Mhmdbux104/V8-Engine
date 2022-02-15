@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ca86bd_ea364760",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T10:05:14Z",
+      "side": 1,
+      "message": "ptal.\nThis is the naive sweeping implementation by just always promoting pages.\nIt is currently disabled by default.",
+      "revId": "33318b50056ef59a7ab4ec91064b2a410e9bff3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
