@@ -422,6 +422,24 @@
       "message": "target_context isn\u0027t necessary. You can get it via `wrapped_target_function.context.native_context()`",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abd709b2_0650a50a",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-15T18:10:36Z",
+      "side": 1,
+      "message": "I retract the above suggestion, which isn\u0027t generic enough to handle Proxy and bound function targets. I think you still don\u0027t need this though, and `JSReceiver::GetFunctionRealm(wrapped_target_function)` should suffice.",
+      "parentUuid": "ed12309c_4c05d8ca",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
