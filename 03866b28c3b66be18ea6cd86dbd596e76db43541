@@ -104,6 +104,24 @@
       "parentUuid": "55e4ca83_7d133c3a",
       "revId": "03866b28c3b66be18ea6cd86dbd596e76db43541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a6f45f4_379c372d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-15T13:21:34Z",
+      "side": 1,
+      "message": "I think it\u0027s fine since this information is accessible in the local scope, but I can\u0027t argue against more comments. I added one after each function with liveness information.",
+      "parentUuid": "441bfc7e_49af345f",
+      "revId": "03866b28c3b66be18ea6cd86dbd596e76db43541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
