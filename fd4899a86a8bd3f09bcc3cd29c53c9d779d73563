@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44997e0a_1cf4a301",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-15T01:53:17Z",
+      "side": 1,
+      "message": "Weird, I thought I added the other folks as reviewers but it didn\u0027t go throw. Copy/pasting the comment from above:\n\n\n+ marja@ for reviewing the `isolate-\u003eReThrow` usage in src/builtins/builtins-shadow-realms.cc. That code is taking compilation errors from the ShadowRealm NativeContext and then re-throwing it in the parent, caller NativeContext. I don\u0027t know if the usage of ReThrow is correct, maybe you still have some of the error stuff paged?\n\nAdditionally,\n\n+ ishell@ for CSA review\n+ tebbi@ for src/compiler/",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13998563_3c5938ca",
