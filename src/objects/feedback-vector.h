@@ -205,8 +205,6 @@ class FeedbackVector
   DEFINE_TORQUE_GENERATED_FEEDBACK_VECTOR_FLAGS()
   STATIC_ASSERT(OptimizationMarker::kLastOptimizationMarker <=
                 OptimizationMarkerBits::kMax);
-  STATIC_ASSERT(OptimizationTier::kLastOptimizationTier <=
-                OptimizationTierBits::kMax);
 
   static const bool kFeedbackVectorMaybeOptimizedCodeIsStoreRelease = true;
   using TorqueGeneratedFeedbackVector<FeedbackVector,
@@ -215,11 +213,8 @@ class FeedbackVector
 
   static constexpr uint32_t kHasCompileOptimizedMarker =
       kNoneOrInOptimizationQueueMask << OptimizationMarkerBits::kShift;
-  static constexpr uint32_t kHasNoTopTierCodeOrCompileOptimizedMarkerMask =
-      kNoneOrMidTierMask << OptimizationTierBits::kShift |
-      kHasCompileOptimizedMarker;
   static constexpr uint32_t kHasOptimizedCodeOrCompileOptimizedMarkerMask =
-      OptimizationTierBits::kMask | kHasCompileOptimizedMarker;
+      MaybeHasOptimizedCodeBit::kMask | kHasCompileOptimizedMarker;
 
   inline bool is_empty() const;
 
@@ -237,17 +232,17 @@ class FeedbackVector
 
   inline CodeT optimized_code() const;
   inline bool has_optimized_code() const;
+  inline bool maybe_has_optimized_code() const;
+  inline void set_maybe_has_optimized_code(bool value);
+
   inline bool has_optimization_marker() const;
   inline OptimizationMarker optimization_marker() const;
-  inline OptimizationTier optimization_tier() const;
-  void ClearOptimizedCode(FeedbackCell feedback_cell);
-  void EvictOptimizedCodeMarkedForDeoptimization(FeedbackCell feedback_cell,
-                                                 SharedFunctionInfo shared,
+  void EvictOptimizedCodeMarkedForDeoptimization(SharedFunctionInfo shared,
                                                  const char* reason);
   static void SetOptimizedCode(Handle<FeedbackVector> vector,
-                               Handle<CodeT> code, FeedbackCell feedback_cell);
+                               Handle<CodeT> code);
+  void ClearOptimizedCode();
   void SetOptimizationMarker(OptimizationMarker marker);
-  void ClearOptimizationTier(FeedbackCell feedback_cell);
   void InitializeOptimizationState();
 
   // Clears the optimization marker in the feedback vector.
