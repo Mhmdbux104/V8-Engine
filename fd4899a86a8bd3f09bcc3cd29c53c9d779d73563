@@ -150,6 +150,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf54f728_f1722df7",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll add a comment about the reasoning.\n\n1) I\u0027m not sure what error cases you are referring to. If you mean the unwrappable case, it is realm dependent: we have to throw a TypeError from the caller realm.\n2) yes, the intermediate wrapped functions are not user-visible. And calling a wrapped function won\u0027t cause a side effect in the creation realm.",
+      "parentUuid": "79da4f3e_5fb75b9a",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58d1172f_5448f700",
@@ -163,6 +181,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "I feel like setting these fields, along with getting the map and the `NewJSObjectFromMap` call, are better refactored into `Factory::NewJSWrappedFunction`.",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2737a4c1_fc958c58",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d1172f_5448f700",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -186,6 +222,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db224af4_f00764a1",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "No, no outstanding reasons to not do it in this CL. The PR is just not landed yet when I\u0027m working on this CL.",
+      "parentUuid": "9ff41c80_ef917ac2",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "842ec88d_b456c9ff",
         "filename": "src/builtins/builtins-shadow-realms.cc",
         "patchSetId": 7
@@ -197,6 +251,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "Please use MessageTemplate::kIncompatibleMethodReceiver here.\n\nStyle nit: the usual style is to call the `THROW_NEW_ERROR_RETURN_FAILURE` macro instead of calling `isolate-\u003eThrow` manually.",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f4f30a_a0e101e8",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "842ec88d_b456c9ff",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -218,6 +290,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e626d851_f2a4de7f",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f780e102_1544f2ec",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c232dd_40d8cb9c",
@@ -231,6 +321,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "My understanding is `unhandled_object` is true when the input is not a String, or it ended up not being a String after all the host hooks ran. Since we throw a TypeError if the input is initially not a String, we should throw a TypeError here instead of returning undefined.",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fd810e_0dcc9ad4",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c232dd_40d8cb9c",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -260,6 +368,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dd29c92_afd1dcf4",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "It is a \"SyntaxError\". It is just a SyntaxError created in the caller context (in which the ShadowRealm creates), but not in the target context (the context ShadowRealm creates).",
+      "parentUuid": "ae139ee3_8278bcfb",
+      "range": {
+        "startLine": 234,
+        "startChar": 61,
+        "endLine": 234,
+        "endChar": 78
+      },
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4624ce7_618b91bc",
         "filename": "src/builtins/builtins-shadow-realms.cc",
         "patchSetId": 7
@@ -271,6 +403,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "This code worries me a bit, since it looks like it could be calling into user code while it is always a SyntaxError. Could you DCHECK that `error_object` is not a proxy and `.message` isn\u0027t a getter?",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080f46b2_ba7aac49",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Changed to JSReceiver::GetDataProperty.",
+      "parentUuid": "e4624ce7_618b91bc",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -312,6 +462,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0895434_bd7e5097",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Yes, I can add more tests on this. Just to mention that we already have it covered in test262:\n\nhttps://github.com/tc39/test262/blob/main/test/built-ins/ShadowRealm/prototype/evaluate/throws-syntaxerror-on-bad-syntax.js\n\nLike said, here we just change the prototype of the SyntaxError thrown to the one in the caller context. So I take the notes as \"the pending message is not changed\".",
+      "parentUuid": "2932b627_5271d43c",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4fc8628_539d5c64",
         "filename": "src/builtins/builtins-shadow-realms.cc",
         "patchSetId": 7
@@ -323,6 +491,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "Style nit: `THROW_NEW_ERROR_RETURN_FAILURE`",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b44d11d_bb0c4df3",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4fc8628_539d5c64",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -346,6 +532,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8ecd046_796fb31f",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Thank you for your suggestion! I gave it a try but I didn\u0027t find a good approach to directly call a TF builtin, rather than defining it with TFJ and calling it as a JSFunction with Execution::CallBuiltin. Would you mind sharing any clues that we can call a TF builtin (without JS linkage, as it is not necessary in the case) from c++?",
+      "parentUuid": "ecc8f0f1_f5c79a53",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76b7ea79_dcbfe479",
         "filename": "src/builtins/builtins-shadowrealm-gen.cc",
         "patchSetId": 7
@@ -357,6 +561,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "The same comment from the C++ version applies here.",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c73ed5_cfddb226",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76b7ea79_dcbfe479",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -384,6 +606,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f0ddd11_dc7ac0e9",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f7de23_d85d3ae5",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "557f4178_5f3277fb",
@@ -397,6 +643,30 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "With the addition of `JSWrappedFunction` this should be renamed to `JSFunctionOrBoundOrWrappedFunction`.",
+      "range": {
+        "startLine": 6,
+        "startChar": 13,
+        "endLine": 6,
+        "endChar": 38
+      },
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0224a289_9a1d57bb",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "557f4178_5f3277fb",
       "range": {
         "startLine": 6,
         "startChar": 13,
@@ -437,6 +707,24 @@
       "writtenOn": "2022-02-15T18:10:36Z",
       "side": 1,
       "message": "I retract the above suggestion, which isn\u0027t generic enough to handle Proxy and bound function targets. I think you still don\u0027t need this though, and `JSReceiver::GetFunctionRealm(wrapped_target_function)` should suffice.",
+      "parentUuid": "ed12309c_4c05d8ca",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717f49eb_aaa77227",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-15T18:19:12Z",
+      "side": 1,
+      "message": "Yeah, the target could be any callables. Seems like we don\u0027t have a copy of JSReceiver::GetFunctionRealm in CSA. Since the slot is only accessed in WrappedFunction.[[Call]], it seems that duplicating it in CSA is not heavy work. I\u0027ll do it in CSA.",
       "parentUuid": "ed12309c_4c05d8ca",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
