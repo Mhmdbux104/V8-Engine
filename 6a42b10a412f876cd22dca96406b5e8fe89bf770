@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d429a265_57cdac1d",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-15T15:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753a1d03_dcf462fb",
+      "range": {
+        "startLine": 1,
+        "startChar": 15,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "6a42b10a412f876cd22dca96406b5e8fe89bf770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd13ed55_3be7de9b",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-15T15:43:01Z",
       "side": 1,
       "message": "If we can always run on py3, we can also drop this line.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "6a42b10a412f876cd22dca96406b5e8fe89bf770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e20747_0580a299",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-15T15:58:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd13ed55_3be7de9b",
       "range": {
         "startLine": 25,
         "startChar": 0,
