@@ -62,6 +62,54 @@
       },
       "revId": "3e83c531ac1f724891a4d54cac201b8ca00699ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6869c70e_a3ca0e33",
+        "filename": "test/mjsunit/regress/regress-v8-12122.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-15T10:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c8ba173_8ac8393b",
+      "range": {
+        "startLine": 6,
+        "startChar": 53,
+        "endLine": 6,
+        "endChar": 54
+      },
+      "revId": "3e83c531ac1f724891a4d54cac201b8ca00699ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad464673_e715e5fb",
+        "filename": "test/mjsunit/regress/regress-v8-12122.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-15T10:19:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89319a43_73969a7e",
+      "range": {
+        "startLine": 6,
+        "startChar": 93,
+        "endLine": 6,
+        "endChar": 94
+      },
+      "revId": "3e83c531ac1f724891a4d54cac201b8ca00699ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
