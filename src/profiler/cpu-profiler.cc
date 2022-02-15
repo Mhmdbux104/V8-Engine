@@ -30,6 +30,7 @@ namespace v8 {
 namespace internal {
 
 static const int kProfilerStackSize = 64 * KB;
+static const int kWindowsHighResolutionTimerThresholdUs = 15600;
 
 class CpuSampler : public sampler::Sampler {
  public:
@@ -267,6 +268,16 @@ SamplingEventsProcessor::ProcessOneSample() {
 
 void SamplingEventsProcessor::Run() {
   base::MutexGuard guard(&running_mutex_);
+#if V8_OS_WIN
+  if (period_ < base::TimeDelta::FromMicroseconds(
+                    kWindowsHighResolutionTimerThresholdUs)) {
+    DCHECK(!using_high_resolution_timer_);
+    using_high_resolution_timer_ = true;
+    base::Time::ActivateHighResolutionTimer(true);
+  }
+#else
+  USE(kWindowsHighResolutionTimerThresholdUs);
+#endif
   while (running_.load(std::memory_order_relaxed)) {
     base::TimeTicks nextSampleTime = base::TimeTicks::Now() + period_;
     base::TimeTicks now;
@@ -293,6 +304,7 @@ void SamplingEventsProcessor::Run() {
         }
       } else  // NOLINT
 #else
+
       USE(use_precise_sampling_);
 #endif  // V8_OS_WIN
       {
@@ -322,6 +334,12 @@ void SamplingEventsProcessor::Run() {
       result = ProcessOneSample();
     } while (result == OneSampleProcessed);
   } while (ProcessCodeEvent());
+#if V8_OS_WIN
+  if (using_high_resolution_timer_) {
+    using_high_resolution_timer_ = false;
+    base::Time::ActivateHighResolutionTimer(false);
+  }
+#endif
 }
 
 void SamplingEventsProcessor::SetSamplingInterval(base::TimeDelta period) {
