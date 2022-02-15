@@ -122,6 +122,24 @@
       "parentUuid": "441bfc7e_49af345f",
       "revId": "03866b28c3b66be18ea6cd86dbd596e76db43541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "064e9314_092698b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2022-02-15T14:25:19Z",
+      "side": 1,
+      "message": "It\u0027s okay to argue against comments. Jakob would argue against some comments all the time. Obvious comments are just useless, and potentially become inconsistent with the surrounding code. In that case they are even bad. But I think in this case the comments are useful.",
+      "parentUuid": "7a6f45f4_379c372d",
+      "revId": "03866b28c3b66be18ea6cd86dbd596e76db43541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
