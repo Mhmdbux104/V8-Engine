@@ -34,6 +34,7 @@
 #include "src/regexp/regexp.h"
 #include "src/runtime/runtime-utils.h"
 #include "src/snapshot/snapshot.h"
+#include "src/web-snapshot/web-snapshot.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-engine.h"
@@ -1474,6 +1475,49 @@ RUNTIME_FUNCTION(Runtime_IsSharedString) {
   CONVERT_ARG_HANDLE_CHECKED(HeapObject, obj, 0);
   return isolate->heap()->ToBoolean(obj->IsString() &&
                                     Handle<String>::cast(obj)->IsShared());
+}
+
+RUNTIME_FUNCTION(Runtime_SerializeWebSnapshot) {
+  HandleScope scope(isolate);
+  if (args.length() == 1) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kRuntimeWrongNumArgs));
+  }
+  CONVERT_ARG_HANDLE_CHECKED(JSArray, raw_exports, 0);
+
+  int exports_length = raw_exports->length().Number();
+  Handle<FixedArray> exports =
+      isolate->factory()->NewFixedArray(exports_length);
+  ElementsAccessor* accessor = raw_exports->GetElementsAccessor();
+  for (InternalIndex k : InternalIndex::Range(exports_length)) {
+    exports->set(k.as_int(), *accessor->Get(raw_exports, k));
+  }
+
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  Handle<Context> context(isolate->context(), isolate);
+  v8::Local<v8::Context> v8_context = v8::Utils::ToLocal(context);
+  v8::Local<v8::PrimitiveArray> v8_exports =
+      v8::Utils::PrimitiveArrayToLocal(exports);
+  auto snapshot_data_shared = std::make_shared<WebSnapshotData>();
+  WebSnapshotSerializer serializer(v8_isolate);
+  if (!serializer.TakeSnapshot(v8_context, v8_exports, *snapshot_data_shared)) {
+    return ReadOnlyRoots(isolate).exception();
+  }
+  return *i::Managed<i::WebSnapshotData>::FromSharedPtr(
+      isolate, snapshot_data_shared->buffer_size, snapshot_data_shared);
+}
+
+RUNTIME_FUNCTION(Runtime_DeserializeWebSnapshot) {
+  HandleScope scope(isolate);
+  if (args.length() != 2) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kRuntimeWrongNumArgs));
+  }
+  CONVERT_ARG_HANDLE_CHECKED(Foreign, buffer, 0);
+  std::shared_ptr<i::WebSnapshotData> data =
+      i::Managed<i::WebSnapshotData>::cast(*buffer).get();
+  // CONVERT_ARG_HANDLE_CHECKED(HeapObject, references, 0);
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_SharedGC) {
