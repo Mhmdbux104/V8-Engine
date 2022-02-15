@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c16738_a7b864ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-15T14:57:23Z",
+      "side": 1,
+      "message": "Feel free to do the comments in a followup",
+      "revId": "9d5346ee7f046145391bf7c60027bf2583112808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c98d03f_1c97466d",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-15T14:57:23Z",
+      "side": 1,
+      "message": "maybe also check !HasBaselineCode()?",
+      "range": {
+        "startLine": 127,
+        "startChar": 20,
+        "endLine": 127,
+        "endChar": 36
+      },
+      "revId": "9d5346ee7f046145391bf7c60027bf2583112808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e945652c_21cb6206",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-15T14:57:23Z",
+      "side": 1,
+      "message": "ooh, is this a bug? Should this potentially be Sparkplug? There\u0027s a ContinuationForConcurrentOptimization helper in compiler.cc that seems correct for this.",
+      "range": {
+        "startLine": 306,
+        "startChar": 46,
+        "endLine": 306,
+        "endChar": 72
+      },
+      "revId": "9d5346ee7f046145391bf7c60027bf2583112808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
