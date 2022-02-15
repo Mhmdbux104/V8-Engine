@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "00f9b553_2824c4fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T10:31:44Z",
+      "side": 1,
+      "message": "Renamed to \"Avoid copying objects in MinorMC\".\n\nBy \"naive sweeping\" I meant that it is a naive solution and it sweeps all pages *when needed* (i.e. when required for iterability by calling `makeIterable` on moved pages), same as the current \"sweeping\" in MinorMC.",
+      "parentUuid": "43a6c492_928b3d2e",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "33318b50056ef59a7ab4ec91064b2a410e9bff3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1ca86bd_ea364760",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
