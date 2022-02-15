@@ -50,6 +50,24 @@
       "message": "Otherwise Rubberstamp LGTM",
       "revId": "03866b28c3b66be18ea6cd86dbd596e76db43541",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70588041_0be04691",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-02-15T11:18:18Z",
+      "side": 1,
+      "message": "I thought this change would make it much easier already: for example I can see that the instance register is in use until l.3915 (included), because this is the last call that takes it as input, which can be checked at a glance since the builtin is just a few function calls now. Or did I misunderstand what you meant?",
+      "parentUuid": "1e3f9f8f_4b1e1143",
+      "revId": "03866b28c3b66be18ea6cd86dbd596e76db43541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
