@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf93cd43_73d47227",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T11:19:41Z",
+      "side": 1,
+      "message": "We still need it for dropping dead objects from the worklist.\nReplaced the branch with DCHECKs.",
+      "parentUuid": "449422ea_e6c6fe22",
+      "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ccf6dd0_18e9ddcf",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-15T10:44:49Z",
       "side": 1,
       "message": "Nit: `DCHECK(!FLAG_minor_mc_sweeping)`",
+      "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d76926d_a490453c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5915,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T11:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ccf6dd0_18e9ddcf",
       "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44517d6_b7ef1340",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5974,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T11:19:41Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "1b45b19e_74177b04",
+      "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "237a3540_ec3cdb5c",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-15T11:01:22Z",
       "side": 1,
       "message": "Without that DCHECK for ShouldReduceMemory() we could write `!FLAG_minor_mc_sweeping \u0026\u0026 ShouldMovePage(...)`",
+      "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d921cc_3f5e62cc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5980,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-15T11:19:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "237a3540_ec3cdb5c",
       "revId": "778e3c9e411312865167b78ce9c63d337504fb3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
