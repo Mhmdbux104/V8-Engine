@@ -16,6 +16,24 @@
       "message": "Great. Thanks. LGTM.",
       "revId": "4b954e0e7defa564c238e34febfd6686568b2cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2588ffd8_fe5da7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-15T10:22:35Z",
+      "side": 1,
+      "message": "You\u0027re welcome.",
+      "parentUuid": "c70ef4b3_221f3735",
+      "revId": "4b954e0e7defa564c238e34febfd6686568b2cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
