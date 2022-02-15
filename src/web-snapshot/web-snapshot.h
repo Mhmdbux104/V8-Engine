@@ -52,7 +52,8 @@ class WebSnapshotSerializerDeserializer {
     OBJECT_ID,
     FUNCTION_ID,
     CLASS_ID,
-    REGEXP
+    REGEXP,
+    EXTERNAL
   };
 
   static constexpr uint8_t kMagicNumber[4] = {'+', '+', '+', ';'};
@@ -82,6 +83,9 @@ class WebSnapshotSerializerDeserializer {
       : isolate_(isolate) {}
   // Not virtual, on purpose (because it doesn't need to be).
   void Throw(const char* message);
+
+  inline Factory* factory() const { return isolate_->factory(); }
+
   Isolate* isolate_;
   const char* error_message_ = nullptr;
 
@@ -111,10 +115,14 @@ class V8_EXPORT WebSnapshotSerializer
     : public WebSnapshotSerializerDeserializer {
  public:
   explicit WebSnapshotSerializer(v8::Isolate* isolate);
+  explicit WebSnapshotSerializer(Isolate* isolate);
+
   ~WebSnapshotSerializer();
 
   bool TakeSnapshot(v8::Local<v8::Context> context,
                     v8::Local<v8::PrimitiveArray> exports,
+                    WebSnapshotData& data_out);
+  bool TakeSnapshot(Handle<Object> object, MaybeHandle<FixedArray> block_list,
                     WebSnapshotData& data_out);
 
   // For inspecting the state after taking a snapshot.
@@ -155,7 +163,7 @@ class V8_EXPORT WebSnapshotSerializer
   bool InsertIntoIndexMap(ObjectCacheIndexMap& map, Handle<HeapObject> object,
                           uint32_t& id);
 
-  void Discovery(Handle<Object> object);
+  void Discover(Handle<HeapObject> object);
   void DiscoverFunction(Handle<JSFunction> function);
   void DiscoverClass(Handle<JSFunction> function);
   void DiscoverContextAndPrototype(Handle<JSFunction> function);
@@ -177,7 +185,7 @@ class V8_EXPORT WebSnapshotSerializer
   void SerializeArray(Handle<JSArray> array);
   void SerializeObject(Handle<JSObject> object);
 
-  void SerializeExport(Handle<JSObject> object, Handle<String> export_name);
+  void SerializeExport(Handle<Object> object, Handle<String> export_name);
   void WriteValue(Handle<Object> object, ValueSerializer& serializer);
 
   uint32_t GetFunctionId(JSFunction function);
@@ -212,7 +220,7 @@ class V8_EXPORT WebSnapshotSerializer
   ObjectCacheIndexMap object_ids_;
   uint32_t export_count_ = 0;
 
-  std::queue<Handle<Object>> discovery_queue_;
+  std::queue<Handle<HeapObject>> discovery_queue_;
 
   // For constructing the minimal, "compacted", source string to cover all
   // function bodies.
@@ -232,7 +240,7 @@ class V8_EXPORT WebSnapshotDeserializer
                           size_t buffer_size);
   WebSnapshotDeserializer(Isolate* isolate, Handle<Script> snapshot_as_script);
   ~WebSnapshotDeserializer();
-  bool Deserialize();
+  bool Deserialize(MaybeHandle<FixedArray> external_references = {});
 
   // For inspecting the state after deserializing a snapshot.
   uint32_t string_count() const { return string_count_; }
@@ -251,6 +259,8 @@ class V8_EXPORT WebSnapshotDeserializer
 
   void UpdatePointers();
 
+  MaybeHandle<Object> value() const { return return_value_; }
+
  private:
   WebSnapshotDeserializer(Isolate* isolate, Handle<Object> script_name,
                           base::Vector<const uint8_t> buffer);
@@ -263,7 +273,6 @@ class V8_EXPORT WebSnapshotDeserializer
   WebSnapshotDeserializer& operator=(const WebSnapshotDeserializer&) = delete;
 
   void DeserializeStrings();
-  String ReadString(bool internalize = false);
   void DeserializeMaps();
   void DeserializeContexts();
   Handle<ScopeInfo> CreateScopeInfo(uint32_t variable_count, bool has_parent,
@@ -277,9 +286,21 @@ class V8_EXPORT WebSnapshotDeserializer
   void DeserializeArrays();
   void DeserializeObjects();
   void DeserializeExports();
+
   Object ReadValue(
       Handle<HeapObject> object_for_deferred_reference = Handle<HeapObject>(),
       uint32_t index_for_deferred_reference = 0);
+
+  Object ReadInteger();
+  Object ReadNumber();
+  String ReadString(bool internalize = false);
+  Object ReadArray(Handle<HeapObject> container, uint32_t container_index);
+  Object ReadObject(Handle<HeapObject> container, uint32_t container_index);
+  Object ReadFunction(Handle<HeapObject> container, uint32_t container_index);
+  Object ReadClass(Handle<HeapObject> container, uint32_t container_index);
+  Object ReadRegexp();
+  Object ReadExternalReference();
+
   void ReadFunctionPrototype(Handle<JSFunction> function);
   bool SetFunctionPrototype(JSFunction function, JSReceiver prototype);
 
@@ -311,6 +332,9 @@ class V8_EXPORT WebSnapshotDeserializer
   Handle<FixedArray> objects_handle_;
   FixedArray objects_;
 
+  Handle<FixedArray> external_references_handle_;
+  FixedArray external_references_;
+
   Handle<ArrayList> deferred_references_;
 
   Handle<WeakFixedArray> shared_function_infos_handle_;
@@ -320,6 +344,8 @@ class V8_EXPORT WebSnapshotDeserializer
 
   Handle<Script> script_;
   Handle<Object> script_name_;
+
+  Handle<Object> return_value_;
 
   uint32_t string_count_ = 0;
   uint32_t map_count_ = 0;
@@ -334,6 +360,7 @@ class V8_EXPORT WebSnapshotDeserializer
   uint32_t current_object_count_ = 0;
 
   ValueDeserializer deserializer_;
+  ReadOnlyRoots roots_;
 
   bool deserialized_ = false;
 };

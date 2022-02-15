@@ -41,9 +41,9 @@ void WebSnapshotSerializerDeserializer::Throw(const char* message) {
   }
   error_message_ = message;
   if (!isolate_->has_pending_exception()) {
-    isolate_->Throw(*isolate_->factory()->NewError(
+    isolate_->Throw(*factory()->NewError(
         MessageTemplate::kWebSnapshotError,
-        isolate_->factory()->NewStringFromAsciiChecked(error_message_)));
+        factory()->NewStringFromAsciiChecked(error_message_)));
   }
 }
 
@@ -191,8 +191,11 @@ PropertyAttributes WebSnapshotSerializerDeserializer::FlagsToAttributes(
 }
 
 WebSnapshotSerializer::WebSnapshotSerializer(v8::Isolate* isolate)
-    : WebSnapshotSerializerDeserializer(
-          reinterpret_cast<v8::internal::Isolate*>(isolate)),
+    : WebSnapshotSerializer(reinterpret_cast<v8::internal::Isolate*>(isolate)) {
+}
+
+WebSnapshotSerializer::WebSnapshotSerializer(Isolate* isolate)
+    : WebSnapshotSerializerDeserializer(isolate),
       string_serializer_(isolate_, nullptr),
       map_serializer_(isolate_, nullptr),
       context_serializer_(isolate_, nullptr),
@@ -207,9 +210,36 @@ WebSnapshotSerializer::WebSnapshotSerializer(v8::Isolate* isolate)
       function_ids_(isolate_->heap()),
       class_ids_(isolate_->heap()),
       array_ids_(isolate_->heap()),
-      object_ids_(isolate_->heap()) {}
+      object_ids_(isolate_->heap()) {
+  contexts_ = ArrayList::New(isolate_, 30);
+  functions_ = ArrayList::New(isolate_, 30);
+  classes_ = ArrayList::New(isolate_, 30);
+  arrays_ = ArrayList::New(isolate_, 30);
+  objects_ = ArrayList::New(isolate_, 30);
+}
 
 WebSnapshotSerializer::~WebSnapshotSerializer() {}
+
+bool WebSnapshotSerializer::TakeSnapshot(Handle<Object> object,
+                                         MaybeHandle<FixedArray> block_list,
+                                         WebSnapshotData& data_out) {
+  if (string_ids_.size() > 0) {
+    Throw("Can't reuse WebSnapshotSerializer");
+    return false;
+  }
+  if (object->IsHeapObject()) Discover(Handle<HeapObject>::cast(object));
+
+  SerializeSource();
+  SerializeExport(object, factory()->empty_string());
+
+  WriteSnapshot(data_out.buffer, data_out.buffer_size);
+
+  if (has_error()) {
+    isolate_->ReportPendingMessages();
+    return false;
+  }
+  return true;
+}
 
 bool WebSnapshotSerializer::TakeSnapshot(v8::Local<v8::Context> context,
                                          v8::Local<v8::PrimitiveArray> exports,
@@ -219,12 +249,6 @@ bool WebSnapshotSerializer::TakeSnapshot(v8::Local<v8::Context> context,
     return false;
   }
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
-
-  contexts_ = ArrayList::New(isolate_, 30);
-  functions_ = ArrayList::New(isolate_, 30);
-  classes_ = ArrayList::New(isolate_, 30);
-  arrays_ = ArrayList::New(isolate_, 30);
-  objects_ = ArrayList::New(isolate_, 30);
 
   std::unique_ptr<Handle<JSObject>[]> export_objects(
       new Handle<JSObject>[exports->Length()]);
@@ -244,9 +268,8 @@ bool WebSnapshotSerializer::TakeSnapshot(v8::Local<v8::Context> context,
       Throw("Exported object not found");
       return false;
     }
-
     export_objects[i] = Handle<JSObject>::cast(Utils::OpenHandle(*v8_object));
-    Discovery(export_objects[i]);
+    Discover(export_objects[i]);
   }
 
   SerializeSource();
@@ -504,8 +527,7 @@ void WebSnapshotSerializer::SerializeSource() {
     return;
   }
 
-  Factory* factory = isolate_->factory();
-  Handle<String> source_string = factory->empty_string();
+  Handle<String> source_string = factory()->empty_string();
   int current_interval_start = 0;
   int current_interval_end = 0;
   for (const auto& interval : source_intervals_) {
@@ -525,10 +547,10 @@ void WebSnapshotSerializer::SerializeSource() {
     current_interval_end = interval.second;
     source_offset_to_compacted_source_offset_[current_interval_start] =
         source_string->length();
-    MaybeHandle<String> new_source_string = factory->NewConsString(
+    MaybeHandle<String> new_source_string = factory()->NewConsString(
         source_string,
-        factory->NewSubString(full_source_, current_interval_start,
-                              current_interval_end));
+        factory()->NewSubString(full_source_, current_interval_start,
+                                current_interval_end));
     if (!new_source_string.ToHandle(&source_string)) {
       Throw("Cannot construct source string");
       return;
@@ -578,48 +600,45 @@ void WebSnapshotSerializer::SerializeFunctionInfo(ValueSerializer* serializer,
   }
 }
 
-void WebSnapshotSerializer::Discovery(Handle<Object> start_object) {
+void WebSnapshotSerializer::Discover(Handle<HeapObject> start_object) {
   // The object discovery phase assigns IDs for objects / functions / classes /
   // arrays and discovers outgoing references from them. This is needed so that
   // e.g., we know all functions upfront and can construct the source code that
   // covers them before serializing the functions.
 
   // TODO(v8:11525): Serialize leaf objects first.
-
   discovery_queue_.push(start_object);
 
   while (!discovery_queue_.empty()) {
-    const Handle<Object>& object = discovery_queue_.front();
-    if (object->IsHeapObject()) {
-      switch (HeapObject::cast(*object).map().instance_type()) {
-        case JS_FUNCTION_TYPE:
-          DiscoverFunction(Handle<JSFunction>::cast(object));
-          break;
-        case JS_CLASS_CONSTRUCTOR_TYPE:
-          DiscoverClass(Handle<JSFunction>::cast(object));
-          break;
-        case JS_OBJECT_TYPE:
-          DiscoverObject(Handle<JSObject>::cast(object));
-          break;
-        case JS_ARRAY_TYPE:
-          DiscoverArray(Handle<JSArray>::cast(object));
-          break;
-        case ODDBALL_TYPE:
-        case HEAP_NUMBER_TYPE:
-        case JS_PRIMITIVE_WRAPPER_TYPE:
-        case JS_REG_EXP_TYPE:
+    const Handle<HeapObject>& object = discovery_queue_.front();
+    discovery_queue_.pop();
+    switch (object->map().instance_type()) {
+      case JS_FUNCTION_TYPE:
+        DiscoverFunction(Handle<JSFunction>::cast(object));
+        break;
+      case JS_CLASS_CONSTRUCTOR_TYPE:
+        DiscoverClass(Handle<JSFunction>::cast(object));
+        break;
+      case JS_OBJECT_TYPE:
+        DiscoverObject(Handle<JSObject>::cast(object));
+        break;
+      case JS_ARRAY_TYPE:
+        DiscoverArray(Handle<JSArray>::cast(object));
+        break;
+      case ODDBALL_TYPE:
+      case HEAP_NUMBER_TYPE:
+      case JS_PRIMITIVE_WRAPPER_TYPE:
+      case JS_REG_EXP_TYPE:
+        // Can't contain references to other objects.
+        break;
+      default:
+        if (object->IsString()) {
           // Can't contain references to other objects.
           break;
-        default:
-          if (object->IsString()) {
-            // Can't contain references to other objects.
-            break;
-          } else {
-            Throw("Unsupported object");
-          }
-      }
+        } else {
+          Throw("Unsupported object");
+        }
     }
-    discovery_queue_.pop();
   }
 }
 
@@ -679,22 +698,21 @@ void WebSnapshotSerializer::DiscoverContext(Handle<Context> context) {
   }
 
   uint32_t id;
-  if (InsertIntoIndexMap(context_ids_, context, id)) {
-    return;
-  }
+  if (InsertIntoIndexMap(context_ids_, context, id)) return;
 
   DCHECK_EQ(id, contexts_->Length());
   contexts_ = ArrayList::Add(isolate_, contexts_, context);
 
-  Handle<ScopeInfo> scope_info(context->scope_info(), isolate_);
-  int count = scope_info->ContextLocalCount();
+  DisallowGarbageCollection no_gc;
+  ScopeInfo scope_info = context->scope_info();
+  int count = scope_info.ContextLocalCount();
 
   for (int i = 0; i < count; ++i) {
     // TODO(v8:11525): support parameters
     // TODO(v8:11525): distinguish variable modes
-    Handle<Object> value(context->get(scope_info->ContextHeaderLength() + i),
-                         isolate_);
-    discovery_queue_.push(value);
+    Object value = context->get(scope_info.ContextHeaderLength() + i);
+    if (!value.IsHeapObject()) continue;
+    discovery_queue_.push(handle(HeapObject::cast(value), isolate_));
   }
 }
 
@@ -727,11 +745,12 @@ void WebSnapshotSerializer::DiscoverArray(Handle<JSArray> array) {
     return;
   }
   // TODO(v8:11525): Support sparse arrays & arrays with holes.
-  uint32_t length = static_cast<uint32_t>(array->length().ToSmi().value());
-  Handle<FixedArray> elements =
-      handle(FixedArray::cast(array->elements()), isolate_);
-  for (uint32_t i = 0; i < length; ++i) {
-    discovery_queue_.push(handle(elements->get(i), isolate_));
+  DisallowGarbageCollection no_gc;
+  FixedArray elements = FixedArray::cast(array->elements());
+  for (int i = 0; i < elements.length(); ++i) {
+    Object object = elements.get(i);
+    if (!object.IsHeapObject()) continue;
+    discovery_queue_.push(handle(HeapObject::cast(object), isolate_));
   }
 }
 
@@ -765,7 +784,8 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
     FieldIndex field_index = FieldIndex::ForDescriptor(*map, i);
     Handle<Object> value = JSObject::FastPropertyAt(
         isolate_, object, details.representation(), field_index);
-    discovery_queue_.push(value);
+    if (!value->IsHeapObject()) continue;
+    discovery_queue_.push(Handle<HeapObject>::cast(value));
   }
 }
 
@@ -890,7 +910,7 @@ void WebSnapshotSerializer::SerializeArray(Handle<JSArray> array) {
 // Format (serialized export):
 // - String id (export name)
 // - Serialized value (export value)
-void WebSnapshotSerializer::SerializeExport(Handle<JSObject> object,
+void WebSnapshotSerializer::SerializeExport(Handle<Object> object,
                                             Handle<String> export_name) {
   ++export_count_;
   uint32_t string_id = 0;
@@ -1045,10 +1065,11 @@ WebSnapshotDeserializer::WebSnapshotDeserializer(
     base::Vector<const uint8_t> buffer)
     : WebSnapshotSerializerDeserializer(isolate),
       script_name_(script_name),
-      deserializer_(isolate_, buffer.data(), buffer.length()) {
+      deserializer_(isolate_, buffer.data(), buffer.length()),
+      roots_(isolate) {
   isolate_->heap()->AddGCEpilogueCallback(UpdatePointersCallback,
                                           v8::kGCTypeAll, this);
-  Handle<FixedArray> empty_array = isolate_->factory()->empty_fixed_array();
+  Handle<FixedArray> empty_array = factory()->empty_fixed_array();
   strings_handle_ = empty_array;
   maps_handle_ = empty_array;
   contexts_handle_ = empty_array;
@@ -1056,6 +1077,7 @@ WebSnapshotDeserializer::WebSnapshotDeserializer(
   classes_handle_ = empty_array;
   arrays_handle_ = empty_array;
   objects_handle_ = empty_array;
+  external_references_handle_ = empty_array;
 }
 
 WebSnapshotDeserializer::~WebSnapshotDeserializer() {
@@ -1070,6 +1092,7 @@ void WebSnapshotDeserializer::UpdatePointers() {
   classes_ = *classes_handle_;
   arrays_ = *arrays_handle_;
   objects_ = *objects_handle_;
+  external_references_ = *external_references_handle_;
 }
 
 // static
@@ -1140,8 +1163,13 @@ void WebSnapshotDeserializer::Throw(const char* message) {
   WebSnapshotSerializerDeserializer::Throw(message);
 }
 
-bool WebSnapshotDeserializer::Deserialize() {
+bool WebSnapshotDeserializer::Deserialize(
+    MaybeHandle<FixedArray> external_references) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize);
+  if (external_references.ToHandle(&external_references_handle_)) {
+    external_references_ = *external_references_handle_;
+  }
+
   if (deserialized_) {
     Throw("Can't reuse WebSnapshotDeserializer");
     return false;
@@ -1157,9 +1185,8 @@ bool WebSnapshotDeserializer::Deserialize() {
     isolate_->ReportPendingMessages();
     return false;
   }
-  if (!DeserializeScript()) {
-    return false;
-  }
+  if (!DeserializeScript()) return false;
+
   if (FLAG_trace_web_snapshot) {
     double ms = timer.Elapsed().InMillisecondsF();
     PrintF("[Deserializing snapshot (%zu bytes) took %0.3f ms]\n", buffer_size,
@@ -1236,7 +1263,7 @@ void WebSnapshotDeserializer::DeserializeStrings() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount <= FixedArray::kMaxLength);
-  strings_handle_ = isolate_->factory()->NewFixedArray(string_count_);
+  strings_handle_ = factory()->NewFixedArray(string_count_);
   strings_ = *strings_handle_;
   for (uint32_t i = 0; i < string_count_; ++i) {
     MaybeHandle<String> maybe_string =
@@ -1255,11 +1282,11 @@ String WebSnapshotDeserializer::ReadString(bool internalize) {
   uint32_t string_id;
   if (!deserializer_.ReadUint32(&string_id) || string_id >= string_count_) {
     Throw("malformed string id\n");
-    return ReadOnlyRoots(isolate_).empty_string();
+    return roots_.empty_string();
   }
   String string = String::cast(strings_.get(string_id));
   if (internalize && !string.IsInternalizedString(isolate_)) {
-    string = *isolate_->factory()->InternalizeString(handle(string, isolate_));
+    string = *factory()->InternalizeString(handle(string, isolate_));
     strings_.set(string_id, string);
   }
   return string;
@@ -1272,7 +1299,7 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount <= FixedArray::kMaxLength);
-  maps_handle_ = isolate_->factory()->NewFixedArray(map_count_);
+  maps_handle_ = factory()->NewFixedArray(map_count_);
   maps_ = *maps_handle_;
   for (uint32_t i = 0; i < map_count_; ++i) {
     uint32_t map_type;
@@ -1321,7 +1348,7 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     }
 
     Handle<DescriptorArray> descriptors =
-        isolate_->factory()->NewDescriptorArray(property_count, 0);
+        factory()->NewDescriptorArray(property_count, 0);
     // for (uint32_t p = 0; p < property_count; ++p) {
     for (InternalIndex i : InternalIndex::Range(property_count)) {
       PropertyAttributes attributes = PropertyAttributes::NONE;
@@ -1345,7 +1372,7 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     DCHECK_EQ(descriptors->number_of_descriptors(), property_count);
     descriptors->Sort();
 
-    Handle<Map> map = isolate_->factory()->NewMap(
+    Handle<Map> map = factory()->NewMap(
         JS_OBJECT_TYPE, JSObject::kHeaderSize * kTaggedSize, HOLEY_ELEMENTS, 0);
     map->InitializeDescriptors(isolate_, *descriptors);
     // TODO(v8:11525): Set 'constructor'.
@@ -1377,7 +1404,7 @@ void WebSnapshotDeserializer::DeserializeContexts() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount <= FixedArray::kMaxLength);
-  contexts_handle_ = isolate_->factory()->NewFixedArray(context_count_);
+  contexts_handle_ = factory()->NewFixedArray(context_count_);
   contexts_ = *contexts_handle_;
   for (uint32_t i = 0; i < context_count_; ++i) {
     uint32_t context_type;
@@ -1442,12 +1469,10 @@ void WebSnapshotDeserializer::DeserializeContexts() {
     Handle<Context> context;
     switch (context_type) {
       case ContextType::FUNCTION:
-        context =
-            isolate_->factory()->NewFunctionContext(parent_context, scope_info);
+        context = factory()->NewFunctionContext(parent_context, scope_info);
         break;
       case ContextType::BLOCK:
-        context =
-            isolate_->factory()->NewBlockContext(parent_context, scope_info);
+        context = factory()->NewBlockContext(parent_context, scope_info);
         break;
       default:
         Throw("Unsupported context type");
@@ -1515,7 +1540,7 @@ Handle<ScopeInfo> WebSnapshotDeserializer::CreateScopeInfo(
                           ? ScopeInfo::kPositionInfoEntries
                           : 0) +
                      (has_parent ? 1 : 0) + 2 * variable_count;
-  Handle<ScopeInfo> scope_info = isolate_->factory()->NewScopeInfo(length);
+  Handle<ScopeInfo> scope_info = factory()->NewScopeInfo(length);
   {
     DisallowGarbageCollection no_gc;
     ScopeInfo raw = *scope_info;
@@ -1538,13 +1563,12 @@ Handle<JSFunction> WebSnapshotDeserializer::CreateJSFunction(
     uint32_t parameter_count, uint32_t flags, uint32_t context_id) {
   // TODO(v8:11525): Deduplicate the SFIs for class methods.
   FunctionKind kind = FunctionFlagsToFunctionKind(flags);
-  Handle<SharedFunctionInfo> shared =
-      isolate_->factory()->NewSharedFunctionInfo(
-          isolate_->factory()->empty_string(), MaybeHandle<Code>(),
-          Builtin::kCompileLazy, kind);
+  Handle<SharedFunctionInfo> shared = factory()->NewSharedFunctionInfo(
+      factory()->empty_string(), MaybeHandle<Code>(), Builtin::kCompileLazy,
+      kind);
   Handle<UncompiledData> uncompiled_data =
-      isolate_->factory()->NewUncompiledDataWithoutPreparseData(
-          ReadOnlyRoots(isolate_).empty_string_handle(), start_position,
+      factory()->NewUncompiledDataWithoutPreparseData(
+          roots_.empty_string_handle(), start_position,
           start_position + length);
   {
     DisallowGarbageCollection no_gc;
@@ -1589,17 +1613,17 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount + 1 <= FixedArray::kMaxLength);
-  functions_handle_ = isolate_->factory()->NewFixedArray(function_count_);
+  functions_handle_ = factory()->NewFixedArray(function_count_);
   functions_ = *functions_handle_;
 
   // Overallocate the array for SharedFunctionInfos; functions which we
   // deserialize soon will create more SharedFunctionInfos when called.
-  shared_function_infos_handle_ = isolate_->factory()->NewWeakFixedArray(
+  shared_function_infos_handle_ = factory()->NewWeakFixedArray(
       WeakArrayList::CapacityForLength(function_count_ + 1),
       AllocationType::kOld);
   shared_function_infos_ = *shared_function_infos_handle_;
   shared_function_info_table_ = ObjectHashTable::New(isolate_, function_count_);
-  script_ = isolate_->factory()->NewScript(isolate_->factory()->empty_string());
+  script_ = factory()->NewScript(factory()->empty_string());
   {
     DisallowGarbageCollection no_gc;
     Script raw = *script_;
@@ -1657,7 +1681,7 @@ void WebSnapshotDeserializer::DeserializeClasses() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount + 1 <= FixedArray::kMaxLength);
-  classes_handle_ = isolate_->factory()->NewFixedArray(class_count_);
+  classes_handle_ = factory()->NewFixedArray(class_count_);
   classes_ = *classes_handle_;
 
   // Grow the array for SharedFunctionInfos.
@@ -1716,7 +1740,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount <= FixedArray::kMaxLength);
-  objects_handle_ = isolate_->factory()->NewFixedArray(object_count_);
+  objects_handle_ = factory()->NewFixedArray(object_count_);
   objects_ = *objects_handle_;
   for (; current_object_count_ < object_count_; ++current_object_count_) {
     uint32_t map_id;
@@ -1731,7 +1755,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
     // TODO(v8:11525): In-object properties.
     Handle<Map> map(raw_map, isolate_);
     Handle<PropertyArray> property_array =
-        isolate_->factory()->NewPropertyArray(no_properties);
+        factory()->NewPropertyArray(no_properties);
     for (int i = 0; i < no_properties; ++i) {
       Object value = ReadValue(property_array, i);
       DisallowGarbageCollection no_gc;
@@ -1751,7 +1775,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
       }
       property_array->set(i, value);
     }
-    Handle<JSObject> object = isolate_->factory()->NewJSObjectFromMap(map);
+    Handle<JSObject> object = factory()->NewJSObjectFromMap(map);
     object->set_raw_properties_or_hash(*property_array, kRelaxedStore);
     objects_.set(static_cast<int>(current_object_count_), *object);
   }
@@ -1765,7 +1789,7 @@ void WebSnapshotDeserializer::DeserializeArrays() {
     return;
   }
   STATIC_ASSERT(kMaxItemCount <= FixedArray::kMaxLength);
-  arrays_handle_ = isolate_->factory()->NewFixedArray(array_count_);
+  arrays_handle_ = factory()->NewFixedArray(array_count_);
   arrays_ = *arrays_handle_;
   for (; current_array_count_ < array_count_; ++current_array_count_) {
     uint32_t length;
@@ -1773,7 +1797,7 @@ void WebSnapshotDeserializer::DeserializeArrays() {
       Throw("Malformed array");
       return;
     }
-    Handle<FixedArray> elements = isolate_->factory()->NewFixedArray(length);
+    Handle<FixedArray> elements = factory()->NewFixedArray(length);
     ElementsKind elements_kind = PACKED_SMI_ELEMENTS;
     for (uint32_t i = 0; i < length; ++i) {
       Object value = ReadValue(elements, i);
@@ -1783,8 +1807,8 @@ void WebSnapshotDeserializer::DeserializeArrays() {
       }
       elements->set(static_cast<int>(i), value);
     }
-    Handle<JSArray> array = isolate_->factory()->NewJSArrayWithElements(
-        elements, elements_kind, length);
+    Handle<JSArray> array =
+        factory()->NewJSArrayWithElements(elements, elements_kind, length);
     arrays_.set(static_cast<int>(current_array_count_), *array);
   }
 }
@@ -1805,6 +1829,7 @@ void WebSnapshotDeserializer::DeserializeExports() {
   dictionary = GlobalDictionary::EnsureCapacity(
       isolate_, dictionary, dictionary->NumberOfElements() + count,
       AllocationType::kYoung);
+  bool has_exported_values = false;
 
   // TODO(v8:11525): The code below skips checks, in particular
   // LookupIterator::UpdateProtectors and
@@ -1815,6 +1840,15 @@ void WebSnapshotDeserializer::DeserializeExports() {
     // No deferred references should occur at this point, since all objects have
     // been deserialized.
     Object export_value = ReadValue();
+
+    if (export_name->length() == 0 && i == 0) {
+      // Hack: treat the first zero-length export value as a reutrn value from
+      // the deserializer.
+      CHECK_EQ(i, 0);
+      return_value_ = handle(export_value, isolate_);
+      continue;
+    }
+
     DisallowGarbageCollection no_gc;
     // Check for the correctness of the snapshot (thus far) before producing
     // something observable. TODO(v8:11525): Strictly speaking, we should
@@ -1827,22 +1861,23 @@ void WebSnapshotDeserializer::DeserializeExports() {
                         PropertyCell::InitialType(isolate_, export_value));
     Handle<Object> export_value_handle(export_value, isolate_);
     AllowGarbageCollection allow_gc;
-    Handle<PropertyCell> transition_cell = isolate_->factory()->NewPropertyCell(
+    Handle<PropertyCell> transition_cell = factory()->NewPropertyCell(
         export_name, property_details, export_value_handle);
     dictionary =
         GlobalDictionary::Add(isolate_, dictionary, export_name,
                               transition_cell, property_details, &entry);
+    has_exported_values = true;
   }
+
+  if (!has_exported_values) return;
 
   global->set_global_dictionary(*dictionary, kReleaseStore);
   JSObject::InvalidatePrototypeChains(global->map(isolate_));
 }
 
-Object WebSnapshotDeserializer::ReadValue(
-    Handle<HeapObject> object_for_deferred_reference,
-    uint32_t index_for_deferred_reference) {
+Object WebSnapshotDeserializer::ReadValue(Handle<HeapObject> container,
+                                          uint32_t container_index) {
   uint32_t value_type;
-  Factory* factory = isolate_->factory();
   // TODO(v8:11525): Consider adding a ReadByte.
   if (!deserializer_.ReadUint32(&value_type)) {
     Throw("Malformed variable");
@@ -1851,115 +1886,141 @@ Object WebSnapshotDeserializer::ReadValue(
     return Smi::zero();
   }
   switch (value_type) {
-    case ValueType::FALSE_CONSTANT: {
-      return ReadOnlyRoots(isolate_).false_value();
-    }
-    case ValueType::TRUE_CONSTANT: {
-      return ReadOnlyRoots(isolate_).true_value();
-    }
-    case ValueType::NULL_CONSTANT: {
-      return ReadOnlyRoots(isolate_).null_value();
-    }
-    case ValueType::UNDEFINED_CONSTANT: {
-      return ReadOnlyRoots(isolate_).undefined_value();
-    }
-    case ValueType::INTEGER: {
-      Maybe<int32_t> number = deserializer_.ReadZigZag<int32_t>();
-      if (number.IsNothing()) {
-        Throw("Malformed integer");
-        return Smi::zero();
-      }
-      return *factory->NewNumberFromInt(number.FromJust());
-    }
-    case ValueType::DOUBLE: {
-      double number;
-      if (!deserializer_.ReadDouble(&number)) {
-        Throw("Malformed double");
-        return Smi::zero();
-      }
-      return *factory->NewNumber(number);
-    }
-    case ValueType::STRING_ID: {
+    case ValueType::FALSE_CONSTANT:
+      return roots_.false_value();
+    case ValueType::TRUE_CONSTANT:
+      return roots_.true_value();
+    case ValueType::NULL_CONSTANT:
+      return roots_.null_value();
+    case ValueType::UNDEFINED_CONSTANT:
+      return roots_.undefined_value();
+    case ValueType::INTEGER:
+      return ReadInteger();
+    case ValueType::DOUBLE:
+      return ReadNumber();
+    case ValueType::STRING_ID:
       return ReadString(false);
-    }
     case ValueType::ARRAY_ID:
-      uint32_t array_id;
-      if (!deserializer_.ReadUint32(&array_id) || array_id >= kMaxItemCount) {
-        Throw("Malformed variable");
-        return Smi::zero();
-      }
-      if (array_id < current_array_count_) {
-        return arrays_.get(array_id);
-      }
-      // The array hasn't been deserialized yet.
-      return AddDeferredReference(object_for_deferred_reference,
-                                  index_for_deferred_reference, ARRAY_ID,
-                                  array_id);
+      return ReadArray(container, container_index);
     case ValueType::OBJECT_ID:
-      uint32_t object_id;
-      if (!deserializer_.ReadUint32(&object_id) || object_id > kMaxItemCount) {
-        Throw("Malformed variable");
-        return Smi::zero();
-      }
-      if (object_id < current_object_count_) {
-        return objects_.get(object_id);
-      }
-      // The object hasn't been deserialized yet.
-      return AddDeferredReference(object_for_deferred_reference,
-                                  index_for_deferred_reference, OBJECT_ID,
-                                  object_id);
-    case ValueType::FUNCTION_ID: {
-      uint32_t function_id;
-      if (!deserializer_.ReadUint32(&function_id) ||
-          function_id >= function_count_) {
-        Throw("Malformed object property");
-        return Smi::zero();
-      }
-      if (function_id < current_function_count_) {
-        return functions_.get(function_id);
-      }
-      // The function hasn't been deserialized yet.
-      return AddDeferredReference(object_for_deferred_reference,
-                                  index_for_deferred_reference, FUNCTION_ID,
-                                  function_id);
-    }
-    case ValueType::CLASS_ID: {
-      uint32_t class_id;
-      if (!deserializer_.ReadUint32(&class_id) || class_id >= kMaxItemCount) {
-        Throw("Malformed object property");
-        return Smi::zero();
-      }
-      if (class_id < current_class_count_) {
-        return classes_.get(class_id);
-      }
-      // The class hasn't been deserialized yet.
-      return AddDeferredReference(object_for_deferred_reference,
-                                  index_for_deferred_reference, CLASS_ID,
-                                  class_id);
-    }
-    case ValueType::REGEXP: {
-      Handle<String> pattern(ReadString(false), isolate_);
-      Handle<String> flags_string(ReadString(false), isolate_);
-      base::Optional<JSRegExp::Flags> flags =
-          JSRegExp::FlagsFromString(isolate_, flags_string);
-      if (!flags.has_value()) {
-        Throw("Malformed flags in regular expression");
-        return Smi::zero();
-      }
-      MaybeHandle<JSRegExp> maybe_regexp =
-          JSRegExp::New(isolate_, pattern, flags.value());
-      Handle<JSRegExp> regexp;
-      if (!maybe_regexp.ToHandle(&regexp)) {
-        Throw("Malformed RegExp");
-        return Smi::zero();
-      }
-      return *regexp;
-    }
+      return ReadObject(container, container_index);
+    case ValueType::FUNCTION_ID:
+      return ReadFunction(container, container_index);
+    case ValueType::CLASS_ID:
+      return ReadClass(container, container_index);
+    case ValueType::REGEXP:
+      return ReadRegexp();
+    case ValueType::EXTERNAL:
+      return ReadExternalReference();
     default:
       // TODO(v8:11525): Handle other value types.
       Throw("Unsupported value type");
       return Smi::zero();
   }
+}
+
+Object WebSnapshotDeserializer::ReadInteger() {
+  Maybe<int32_t> number = deserializer_.ReadZigZag<int32_t>();
+  if (number.IsNothing()) {
+    Throw("Malformed integer");
+    return Smi::zero();
+  }
+  return *factory()->NewNumberFromInt(number.FromJust());
+}
+
+Object WebSnapshotDeserializer::ReadNumber() {
+  double number;
+  if (!deserializer_.ReadDouble(&number)) {
+    Throw("Malformed double");
+    return Smi::zero();
+  }
+  return *factory()->NewNumber(number);
+}
+
+Object WebSnapshotDeserializer::ReadArray(Handle<HeapObject> container,
+                                          uint32_t index) {
+  uint32_t array_id;
+  if (!deserializer_.ReadUint32(&array_id) || array_id >= kMaxItemCount) {
+    Throw("Malformed variable");
+    return Smi::zero();
+  }
+  if (array_id < current_array_count_) {
+    return arrays_.get(array_id);
+  }
+  // The array hasn't been deserialized yet.
+  return AddDeferredReference(container, index, ARRAY_ID, array_id);
+}
+
+Object WebSnapshotDeserializer::ReadObject(Handle<HeapObject> container,
+                                           uint32_t index) {
+  uint32_t object_id;
+  if (!deserializer_.ReadUint32(&object_id) || object_id > kMaxItemCount) {
+    Throw("Malformed variable");
+    return Smi::zero();
+  }
+  if (object_id < current_object_count_) {
+    return objects_.get(object_id);
+  }
+  // The object hasn't been deserialized yet.
+  return AddDeferredReference(container, index, OBJECT_ID, object_id);
+}
+
+Object WebSnapshotDeserializer::ReadFunction(Handle<HeapObject> container,
+                                             uint32_t index) {
+  uint32_t function_id;
+  if (!deserializer_.ReadUint32(&function_id) ||
+      function_id >= function_count_) {
+    Throw("Malformed object property");
+    return Smi::zero();
+  }
+  if (function_id < current_function_count_) {
+    return functions_.get(function_id);
+  }
+  // The function hasn't been deserialized yet.
+  return AddDeferredReference(container, index, FUNCTION_ID, function_id);
+}
+
+Object WebSnapshotDeserializer::ReadClass(Handle<HeapObject> container,
+                                          uint32_t index) {
+  uint32_t class_id;
+  if (!deserializer_.ReadUint32(&class_id) || class_id >= kMaxItemCount) {
+    Throw("Malformed object property");
+    return Smi::zero();
+  }
+  if (class_id < current_class_count_) {
+    return classes_.get(class_id);
+  }
+  // The class hasn't been deserialized yet.
+  return AddDeferredReference(container, index, CLASS_ID, class_id);
+}
+
+Object WebSnapshotDeserializer::ReadRegexp() {
+  Handle<String> pattern(ReadString(false), isolate_);
+  Handle<String> flags_string(ReadString(false), isolate_);
+  base::Optional<JSRegExp::Flags> flags =
+      JSRegExp::FlagsFromString(isolate_, flags_string);
+  if (!flags.has_value()) {
+    Throw("Malformed flags in regular expression");
+    return Smi::zero();
+  }
+  MaybeHandle<JSRegExp> maybe_regexp =
+      JSRegExp::New(isolate_, pattern, flags.value());
+  Handle<JSRegExp> regexp;
+  if (!maybe_regexp.ToHandle(&regexp)) {
+    Throw("Malformed RegExp");
+    return Smi::zero();
+  }
+  return *regexp;
+}
+
+Object WebSnapshotDeserializer::ReadExternalReference() {
+  uint32_t ref_id;
+  if (!deserializer_.ReadUint32(&ref_id) ||
+      ref_id > static_cast<uint32_t>(external_references_.length())) {
+    Throw("Malformed class / function");
+    return Smi::zero();
+  }
+  return external_references_.get(ref_id);
 }
 
 void WebSnapshotDeserializer::ReadFunctionPrototype(
@@ -2023,7 +2084,7 @@ HeapObject WebSnapshotDeserializer::AddDeferredReference(
         break;
     }
     Throw(message);
-    return ReadOnlyRoots(isolate_).undefined_value();
+    return roots_.undefined_value();
   }
   DCHECK(container->IsPropertyArray() || container->IsContext() ||
          container->IsFixedArray() || container->IsJSFunction() ||
@@ -2032,15 +2093,13 @@ HeapObject WebSnapshotDeserializer::AddDeferredReference(
       isolate_, deferred_references_, container, Smi::FromInt(index),
       Smi::FromInt(target_type), Smi::FromInt(target_index));
   // Use HeapObject as placeholder since this might break elements kinds.
-  return ReadOnlyRoots(isolate_).undefined_value();
+  return roots_.undefined_value();
 }
 
 void WebSnapshotDeserializer::ProcessDeferredReferences() {
   // Check for error now, since the FixedArrays below might not have been
   // created if there was an error.
-  if (has_error()) {
-    return;
-  }
+  if (has_error()) return;
 
   DisallowGarbageCollection no_gc;
   ArrayList raw_deferred_references = *deferred_references_;
