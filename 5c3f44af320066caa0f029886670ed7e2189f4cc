@@ -116,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aeb07db_2a056779",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-15T09:04:11Z",
+      "side": 1,
+      "message": "Sg",
+      "parentUuid": "e4681c43_638e0fad",
+      "range": {
+        "startLine": 718,
+        "startChar": 22,
+        "endLine": 718,
+        "endChar": 48
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62fee388_55ce5111",
@@ -165,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32d5f737_bdd82631",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-15T09:04:11Z",
+      "side": 1,
+      "message": "Yep it\u0027s more clear. Can you extract this into something like `IsUsableSize(size_t)` or similar and use it in both locations?",
+      "parentUuid": "84ff824e_ce13099c",
+      "range": {
+        "startLine": 112,
+        "startChar": 33,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cab5594c_0bfd700f",
         "filename": "src/base/emulated-virtual-address-subspace.cc",
         "patchSetId": 19
@@ -200,6 +248,30 @@
       "side": 1,
       "message": "See new comments",
       "parentUuid": "cab5594c_0bfd700f",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "5c3f44af320066caa0f029886670ed7e2189f4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c2fbd2_72d092a4",
+        "filename": "src/base/emulated-virtual-address-subspace.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-15T09:04:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "494f8a10_61c9af18",
       "range": {
         "startLine": 115,
         "startChar": 4,

@@ -52,6 +52,24 @@
       "parentUuid": "6a68c23b_f30d9b44",
       "revId": "b6d9f23bae8574c8a5b02c06b522f1d3ad779ee6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66cf5ddd_5fed042f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-15T09:04:11Z",
+      "side": 1,
+      "message": "I think that\u0027s better.\n\nWe assume that e.g. for OSX, the caller includes the right header that provides `mach_port_t`?",
+      "parentUuid": "6fceca78_c40b92ad",
+      "revId": "b6d9f23bae8574c8a5b02c06b522f1d3ad779ee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
