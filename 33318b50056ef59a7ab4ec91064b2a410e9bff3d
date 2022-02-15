@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a6c492_928b3d2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-15T10:17:44Z",
+      "side": 1,
+      "message": "I would not call this \"naive sweeping\" as there\u0027s no sweeping at all going on here.\n\nHow about: Add sweeping flag and move all pages when enabled\n\n(... to avoid copying objects)",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "33318b50056ef59a7ab4ec91064b2a410e9bff3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1ca86bd_ea364760",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-02-15T10:05:14Z",
       "side": 1,
       "message": "ptal.\nThis is the naive sweeping implementation by just always promoting pages.\nIt is currently disabled by default.",
+      "revId": "33318b50056ef59a7ab4ec91064b2a410e9bff3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c7af77_fcd28339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-15T10:17:44Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "33318b50056ef59a7ab4ec91064b2a410e9bff3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
