@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87d0aefd_373972a5",
+        "filename": "tools/run-tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-15T17:49:46Z",
+      "side": 0,
+      "message": "Please keep this for now. We can\u0027t require python3 for the test runner just yet as it\u0027s executed in python2 on the bots. Feel free to change the shebang. For transitioning the bots we need this to be Python2 and 3 compatible for a while. We\u0027re in the process of this transition right now.\n\nThe transition has a longer tail... e.g. we need to take care of older release branches that test on bots, external code being executed by the test runner, e.g. from test262. Also, we need to properly test corner cases, e.g. test-failure scenarios. You don\u0027t see if they work until you run into those code paths...\n\nWe will first rip out the transition code and Python2 code, once all bots and users have migrated.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "17b46632cba261c1eb9c87347a05867079e6a7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
