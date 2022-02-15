@@ -76,7 +76,8 @@ transitioning builtin ForInNext(
   const key = UnsafeCast<JSAny>(cacheArray.objects[cacheIndex]);
 
   if (receiver.map == cacheType) {
-    // The enum cache is in use for {receiver}, the {key} is definitely valid.
+    // mpt The enum cache is in use for {receiver}, the {key} is definitely
+    // valid.
     return key;
   }
 
