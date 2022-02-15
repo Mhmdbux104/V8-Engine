@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ed4c7b_aebd1c43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-15T21:08:17Z",
+      "side": 1,
+      "message": "Nit: I\u0027d remove this tag.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875249ac_2e616ac5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-15T21:08:17Z",
+      "side": 1,
+      "message": "Thank you for updating the links! Mostly lgtm, some small changes requested below.",
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb96d3c0_4bc82c06",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-15T21:08:17Z",
+      "side": 1,
+      "message": "The `ES#` style is fine to leave as is; it\u0027s assumed to mean the living ES standard without a specific link.",
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9bd63c9_6265f34a",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-15T21:08:17Z",
+      "side": 1,
+      "message": "Ditto here, let\u0027s leave the `ES#` as is.",
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
