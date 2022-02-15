@@ -3920,6 +3920,18 @@ TEST(ContextIsolation) {
         diff_context_profile->GetTopDownRoot();
     // Ensure that no children were recorded (including callbacks, builtins).
     CHECK(!FindChild(diff_root, "start"));
+
+    CHECK_GT(diff_context_profile->GetSamplesCount(), 0);
+    for (int i = 0; i < diff_context_profile->GetSamplesCount(); i++) {
+      // Entry Frame is EXTERNAL
+      if (i == 0) {
+        CHECK(diff_context_profile->GetSampleState(i) == StateTag::EXTERNAL);
+      } else {
+        CHECK(diff_context_profile->GetSampleState(i) == StateTag::IDLE ||
+              // GC State do not have a context
+              diff_context_profile->GetSampleState(i) == StateTag::GC);
+      }
+    }
   }
 }
 
