@@ -237,6 +237,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae139ee3_8278bcfb",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-15T15:06:26Z",
+      "side": 1,
+      "message": "Which error is this now if not SyntaxError?",
+      "range": {
+        "startLine": 234,
+        "startChar": 61,
+        "endLine": 234,
+        "endChar": 78
+      },
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4624ce7_618b91bc",
         "filename": "src/builtins/builtins-shadow-realms.cc",
         "patchSetId": 7
@@ -265,6 +288,24 @@
       "writtenOn": "2022-02-15T01:49:58Z",
       "side": 1,
       "message": "I\u0027m not entirely sure if it\u0027s correct to ReThrow in this way while leaving the pending message on the Isolate as-is.\n\nMarja, do you know?",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2932b627_5271d43c",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-15T15:06:26Z",
+      "side": 1,
+      "message": "No, I don\u0027t, unfortunately 😞\n\nBut let\u0027s try to figure it out...\n\nThe comment above ReThrow says:\n\n  // The first overload doesn\u0027t set the corresponding pending message, which\n  // has to be set separately or be guaranteed to not have changed.\n  \nAnd this uses the first overload, so... seems fine? Assuming the message object is still what we want?\n\nlegendecas@, could you add a test exercising this code path though? It\u0027s a bit tricky to get this error stuff right. (Ironic?) Or is it not yet feasible to add one in this CL?",
+      "parentUuid": "0b173901_c4b73d7c",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
