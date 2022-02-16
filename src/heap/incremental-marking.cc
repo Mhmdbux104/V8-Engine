@@ -373,7 +373,8 @@ void IncrementalMarking::RetainMaps() {
     for (int i = 0; i < length; i += 2) {
       MaybeObject value = retained_maps.Get(i);
       HeapObject map_heap_object;
-      if (!value->GetHeapObjectIfWeak(&map_heap_object)) {
+      if (!value->GetHeapObjectIfWeak(&map_heap_object) ||
+          map_heap_object.InSharedWritableHeap()) {
         continue;
       }
       int age = retained_maps.Get(i + 1).ToSmi().value();
