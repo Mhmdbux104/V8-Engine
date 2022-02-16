@@ -603,6 +603,30 @@
       },
       "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf9f7504_469dc067",
+        "filename": "test/mjsunit/shared-memory/shared-struct-workers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T07:12:05Z",
+      "side": 1,
+      "message": "This test ended up biting me in the end and took a few hours to debug!\n\nDepending on timing and how many iterations the loop went around while waiting for the worker, sometimes TF optimizes this function. Because I was doing non-atomic loads on `struct.string_field`, TF ended up hoisting `struct.string_field \u003d\u003d \"main\"` out of the loop, testing the condition once instead of every iteration. If true, it would jump into an unconditional infinite loop. So sometimes, it would timeout on the bots, if it entered into the unconditional iloop before the worker\u0027s write became visible.\n\nThis optimization (coalescing non-atomic loads into a single non-atomic load, even on shared memory) is actually allowed by the JS memory model! So the looping test without using `Atomics.load` and `Atomics.store` is wrong.",
+      "parentUuid": "57f60710_6e5e730d",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
