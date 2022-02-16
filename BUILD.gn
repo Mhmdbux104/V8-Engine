@@ -1213,7 +1213,7 @@ config("toolchain") {
     defines += [ "V8_TARGET_OS_LINUX" ]
   } else if (target_os == "mac") {
     defines += [ "V8_HAVE_TARGET_OS" ]
-    defines += [ "V8_TARGET_OS_MACOSX" ]
+    defines += [ "V8_TARGET_OS_MACOS" ]
   } else if (target_os == "win") {
     defines += [ "V8_HAVE_TARGET_OS" ]
     defines += [ "V8_TARGET_OS_WIN" ]
