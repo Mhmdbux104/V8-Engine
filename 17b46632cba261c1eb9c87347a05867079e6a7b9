@@ -22,6 +22,30 @@
       },
       "revId": "17b46632cba261c1eb9c87347a05867079e6a7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdeb98d_9d6ea38d",
+        "filename": "tools/run-tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-16T08:41:51Z",
+      "side": 0,
+      "message": "Thanks for the feedback. Going back to only replacing python3 with python in gm.py.",
+      "parentUuid": "87d0aefd_373972a5",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 38
+      },
+      "revId": "17b46632cba261c1eb9c87347a05867079e6a7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
