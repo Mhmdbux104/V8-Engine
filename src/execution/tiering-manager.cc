@@ -263,7 +263,7 @@ void TieringManager::OnInterruptTick(JavaScriptFrame* frame) {
   MaybeOptimizeFrame(function, frame, code_kind);
 }
 
-void TieringManager::OnInterruptTickFromBytecode() {
+void TieringManager::OnInterruptTick() {
   JavaScriptFrameIterator it(isolate_);
   DCHECK(it.frame()->is_unoptimized());
   OnInterruptTick(it.frame());

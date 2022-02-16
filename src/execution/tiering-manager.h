@@ -24,7 +24,7 @@ class TieringManager {
  public:
   explicit TieringManager(Isolate* isolate) : isolate_(isolate) {}
 
-  void OnInterruptTickFromBytecode();
+  void OnInterruptTick();
 
   void NotifyICChanged() { any_ic_changed_ = true; }
 
