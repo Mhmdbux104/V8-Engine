@@ -208,6 +208,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2137033e_c70f139b",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-16T12:55:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9f242ed0_a45970f4",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ff7a1762_51e25f21",
         "filename": "src/builtins/builtins-struct.cc",
         "patchSetId": 6
