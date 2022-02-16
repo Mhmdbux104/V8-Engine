@@ -16,6 +16,24 @@
       "message": "I\u0027m not 100% convinced of the name change; but it at least seems preferable to keeping the old name, which refers to a class name that no longer exists.\n\nI\u0027m not even convinced that the counter still makes sense, since interrupt budgets (and thus interrupt timing) already differs for SP. And Maglev will introduce yet more divergence. Perhaps we should simply remove this counter, wdyt?",
       "revId": "1404ed7c1a515637ac96c83b11bb8cdc948172de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8febab4c_41024649",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-16T08:44:21Z",
+      "side": 1,
+      "message": "oh I just realized, this is not about RCS... so yeah, if you\u0027re not actively running an investigation, I\u0027d drop them.",
+      "parentUuid": "c2cf290a_472d16fd",
+      "revId": "1404ed7c1a515637ac96c83b11bb8cdc948172de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
