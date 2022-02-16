@@ -24,7 +24,8 @@ class TieringManager {
  public:
   explicit TieringManager(Isolate* isolate) : isolate_(isolate) {}
 
-  void OnInterruptTickFromBytecode();
+  // Called for ticks triggered from Ignition / Sparkplug frames.
+  void OnInterruptTickFromUnoptimizedFrame();
 
   void NotifyICChanged() { any_ic_changed_ = true; }
 
