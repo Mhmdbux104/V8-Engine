@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd226190_a9fdd9e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-16T14:47:42Z",
+      "side": 1,
+      "message": "Hi! This should fix the iOS build failures (https://ci.chromium.org/ui/p/v8/builders/ci/V8%20iOS%20-%20sim%20-%20builder/1100/overview), but still waiting for dry run to finish... :)",
+      "revId": "d05aca6c12a29b9571640a3b37e368d1548badbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ea48ac_b3314999",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5189,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-16T14:47:42Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure what kind of configuration this is. But if we needed platform-macos.cc before, then we\u0027ll now need platform-macos.cc and platform-xnu.cc",
+      "revId": "d05aca6c12a29b9571640a3b37e368d1548badbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
