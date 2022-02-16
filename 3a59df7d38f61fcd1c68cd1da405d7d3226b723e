@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a948096_45ec41b9",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-02-16T07:54:22Z",
+      "side": 0,
+      "message": "If `luci.recipes.use_python3` is removed here, why is it added to the experiments section in the buildbucket config? I would have imagined that it gets removed.",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 49
+      },
+      "revId": "3a59df7d38f61fcd1c68cd1da405d7d3226b723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
