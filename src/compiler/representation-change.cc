@@ -12,6 +12,7 @@
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/machine-operator.h"
 #include "src/compiler/node-matchers.h"
+#include "src/compiler/simplified-lowering-verifier.h"
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/type-cache.h"
 #include "src/heap/factory-inl.h"
@@ -139,11 +140,13 @@ bool IsWord(MachineRepresentation rep) {
 
 }  // namespace
 
-RepresentationChanger::RepresentationChanger(JSGraph* jsgraph,
-                                             JSHeapBroker* broker)
+RepresentationChanger::RepresentationChanger(
+    JSGraph* jsgraph, JSHeapBroker* broker,
+    SimplifiedLoweringVerifier* verifier)
     : cache_(TypeCache::Get()),
       jsgraph_(jsgraph),
       broker_(broker),
+      verifier_(verifier),
       testing_type_errors_(false),
       type_error_(false) {}
 
@@ -841,7 +844,17 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
             use_info.type_check() == TypeCheckKind::kNumberOrOddball ||
             use_info.type_check() == TypeCheckKind::kArrayIndex) &&
            IsInt32Double(fv))) {
-        return MakeTruncatedInt32Constant(fv);
+        Node* constant = MakeTruncatedInt32Constant(fv);
+        if (verification_enabled()) {
+          Type type = NodeProperties::GetType(node);
+          DCHECK(!type.IsInvalid());
+          DCHECK(!type.IsNone());
+          constant = jsgraph()->graph()->NewNode(
+              jsgraph()->common()->TypeGuard(type), constant,
+              jsgraph()->graph()->start(), jsgraph()->graph()->start());
+          verifier_->RecordTypeGuard(constant);
+        }
+        return constant;
       }
       break;
     }
@@ -1105,7 +1118,8 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
         if (base::IsValueInRangeForNumericType<int64_t>(fv)) {
           int64_t const iv = static_cast<int64_t>(fv);
           if (static_cast<double>(iv) == fv) {
-            return jsgraph()->Int64Constant(iv);
+            return InsertTypeGuardForVerifier(NodeProperties::GetType(node),
+                                              jsgraph()->Int64Constant(iv));
           }
         }
       }
@@ -1116,8 +1130,9 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
       if (m.HasResolvedValue() && m.Ref(broker_).IsBigInt() &&
           use_info.truncation().IsUsedAsWord64()) {
         BigIntRef bigint = m.Ref(broker_).AsBigInt();
-        return jsgraph()->Int64Constant(
-            static_cast<int64_t>(bigint.AsUint64()));
+        return InsertTypeGuardForVerifier(
+            NodeProperties::GetType(node),
+            jsgraph()->Int64Constant(static_cast<int64_t>(bigint.AsUint64())));
       }
       break;
     }
@@ -1563,6 +1578,17 @@ Node* RepresentationChanger::InsertCheckedFloat64ToInt32(
     Node* use_node) {
   return InsertConversion(
       node, simplified()->CheckedFloat64ToInt32(check, feedback), use_node);
+}
+
+Node* RepresentationChanger::InsertTypeGuardForVerifier(const Type& type,
+                                                        Node* node) {
+  if (verification_enabled()) {
+    node = jsgraph()->graph()->NewNode(jsgraph()->common()->TypeGuard(type),
+                                       node, jsgraph()->graph()->start(),
+                                       jsgraph()->graph()->start());
+    verifier_->RecordTypeGuard(node);
+  }
+  return node;
 }
 
 Isolate* RepresentationChanger::isolate() const { return broker_->isolate(); }

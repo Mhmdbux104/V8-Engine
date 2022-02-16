@@ -423,7 +423,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kRelocatableInt64Constant:
       // Constants have no inputs.
       CHECK_EQ(0, input_count);
-      CheckNotTyped(node);
+      // CheckNotTyped(node);
       break;
     case IrOpcode::kNumberConstant:
       // Constants have no inputs.
