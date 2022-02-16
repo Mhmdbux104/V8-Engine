@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "af8e215d07dfb7f4962eaa80b9e17563ba9bbdc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed04bc1_76dc7b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-16T10:45:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "af8e215d07dfb7f4962eaa80b9e17563ba9bbdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "235c8c4d_9384ef38",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 2304,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-02-16T10:45:17Z",
+      "side": 1,
+      "message": "Much better name! 😊",
+      "range": {
+        "startLine": 2304,
+        "startChar": 20,
+        "endLine": 2304,
+        "endChar": 51
+      },
+      "revId": "af8e215d07dfb7f4962eaa80b9e17563ba9bbdc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
