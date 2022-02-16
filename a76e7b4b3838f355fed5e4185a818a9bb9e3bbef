@@ -16,6 +16,24 @@
       "message": "This seems to break iOS compile:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20iOS%20-%20sim%20-%20builder/1100/overview",
       "revId": "a76e7b4b3838f355fed5e4185a818a9bb9e3bbef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea530758_60a44ace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-16T14:35:14Z",
+      "side": 1,
+      "message": "Meh... I should have a fix ready soon: https://chromium-review.googlesource.com/c/v8/v8/+/3468895 thanks!",
+      "parentUuid": "3d2a3e85_df563b75",
+      "revId": "a76e7b4b3838f355fed5e4185a818a9bb9e3bbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
