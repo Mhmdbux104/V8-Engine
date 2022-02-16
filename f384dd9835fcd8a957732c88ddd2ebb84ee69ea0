@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c639b4_04ddbdb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-16T18:15:44Z",
+      "side": 1,
+      "message": "Sorry for getting to your question so late! I want to try debugging this locally, though I\u0027m not familiar with the C-\u003ejitted code direction and there might be some change necessary in the register allocator that I overlooked initially, so I have a few newbie questions:\n\n- The tests we have in src/d8/d8-test.cc are for the jitted-\u003eC direction and the fast API should generally not let the C code call back to jitted, only return to it. So which tests do you use to trigger the issue?\n- Is the `CountTemp` function you added related to the \"Temporary registers\" notion from the calling convention spec? I see that they\u0027re the same as caller-saved registers, so I guess that\u0027s a separate concept, but wanted to double check my understanding.\n- Why are you explicitly passing `MachineType::Int64()` when calling `AddTemp` in `BuildParameterLocations`?\n\nThanks in advance!",
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
