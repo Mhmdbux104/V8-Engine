@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2a3e85_df563b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-16T14:13:30Z",
+      "side": 1,
+      "message": "This seems to break iOS compile:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20iOS%20-%20sim%20-%20builder/1100/overview",
+      "revId": "a76e7b4b3838f355fed5e4185a818a9bb9e3bbef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
