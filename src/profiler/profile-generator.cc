@@ -893,40 +893,80 @@ size_t CodeMap::GetEstimatedMemoryUsage() const {
 CpuProfilesCollection::CpuProfilesCollection(Isolate* isolate)
     : profiler_(nullptr), current_profiles_semaphore_(1) {}
 
-CpuProfilingStatus CpuProfilesCollection::StartProfiling(
+CpuProfilingResult CpuProfilesCollection::StartProfiling(
     const char* title, CpuProfilingOptions options,
     std::unique_ptr<DiscardedSamplesDelegate> delegate) {
   current_profiles_semaphore_.Wait();
 
   if (static_cast<int>(current_profiles_.size()) >= kMaxSimultaneousProfiles) {
     current_profiles_semaphore_.Signal();
-
-    return CpuProfilingStatus::kErrorTooManyProfilers;
+    return {
+        0,
+        CpuProfilingStatus::kErrorTooManyProfilers,
+    };
   }
-  for (const std::unique_ptr<CpuProfile>& profile : current_profiles_) {
-    if (strcmp(profile->title(), title) == 0) {
-      // Ignore attempts to start profile with the same title...
-      current_profiles_semaphore_.Signal();
-      // ... though return kAlreadyStarted to force it collect a sample.
-      return CpuProfilingStatus::kAlreadyStarted;
+
+  if (title != nullptr) {
+    for (const std::unique_ptr<CpuProfile>& profile : current_profiles_) {
+      if (profile->title() != nullptr && strcmp(profile->title(), title) == 0) {
+        // Ignore attempts to start profile with the same title...
+        current_profiles_semaphore_.Signal();
+        // ... though return kAlreadyStarted to force it collect a sample.
+        return {
+            profile->id(),
+            CpuProfilingStatus::kAlreadyStarted,
+        };
+      }
     }
   }
 
-  current_profiles_.emplace_back(
-      new CpuProfile(profiler_, title, options, std::move(delegate)));
+  CpuProfile* profile =
+      new CpuProfile(profiler_, title, options, std::move(delegate));
+  current_profiles_.emplace_back(profile);
   current_profiles_semaphore_.Signal();
-  return CpuProfilingStatus::kStarted;
+
+  uint32_t id = profile->id();
+  DCHECK_NE(id, 0);
+
+  return {
+      id,
+      CpuProfilingStatus::kStarted,
+  };
 }
 
-CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
-  const bool empty_title = (title[0] == '\0');
-  CpuProfile* profile = nullptr;
+CpuProfile* CpuProfilesCollection::StopProfiling(uint32_t id) {
   current_profiles_semaphore_.Wait();
 
   auto it = std::find_if(current_profiles_.rbegin(), current_profiles_.rend(),
                          [&](const std::unique_ptr<CpuProfile>& p) {
-                           return empty_title || strcmp(p->title(), title) == 0;
+                           return (id == 0 || id == p->id());
                          });
+
+  auto profile = FinishProfileAndReturn(it);
+  current_profiles_semaphore_.Signal();
+  return profile;
+}
+
+CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
+  const bool empty_title = (title == nullptr || title[0] == '\0');
+  current_profiles_semaphore_.Wait();
+
+  auto it =
+      std::find_if(current_profiles_.rbegin(), current_profiles_.rend(),
+                   [&](const std::unique_ptr<CpuProfile>& p) {
+                     return (empty_title || strcmp(p->title(), title) == 0);
+                   });
+
+  auto profile = FinishProfileAndReturn(it);
+  current_profiles_semaphore_.Signal();
+  return profile;
+}
+
+CpuProfile* CpuProfilesCollection::FinishProfileAndReturn(
+    std::reverse_iterator<
+        std::__wrap_iter<std::unique_ptr<v8::internal::CpuProfile>*>>
+        it) {
+  CpuProfile* profile = nullptr;
 
   if (it != current_profiles_.rend()) {
     (*it)->FinishProfile();
@@ -936,7 +976,6 @@ CpuProfile* CpuProfilesCollection::StopProfiling(const char* title) {
     current_profiles_.erase(--(it.base()));
   }
 
-  current_profiles_semaphore_.Signal();
   return profile;
 }
 
@@ -947,6 +986,12 @@ bool CpuProfilesCollection::IsLastProfile(const char* title) {
   return title[0] == '\0' || strcmp(current_profiles_[0]->title(), title) == 0;
 }
 
+bool CpuProfilesCollection::IsLastProfile(const uint32_t id) {
+  // Called from VM thread, and only it can mutate the list,
+  // so no locking is needed here.
+  if (current_profiles_.size() != 1) return false;
+  return current_profiles_[0]->id() == id;
+}
 
 void CpuProfilesCollection::RemoveProfile(CpuProfile* profile) {
   // Called from VM thread for a completed profile.

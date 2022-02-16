@@ -3473,16 +3473,22 @@ TEST(MaxSimultaneousProfiles) {
   v8::CpuProfiler* profiler = v8::CpuProfiler::New(env->GetIsolate());
 
   // Spin up first profiler. Verify that status is kStarted
-  CpuProfilingStatus firstStatus = profiler->StartProfiling(
-      v8_str("1us"), {v8::CpuProfilingMode::kLeafNodeLineNumbers,
-                      v8::CpuProfilingOptions::kNoSampleLimit, 1});
+  CpuProfilingStatus firstStatus =
+      profiler
+          ->StartProfiling(v8_str("1us"),
+                           {v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                            v8::CpuProfilingOptions::kNoSampleLimit, 1})
+          .status;
 
   CHECK_EQ(firstStatus, CpuProfilingStatus::kStarted);
 
   // Spin up profiler with same title. Verify that status is kAlreadyStarted
-  CpuProfilingStatus startedStatus = profiler->StartProfiling(
-      v8_str("1us"), {v8::CpuProfilingMode::kLeafNodeLineNumbers,
-                      v8::CpuProfilingOptions::kNoSampleLimit, 1});
+  CpuProfilingStatus startedStatus =
+      profiler
+          ->StartProfiling(v8_str("1us"),
+                           {v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                            v8::CpuProfilingOptions::kNoSampleLimit, 1})
+          .status;
 
   CHECK_EQ(startedStatus, CpuProfilingStatus::kAlreadyStarted);
 
@@ -3490,16 +3496,21 @@ TEST(MaxSimultaneousProfiles) {
   // Check they all return status of kStarted
   for (int i = 2; i <= CpuProfilesCollection::kMaxSimultaneousProfiles; i++) {
     CpuProfilingStatus status =
-        profiler->StartProfiling(v8_str((std::to_string(i) + "us").c_str()),
-                                 {v8::CpuProfilingMode::kLeafNodeLineNumbers,
-                                  v8::CpuProfilingOptions::kNoSampleLimit, i});
+        profiler
+            ->StartProfiling(v8_str((std::to_string(i) + "us").c_str()),
+                             {v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                              v8::CpuProfilingOptions::kNoSampleLimit, i})
+            .status;
     CHECK_EQ(status, CpuProfilingStatus::kStarted);
   }
 
   // Spin up 101st profiler. Verify status is kErrorTooManyProfilers
-  CpuProfilingStatus errorStatus = profiler->StartProfiling(
-      v8_str("101us"), {v8::CpuProfilingMode::kLeafNodeLineNumbers,
-                        v8::CpuProfilingOptions::kNoSampleLimit, 2});
+  CpuProfilingStatus errorStatus =
+      profiler
+          ->StartProfiling(v8_str("101us"),
+                           {v8::CpuProfilingMode::kLeafNodeLineNumbers,
+                            v8::CpuProfilingOptions::kNoSampleLimit, 2})
+          .status;
 
   CHECK_EQ(errorStatus, CpuProfilingStatus::kErrorTooManyProfilers);
 

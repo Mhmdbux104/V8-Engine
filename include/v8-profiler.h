@@ -274,6 +274,15 @@ enum class CpuProfilingStatus {
 };
 
 /**
+ * Result from StartProfiling returning the Profiling Status, and
+ * id of the started profiler, or 0 if profiler is not started
+ */
+struct CpuProfilingResult {
+  uint32_t id;
+  CpuProfilingStatus status;
+};
+
+/**
  * Delegate for when max samples reached and samples are discarded.
  */
 class V8_EXPORT DiscardedSamplesDelegate {
@@ -282,6 +291,9 @@ class V8_EXPORT DiscardedSamplesDelegate {
 
   virtual ~DiscardedSamplesDelegate() = default;
   virtual void Notify() = 0;
+  // TODO(nicodubus@fb.com) once blink is migrated to using uint32_t id,
+  // remove Notify() implementation in favour of below.
+  virtual void Notify(uint32_t id) { Notify(); }
 };
 
 /**
@@ -376,8 +388,16 @@ class V8_EXPORT CpuProfiler {
    * profiles may be collected at once. Attempts to start collecting several
    * profiles with the same title are silently ignored.
    */
-  CpuProfilingStatus StartProfiling(
+  CpuProfilingResult StartProfiling(
       Local<String> title, CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
+  /**
+   * Starts collecting a CPU profile. Several profiles may be collected at once.
+   * Generates an anonymous profiler, without a String identifier.
+   */
+  CpuProfilingResult StartProfiling(
+      CpuProfilingOptions options,
       std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
 
   /**
@@ -391,7 +411,7 @@ class V8_EXPORT CpuProfiler {
    * recorded by the profiler. Samples obtained after this limit will be
    * discarded.
    */
-  CpuProfilingStatus StartProfiling(
+  CpuProfilingResult StartProfiling(
       Local<String> title, CpuProfilingMode mode, bool record_samples = false,
       unsigned max_samples = CpuProfilingOptions::kNoSampleLimit);
   /**
@@ -399,7 +419,7 @@ class V8_EXPORT CpuProfiler {
    * kLeafNodeLineNumbers mode, which was the previous default behavior of the
    * profiler.
    */
-  CpuProfilingStatus StartProfiling(Local<String> title,
+  CpuProfilingResult StartProfiling(Local<String> title,
                                     bool record_samples = false);
 
   /**
@@ -407,6 +427,12 @@ class V8_EXPORT CpuProfiler {
    * If the title given is empty, finishes the last profile started.
    */
   CpuProfile* StopProfiling(Local<String> title);
+
+  /**
+   * Stops collecting CPU profile with a given id and returns it.
+   */
+
+  CpuProfile* StopProfiling(uint32_t id);
 
   /**
    * Generate more detailed source positions to code objects. This results in
