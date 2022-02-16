@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2c329bd_0a5fdfdc",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Revised in patchset 12.",
+      "parentUuid": "d6977e09_b8a64564",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ae122f0_2caf4f2c",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 11
@@ -65,6 +83,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "Please introduce a named constant for the -1.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebe0589_d69f443c",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Done in patchset 12",
+      "parentUuid": "8ae122f0_2caf4f2c",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "913dbd43_be80c62f",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1047,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "66578540_21eb94aa",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40441b3e_aea828c5",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 11
@@ -99,6 +153,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "{}",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c3539e_6feff92a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "40441b3e_aea828c5",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "512dd86e_221c0e30",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1118,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Revised in patchset 12.",
+      "parentUuid": "316e6519_02752657",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93ad77c3_89a23d7d",
         "filename": "src/codegen/compiler.cc",
         "patchSetId": 11
@@ -133,6 +223,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "Let\u0027s explain here why we return {} and what happens after. Note {} usually signals failure so I\u0027m not super happy with returning it on this path.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b8ddec_7c42e2b6",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "A comment is added in patchset 12. PATL, thanks!",
+      "parentUuid": "93ad77c3_89a23d7d",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +264,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d992e688_66b8e001",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Comment is added in patchset 12.",
+      "parentUuid": "4a45afa7_e9baee35",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cba5f4c8_9726571c",
         "filename": "src/codegen/optimized-compilation-info.h",
         "patchSetId": 11
@@ -167,6 +293,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "Same here, use the named constant.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a153c5f_708dc8c6",
+        "filename": "src/codegen/optimized-compilation-info.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "cba5f4c8_9726571c",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +334,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4b5e833_5ccb05aa",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "afeab610_7535066f",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "542e491e_a911ad51",
         "filename": "src/execution/isolate.h",
         "patchSetId": 11
@@ -201,6 +363,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "With changes suggested elsewhere, we can remove this predicate.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1f1e7c_14c0cab4",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 1477,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Revised in patchset 12.",
+      "parentUuid": "542e491e_a911ad51",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +404,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2739d5b_0f4ca09a",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "36582ee3_b2391646",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "756786ce_d7e32b31",
         "filename": "src/runtime/runtime-compiler.cc",
         "patchSetId": 11
@@ -235,6 +433,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "Is this still necessary now that the OSR marker is separate?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1489dca1_849cf8a0",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "This block is to avoid optimization on functions when the feedback is likely to be insufficient at the next invocation. The only expected update on optimization marker here should be kCompileOptimize/kCompileOptimizeConcurrent -\u003e kNone. Revised in patchset 12 to avoid cleaning kInOptimizationQueue marker. PTAL, thanks!",
+      "parentUuid": "756786ce_d7e32b31",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +474,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b996ede7_b0c9bc57",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "This block aims to change the optimization of function on next invocation from current mode to nonconcurrent mode. The InOptimizationQueue check is necessary here as there is no need to update the marker if the function is already in optimization queue.",
+      "parentUuid": "33bbdf69_496d0d14",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f8a3b36_5cd31015",
         "filename": "src/runtime/runtime-test.cc",
         "patchSetId": 11
@@ -269,6 +503,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "Instead of bool True/False, please pass the \"concurrent\" string like we do in OptimizeFunctionOnNextCall. Let\u0027s extract the argument handling code to a helper function.",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0118f8bf_d7bb8eed",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Revised in patchset 12.",
+      "parentUuid": "5f8a3b36_5cd31015",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -292,6 +544,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99a7e32c_974a481c",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "This is removed in patchset 12.",
+      "parentUuid": "18756ed6_e2e8103b",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4050851d_b7ccc2a0",
         "filename": "src/runtime/runtime-test.cc",
         "patchSetId": 11
@@ -303,6 +573,24 @@
       "writtenOn": "2022-02-08T10:18:38Z",
       "side": 1,
       "message": "Please don\u0027t duplicate the entire block; the only differences are the message and the concurrency mode, right?",
+      "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dbb2cdc_0f721487",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-16T08:50:01Z",
+      "side": 1,
+      "message": "Revised in patchset 12.",
+      "parentUuid": "4050851d_b7ccc2a0",
       "revId": "3f322b42b5897a0cc4a88ded9fb003c5fe350041",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
