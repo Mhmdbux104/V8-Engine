@@ -125,7 +125,9 @@ class V8_EXPORT_PRIVATE CppHeap final
   bool AdvanceTracing(double max_duration);
   bool IsTracingDone();
   void TraceEpilogue(cppgc::internal::GarbageCollector::Config::CollectionType);
-  void EnterFinalPause(cppgc::EmbedderStackState stack_state);
+  void EnterFinalPause(
+      cppgc::internal::GarbageCollector::Config::CollectionType,
+      cppgc::EmbedderStackState stack_state);
 
   // StatsCollector::AllocationObserver interface.
   void AllocatedObjectSizeIncreased(size_t) final;

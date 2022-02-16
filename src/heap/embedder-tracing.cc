@@ -95,7 +95,9 @@ void LocalEmbedderHeapTracer::EnterFinalPause() {
   if (!InUse()) return;
 
   if (cpp_heap_)
-    cpp_heap()->EnterFinalPause(embedder_stack_state_);
+    cpp_heap()->EnterFinalPause(
+        cppgc::internal::GarbageCollector::Config::CollectionType::kMajor,
+        embedder_stack_state_);
   else
     remote_tracer_->EnterFinalPause(embedder_stack_state_);
 }

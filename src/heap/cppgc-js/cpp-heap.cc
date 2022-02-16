@@ -41,6 +41,7 @@
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 #include "src/heap/cppgc/unmarker.h"
+#include "src/heap/embedder-tracing-inl.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/marking-worklist.h"
@@ -49,6 +50,61 @@
 #include "src/profiler/heap-profiler.h"
 
 namespace v8 {
+
+namespace {
+
+class V8ToCppGCReferencesVisitor final
+    : public v8::EmbedderHeapTracer::TracedGlobalHandleVisitor {
+ public:
+  V8ToCppGCReferencesVisitor(
+      cppgc::internal::MutatorMarkingState& marking_state,
+      v8::internal::Isolate* isolate,
+      const v8::WrapperDescriptor& wrapper_descriptor)
+      : marking_state_(marking_state),
+        isolate_(isolate),
+        wrapper_descriptor_(wrapper_descriptor) {}
+
+  void VisitTracedGlobalHandle(const v8::TracedGlobal<v8::Value>&) final {
+    CHECK(false);
+  }
+
+  void VisitTracedReference(const v8::TracedReference<v8::Value>& value) final {
+    VisitHandle(value, value.WrapperClassId());
+  }
+
+ private:
+  void VisitHandle(const v8::TracedReference<v8::Value>& value,
+                   uint16_t class_id) {
+    auto* js_object =
+        *reinterpret_cast<const internal::JSObject* const*>(&value);
+    DCHECK(js_object);
+    if (!js_object->ptr() || !js_object->IsApiWrapper()) return;
+
+    internal::LocalEmbedderHeapTracer::WrapperInfo info;
+    if (!internal::LocalEmbedderHeapTracer::ExtractWrappableInfo(
+            isolate_, *js_object, wrapper_descriptor_, &info))
+      return;
+
+    marking_state_.MarkAndPush(
+        cppgc::internal::HeapObjectHeader::FromObject(info.second));
+  }
+
+  cppgc::internal::MutatorMarkingState& marking_state_;
+  v8::internal::Isolate* isolate_;
+  const v8::WrapperDescriptor& wrapper_descriptor_;
+};
+
+void TraceV8ToCppGCReferences(
+    v8::internal::Isolate* isolate,
+    cppgc::internal::MutatorMarkingState& marking_state,
+    const v8::WrapperDescriptor& wrapper_descriptor) {
+  DCHECK(isolate);
+  V8ToCppGCReferencesVisitor forwarding_visitor(marking_state, isolate,
+                                                wrapper_descriptor);
+  isolate->global_handles()->IterateTracedNodes(&forwarding_visitor);
+}
+
+}  // namespace
 
 // static
 constexpr uint16_t WrapperDescriptor::kUnknownEmbedderId;
@@ -195,8 +251,9 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
     return marking_worklists_;
   }
 
-  cppgc::internal::MarkingStateBase& GetMutatorMarkingState() {
-    return marking_visitor_->marking_state_;
+  cppgc::internal::MutatorMarkingState& GetMutatorMarkingState() {
+    return static_cast<cppgc::internal::MutatorMarkingState&>(
+        marking_visitor_->marking_state_);
   }
 
  protected:
@@ -502,13 +559,23 @@ bool CppHeap::AdvanceTracing(double max_duration) {
 
 bool CppHeap::IsTracingDone() { return marking_done_; }
 
-void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
+void CppHeap::EnterFinalPause(
+    cppgc::internal::GarbageCollector::Config::CollectionType collection_type,
+    cppgc::EmbedderStackState stack_state) {
   CHECK(!in_disallow_gc_scope());
   in_atomic_pause_ = true;
   if (override_stack_state_) {
     stack_state = *override_stack_state_;
   }
   marker_->EnterAtomicPause(stack_state);
+  if (collection_type ==
+      cppgc::internal::GarbageCollector::Config::CollectionType::kMinor) {
+    // Visit V8 -> cppgc references.
+    TraceV8ToCppGCReferences(isolate_,
+                             static_cast<UnifiedHeapMarker*>(marker_.get())
+                                 ->GetMutatorMarkingState(),
+                             wrapper_descriptor_);
+  }
   compactor_.CancelIfShouldNotCompact(cppgc::Heap::MarkingType::kAtomic,
                                       stack_state);
 }
@@ -626,7 +693,7 @@ void CppHeap::CollectGarbageForTesting(
       InitializeTracing(collection_type, GarbageCollectionFlagValues::kForced);
       StartTracing();
     }
-    EnterFinalPause(stack_state);
+    EnterFinalPause(collection_type, stack_state);
     AdvanceTracing(std::numeric_limits<double>::infinity());
     TraceEpilogue(collection_type);
   }
