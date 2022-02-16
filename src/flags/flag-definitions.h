@@ -1318,7 +1318,10 @@ DEFINE_BOOL(compact, true,
 DEFINE_BOOL(compact_code_space, true,
             "Perform code space compaction on full collections.")
 DEFINE_BOOL(compact_map_space, false,
-            "Perform map space compaction on full collections.")
+            "Perform compaction on maps on full collections.")
+DEFINE_BOOL(map_space, false, "Use separate space for maps.")
+// Without a map space we need to compact maps.
+DEFINE_NEG_VALUE_IMPLICATION(map_space, compact_map_space, true)
 DEFINE_BOOL(compact_on_every_full_gc, false,
             "Perform compaction on every full GC")
 DEFINE_BOOL(compact_with_stack, true,

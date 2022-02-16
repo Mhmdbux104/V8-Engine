@@ -78,7 +78,9 @@ Handle<Object> HeapTester::TestAllocateAfterFailures() {
   heap->CreateFillerObjectAt(obj.address(), size, ClearRecordedSlots::kNo);
 
   // Map space.
-  heap::SimulateFullSpace(heap->map_space());
+  PagedSpace* map_space = heap->map_space();
+  if (!map_space) map_space = heap->old_space();
+  heap::SimulateFullSpace(map_space);
   obj = heap->AllocateRaw(Map::kSize, AllocationType::kMap).ToObjectChecked();
   heap->CreateFillerObjectAt(obj.address(), Map::kSize,
                              ClearRecordedSlots::kNo);
