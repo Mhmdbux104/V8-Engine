@@ -151,7 +151,7 @@ static int DumpHeapConstants(FILE* out, const char* argv0) {
         DumpKnownMap(out, heap, i::BaseSpace::GetSpaceName(i::RO_SPACE),
                      object);
       }
-      i::PagedSpaceObjectIterator iterator(heap, heap->map_space());
+      i::PagedSpaceObjectIterator iterator(heap, heap->space_for_maps());
       for (i::HeapObject object = iterator.Next(); !object.is_null();
            object = iterator.Next()) {
         if (!object.IsMap()) continue;
