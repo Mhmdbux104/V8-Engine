@@ -315,7 +315,7 @@ v8_config(
         ],
         "@v8//bazel/config:is_macos": [
             "V8_HAVE_TARGET_OS",
-            "V8_TARGET_OS_MACOSX",
+            "V8_TARGET_OS_MACOS",
         ],
         "@v8//bazel/config:is_windows": [
             "V8_HAVE_TARGET_OS",
