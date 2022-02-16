@@ -16,6 +16,92 @@
       "message": "m",
       "revId": "634a404ca035b51075e1eef8e91538630fddf127",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc73e796_04814a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-16T13:07:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ed88e3_468edb0b",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-16T13:07:38Z",
+      "side": 1,
+      "message": "UNREACHABLE()",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac81b53_38a2f57e",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-16T13:07:38Z",
+      "side": 1,
+      "message": "As discussed offline, we generally use this as value object.",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db8175d_04f7625f",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-16T13:07:38Z",
+      "side": 1,
+      "message": "Can we store the collection type when we start marking?",
+      "range": {
+        "startLine": 563,
+        "startChar": 62,
+        "endLine": 563,
+        "endChar": 77
+      },
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
