@@ -30,7 +30,6 @@ def define_all_recipes():
     )
     build_recipes = [
         "chromium_integration",
-        "v8",
         "v8/bazel",
         "v8/flako",
     ]
@@ -41,6 +40,7 @@ def define_all_recipes():
         "chromium",
         "chromium_trybot",
         "run_presubmit",
+        "v8",
         "v8/archive",
         "v8/node_integration_ng",
         "v8/presubmit",
