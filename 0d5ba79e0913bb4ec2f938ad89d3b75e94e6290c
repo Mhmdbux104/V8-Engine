@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46eeb035_3a5fdbd5",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf8a2741_b1f5c2ef",
+      "range": {
+        "startLine": 126,
+        "startChar": 61,
+        "endLine": 126,
+        "endChar": 76
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "830c830a_68f6bb5a",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-14T10:43:05Z",
       "side": 1,
       "message": "No need to attempt to be scalable here; `NewDescriptorArray` below casts this to `int` anyway, and DescriptorArray only uses an int16 for its own length, and we don\u0027t support more than 1020 properties in a \"fast\" object (`kMaxNumberOfDescriptors` in property-details.h). I\u0027d add an explicit range check here (`num_properties \u003e\u003d 0 \u0026\u0026 num_properties \u003c 1000` or so, throw a TypeError otherwise) and then cast to `int` right away. The loop in line 35 can then also use an `int`.\n(FWIW, Wasm structs can have at most 999 fields currently; no use cases are known that come anywhere close to that number. JS objects typically only grow bigger when they\u0027re (ab)used as maps, which isn\u0027t a viable use case for Shared Structs due to their fixed shape.)",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a97030bf_61ef7957",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Good call, I\u0027ll align with wasm structs for now and cap it at 999.",
+      "parentUuid": "830c830a_68f6bb5a",
       "range": {
         "startLine": 28,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4168df6b_c1702554",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61c41d1c_1821352c",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 70
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45c52f70_72fcba10",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-14T10:43:05Z",
       "side": 1,
       "message": "Why do you set the length to `0` here, and then to `1` in the bootstrapper?",
+      "range": {
+        "startLine": 59,
+        "startChar": 19,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f242ed0_a45970f4",
+        "filename": "src/builtins/builtins-struct.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "I think you\u0027re confusing the `SharedStructType` constructor, which has a length of `1` (the array of field names) and is in bootstrapper, with the constructor for the making struct instances themselves, which has a length of `0`, and is this function.",
+      "parentUuid": "45c52f70_72fcba10",
       "range": {
         "startLine": 59,
         "startChar": 19,
@@ -156,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc5ff8d_f78dad5e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3061,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb6cff5_d3ae672f",
+      "range": {
+        "startLine": 3061,
+        "startChar": 26,
+        "endLine": 3061,
+        "endChar": 40
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae5fa12b_29c69def",
@@ -179,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b00f6dc_73741555",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6773,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Good catch. I\u0027ve made this flag a loadable externref.\n\nAs for missing test coverage, what\u0027s been happening to make the test work is the slow path gets hit and calls into `Runtime::kSharedValueBarrierSlow`, and ultimately `String::Share` for string values, which then correctly handles the case.\n\nI\u0027ve added a `DCHECK(!value-\u003eIsShared())` on top of `Object::ShareSlow` to catch inadvertent slow-path hits.",
+      "parentUuid": "ae5fa12b_29c69def",
+      "range": {
+        "startLine": 6773,
+        "startChar": 6,
+        "endLine": 6773,
+        "endChar": 30
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48a8ebeb_6a1e7845",
@@ -192,6 +336,30 @@
       "writtenOn": "2022-02-14T10:43:05Z",
       "side": 1,
       "message": "Please add a comment stating the reason why skipping the write barrier is okay.",
+      "range": {
+        "startLine": 1818,
+        "startChar": 42,
+        "endLine": 1818,
+        "endChar": 67
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caecd139_29677475",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Done. Ideally these would be SKIP_WRITE_BARRIER and TF can emit a dcheck that the host object is in the shared space. Added a TODO to that effect.",
+      "parentUuid": "48a8ebeb_6a1e7845",
       "range": {
         "startLine": 1818,
         "startChar": 42,
@@ -227,6 +395,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "280fa415_6397a1c1",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c7e0ba_322d2a8e",
+      "range": {
+        "startLine": 450,
+        "startChar": 15,
+        "endLine": 450,
+        "endChar": 22
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "402f27c3_268ada65",
         "filename": "src/ic/accessor-assembler.cc",
         "patchSetId": 6
@@ -238,6 +430,30 @@
       "writtenOn": "2022-02-14T10:43:05Z",
       "side": 1,
       "message": "nit: I find the number of CSA_DCHECKs in this file a bit excessive. For example: this second check is implied by the first; the 3rd through 6th are guaranteed by the Factory and verified by object verification.\nAt this stage of prototyping, I\u0027m okay with a desire to \"be extra safe\"; longer-term I\u0027d vote for reducing the number of redundant assertions a bit.",
+      "range": {
+        "startLine": 1710,
+        "startChar": 2,
+        "endLine": 1710,
+        "endChar": 59
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6033b3_8b19bff7",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Good point about object verification, removed the redundant dchecks.",
+      "parentUuid": "402f27c3_268ada65",
       "range": {
         "startLine": 1710,
         "startChar": 2,
@@ -261,6 +477,30 @@
       "writtenOn": "2022-02-14T10:43:05Z",
       "side": 1,
       "message": "Is the Shared Old space not subject to incremental marking?\n\nnit: trailing punctuation please.",
+      "range": {
+        "startLine": 1763,
+        "startChar": 7,
+        "endLine": 1763,
+        "endChar": 71
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bde114_d0041a23",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "Removed this comment in favor of the comment in StoreJSSharedStructPropertyArrayElement itself for explaining why neither the incremental nor generational barriers are needed (for now).",
+      "parentUuid": "04ad9a43_1a8430a1",
       "range": {
         "startLine": 1763,
         "startChar": 7,
@@ -296,6 +536,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d73050b4_4eaa77d0",
+        "filename": "src/objects/js-struct.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "It\u0027s not, good catch. 😊",
+      "parentUuid": "cb414619_5518d79b",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 31
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71b1d0c6_4071c7d5",
         "filename": "test/mjsunit/shared-memory/shared-struct-workers.js",
         "patchSetId": 6
@@ -307,6 +571,30 @@
       "writtenOn": "2022-02-14T10:43:05Z",
       "side": 1,
       "message": "Oh no, this will timeout on single-core systems with non-preemptive kernels!\n\u003c/just kidding, we don\u0027t care about those\u003e",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "0d5ba79e0913bb4ec2f938ad89d3b75e94e6290c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f60710_6e5e730d",
+        "filename": "test/mjsunit/shared-memory/shared-struct-workers.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-16T00:22:10Z",
+      "side": 1,
+      "message": "The good old days when there was one core, everything was in order, and things were slow and easy.",
+      "parentUuid": "71b1d0c6_4071c7d5",
       "range": {
         "startLine": 31,
         "startChar": 2,
