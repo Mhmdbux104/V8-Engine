@@ -706,6 +706,8 @@ void NewSpace::Verify(Isolate* isolate) {
       Page::PAGE_NEW_OLD_PROMOTION));
   CHECK(!Page::FromAllocationAreaAddress(current)->IsFlagSet(
       Page::PAGE_NEW_NEW_PROMOTION));
+  PagedSpace* map_space = isolate->heap()->map_space();
+  if (!map_space) map_space = isolate->heap()->old_space();
 
   PtrComprCageBase cage_base(isolate);
   while (current != top()) {
@@ -720,7 +722,7 @@ void NewSpace::Verify(Isolate* isolate) {
       // be in map space or read-only space.
       Map map = object.map(cage_base);
       CHECK(map.IsMap(cage_base));
-      CHECK(ReadOnlyHeap::Contains(map) || heap()->map_space()->Contains(map));
+      CHECK(ReadOnlyHeap::Contains(map) || map_space->Contains(map));
 
       // The object should not be code or a map.
       CHECK(!object.IsMap(cage_base));
