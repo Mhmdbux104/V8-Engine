@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ba7cdde7cc95169c1509ab14e355ef24ec41cd7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1653f8db_b9b50f5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-17T15:12:03Z",
+      "side": 1,
+      "message": "There\u0027s also a debug gcc bot with a config in there somewhere. Maybe you can drop it there, too?",
+      "revId": "ba7cdde7cc95169c1509ab14e355ef24ec41cd7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
