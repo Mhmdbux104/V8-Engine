@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b16a120_ee7ac247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-17T09:30:24Z",
+      "side": 1,
+      "message": "PTAL again - besides the rename, I also moved some logic into TM and removed the SealHandleScope-HandleScope dance.",
+      "revId": "0279b10bbb877a937bb9df2cd7516b4a8b63d419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
