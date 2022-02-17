@@ -33,6 +33,24 @@
       "message": "nit: VectorOf",
       "revId": "19e1eb955007e7e45765c6b2cab6359e34d7592c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fc704d_272e2ccf",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-02-17T11:01:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de41b992_71d14d53",
+      "revId": "19e1eb955007e7e45765c6b2cab6359e34d7592c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
