@@ -374,6 +374,16 @@ MaybeLocal<String> Script::SourceMappingURL() const {
       handle_scope.CloseAndEscape(i::Handle<i::String>::cast(value)));
 }
 
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+MaybeLocal<String> Script::GetSha256Hash() const {
+  i::Handle<i::Script> script = Utils::OpenHandle(this);
+  i::Isolate* isolate = script->GetIsolate();
+  i::HandleScope handle_scope(isolate);
+  i::Handle<i::String> value = script->GetScriptHash(/* forceForInspector: */ true);
+  return Utils::ToLocal(handle_scope.CloseAndEscape(value));
+}
+#endif // V8_SUPPORT_HASH_IN_STACK_TRACE
+
 Maybe<int> Script::ContextId() const {
   i::Handle<i::Script> script = Utils::OpenHandle(this);
   i::Isolate* isolate = script->GetIsolate();

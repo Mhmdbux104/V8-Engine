@@ -190,6 +190,9 @@ class ActualScript : public V8DebuggerScript {
     if (preview || result->script.IsEmpty()) return;
 
     m_hash = String16();
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+    m_sha256Hash = String16();
+#endif
     Initialize(scope.Escape(result->script));
   }
 
@@ -341,6 +344,17 @@ class ActualScript : public V8DebuggerScript {
 
     m_script.Reset(m_isolate, script);
     m_script.AnnotateStrongRetainer(kGlobalDebuggerScriptHandleLabel);
+
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+    bool hasScriptHash = script->GetSha256Hash().ToLocal(&tmp) && tmp->Length() > 0;
+    if (hasScriptHash) {
+      m_sha256Hash = toProtocolString(m_isolate, tmp);
+    } else {
+      m_sha256Hash = String16();
+    }
+#else
+    m_sha256Hash = String16();
+#endif
   }
 
   void MakeWeak() override {

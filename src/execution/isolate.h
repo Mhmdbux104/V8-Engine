@@ -641,6 +641,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // True if at least one thread Enter'ed this isolate.
   bool IsInUse() { return entry_stack_ != nullptr; }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  void EnableExperimentalScriptHashInCallSite();
+#endif
+
   void ReleaseSharedPtrs();
 
   void ClearSerializerData();

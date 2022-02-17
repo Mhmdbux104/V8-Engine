@@ -336,6 +336,11 @@ MaybeHandle<Object> ErrorUtils::FormatStackTrace(Isolate* isolate,
           Object);
 
       if (prepare_stack_trace->IsJSFunction()) {
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+        if (i::FLAG_callsite_script_hash) {
+          isolate->EnableExperimentalScriptHashInCallSite();
+        }
+#endif
         PrepareStackTraceScope scope(isolate);
 
         isolate->CountUsage(v8::Isolate::kErrorPrepareStackTrace);

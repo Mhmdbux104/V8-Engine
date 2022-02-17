@@ -67,6 +67,10 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   Object GetScriptSource() const;
   Object GetScriptSourceMappingURL() const;
 
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+  Handle<String> GetScriptHash() const;
+#endif // V8_SUPPORT_HASH_IN_STACK_TRACE
+
   static Handle<PrimitiveHeapObject> GetEvalOrigin(Handle<CallSiteInfo> info);
   V8_EXPORT_PRIVATE static Handle<PrimitiveHeapObject> GetFunctionName(
       Handle<CallSiteInfo> info);

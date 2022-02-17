@@ -195,6 +195,10 @@ class V8_EXPORT_PRIVATE Script {
   void RemoveWasmBreakpoint(BreakpointId id);
 #endif  // V8_ENABLE_WEBASSEMBLY
   bool SetInstrumentationBreakpoint(BreakpointId* id) const;
+
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+  MaybeLocal<String> GetSha256Hash() const;
+#endif
 };
 
 #if V8_ENABLE_WEBASSEMBLY

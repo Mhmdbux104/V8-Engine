@@ -1604,6 +1604,11 @@ void V8DebuggerAgentImpl::didParseSource(
   String16 scriptURL = script->sourceURL();
   String16 embedderName = script->embedderName();
   String16 scriptLanguage = getScriptLanguage(*script);
+  String16 scriptHash = String16();
+#if V8_SUPPORT_HASH_IN_STACK_TRACE
+  scriptHash = script->sha256Hash();
+#endif
+
   Maybe<int> codeOffset;
   std::unique_ptr<protocol::Debugger::DebugSymbols> debugSymbols;
 #if V8_ENABLE_WEBASSEMBLY
@@ -1657,7 +1662,7 @@ void V8DebuggerAgentImpl::didParseSource(
         std::move(executionContextAuxDataParam), isLiveEditParam,
         std::move(sourceMapURLParam), hasSourceURLParam, isModuleParam, 0,
         std::move(stackTrace), std::move(codeOffset), std::move(scriptLanguage),
-        std::move(debugSymbols), embedderName);
+        std::move(debugSymbols), embedderName, std::move(scriptHash));
   } else {
     m_frontend.scriptParsed(
         scriptId, scriptURL, scriptRef->startLine(), scriptRef->startColumn(),
@@ -1666,7 +1671,7 @@ void V8DebuggerAgentImpl::didParseSource(
         isLiveEditParam, std::move(sourceMapURLParam), hasSourceURLParam,
         isModuleParam, scriptRef->length(), std::move(stackTrace),
         std::move(codeOffset), std::move(scriptLanguage),
-        std::move(debugSymbols), embedderName);
+        std::move(debugSymbols), embedderName, std::move(scriptHash));
   }
 
   std::vector<protocol::DictionaryValue*> potentialBreakpoints;

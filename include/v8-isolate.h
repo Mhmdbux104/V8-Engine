@@ -1615,6 +1615,15 @@ class V8_EXPORT Isolate {
    */
   bool IsInUse();
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  /**
+   * Enables the CallSite object to have the `getScriptHash()` function for
+   * use in Error.prepareStackTrace. V8 must have been compiled with the
+   * `V8_SUPPORT_HASH_IN_STACK_TRACE` compiler flag.
+   */
+  void EnableExperimentalScriptHashInCallSite();
+#endif
+
   /**
    * Set whether calling Atomics.wait (a function that may block) is allowed in
    * this isolate. This can also be configured via

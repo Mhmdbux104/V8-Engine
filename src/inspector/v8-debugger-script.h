@@ -63,6 +63,9 @@ class V8DebuggerScript {
   bool hasSourceURLComment() const { return m_hasSourceURLComment; }
   const String16& sourceURL() const { return m_url; }
   const String16& embedderName() const { return m_embedderName; }
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  const String16& sha256Hash() const { return m_sha256Hash; }
+#endif
 
   virtual const String16& sourceMappingURL() const = 0;
   virtual String16 source(size_t pos, size_t len = UINT_MAX) const = 0;
@@ -120,6 +123,9 @@ class V8DebuggerScript {
 
   v8::Isolate* m_isolate;
   String16 m_embedderName;
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  String16 m_sha256Hash;
+#endif
 };
 
 }  // namespace v8_inspector

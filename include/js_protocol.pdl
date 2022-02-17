@@ -617,6 +617,8 @@ domain Debugger
       experimental optional Debugger.DebugSymbols debugSymbols
       # The name the embedder supplied for this script.
       experimental optional string embedderName
+      # The SHA-256 hash of this script, if available
+      experimental optional string sha256Hash
 
 experimental domain HeapProfiler
   depends on Runtime

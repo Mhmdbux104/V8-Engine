@@ -1724,6 +1724,8 @@ DEFINE_BOOL(adjust_os_scheduling_parameters, true,
             "adjust OS specific scheduling params for the isolate")
 DEFINE_BOOL(experimental_flush_embedded_blob_icache, true,
             "Used in an experiment to evaluate icache flushing on certain CPUs")
+DEFINE_BOOL(callsite_script_hash, false,
+            "CallSite object includes getScriptHash function")
 
 // Flags for short builtin calls feature
 #if V8_SHORT_BUILTIN_CALLS

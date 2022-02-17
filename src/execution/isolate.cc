@@ -2746,6 +2746,67 @@ Handle<Object> Isolate::GetPromiseOnStackOnThrow() {
   return retval;
 }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+// Except for the Isolate::EnableExperimentalScriptHashInCallSite method,
+// the functions in this section are borrowed from bootstrapper.cc to
+// install the prototype of CallSite. The entire section could be
+// removed if we can check in the CallSite prototype extension without
+// worrying about running within a flag check
+
+V8_NOINLINE Handle<JSFunction> CreateGetScriptHashFunction(Isolate* isolate,
+                                                           Handle<String> name) {
+  const Builtin target = Builtin::kCallSitePrototypeGetScriptHash;
+
+  DCHECK(Builtins::HasJSLinkage(target));
+  name = String::Flatten(isolate, name, AllocationType::kOld);
+
+  // Begin: CreateFunctionForBuiltinWithoutPrototype
+  Factory* factory = isolate->factory();
+  Handle<NativeContext> context(isolate->native_context());
+  Handle<Map> map = isolate->strict_function_without_prototype_map();
+
+  Handle<SharedFunctionInfo> info =
+      factory->NewSharedFunctionInfoForBuiltin(name, target);
+  info->set_language_mode(LanguageMode::kStrict);
+  Handle<JSFunction> fun = Factory::JSFunctionBuilder{isolate, info, context}
+                                .set_map(map)
+                                .Build();
+  // End: CreateFunctionForBuiltinWithoutPrototype
+
+  JSObject::MakePrototypesFast(fun, kStartAtReceiver, isolate);
+  fun->shared().set_native(true);
+
+  fun->shared().set_internal_formal_parameter_count(JSParameterCount(0));
+  fun->shared().set_length(0);
+  return fun;
+}
+
+V8_NOINLINE Handle<JSFunction> InstallGetScriptHashFunction(
+  Isolate* isolate, Handle<JSObject> base, Handle<String> internalized_name) {
+  PropertyAttributes attrs =
+      static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
+  Handle<JSFunction> fun = CreateGetScriptHashFunction(isolate, internalized_name);
+  JSObject::AddProperty(isolate, base, internalized_name, fun, attrs);
+  return fun;
+}
+
+void Isolate::EnableExperimentalScriptHashInCallSite() {
+  Handle<JSFunction> callsite_fun(native_context()->callsite_function(), this);
+  Handle<JSObject> prototype(JSObject::cast(callsite_fun->instance_prototype()),
+                             this);
+
+  const char* fn_name = "getScriptHash";
+  Handle<String> internalized_name =
+      factory()->InternalizeUtf8String(fn_name);
+  auto has_prop = JSObject::HasProperty(this, prototype, internalized_name);
+  if (has_prop.IsJust() && has_prop.FromJust()) {
+    return;
+  }
+
+  InstallGetScriptHashFunction(this, prototype, internalized_name);
+}
+#endif // V8_SUPPORT_HASH_IN_STACK_TRACE
+
 void Isolate::SetCaptureStackTraceForUncaughtExceptions(
     bool capture, int frame_limit, StackTrace::StackTraceOptions options) {
   capture_stack_trace_for_uncaught_exceptions_ = capture;

@@ -158,6 +158,10 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 
   Object GetNameOrSourceURL();
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  Handle<String> GetScriptHash(bool forceForInspector);
+#endif // V8_SUPPORT_HASH_IN_STACK_TRACE
+
   // Retrieve source position from where eval was called.
   static int GetEvalPosition(Isolate* isolate, Handle<Script> script);
 

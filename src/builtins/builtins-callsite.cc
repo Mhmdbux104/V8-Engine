@@ -116,6 +116,19 @@ BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
   return frame->GetScriptNameOrSourceURL();
 }
 
+BUILTIN(CallSitePrototypeGetScriptHash) {
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+  HandleScope scope(isolate);
+  CHECK_CALLSITE(frame, "getScriptHash");
+  return *frame->GetScriptHash();
+#else
+  THROW_NEW_ERROR_RETURN_FAILURE(
+      isolate,
+      NewTypeError(MessageTemplate::kCallSiteMethod,
+                   isolate->factory()->NewStringFromAsciiChecked("getScriptHash")));
+#endif // V8_SUPPORT_HASH_IN_STACK_TRACE
+}
+
 BUILTIN(CallSitePrototypeGetThis) {
   HandleScope scope(isolate);
   CHECK_CALLSITE(frame, "getThis");

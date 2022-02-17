@@ -9474,6 +9474,13 @@ bool Isolate::IsInUse() {
   return isolate->IsInUse();
 }
 
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+void Isolate::EnableExperimentalScriptHashInCallSite() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->EnableExperimentalScriptHashInCallSite();
+}
+#endif
+
 void Isolate::VisitHandlesWithClassIds(PersistentHandleVisitor* visitor) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   i::DisallowGarbageCollection no_gc;
