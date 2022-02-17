@@ -618,10 +618,11 @@
       'release_bot', 'x86', 'asan', 'lsan', 'symbolized',
       'v8_verify_heap'],
     'release_x86_gcc': [
-      'release_bot_no_goma', 'x86', 'gcc', 'lld', 'v8_check_header_includes'],
-    'release_x86_gcc_minimal_symbols': [
-      'release_bot_no_goma', 'x86', 'gcc', 'lld', 'minimal_symbols',
+      'release_bot_no_goma', 'x86', 'gcc', 'lld', 'no_custom_libcxx',
       'v8_check_header_includes'],
+    'release_x86_gcc_minimal_symbols': [
+      'release_bot_no_goma', 'x86', 'gcc', 'lld', 'no_custom_libcxx',
+      'minimal_symbols', 'v8_check_header_includes'],
     'release_x86_gcmole': [
       'release_bot', 'x86', 'gcmole'],
     'release_x86_gcmole_trybot': [
