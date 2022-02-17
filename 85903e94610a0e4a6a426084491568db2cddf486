@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a9a9ec_64e6633f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T16:27:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "85903e94610a0e4a6a426084491568db2cddf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17ce2e8_c1a8e138",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T16:27:12Z",
+      "side": 1,
+      "message": "Can we make this more explicit. E.g., by depending on a flag that indicates shared heap usage?",
+      "range": {
+        "startLine": 484,
+        "startChar": 12,
+        "endLine": 484,
+        "endChar": 41
+      },
+      "revId": "85903e94610a0e4a6a426084491568db2cddf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
