@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8d838b65_eff92768",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535029
+      },
+      "writtenOn": "2022-02-17T03:34:31Z",
+      "side": 1,
+      "message": "Yes.\nAfter the commit, I realized that changes to comments should not be classified as code style.",
+      "parentUuid": "74ed4c7b_aebd1c43",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 13
+      },
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "875249ac_2e616ac5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "884f8bfa_166f6b99",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1535029
+      },
+      "writtenOn": "2022-02-17T03:34:31Z",
+      "side": 1,
+      "message": "Yes.\nI looked at other code and found a lot of ES# in it. They describe broader concepts rather than the specifics that a specific link points to.",
+      "parentUuid": "bb96d3c0_4bc82c06",
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9bd63c9_6265f34a",
         "filename": "src/builtins/promise-all.tq",
         "patchSetId": 1
@@ -71,6 +113,24 @@
       "writtenOn": "2022-02-15T21:08:17Z",
       "side": 1,
       "message": "Ditto here, let\u0027s leave the `ES#` as is.",
+      "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ed6250_25a5d8de",
+        "filename": "src/builtins/promise-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1535029
+      },
+      "writtenOn": "2022-02-17T03:34:31Z",
+      "side": 1,
+      "message": "I have modified the previous code, thanks for the suggestion.",
+      "parentUuid": "d9bd63c9_6265f34a",
       "revId": "90312d05833cae27ee28d8426fc7a924ce1d4121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
