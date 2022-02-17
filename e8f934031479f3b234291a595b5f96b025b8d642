@@ -16,6 +16,138 @@
       "message": "PTAL",
       "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52323ad_034ed99d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T14:12:09Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b865546_e32c4b6b",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T14:12:09Z",
+      "side": 1,
+      "message": "use_map_space?",
+      "range": {
+        "startLine": 1322,
+        "startChar": 12,
+        "endLine": 1322,
+        "endChar": 21
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52331bc_35204201",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T14:12:09Z",
+      "side": 1,
+      "message": "Why not `space_for_maps()`?",
+      "range": {
+        "startLine": 244,
+        "startChar": 22,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2aed4c1_9cd4c9f9",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T14:12:09Z",
+      "side": 1,
+      "message": "Maybe `shared_allocator_for_maps()`?",
+      "range": {
+        "startLine": 256,
+        "startChar": 31,
+        "endLine": 256,
+        "endChar": 40
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeac95b5_a9c1d618",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T14:12:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be inline for performance?",
+      "range": {
+        "startLine": 847,
+        "startChar": 32,
+        "endLine": 847,
+        "endChar": 46
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5106a1_71de741c",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-17T14:12:09Z",
+      "side": 1,
+      "message": "Here and elsewhere: I think you sometimes branch on `heap()-\u003emap_space()` and sometimes on `FLAG_map_space`. Can we pick either way consistently?",
+      "range": {
+        "startLine": 286,
+        "startChar": 14,
+        "endLine": 286,
+        "endChar": 23
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
