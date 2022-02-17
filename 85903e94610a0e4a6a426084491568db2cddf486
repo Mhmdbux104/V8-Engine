@@ -39,6 +39,30 @@
       },
       "revId": "85903e94610a0e4a6a426084491568db2cddf486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f8511d_d7cac581",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T18:15:39Z",
+      "side": 1,
+      "message": "Not sure we can. The shared string table isn\u0027t enabled right now and I wanted this flag to be enabled already to see whether there really are no performance regressions because of this (if experiment is successful we would get rid of this flag and that variant of RecordWrite).",
+      "parentUuid": "d17ce2e8_c1a8e138",
+      "range": {
+        "startLine": 484,
+        "startChar": 12,
+        "endLine": 484,
+        "endChar": 41
+      },
+      "revId": "85903e94610a0e4a6a426084491568db2cddf486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
