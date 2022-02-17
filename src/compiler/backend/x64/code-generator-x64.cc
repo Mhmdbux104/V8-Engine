@@ -283,8 +283,9 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
       __ DecompressTaggedPointer(value_, value_);
     }
     __ CheckPageFlag(value_, scratch0_,
-                     MemoryChunk::kPointersToHereAreInterestingMask, zero,
-                     exit());
+                     MemoryChunk::kPointersToHereAreInterestingMask |
+                         MemoryChunk::kIsInSharedHeapMask,
+                     zero, exit());
     __ leaq(scratch1_, operand_);
 
     RememberedSetAction const remembered_set_action =
