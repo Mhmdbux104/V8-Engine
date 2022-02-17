@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301a60b5_d4837f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-17T10:49:17Z",
+      "side": 1,
+      "message": "LGTM. I took the liberty of changing the commit message a bit.",
+      "revId": "6bce3d647dd510a98f2974450d83c17ff8b2fff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
