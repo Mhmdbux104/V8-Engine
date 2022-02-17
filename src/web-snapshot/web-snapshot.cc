@@ -375,7 +375,7 @@ bool WebSnapshotSerializer::InsertIntoIndexMap(ObjectCacheIndexMap& map,
     return true;
   }
   int index_out;
-  bool found = map.LookupOrInsert(object, &index_out);
+  bool found = map.LookupOrInsert(*object, &index_out);
   id = static_cast<uint32_t>(index_out);
   return found;
 }
