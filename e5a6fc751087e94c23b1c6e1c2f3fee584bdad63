@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd68314_df5d1ba1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T07:50:56Z",
+      "side": 1,
+      "message": "Hi, I have replaced ScopedVector with HashSet in CopyDataPropertiesWithExcludedProperties. And it\u0027s faster on my local object destructuring assignment bench test. And could you please give me some guide about adding a fast path for it?. Thanks! I have two ideas, one is that transforming object destructuring assignment to the manual form when generating bytecode, like \n```\nlet key, ref, normalizedProps \u003d {};\nfor (let i in props) {\n\tif (i \u003d\u003d \u0027key\u0027) key \u003d props[i];\n\telse if (i \u003d\u003d \u0027ref\u0027) ref \u003d props[i];\n\telse normalizedProps[i] \u003d props[i];\n}\n```, the other is implementing a new intrinsic function for CopyDataPropertiesWithExcludedProperties, like CopyDataProperties. I am not sure how fast path should be implemented. Could you give me some guide? Thanks very much!",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
