@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cee6bcc6_f6901129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T17:17:56Z",
+      "side": 1,
+      "message": "The benchmark is\n```\n\nfunction testDestructuring(props) {\n  let { key, ref, ...normalizedProps } \u003d props;\n}\n\n\nfunction bench(iters) {\n  const start \u003d performance.now()\n  let props \u003d { key: \"abc\", ref: 1234, a: 10, b: 20, c: 30, d: 40, e: 50 };\n  for (let i \u003d 0; i \u003c iters; i++){\n    testDestructuring(props)\n  }\n  const end \u003d performance.now()\n  console.log(\"Cost: \", Math.round(end - start));\n}\n\nbench(1e7)\n```\n\nThe result is\n```\n|           | ScopedVector | ObjectHashSet |\n|  Round 1  | 9560        | 9119          |\n|  Round 2  | 10983       | 10181         |\n|  Round 3  | 9602        | 9589          |\n```\nThe average improve is 4.167%",
+      "parentUuid": "e0821763_7654700b",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50753e84_d851ed55",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
@@ -67,6 +85,30 @@
       "writtenOn": "2022-02-17T11:14:26Z",
       "side": 1,
       "message": "Use MaybeHandle",
+      "range": {
+        "startLine": 213,
+        "startChar": 10,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b9c13f_57728a08",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T17:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50753e84_d851ed55",
       "range": {
         "startLine": 213,
         "startChar": 10,
@@ -100,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c75b9019_4c930021",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T17:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "275f081e_52acd9c3",
+      "range": {
+        "startLine": 2554,
+        "startChar": 3,
+        "endLine": 2554,
+        "endChar": 4
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d43cc0d5_ff89e71c",
@@ -123,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8201d2b5_888cfe6c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T17:17:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d43cc0d5_ff89e71c",
+      "range": {
+        "startLine": 3124,
+        "startChar": 3,
+        "endLine": 3124,
+        "endChar": 4
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea4087e7_d49f9d23",
@@ -136,6 +226,30 @@
       "writtenOn": "2022-02-17T11:14:26Z",
       "side": 1,
       "message": "could you compare performance against IdentityMap (with a dummy value entry)?",
+      "range": {
+        "startLine": 1305,
+        "startChar": 1,
+        "endLine": 1305,
+        "endChar": 23
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf055e2_12f549e2",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T17:17:56Z",
+      "side": 1,
+      "message": "Same benchmark, With IdentityMap\u003cuint8_t, base::DefaultAllocationPolicy\u003e\nThe result is\n```\n|           | IdentityMap | ObjectHashSet | ScopedVector     |\n|  Round 1  | 12868       | 9659          | 9977             |\n|  Round 2  | 13214       | 9536          | 9977             |\n|  Round 3  | 12841       | 9467          | 9575             |\n```\nObjectHashSet is 26.36% faster than IdentityMap.\n\nSame benchmark, With IdentityMap\u003cuint8_t, ZoneAllocationPolicy\u003e\nThe result is\n```\n|           | IdentityMap | ObjectHashSet | ScopedVector     |\n|  Round 1  | 10616       | 9282          | 9642             |\n|  Round 2  | 10867       | 9320          | 9428             |\n|  Round 3  | 10711       | 9736          | 9914             |\n```\nObjectHashSet is 11.67% faster than IdentityMap.",
+      "parentUuid": "ea4087e7_d49f9d23",
       "range": {
         "startLine": 1305,
         "startChar": 1,
