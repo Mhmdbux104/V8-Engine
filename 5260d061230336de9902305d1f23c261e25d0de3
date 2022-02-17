@@ -16,6 +16,23 @@
       "message": "lgtm, thanks!",
       "revId": "5260d061230336de9902305d1f23c261e25d0de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5ea155_cd9b77fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-17T16:27:13Z",
+      "side": 1,
+      "message": "Gao Sheng, have you signed the CLA at https://cla.developers.google.com/clas? I\u0027m not sure if Meituan has a corporate CLA with Google. It also seems like you need to use the same email to submit this as the one that appears in AUTHORS.",
+      "revId": "5260d061230336de9902305d1f23c261e25d0de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
