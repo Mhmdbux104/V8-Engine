@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efee5ccc_764cb72b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-17T10:45:19Z",
+      "side": 1,
+      "message": "ptal.\nThe trigger for this is crrev.com/c/3468295 which raised a concern about the silent failure.",
+      "revId": "895a4d5650ce6e8f1a7a0a8a8b7b8ffd7097e6fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
