@@ -16,6 +16,29 @@
       "message": "PTAL again - besides the rename, I also moved some logic into TM and removed the SealHandleScope-HandleScope dance.",
       "revId": "0279b10bbb877a937bb9df2cd7516b4a8b63d419",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b0073b_ec943c40",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-17T10:54:44Z",
+      "side": 1,
+      "message": "is the split between this and OnInterruptTick(Handle\u003cJSFunction\u003e function) worth keeping now that we don\u0027t have distinct FromCode/FromBytecode interrupts?\n\nOtherwise, consider renaming to OnInterruptOfFunctionWithFeedback or similar.",
+      "range": {
+        "startLine": 250,
+        "startChar": 21,
+        "endLine": 250,
+        "endChar": 36
+      },
+      "revId": "0279b10bbb877a937bb9df2cd7516b4a8b63d419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
