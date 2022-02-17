@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cb1317_9c4ec806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-17T10:23:37Z",
+      "side": 1,
+      "message": "PTAL.\nThe important bit is handlifying `signature`; I\u0027ve also made a few `auto` types explicit as this example demonstrates that the difference in type matters and hence should be spelled out.",
+      "revId": "266c6ee75e8ec3c111174dea914f5e46899440fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
