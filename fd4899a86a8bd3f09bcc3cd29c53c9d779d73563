@@ -133,6 +133,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c31be62_e1930c30",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-17T17:48:21Z",
+      "side": 1,
+      "message": "Done. Removed from this CL.",
+      "parentUuid": "1d96a63d_c50d4928",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79da4f3e_5fb75b9a",
@@ -726,6 +750,24 @@
       "side": 1,
       "message": "Yeah, the target could be any callables. Seems like we don\u0027t have a copy of JSReceiver::GetFunctionRealm in CSA. Since the slot is only accessed in WrappedFunction.[[Call]], it seems that duplicating it in CSA is not heavy work. I\u0027ll do it in CSA.",
       "parentUuid": "ed12309c_4c05d8ca",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f346ab_4aabb35c",
+        "filename": "src/objects/js-function.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-17T17:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717f49eb_aaa77227",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
