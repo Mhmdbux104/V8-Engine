@@ -1283,11 +1283,11 @@ RUNTIME_FUNCTION(Runtime_CopyDataProperties) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
 
-  MAYBE_RETURN(
-      JSReceiver::SetOrCopyDataProperties(
-          isolate, target, source,
-          PropertiesEnumerationMode::kPropertyAdditionOrder, nullptr, false),
-      ReadOnlyRoots(isolate).exception());
+  MAYBE_RETURN(JSReceiver::SetOrCopyDataProperties(
+                   isolate, target, source,
+                   PropertiesEnumerationMode::kPropertyAdditionOrder,
+                   Handle<ObjectHashSet>(), false),
+               ReadOnlyRoots(isolate).exception());
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
@@ -1302,7 +1302,8 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedProperties) {
                                                     MaybeHandle<Object>());
   }
 
-  base::ScopedVector<Handle<Object>> excluded_properties(args.length() - 1);
+  Handle<ObjectHashSet> excluded_properties =
+      ObjectHashSet::New(isolate, args.length() - 1);
   for (int i = 1; i < args.length(); i++) {
     Handle<Object> property = args.at(i);
     uint32_t property_num;
@@ -1315,7 +1316,7 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedProperties) {
       property = isolate->factory()->NewNumberFromUint(property_num);
     }
 
-    excluded_properties[i - 1] = property;
+    excluded_properties->Add(isolate, excluded_properties, property);
   }
 
   Handle<JSObject> target =
@@ -1323,7 +1324,7 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedProperties) {
   MAYBE_RETURN(JSReceiver::SetOrCopyDataProperties(
                    isolate, target, source,
                    PropertiesEnumerationMode::kPropertyAdditionOrder,
-                   &excluded_properties, false),
+                   excluded_properties, false),
                ReadOnlyRoots(isolate).exception());
   return *target;
 }

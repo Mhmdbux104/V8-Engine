@@ -2181,7 +2181,7 @@ MaybeHandle<JSObject> MergeLargestUnitOption(Isolate* isolate,
   // b. Perform ! CreateDataPropertyOrThrow(merged, nextKey, propValue).
   JSReceiver::SetOrCopyDataProperties(
       isolate, merged, options, PropertiesEnumerationMode::kEnumerationOrder,
-      nullptr, false)
+      Handle<ObjectHashSet>(), false)
       .Check();
 
   // 4. Perform ! CreateDataPropertyOrThrow(merged, "largestUnit", largestUnit).
@@ -2551,9 +2551,11 @@ Maybe<bool> BalanceDuration(Isolate* isolate, int64_t* days, int64_t* hours,
       DCHECK_EQ(largest_unit, Unit::kNanosecond);
       break;
   }
-  // 16. Return the new Record { [[Days]]: 𝔽(days), [[Hours]]: 𝔽(hours × sign),
+  // 16. Return the new Record
+  // { [[Days]]: 𝔽(days), [[Hours]]: 𝔽(hours × sign),
   // [[Minutes]]: 𝔽(minutes × sign), [[Seconds]]: 𝔽(seconds × sign),
-  // [[Milliseconds]]: 𝔽(milliseconds × sign), [[Microseconds]]: 𝔽(microseconds
+  // [[Milliseconds]]:
+  // 𝔽(milliseconds × sign), [[Microseconds]]: 𝔽(microseconds
   // × sign), [[Nanoseconds]]: 𝔽(nanoseconds × sign) }.
   *hours *= sign;
   *minutes *= sign;
@@ -3119,7 +3121,8 @@ MaybeHandle<BigInt> GetEpochFromISOParts(Isolate* isolate, int32_t year,
                      nanosecond));
   // 4. Let date be ! MakeDay(𝔽(year), 𝔽(month − 1), 𝔽(day)).
   double date = MakeDay(year, month - 1, day);
-  // 5. Let time be ! MakeTime(𝔽(hour), 𝔽(minute), 𝔽(second), 𝔽(millisecond)).
+  // 5. Let time be
+  // ! MakeTime(𝔽(hour), 𝔽(minute), 𝔽(second), 𝔽(millisecond)).
   double time = MakeTime(hour, minute, second, millisecond);
   // 6. Let ms be ! MakeDate(date, time).
   double ms = MakeDate(date, time);
