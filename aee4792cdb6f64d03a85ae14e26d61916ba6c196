@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca800b6_a9653e42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T16:04:20Z",
+      "side": 1,
+      "message": "Hey, could you PTAL at the changes in tools/debug_helper?",
+      "revId": "aee4792cdb6f64d03a85ae14e26d61916ba6c196",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

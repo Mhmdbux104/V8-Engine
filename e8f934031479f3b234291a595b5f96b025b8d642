@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50eb8ea0_914f840a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T16:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b865546_e32c4b6b",
+      "range": {
+        "startLine": 1322,
+        "startChar": 12,
+        "endLine": 1322,
+        "endChar": 21
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d52331bc_35204201",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-17T14:12:09Z",
       "side": 1,
       "message": "Why not `space_for_maps()`?",
+      "range": {
+        "startLine": 244,
+        "startChar": 22,
+        "endLine": 244,
+        "endChar": 38
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1fa246_0880d913",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T16:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d52331bc_35204201",
       "range": {
         "startLine": 244,
         "startChar": 22,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed69873d_d2d0f296",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T16:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2aed4c1_9cd4c9f9",
+      "range": {
+        "startLine": 256,
+        "startChar": 31,
+        "endLine": 256,
+        "endChar": 40
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeac95b5_a9c1d618",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "705deed4_e7a363cb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T16:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeac95b5_a9c1d618",
+      "range": {
+        "startLine": 847,
+        "startChar": 32,
+        "endLine": 847,
+        "endChar": 46
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5106a1_71de741c",
@@ -140,6 +236,30 @@
       "writtenOn": "2022-02-17T14:12:09Z",
       "side": 1,
       "message": "Here and elsewhere: I think you sometimes branch on `heap()-\u003emap_space()` and sometimes on `FLAG_map_space`. Can we pick either way consistently?",
+      "range": {
+        "startLine": 286,
+        "startChar": 14,
+        "endLine": 286,
+        "endChar": 23
+      },
+      "revId": "e8f934031479f3b234291a595b5f96b025b8d642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e06e27d1_fc75562b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-17T16:04:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5106a1_71de741c",
       "range": {
         "startLine": 286,
         "startChar": 14,
