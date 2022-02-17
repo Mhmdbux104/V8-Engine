@@ -77,8 +77,8 @@
 #include "src/utils/ostreams.h"
 
 #if V8_ENABLE_WEBASSEMBLY
-#include "src/wasm/wasm-objects.h"
 #include "src/debug/debug-wasm-objects.h"
+#include "src/wasm/wasm-objects.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 namespace v8 {
@@ -207,24 +207,10 @@ Maybe<bool> JSReceiver::CheckIfCanDefine(Isolate* isolate, LookupIterator* it,
 
 namespace {
 
-bool HasExcludedProperty(
-    const base::ScopedVector<Handle<Object>>* excluded_properties,
-    Handle<Object> search_element) {
-  // TODO(gsathya): Change this to be a hashtable.
-  for (int i = 0; i < excluded_properties->length(); i++) {
-    if (search_element->SameValue(*excluded_properties->at(i))) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
 V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
     Handle<JSReceiver> target, Handle<Object> source,
     PropertiesEnumerationMode mode,
-    const base::ScopedVector<Handle<Object>>* excluded_properties,
-    bool use_set) {
+    const MaybeHandle<ObjectHashSet> excluded_properties, bool use_set) {
   // Non-empty strings are the only non-JSReceivers that need to be handled
   // explicitly by Object.assign.
   if (!source->IsJSReceiver()) {
@@ -331,8 +317,8 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
       } else {
         // No element indexes should get here or the exclusion check may
         // yield false negatives for type mismatch.
-        if (excluded_properties != nullptr &&
-            HasExcludedProperty(excluded_properties, next_key)) {
+        if (!excluded_properties.is_null() &&
+            excluded_properties.ToHandleChecked()->Has(isolate, next_key)) {
           continue;
         }
 
@@ -364,8 +350,7 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
 Maybe<bool> JSReceiver::SetOrCopyDataProperties(
     Isolate* isolate, Handle<JSReceiver> target, Handle<Object> source,
     PropertiesEnumerationMode mode,
-    const base::ScopedVector<Handle<Object>>* excluded_properties,
-    bool use_set) {
+    const MaybeHandle<ObjectHashSet> excluded_properties, bool use_set) {
   Maybe<bool> fast_assign =
       FastAssign(target, source, mode, excluded_properties, use_set);
   if (fast_assign.IsNothing()) return Nothing<bool>();
@@ -409,8 +394,8 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
   // 4. Repeat for each element nextKey of keys in List order,
   for (int i = 0; i < keys->length(); ++i) {
     Handle<Object> next_key(keys->get(i), isolate);
-    if (excluded_properties != nullptr &&
-        HasExcludedProperty(excluded_properties, next_key)) {
+    if (!excluded_properties.is_null() &&
+        excluded_properties.ToHandleChecked()->Has(isolate, next_key)) {
       continue;
     }
 

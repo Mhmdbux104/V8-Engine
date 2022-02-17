@@ -2181,7 +2181,7 @@ MaybeHandle<JSObject> MergeLargestUnitOption(Isolate* isolate,
   // b. Perform ! CreateDataPropertyOrThrow(merged, nextKey, propValue).
   JSReceiver::SetOrCopyDataProperties(
       isolate, merged, options, PropertiesEnumerationMode::kEnumerationOrder,
-      nullptr, false)
+      kNullMaybeHandle, false)
       .Check();
 
   // 4. Perform ! CreateDataPropertyOrThrow(merged, "largestUnit", largestUnit).
