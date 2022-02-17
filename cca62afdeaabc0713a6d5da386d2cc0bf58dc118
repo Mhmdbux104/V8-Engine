@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b950ce71_fc0dd383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-02-17T21:39:49Z",
+      "side": 1,
+      "message": "This update to the change is not quite ready for review at this point, as I know the mkgrokdump output will be different. We also have planned time upcoming to discuss whether the SHA-256 hash should be used as the script ID instead.\n\nHowever, this revision reflects the current ask (with respect to how we believe the support should be surfaced). ",
+      "revId": "cca62afdeaabc0713a6d5da386d2cc0bf58dc118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
