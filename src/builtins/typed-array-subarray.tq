@@ -8,7 +8,6 @@ transitioning javascript builtin TypedArrayPrototypeSubArray(
     js-implicit context: NativeContext,
     receiver: JSAny)(...arguments): JSTypedArray {
   const methodName: constexpr string = '%TypedArray%.prototype.subarray';
-
   // 1. Let O be the this value.
   // 3. If O does not have a [[TypedArrayName]] internal slot, throw a
   // TypeError exception.
@@ -20,14 +19,22 @@ transitioning javascript builtin TypedArrayPrototypeSubArray(
   const buffer = typed_array::GetTypedArrayBuffer(source);
 
   // 6. Let srcLength be O.[[ArrayLength]].
-  const srcLength: uintptr = source.length;
+  let srcLength: uintptr;
+  try {
+    srcLength = LoadJSTypedArrayLengthAndCheckDetached(source)
+        otherwise DetachedOrOutOfBounds;
+  } label DetachedOrOutOfBounds {
+    // Shortcut and throw the error here. This is the last place to check for
+    // OOB, as we still have the TypedArray.
+    ThrowTypeError(MessageTemplate::kDetachedOperation, 'Construct');
+  }
 
   // 7. Let relativeBegin be ? ToInteger(begin).
   // 8. If relativeBegin < 0, let beginIndex be max((srcLength +
-  // relativeBegin), 0); else let beginIndex be min(relativeBegin,
+  // relativeBegin), §0); else let beginIndex be min(relativeBegin,
   // srcLength).
   const arg0 = arguments[0];
-  const begin: uintptr =
+  let begin: uintptr =
       arg0 != Undefined ? ConvertToRelativeIndex(arg0, srcLength) : 0;
 
   // 9. If end is undefined, let relativeEnd be srcLength;
@@ -35,8 +42,26 @@ transitioning javascript builtin TypedArrayPrototypeSubArray(
   // 10. If relativeEnd < 0, let endIndex be max((srcLength + relativeEnd),
   // 0); else let endIndex be min(relativeEnd, srcLength).
   const arg1 = arguments[1];
-  const end: uintptr =
+  let end: uintptr =
       arg1 != Undefined ? ConvertToRelativeIndex(arg1, srcLength) : srcLength;
+
+  // It's possible that the parameter conversion changed the backing ArrayBuffer
+  // length and made the TypedArray go OOB. Reload the length and cap both
+  // `begin` and `end` (but do not recompute relative indices). See
+  // https://github.com/tc39/proposal-resizablearraybuffer/issues/92 .
+  // TODO(v8:11111): Replace with the correct implementation once the spec has
+  // been finalized. It might need to plug into the ConvertToRelativeIndex
+  // above.
+  try {
+    srcLength = LoadJSTypedArrayLengthAndCheckDetached(source)
+        otherwise DetachedOrOutOfBounds;
+  } label DetachedOrOutOfBounds {
+    // Shortcut and throw the error here. This is the last place to check for
+    // OOB, as we still have the TypedArray.
+    ThrowTypeError(MessageTemplate::kDetachedOperation, 'Construct');
+  }
+  begin = UintPtrMin(begin, srcLength);
+  end = UintPtrMin(end, srcLength);
 
   // 11. Let newLength be max(endIndex - beginIndex, 0).
   const newLength: uintptr = Unsigned(IntPtrMax(Signed(end - begin), 0));
