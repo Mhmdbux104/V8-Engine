@@ -34,6 +34,116 @@
       "parentUuid": "9dd68314_df5d1ba1",
       "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0821763_7654700b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-17T11:14:26Z",
+      "side": 1,
+      "message": "Could you share the benchmark, and the performance difference you see?\n\nI\u0027d prefer avoiding desugaring the assignment into a loop in bytecode if possible, since it bloats the bytecode and for loops in bytecode are generally less efficient than ones in builtins. A new intrinsic is an interesting proposal, we\u0027d need to add a way for the intrinsics to take a variable number of arguments though.",
+      "parentUuid": "048da204_a72b0c10",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50753e84_d851ed55",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-17T11:14:26Z",
+      "side": 1,
+      "message": "Use MaybeHandle",
+      "range": {
+        "startLine": 213,
+        "startChar": 10,
+        "endLine": 213,
+        "endChar": 16
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275f081e_52acd9c3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2554,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-17T11:14:26Z",
+      "side": 1,
+      "message": "please revert these unrelated changes",
+      "range": {
+        "startLine": 2554,
+        "startChar": 3,
+        "endLine": 2554,
+        "endChar": 4
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43cc0d5_ff89e71c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-17T11:14:26Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 3124,
+        "startChar": 3,
+        "endLine": 3124,
+        "endChar": 4
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4087e7_d49f9d23",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-17T11:14:26Z",
+      "side": 1,
+      "message": "could you compare performance against IdentityMap (with a dummy value entry)?",
+      "range": {
+        "startLine": 1305,
+        "startChar": 1,
+        "endLine": 1305,
+        "endChar": 23
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
