@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccda79f1_aeae4c47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T10:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "187cec57_e40c7f11",
+      "revId": "1ae6bfff10bb9cec4fdec14d72731e91414baa83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37972132_80640248",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7d262a_d0f79d50",
+        "filename": "AUTHORS",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T10:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37972132_80640248",
+      "revId": "1ae6bfff10bb9cec4fdec14d72731e91414baa83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2e24f1_b326959d",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-02-17T09:41:02Z",
       "side": 1,
       "message": "How about: `\"Promise constructor cannot be invoked without \u0027new\u0027\"`\nto be consistent with `ConstructorNonCallable`.",
+      "revId": "1ae6bfff10bb9cec4fdec14d72731e91414baa83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a540bcac_2e0a34ad",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-17T10:31:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2e24f1_b326959d",
       "revId": "1ae6bfff10bb9cec4fdec14d72731e91414baa83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
