@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33da32b2_c69e5a6e",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-17T08:12:16Z",
+      "side": 1,
+      "message": "memfd_create is somewhat newish (I think ~2019), but since this code isn\u0027t used on Android, maybe it\u0027s fine... I think we can just try it and see if it breaks anywhere, unless there are other, simple alternatives to memfd_create here?",
+      "revId": "cd7eb84f4620f66b69086aa222ea7ffced2e6a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
