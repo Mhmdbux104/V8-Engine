@@ -33,6 +33,24 @@
       "message": "Gao Sheng, have you signed the CLA at https://cla.developers.google.com/clas? I\u0027m not sure if Meituan has a corporate CLA with Google. It also seems like you need to use the same email to submit this as the one that appears in AUTHORS.",
       "revId": "5260d061230336de9902305d1f23c261e25d0de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1675942e_6fe5b8e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535029
+      },
+      "writtenOn": "2022-02-18T09:43:26Z",
+      "side": 1,
+      "message": "1. \n\nI have signed a CLA before commit, and when I open the link you gave, it looks like this:\n\nhttps://s4.ax1x.com/2022/02/18/HTiL4J.png\n\nI don\u0027t know if it is possible to submit the code with a personally signed CLA and using a company email.\n\n---------------------\n\n2. \n\nI used my company email in AUTHORS, but I also used my company email when I submitted. More details here:\n\nhttps://s4.ax1x.com/2022/02/18/HTFOZ8.png\n\nI observed other commits and found that their Owner, Committer and Author are also different, so I am not sure if I need to modify the Owner to make the mailbox consistent with the commit.",
+      "parentUuid": "ce5ea155_cd9b77fa",
+      "revId": "5260d061230336de9902305d1f23c261e25d0de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
