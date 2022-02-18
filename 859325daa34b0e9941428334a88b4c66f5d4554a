@@ -16,6 +16,230 @@
       "message": "PTAl",
       "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17854ca1_2b319327",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Neat! lgtm modulo the comments below",
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd355c01_6fe33f8e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "nit: typo!",
+      "range": {
+        "startLine": 1531,
+        "startChar": 18,
+        "endLine": 1531,
+        "endChar": 24
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f07dd989_19b4a394",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "I was confused by this name, since it\u0027s not really \"discovering\" in the same meaning as for other Discover funcs (i.e., looking which other objects this object points to, and doing that recursively).\n\n-\u003e Could this be named something different?",
+      "range": {
+        "startLine": 614,
+        "startChar": 28,
+        "endLine": 614,
+        "endChar": 45
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11eb0dc2_b2c9bff2",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t this now invalidate the reference you just retrieved the line above?",
+      "range": {
+        "startLine": 636,
+        "startChar": 4,
+        "endLine": 636,
+        "endChar": 27
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4536494_cf3191f8",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Accidental changes?",
+      "range": {
+        "startLine": 725,
+        "startChar": 2,
+        "endLine": 725,
+        "endChar": 45
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717015b2_2592e06e",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 782,
+        "startChar": 2,
+        "endLine": 782,
+        "endChar": 43
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d9114b_307dd024",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "pffft!",
+      "range": {
+        "startLine": 1225,
+        "startChar": 2,
+        "endLine": 1225,
+        "endChar": 41
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d735b36e_0819f9c5",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Nit: typo",
+      "range": {
+        "startLine": 1882,
+        "startChar": 61,
+        "endLine": 1882,
+        "endChar": 67
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3259e8_6b5d03ed",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Nit: this comment doesn\u0027t really clarify anything, unless the reader already knows what it\u0027s about",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2a6fbd_d0c0b576",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-externals.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-18T14:04:37Z",
+      "side": 1,
+      "message": "Nit: you have 2-space indent below",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
