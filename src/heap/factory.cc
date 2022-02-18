@@ -526,7 +526,7 @@ Handle<EmbedderDataArray> Factory::NewEmbedderDataArray(int length) {
     ObjectSlot start(array.slots_start());
     ObjectSlot end(array.slots_end());
     size_t slot_count = end - start;
-    MemsetTagged(start, *undefined_value(), slot_count);
+    MemsetTagged(start, Smi::zero(), slot_count);
   }
   return handle(array, isolate());
 }

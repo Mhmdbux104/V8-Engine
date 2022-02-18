@@ -2870,7 +2870,7 @@ THREADED_TEST(InternalFields) {
                               ->NewInstance(env.local())
                               .ToLocalChecked();
   CHECK_EQ(1, obj->InternalFieldCount());
-  CHECK(obj->GetInternalField(0)->IsUndefined());
+  CHECK_EQ(nullptr, obj->GetAlignedPointerFromInternalField(0));
   obj->SetInternalField(0, v8_num(17));
   CHECK_EQ(17, obj->GetInternalField(0)->Int32Value(env.local()).FromJust());
 }
@@ -2898,7 +2898,7 @@ TEST(InternalFieldsSubclassing) {
     CHECK_EQ(0, i_obj->map().GetInObjectProperties());
     // Check writing and reading internal fields.
     for (int j = 0; j < nof_embedder_fields; j++) {
-      CHECK(obj->GetInternalField(j)->IsUndefined());
+      CHECK_EQ(nullptr, obj->GetAlignedPointerFromInternalField(j));
       int value = 17 + j;
       obj->SetInternalField(j, v8_num(value));
     }
@@ -3005,7 +3005,7 @@ THREADED_TEST(GlobalObjectInternalFields) {
   v8::Local<v8::Object> global_proxy = env->Global();
   v8::Local<v8::Object> global = global_proxy->GetPrototype().As<v8::Object>();
   CHECK_EQ(1, global->InternalFieldCount());
-  CHECK(global->GetInternalField(0)->IsUndefined());
+  CHECK_EQ(nullptr, global->GetAlignedPointerFromInternalField(0));
   global->SetInternalField(0, v8_num(17));
   CHECK_EQ(17, global->GetInternalField(0)->Int32Value(env.local()).FromJust());
 }
@@ -7851,7 +7851,7 @@ void InternalFieldCallback(bool global_gc) {
                                 .ToLocalChecked();
     handle.Reset(isolate, obj);
     CHECK_EQ(2, obj->InternalFieldCount());
-    CHECK(obj->GetInternalField(0)->IsUndefined());
+    CHECK_EQ(nullptr, obj->GetAlignedPointerFromInternalField(0));
     t1 = new Trivial(42);
     t2 = new Trivial2(103, 9);
 
