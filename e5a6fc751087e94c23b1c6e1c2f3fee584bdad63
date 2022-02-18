@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d25110c_f72c857b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T12:29:24Z",
+      "side": 1,
+      "message": "Hi, I just run benches more. And the result is similar to yours, hash set performs worse. Maybe there are some fluctuations in the test causing that hash set is better in previous result.\nHere is my args.gn\n```\nis_component_build \u003d false\nis_debug \u003d false\ntarget_cpu \u003d \"x64\"\nuse_goma \u003d false\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\n```\n\nAnd here is new bench result\n```\n       before           After\nCost:  9190      9278\nCost:  9226      9319\nCost:  9095      9370\nCost:  9123      9238\nCost:  9133      9270\nCost:  9150      9399\nCost:  9131      9299\nCost:  9182      9257\nCost:  9268      9528\nCost:  9331      9274\n```\nThe hash set performs worse.\n\nWhen there are more excluded properties, hash set performs better. On my local test, when change testDestructuring to like this\n```\nfunction testDestructuring(props) {\n  let { key, ref, a, b, c, d , ...normalizedProps } \u003d props;\n}\n```\n\nhash set starts performing better.\nHere is the result\n```\n       before    After\nCost:  4936      4735\nCost:  5097      4786\nCost:  4921      4795\nCost:  4996      4791\nCost:  5149      4783\nCost:  4887      4751\nCost:  4885      4713\nCost:  4865      4736\nCost:  4904      4729\nCost:  4865      4706\n```\nIn this case, hash set performs ~3% better， but I feel this case is not common in js :)",
+      "parentUuid": "57aeba47_139cd7fe",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50753e84_d851ed55",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
