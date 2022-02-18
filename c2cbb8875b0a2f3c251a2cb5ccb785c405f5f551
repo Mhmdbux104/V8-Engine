@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5f78b3_2df0f1f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-18T18:57:49Z",
+      "side": 1,
+      "message": "Context form adamk@: test262\u0027s runner depends on this external harness repo that is effectively abandoned. In the past, when we\u0027ve had to make changes to the code, it took weeks+ to hunt down someone with commit rights to that repo. Recently came up with machenbach@\u0027s Python 3 migration efforts.\n\nThis initial fork folds in machenbach@\u0027s fix from https://github.com/test262-utils/test262-harness-py/pull/10",
+      "revId": "c2cbb8875b0a2f3c251a2cb5ccb785c405f5f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
