@@ -33,6 +33,24 @@
       "message": "Would be good to have two names in here. How about adding `file:../../INFRA_OWNERS` given that this is a test harness?",
       "revId": "c2cbb8875b0a2f3c251a2cb5ccb785c405f5f551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a05683_667dfe6c",
+        "filename": "third_party/test262-harness/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-18T19:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6079fe2f_f548be36",
+      "revId": "c2cbb8875b0a2f3c251a2cb5ccb785c405f5f551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
