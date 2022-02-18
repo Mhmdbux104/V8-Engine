@@ -33,6 +33,23 @@
       "message": "Adding szuend@ here, who recently looked into script IDs. While I\u0027d be generally excited to see script IDs being unique and hashes, we need to carefully look into how to make this work with LiveEdit.",
       "revId": "cca62afdeaabc0713a6d5da386d2cc0bf58dc118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a63af38a_7b889c2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-02-18T06:46:36Z",
+      "side": 1,
+      "message": "Some concerns from the DevTools side: The change looks mostly good, but I fear that the current approach in inspector won\u0027t play nicely with live edit in DevTools. After V8 finishes compiling the new version of the script, it does some shuffling:\n\n* We have the old (pre-edit) script object, and the new (after live-edit) script object\n* The live edit mechanism then swaps the scriptIds of the two script objects, that is the new script gets the old scriptId and the old script gets a scriptId that DevTools / the inspector doesn\u0027t know about\n* The new scriptId (on the old script object), is never reported to DevTools via a Debugger.scriptParsed event\n\nThe consequence is that:\n* scriptIds are not unique when live edit is involved\n* \"changing\" script hashes after a live edit are not communicated to DevTools\n\nWhile we can fix the second point and send the updated script hash to DevTools e.g. in the live edit response or a new CDP event, we shouldn\u0027t rely on the script hash on the DevTools side until we do.",
+      "revId": "cca62afdeaabc0713a6d5da386d2cc0bf58dc118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
