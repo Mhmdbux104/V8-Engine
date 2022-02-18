@@ -1,0 +1,78 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace string {
+
+transitioning javascript builtin
+StringPrototypeMatchAll(
+    js-implicit context: NativeContext, receiver: JSAny)(regexp: JSAny): JSAny {
+  // 1. Let O be ? RequireObjectCoercible(this value).
+  const methodName = 'String.prototype.matchAll';
+  RequireObjectCoercible(receiver, methodName);
+
+  try {
+    // 2. If regexp is neither undefined nor null, then
+    //   a. Let isRegExp be ? IsRegExp(regexp).
+    //   b. If isRegExp is true, then
+    //     i. Let flags be ? Get(regexp, "flags").
+    //    ii. Perform ? RequireObjectCoercible(flags).
+    //   iii. If ? ToString(flags) does not contain "g", throw a
+    //        TypeError exception.
+    const heapMaybeRegexp = Cast<HeapObject>(regexp) otherwise Next;
+    try {
+      try {
+        if (!regexp::IsFastRegExpForMatchAll(heapMaybeRegexp)) goto Slow;
+
+        if (regexp::FastFlagGetter(
+                UnsafeCast<FastJSRegExp>(heapMaybeRegexp),
+                regexp::Flag::kGlobal)) {
+          const string = Cast<String>(receiver) otherwise Next;
+          return regexp::RegExpPrototypeMatchAllFast(
+              context, UnsafeCast<FastJSRegExp>(heapMaybeRegexp), string);
+        }
+        goto ThrowException;
+      } label Slow {
+        const heapRegexp = Cast<JSRegExp>(heapMaybeRegexp) otherwise Next;
+        try {
+          const flags = GetProperty(heapRegexp, 'flags');
+          if (IsNullOrUndefined(flags)) {
+            goto ThrowFlagsException;
+          }
+          const flagsString = ToString_Inline(flags);
+          const globalCharString: String = StringConstant('g');
+          const globalIndex: Smi =
+              StringIndexOf(flagsString, globalCharString, 0);
+          if (globalIndex != -1) goto Next;
+          goto ThrowException;
+        } label ThrowFlagsException deferred {
+          ThrowTypeError(MessageTemplate::kStringMatchAllNullOrUndefinedFlags);
+        }
+      }
+    } label ThrowException deferred {
+      ThrowTypeError(
+          MessageTemplate::kRegExpGlobalInvokedOnNonGlobal, methodName);
+    }
+  } label Next deferred {
+    //   a. Let matcher be ? GetMethod(regexp, @@matchAll).
+    //   b. If matcher is not undefined, then
+    //     i. Return ? Call(matcher, regexp, « O »).
+    try {
+      const fn = GetMethod(regexp, MatchAllSymbolConstant())
+          otherwise FnSymbolIsNullOrUndefined;
+      //   i. Return ? Call(fn, regexp, « O »).
+      return Call(context, fn, regexp, receiver);
+    } label FnSymbolIsNullOrUndefined {}
+  }
+
+  // 3. Let S be ? ToString(O).
+  const string = ToString_Inline(receiver);
+
+  // 4. Let rx be ? RegExpCreate(R, "g").
+  const rx = regexp::RegExpCreate(context, regexp, StringConstant('g'));
+
+  // 5. Return ? Invoke(rx, @@matchAll, « S »).
+  const fn = GetProperty(rx, MatchAllSymbolConstant());
+  return Call(context, fn, rx, string);
+}
+}
