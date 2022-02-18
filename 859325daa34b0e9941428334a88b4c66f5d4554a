@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d484f35d_0ffd3759",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1531,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd355c01_6fe33f8e",
+      "range": {
+        "startLine": 1531,
+        "startChar": 18,
+        "endLine": 1531,
+        "endChar": 24
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f07dd989_19b4a394",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-02-18T14:04:37Z",
       "side": 1,
       "message": "I was confused by this name, since it\u0027s not really \"discovering\" in the same meaning as for other Discover funcs (i.e., looking which other objects this object points to, and doing that recursively).\n\n-\u003e Could this be named something different?",
+      "range": {
+        "startLine": 614,
+        "startChar": 28,
+        "endLine": 614,
+        "endChar": 45
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60878d60_eb8f2dc7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "Oh interesting, for me it\u0027s quite the same: find objects :)\nI didn\u0027t see much of a distinction (minus the recursive part).\n\nRenamed to ShallowDiscoverExternals",
+      "parentUuid": "f07dd989_19b4a394",
       "range": {
         "startLine": 614,
         "startChar": 28,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5353d0d_77d4a3c0",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "argh, yes, moved back down.",
+      "parentUuid": "11eb0dc2_b2c9bff2",
+      "range": {
+        "startLine": 636,
+        "startChar": 4,
+        "endLine": 636,
+        "endChar": 27
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4536494_cf3191f8",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-02-18T14:04:37Z",
       "side": 1,
       "message": "Accidental changes?",
+      "range": {
+        "startLine": 725,
+        "startChar": 2,
+        "endLine": 725,
+        "endChar": 45
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d3cda1_605b805c",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "reverted.",
+      "parentUuid": "a4536494_cf3191f8",
       "range": {
         "startLine": 725,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bc2276c_fd589f8f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 782,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "717015b2_2592e06e",
+      "range": {
+        "startLine": 782,
+        "startChar": 2,
+        "endLine": 782,
+        "endChar": 43
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98d9114b_307dd024",
@@ -163,6 +283,30 @@
       "writtenOn": "2022-02-18T14:04:37Z",
       "side": 1,
       "message": "pffft!",
+      "range": {
+        "startLine": 1225,
+        "startChar": 2,
+        "endLine": 1225,
+        "endChar": 41
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9423958_9f39b88f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "haha, sorry :P. I was looking for a clang-format automation for this, apparently it doesn\u0027t exist.",
+      "parentUuid": "98d9114b_307dd024",
       "range": {
         "startLine": 1225,
         "startChar": 2,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdcd8c0_8a19f663",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d735b36e_0819f9c5",
+      "range": {
+        "startLine": 1882,
+        "startChar": 61,
+        "endLine": 1882,
+        "endChar": 67
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f3259e8_6b5d03ed",
@@ -219,6 +387,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fbbd4e3_98e12b00",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "added better comment.",
+      "parentUuid": "3f3259e8_6b5d03ed",
+      "range": {
+        "startLine": 215,
+        "startChar": 2,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2a6fbd_d0c0b576",
@@ -232,6 +424,30 @@
       "writtenOn": "2022-02-18T14:04:37Z",
       "side": 1,
       "message": "Nit: you have 2-space indent below",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 4
+      },
+      "revId": "859325daa34b0e9941428334a88b4c66f5d4554a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de2a5d4_f6ecf885",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-externals.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-18T15:15:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2a6fbd_d0c0b576",
       "range": {
         "startLine": 20,
         "startChar": 2,
