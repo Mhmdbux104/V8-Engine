@@ -146,6 +146,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b71dd9b3_1c08e86a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-18T16:11:41Z",
+      "side": 1,
+      "message": "I think you\u0027ll want to have a custom \"calling convention\" where you pass a stack pointer to the start of the excluded properties in the interpreter frame directly into the builtin, and read them from there.",
+      "parentUuid": "f25ba7c0_e596a0ef",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50753e84_d851ed55",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
