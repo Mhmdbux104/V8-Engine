@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dfe6f4_35e208b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-18T07:32:41Z",
+      "side": 1,
+      "message": "PTAL. This is a bit complex, but we need to ensure to not hold too many registers pinned on ia32.",
+      "revId": "18ee7c4b035524666e32d1d7984b044354c25ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
