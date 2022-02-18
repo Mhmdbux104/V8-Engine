@@ -86,6 +86,24 @@
       "parentUuid": "8aaaf150_68463f43",
       "revId": "c5941aab8e57c87873affeb5cc2c3a85f206b999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f751722c_05e57d61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-02-18T15:38:27Z",
+      "side": 1,
+      "message": "Excellent, thanks! I\u0027ve closed the bug that I created regarding that issue: https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1291227 .",
+      "parentUuid": "71d4c09f_a10ea64e",
+      "revId": "c5941aab8e57c87873affeb5cc2c3a85f206b999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
