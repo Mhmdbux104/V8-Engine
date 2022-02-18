@@ -22,6 +22,8 @@
 #include "src/inspector/v8-inspector-impl.h"
 #include "src/inspector/v8-value-utils.h"
 
+// qweqewqweqweqwwqeqw
+
 namespace v8_inspector {
 
 using protocol::Response;
@@ -950,6 +952,17 @@ class ObjectMirror final : public ValueMirror {
                     .setDescription(m_description)
                     .build();
       if (m_hasSubtype) (*result)->setSubtype(m_subtype);
+
+      if (mode == WrapMode::kAddSerializedValue) {
+        std::unique_ptr<v8_inspector::StringBuffer> bidiSerializeResult =
+            clientFor(context)->bidiSerialize(m_value);
+        if (bidiSerializeResult) {
+          (*result)->setSerializedValue(
+              toString16(bidiSerializeResult->string()));
+        } else {
+          (*result)->setSerializedValue("type: ordinary object");
+        }
+      }
       if (mode == WrapMode::kWithPreview) {
         std::unique_ptr<ObjectPreview> previewValue;
         int nameLimit = 5;
