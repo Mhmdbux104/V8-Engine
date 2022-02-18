@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bea0d6f_ed1b779c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-02-18T11:52:16Z",
+      "side": 1,
+      "message": "lgtm \u0026 maybe change `.format` to f-strings?",
+      "revId": "92ec469fe169a67eb82ac1e829ef134fed62d25a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
