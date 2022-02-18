@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba10a324_a57382b6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5673,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-18T13:43:58Z",
+      "side": 0,
+      "message": "I removed this DCHECK as that\u0027s the wrong layer to check something like that. After some digging I think we used to use the exception object as indicator for a failed allocation.",
+      "range": {
+        "startLine": 5670,
+        "startChar": 4,
+        "endLine": 5673,
+        "endChar": 54
+      },
+      "revId": "a1faaf06a496cb85e4b26eefd20fd35265388923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c749949c_6c36390d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5686,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-18T13:43:58Z",
+      "side": 0,
+      "message": "I removed this one as well.",
+      "range": {
+        "startLine": 5686,
+        "startChar": 0,
+        "endLine": 5686,
+        "endChar": 56
+      },
+      "revId": "a1faaf06a496cb85e4b26eefd20fd35265388923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
