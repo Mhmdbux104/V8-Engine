@@ -128,6 +128,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f25ba7c0_e596a0ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T16:08:55Z",
+      "side": 1,
+      "message": "I agree, I wonder how could we add a way for the intrinsics to take a variable number of arguments. According to here https://source.chromium.org/chromium/chromium/src/+/master:v8/src/interpreter/interpreter-intrinsics-generator.cc;l\u003d113-133, intrinsic now only support fixed number of arguments when calling stub. I wonder whether we could implement CopyDataPropertiesWithExcludedProperties using TFC, and push arguments onto stack, which may have overhead on passing parameters.",
+      "parentUuid": "5184e6c9_634bdb7e",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50753e84_d851ed55",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
