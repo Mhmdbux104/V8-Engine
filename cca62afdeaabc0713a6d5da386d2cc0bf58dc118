@@ -16,6 +16,23 @@
       "message": "This update to the change is not quite ready for review at this point, as I know the mkgrokdump output will be different. We also have planned time upcoming to discuss whether the SHA-256 hash should be used as the script ID instead.\n\nHowever, this revision reflects the current ask (with respect to how we believe the support should be surfaced). ",
       "revId": "cca62afdeaabc0713a6d5da386d2cc0bf58dc118",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0e5902_69b5473f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-18T05:42:50Z",
+      "side": 1,
+      "message": "Adding szuend@ here, who recently looked into script IDs. While I\u0027d be generally excited to see script IDs being unique and hashes, we need to carefully look into how to make this work with LiveEdit.",
+      "revId": "cca62afdeaabc0713a6d5da386d2cc0bf58dc118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
