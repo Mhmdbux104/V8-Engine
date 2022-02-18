@@ -1517,10 +1517,15 @@ void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
   DCHECK_NOT_NULL(code_space_data.jump_table);
   DCHECK_NOT_NULL(code_space_data.far_jump_table);
 
-  code_allocator_.MakeWritable(
-      AddressRegionOf(code_space_data.jump_table->instructions()));
-  code_allocator_.MakeWritable(
-      AddressRegionOf(code_space_data.far_jump_table->instructions()));
+  // Jump tables are always allocated next to each other, so we can switch
+  // permissions on both at the same time.
+  base::Vector<uint8_t> jump_tables_space =
+      base::VectorOf(code_space_data.jump_table->instructions().begin(),
+                     code_space_data.jump_table->instructions().size() +
+                         code_space_data.far_jump_table->instructions().size());
+  DCHECK_EQ(jump_tables_space.end(),
+            code_space_data.far_jump_table->instructions().end());
+  code_allocator_.MakeWritable(AddressRegionOf(jump_tables_space));
 
   DCHECK_LT(slot_index, module_->num_declared_functions);
   Address jump_table_slot =
