@@ -16,6 +16,23 @@
       "message": "Hm, not sure what those errors are. I need to update some other scripts, maybe?",
       "revId": "e02bcd18617e1fa1c5d402f6797dc56f5acc566d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e2caa4_4bbba015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-02-18T19:07:05Z",
+      "side": 1,
+      "message": "Did a quick run through and generally looks fine (with one comment below). But mostly deferring to machenbach@ here in case there are other things we need to do when forking into third_party/.\n\nOne question for him: I see these README.v8 files in some other third_party forks, with some metadata at the front. Do we need one here too?",
+      "revId": "e02bcd18617e1fa1c5d402f6797dc56f5acc566d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
