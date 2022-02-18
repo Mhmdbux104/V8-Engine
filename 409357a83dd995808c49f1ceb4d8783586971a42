@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46189db9_c04d1c69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T14:33:37Z",
+      "side": 1,
+      "message": "Hi, I have fixed the failed tests. Thanks for the review!",
+      "parentUuid": "9710a673_6bbe28c0",
+      "revId": "409357a83dd995808c49f1ceb4d8783586971a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e7a5c04_1daae725",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-02-18T13:12:20Z",
       "side": 1,
       "message": "These could be \u0027const\u0027 and moved down to where they are declared",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "409357a83dd995808c49f1ceb4d8783586971a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "503965d4_dc5349ab",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T14:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7a5c04_1daae725",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ea0ca9_e972b3fd",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T14:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dfd4ec0_c1e15291",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "409357a83dd995808c49f1ceb4d8783586971a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3781444_d56ceae7",
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b66d70bd_b56b100a",
+        "filename": "src/builtins/string-matchall.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T14:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3781444_d56ceae7",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "409357a83dd995808c49f1ceb4d8783586971a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc9722dd_d06da9ae",
@@ -134,6 +224,30 @@
       "writtenOn": "2022-02-18T13:12:20Z",
       "side": 1,
       "message": "Why do we need two levels of try? Can this be done with one level?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "409357a83dd995808c49f1ceb4d8783586971a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd82d72_2f645fa9",
+        "filename": "src/builtins/string-matchall.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T14:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc9722dd_d06da9ae",
       "range": {
         "startLine": 23,
         "startChar": 0,
