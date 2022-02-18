@@ -29,6 +29,13 @@ class Object;
 // store_XX() methods.
 // Storing heap object through this slot may require triggering write barriers
 // so this operation must be done via static store_tagged() methods.
+//
+// EmbedderDataSlots are initialized to zero. As such, ToAlignedPointer will
+// return nullptr and load_tagged will return Smi::zero().
+//
+// When the sandbox is enabled, an EmbedderDataSlot always contains a valid
+// external pointer table index in it's 32-bit "raw" part (initially, zero) and
+// a valid tagged value in its 32-bit "tagged" part.
 class EmbedderDataSlot
     : public SlotBase<EmbedderDataSlot, Address, kTaggedSize> {
  public:
@@ -53,8 +60,9 @@ class EmbedderDataSlot
   // The raw payload is located in the other "tagged" part of the full pointer
   // and cotains the upper part of aligned address. The raw part is not expected
   // to look like a tagged value.
-  // When V8_SANDBOXED_EXTERNAL_POINTERS is defined the raw payload contains an
-  // index into the external pointer table.
+  //
+  // When the sandbox is enabled, the raw payload always contains a valid 32-bit
+  // index into an external pointer table.
   static constexpr int kRawPayloadOffset = kTaggedSize - kTaggedPayloadOffset;
 #endif
   static constexpr int kRequiredPtrAlignment = kSmiTagSize;
@@ -81,20 +89,6 @@ class EmbedderDataSlot
   // raw part of the slot does not contain valid external pointer table index
   // is undefined behaviour and most likely result in crashes.
   V8_INLINE bool ToAlignedPointer(Isolate* isolate, void** out_result) const;
-
-  // Same as ToAlignedPointer() but with a workaround for sandboxed external
-  // pointers. When sandboxed external pointers are enabled, this method
-  // doesn't crash when the raw part of the slot contains "undefined" instead
-  // of a valid external table entry index (see
-  // Factory::InitializeJSObjectBody() for details). Returns true if this slot
-  // contains a valid external pointer, false otherwise.
-  //
-  // TODO(v8:10391) we could instead initialize the raw part to zero.
-  //
-  // Call this function if you are not sure whether the slot contains valid
-  // external pointer or not.
-  V8_INLINE bool ToAlignedPointerSafe(Isolate* isolate,
-                                      void** out_result) const;
 
   // Returns true if the pointer was successfully stored or false it the pointer
   // was improperly aligned.

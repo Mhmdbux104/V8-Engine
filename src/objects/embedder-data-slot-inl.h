@@ -37,7 +37,7 @@ Object EmbedderDataSlot::load_tagged() const {
 
 void EmbedderDataSlot::store_smi(Smi value) {
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(value);
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   // See gc_safe_store() for the reasons behind two stores.
   ObjectSlot(address() + kRawPayloadOffset).Relaxed_Store(Smi::zero());
 #endif
@@ -50,7 +50,7 @@ void EmbedderDataSlot::store_tagged(EmbedderDataArray array, int entry_index,
   ObjectSlot(FIELD_ADDR(array, slot_offset + kTaggedPayloadOffset))
       .Relaxed_Store(value);
   WRITE_BARRIER(array, slot_offset + kTaggedPayloadOffset, value);
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   // See gc_safe_store() for the reasons behind two stores.
   ObjectSlot(FIELD_ADDR(array, slot_offset + kRawPayloadOffset))
       .Relaxed_Store(Smi::zero());
@@ -64,7 +64,7 @@ void EmbedderDataSlot::store_tagged(JSObject object, int embedder_field_index,
   ObjectSlot(FIELD_ADDR(object, slot_offset + kTaggedPayloadOffset))
       .Relaxed_Store(value);
   WRITE_BARRIER(object, slot_offset + kTaggedPayloadOffset, value);
-#ifdef V8_COMPRESS_POINTERS
+#if defined(V8_COMPRESS_POINTERS) && !defined(V8_SANDBOXED_EXTERNAL_POINTERS)
   // See gc_safe_store() for the reasons behind two stores.
   ObjectSlot(FIELD_ADDR(object, slot_offset + kRawPayloadOffset))
       .Relaxed_Store(Smi::zero());
@@ -78,7 +78,7 @@ bool EmbedderDataSlot::ToAlignedPointer(Isolate* isolate,
   // phase which is propely synched with GC (concurrent marker may still look
   // at the tagged part of the embedder slot but read-only access is ok).
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  // This might crash if the value is not a valid index.
+  // The raw part must always contain a valid external pointer table index.
   *out_pointer = reinterpret_cast<void*>(ReadExternalPointerField(
       address() + kRawPayloadOffset, isolate, kEmbedderDataSlotPayloadTag));
   // We don't actually care if the pointer is aligned or not...
@@ -99,41 +99,15 @@ bool EmbedderDataSlot::ToAlignedPointer(Isolate* isolate,
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
 }
 
-bool EmbedderDataSlot::ToAlignedPointerSafe(Isolate* isolate,
-                                            void** out_pointer) const {
-#ifdef V8_SANDBOXED_EXTERNAL_POINTERS
-  uint32_t index = base::Memory<uint32_t>(address() + kRawPayloadOffset);
-  if (!HAS_SMI_TAG(index)) return false;
-  index >>= kExternalPointerIndexShift;
-  Address raw_value;
-  if (isolate->external_pointer_table().IsValidIndex(index)) {
-    raw_value = isolate->external_pointer_table().Get(
-        index, kEmbedderDataSlotPayloadTag);
-    *out_pointer = reinterpret_cast<void*>(raw_value);
-    // The index being valid does not guarantee that this slot contains an
-    // external pointer. After initialization, the raw part will contain the
-    // "undefined" value (see Factory::InitializeJSObjectBody) which could look
-    // like an external pointer table index as well. To deal with that, we also
-    // check that the returned value has the embedder data slot tag, since
-    // otherwise the pointer would be invalid.
-    // TODO(v8:10391) maybe initialize the slot to zero to avoid this issue.
-    return (raw_value & kExternalPointerTagMask) == 0;
-  }
-  return false;
-#else
-  return ToAlignedPointer(isolate, out_pointer);
-#endif  // V8_SANDBOXED_EXTERNAL_POINTERS
-}
-
 bool EmbedderDataSlot::store_aligned_pointer(Isolate* isolate, void* ptr) {
   Address value = reinterpret_cast<Address>(ptr);
   if (!HAS_SMI_TAG(value)) return false;
 #ifdef V8_SANDBOXED_EXTERNAL_POINTERS
   DCHECK_EQ(0, value & kExternalPointerTagMask);
   // This also mark the entry as alive until the next GC.
+  // TODO(saelo) don't initialize the slot again?
   InitExternalPointerField(address() + kRawPayloadOffset, isolate, value,
                            kEmbedderDataSlotPayloadTag);
-  ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi::zero());
   return true;
 #else
   gc_safe_store(isolate, value);
@@ -170,8 +144,9 @@ void EmbedderDataSlot::gc_safe_store(Isolate* isolate, Address value) {
   STATIC_ASSERT(SmiValuesAre31Bits());
   STATIC_ASSERT(kTaggedSize == kInt32Size);
 
-  // We have to do two 32-bit stores here because
-  // 1) tagged part modifications must be atomic to be properly synchronized
+  // When the sandbox is not enabled, we have to do two 32-bit stores here
+  // because 1) tagged part modifications must be atomic to be properly
+  // synchronized
   //    with the concurrent marker.
   // 2) atomicity of full pointer store is not guaranteed for embedder slots
   //    since the address of the slot may not be kSystemPointerSize aligned

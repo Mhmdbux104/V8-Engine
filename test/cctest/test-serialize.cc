@@ -913,13 +913,7 @@ struct InternalFieldData {
 
 v8::StartupData SerializeInternalFields(v8::Local<v8::Object> holder, int index,
                                         void* data) {
-  if (data == reinterpret_cast<void*>(2000)) {
-    // Used for SnapshotCreatorTemplates test. We check that none of the fields
-    // have been cleared yet.
-    CHECK_NOT_NULL(holder->GetAlignedPointerFromInternalField(1));
-  } else {
-    CHECK_EQ(reinterpret_cast<void*>(2016), data);
-  }
+  CHECK_EQ(reinterpret_cast<void*>(2016), data);
   if (index != 1) return {nullptr, 0};
   InternalFieldData* embedder_field = static_cast<InternalFieldData*>(
       holder->GetAlignedPointerFromInternalField(index));
@@ -3434,7 +3428,7 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
       CHECK_EQ(0u,
                creator.AddContext(context, v8::SerializeInternalFieldsCallback(
                                                SerializeInternalFields,
-                                               reinterpret_cast<void*>(2000))));
+                                               reinterpret_cast<void*>(2016))));
       CHECK_EQ(0u, creator.AddData(callback));
       CHECK_EQ(1u, creator.AddData(global_template));
     }
@@ -3512,12 +3506,12 @@ UNINITIALIZED_TEST(SnapshotCreatorTemplates) {
             b->GetAlignedPointerFromInternalField(1));
         v8::Local<v8::Value> b2 = b->GetInternalField(2);
 
-        v8::Local<v8::Value> c0 = c->GetInternalField(0);
+        void* c0 = c->GetAlignedPointerFromInternalField(0);
         InternalFieldData* c1 = reinterpret_cast<InternalFieldData*>(
             c->GetAlignedPointerFromInternalField(1));
         v8::Local<v8::Value> c2 = c->GetInternalField(2);
 
-        CHECK(c0->IsUndefined());
+        CHECK_EQ(nullptr, c0);
 
         CHECK_EQ(11u, a1->data);
         CHECK_EQ(20u, b1->data);

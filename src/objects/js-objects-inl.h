@@ -307,6 +307,14 @@ int JSObject::GetEmbedderFieldOffset(int index) {
   return GetEmbedderFieldsStartOffset() + (kEmbedderDataSlotSize * index);
 }
 
+/*
+void JSObject::InitializeEmbedderField(Isolate* isolate, int index) {
+  DCHECK_LT(static_cast<unsigned>(index),
+            static_cast<unsigned>(GetEmbedderFieldCount()));
+  EmbedderDataSlot(*this, index).Initialize(isolate);
+}
+*/
+
 Object JSObject::GetEmbedderField(int index) {
   return EmbedderDataSlot(*this, index).load_tagged();
 }
@@ -440,6 +448,22 @@ void JSObject::InitializeBody(Map map, int start_offset,
                               MapWord filler_map, Object undefined_filler) {
   int size = map.instance_size();
   int offset = start_offset;
+
+  while (offset < GetEmbedderFieldsStartOffset(map)) {
+    WRITE_FIELD(*this, offset, undefined_filler);
+    offset += kTaggedSize;
+  }
+
+  // Initialize EmbedderDataSlots to zero.
+  DCHECK_EQ(offset, GetEmbedderFieldsStartOffset(map));
+  for (int i = 0; i < GetEmbedderFieldCount(map); i++) {
+    WRITE_FIELD(*this, offset + EmbedderDataSlot::kTaggedPayloadOffset,
+                Smi::zero());
+    WRITE_FIELD(*this, offset + EmbedderDataSlot::kRawPayloadOffset,
+                Smi::zero());
+    offset += kEmbedderDataSlotSize;
+  }
+
   if (is_slack_tracking_in_progress) {
     int end_of_pre_allocated_offset =
         size - (map.UnusedPropertyFields() * kTaggedSize);
