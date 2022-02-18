@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57aeba47_139cd7fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-18T10:54:21Z",
+      "side": 1,
+      "message": "Hm, on my machine, using your benchmark with and without your CL I get\n\nBefore  After\n9598\t9778\n9627\t10158\n9635\t10161\n9643\t10194\n9645\t10263\n9672\t10291\n9687\t10325\n9699\t10357\n9701\t10383\n9705\t10391\n9770\t10392\n9775\t10394\n9809\t10410\n9887\t10413\n9920\t10450\n9927\t10484\n9939\t10543\n9939\t10548\n9986\t10629\n9988\t10636\n\nso the hash-set performs ~7% worse.\n\nMight this be a system-dependent improvement? Could you share your args.gn?",
+      "parentUuid": "cee6bcc6_f6901129",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50753e84_d851ed55",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
@@ -250,6 +268,30 @@
       "side": 1,
       "message": "Same benchmark, With IdentityMap\u003cuint8_t, base::DefaultAllocationPolicy\u003e\nThe result is\n```\n|           | IdentityMap | ObjectHashSet | ScopedVector     |\n|  Round 1  | 12868       | 9659          | 9977             |\n|  Round 2  | 13214       | 9536          | 9977             |\n|  Round 3  | 12841       | 9467          | 9575             |\n```\nObjectHashSet is 26.36% faster than IdentityMap.\n\nSame benchmark, With IdentityMap\u003cuint8_t, ZoneAllocationPolicy\u003e\nThe result is\n```\n|           | IdentityMap | ObjectHashSet | ScopedVector     |\n|  Round 1  | 10616       | 9282          | 9642             |\n|  Round 2  | 10867       | 9320          | 9428             |\n|  Round 3  | 10711       | 9736          | 9914             |\n```\nObjectHashSet is 11.67% faster than IdentityMap.",
       "parentUuid": "ea4087e7_d49f9d23",
+      "range": {
+        "startLine": 1305,
+        "startChar": 1,
+        "endLine": 1305,
+        "endChar": 23
+      },
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241da234_22a9eee3",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-18T10:54:21Z",
+      "side": 1,
+      "message": "Great, thanks for checking!",
+      "parentUuid": "baf055e2_12f549e2",
       "range": {
         "startLine": 1305,
         "startChar": 1,
