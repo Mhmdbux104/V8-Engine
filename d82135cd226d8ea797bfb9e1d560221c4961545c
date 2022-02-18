@@ -16,6 +16,23 @@
       "message": "Michael, PTAL.",
       "revId": "d82135cd226d8ea797bfb9e1d560221c4961545c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7419db_569c6de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-18T08:39:57Z",
+      "side": 1,
+      "message": "Nice simplification, thanks!",
+      "revId": "d82135cd226d8ea797bfb9e1d560221c4961545c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
