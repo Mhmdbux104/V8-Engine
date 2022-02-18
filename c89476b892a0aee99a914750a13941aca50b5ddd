@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbe5152_30898b7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-18T18:16:40Z",
+      "side": 1,
+      "message": "Fixes the TSAN race in https://bugs.chromium.org/p/v8/issues/detail?id\u003d12646",
+      "revId": "c89476b892a0aee99a914750a13941aca50b5ddd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
