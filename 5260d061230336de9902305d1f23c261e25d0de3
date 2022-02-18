@@ -51,6 +51,24 @@
       "parentUuid": "ce5ea155_cd9b77fa",
       "revId": "5260d061230336de9902305d1f23c261e25d0de3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b0e53a_73d28341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535029
+      },
+      "writtenOn": "2022-02-18T09:53:49Z",
+      "side": 1,
+      "message": "I noticed the previous CQ prompt, it said that my default mailbox (gmail) does not correspond to AUTHORS, so I tried to change the default mailbox from gmail to meituan, but the committers also disappeared, leaving only the Owners",
+      "parentUuid": "1675942e_6fe5b8e4",
+      "revId": "5260d061230336de9902305d1f23c261e25d0de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
