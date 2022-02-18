@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5068ef5_608254a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-18T11:32:16Z",
+      "side": 1,
+      "message": "Here is the benchmark.\nBenchmark Command\n```\npython2 ./tools/run_perf.py  --binary-override-path ./out/x64.release/d8 test/js-perf-test/JSTests3.json --filter JSTests/Strings/StringMatchAll\n```\n\nBenchmark Result\n```\n|                                     | csa              |torque           |diff  | \n|BuiltinRegExpIteratorCreation-Strings| 17597,17703,17969|18655,18202,18728|4.35% |\n|BuiltinStringIteratorCreation-Strings| 5668,6590,7013   |7155,7098,7193   |11.29%| \n|BuiltinString-Strings                | 325,393,407      |399,406,401      |7.2%  |\n|ManualString-Strings                 | 421,426,431      |439,432,440      |2.58% |\n|BuiltinRegExp-Strings                | 403,413,422      |427,421,423      |2.67% |\n|ManualRegExp-Strings                 | 406,438,433      |438,442,438      |3.21% |\n|BuiltinZeroWidth-Strings             | 382,423,425      |424,425,419      |3.09% |\n|BuiltinZeroWidthUnicode-Strings      | 410,409,415      |407,399,400      |-2.27%|\n```",
+      "revId": "409357a83dd995808c49f1ceb4d8783586971a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
