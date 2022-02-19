@@ -200,6 +200,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61c3fd3a_048a3d95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-19T17:32:46Z",
+      "side": 1,
+      "message": "\u003e I think you\u0027ll want to have a custom \"calling convention\" where you pass a stack pointer to the start of the excluded properties in the interpreter frame directly into the builtin, and read them from there.\nHi, I have updated the patch with the implementation of CopyDataPropertiesWithExcludedProperties Intrinsic by passing a stack pointer to the start of the excluded properties in the interpreter frame. And the support of variable number of arguments is handled in IntrinsicsGenerator::IntrinsicAsBuiltinCall. And I feel there are two problems now, one is that how to pass params to CopyDataPropertiesWithExcludedProperties when call runtime in slow path, the other is that how to lower CopyDataPropertiesWithExcludedProperties intrinsic in compiler. Now CopyDataPropertiesWithExcludedProperties runtime will still be called in JIT.\nAnd with the same benchmark, in --jitless mode, CopyDataPropertiesWithExcludedProperties Intrinsic performs 4x faster than before.\nHere is the benchmark result:\n```\n./out/x64.release/d8  test.js --jitless \n```\n```\n       Before After\nCost:  10103  2464\nCost:  9915   2330\nCost:  9867   2306\nCost:  9912   2308\nCost:  9946   2351\n```",
+      "parentUuid": "b10456ea_34350bde",
+      "revId": "e5a6fc751087e94c23b1c6e1c2f3fee584bdad63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50753e84_d851ed55",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 1
