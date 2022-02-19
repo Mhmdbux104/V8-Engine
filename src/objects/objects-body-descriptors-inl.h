@@ -92,11 +92,11 @@ void BodyDescriptorBase::IterateJSObjectBodyImpl(Map map, HeapObject obj,
   if (header_size < inobject_fields_offset) {
     // There are embedder fields.
     IteratePointers(obj, start_offset, header_size, v);
-    // Iterate only tagged payload of the embedder slots and skip raw payload.
     DCHECK_EQ(header_size, JSObject::GetEmbedderFieldsStartOffset(map));
-    for (int offset = header_size + EmbedderDataSlot::kTaggedPayloadOffset;
-         offset < inobject_fields_offset; offset += kEmbedderDataSlotSize) {
-      IteratePointer(obj, offset, v);
+    for (int o = header_size; o < inobject_fields_offset;
+         o += kEmbedderDataSlotSize) {
+      IteratePointer(obj, o + EmbedderDataSlot::kTaggedPayloadOffset, v);
+      IterateExternalPointer(obj, o + EmbedderDataSlot::kRawPayloadOffset, v);
     }
     // Proceed processing inobject properties.
     start_offset = inobject_fields_offset;
@@ -107,11 +107,6 @@ void BodyDescriptorBase::IterateJSObjectBodyImpl(Map map, HeapObject obj,
   STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
 #endif
   IteratePointers(obj, start_offset, end_offset, v);
-
-  JSObject js_obj = JSObject::cast(obj);
-  for (int i = 0; i < js_obj.GetEmbedderFieldCount(); i++) {
-    v->VisitEmbedderDataSlot(obj, EmbedderDataSlot(js_obj, i));
-  }
 }
 
 template <typename ObjectVisitor>
@@ -131,6 +126,12 @@ void BodyDescriptorBase::IteratePointer(HeapObject obj, int offset,
                                         ObjectVisitor* v) {
   DCHECK_NE(offset, HeapObject::kMapOffset);
   v->VisitPointer(obj, obj.RawField(offset));
+}
+
+template <typename ObjectVisitor>
+void BodyDescriptorBase::IterateExternalPointer(HeapObject obj, int offset,
+                                                ObjectVisitor* v) {
+  // v->VisitExternalPointer(obj, obj.RawExternalPointerField(offset));
 }
 
 template <typename ObjectVisitor>
@@ -998,25 +999,19 @@ class EmbedderDataArray::BodyDescriptor final : public BodyDescriptorBase {
                                  ObjectVisitor* v) {
 #ifdef V8_COMPRESS_POINTERS
     STATIC_ASSERT(kEmbedderDataSlotSize == 2 * kTaggedSize);
-    // Iterate only tagged payload of the embedder slots and skip raw payload.
-    for (int offset = EmbedderDataArray::OffsetOfElementAt(0) +
-                      EmbedderDataSlot::kTaggedPayloadOffset;
+    for (int offset = EmbedderDataArray::OffsetOfElementAt(0);
          offset < object_size; offset += kEmbedderDataSlotSize) {
-      IteratePointer(obj, offset, v);
+      IteratePointer(obj, offset + EmbedderDataSlot::kTaggedPayloadOffset, v);
+      IterateExternalPointer(obj, offset + EmbedderDataSlot::kRawPayloadOffset,
+                             v);
     }
+
 #else
     // We store raw aligned pointers as Smis, so it's safe to iterate the whole
     // array.
     STATIC_ASSERT(kEmbedderDataSlotSize == kTaggedSize);
     IteratePointers(obj, EmbedderDataArray::kHeaderSize, object_size, v);
 #endif
-
-    EmbedderDataArray array = EmbedderDataArray::cast(obj);
-    EmbedderDataSlot start(array, 0);
-    EmbedderDataSlot end(array, array.length());
-    for (EmbedderDataSlot slot = start; slot < end; ++slot) {
-      v->VisitEmbedderDataSlot(obj, slot);
-    }
   }
 
   static inline int SizeOf(Map map, HeapObject object) {
