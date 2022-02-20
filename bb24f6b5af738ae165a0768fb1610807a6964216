@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043e1c8f_de9208a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-20T16:45:38Z",
+      "side": 1,
+      "message": "Here is a benchmark result in debug, I will run the benchmark in release too.\nBenchmark:\n```\nfunction App() {\n  var a \u003d {}\n  var arr \u003d [1, 2, a]\n  if (arr.indexOf(a) !\u003d 2) {\n    print(\"Boob\")\n  }\n}\nvar start \u003d performance.now()\nfor (let i \u003d 0; i \u003c 1e5; i++) {\n  App()\n}\nvar end \u003d performance.now()\nconsole.log(end - start)\n\n```\n\n```\nBefore  After\n4120    2530\n4106    2596\n4177    2584\n4271    2656\n4147    2594\n```\n\nInlining Array.prototype.indexOf/includes performs ～38.6% better in debug.",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
