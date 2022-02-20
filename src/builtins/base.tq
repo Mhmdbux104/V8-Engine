@@ -370,6 +370,7 @@ extern enum MessageTemplate {
   kNotConstructor,
   kNotGeneric,
   kCalledNonCallable,
+  kMapperFunctionNonCallable,
   kCalledOnNullOrUndefined,
   kCannotConvertToPrimitive,
   kProtoObjectOrNull,

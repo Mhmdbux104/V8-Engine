@@ -1621,6 +1621,8 @@ action("postmortem-metadata") {
 torque_files = [
   "src/builtins/aggregate-error.tq",
   "src/builtins/array-at.tq",
+  "src/builtins/array-flat.tq",
+  "src/builtins/array-flat-map.tq",
   "src/builtins/array-concat.tq",
   "src/builtins/array-copywithin.tq",
   "src/builtins/array-every.tq",

@@ -1,0 +1,36 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+extern builtin FlattenIntoArray(
+    Context, JSReceiver, JSReceiver, Number, Number, Number): Number;
+
+namespace array {
+// https://tc39.github.io/proposal-flatMap/#sec-Array.prototype.flat
+transitioning javascript builtin ArrayPrototypeFlat(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  // 1. Let O be ? ToObject(this value).
+  const o = ToObject_Inline(context, receiver);
+
+  // 2. Let sourceLen be ? ToLength(? Get(O, "length")).
+  const sourceLength = GetLengthProperty(o);
+
+  const depth = arguments[0];
+  // 3. Let depthNum be 1.
+  let depthNum = NumberConstant(1);
+
+  // 4. If depth is not undefined, then
+  if (depth != Undefined) {
+    // a. Set depthNum to ? ToInteger(depth).
+    depthNum = ToInteger_Inline(depth);
+  }
+
+  // 5. Let A be ? ArraySpeciesCreate(O, 0).
+  const count = SmiConstant(0);
+  const a = ArraySpeciesCreate(context, o, count);
+
+  // 6. Perform ? FlattenIntoArray(A, O, sourceLen, 0, depthNum).
+  FlattenIntoArray(context, a, o, sourceLength, count, depthNum);
+  return a;
+}
+}
