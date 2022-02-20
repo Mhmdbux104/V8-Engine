@@ -465,6 +465,7 @@ const kMaxSafeIntegerUint64: constexpr uintptr
 const kMaxSafeInteger: constexpr float64 generates 'kMaxSafeInteger';
 const kMaxUInt32Double: constexpr float64 generates 'kMaxUInt32Double';
 const kSmiMaxValue: constexpr uintptr generates 'kSmiMaxValue';
+const kMaxUInt32: constexpr uint32 generates 'kMaxUInt32';
 const kSmiMax: uintptr = kSmiMaxValue;
 // TODO(v8:8996): Use uintptr version instead and drop this one.
 const kStringMaxLength: constexpr int31 generates 'String::kMaxLength';
@@ -526,6 +527,7 @@ extern macro NullConstant(): Null;
 extern macro NumberStringConstant(): String;
 extern macro ReturnStringConstant(): String;
 extern macro SearchSymbolConstant(): Symbol;
+extern macro SplitSymbolConstant(): Symbol;
 extern macro StringStringConstant(): String;
 extern macro TheHoleConstant(): TheHole;
 extern macro ToPrimitiveSymbolConstant(): PublicSymbol;
@@ -658,6 +660,7 @@ extern transitioning macro ToNumber_Inline(implicit context: Context)(JSAny):
     Number;
 extern transitioning macro ToString_Inline(implicit context: Context)(JSAny):
     String;
+extern transitioning macro ToUint32(implicit context: Context)(JSAny): Number;
 extern transitioning macro ToThisString(implicit context: Context)(
     JSAny, String): String;
 extern transitioning macro ToThisValue(implicit context: Context)(

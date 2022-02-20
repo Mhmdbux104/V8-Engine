@@ -13,6 +13,13 @@ macro IsFastRegExpForMatch(implicit context: Context)(o: HeapObject): bool {
   BranchIfFastRegExpForMatch(o) otherwise return true, return false;
 }
 
+extern macro RegExpBuiltinsAssembler::BranchIfFastRegExpForSplit(
+    implicit context: Context)(HeapObject): never labels IsFast,
+    IsSlow;
+macro IsFastRegExpForSplit(implicit context: Context)(o: HeapObject): bool {
+  BranchIfFastRegExpForSplit(o) otherwise return true, return false;
+}
+
 extern macro RegExpBuiltinsAssembler::BranchIfFastRegExpForSearch(
     implicit context: Context)(HeapObject): never labels IsFast,
     IsSlow;

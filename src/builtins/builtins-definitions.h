@@ -912,8 +912,6 @@ namespace internal {
   /* ES6 #sec-string.prototype.replace */                                      \
   TFJ(StringPrototypeReplace, kJSArgcReceiverSlots + 2, kReceiver, kSearch,    \
       kReplace)                                                                \
-  /* ES6 #sec-string.prototype.split */                                        \
-  TFJ(StringPrototypeSplit, kDontAdaptArgumentsSentinel)                       \
   /* ES6 #sec-string.raw */                                                    \
   CPP(StringRaw)                                                               \
                                                                                \

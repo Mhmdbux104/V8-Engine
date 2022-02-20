@@ -1,0 +1,84 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace runtime {
+extern runtime StringSplit(Context, String, String, Number): JSAny;
+}
+
+namespace string {
+
+extern macro StringBuiltinsAssembler::StringToArray(
+    implicit context: NativeContext)(String, Smi, Number): JSArray;
+
+// ES6 section 21.1.3.19 String.prototype.split ( separator, limit )
+transitioning javascript builtin StringPrototypeSplit(
+    js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
+  const methodName = 'String.prototype.split';
+  RequireObjectCoercible(receiver, methodName);
+
+  const separator = arguments[0];
+  const limit = arguments[1];
+
+  try {
+    const heapRegExp = Cast<HeapObject>(separator) otherwise Slow;
+    const string = Cast<String>(receiver) otherwise Slow;
+    if (!regexp::IsFastRegExpForSplit(heapRegExp)) goto Slow;
+    return regexp::RegExpSplit(
+        UnsafeCast<FastJSRegExp>(heapRegExp), string, limit);
+  } label Slow deferred {
+    if (separator != Undefined && separator != Null) {
+      try {
+        const fn = GetMethod(separator, SplitSymbolConstant())
+            otherwise FnSymbolIsNullOrUndefined;
+
+        return Call(context, fn, separator, receiver, limit);
+      } label FnSymbolIsNullOrUndefined {}
+    }
+
+    const subjectString = ToString_Inline(receiver);
+    let limitNumber: Number;
+
+    if (limit == Undefined) {
+      limitNumber = NumberConstant(kMaxUInt32);
+    } else {
+      limitNumber = ToUint32(limit);
+    }
+
+    try {
+      const separatorString = ToString_Inline(separator);
+      if (limitNumber == 0) goto ReturnEmptyArray;
+
+      if (separator == Undefined) goto ReturnEntireString;
+
+      const length = separatorString.length_smi;
+      if (length == 0) goto ReturnEntireStringElements;
+
+      tail runtime::StringSplit(
+          context, subjectString, separatorString, limitNumber);
+    } label ReturnEntireString deferred {
+      const kind = ElementsKind::PACKED_ELEMENTS;
+      const arrayMap: Map = LoadJSArrayElementsMap(kind, context);
+      const length: Smi = 1;
+      const pos: Smi = 0;
+      const resultArray: JSArray =
+          AllocateJSArray(kind, arrayMap, length, length);
+      const fixedArray: FixedArray =
+          UnsafeCast<FixedArray>(resultArray.elements);
+      StoreFixedArrayElement(fixedArray, pos, subjectString);
+      return resultArray;
+    } label ReturnEntireStringElements deferred {
+      const subjectLength = LoadStringLengthAsSmi(subjectString);
+      if (subjectLength == 0) goto ReturnEmptyArray;
+      return StringToArray(subjectString, subjectLength, limitNumber);
+    } label ReturnEmptyArray deferred {
+      const kind = ElementsKind::PACKED_ELEMENTS;
+      const length: Smi = 0;
+      const arrayMap: Map = LoadJSArrayElementsMap(kind, context);
+      const resultArray: JSArray =
+          AllocateJSArray(kind, arrayMap, length, length);
+      return resultArray;
+    }
+  }
+}
+}

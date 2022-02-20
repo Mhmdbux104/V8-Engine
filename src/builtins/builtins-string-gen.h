@@ -47,6 +47,11 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
     return SubString(string, Signed(from), Signed(to));
   }
 
+  TNode<JSArray> StringToArray(TNode<NativeContext> context,
+                               TNode<String> subject_string,
+                               TNode<Smi> subject_length,
+                               TNode<Number> limit_number);
+
   // Copies |character_count| elements from |from_string| to |to_string|
   // starting at the |from_index|'th character. |from_string| and |to_string|
   // can either be one-byte strings or two-byte strings, although if
@@ -109,11 +114,6 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
 
   const TNode<Smi> IndexOfDollarChar(const TNode<Context> context,
                                      const TNode<String> string);
-
-  TNode<JSArray> StringToArray(TNode<NativeContext> context,
-                               TNode<String> subject_string,
-                               TNode<Smi> subject_length,
-                               TNode<Number> limit_number);
 
   TNode<BoolT> SmiIsNegative(TNode<Smi> value) {
     return SmiLessThan(value, SmiConstant(0));

@@ -883,6 +883,18 @@ void RegExpBuiltinsAssembler::BranchIfFastRegExpForMatch(
       if_isunmodified, if_ismodified);
 }
 
+void RegExpBuiltinsAssembler::BranchIfFastRegExpForSplit(
+    TNode<Context> context, TNode<HeapObject> object, Label* if_isunmodified,
+    Label* if_ismodified) {
+  BranchIfFastRegExp(
+      context, object, LoadMap(object),
+      PrototypeCheckAssembler::kCheckPrototypePropertyConstness,
+      DescriptorIndexNameValue{JSRegExp::kSymbolSplitFunctionDescriptorIndex,
+                               RootIndex::ksplit_symbol,
+                               Context::REGEXP_SPLIT_FUNCTION_INDEX},
+      if_isunmodified, if_ismodified);
+}
+
 void RegExpBuiltinsAssembler::BranchIfFastRegExp_Strict(
     TNode<Context> context, TNode<HeapObject> object, Label* if_isunmodified,
     Label* if_ismodified) {
