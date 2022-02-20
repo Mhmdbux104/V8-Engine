@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe5b95a0_e41bf33f",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-20T13:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ed88e3_468edb0b",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 9
+      },
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ac81b53_38a2f57e",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab2943b_67df93f2",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-20T13:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ac81b53_38a2f57e",
+      "range": {
+        "startLine": 79,
+        "startChar": 42,
+        "endLine": 79,
+        "endChar": 50
+      },
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db8175d_04f7625f",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-02-16T13:07:38Z",
       "side": 1,
       "message": "Can we store the collection type when we start marking?",
+      "range": {
+        "startLine": 563,
+        "startChar": 62,
+        "endLine": 563,
+        "endChar": 77
+      },
+      "revId": "634a404ca035b51075e1eef8e91538630fddf127",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf604b1e_885d07b8",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-20T13:02:38Z",
+      "side": 1,
+      "message": "Done (stored in base::Optional to avoid stale state).",
+      "parentUuid": "4db8175d_04f7625f",
       "range": {
         "startLine": 563,
         "startChar": 62,
