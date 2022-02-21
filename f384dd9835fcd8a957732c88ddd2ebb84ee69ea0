@@ -34,6 +34,24 @@
       "parentUuid": "94c639b4_04ddbdb7",
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef570d91_62b3e04e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-21T17:42:08Z",
+      "side": 1,
+      "message": "Thanks, I\u0027m seeing your replies now (thanks for hitting \"Ready For Review\", as otherwise I don\u0027t get notifications about it). I\u0027ll try to do some local debugging with the simulator and get back to you on Wednesday.\n\nSo just to make sure I understand 2) correctly, if for example we have a function with 3 GP params gp1-gp3 and 9 FP params fp1-fp9 like:\n\n    void foo(int gp1, int gp2, int gp3, float fp1, float fp2, float fp3, float fp4, float fp5, float fp6, float fp7, float fp8, float fp9); \n\nthen the allocation of registers on V8_TARGET_ARCH_LOONG64 would be:\n\n- a0-a2 store the GP params\n- a3-a7 store the FP params fp1-fp5, so AddParam() refers to fp1-fp5 and AddTemp() refers to a3-a7\n- f0-f3 store the rest of the FP params, fp5-fp9\n\nPlease correct me if I got something wrong?",
+      "parentUuid": "c0d23078_d8fa48d7",
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
