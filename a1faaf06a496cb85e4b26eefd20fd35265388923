@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e14aff_561072e6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5673,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-21T08:05:47Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "ba10a324_a57382b6",
+      "range": {
+        "startLine": 5670,
+        "startChar": 4,
+        "endLine": 5673,
+        "endChar": 54
+      },
+      "revId": "a1faaf06a496cb85e4b26eefd20fd35265388923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c749949c_6c36390d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-18T13:43:58Z",
       "side": 0,
       "message": "I removed this one as well.",
+      "range": {
+        "startLine": 5686,
+        "startChar": 0,
+        "endLine": 5686,
+        "endChar": 56
+      },
+      "revId": "a1faaf06a496cb85e4b26eefd20fd35265388923",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "195cdba2_09695a69",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5686,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-21T08:05:47Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "c749949c_6c36390d",
       "range": {
         "startLine": 5686,
         "startChar": 0,

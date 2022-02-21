@@ -16,6 +16,23 @@
       "message": "ptal, I would change the callsites in a follow up if that\u0027s okay.",
       "revId": "3ae6be3c08235afa4642aac94ce9e2e582e4ea62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b0fa40_1f85830f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-02-21T08:05:47Z",
+      "side": 1,
+      "message": "Nice, LGTM",
+      "revId": "3ae6be3c08235afa4642aac94ce9e2e582e4ea62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
