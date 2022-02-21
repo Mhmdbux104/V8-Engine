@@ -16,6 +16,29 @@
       "message": "LGTM in general but I will let cbruni@ take a look as well, since he knows that code much better than I do.\n",
       "revId": "c778cb116b1d2d03080b1caeb2704d1bf5003b97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8704bb6_31807839",
+        "filename": "test/mjsunit/d8/d8-worker.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-21T09:17:18Z",
+      "side": 1,
+      "message": "Could you also add the Error case separately?\n\n  w.postMessage(new Error(\"message\")",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "c778cb116b1d2d03080b1caeb2704d1bf5003b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
