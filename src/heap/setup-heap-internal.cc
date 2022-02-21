@@ -787,9 +787,12 @@ void Heap::CreateInitialObjects() {
   DCHECK(!empty_property_dictionary->HasSufficientCapacityToAdd(1));
   set_empty_property_dictionary(*empty_property_dictionary);
 
-  set_public_symbol_table(*empty_property_dictionary);
-  set_api_symbol_table(*empty_property_dictionary);
-  set_api_private_symbol_table(*empty_property_dictionary);
+  Handle<SymbolTable> symbol_table = SymbolTable::New(
+      isolate(), 1, AllocationType::kReadOnly, USE_CUSTOM_MINIMUM_CAPACITY);
+  DCHECK(!symbol_table->HasSufficientCapacityToAdd(1));
+  set_public_symbol_table(*symbol_table);
+  set_api_symbol_table(*symbol_table);
+  set_api_private_symbol_table(*symbol_table);
 
   set_number_string_cache(*factory->NewFixedArray(
       kInitialNumberStringCacheSize * 2, AllocationType::kOld));
