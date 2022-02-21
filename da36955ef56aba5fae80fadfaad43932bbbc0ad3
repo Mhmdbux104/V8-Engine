@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c208ff2_0a496d7b",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-02-21T12:50:39Z",
+      "side": 1,
+      "message": "I\u0027m open to suggestions how to better structure the code here. I wanted to de-duplicate the metadata -\u003e JSOn step.\n\nAlso note that the `getAssociatedExceptionData` method is used in a cc test, so not sure whether we just want to inline the whole `getAssociatedExceptionData` and always return the dictionary.",
+      "range": {
+        "startLine": 524,
+        "startChar": 17,
+        "endLine": 524,
+        "endChar": 54
+      },
+      "revId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
