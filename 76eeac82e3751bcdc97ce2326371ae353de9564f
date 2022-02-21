@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace9d74b_fbb98932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-21T05:36:16Z",
+      "side": 1,
+      "message": "Here\u0027s the fix for the Script object leak in the inspector. This CL only implements the new inspector behavior, but does not change the `kFinalizer` to `kParameter` for the weak callback (let\u0027s do that separately).\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "76eeac82e3751bcdc97ce2326371ae353de9564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

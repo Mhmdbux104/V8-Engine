@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed95fde0_888dc305",
+        "filename": "test/inspector/debugger/get-possible-breakpoints-after-gc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-21T05:36:16Z",
+      "side": 0,
+      "message": "This test is obsolete now, since this situation could only occur because the inspector was holding on to the Script object strongly after V8 collected it.",
+      "revId": "f3d52a6c0266edc6380fcc242a600295c0d04ad2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
