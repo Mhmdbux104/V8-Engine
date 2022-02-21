@@ -2409,7 +2409,7 @@ void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
   // Try to combine with comparisons against 0 by simply inverting the branch.
-  while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
+  while (value->opcode() == IrOpcode::kWord32Equal) {
     Int32BinopMatcher m(value);
     if (!m.right().Is(0)) break;
 
@@ -2418,135 +2418,133 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
     cont->Negate();
   }
 
-  if (CanCover(user, value)) {
-    switch (value->opcode()) {
-      case IrOpcode::kWord32Equal:
-        cont->OverwriteAndNegateIfEqual(kEqual);
-        return VisitWord32EqualImpl(this, value, cont);
-      case IrOpcode::kInt32LessThan:
-        cont->OverwriteAndNegateIfEqual(kSignedLessThan);
-        return VisitWordCompare(this, value, kX64Cmp32, cont);
-      case IrOpcode::kInt32LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
-        return VisitWordCompare(this, value, kX64Cmp32, cont);
-      case IrOpcode::kUint32LessThan:
-        cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
-        return VisitWordCompare(this, value, kX64Cmp32, cont);
-      case IrOpcode::kUint32LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
-        return VisitWordCompare(this, value, kX64Cmp32, cont);
-      case IrOpcode::kWord64Equal: {
-        cont->OverwriteAndNegateIfEqual(kEqual);
-        Int64BinopMatcher m(value);
-        if (m.right().Is(0)) {
-          // Try to combine the branch with a comparison.
-          Node* const eq_user = m.node();
-          Node* const eq_value = m.left().node();
-          if (CanCover(eq_user, eq_value)) {
-            switch (eq_value->opcode()) {
-              case IrOpcode::kInt64Sub:
-                return VisitWordCompare(this, eq_value, kX64Cmp, cont);
-              case IrOpcode::kWord64And:
-                return VisitWordCompare(this, eq_value, kX64Test, cont);
-              default:
-                break;
-            }
-          }
-          return VisitCompareZero(this, eq_user, eq_value, kX64Cmp, cont);
-        }
-        return VisitWord64EqualImpl(this, value, cont);
-      }
-      case IrOpcode::kInt64LessThan:
-        cont->OverwriteAndNegateIfEqual(kSignedLessThan);
-        return VisitWordCompare(this, value, kX64Cmp, cont);
-      case IrOpcode::kInt64LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
-        return VisitWordCompare(this, value, kX64Cmp, cont);
-      case IrOpcode::kUint64LessThan:
-        cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
-        return VisitWordCompare(this, value, kX64Cmp, cont);
-      case IrOpcode::kUint64LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
-        return VisitWordCompare(this, value, kX64Cmp, cont);
-      case IrOpcode::kFloat32Equal:
-        cont->OverwriteAndNegateIfEqual(kUnorderedEqual);
-        return VisitFloat32Compare(this, value, cont);
-      case IrOpcode::kFloat32LessThan:
-        cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThan);
-        return VisitFloat32Compare(this, value, cont);
-      case IrOpcode::kFloat32LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThanOrEqual);
-        return VisitFloat32Compare(this, value, cont);
-      case IrOpcode::kFloat64Equal:
-        cont->OverwriteAndNegateIfEqual(kUnorderedEqual);
-        return VisitFloat64Compare(this, value, cont);
-      case IrOpcode::kFloat64LessThan: {
-        Float64BinopMatcher m(value);
-        if (m.left().Is(0.0) && m.right().IsFloat64Abs()) {
-          // This matches the pattern
-          //
-          //   Float64LessThan(#0.0, Float64Abs(x))
-          //
-          // which TurboFan generates for NumberToBoolean in the general case,
-          // and which evaluates to false if x is 0, -0 or NaN. We can compile
-          // this to a simple (v)ucomisd using not_equal flags condition, which
-          // avoids the costly Float64Abs.
-          cont->OverwriteAndNegateIfEqual(kNotEqual);
-          InstructionCode const opcode =
-              IsSupported(AVX) ? kAVXFloat64Cmp : kSSEFloat64Cmp;
-          return VisitCompare(this, opcode, m.left().node(),
-                              m.right().InputAt(0), cont, false);
-        }
-        cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThan);
-        return VisitFloat64Compare(this, value, cont);
-      }
-      case IrOpcode::kFloat64LessThanOrEqual:
-        cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThanOrEqual);
-        return VisitFloat64Compare(this, value, cont);
-      case IrOpcode::kProjection:
-        // Check if this is the overflow output projection of an
-        // <Operation>WithOverflow node.
-        if (ProjectionIndexOf(value->op()) == 1u) {
-          // We cannot combine the <Operation>WithOverflow with this branch
-          // unless the 0th projection (the use of the actual value of the
-          // <Operation> is either nullptr, which means there's no use of the
-          // actual value, or was already defined, which means it is scheduled
-          // *AFTER* this branch).
-          Node* const node = value->InputAt(0);
-          Node* const result = NodeProperties::FindProjection(node, 0);
-          if (result == nullptr || IsDefined(result)) {
-            switch (node->opcode()) {
-              case IrOpcode::kInt32AddWithOverflow:
-                cont->OverwriteAndNegateIfEqual(kOverflow);
-                return VisitBinop(this, node, kX64Add32, cont);
-              case IrOpcode::kInt32SubWithOverflow:
-                cont->OverwriteAndNegateIfEqual(kOverflow);
-                return VisitBinop(this, node, kX64Sub32, cont);
-              case IrOpcode::kInt32MulWithOverflow:
-                cont->OverwriteAndNegateIfEqual(kOverflow);
-                return VisitBinop(this, node, kX64Imul32, cont);
-              case IrOpcode::kInt64AddWithOverflow:
-                cont->OverwriteAndNegateIfEqual(kOverflow);
-                return VisitBinop(this, node, kX64Add, cont);
-              case IrOpcode::kInt64SubWithOverflow:
-                cont->OverwriteAndNegateIfEqual(kOverflow);
-                return VisitBinop(this, node, kX64Sub, cont);
-              default:
-                break;
-            }
+  switch (value->opcode()) {
+    case IrOpcode::kWord32Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitWord32EqualImpl(this, value, cont);
+    case IrOpcode::kInt32LessThan:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThan);
+      return VisitWordCompare(this, value, kX64Cmp32, cont);
+    case IrOpcode::kInt32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+      return VisitWordCompare(this, value, kX64Cmp32, cont);
+    case IrOpcode::kUint32LessThan:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
+      return VisitWordCompare(this, value, kX64Cmp32, cont);
+    case IrOpcode::kUint32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
+      return VisitWordCompare(this, value, kX64Cmp32, cont);
+    case IrOpcode::kWord64Equal: {
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      Int64BinopMatcher m(value);
+      if (m.right().Is(0)) {
+        // Try to combine the branch with a comparison.
+        Node* const eq_user = m.node();
+        Node* const eq_value = m.left().node();
+        if (CanCover(eq_user, eq_value)) {
+          switch (eq_value->opcode()) {
+            case IrOpcode::kInt64Sub:
+              return VisitWordCompare(this, eq_value, kX64Cmp, cont);
+            case IrOpcode::kWord64And:
+              return VisitWordCompare(this, eq_value, kX64Test, cont);
+            default:
+              break;
           }
         }
-        break;
-      case IrOpcode::kInt32Sub:
-        return VisitWordCompare(this, value, kX64Cmp32, cont);
-      case IrOpcode::kWord32And:
-        return VisitWordCompare(this, value, kX64Test32, cont);
-      case IrOpcode::kStackPointerGreaterThan:
-        cont->OverwriteAndNegateIfEqual(kStackPointerGreaterThanCondition);
-        return VisitStackPointerGreaterThan(value, cont);
-      default:
-        break;
+        return VisitCompareZero(this, eq_user, eq_value, kX64Cmp, cont);
+      }
+      return VisitWord64EqualImpl(this, value, cont);
     }
+    case IrOpcode::kInt64LessThan:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThan);
+      return VisitWordCompare(this, value, kX64Cmp, cont);
+    case IrOpcode::kInt64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+      return VisitWordCompare(this, value, kX64Cmp, cont);
+    case IrOpcode::kUint64LessThan:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
+      return VisitWordCompare(this, value, kX64Cmp, cont);
+    case IrOpcode::kUint64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
+      return VisitWordCompare(this, value, kX64Cmp, cont);
+    case IrOpcode::kFloat32Equal:
+      cont->OverwriteAndNegateIfEqual(kUnorderedEqual);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat32LessThan:
+      cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThan);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThanOrEqual);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat64Equal:
+      cont->OverwriteAndNegateIfEqual(kUnorderedEqual);
+      return VisitFloat64Compare(this, value, cont);
+    case IrOpcode::kFloat64LessThan: {
+      Float64BinopMatcher m(value);
+      if (m.left().Is(0.0) && m.right().IsFloat64Abs()) {
+        // This matches the pattern
+        //
+        //   Float64LessThan(#0.0, Float64Abs(x))
+        //
+        // which TurboFan generates for NumberToBoolean in the general case,
+        // and which evaluates to false if x is 0, -0 or NaN. We can compile
+        // this to a simple (v)ucomisd using not_equal flags condition, which
+        // avoids the costly Float64Abs.
+        cont->OverwriteAndNegateIfEqual(kNotEqual);
+        InstructionCode const opcode =
+            IsSupported(AVX) ? kAVXFloat64Cmp : kSSEFloat64Cmp;
+        return VisitCompare(this, opcode, m.left().node(), m.right().InputAt(0),
+                            cont, false);
+      }
+      cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThan);
+      return VisitFloat64Compare(this, value, cont);
+    }
+    case IrOpcode::kFloat64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedGreaterThanOrEqual);
+      return VisitFloat64Compare(this, value, cont);
+    case IrOpcode::kProjection:
+      // Check if this is the overflow output projection of an
+      // <Operation>WithOverflow node.
+      if (ProjectionIndexOf(value->op()) == 1u) {
+        // We cannot combine the <Operation>WithOverflow with this branch
+        // unless the 0th projection (the use of the actual value of the
+        // <Operation> is either nullptr, which means there's no use of the
+        // actual value, or was already defined, which means it is scheduled
+        // *AFTER* this branch).
+        Node* const node = value->InputAt(0);
+        Node* const result = NodeProperties::FindProjection(node, 0);
+        if (result == nullptr || IsDefined(result)) {
+          switch (node->opcode()) {
+            case IrOpcode::kInt32AddWithOverflow:
+              cont->OverwriteAndNegateIfEqual(kOverflow);
+              return VisitBinop(this, node, kX64Add32, cont);
+            case IrOpcode::kInt32SubWithOverflow:
+              cont->OverwriteAndNegateIfEqual(kOverflow);
+              return VisitBinop(this, node, kX64Sub32, cont);
+            case IrOpcode::kInt32MulWithOverflow:
+              cont->OverwriteAndNegateIfEqual(kOverflow);
+              return VisitBinop(this, node, kX64Imul32, cont);
+            case IrOpcode::kInt64AddWithOverflow:
+              cont->OverwriteAndNegateIfEqual(kOverflow);
+              return VisitBinop(this, node, kX64Add, cont);
+            case IrOpcode::kInt64SubWithOverflow:
+              cont->OverwriteAndNegateIfEqual(kOverflow);
+              return VisitBinop(this, node, kX64Sub, cont);
+            default:
+              break;
+          }
+        }
+      }
+      break;
+    case IrOpcode::kInt32Sub:
+      return VisitWordCompare(this, value, kX64Cmp32, cont);
+    case IrOpcode::kWord32And:
+      return VisitWordCompare(this, value, kX64Test32, cont);
+    case IrOpcode::kStackPointerGreaterThan:
+      cont->OverwriteAndNegateIfEqual(kStackPointerGreaterThanCondition);
+      return VisitStackPointerGreaterThan(value, cont);
+    default:
+      break;
   }
 
   // Branch could not be combined with a compare, emit compare against 0.
