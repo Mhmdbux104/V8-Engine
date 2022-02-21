@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4d6413_53de2cf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-21T10:37:49Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "d23f5d515d4accf31f2e365080d3344e3d2fad82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181a9a85_b179174b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-21T10:37:49Z",
+      "side": 1,
+      "message": "Looks like unnecessary change.",
+      "revId": "d23f5d515d4accf31f2e365080d3344e3d2fad82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efaa1597_fa5d00f7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4482,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-21T10:37:49Z",
+      "side": 1,
+      "message": "Is this cast necessary?",
+      "range": {
+        "startLine": 4482,
+        "startChar": 52,
+        "endLine": 4482,
+        "endChar": 77
+      },
+      "revId": "d23f5d515d4accf31f2e365080d3344e3d2fad82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc00f42_178707cc",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4571,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-21T10:37:49Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "d23f5d515d4accf31f2e365080d3344e3d2fad82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7979f36_faaf73e5",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-21T10:37:49Z",
+      "side": 1,
+      "message": "Please rename it to empty_symbol_table.",
+      "range": {
+        "startLine": 790,
+        "startChar": 22,
+        "endLine": 790,
+        "endChar": 34
+      },
+      "revId": "d23f5d515d4accf31f2e365080d3344e3d2fad82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
