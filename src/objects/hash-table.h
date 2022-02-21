@@ -386,6 +386,28 @@ class V8_EXPORT_PRIVATE ObjectHashTable
       ObjectHashTableBase<ObjectHashTable, ObjectHashTableShape>);
 };
 
+class SymbolTableShape : public BaseShape<Handle<Object>> {
+ public:
+  static inline bool IsMatch(Handle<Object> key, Object other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, Handle<Object> key);
+  static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
+  static const int kPrefixSize = 0;
+  static const int kEntryValueIndex = 1;
+  static const int kEntrySize = 2;
+  static const bool kMatchNeedsHoleCheck = false;
+};
+
+EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(SymbolTable, SymbolTableShape)
+
+class SymbolTable : public ObjectHashTableBase<SymbolTable, SymbolTableShape> {
+ public:
+  Object SlowReverseLookup(Object value);
+  DECL_CAST(SymbolTable)
+  DECL_PRINTER(SymbolTable)
+  OBJECT_CONSTRUCTORS(SymbolTable,
+                      ObjectHashTableBase<SymbolTable, SymbolTableShape>);
+};
+
 EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable, ObjectHashTableShape)
 
 // EphemeronHashTable is similar to ObjectHashTable but gets special treatment

@@ -387,6 +387,8 @@ DEF_GETTER(HeapObject, IsSymbolWrapper, bool) {
 
 DEF_GETTER(HeapObject, IsStringSet, bool) { return IsHashTable(cage_base); }
 
+DEF_GETTER(HeapObject, IsSymbolTable, bool) { return IsHashTable(cage_base); }
+
 DEF_GETTER(HeapObject, IsObjectHashSet, bool) { return IsHashTable(cage_base); }
 
 DEF_GETTER(HeapObject, IsCompilationCacheTable, bool) {

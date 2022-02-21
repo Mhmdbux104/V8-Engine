@@ -297,9 +297,9 @@ class Symbol;
   /* Caches */                                                             \
   V(FixedArray, number_string_cache, NumberStringCache)                    \
   /* Lists and dictionaries */                                             \
-  V(NameDictionary, public_symbol_table, PublicSymbolTable)                \
-  V(NameDictionary, api_symbol_table, ApiSymbolTable)                      \
-  V(NameDictionary, api_private_symbol_table, ApiPrivateSymbolTable)       \
+  V(SymbolTable, public_symbol_table, PublicSymbolTable)                   \
+  V(SymbolTable, api_symbol_table, ApiSymbolTable)                         \
+  V(SymbolTable, api_private_symbol_table, ApiPrivateSymbolTable)          \
   V(WeakArrayList, script_list, ScriptList)                                \
   V(FixedArray, materialized_objects, MaterializedObjects)                 \
   V(WeakArrayList, detached_contexts, DetachedContexts)                    \
