@@ -527,6 +527,16 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     return {this, initial_value, cond, step};
   }
 
+  ForBuilder0 ForStartUntil(TNode<Number> excluded_limit,
+                            TNode<Number> initial) {
+    TNode<Number> initial_value = initial;
+    auto cond = [=](TNode<Number> i) {
+      return NumberLessThan(i, excluded_limit);
+    };
+    auto step = [=](TNode<Number> i) { return NumberAdd(i, OneConstant()); };
+    return {this, initial_value, cond, step};
+  }
+
   ForBuilder0 Forever(TNode<Number> initial_value, const StepFunction1& step) {
     return {this, initial_value, [=](TNode<Number>) { return TrueConstant(); },
             step};
@@ -716,7 +726,10 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
       ElementsKind kind, const SharedFunctionInfoRef& shared,
       const NativeContextRef& native_context, ArrayEverySomeVariant variant);
   TNode<Object> ReduceArrayPrototypeIndexOfIncludes(
-      ElementsKind kind, ArrayIndexOfIncludesVariant variant);
+      MapInference* inference, const bool has_stability_dependency,
+      ElementsKind kind, const SharedFunctionInfoRef& shared,
+      const NativeContextRef& native_context,
+      ArrayIndexOfIncludesVariant variant);
 
  private:
   // Returns {index,value}. Assumes that the map has not changed, but possibly
@@ -1893,6 +1906,32 @@ struct EverySomeFrameStateParams {
   TNode<Object> original_length;
 };
 
+struct IndexOfIncludesFrameStateParams {
+  JSGraph* jsgraph;
+  SharedFunctionInfoRef shared;
+  TNode<Context> context;
+  TNode<Object> target;
+  FrameState outer_frame_state;
+  TNode<Object> receiver;
+  TNode<Object> search_element;
+  TNode<Object> from_index;
+  TNode<Object> original_length;
+};
+
+FrameState IndexOfIncludesLoopEagerFrameState(
+    const IndexOfIncludesFrameStateParams& params, TNode<Number> k,
+    ArrayIndexOfIncludesVariant variant) {
+  Builtin builtin = (variant == ArrayIndexOfIncludesVariant::kIndexOf)
+                        ? Builtin::kArrayIndexOfLoopEagerDeoptContinuation
+                        : Builtin::kArrayIncludesLoopEagerDeoptContinuation;
+  Node* checkpoint_params[] = {params.receiver, params.search_element,
+                               params.from_index, k, params.original_length};
+  return CreateJavaScriptBuiltinContinuationFrameState(
+      params.jsgraph, params.shared, builtin, params.target, params.context,
+      checkpoint_params, arraysize(checkpoint_params), params.outer_frame_state,
+      ContinuationFrameStateMode::EAGER);
+}
+
 FrameState EverySomeLoopLazyFrameState(const EverySomeFrameStateParams& params,
                                        TNode<Number> k,
                                        ArrayEverySomeVariant variant) {
@@ -2024,8 +2063,13 @@ Callable GetCallableForArrayIndexOfIncludes(ArrayIndexOfIncludesVariant variant,
 
 TNode<Object>
 IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
-    ElementsKind kind, ArrayIndexOfIncludesVariant variant) {
+    MapInference* inference, const bool has_stability_dependency,
+    ElementsKind kind, const SharedFunctionInfoRef& shared,
+    const NativeContextRef& native_context,
+    ArrayIndexOfIncludesVariant variant) {
+  FrameState outer_frame_state = FrameStateInput();
   TNode<Context> context = ContextInput();
+  TNode<Object> target = TargetInput();
   TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
   TNode<Object> search_element = ArgumentOrUndefined(0);
   TNode<Object> from_index = ArgumentOrZero(1);
@@ -2035,8 +2079,11 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
   // lowering to a builtin call. E.g. Array.p.every and Array.p.some have almost
   // identical functionality.
 
-  TNode<Number> length = LoadJSArrayLength(receiver, kind);
-  TNode<FixedArrayBase> elements = LoadElements(receiver);
+  TNode<Number> original_length = LoadJSArrayLength(receiver, kind);
+
+  IndexOfIncludesFrameStateParams frame_state_params{
+      jsgraph(), shared,         context,    target,         outer_frame_state,
+      receiver,  search_element, from_index, original_length};
 
   const bool have_from_index = ArgumentCount() > 1;
   if (have_from_index) {
@@ -2046,18 +2093,121 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
     // therefore needs to be added to the length. If the result is still
     // negative, it needs to be clamped to 0.
     TNode<Boolean> cond = NumberLessThan(from_index_smi, ZeroConstant());
-    from_index = SelectIf<Number>(cond)
-                     .Then(_ {
-                       return NumberMax(NumberAdd(length, from_index_smi),
-                                        ZeroConstant());
-                     })
-                     .Else(_ { return from_index_smi; })
-                     .ExpectFalse()
-                     .Value();
+    from_index =
+        SelectIf<Number>(cond)
+            .Then(_ {
+              return NumberMax(NumberAdd(original_length, from_index_smi),
+                               ZeroConstant());
+            })
+            .Else(_ { return from_index_smi; })
+            .ExpectFalse()
+            .Value();
   }
 
-  return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
-               context, elements, search_element, length, from_index);
+  if (IsHoleyElementsKind(kind)) {
+    TNode<FixedArrayBase> elements = LoadElements(receiver);
+    return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
+                 context, elements, search_element, original_length,
+                 from_index);
+  }
+  auto out = MakeLabel(MachineRepresentation::kTagged);
+
+  auto slow = MakeLabel();
+
+  switch (kind) {
+    case PACKED_SMI_ELEMENTS:
+    case PACKED_DOUBLE_ELEMENTS: {
+      TNode<Boolean> check_finite_number = AddNode<Boolean>(graph()->NewNode(
+          simplified()->ObjectIsFiniteNumber(), search_element));
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        GotoIfNot(check_finite_number, &out, FalseConstant());
+      } else {
+        GotoIfNot(check_finite_number, &out, NumberConstant(-1));
+      }
+      ForStartUntil(original_length, TNode<Number>::UncheckedCast(from_index))
+          .Do([&](TNode<Number> k) {
+            Checkpoint(IndexOfIncludesLoopEagerFrameState(frame_state_params, k,
+                                                          variant));
+            MaybeInsertMapChecks(inference, has_stability_dependency);
+
+            TNode<Object> element;
+            std::tie(k, element) = SafeLoadElement(kind, receiver, k);
+            auto continue_label = MakeLabel();
+
+            auto cond =
+                NumberEqual(TNode<Number>::UncheckedCast(search_element),
+                            TNode<Number>::UncheckedCast(element));
+            if (variant == ArrayIndexOfIncludesVariant::kIndexOf) {
+              GotoIf(cond, &out, k);
+            } else {
+              DCHECK_EQ(variant, ArrayIndexOfIncludesVariant::kIncludes);
+              GotoIf(cond, &out, TrueConstant());
+            }
+
+            Goto(&continue_label);
+            Bind(&continue_label);
+          });
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Goto(&out, FalseConstant());
+      } else {
+        Goto(&out, NumberConstant(-1));
+      }
+      break;
+    }
+    case PACKED_ELEMENTS: {
+      auto check_receiver = AddNode(
+          graph()->NewNode(simplified()->ObjectIsReceiver(), search_element));
+      GotoIfNot(check_receiver, &slow);
+      ForStartUntil(original_length, TNode<Number>::UncheckedCast(from_index))
+          .Do([&](TNode<Number> k) {
+            Checkpoint(IndexOfIncludesLoopEagerFrameState(frame_state_params, k,
+                                                          variant));
+            MaybeInsertMapChecks(inference, has_stability_dependency);
+
+            TNode<Object> element;
+            std::tie(k, element) = SafeLoadElement(kind, receiver, k);
+            auto continue_label = MakeLabel();
+
+            auto cond = ReferenceEqual(search_element, element);
+            if (variant == ArrayIndexOfIncludesVariant::kIndexOf) {
+              GotoIf(cond, &out, k);
+            } else {
+              DCHECK_EQ(variant, ArrayIndexOfIncludesVariant::kIncludes);
+              GotoIf(cond, &out, TrueConstant());
+            }
+
+            Goto(&continue_label);
+            Bind(&continue_label);
+          });
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Goto(&out, FalseConstant());
+      } else {
+        Goto(&out, NumberConstant(-1));
+      }
+      Bind(&slow);
+      TNode<FixedArrayBase> elements = LoadElements(receiver);
+      auto node =
+          Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
+                context, elements, search_element, original_length, from_index);
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Goto(&out, TNode<Boolean>::UncheckedCast(node));
+      } else {
+        Goto(&out, TNode<Number>::UncheckedCast(node));
+      }
+
+      break;
+    }
+    default: {
+      UNREACHABLE();
+    }
+  }
+  if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+    Bind(&out);
+    return out.PhiAt<Boolean>(0);
+  } else {
+    Bind(&out);
+    return out.PhiAt<Number>(0);
+  }
 }
 
 namespace {
@@ -3402,7 +3552,8 @@ Reduction JSCallReducer::ReduceArrayEvery(Node* node,
 
 // ES7 Array.prototype.inludes(searchElement[, fromIndex])
 // #sec-array.prototype.includes
-Reduction JSCallReducer::ReduceArrayIncludes(Node* node) {
+Reduction JSCallReducer::ReduceArrayIncludes(
+    Node* node, const SharedFunctionInfoRef& shared) {
   IteratingArrayBuiltinHelper h(node, broker(), jsgraph(), dependencies());
   if (!h.can_reduce()) return h.inference()->NoChange();
 
@@ -3410,13 +3561,15 @@ Reduction JSCallReducer::ReduceArrayIncludes(Node* node) {
   a.InitializeEffectControl(h.effect(), h.control());
 
   TNode<Object> subgraph = a.ReduceArrayPrototypeIndexOfIncludes(
-      h.elements_kind(), ArrayIndexOfIncludesVariant::kIncludes);
+      h.inference(), h.has_stability_dependency(), h.elements_kind(), shared,
+      native_context(), ArrayIndexOfIncludesVariant::kIncludes);
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
 // ES6 Array.prototype.indexOf(searchElement[, fromIndex])
 // #sec-array.prototype.indexof
-Reduction JSCallReducer::ReduceArrayIndexOf(Node* node) {
+Reduction JSCallReducer::ReduceArrayIndexOf(
+    Node* node, const SharedFunctionInfoRef& shared) {
   IteratingArrayBuiltinHelper h(node, broker(), jsgraph(), dependencies());
   if (!h.can_reduce()) return h.inference()->NoChange();
 
@@ -3424,7 +3577,8 @@ Reduction JSCallReducer::ReduceArrayIndexOf(Node* node) {
   a.InitializeEffectControl(h.effect(), h.control());
 
   TNode<Object> subgraph = a.ReduceArrayPrototypeIndexOfIncludes(
-      h.elements_kind(), ArrayIndexOfIncludesVariant::kIndexOf);
+      h.inference(), h.has_stability_dependency(), h.elements_kind(), shared,
+      native_context(), ArrayIndexOfIncludesVariant::kIndexOf);
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
@@ -4556,9 +4710,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
     case Builtin::kArrayEvery:
       return ReduceArrayEvery(node, shared);
     case Builtin::kArrayIndexOf:
-      return ReduceArrayIndexOf(node);
+      return ReduceArrayIndexOf(node, shared);
     case Builtin::kArrayIncludes:
-      return ReduceArrayIncludes(node);
+      return ReduceArrayIncludes(node, shared);
     case Builtin::kArraySome:
       return ReduceArraySome(node, shared);
     case Builtin::kArrayPrototypePush:

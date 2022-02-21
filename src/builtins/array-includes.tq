@@ -1,0 +1,44 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+namespace array {
+transitioning javascript builtin
+ArrayIncludesLoopEagerDeoptContinuation(
+    js-implicit context: NativeContext, receiver: JSAny)(
+    searchElement: JSAny, fromIndex: JSAny, initialK: JSAny,
+    length: JSAny): JSAny {
+  // All continuation points in the optimized every implementation are
+  // after the ToObject(O) call that ensures we are dealing with a
+  // JSReceiver.
+  //
+  // Also, this great mass of casts is necessary because the signature
+  // of Torque javascript builtins requires JSAny type for all parameters
+  // other than {context}.
+  const jsreceiver = Cast<JSReceiver>(receiver) otherwise unreachable;
+  const fromIndexNumber = Cast<Number>(fromIndex) otherwise unreachable;
+  const numberK = Cast<Number>(initialK) otherwise unreachable;
+  const numberLength = Cast<Number>(length) otherwise unreachable;
+
+  return ArrayIncludesLoopContinuation(
+      jsreceiver, searchElement, fromIndexNumber, Undefined, jsreceiver,
+      numberK, numberLength, Undefined);
+}
+
+transitioning builtin ArrayIncludesLoopContinuation(implicit context: Context)(
+    _receiver: JSReceiver, searchElement: JSAny, _fromIndexNumber: Number,
+    _array: JSAny, o: JSReceiver, initialK: Number, length: Number,
+    _initialTo: JSAny): Boolean {
+  for (let k: Number = initialK; k < length; k++) {
+    const kPresent: Boolean = HasProperty_Inline(o, k);
+
+    if (kPresent == True) {
+      const kValue: JSAny = GetProperty(o, k);
+      if (SameValue(kValue, searchElement)) {
+        return True;
+      }
+    }
+  }
+  return False;
+}
+}
