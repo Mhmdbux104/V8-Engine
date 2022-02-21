@@ -10,85 +10,73 @@ extern transitioning macro
 RegExpMatchAllAssembler::CreateRegExpStringIterator(
     NativeContext, Object, String, bool, bool): JSAny;
 
+transitioning macro SlowRegExpPrototypeMatchAllBody(implicit context: Context)(
+    nativeContext: NativeContext, receiver: JSReceiver, string: String): JSAny {
+  // 4. Let C be ? SpeciesConstructor(R, %RegExp%).
+  const regexpFun = LoadRegExpFunction(nativeContext);
+  const speciesConstructor =
+      UnsafeCast<Constructor>(SpeciesConstructor(receiver, regexpFun));
+
+  // 5. Let flags be ? ToString(? Get(R, "flags")).
+  const flags = GetProperty(receiver, 'flags');
+  const flagsString = ToString_Inline(flags);
+
+  // 6. Let matcher be ? Construct(C, « R, flags »).
+  const matcher = Construct(speciesConstructor, receiver, flagsString);
+
+  // 7. Let lastIndex be ? ToLength(? Get(R, "lastIndex")).
+  const lastIndex: Number = ToLength_Inline(SlowLoadLastIndex(receiver));
+
+  // 8. Perform ? Set(matcher, "lastIndex", lastIndex, true).
+  SlowStoreLastIndex(UnsafeCast<JSReceiver>(matcher), lastIndex);
+
+  // 9. If flags contains "g", let global be true.
+  // 10. Else, let global be false.
+  const globalCharString: String = StringConstant('g');
+  const globalIndex: Smi = StringIndexOf(flagsString, globalCharString, 0);
+  const global = globalIndex != -1;
+
+  // 11. If flags contains "u", let fullUnicode be true.
+  // 12. Else, let fullUnicode be false.
+  const unicodeCharString = StringConstant('u');
+  const unicodeIndex: Smi = StringIndexOf(flagsString, unicodeCharString, 0);
+  const unicode = unicodeIndex != -1;
+
+  // 13. Return ! CreateRegExpStringIterator(matcher, S, global, fullUnicode).
+  return CreateRegExpStringIterator(
+      nativeContext, matcher, string, global, unicode);
+}
+
 @export
-transitioning macro RegExpPrototypeMatchAllImpl(implicit context: Context)(
-    nativeContext: NativeContext, receiver: JSAny, string: JSAny): JSAny {
-  // 1. Let R be the this value.
-  // 2. If Type(R) is not Object, throw a TypeError exception.
-  ThrowIfNotJSReceiver(
-      receiver, MessageTemplate::kIncompatibleMethodReceiver,
-      'RegExp.prototype.@@matchAll');
-  const receiver = UnsafeCast<JSReceiver>(receiver);
-
-  // 3. Let S be ? ToString(O).
-  const string: String = ToString_Inline(string);
-
-  let matcher: Object;
-  let global: bool;
-  let unicode: bool;
-
+transitioning macro RegExpPrototypeMatchAllFast(implicit context: Context)(
+    nativeContext: NativeContext, receiver: JSReceiver, string: String): JSAny {
+  let fastRegExp = UnsafeCast<FastJSRegExp>(receiver);
   // 'FastJSRegExp' uses the strict fast path check because following code
   // uses the flags property.
   // TODO(jgruber): Handle slow flag accesses on the fast path and make this
   // permissive.
-  typeswitch (receiver) {
-    case (fastRegExp: FastJSRegExp): {
-      const source = fastRegExp.source;
+  const source = fastRegExp.source;
 
-      // 4. Let C be ? SpeciesConstructor(R, %RegExp%).
-      // 5. Let flags be ? ToString(? Get(R, "flags")).
-      // 6. Let matcher be ? Construct(C, « R, flags »).
-      const flags: String = FastFlagsGetter(fastRegExp);
-      matcher = RegExpCreate(nativeContext, source, flags);
-      const matcherRegExp = UnsafeCast<JSRegExp>(matcher);
-      dcheck(IsFastRegExpPermissive(matcherRegExp));
+  // 4. Let C be ? SpeciesConstructor(R, %RegExp%).
+  // 5. Let flags be ? ToString(? Get(R, "flags")).
+  // 6. Let matcher be ? Construct(C, « R, flags »).
+  const flags: String = FastFlagsGetter(fastRegExp);
+  const matcher = RegExpCreate(nativeContext, source, flags);
+  const matcherRegExp = UnsafeCast<JSRegExp>(matcher);
+  dcheck(IsFastRegExpPermissive(matcherRegExp));
 
-      // 7. Let lastIndex be ? ToLength(? Get(R, "lastIndex")).
-      // 8. Perform ? Set(matcher, "lastIndex", lastIndex, true).
-      const fastRegExp = UnsafeCast<FastJSRegExp>(receiver);
-      FastStoreLastIndex(matcherRegExp, fastRegExp.lastIndex);
+  // 7. Let lastIndex be ? ToLength(? Get(R, "lastIndex")).
+  // 8. Perform ? Set(matcher, "lastIndex", lastIndex, true).
+  fastRegExp = UnsafeCast<FastJSRegExp>(receiver);
+  FastStoreLastIndex(matcherRegExp, fastRegExp.lastIndex);
 
-      // 9. If flags contains "g", let global be true.
-      // 10. Else, let global be false.
-      global = FastFlagGetter(matcherRegExp, Flag::kGlobal);
+  // 9. If flags contains "g", let global be true.
+  // 10. Else, let global be false.
+  const global = FastFlagGetter(matcherRegExp, Flag::kGlobal);
 
-      // 11. If flags contains "u", let fullUnicode be true.
-      // 12. Else, let fullUnicode be false.
-      unicode = FastFlagGetter(matcherRegExp, Flag::kUnicode);
-    }
-    case (Object): {
-      // 4. Let C be ? SpeciesConstructor(R, %RegExp%).
-      const regexpFun = LoadRegExpFunction(nativeContext);
-      const speciesConstructor =
-          UnsafeCast<Constructor>(SpeciesConstructor(receiver, regexpFun));
-
-      // 5. Let flags be ? ToString(? Get(R, "flags")).
-      const flags = GetProperty(receiver, 'flags');
-      const flagsString = ToString_Inline(flags);
-
-      // 6. Let matcher be ? Construct(C, « R, flags »).
-      matcher = Construct(speciesConstructor, receiver, flagsString);
-
-      // 7. Let lastIndex be ? ToLength(? Get(R, "lastIndex")).
-      const lastIndex: Number = ToLength_Inline(SlowLoadLastIndex(receiver));
-
-      // 8. Perform ? Set(matcher, "lastIndex", lastIndex, true).
-      SlowStoreLastIndex(UnsafeCast<JSReceiver>(matcher), lastIndex);
-
-      // 9. If flags contains "g", let global be true.
-      // 10. Else, let global be false.
-      const globalCharString: String = StringConstant('g');
-      const globalIndex: Smi = StringIndexOf(flagsString, globalCharString, 0);
-      global = globalIndex != -1;
-
-      // 11. If flags contains "u", let fullUnicode be true.
-      // 12. Else, let fullUnicode be false.
-      const unicodeCharString = StringConstant('u');
-      const unicodeIndex: Smi =
-          StringIndexOf(flagsString, unicodeCharString, 0);
-      unicode = unicodeIndex != -1;
-    }
-  }
+  // 11. If flags contains "u", let fullUnicode be true.
+  // 12. Else, let fullUnicode be false.
+  const unicode = FastFlagGetter(matcherRegExp, Flag::kUnicode);
 
   // 13. Return ! CreateRegExpStringIterator(matcher, S, global, fullUnicode).
   return CreateRegExpStringIterator(
@@ -99,7 +87,20 @@ transitioning macro RegExpPrototypeMatchAllImpl(implicit context: Context)(
 // RegExp.prototype [ @@matchAll ] ( string )
 transitioning javascript builtin RegExpPrototypeMatchAll(
     js-implicit context: NativeContext, receiver: JSAny)(string: JSAny): JSAny {
-  return RegExpPrototypeMatchAllImpl(context, receiver, string);
+  // 1. Let R be the this value.
+  // 2. If Type(R) is not Object, throw a TypeError exception.
+  ThrowIfNotJSReceiver(
+      receiver, MessageTemplate::kIncompatibleMethodReceiver,
+      'RegExp.prototype.@@matchAll');
+  const receiver = UnsafeCast<JSReceiver>(receiver);
+
+  // 3. Let S be ? ToString(O).
+  const string: String = ToString_Inline(string);
+
+  const fastRegExp = Cast<FastJSRegExp>(receiver)
+      otherwise return SlowRegExpPrototypeMatchAllBody(context, receiver, string);
+
+  return RegExpPrototypeMatchAllFast(context, fastRegExp, string);
 }
 
 // https://tc39.github.io/proposal-string-matchall/
