@@ -86,7 +86,11 @@ int localtime_s(tm* out_tm, const time_t* time) {
 
 
 int fopen_s(FILE** pFile, const char* filename, const char* mode) {
-  *pFile = fopen(filename, mode);
+  int buffer_size = MultiByteToWideChar(CP_UTF8, 0, filename, -1, NULL, 0);
+  CHECK_GE(buffer_size, 0);
+  wchar_t* w_filename = new wchar_t[buffer_size];
+  MultiByteToWideChar(CP_UTF8, 0, filename, -1, w_filename, buffer_size);
+  *pFile = _wfopen(w_filename, mode);
   return *pFile != nullptr ? 0 : 1;
 }
 
@@ -1133,14 +1137,17 @@ class Win32MemoryMappedFile final : public OS::MemoryMappedFile {
 
 
 // static
-OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
+OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* raw_name,
                                                  FileMode mode) {
   // Open a physical file.
   DWORD access = GENERIC_READ;
   if (mode == FileMode::kReadWrite) {
     access |= GENERIC_WRITE;
   }
-  HANDLE file = CreateFileA(name, access, FILE_SHARE_READ | FILE_SHARE_WRITE,
+
+  std::wstring name = std::wstring(raw_name);
+
+  HANDLE file = CreateFileW(name, access, FILE_SHARE_READ | FILE_SHARE_WRITE,
                             nullptr, OPEN_EXISTING, 0, nullptr);
   if (file == INVALID_HANDLE_VALUE) return nullptr;
 
@@ -1165,7 +1172,7 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
 OS::MemoryMappedFile* OS::MemoryMappedFile::create(const char* name,
                                                    size_t size, void* initial) {
   // Open a physical file.
-  HANDLE file = CreateFileA(name, GENERIC_READ | GENERIC_WRITE,
+  HANDLE file = CreateFileW(name, GENERIC_READ | GENERIC_WRITE,
                             FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
                             OPEN_ALWAYS, 0, nullptr);
   if (file == nullptr) return nullptr;
