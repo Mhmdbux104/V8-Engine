@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright 2017 the V8 project authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -34,7 +34,7 @@ command.setup(utils.GuessOS(), None)
 def main(args):
   def allocation_str(stdout):
     for line in reversed((stdout or '').splitlines()):
-      if line.startswith('### Allocations = '):
+      if line.startswith('### Allocations = '.encode()):
         return line
     return None
 
