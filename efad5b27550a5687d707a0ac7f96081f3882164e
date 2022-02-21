@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c3b4fd_84cd3503",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-21T07:41:37Z",
+      "side": 1,
+      "message": "Overall this looks good, thanks! For the bots to get green, this entry needs to be wired to thirdparty:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/test262/BUILD.gn;l\u003d16\n\nGoing relative with ../../ like above is fine.",
+      "revId": "efad5b27550a5687d707a0ac7f96081f3882164e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
