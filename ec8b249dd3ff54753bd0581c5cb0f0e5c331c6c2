@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736223b8_f6f98f31",
+        "filename": "src/heap/cppgc/remembered-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-02-21T23:24:16Z",
+      "side": 1,
+      "message": "Can this just be a `std::set\u003cWeakCallbackItem\u003e`? You never actually use the key.\nFor full GCs we use the key to check that the object is live, but here you assume it is.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "ec8b249dd3ff54753bd0581c5cb0f0e5c331c6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
