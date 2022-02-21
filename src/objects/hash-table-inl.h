@@ -35,6 +35,11 @@ ObjectHashTable::ObjectHashTable(Address ptr)
   SLOW_DCHECK(IsObjectHashTable());
 }
 
+SymbolTable::SymbolTable(Address ptr)
+    : HashTable<SymbolTable, SymbolTableShape>(ptr) {
+  SLOW_DCHECK(IsSymbolTable());
+}
+
 EphemeronHashTable::EphemeronHashTable(Address ptr)
     : ObjectHashTableBase<EphemeronHashTable, ObjectHashTableShape>(ptr) {
   SLOW_DCHECK(IsEphemeronHashTable());
@@ -51,6 +56,7 @@ NameToIndexHashTable::NameToIndexHashTable(Address ptr)
 }
 
 CAST_ACCESSOR(ObjectHashTable)
+CAST_ACCESSOR(SymbolTable)
 CAST_ACCESSOR(EphemeronHashTable)
 CAST_ACCESSOR(ObjectHashSet)
 CAST_ACCESSOR(NameToIndexHashTable)
@@ -263,6 +269,19 @@ bool ObjectHashSet::Has(Isolate* isolate, Handle<Object> key) {
 
 bool ObjectHashTableShape::IsMatch(Handle<Object> key, Object other) {
   return key->SameValue(other);
+}
+
+bool SymbolTableShape::IsMatch(Handle<String> key, Object value) {
+  DCHECK(value.IsString());
+  return key->Equals(String::cast(value));
+}
+
+uint32_t SymbolTableShape::Hash(ReadOnlyRoots roots, Handle<String> key) {
+  return key->EnsureHash();
+}
+
+uint32_t SymbolTableShape::HashForObject(ReadOnlyRoots roots, Object object) {
+  return String::cast(object).EnsureHash();
 }
 
 bool NameToIndexShape::IsMatch(Handle<Name> key, Object other) {

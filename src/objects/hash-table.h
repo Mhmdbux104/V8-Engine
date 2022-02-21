@@ -479,6 +479,37 @@ class V8_EXPORT_PRIVATE NameToIndexHashTable
   }
 };
 
+class SymbolTableShape : public BaseShape<Handle<String>> {
+ public:
+  static inline bool IsMatch(Handle<String> key, Object other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, Handle<String> key);
+  static inline uint32_t HashForObject(ReadOnlyRoots roots, Object object);
+  static const int kPrefixSize = 0;
+  static const int kEntryValueIndex = 1;
+  static const int kEntrySize = 2;
+  static const bool kMatchNeedsHoleCheck = false;
+};
+
+class SymbolTable : public HashTable<SymbolTable, SymbolTableShape> {
+ public:
+  static const int kEntryValueIndex = SymbolTableShape::kEntryValueIndex;
+  Object SlowReverseLookup(Object value);
+
+  // Returns the value at entry.
+  Object ValueAt(InternalIndex entry);
+
+  static Handle<SymbolTable> Add(Isolate* isolate, Handle<SymbolTable> table,
+                                 Handle<String> key, Handle<Symbol>);
+
+  DECL_CAST(SymbolTable)
+  OBJECT_CONSTRUCTORS(SymbolTable, HashTable<SymbolTable, SymbolTableShape>);
+
+ private:
+  static inline int EntryToValueIndex(InternalIndex entry) {
+    return EntryToIndex(entry) + SymbolTableShape::kEntryValueIndex;
+  }
+};
+
 }  // namespace internal
 }  // namespace v8
 

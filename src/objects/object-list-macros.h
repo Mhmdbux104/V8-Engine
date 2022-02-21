@@ -219,6 +219,7 @@ class ZoneForwardList;
   V(StoreHandler)                              \
   V(String)                                    \
   V(StringSet)                                 \
+  V(SymbolTable)                               \
   V(StringWrapper)                             \
   V(Struct)                                    \
   V(SwissNameDictionary)                       \
