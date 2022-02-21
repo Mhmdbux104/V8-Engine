@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa794e15_b01cec32",
+        "filename": "src/builtins/regexp-match-all.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-21T14:48:23Z",
+      "side": 1,
+      "message": "Ah, ok, please ignore this comment. Your code seems to be consistent with what was already here.",
+      "parentUuid": "b972046b_8c989e7e",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "3ffd4094d19f04296f089dea165c76b27d57c223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccab7d85_56aef37b",
