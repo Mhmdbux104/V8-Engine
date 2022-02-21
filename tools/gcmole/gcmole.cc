@@ -984,27 +984,24 @@ class FunctionAnalyzer {
                  const clang::QualType& var_type,
                  const std::string& var_name,
                  const Environment& env) {
-    if (RepresentsRawPointerType(var_type)) {
-      // We currently care only about our internal pointer types and not about
-      // raw C++ pointers, because normally special care is taken when storing
-      // raw pointers to the managed heap. Furthermore, checking for raw
-      // pointers produces too many false positives in the dead variable
-      // analysis.
-      if (IsInternalPointerType(var_type) && !env.IsAlive(var_name) &&
-          !HasActiveGuard() && g_dead_vars_analysis) {
-        ReportUnsafe(parent, DEAD_VAR_MSG);
-      }
-      return ExprEffect::RawUse();
-    }
-    return ExprEffect::None();
+    if (!g_dead_vars_analysis) return ExprEffect::None();
+    if (!RepresentsRawPointerType(var_type)) return ExprEffect::None();
+    // We currently care only about our internal pointer types and not about
+    // raw C++ pointers, because normally special care is taken when storing
+    // raw pointers to the managed heap. Furthermore, checking for raw
+    // pointers produces too many false positives in the dead variable
+    // analysis.
+    if (!IsInternalPointerType(var_type)) return ExprEffect::None();
+    if (env.IsAlive(var_name)) return ExprEffect::None();
+    if (HasActiveGuard()) return ExprEffect::None();
+    ReportUnsafe(parent, DEAD_VAR_MSG);
+    return ExprEffect::RawUse();
   }
 
   ExprEffect Use(const clang::Expr* parent,
                  const clang::ValueDecl* var,
                  const Environment& env) {
-    if (IsExternalVMState(var)) {
-      return ExprEffect::GC();
-    }
+    if (IsExternalVMState(var)) return ExprEffect::GC();
     return Use(parent, var->getType(), var->getNameAsString(), env);
   }
 
