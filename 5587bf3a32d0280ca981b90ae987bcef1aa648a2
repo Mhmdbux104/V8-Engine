@@ -16,6 +16,91 @@
       "message": "lgtm, afaics the error handling is correct",
       "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aebcc93_e5e5dd5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-22T23:47:14Z",
+      "side": 1,
+      "message": "Thanks for the fixes! Mostly lgtm now, modulo one correctness issue I just noticed for GetFunctionRealm handling wrapped function.",
+      "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e21960_83c8ad32",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-22T23:47:14Z",
+      "side": 1,
+      "message": "This error message seems incorrect. In this builtin, we `CSA_DCHECK` the target is callable before calling `GetFunctionRealm`, so the only reason we\u0027d throw is if the target is a revoked proxy, in which case we should throw `MessageTemplate::kProxyRevoked`.\n\nLet\u0027s move throwing that error into `GetFunctionRealm` itself.",
+      "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8221d558_d0a7b4e9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9220,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-22T23:47:14Z",
+      "side": 1,
+      "message": "The CSA version also needs to support `IsJSWrappedFunction()`. Even though `receiver` is always a non-wrapped function, it\u0027s possible that in unwrapping Proxy values we encounter a `JSWrappedFunction`.",
+      "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d7d3d01_357abcbb",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-22T23:47:14Z",
+      "side": 1,
+      "message": "This function now needs a `IsJSWrappedFunction()` case to get the creation realm. The reason the spec draft just works is that the spec version of GetFunctionRealm checks for the [[Realm]] slot, which the wrapped exotic callable objects have.",
+      "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2003bbbc_3c60ca94",
+        "filename": "test/mjsunit/harmony/shadowrealm-evaluate.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-22T23:47:14Z",
+      "side": 1,
+      "message": "Please also add tests for:\n\n- Making a wrapped function around a revocable callable Proxy, revoking the Proxy, and then calling the wrapped function.\n- Making a Proxy for a wrapped function",
+      "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
