@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "004eb3b4_a34badfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-22T21:29:13Z",
+      "side": 1,
+      "message": "LGTM, but the try bot isn\u0027t happy.\n\n+Maya for GCMole ownership.",
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88185678_be732577",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-22T21:29:13Z",
+      "side": 1,
+      "message": "Just curious: did you happen to figure out *why* GCMole makes objects bigger? (I\u0027m fine with skipping the asserts regardless.)",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2298,
+        "endChar": 17
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a0e84e_4223a9b3",
+        "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-22T21:29:13Z",
+      "side": 1,
+      "message": "From the failing try job, I guess this package was built on a machine with too modern glibc? Fun, fun.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55338194_51020838",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-22T21:29:13Z",
+      "side": 1,
+      "message": "nit: should this be `Note` (or whatever causes stdout to say `note: ...`)? I don\u0027t feel strongly about it, but looking at test-expectations.txt, we\u0027d currently report 2 warnings for every problem in the source.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 61,
+        "endLine": 1445,
+        "endChar": 68
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
