@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8788b7a_9e678ac8",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-22T21:46:10Z",
+      "side": 1,
+      "message": "I did add all compile args that `gn desc` gave me, but to no avail :/. I wonder whether it has something to do with how old llvm/clang is?",
+      "parentUuid": "88185678_be732577",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2298,
+        "endChar": 17
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77a0e84e_4223a9b3",
         "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-22T21:29:13Z",
       "side": 1,
       "message": "From the failing try job, I guess this package was built on a machine with too modern glibc? Fun, fun.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0e1df4_3cfbb6c0",
+        "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-22T21:46:10Z",
+      "side": 1,
+      "message": "I secretly hoped this would work... obviously not 🎉",
+      "parentUuid": "77a0e84e_4223a9b3",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -77,6 +125,30 @@
       "writtenOn": "2022-02-22T21:29:13Z",
       "side": 1,
       "message": "nit: should this be `Note` (or whatever causes stdout to say `note: ...`)? I don\u0027t feel strongly about it, but looking at test-expectations.txt, we\u0027d currently report 2 warnings for every problem in the source.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 61,
+        "endLine": 1445,
+        "endChar": 68
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c65b3bd_61d46241",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-22T21:46:10Z",
+      "side": 1,
+      "message": "ah yeah, let me change this. somehow gcmole already spit out 2 warnings before.",
+      "parentUuid": "55338194_51020838",
       "range": {
         "startLine": 1445,
         "startChar": 61,
