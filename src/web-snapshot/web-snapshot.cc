@@ -385,6 +385,7 @@ bool WebSnapshotSerializer::InsertIntoIndexMap(ObjectCacheIndexMap& map,
 // - Raw bytes (data)
 void WebSnapshotSerializer::SerializeString(Handle<String> string,
                                             uint32_t& id) {
+  String raw = *string;
   if (InsertIntoIndexMap(string_ids_, string, id)) {
     return;
   }
@@ -392,7 +393,7 @@ void WebSnapshotSerializer::SerializeString(Handle<String> string,
   // TODO(v8:11525): Always write strings as UTF-8.
   string = String::Flatten(isolate_, string);
   DisallowGarbageCollection no_gc;
-  String::FlatContent flat = string->GetFlatContent(no_gc);
+  String::FlatContent flat = raw.GetFlatContent(no_gc);
   DCHECK(flat.IsFlat());
   if (flat.IsOneByte()) {
     base::Vector<const uint8_t> chars = flat.ToOneByteVector();
