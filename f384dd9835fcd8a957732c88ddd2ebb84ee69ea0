@@ -52,6 +52,24 @@
       "parentUuid": "c0d23078_d8fa48d7",
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afeffabb_ac48d7f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-02-22T01:51:52Z",
+      "side": 1,
+      "message": "In this function,\n * a0-a2 store the GP params;\n * f0-f7 store the FP params fp1-fp8; when storing fp1-fp8, FP param registers are free, so we put them into f0-f7 first;\n * a3 store the FP param fp9, so AddParam() refers to fp9 and AddTemp() refers to a3;\n \nFor another function like:\n   void foo(float fp1, float fp2, float fp3, float fp4, float fp5, float fp6, float fp7, float fp8, float fp9, int gp1, int gp2, int gp3);\n   \nThen the allocation of registers on V8_TARGET_ARCH_LOONG64 would be:\n * f0-f7 store the FP params fp1-fp8;\n * a0 store the FP param fp9, and AddParam() refers to fp9 and AddTemp() refers to a0; when we store fp9, f0-f7 are all occupied and a0-a7 are free, so fp9 should be put into a0;\n * a1-a3 store the GP params gp1-gp3;",
+      "parentUuid": "ef570d91_62b3e04e",
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
