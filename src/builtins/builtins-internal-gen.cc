@@ -765,10 +765,21 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
  protected:
-  TNode<Object> SetOrCopyDataProperties(TNode<Context> context,
-                                        TNode<JSReceiver> target,
-                                        TNode<Object> source, Label* if_runtime,
-                                        bool use_set = true) {
+  TNode<JSObject> AllocateJsObjectTarget(TNode<Context> context) {
+    const TNode<NativeContext> native_context = LoadNativeContext(context);
+    const TNode<JSFunction> object_function = Cast(
+        LoadContextElement(native_context, Context::OBJECT_FUNCTION_INDEX));
+    const TNode<Map> map =
+        Cast(LoadJSFunctionPrototypeOrInitialMap(object_function));
+    const TNode<JSObject> target = AllocateJSObjectFromMap(map);
+    return target;
+  }
+  TNode<Object> SetOrCopyDataProperties(
+      TNode<Context> context, base::Optional<TNode<JSReceiver>> target,
+      TNode<Object> source, Label* if_runtime,
+      base::Optional<TNode<IntPtrT>> excluded_property_count = base::nullopt,
+      base::Optional<TNode<IntPtrT>> excluded_property_base = base::nullopt,
+      bool use_set = true) {
     Label if_done(this), if_noelements(this),
         if_sourcenotjsobject(this, Label::kDeferred);
 
@@ -791,32 +802,65 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
 
     BIND(&if_noelements);
     {
-      // If the target is deprecated, the object will be updated on first store.
-      // If the source for that store equals the target, this will invalidate
-      // the cached representation of the source. Handle this case in runtime.
-      TNode<Map> target_map = LoadMap(target);
-      GotoIf(IsDeprecatedMap(target_map), if_runtime);
-
-      if (use_set) {
-        TNode<BoolT> target_is_simple_receiver = IsSimpleObjectMap(target_map);
-        ForEachEnumerableOwnProperty(
-            context, source_map, CAST(source), kEnumerationOrder,
-            [=](TNode<Name> key, TNode<Object> value) {
-              KeyedStoreGenericGenerator::SetProperty(
-                  state(), context, target, target_is_simple_receiver, key,
-                  value, LanguageMode::kStrict);
-            },
-            if_runtime);
+      if (target.has_value()) {
+        // If the target is deprecated, the object will be updated on first
+        // store. If the source for that store equals the target, this will
+        // invalidate the cached representation of the source. Handle this case
+        // in runtime.
+        TNode<Map> target_map = LoadMap(target.value());
+        GotoIf(IsDeprecatedMap(target_map), if_runtime);
+        if (use_set) {
+          TNode<BoolT> target_is_simple_receiver =
+              IsSimpleObjectMap(target_map);
+          ForEachEnumerableOwnProperty(
+              context, source_map, CAST(source), kEnumerationOrder,
+              [=](TNode<Name> key, TNode<Object> value) {
+                KeyedStoreGenericGenerator::SetProperty(
+                    state(), context, target.value(), target_is_simple_receiver,
+                    key, value, LanguageMode::kStrict);
+              },
+              if_runtime);
+        } else {
+          ForEachEnumerableOwnProperty(
+              context, source_map, CAST(source), kEnumerationOrder,
+              [=](TNode<Name> key, TNode<Object> value) {
+                CallBuiltin(Builtin::kSetPropertyInLiteral, context,
+                            target.value(), key, value);
+              },
+              if_runtime);
+        }
+        Goto(&if_done);
       } else {
+        DCHECK(excluded_property_base.has_value());
+        DCHECK(excluded_property_count.has_value());
+        DCHECK(use_set == false);
+        target = AllocateJsObjectTarget(context);
         ForEachEnumerableOwnProperty(
             context, source_map, CAST(source), kEnumerationOrder,
             [=](TNode<Name> key, TNode<Object> value) {
-              CallBuiltin(Builtin::kSetPropertyInLiteral, context, target, key,
-                          value);
+              Label skip(this);
+              BuildFastLoop<IntPtrT>(
+                  IntPtrConstant(0), excluded_property_count.value(),
+                  [&](TNode<IntPtrT> index) {
+                    auto offset = Signed(TimesSystemPointerSize(index));
+                    TNode<IntPtrT> location = Signed(
+                        IntPtrSub(excluded_property_base.value(), offset));
+                    auto property = LoadFullTagged(location);
+
+                    Label continue_label(this);
+                    BranchIfSameValue(key, property, &skip, &continue_label);
+                    Bind(&continue_label);
+                  },
+                  1, IndexAdvanceMode::kPost);
+
+              CallBuiltin(Builtin::kSetPropertyInLiteral, context,
+                          target.value(), key, value);
+              Goto(&skip);
+              Bind(&skip);
             },
             if_runtime);
+        Return(target.value());
       }
-      Goto(&if_done);
     }
 
     BIND(&if_sourcenotjsobject);
@@ -833,11 +877,174 @@ class SetOrCopyDataPropertiesAssembler : public CodeStubAssembler {
     }
 
     BIND(&if_done);
-    return UndefinedConstant();
+    if (target.has_value()) {
+      return UndefinedConstant();
+    } else {
+      return AllocateJsObjectTarget(context);
+    }
+  }
+};
+
+class CopyDataPropertiesWithExcludedAssembler : public CodeStubAssembler {
+ public:
+  explicit CopyDataPropertiesWithExcludedAssembler(
+      compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+ protected:
+  TNode<Object> Test(TNode<Context> context, TNode<Object> source,
+                     TNode<Word32T> excluded_property_count,
+                     TNode<IntPtrT> excluded_property_base, Label* if_runtime) {
+    Label if_done(this), if_noelements(this),
+        if_sourcenotjsobject(this, Label::kDeferred);
+
+    // JSPrimitiveWrapper wrappers for numbers don't have any enumerable own
+    // properties, so we can immediately skip the whole operation if {source} is
+    // a Smi.
+    GotoIf(TaggedIsSmi(source), &if_done);
+
+    // Otherwise check if {source} is a proper JSObject, and if not, defer
+    // to testing for non-empty strings below.
+    TNode<Map> source_map = LoadMap(CAST(source));
+    TNode<Uint16T> source_instance_type = LoadMapInstanceType(source_map);
+    GotoIfNot(IsJSObjectInstanceType(source_instance_type),
+              &if_sourcenotjsobject);
+
+    TNode<FixedArrayBase> source_elements = LoadElements(CAST(source));
+    GotoIf(IsEmptyFixedArray(source_elements), &if_noelements);
+    Branch(IsEmptySlowElementDictionary(source_elements), &if_noelements,
+           if_runtime);
+
+    BIND(&if_noelements);
+    {
+      const TNode<NativeContext> native_context = LoadNativeContext(context);
+      const TNode<JSFunction> object_function = Cast(
+          LoadContextElement(native_context, Context::OBJECT_FUNCTION_INDEX));
+      const TNode<Map> map =
+          Cast(LoadJSFunctionPrototypeOrInitialMap(object_function));
+      const TNode<JSObject> target = AllocateJSObjectFromMap(map);
+      ForEachEnumerableOwnProperty(
+          context, source_map, CAST(source), kEnumerationOrder,
+          [=](TNode<Name> key, TNode<Object> value) {
+            TVARIABLE(Int32T, initial_value, Int32Constant(0));
+
+            Label skip(this);
+            Label add_property(this);
+            Label check(this);
+            Label loop(this, {&initial_value});
+            Label not_same(this);
+
+            auto actual_excluded_property_count =
+                Int32Sub(excluded_property_count, Int32Constant(1));
+            auto cond = Int32GreaterThanOrEqual(initial_value.value(),
+                                                actual_excluded_property_count);
+            Branch(cond, &add_property, &loop);
+            Bind(&loop);
+
+            auto offset = Signed(TimesSystemPointerSize(
+                ChangeInt32ToIntPtr(initial_value.value())));
+            TNode<IntPtrT> location =
+                Signed(IntPtrSub(excluded_property_base, offset));
+
+            initial_value = Int32Add(initial_value.value(), Int32Constant(1));
+            auto property = LoadFullTagged(location);
+
+            BranchIfSameValue(key, property, &skip, &not_same);
+
+            Bind(&not_same);
+
+            cond = Int32GreaterThanOrEqual(initial_value.value(),
+                                           actual_excluded_property_count);
+            Branch(cond, &add_property, &loop);
+
+            Bind(&add_property);
+
+            CallBuiltin(Builtin::kSetPropertyInLiteral, context, target, key,
+                        value);
+            Goto(&skip);
+            Bind(&skip);
+          },
+          if_runtime);
+      Return(target);
+    }
+
+    BIND(&if_sourcenotjsobject);
+    {
+      // Handle other JSReceivers in the runtime.
+      GotoIf(IsJSReceiverInstanceType(source_instance_type), if_runtime);
+
+      // Non-empty strings are the only non-JSReceivers that need to be
+      // handled explicitly by Object.assign() and CopyDataProperties.
+      GotoIfNot(IsStringInstanceType(source_instance_type), &if_done);
+      TNode<IntPtrT> source_length = LoadStringLengthAsWord(CAST(source));
+      Branch(IntPtrEqual(source_length, IntPtrConstant(0)), &if_done,
+             if_runtime);
+    }
+
+    BIND(&if_done);
+    const TNode<NativeContext> native_context = LoadNativeContext(context);
+    const TNode<JSFunction> object_function = Cast(
+        LoadContextElement(native_context, Context::OBJECT_FUNCTION_INDEX));
+    const TNode<Map> map =
+        Cast(LoadJSFunctionPrototypeOrInitialMap(object_function));
+    const TNode<JSObject> target = AllocateJSObjectFromMap(map);
+    return target;
   }
 };
 
 }  // namespace
+
+TF_BUILTIN(CopyDataPropertiesWithExcludedProperties,
+           SetOrCopyDataPropertiesAssembler) {
+  auto source = UncheckedParameter<Object>(Descriptor::kSource);
+  auto excluded_property_count =
+      UncheckedParameter<Word32T>(Descriptor::kExcludedPropertyCount);
+  auto excluded_properties =
+      UncheckedParameter<IntPtrT>(Descriptor::kExcludedPropertyBase);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  Label if_runtime(this, Label::kDeferred);
+  Return(SetOrCopyDataProperties(context, base::nullopt, source, &if_runtime,
+                                 ChangeInt32ToIntPtr(excluded_property_count),
+                                 excluded_properties, false));
+
+  BIND(&if_runtime);
+
+  auto excluded_property_count_arg =
+      TNode<Object>::UncheckedCast(excluded_property_count);
+  auto excluded_properties_arg =
+      TNode<Object>::UncheckedCast(excluded_properties);
+  TailCallRuntime(Runtime::kCopyDataPropertiesWithExcludedProperties, context,
+                  source, excluded_property_count_arg, excluded_properties_arg);
+}
+
+TF_BUILTIN(CopyDataPropertiesWithExcludedProperties_Baseline,
+           SetOrCopyDataPropertiesAssembler) {
+  auto source = UncheckedParameter<Object>(Descriptor::kSource);
+
+  auto excluded_property_count =
+      UncheckedParameter<Int32T>(Descriptor::kExcludedPropertyCount);
+
+  CodeStubArguments arguments(this, excluded_property_count);
+
+  TNode<IntPtrT> excluded_properties =
+      ReinterpretCast<IntPtrT>(arguments.AtIndexPtr(IntPtrConstant(0)));
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  Label if_runtime(this, Label::kDeferred);
+  Return(SetOrCopyDataProperties(context, base::nullopt, source, &if_runtime,
+                                 ChangeInt32ToIntPtr(excluded_property_count),
+                                 excluded_properties, false));
+
+  BIND(&if_runtime);
+
+  auto excluded_property_count_arg =
+      TNode<Object>::UncheckedCast(excluded_property_count);
+  auto excluded_properties_arg =
+      TNode<Object>::UncheckedCast(excluded_properties);
+  TailCallRuntime(Runtime::kCopyDataPropertiesWithExcludedProperties, context,
+                  source, excluded_property_count_arg, excluded_properties_arg);
+}
 
 // ES #sec-copydataproperties
 TF_BUILTIN(CopyDataProperties, SetOrCopyDataPropertiesAssembler) {
@@ -848,7 +1055,8 @@ TF_BUILTIN(CopyDataProperties, SetOrCopyDataPropertiesAssembler) {
   CSA_DCHECK(this, TaggedNotEqual(target, source));
 
   Label if_runtime(this, Label::kDeferred);
-  Return(SetOrCopyDataProperties(context, target, source, &if_runtime, false));
+  Return(SetOrCopyDataProperties(context, target, source, &if_runtime,
+                                 base::nullopt, base::nullopt, false));
 
   BIND(&if_runtime);
   TailCallRuntime(Runtime::kCopyDataProperties, context, target, source);
@@ -861,7 +1069,8 @@ TF_BUILTIN(SetDataProperties, SetOrCopyDataPropertiesAssembler) {
 
   Label if_runtime(this, Label::kDeferred);
   GotoIfForceSlowPath(&if_runtime);
-  Return(SetOrCopyDataProperties(context, target, source, &if_runtime, true));
+  Return(SetOrCopyDataProperties(context, target, source, &if_runtime,
+                                 base::nullopt, base::nullopt, true));
 
   BIND(&if_runtime);
   TailCallRuntime(Runtime::kSetDataProperties, context, target, source);
