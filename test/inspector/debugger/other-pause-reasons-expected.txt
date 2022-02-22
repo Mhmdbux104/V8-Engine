@@ -9,10 +9,18 @@ Paused with reason: instrumentation and data: {"scriptId":"4","url":"foo.js"}.
 Paused with reason: other and data: {}.
 
 Running test: testSteppingPauseReason
-Paused with reason: instrumentation and data: {"scriptId":"5","url":"foo.js"}.
-Paused with reason: other and data: {}.
-Paused with reason: other and data: {}.
-Paused with reason: instrumentation and data: {"scriptId":"6","url":"bar.js"}.
+Paused with reason: instrumentation and location: 5:0:0.
+resume..
+Paused with reason: other and location: 5:0:0.
+stepInto..
+Paused with reason: other and location: 5:0:0.
+stepInto..
+Paused with reason: instrumentation and location: 6:0:0.
+resume..
+Paused with reason: other and location: 6:0:0.
+stepInto..
+Paused with reason: other and location: 6:0:0.
+stepInto..
 
 Running test: testOnlyReportOtherWithEmptyDataOnce
 Paused with reason: other and data: {}.
@@ -22,7 +30,17 @@ Paused with reason: instrumentation and data: {"scriptId":"8","url":"foo.js"}.
 Paused with reason: other and data: {}.
 
 Running test: testAsyncSteppingPauseReason
-Paused with reason: instrumentation and data: {"scriptId":"9","url":"foo.js"}.
-Paused with reason: other and data: {}.
-Paused with reason: other and data: {}.
-Paused with reason: instrumentation and data: {"scriptId":"10","url":"bar.js"}.
+Paused with reason: instrumentation and location: 9:0:0.
+resume..
+Paused with reason: other and location: 9:0:0.
+stepInto..
+Paused with reason: other and location: 9:0:0.
+stepInto..
+Paused with reason: other and location: 9:0:0.
+stepInto..
+Paused with reason: instrumentation and location: 10:0:0.
+resume..
+Paused with reason: other and location: 10:0:0.
+stepInto..
+Paused with reason: other and location: 10:0:0.
+stepInto..
