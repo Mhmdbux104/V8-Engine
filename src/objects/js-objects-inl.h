@@ -283,6 +283,18 @@ int JSObject::GetEmbedderFieldsStartOffset() {
 }
 
 // static
+int JSObject::GetEmbedderFieldsEndOffset(Map map) {
+  // This isn't necessarily equal to the start of the in-object properties as
+  // there could be padding in between.
+  return GetEmbedderFieldsStartOffset(map) +
+         GetEmbedderFieldCount(map) * kEmbedderDataSlotSize;
+}
+
+int JSObject::GetEmbedderFieldsEndOffset() {
+  return GetEmbedderFieldsEndOffset(map());
+}
+
+// static
 int JSObject::GetEmbedderFieldCount(Map map) {
   int instance_size = map.instance_size();
   if (instance_size == kVariableSizeSentinel) return 0;
@@ -440,11 +452,30 @@ void JSObject::InitializeBody(Map map, int start_offset,
                               MapWord filler_map, Object undefined_filler) {
   int size = map.instance_size();
   int offset = start_offset;
+  int embedder_field_start = GetEmbedderFieldsStartOffset(map);
+
+  // fill start with references to the undefined value object
+  DCHECK_LE(offset, embedder_field_start);
+  while (offset < embedder_field_start) {
+    WRITE_FIELD(*this, offset, undefined_filler);
+    offset += kTaggedSize;
+  }
+
+  // initialize any embedder data slots
+  DCHECK_EQ(offset, embedder_field_start);
+  for (int i = 0; i < GetEmbedderFieldCount(map); i++) {
+    EmbedderDataSlot(*this, i).Initialize(undefined_filler);
+    offset += kEmbedderDataSlotSize;
+  }
+  DCHECK_EQ(offset, GetEmbedderFieldsEndOffset(map));
+
+  DCHECK_LE(offset, size);
   if (is_slack_tracking_in_progress) {
     int end_of_pre_allocated_offset =
         size - (map.UnusedPropertyFields() * kTaggedSize);
     DCHECK_LE(kHeaderSize, end_of_pre_allocated_offset);
-    // fill start with references to the undefined value object
+    DCHECK_LE(offset, end_of_pre_allocated_offset);
+    // fill pre allocated slots with references to the undefined value object
     while (offset < end_of_pre_allocated_offset) {
       WRITE_FIELD(*this, offset, undefined_filler);
       offset += kTaggedSize;
@@ -457,7 +488,7 @@ void JSObject::InitializeBody(Map map, int start_offset,
     }
   } else {
     while (offset < size) {
-      // fill with references to the undefined value object
+      // fill everything with references to the undefined value object
       WRITE_FIELD(*this, offset, undefined_filler);
       offset += kTaggedSize;
     }

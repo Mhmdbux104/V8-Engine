@@ -606,6 +606,8 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   static inline int GetEmbedderFieldsStartOffset(Map map);
   inline int GetEmbedderFieldsStartOffset();
+  static inline int GetEmbedderFieldsEndOffset(Map map);
+  inline int GetEmbedderFieldsEndOffset();
 
   static inline int GetEmbedderFieldCount(Map map);
   inline int GetEmbedderFieldCount() const;
