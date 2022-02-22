@@ -33,6 +33,23 @@
       "message": "Hey Leszek, PTAL at deserializer.cc. Thanks!",
       "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e22699_1cf67957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-22T09:59:52Z",
+      "side": 1,
+      "message": "deserializer stamp",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
