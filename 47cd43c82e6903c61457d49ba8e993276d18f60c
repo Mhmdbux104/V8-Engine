@@ -50,6 +50,80 @@
       "message": "deserializer stamp",
       "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e658fb_6cb3bcc7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-22T13:00:41Z",
+      "side": 1,
+      "message": "We could probably simplify things here in a follow-up CL\n// TODO(): consider initializing embedded data array with Smi::zero().",
+      "range": {
+        "startLine": 527,
+        "startChar": 45,
+        "endLine": 527,
+        "endChar": 62
+      },
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68660236_f3d2e27d",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-22T13:00:41Z",
+      "side": 1,
+      "message": "It would be nice if we could ensure that we\u0027ll never have to deal with write barriers here and always initialize the slot with Smi::zero. Until then maybe:\n  SLOW_DCHECK(!WriteBarrier::IsRequired(*this, initial_value));",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "202aeefb_12982768",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-22T13:00:41Z",
+      "side": 1,
+      "message": "This comment looks confusing.",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c29b5811_513f5ece",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-22T13:00:41Z",
+      "side": 1,
+      "message": "As discussed offline these methods shouldn\u0027t be necessary.",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
