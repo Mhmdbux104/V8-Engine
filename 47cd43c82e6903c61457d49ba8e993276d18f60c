@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dea6c3d_e8e1c292",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-22T13:32:13Z",
+      "side": 1,
+      "message": "So I actually tried that: https://chromium-review.googlesource.com/c/v8/v8/+/3475192 and it causes some other smaller issues. For example, some code in serializer.cc will currently call into the embedder if the slot contains an aligned pointer (which it will for Smi::zero), but Chromium won\u0027t recognize the pointer and fail a DCHECK. Shouldn\u0027t be too hard to fix though. I\u0027ll add a comment.",
+      "parentUuid": "70e658fb_6cb3bcc7",
+      "range": {
+        "startLine": 527,
+        "startChar": 45,
+        "endLine": 527,
+        "endChar": 62
+      },
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68660236_f3d2e27d",
@@ -88,6 +112,24 @@
       "writtenOn": "2022-02-22T13:00:41Z",
       "side": 1,
       "message": "It would be nice if we could ensure that we\u0027ll never have to deal with write barriers here and always initialize the slot with Smi::zero. Until then maybe:\n  SLOW_DCHECK(!WriteBarrier::IsRequired(*this, initial_value));",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ddedd1f_510f5f90",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-22T13:32:13Z",
+      "side": 1,
+      "message": "As discussed offline, left a comment instead",
+      "parentUuid": "68660236_f3d2e27d",
       "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40926812_58e8473d",
+        "filename": "src/objects/embedder-data-slot-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-22T13:32:13Z",
+      "side": 1,
+      "message": "Fair, I\u0027ll just delete it :D",
+      "parentUuid": "202aeefb_12982768",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29b5811_513f5ece",
@@ -122,6 +182,24 @@
       "writtenOn": "2022-02-22T13:00:41Z",
       "side": 1,
       "message": "As discussed offline these methods shouldn\u0027t be necessary.",
+      "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12d86ba_67e20013",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-02-22T13:32:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29b5811_513f5ece",
       "revId": "47cd43c82e6903c61457d49ba8e993276d18f60c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
