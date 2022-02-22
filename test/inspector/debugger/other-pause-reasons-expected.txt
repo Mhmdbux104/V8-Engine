@@ -1,28 +1,39 @@
 Test that all 'other' reasons are explicitly encoded on a pause event if they overlap with another reason
 
 Running test: testBreakpointPauseReason
-Paused with reason: instrumentation and data: {"scriptId":"3","url":"foo.js"}.
-Paused with reason: other and data: {}.
+Paused with reason instrumentation, data {"scriptId":"3","url":"foo.js"} and location: 3.
+Paused with reason other, data undefined and location: 3.
 
 Running test: testTriggeredPausePauseReason
-Paused with reason: instrumentation and data: {"scriptId":"4","url":"foo.js"}.
-Paused with reason: other and data: {}.
+Paused with reason instrumentation, data {"scriptId":"4","url":"foo.js"} and location: 4.
+Paused with reason other, data undefined and location: 4.
 
 Running test: testSteppingPauseReason
-Paused with reason: instrumentation and data: {"scriptId":"5","url":"foo.js"}.
-Paused with reason: other and data: {}.
-Paused with reason: other and data: {}.
-Paused with reason: instrumentation and data: {"scriptId":"6","url":"bar.js"}.
+Paused with reason instrumentation, data {"scriptId":"5","url":"foo.js"} and location: 5.
+Paused with reason other, data undefined and location: 5.
+Paused with reason other, data undefined and location: 5.
+Paused with reason instrumentation, data {"scriptId":"6","url":"bar.js"} and location: 6.
+Paused with reason other, data undefined and location: 6.
 
 Running test: testOnlyReportOtherWithEmptyDataOnce
-Paused with reason: other and data: {}.
+Paused with reason other, data undefined and location: 7.
 
 Running test: testDebuggerStatementReason
-Paused with reason: instrumentation and data: {"scriptId":"8","url":"foo.js"}.
-Paused with reason: other and data: {}.
+Paused with reason instrumentation, data {"scriptId":"8","url":"foo.js"} and location: 8.
+Paused with reason other, data undefined and location: 8.
 
 Running test: testAsyncSteppingPauseReason
-Paused with reason: instrumentation and data: {"scriptId":"9","url":"foo.js"}.
-Paused with reason: other and data: {}.
-Paused with reason: other and data: {}.
-Paused with reason: instrumentation and data: {"scriptId":"10","url":"bar.js"}.
+Paused with reason instrumentation, data {"scriptId":"9","url":"foo.js"} and location: 9.
+Paused with reason other, data undefined and location: 9.
+Paused with reason other, data undefined and location: 9.
+Paused with reason instrumentation, data {"scriptId":"10","url":"bar.js"} and location: 10.
+Paused with reason other, data undefined and location: 10.
+Paused with reason other, data undefined and location: 10.
+
+Running test: testSteppingOutPauseReason
+Paused with reason instrumentation, data {"scriptId":"11","url":"foo.js"} and location: 11.
+Paused with reason other, data undefined and location: 11.
+Paused with reason other, data undefined and location: 11.
+Paused with reason instrumentation, data {"scriptId":"12","url":"bar.js"} and location: 12.
+Paused with reason other, data undefined and location: 11.
+Paused with reason other, data undefined and location: 11.
