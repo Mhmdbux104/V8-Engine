@@ -42,12 +42,25 @@ ARCHITECTURES = {
         ArchCfg(
             triple="x86_64-unknown-linux",
             arch_define="V8_TARGET_ARCH_X64",
-            arch_options=[]),
+            arch_options=[
+                "-DV8_COMPRESS_POINTERS",
+                "-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE",
+                "-DV8_WIN64_UNWINDING_INFO",
+                "-DV8_EXTERNAL_CODE_SPACE",
+                "-DV8_SHORT_BUILTIN_CALLS",
+                "-DV8_SHARED_RO_HEAP",
+            ]),
     "arm64":
         ArchCfg(
             triple="x86_64-unknown-linux",
             arch_define="V8_TARGET_ARCH_ARM64",
-            arch_options=[],
+            arch_options=[
+                "-DV8_COMPRESS_POINTERS",
+                "-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE",
+                "-DV8_EXTERNAL_CODE_SPACE",
+                "-DV8_SHORT_BUILTIN_CALLS",
+                "-DV8_SHARED_RO_HEAP",
+            ],
         ),
 }
 
@@ -79,7 +92,7 @@ def MakeClangCommandLine(plugin, plugin_args, arch_cfg, clang_bin_dir,
 
   return ([
       os.path.join(clang_bin_dir, "clang++"),
-      "-std=c++14",
+      "-std=c++17",
       "-c",
       "-Xclang",
       "-load",
@@ -95,11 +108,21 @@ def MakeClangCommandLine(plugin, plugin_args, arch_cfg, clang_bin_dir,
       "-Xclang",
       arch_cfg.triple,
       "-fno-exceptions",
+      "-Wno-everything",
       "-D",
       arch_cfg.arch_define,
       "-DENABLE_DEBUGGER_SUPPORT",
-      "-DV8_INTL_SUPPORT",
+      "-DDEBUG",
+      "-DV8_ADVANCED_BIGINT_ALGORITHMS",
+      "-DV8_ALLOCATION_FOLDING",
+      "-DV8_ALLOCATION_SITE_TRACKING",
+      "-DV8_ATOMIC_OBJECT_FIELD_WRITES",
+      "-DV8_ENABLE_LAZY_SOURCE_POSITIONS",
+      "-DV8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH",
       "-DV8_ENABLE_WEBASSEMBLY",
+      "-DV8_GC_MOLE",
+      "-DV8_INTL_SUPPORT",
+      "-DV8_USE_EXTERNAL_STARTUP_DATA",
       "-I./",
       "-Iinclude/",
       "-Iout/build/gen",
@@ -151,7 +174,7 @@ def InvokeClangPluginForEachFile(
                                   clang_plugins_dir)
   verbose = flags["verbose"]
   if flags["sequential"]:
-    log("** Sequential execution.")
+    log("## Sequential execution.")
     for filename in filenames:
       log("-- {}", filename)
       returncode, stdout, stderr = InvokeClangPluginForFile(
@@ -161,7 +184,7 @@ def InvokeClangPluginForEachFile(
         sys.exit(returncode)
       yield filename, stdout, stderr
   else:
-    log("** Parallel execution.")
+    log("## Parallel execution.")
     cpus = cpu_count()
     input_queue = queue.Queue()
     output_queue = queue.Queue()
@@ -328,7 +351,6 @@ IS_SPECIAL_WITH_ALLOW_LIST = MergeRegexp({
 
 
 class GCSuspectsCollector:
-
   def __init__(self, flags):
     self.gc = {}
     self.gc_caused = collections.defaultdict(lambda: [])
@@ -370,7 +392,7 @@ class GCSuspectsCollector:
     return self.funcs[name]
 
   def Propagate(self):
-    log("** Propagating GC information")
+    log("## Propagating GC information")
 
     def mark(funcname, callers):
       for caller in callers:
@@ -390,7 +412,7 @@ def GenerateGCSuspects(arch, files, arch_cfg, flags, clang_bin_dir,
   # Reset the global state.
   collector = GCSuspectsCollector(flags)
 
-  log("** Building GC Suspects for {}", arch)
+  log("## Building GC Suspects for {}", arch)
   for filename, stdout, stderr in InvokeClangPluginForEachFile(
       files, "dump-callees", [], arch_cfg, flags, clang_bin_dir,
       clang_plugins_dir):
@@ -412,7 +434,7 @@ def GenerateGCSuspects(arch, files, arch_cfg, flags, clang_bin_dir,
       out.write("  ],\n")
     out.write("}\n")
 
-  log("** GCSuspects generated for {}", arch)
+  log("## GCSuspects generated for {}", arch)
 
 
 # ------------------------------------------------------------------------------
@@ -431,31 +453,27 @@ def CheckCorrectnessForArch(arch, for_test, flags, clang_bin_dir,
     GenerateGCSuspects(arch, files, arch_cfg, flags, clang_bin_dir,
                        clang_plugins_dir)
   else:
-    log("** Reusing GCSuspects for {}", arch)
+    log("## Reusing GCSuspects for {}", arch)
 
   processed_files = 0
   errors_found = False
   output = ""
 
   log(
-      "** Searching for evaluation order problems{} for {}",
+      "## Searching for evaluation order problems{} for {}",
       " and dead variables" if flags["dead_vars"] else "",
       arch,
   )
   plugin_args = []
   if flags["dead_vars"]:
     plugin_args.append("--dead-vars")
-  if flags["verbose_trace"]:
+  if flags["verbose"]:
     plugin_args.append("--verbose")
+  if flags["verbose_trace"]:
+    plugin_args.append("--verbose-trace")
   for filename, stdout, stderr in InvokeClangPluginForEachFile(
-      files,
-      "find-problems",
-      plugin_args,
-      arch_cfg,
-      flags,
-      clang_bin_dir,
-      clang_plugins_dir,
-  ):
+      files, "find-problems", plugin_args, arch_cfg, flags, clang_bin_dir,
+      clang_plugins_dir):
     processed_files = processed_files + 1
     if not errors_found:
       errors_found = re.search("^[^:]+:\d+:\d+: (warning|error)", stderr,
@@ -466,7 +484,7 @@ def CheckCorrectnessForArch(arch, for_test, flags, clang_bin_dir,
       sys.stdout.write(stderr)
 
   log(
-      "** Done processing {} files. {}",
+      "## Done processing {} files. {}",
       processed_files,
       "Errors found" if errors_found else "No errors found",
   )
@@ -475,12 +493,14 @@ def CheckCorrectnessForArch(arch, for_test, flags, clang_bin_dir,
 
 
 def TestRun(flags, clang_bin_dir, clang_plugins_dir):
-  log("** Test Run")
+  if not flags["test_run"]:
+    return True
+  log("## Test Run")
   errors_found, output = CheckCorrectnessForArch("x64", True, flags,
                                                  clang_bin_dir,
                                                  clang_plugins_dir)
   if not errors_found:
-    log("** Test file should produce errors, but none were found. Output:")
+    log("## Test file should produce errors, but none were found. Output:")
     log(output)
     return False
 
@@ -489,7 +509,7 @@ def TestRun(flags, clang_bin_dir, clang_plugins_dir):
     expectations = exp_file.read()
 
   if output != expectations:
-    log("** Output mismatch from running tests. Please run them manually.")
+    log("## Output mismatch from running tests. Please run them manually.")
 
     for line in difflib.unified_diff(
         expectations.splitlines(),
@@ -507,14 +527,15 @@ def TestRun(flags, clang_bin_dir, clang_plugins_dir):
 
     return False
 
-  log("** Tests ran successfully")
+  log("## Tests ran successfully")
   return True
 
 
+# =============================================================================
 def main(args):
   DIR = os.path.dirname(args[0])
 
-  clang_bin_dir = os.getenv("CLANG_BIN")
+  clang_bin_dir = os.getenv("CLANG_BIN") or "tools/gcmole/gcmole-tools/bin"
   clang_plugins_dir = os.getenv("CLANG_PLUGINS")
 
   if not clang_bin_dir or clang_bin_dir == "":
@@ -538,6 +559,7 @@ def main(args):
       # causing GC. Currently used to reduce number of false positives in dead
       # variables analysis. See TODO for ALLOWLIST
       "allowlist": True,
+      "test_run": True,
   }
   pos_args = []
 
@@ -553,7 +575,6 @@ def main(args):
         fatal("Unknown flag: {}", flag)
     else:
       pos_args.append(arg)
-
   archs = pos_args if len(pos_args) > 0 else ["ia32", "arm", "x64", "arm64"]
 
   any_errors_found = False
@@ -563,7 +584,6 @@ def main(args):
     for arch in archs:
       if not ARCHITECTURES[arch]:
         fatal("Unknown arch: {}", arch)
-
       errors_found, output = CheckCorrectnessForArch(arch, False, flags,
                                                      clang_bin_dir,
                                                      clang_plugins_dir)
