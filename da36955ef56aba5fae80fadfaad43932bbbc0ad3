@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9c0f28_8fa4cc3f",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-02-22T06:35:35Z",
+      "side": 1,
+      "message": "objectToProtocolValue is defined in value-mirror.h",
+      "parentUuid": "57c1ccdf_f4f0327b",
+      "revId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c208ff2_0a496d7b",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "I think the optimal solution is to stop using v8::Object and v8::debug::WeakMap all together and instead use an EmpheronTable (which is context independent) to store the exception metadata.",
       "parentUuid": "6c208ff2_0a496d7b",
+      "range": {
+        "startLine": 524,
+        "startChar": 17,
+        "endLine": 524,
+        "endChar": 54
+      },
+      "revId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed2f28c_2d7f7d81",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-02-22T06:35:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure I fully understand. The exception metadata is already a `v8::Global\u003cv8::debug::EphemeronTable\u003e`. The context here and above is used for handle creation.",
+      "parentUuid": "7209a1e8_e1058fdf",
       "range": {
         "startLine": 524,
         "startChar": 17,
