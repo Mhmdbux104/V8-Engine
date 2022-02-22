@@ -414,6 +414,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f149bdee_d2311ae5",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-22T13:25:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2dd29c92_afd1dcf4",
+      "range": {
+        "startLine": 234,
+        "startChar": 61,
+        "endLine": 234,
+        "endChar": 78
+      },
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4624ce7_618b91bc",
@@ -498,6 +522,24 @@
       "side": 1,
       "message": "Yes, I can add more tests on this. Just to mention that we already have it covered in test262:\n\nhttps://github.com/tc39/test262/blob/main/test/built-ins/ShadowRealm/prototype/evaluate/throws-syntaxerror-on-bad-syntax.js\n\nLike said, here we just change the prototype of the SyntaxError thrown to the one in the caller context. So I take the notes as \"the pending message is not changed\".",
       "parentUuid": "2932b627_5271d43c",
+      "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c67a993_13db6a3d",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-22T13:25:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c0895434_bd7e5097",
       "revId": "fd4899a86a8bd3f09bcc3cd29c53c9d779d73563",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
