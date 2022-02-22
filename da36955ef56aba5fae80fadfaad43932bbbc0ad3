@@ -122,68 +122,30 @@
       },
       "revId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
-    }
-  ],
-  "submitRequirementResults": [
-    {
-      "submitRequirement": {
-        "name": "Code-Review",
-        "description": {
-          "value": "Submit requirement for the \u0027Code-Review\u0027 label"
-        },
-        "applicabilityExpression": {},
-        "submittabilityExpression": {
-          "expressionString": "label:Code-Review\u003dMAX,user\u003dnon_uploader -label:Code-Review\u003dMIN"
-        },
-        "overrideExpression": {
-          "value": {
-            "expressionString": "label:Bot-Commit\u003d+1"
-          }
-        },
-        "allowOverrideInChildProjects": true
-      },
-      "applicabilityExpressionResult": {},
-      "submittabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Code-Review=MAX,user=non_uploader -label:Code-Review=MIN"},"status":"PASS","errorMessage":{"value":null},"passingAtoms":["label:Code-Review=MAX,user=non_uploader"],"failingAtoms":["label:Code-Review=MIN"]}
-      },
-      "overrideExpressionResult": {
-        "value": {"expression":{"expressionString":"label:Bot-Commit=+1"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["label:Bot-Commit=+1"]}
-      },
-      "patchSetCommitId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
-      "legacy": {
-        "value": false
-      },
-      "forced": {},
-      "hidden": {}
     },
     {
-      "submitRequirement": {
-        "name": "Verified",
-        "description": {
-          "value": "Submit requirement for the \u0027Verified\u0027 label"
-        },
-        "applicabilityExpression": {
-          "value": {
-            "expressionString": "is:false"
-          }
-        },
-        "submittabilityExpression": {
-          "expressionString": "is:true"
-        },
-        "overrideExpression": {},
-        "allowOverrideInChildProjects": true
+      "unresolved": true,
+      "key": {
+        "uuid": "cd19a85f_379f52a6",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
       },
-      "applicabilityExpressionResult": {
-        "value": {"expression":{"expressionString":"is:false"},"status":"FAIL","errorMessage":{"value":null},"passingAtoms":[],"failingAtoms":["is:false"]}
+      "lineNbr": 524,
+      "author": {
+        "id": 1183894
       },
-      "submittabilityExpressionResult": {},
-      "overrideExpressionResult": {},
-      "patchSetCommitId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
-      "legacy": {
-        "value": false
+      "writtenOn": "2022-02-22T08:05:55Z",
+      "side": 1,
+      "message": "But we still store the metadata in an `Object`, which is per-context.",
+      "parentUuid": "7ed2f28c_2d7f7d81",
+      "range": {
+        "startLine": 524,
+        "startChar": 17,
+        "endLine": 524,
+        "endChar": 54
       },
-      "forced": {},
-      "hidden": {}
+      "revId": "da36955ef56aba5fae80fadfaad43932bbbc0ad3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
