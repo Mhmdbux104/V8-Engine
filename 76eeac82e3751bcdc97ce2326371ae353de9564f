@@ -121,6 +121,30 @@
       },
       "revId": "76eeac82e3751bcdc97ce2326371ae353de9564f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c07c5b_bd4348ac",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-22T21:46:52Z",
+      "side": 1,
+      "message": "Update: We currently do invoke the weak callback (`kParameter`) too late to allow copying out on-heap data. Specifically, we invoke the callbacks after starting sweeping, so any dead object you look at may already be reclaimed. For `kFinalizer` this is a not a problem as it resurrects the objects.\n\nI will look into changing the timing as we already don\u0027t allow allocation from the callbacks and I don\u0027t see why we couldn\u0027t invoke them earlier to allow inspecting the heap.\n\nWill do this separately though, so this fix here can go in as is.",
+      "parentUuid": "0acc9a8f_250721b7",
+      "range": {
+        "startLine": 1988,
+        "startChar": 1,
+        "endLine": 1988,
+        "endChar": 38
+      },
+      "revId": "76eeac82e3751bcdc97ce2326371ae353de9564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
