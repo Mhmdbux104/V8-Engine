@@ -1326,6 +1326,12 @@ void BaselineCompiler::VisitIntrinsicCopyDataProperties(
   CallBuiltin<Builtin::kCopyDataProperties>(args);
 }
 
+void BaselineCompiler::VisitIntrinsicCopyDataPropertiesWithExcludedProperties(
+    interpreter::RegisterList args) {
+  CallBuiltin<Builtin::kCopyDataPropertiesWithExcludedProperties_Baseline>(
+      args);
+}
+
 void BaselineCompiler::VisitIntrinsicCreateIterResultObject(
     interpreter::RegisterList args) {
   CallBuiltin<Builtin::kCreateIterResultObject>(args);
