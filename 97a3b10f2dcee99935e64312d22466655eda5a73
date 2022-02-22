@@ -33,6 +33,24 @@
       "message": "I saw these kinda changes fly by in the past days; for adding owners don\u0027t we usually 1) add (more than one) existing owners as reviewers and 2) have done some work on the component? Otherwise, OWNERS truly feel a bit meaningless.",
       "revId": "97a3b10f2dcee99935e64312d22466655eda5a73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "133d29f1_fee776d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-22T15:19:59Z",
+      "side": 1,
+      "message": "\u003e OWNERS truly feel a bit meaningless.\n\nHit the nail on the head.",
+      "parentUuid": "ee7239f9_549a10e7",
+      "revId": "97a3b10f2dcee99935e64312d22466655eda5a73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
