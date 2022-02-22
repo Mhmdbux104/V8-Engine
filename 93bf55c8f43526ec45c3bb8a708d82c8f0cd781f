@@ -50,6 +50,23 @@
       "message": "adding cbruni for src/codegen/OWNERS",
       "revId": "93bf55c8f43526ec45c3bb8a708d82c8f0cd781f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54aae10_6e6700b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-22T09:07:37Z",
+      "side": 1,
+      "message": "Update:\n\nWe\u0027ve decided to not do more CSA -\u003e Torque porting until we\u0027ve clarified our long-term strategy regarding builtins. For that we\u0027ll need to gather more data, so it\u0027ll take a non-trivial amount of time. At this point, we\u0027ve decided to not land more CSA -\u003e Torque porting CLs.\n\nSorry for the extra work you\u0027ve done in this area, the timing of your CLs regarding this was very unfortunate.",
+      "revId": "93bf55c8f43526ec45c3bb8a708d82c8f0cd781f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
