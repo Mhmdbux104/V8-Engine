@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40f65f1_fbe4dbc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-22T15:09:28Z",
+      "side": 1,
+      "message": "PTAL (for now some additional wasm hackery to make it work locally on x64/arm64)",
+      "revId": "dd9a5ec58e206bbef4ec6c226281e38c79f82d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
