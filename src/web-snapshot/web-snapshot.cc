@@ -1346,7 +1346,7 @@ void WebSnapshotDeserializer::DeserializeMaps() {
     descriptors->Sort();
 
     Handle<Map> map = isolate_->factory()->NewMap(
-        JS_OBJECT_TYPE, JSObject::kHeaderSize * kTaggedSize, HOLEY_ELEMENTS, 0);
+        JS_OBJECT_TYPE, JSObject::kHeaderSize, HOLEY_ELEMENTS, 0);
     map->InitializeDescriptors(isolate_, *descriptors);
     // TODO(v8:11525): Set 'constructor'.
 
