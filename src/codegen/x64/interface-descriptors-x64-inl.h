@@ -169,6 +169,13 @@ constexpr auto CallTrampolineDescriptor::registers() {
   // rdi : the target to call
   return RegisterArray(rdi, rax);
 }
+// static
+constexpr auto
+CopyDataPropertiesWithExcludedProperties_BaselineDescriptor::registers() {
+  // rax : number of arguments
+  // rdi : the target to call
+  return RegisterArray(rdi, rax);
+}
 
 // static
 constexpr auto CallVarargsDescriptor::registers() {
