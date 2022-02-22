@@ -145,6 +145,14 @@ constexpr auto CallTrampolineDescriptor::registers() {
 }
 
 // static
+constexpr auto
+CopyDataPropertiesWithExcludedProperties_BaselineDescriptor::registers() {
+  // eax : number of arguments
+  // edi : the target to call
+  return RegisterArray(edi, eax);
+}
+
+// static
 constexpr auto CallVarargsDescriptor::registers() {
   // eax : number of arguments (on the stack)
   // edi : the target to call

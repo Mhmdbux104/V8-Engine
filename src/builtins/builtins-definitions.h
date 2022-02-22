@@ -315,6 +315,10 @@ namespace internal {
   /* ES #sec-copydataproperties */                                             \
   TFS(CopyDataProperties, kTarget, kSource)                                    \
   TFS(SetDataProperties, kTarget, kSource)                                     \
+  TFS(CopyDataPropertiesWithExcludedProperties, kSource,                       \
+      kExcludedPropertyCount, kExcludedPropertyBase)                           \
+  TFC(CopyDataPropertiesWithExcludedProperties_Baseline,                       \
+      CopyDataPropertiesWithExcludedProperties_Baseline)                       \
                                                                                \
   /* Abort */                                                                  \
   TFC(Abort, Abort)                                                            \
