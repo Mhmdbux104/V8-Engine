@@ -33,6 +33,24 @@
       "message": "Seems reasonable to me given the serialization/deserialization work, as Jakob said let\u0027s get a few more +1s on this though (I guess Jakob\u0027s and Toon\u0027s)/",
       "revId": "3c7be5b663d98032d9617970dfb946ad31ad390f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e79c4b8_58444e8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-22T15:20:58Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "6362af09_d59f1c77",
+      "revId": "3c7be5b663d98032d9617970dfb946ad31ad390f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
