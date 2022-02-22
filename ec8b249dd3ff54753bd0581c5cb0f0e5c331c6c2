@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf432e0_52945367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-22T17:18:31Z",
+      "side": 1,
+      "message": "Thanks for taking a look.",
+      "revId": "ec8b249dd3ff54753bd0581c5cb0f0e5c331c6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "736223b8_f6f98f31",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-02-21T23:24:16Z",
       "side": 1,
       "message": "Can this just be a `std::set\u003cWeakCallbackItem\u003e`? You never actually use the key.\nFor full GCs we use the key to check that the object is live, but here you assume it is.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "ec8b249dd3ff54753bd0581c5cb0f0e5c331c6c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b603de_c4d13074",
+        "filename": "src/heap/cppgc/remembered-set.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-22T17:18:31Z",
+      "side": 1,
+      "message": "It could be, but we would have to define operator\u003c for WeakCallbackItem. We can do that, however, I\u0027m not sure that this is better.",
+      "parentUuid": "736223b8_f6f98f31",
       "range": {
         "startLine": 54,
         "startChar": 2,
