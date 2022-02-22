@@ -16,6 +16,23 @@
       "message": "leszeks@ owner PTAL src/snapshot",
       "revId": "f690b305e2cdfe6f2dcaa0495973907de605222d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd2be5c_4039864f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-22T15:21:08Z",
+      "side": 1,
+      "message": "serializer lgtm",
+      "revId": "f690b305e2cdfe6f2dcaa0495973907de605222d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
