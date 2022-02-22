@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d038163_31f97756",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-22T20:29:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "76eeac82e3751bcdc97ce2326371ae353de9564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b790889_f9aab569",
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "That\u0027s blocked on some SLOW_DCHECKs failing (same as with changing `kFinalizer` to `kParameter`). Already talked to Michael about that last week.",
       "parentUuid": "1b790889_f9aab569",
+      "range": {
+        "startLine": 1988,
+        "startChar": 1,
+        "endLine": 1988,
+        "endChar": 38
+      },
+      "revId": "76eeac82e3751bcdc97ce2326371ae353de9564f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0acc9a8f_250721b7",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-02-22T20:29:34Z",
+      "side": 1,
+      "message": "I am investigating this now. The CL is fine either way though to fix the bug.",
+      "parentUuid": "7793bdcb_c0d5b357",
       "range": {
         "startLine": 1988,
         "startChar": 1,
