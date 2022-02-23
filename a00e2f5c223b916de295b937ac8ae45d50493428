@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4257b69d_c6f5f294",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T11:47:26Z",
+      "side": 1,
+      "message": "When v8_enable_verify_csa \u003d true, csa verify will fail because runtime function only accept Object args, and excluded_properties is cast to Object to pass in runtime function. I don\u0027t find some good way to fix this, Could you please give me some guide? Thanks very much!\n```\n#\n# Fatal error in ../../src/compiler/machine-graph-verifier.cc, line 977\n# TypeError: node #2532:TailCall[Code:CopyDataPropertiesWithExcludedPropertiesOnStack:r1s3i7f0] has wrong type for:\n * input 3 (3:Parameter[2]) has a kRepWord64 representation (expected: kRepTagged).\n#     Current block: id:16 \u003c\u003d id:218 \u003c\u003d id:0\n#\n#     Specify option --csa-trap-on-node\u003dCopyDataPropertiesWithExcludedPropertiesOnStack,2532 for debugging.\n#\n#\n#\n#FailureMessage Object: 0x7ffeea721760\n```",
+      "range": {
+        "startLine": 904,
+        "startChar": 2,
+        "endLine": 908,
+        "endChar": 43
+      },
+      "revId": "a00e2f5c223b916de295b937ac8ae45d50493428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
