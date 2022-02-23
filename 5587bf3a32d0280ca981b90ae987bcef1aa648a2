@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbd5eaee_83b7eed8",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-23T00:00:00Z",
+      "side": 1,
+      "message": "My explanation was a bit indirect. Put another way, the only way to get a non-callable value if the initial value is itself callable is via a revoked proxy, since bound function are only ever created on callables.",
+      "parentUuid": "76e21960_83c8ad32",
+      "revId": "5587bf3a32d0280ca981b90ae987bcef1aa648a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8221d558_d0a7b4e9",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
