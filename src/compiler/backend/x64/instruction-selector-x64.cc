@@ -2405,6 +2405,33 @@ void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
 
 }  // namespace
 
+// Used instead of CanCover in VisitWordCompareZero: even if CanCover(user,
+// node) returns false, if |node| is a comparison, then it does not require any
+// registers, and can thus be covered by |user| (at least if |cont| is a
+// branch).
+bool CanGenerate(InstructionSelector* selector, Node* user, Node* node,
+                 FlagsContinuation* cont) {
+  if (selector->CanCover(user, node)) {
+    return true;
+  }
+  // Checking if |cont| is a branch and |node| is a comparison. If so, it
+  // doesn't required any registers, and, as such, it can always be covered by
+  // |user|.
+  if (!cont->IsBranch()) {
+    return false;
+  }
+  switch (node->opcode()) {
+#define CHECK_CMP_OP(op) \
+  case IrOpcode::k##op:  \
+    return true;
+    MACHINE_COMPARE_BINOP_LIST(CHECK_CMP_OP)
+#undef CHECK_CMP_OP
+    default:
+      break;
+  }
+  return false;
+}
+
 // Shared routine for word comparison against zero.
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
@@ -2418,7 +2445,7 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
     cont->Negate();
   }
 
-  if (CanCover(user, value)) {
+  if (CanGenerate(this, user, value, cont)) {
     switch (value->opcode()) {
       case IrOpcode::kWord32Equal:
         cont->OverwriteAndNegateIfEqual(kEqual);
@@ -2438,7 +2465,7 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       case IrOpcode::kWord64Equal: {
         cont->OverwriteAndNegateIfEqual(kEqual);
         Int64BinopMatcher m(value);
-        if (m.right().Is(0)) {
+        if (m.right().Is(0) && CanCover(user, value)) {
           // Try to combine the branch with a comparison.
           Node* const eq_user = m.node();
           Node* const eq_value = m.left().node();
@@ -2548,7 +2575,6 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
         break;
     }
   }
-
   // Branch could not be combined with a compare, emit compare against 0.
   VisitCompareZero(this, user, value, kX64Cmp32, cont);
 }
