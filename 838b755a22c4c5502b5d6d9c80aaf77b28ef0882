@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51cf1733_5e49982c",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T08:57:40Z",
+      "side": 0,
+      "message": "Is alignment no longer necessary? Or is the header guaranteed to be aligned? If it\u0027s the latter, please add a dcheck; if it\u0027s a former, maybe add a comment?",
+      "range": {
+        "startLine": 1042,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 59
+      },
+      "revId": "838b755a22c4c5502b5d6d9c80aaf77b28ef0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
