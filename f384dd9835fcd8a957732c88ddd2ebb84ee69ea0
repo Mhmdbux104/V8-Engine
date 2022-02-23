@@ -70,6 +70,29 @@
       "parentUuid": "ef570d91_62b3e04e",
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07a67370_afb14c8b",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T19:03:30Z",
+      "side": 1,
+      "message": "I just noticed you seem to be enabling the FP params support only for the actual hardware and not for the simulator. I\u0027m trying to reproduce it on a simulator build with the following GN args (similar to what I had to use for arm64):\n\n    target_cpu \u003d \"x64\"\n    v8_target_cpu \u003d \"loong64\"\n    v8_current_cpu \u003d \"loong64\"\n\nStill, it looks like the `test-run-machops/RunCallDoubleCFunction10` unittest is not defined for this configuration. Is there some build arg that I\u0027m missing or is it impossible to use it with the simulator currently?",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
