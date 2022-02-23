@@ -22,6 +22,30 @@
       },
       "revId": "838b755a22c4c5502b5d6d9c80aaf77b28ef0882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b18af6fe_9d300654",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-02-23T11:16:56Z",
+      "side": 0,
+      "message": "The header size might or might not be aligned but the alignment of the object itself is not guaranteed because of many reasons (see http://crbug/v8/8875), so this attempt to add some padding doesn\u0027t help anything. \nGiven that we don\u0027t do embedder fields alignment for all the other JSObjects\nI think adding any comments here would be confusing. The issue should rather be fixed somewhere else: in the header size computation or by introducing a helper function that computes the \"embedder fields start\" offset.",
+      "parentUuid": "51cf1733_5e49982c",
+      "range": {
+        "startLine": 1042,
+        "startChar": 0,
+        "endLine": 1045,
+        "endChar": 59
+      },
+      "revId": "838b755a22c4c5502b5d6d9c80aaf77b28ef0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
