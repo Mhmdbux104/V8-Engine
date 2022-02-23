@@ -33,6 +33,24 @@
       "message": "Please see the update re: torque ports at crrev.com/c/3473992.",
       "revId": "8c215318e0f17de1d737ade5c885eecf6e14270c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d6336c_b31ad929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T08:34:08Z",
+      "side": 1,
+      "message": "get it, I will abandon it.",
+      "parentUuid": "75cb0806_fd021399",
+      "revId": "8c215318e0f17de1d737ade5c885eecf6e14270c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
