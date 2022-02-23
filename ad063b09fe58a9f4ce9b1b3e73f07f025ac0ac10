@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38d86669_603a20cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-23T09:51:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50dbcbce_d082f2e8",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 35
+      },
+      "revId": "ad063b09fe58a9f4ce9b1b3e73f07f025ac0ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1c518120_7e89de2c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -77,6 +101,30 @@
       "writtenOn": "2022-02-22T20:21:48Z",
       "side": 1,
       "message": "(For a separate CL)\n\nI realized while grepping through the code that `Visitor::RegisterWeakCallback()` is never called directly from Blink anymore. I think we should try to make this one protected as you need the guarantee that `item.parameter` points to a valid heap object (which is only guaranteed by using `Visitor::RegisterWeakCallbackMethod\u003c\u003e()`.",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "ad063b09fe58a9f4ce9b1b3e73f07f025ac0ac10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4450f4_f287ba77",
+        "filename": "src/heap/cppgc/remembered-set.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-02-23T09:51:10Z",
+      "side": 1,
+      "message": "SG!",
+      "parentUuid": "fe905daf_4bec1465",
       "range": {
         "startLine": 87,
         "startChar": 50,
