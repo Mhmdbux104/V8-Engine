@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa57d727_f5d0a859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-23T12:47:34Z",
+      "side": 1,
+      "message": "thanks for working on this!",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba787fe_13de380f",
@@ -105,6 +122,29 @@
         "startChar": 46,
         "endLine": 11,
         "endChar": 51
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d97217_c20dd7e1",
+        "filename": "src/builtins/array-includes.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-23T12:47:34Z",
+      "side": 1,
+      "message": "Looks like this is copied from Array.prototype.every ( https://tc39.es/ecma262/#sec-array.prototype.every ), which does:\n\n5. Repeat, while k \u003c len,\na. Let Pk be ! ToString(𝔽(k)).\nb. Let kPresent be ? HasProperty(O, Pk).\nc. If kPresent is true, then\ni. Let kValue be ? Get(O, Pk).\n\nHowever, Array.prototype.includes ( https://tc39.es/ecma262/#sec-array.prototype.includes ) does *not* call HasProperty:\n\n10. Repeat, while k \u003c len,\na. Let elementK be ? Get(O, ! ToString(𝔽(k))).\nb. If SameValueZero(searchElement, elementK) is true, return true.\nc. Set k to k + 1.\n\n\n-\u003e why HasProperty here?\n\nI\u0027m not sure whether this is observable; if the receiver is a Proxy which can intercept hasproperty, can we even end up here? Or is there some way to observe the difference? If yes, a regression test would be nice.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 55
       },
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -248,6 +288,29 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "nit:\n\n Bind(\u0026out):\n return variant \u003d\u003d foo \n   ? PhiAt\u003cBoolean\u003e\n   : PhiAt\u003cNumber\u003e",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc37d1a2_81eaf5a2",
+        "filename": "test/js-perf-test/JSTests2.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-23T12:47:34Z",
+      "side": 1,
+      "message": "Nit: the formatting is inconsistent here",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 17
+      },
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
