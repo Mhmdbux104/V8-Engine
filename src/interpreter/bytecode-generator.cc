@@ -4297,7 +4297,8 @@ void BytecodeGenerator::BuildDestructuringArrayAssignment(
 // rest_runtime_callargs[2] = temp1;
 // a() = value[temp1];
 //
-// b.c = %CopyDataPropertiesWithExcludedProperties.call(rest_runtime_callargs);
+// b.c =
+// %CopyDataPropertiesWithExcludedPropertiesOnStack.call(rest_runtime_callargs);
 void BytecodeGenerator::BuildDestructuringObjectAssignment(
     ObjectLiteral* pattern, Token::Value op,
     LookupHoistingMode lookup_hoisting_mode) {
@@ -4307,13 +4308,17 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
   Register value;
   RegisterList rest_runtime_callargs;
   if (pattern->has_rest_property()) {
-    rest_runtime_callargs =
-        register_allocator()->NewRegisterList(pattern->properties()->length());
+    rest_runtime_callargs = register_allocator()->NewRegisterList(
+        pattern->properties()->length() + 1);
     value = rest_runtime_callargs[0];
+    builder()->StoreAccumulatorInRegister(value);
+
+    builder()->LoadLiteral(pattern->properties()->length() - 1);
+    builder()->StoreAccumulatorInRegister(rest_runtime_callargs[1]);
   } else {
     value = register_allocator()->NewRegister();
+    builder()->StoreAccumulatorInRegister(value);
   }
-  builder()->StoreAccumulatorInRegister(value);
 
   // if (value === null || value === undefined)
   //   throw new TypeError(kNonCoercible);
@@ -4372,7 +4377,7 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
       }
       if (pattern->has_rest_property() || !value_name) {
         if (pattern->has_rest_property()) {
-          value_key = rest_runtime_callargs[i + 1];
+          value_key = rest_runtime_callargs[i + 2];
         } else {
           value_key = register_allocator()->NewRegister();
         }
@@ -4403,8 +4408,9 @@ void BytecodeGenerator::BuildDestructuringObjectAssignment(
       DCHECK_EQ(i, pattern->properties()->length() - 1);
       DCHECK(!value_key.is_valid());
       DCHECK_NULL(value_name);
-      builder()->CallRuntime(Runtime::kCopyDataPropertiesWithExcludedProperties,
-                             rest_runtime_callargs);
+      builder()->CallRuntime(
+          Runtime::kInlineCopyDataPropertiesWithExcludedPropertiesOnStack,
+          rest_runtime_callargs);
     } else if (value_name) {
       builder()->LoadNamedProperty(
           value, value_name, feedback_index(feedback_spec()->AddLoadICSlot()));
