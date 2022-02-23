@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3f62ee9_f5904283",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T11:41:39Z",
+      "side": 1,
+      "message": "Thanks for the review! I have changed it to pass in a stack pointer and call CopyDataPropertiesWithExcludedPropertiesOnStack builtin directly. And I added a new method RegisterFrameAddress to get the excluded properties base address.",
+      "parentUuid": "02e57067_7fbbfdce",
+      "range": {
+        "startLine": 1331,
+        "startChar": 23,
+        "endLine": 1331,
+        "endChar": 73
+      },
+      "revId": "82796234a5de9dcc8627e186ce2775f822cda075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69a3aefb_6e85e192",
         "filename": "src/builtins/builtins-internal-gen.cc",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-22T15:17:44Z",
       "side": 1,
       "message": "you could merge the two sides of this branch a bit with:\n\n    if (target.has_value()) {\n      target \u003d AllocateJsObjectTarget(context);\n    }\n    if (use_set) {\n      ...\n    } else {\n      ForEachEnumerableOwnProperty(\n          context, source_map, CAST(source), kEnumerationOrder,\n          [\u003d](TNode\u003cName\u003e key, TNode\u003cObject\u003e value) {\n            Label skip(this);\n            if (excluded_property_base.has_value) {\n              BuildFastLoop\u003cIntPtrT\u003e(\n                  ...\n              );\n            }\n            CallBuiltin(Builtin::kSetPropertyInLiteral, context,\n                        target.value(), key, value);\n            Goto(\u0026skip);\n            Bind(\u0026skip);\n          },\n          if_runtime);\n    }",
+      "range": {
+        "startLine": 837,
+        "startChar": 8,
+        "endLine": 837,
+        "endChar": 49
+      },
+      "revId": "82796234a5de9dcc8627e186ce2775f822cda075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953ffc73_bbdc9cc7",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69a3aefb_6e85e192",
       "range": {
         "startLine": 837,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1e096f_cfdebe82",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660bd27b_5fa3ca8f",
+      "range": {
+        "startLine": 928,
+        "startChar": 9,
+        "endLine": 928,
+        "endChar": 32
+      },
+      "revId": "82796234a5de9dcc8627e186ce2775f822cda075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "056ed6a1_7504a467",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e3971d_9f5fbd32",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "056ed6a1_7504a467",
+      "range": {
+        "startLine": 102,
+        "startChar": 19,
+        "endLine": 102,
+        "endChar": 69
+      },
+      "revId": "82796234a5de9dcc8627e186ce2775f822cda075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "111f12dc_49985b86",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-02-22T15:17:44Z",
       "side": 1,
       "message": "can you add a note here why this is going backwards?",
+      "range": {
+        "startLine": 1313,
+        "startChar": 0,
+        "endLine": 1313,
+        "endChar": 54
+      },
+      "revId": "82796234a5de9dcc8627e186ce2775f822cda075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d323a1_2f8b157c",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T11:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111f12dc_49985b86",
       "range": {
         "startLine": 1313,
         "startChar": 0,
