@@ -22,6 +22,30 @@
       },
       "revId": "6c3c10a2fbae49df52b9223653bbf241c55c30c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf61d10a_5d529b91",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-02-23T16:36:38Z",
+      "side": 1,
+      "message": "It\u0027s now CanCoverForCompareZero.",
+      "parentUuid": "c7c3989c_ded9a90e",
+      "range": {
+        "startLine": 2408,
+        "startChar": 5,
+        "endLine": 2408,
+        "endChar": 16
+      },
+      "revId": "6c3c10a2fbae49df52b9223653bbf241c55c30c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
