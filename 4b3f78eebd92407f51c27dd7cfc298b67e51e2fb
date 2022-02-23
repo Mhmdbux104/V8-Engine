@@ -16,6 +16,23 @@
       "message": "Addressed the comments, thanks for having a look Jaro!",
       "revId": "4b3f78eebd92407f51c27dd7cfc298b67e51e2fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e662f4ae_0906e2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2022-02-23T10:34:58Z",
+      "side": 1,
+      "message": "Thanks you, still LGTM.",
+      "revId": "4b3f78eebd92407f51c27dd7cfc298b67e51e2fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
