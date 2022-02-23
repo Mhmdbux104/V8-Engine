@@ -34,6 +34,222 @@
       "parentUuid": "043e1c8f_de9208a4",
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652f19f3_43317a68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "Thanks! Some minor comments below, and Nico ptal at compiler/. Also adding Marja for a language look.\n\nPlease add tests in the style of test/mjsunit/optimized-foreach.js to test paths through the continuations.",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba787fe_13de380f",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "alpha-sort please..",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03814d2e_ec117d7d",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50da448_115dc9bf",
+        "filename": "src/builtins/array-includes.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "s/every/includes/",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4905f78d_123508d5",
+        "filename": "src/builtins/array-index-of.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "indexOf",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d513dd_0c473991",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "This can now be \n\n `return ForStartUntil(ZeroConstant, excluded_limit)`",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997b065b_9a91712b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "nit: please swap the parameter order s.t. start comes first:\n\n TNode\u003cNumber\u003e start, TNode\u003cNumber\u003e excluded_limit",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfd2952_6e828b39",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "nit: please move to just above the IndexOfIncludes implementation.",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20156f3_756cff82",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "This can be removed.",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081b23ac_f9dcbd0d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "Do we need the continue_label? If not, please remove.",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beed7730_b5e2acdc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d5b786_41d10a48",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:52:01Z",
+      "side": 1,
+      "message": "nit:\n\n Bind(\u0026out):\n return variant \u003d\u003d foo \n   ? PhiAt\u003cBoolean\u003e\n   : PhiAt\u003cNumber\u003e",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
