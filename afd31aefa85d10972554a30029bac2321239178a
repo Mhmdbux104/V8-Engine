@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c2657c3_f77e9899",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-23T19:23:53Z",
+      "side": 1,
+      "message": "I wonder whether it\u0027s llvm--15? https://chromium.googlesource.com/chromium/src/tools/clang/+/refs/heads/main",
+      "parentUuid": "7f6621b5_5d175ba1",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2298,
+        "endChar": 17
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77a0e84e_4223a9b3",
         "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
         "patchSetId": 8
@@ -190,6 +214,30 @@
       "writtenOn": "2022-02-23T18:31:06Z",
       "side": 1,
       "message": "This seems relevant to https://bugs.chromium.org/p/v8/issues/detail?id\u003d10009.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 31,
+        "endLine": 1443,
+        "endChar": 44
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03574e59_683d02cb",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-23T19:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5414f2_97a5a401",
       "range": {
         "startLine": 1443,
         "startChar": 31,
