@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85acb591_ebbf3e19",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "why is this conditional? Should it call kCopyDataProperties instead of kCopyDataPropertiesWithExcludedPropertiesOnStack in the case where args.register_count() \u003d\u003d 2? Otherwise you\u0027re passing in an uninitialised register value into kCopyDataPropertiesWithExcludedPropertiesOnStack as a pointer.",
+      "range": {
+        "startLine": 1334,
+        "startChar": 2,
+        "endLine": 1334,
+        "endChar": 34
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62ef58b_d682f4d2",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "actually, how about hoisting this out of here and into CopyDataPropertiesWithExcludedPropertiesOnStack? Then you can pass that target into here same as for CopyDataProperties, and make `target` non-optional again.",
+      "range": {
+        "startLine": 809,
+        "startChar": 8,
+        "endLine": 809,
+        "endChar": 49
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be796417_f7af5455",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be moved inside the \u0027if\u0027",
+      "range": {
+        "startLine": 812,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 56
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945face3_ca277a6e",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "why conditional here, and not always jump to if_done?",
+      "range": {
+        "startLine": 855,
+        "startChar": 0,
+        "endLine": 859,
+        "endChar": 7
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca58686a_2e47b58b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "I think it\u0027d be ok for Set/CopyDataProperties to also return the target, instead of undefined.",
+      "range": {
+        "startLine": 877,
+        "startChar": 13,
+        "endLine": 877,
+        "endChar": 33
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2298c6e7_14456c34",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "why not `target`?",
+      "range": {
+        "startLine": 879,
+        "startChar": 13,
+        "endLine": 879,
+        "endChar": 45
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076f0ffc_01819111",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-23T11:56:12Z",
+      "side": 1,
+      "message": "why put this as a value in the RegisterList rather than inferring it from the RegisterList length directly?",
+      "range": {
+        "startLine": 4316,
+        "startChar": 3,
+        "endLine": 4317,
+        "endChar": 68
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
