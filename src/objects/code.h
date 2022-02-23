@@ -451,6 +451,8 @@ class Code : public HeapObject {
   inline unsigned inlined_bytecode_size() const;
   inline void set_inlined_bytecode_size(unsigned size);
 
+  // TODO(jgruber): Consider merging with has_safepoint_table, or else clarify
+  // the difference.
   inline bool has_safepoint_info() const;
 
   // [stack_slots]: If {has_safepoint_info()}, the number of stack slots
