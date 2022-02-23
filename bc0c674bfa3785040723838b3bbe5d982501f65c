@@ -69,6 +69,24 @@
       "parentUuid": "820e89ac_91ff7d1b",
       "revId": "bc0c674bfa3785040723838b3bbe5d982501f65c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0189fcbc_074fd5bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-02-23T09:36:21Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll abandon this patch.",
+      "parentUuid": "71899665_bb4a1e4d",
+      "revId": "bc0c674bfa3785040723838b3bbe5d982501f65c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
