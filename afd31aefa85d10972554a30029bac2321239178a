@@ -271,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c83f24_7845b51e",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-23T19:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f694897c_b15a33b1",
+      "range": {
+        "startLine": 1445,
+        "startChar": 61,
+        "endLine": 1445,
+        "endChar": 68
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b959060_39ceeefc",
@@ -284,6 +308,30 @@
       "writtenOn": "2022-02-23T18:31:06Z",
       "side": 1,
       "message": "nit: could you mention in a comment that this list is obtained with `gn desc`? I just learned about this from your CL.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eb5aacb_06a79299",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-23T19:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b959060_39ceeefc",
       "range": {
         "startLine": 45,
         "startChar": 12,
