@@ -152,6 +152,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74c6c7b2_6638c70a",
+        "filename": "src/builtins/array-includes.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-23T13:18:31Z",
+      "side": 1,
+      "message": "Maybe it\u0027s observable via something like this:\n\n```\nlet a \u003d [1, 2, 3];\na.includes(undefined,\n    { valueOf: () \u003d\u003e { a.length \u003d 2; return 0; } });\n```\n \nnow a doesn\u0027t have the property 2, but includes() still returns true for undefined.\n\nNot sure how to make that example hit this code path though :)",
+      "parentUuid": "f0d97217_c20dd7e1",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4905f78d_123508d5",
         "filename": "src/builtins/array-index-of.tq",
         "patchSetId": 2
@@ -288,6 +312,29 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "nit:\n\n Bind(\u0026out):\n return variant \u003d\u003d foo \n   ? PhiAt\u003cBoolean\u003e\n   : PhiAt\u003cNumber\u003e",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d797c19_d54ebdd9",
+        "filename": "test/js-perf-test/Array/includes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-23T13:18:31Z",
+      "side": 1,
+      "message": "Style nit: new code should use let / const\n\nhttps://google.github.io/styleguide/jsguide.html#features-local-variable-declarations",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 5
+      },
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
