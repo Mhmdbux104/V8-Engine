@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7316bc_8dbe8786",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Right, seems to work. I initially added it because I recall requiring typename in similar spots, but apparently not. Removed.",
+      "parentUuid": "5c6d9836_eaad9c4a",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "059c0f18_c19cd0aa",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-02-23T13:05:24Z",
       "side": 1,
       "message": "Again, I think this comment is better placed two lines lower.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3b0919_c387bfdf",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "The static asserts are here to explain what the negative values are that we avoid through the +1. I\u0027ll extend to comment to be clearer, also below.",
+      "parentUuid": "059c0f18_c19cd0aa",
       "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54aa9d7_4caa8af2",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03319350_6f2f3001",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "281ec62e_66cb421d",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25f0239_78032daa",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "281ec62e_66cb421d",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6baf5b4c_befe2aea",
@@ -99,6 +171,30 @@
       "writtenOn": "2022-02-23T13:05:24Z",
       "side": 1,
       "message": "what about: sizeof(entry_-\u003eregister_indexes)",
+      "range": {
+        "startLine": 246,
+        "startChar": 41,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d803781a_9de8dffc",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6baf5b4c_befe2aea",
       "range": {
         "startLine": 246,
         "startChar": 41,
@@ -132,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9567ebef_60ad7cb5",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "I removed \u0027For DCHECKs\u0027, formatting is okay again now.",
+      "parentUuid": "bcf2f36d_1b5284c2",
+      "range": {
+        "startLine": 295,
+        "startChar": 29,
+        "endLine": 295,
+        "endChar": 37
+      },
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7032149_eba13157",
@@ -145,6 +265,24 @@
       "writtenOn": "2022-02-23T13:05:24Z",
       "side": 1,
       "message": "Can we move this before the non-static fields?",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db199ffc_938f2722",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7032149_eba13157",
       "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a49baf_f5c81898",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": ":D done",
+      "parentUuid": "9dc6d467_2885c92b",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 44
+      },
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1529f19_fc292d1b",
@@ -185,6 +347,24 @@
       "writtenOn": "2022-02-23T13:05:24Z",
       "side": 1,
       "message": "I wonder if it would be better to also check the length for Equality here (for GrowableBitVector only), and remove that check in callers.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bdf169_0cb627d2",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1529f19_fc292d1b",
       "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a1c281_2938b3be",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c8ddca_2b82c1c6",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27722a07_c9d3d88a",
@@ -223,6 +421,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d999400e_d4fc62da",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6448,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27722a07_c9d3d88a",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33dcbfa4_a4ed5746",
@@ -236,6 +452,24 @@
       "writtenOn": "2022-02-23T13:05:24Z",
       "side": 1,
       "message": "nit: auto?",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882eebd0_cc76a114",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T13:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33dcbfa4_a4ed5746",
       "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
