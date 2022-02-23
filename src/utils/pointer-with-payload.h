@@ -71,6 +71,10 @@ class PointerWithPayload {
     update(pointer, payload);
   }
 
+  template <typename T>
+  PointerWithPayload(PointerType* pointer, T payload)
+      : PointerWithPayload(pointer, payload.encode()) {}
+
   V8_INLINE PointerType* GetPointer() const {
     return reinterpret_cast<PointerType*>(pointer_ & kPointerMask);
   }
