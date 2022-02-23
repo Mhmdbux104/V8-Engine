@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c5a40ee_2fc6d405",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-23T18:49:28Z",
+      "side": 1,
+      "message": "Sorry, I misread. Makes sense indeed.",
+      "parentUuid": "4e35ba35_5736c355",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06eab15a_468442a0",
         "filename": "src/compiler/simplified-lowering-verifier.cc",
         "patchSetId": 5
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "Right. Should be the same in the Int32Sub case. Maybe we should even check the input truncations further, I guess it doesn\u0027t even make sense to get a type that allows MinusZero and a truncation that doesn\u0027t identify zeros.\n\nI\u0027m somewhat sure that this issue will be detected regardless (e.g. because it is propagated forward until the return node), but maybe catching this early at the place where it is already wrong is helpful.\n\nWdyt?",
       "parentUuid": "cfab6022_81f6ae4b",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8272e7_484af61f",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-23T18:49:28Z",
+      "side": 1,
+      "message": "A type that allows -0 is actually fine. We can have a computation like (-0 + -0) | 0.",
+      "parentUuid": "64649d2b_5e345e36",
       "range": {
         "startLine": 119,
         "startChar": 6,
@@ -414,6 +462,30 @@
       "side": 1,
       "message": "My idea was that we don\u0027t identify any values, so we should just forward the truncation unless the truncation is more general than word64, in which case we truncate to word64 because we cannot represent values outside that range. The CHECK you mentioned seems only correct becauce of the fact that there is no truncation that is more strict than word32 (except for None) but if there were, it would be fine imho to just forward this.\n\nWhat I was trying to implement here is output_trunc \u003d min(input_trunc, Word64) and I think my code does this. Did I miss anything?",
       "parentUuid": "289f3ee9_bdaa8860",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 68
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79225b3_1570190e",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-23T18:49:28Z",
+      "side": 1,
+      "message": "You are right, since this doesn\u0027t conflate any values, it\u0027s fine to forward whatever truncation we have. Even the Word64 truncation is not really necessary I guess.",
+      "parentUuid": "b92c04a2_28a20e1d",
       "range": {
         "startLine": 268,
         "startChar": 6,
