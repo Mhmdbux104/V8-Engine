@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6e934dd_39457649",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-23T20:26:27Z",
+      "side": 1,
+      "message": "I just realized that we do need the files from the gen directory.\nIf that mismatches we get arbitrary results (currently adding some sanity checks to gcmole.py)",
+      "parentUuid": "64c92139_bed36d8e",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2298,
+        "endChar": 17
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77a0e84e_4223a9b3",
         "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
         "patchSetId": 8
