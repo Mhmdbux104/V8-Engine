@@ -16,6 +16,23 @@
       "message": "Hey, how do %OptimizeOsr and the prepare function now play together? We have a lot of failures on numfuzz:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20NumFuzz/17930/overview\n\nWhat has changed in this regard?",
       "revId": "9f902b74832b05ab4df055d28035d8f9ed46e624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25e0fcb1_8cc5d6e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T09:19:19Z",
+      "side": 1,
+      "message": "Hi Fanchen, with the CL reverted and work in progress on our side on the tiering system, I think it makes sense to hold off on this. We\u0027ll want something that fits well into our new system and that seems a lot easier for all sides if we either finish that first, or plop in concurrent OSR, based on your change, ourselves. WDYT?",
+      "revId": "9f902b74832b05ab4df055d28035d8f9ed46e624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
