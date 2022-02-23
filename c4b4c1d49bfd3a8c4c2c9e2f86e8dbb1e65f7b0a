@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "022068b5_fa22351d",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "I don\u0027t find \"general\" too bad for what it is trying to describe, but we can certainly discuss better ideas for a follow up. As you mentioned that is not a notion introduced in my CL, but that is used throughout SL/RC.",
+      "parentUuid": "4798fc43_96ae147f",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "367a8678_0f9ce066",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-18T16:47:49Z",
       "side": 1,
       "message": "I\u0027m surprised this is enough. I\u0027d have expected that it\u0027s necessary to treat the identify zeros part separately.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e35ba35_5736c355",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "IsLessGeneralThan(a, b) computes (a.kind \u003c\u003d b.kind) \u0026\u0026 (a.zeros \u003c\u003d b.zeros), so it does handle the identify zeros part. The only thing that might be problematic here is if a.kind \u003c b.kind and a.zeros \u003e b.zeros, e.g. a\u003dTruncation::Word32(kDistinguishZeros) and b\u003dTruncation::Word64(kIdentifyZeros) but when implementing it, I was pretty sure that this shouldn\u0027t come up anyway (at least with what is currently supported), but I purposely made this a CHECK here such that it would fail in that case and we would notice.",
+      "parentUuid": "367a8678_0f9ce066",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d6e0de4_55365e21",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "I set this explicitly here because I didn\u0027t call GeneralizeTruncation for this operator, but could be a better idea to just use GeneralizeTruncation everywhere in which case this wouldn\u0027t be necessary, indeed.",
+      "parentUuid": "06eab15a_468442a0",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 58
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f10e36cb_4ade7e92",
         "filename": "src/compiler/simplified-lowering-verifier.cc",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-18T16:47:49Z",
       "side": 1,
       "message": "How about having a single function to do that that also applies GeneralizeTruncations automatically?",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 59
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e3a4b4_d8b29eae",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Will look into this.",
+      "parentUuid": "f10e36cb_4ade7e92",
       "range": {
         "startLine": 104,
         "startChar": 6,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64649d2b_5e345e36",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Right. Should be the same in the Int32Sub case. Maybe we should even check the input truncations further, I guess it doesn\u0027t even make sense to get a type that allows MinusZero and a truncation that doesn\u0027t identify zeros.\n\nI\u0027m somewhat sure that this issue will be detected regardless (e.g. because it is propagated forward until the return node), but maybe catching this early at the place where it is already wrong is helpful.\n\nWdyt?",
+      "parentUuid": "cfab6022_81f6ae4b",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fdd6271d_5a6cecf4",
         "filename": "src/compiler/simplified-lowering-verifier.cc",
         "patchSetId": 5
@@ -129,6 +249,30 @@
       "writtenOn": "2022-02-18T16:47:49Z",
       "side": 1,
       "message": "As for Int32Add, this should always be kIdentifyZeros",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 49
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4661694_023bc390",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdd6271d_5a6cecf4",
       "range": {
         "startLine": 203,
         "startChar": 6,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7984a9_4e2b4f9c",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19972dbb_9ec3dc70",
+      "range": {
+        "startLine": 256,
+        "startChar": 12,
+        "endLine": 257,
+        "endChar": 47
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e79f921b_136c0dde",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-02-18T16:47:49Z",
       "side": 1,
       "message": "This should be Truncation::Word64().",
+      "range": {
+        "startLine": 258,
+        "startChar": 53,
+        "endLine": 258,
+        "endChar": 64
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6491dc01_49dfe0af",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e79f921b_136c0dde",
       "range": {
         "startLine": 258,
         "startChar": 53,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b92c04a2_28a20e1d",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "My idea was that we don\u0027t identify any values, so we should just forward the truncation unless the truncation is more general than word64, in which case we truncate to word64 because we cannot represent values outside that range. The CHECK you mentioned seems only correct becauce of the fact that there is no truncation that is more strict than word32 (except for None) but if there were, it would be fine imho to just forward this.\n\nWhat I was trying to implement here is output_trunc \u003d min(input_trunc, Word64) and I think my code does this. Did I miss anything?",
+      "parentUuid": "289f3ee9_bdaa8860",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 68
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9a1a10d_1da90b11",
         "filename": "src/compiler/simplified-lowering-verifier.h",
         "patchSetId": 5
@@ -221,6 +437,30 @@
       "writtenOn": "2022-02-18T16:47:49Z",
       "side": 1,
       "message": "How about not using a linear-time algorithm for this? Could be problematic if we want to enable this in release builds. A ZoneVector\u003cbool\u003e storing 1bit per node or a hash map could be reasonable alternatives.",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4526a3_53b34c38",
+        "filename": "src/compiler/simplified-lowering-verifier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Changed to store nodes in a hash set.",
+      "parentUuid": "b9a1a10d_1da90b11",
       "range": {
         "startLine": 36,
         "startChar": 11,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fbe339_e7a3b765",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "712d5c38_ae687554",
+      "range": {
+        "startLine": 733,
+        "startChar": 29,
+        "endLine": 733,
+        "endChar": 37
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83dbbb8b_95b33fc2",
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac06724a_9658c94b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "I think I used this for some debug output and missed to remove it. Done.",
+      "parentUuid": "83dbbb8b_95b33fc2",
+      "range": {
+        "startLine": 735,
+        "startChar": 6,
+        "endLine": 736,
+        "endChar": 14
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a793337_45051019",
@@ -290,6 +578,30 @@
       "writtenOn": "2022-02-18T16:47:49Z",
       "side": 1,
       "message": "Kill() already does NullAllInputs().",
+      "range": {
+        "startLine": 752,
+        "startChar": 12,
+        "endLine": 752,
+        "endChar": 25
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5e528a_f1937d5a",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-23T14:30:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a793337_45051019",
       "range": {
         "startLine": 752,
         "startChar": 12,
