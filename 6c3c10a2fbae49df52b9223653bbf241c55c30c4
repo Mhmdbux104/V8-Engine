@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7c3989c_ded9a90e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1167225
+      },
+      "writtenOn": "2022-02-23T16:20:02Z",
+      "side": 1,
+      "message": "nit: This name is a bit too general for what it does. How about \"CanCoverForBranch\"?",
+      "range": {
+        "startLine": 2408,
+        "startChar": 5,
+        "endLine": 2408,
+        "endChar": 16
+      },
+      "revId": "6c3c10a2fbae49df52b9223653bbf241c55c30c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
