@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64c92139_bed36d8e",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-23T19:31:20Z",
+      "side": 1,
+      "message": "The Clang version that V8 uses (via gclient) is defined in DEPS, currently:\n\n  \u0027tools/clang\u0027:                                                                 \n    Var(\u0027chromium_url\u0027) + \u0027/chromium/src/tools/clang.git\u0027 + \u0027@\u0027 + \u0027dc7eff95e13cd297af9c0a28a2f43bd0c975c54b\u0027,\n\nI believe it usually tracks LLVM ToT/\"trunk\" with a few weeks delay, and gets auto-rolled quite frequently (so I\u0027m actually surprised that dc7eff is 2 months old).",
+      "parentUuid": "5c2657c3_f77e9899",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2298,
+        "endChar": 17
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77a0e84e_4223a9b3",
         "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
         "patchSetId": 8
