@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb8a50d_bbc122a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T18:31:06Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot for all the improvements!",
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88185678_be732577",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "I did add all compile args that `gn desc` gave me, but to no avail :/. I wonder whether it has something to do with how old llvm/clang is?",
       "parentUuid": "88185678_be732577",
+      "range": {
+        "startLine": 2298,
+        "startChar": 0,
+        "endLine": 2298,
+        "endChar": 17
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6621b5_5d175ba1",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2298,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T18:31:06Z",
+      "side": 1,
+      "message": "It seems strange to me, but it\u0027s definitely possible, given that the llvm version for gcmole is currently fixed to 9.0.1 and I assume V8 uses the one that Chromium does. Do you know where the llvm version is specified for V8?",
+      "parentUuid": "c8788b7a_9e678ac8",
       "range": {
         "startLine": 2298,
         "startChar": 0,
@@ -112,6 +153,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc34ab6_f7afe476",
+        "filename": "tools/gcmole/gcmole-tools.tar.gz.sha1",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T18:31:06Z",
+      "side": 1,
+      "message": "We have a lot of progress on the bug [1] about adding a gcmole builder bot [2], I just can\u0027t figure out how it gets triggered. According to the comments, it should be manual, but I can\u0027t find it e.g. as a tryjob to add to this CL.\n\n[1] https://bugs.chromium.org/p/v8/issues/detail?id\u003d11169#c19\n[2] https://ci.chromium.org/p/v8-internal/builders/ci/GCMole%20builder",
+      "parentUuid": "1e0e1df4_3cfbb6c0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5414f2_97a5a401",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1443,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T18:31:06Z",
+      "side": 1,
+      "message": "This seems relevant to https://bugs.chromium.org/p/v8/issues/detail?id\u003d10009.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 31,
+        "endLine": 1443,
+        "endChar": 44
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55338194_51020838",
@@ -154,6 +242,53 @@
         "startChar": 61,
         "endLine": 1445,
         "endChar": 68
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f694897c_b15a33b1",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T18:31:06Z",
+      "side": 1,
+      "message": "+1, I think it\u0027s Note indeed.",
+      "parentUuid": "3c65b3bd_61d46241",
+      "range": {
+        "startLine": 1445,
+        "startChar": 61,
+        "endLine": 1445,
+        "endChar": 68
+      },
+      "revId": "afd31aefa85d10972554a30029bac2321239178a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b959060_39ceeefc",
+        "filename": "tools/gcmole/gcmole.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-23T18:31:06Z",
+      "side": 1,
+      "message": "nit: could you mention in a comment that this list is obtained with `gn desc`? I just learned about this from your CL.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 24
       },
       "revId": "afd31aefa85d10972554a30029bac2321239178a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
