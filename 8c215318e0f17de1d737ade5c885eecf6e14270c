@@ -16,6 +16,23 @@
       "message": "I\u0027m no longer working on V8 and don\u0027t feel qualified to review this CL.\nJakob, who does torque reviews nowadays?",
       "revId": "8c215318e0f17de1d737ade5c885eecf6e14270c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cb0806_fd021399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-23T08:19:19Z",
+      "side": 1,
+      "message": "Please see the update re: torque ports at crrev.com/c/3473992.",
+      "revId": "8c215318e0f17de1d737ade5c885eecf6e14270c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
