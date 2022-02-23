@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac301aa4_75e09b34",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-23T10:28:43Z",
+      "side": 1,
+      "message": "Yes you\u0027re right, thanks for spotting!",
+      "parentUuid": "319fb524_c2a957d0",
+      "range": {
+        "startLine": 549,
+        "startChar": 6,
+        "endLine": 549,
+        "endChar": 12
+      },
+      "revId": "ec31b3b08e4295f6a9186f22422906abf0066812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f7551b8_4fa6c9f7",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-23T09:29:29Z",
       "side": 1,
       "message": "Maybe it would help to explain in a comment where the \u00276\u0027 comes from?\n(Same applies to the other cases where this is done.)",
+      "range": {
+        "startLine": 123,
+        "startChar": 24,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "ec31b3b08e4295f6a9186f22422906abf0066812",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc77a1c_97e4ab78",
+        "filename": "test/inspector/debugger/other-pause-reasons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-02-23T10:28:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f7551b8_4fa6c9f7",
       "range": {
         "startLine": 123,
         "startChar": 24,
