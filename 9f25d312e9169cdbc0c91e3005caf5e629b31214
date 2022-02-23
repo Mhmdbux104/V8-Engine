@@ -1,0 +1,243 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f99605f_9151d385",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "Nice, LGTM. A bunch of nits, please consider them optional (i.e. feel free to ignore if you disagree).",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c6d9836_eaad9c4a",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "I guess there is a reason why \u0027typename\u0027 is required here, but I wonder why. Clang seems to accept it without it.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "059c0f18_c19cd0aa",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "Again, I think this comment is better placed two lines lower.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03319350_6f2f3001",
+        "filename": "src/codegen/safepoint-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281ec62e_66cb421d",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "This comment belongs to the lines after the STATIC_ASSERT IIUC, so we should move it two lines down.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6baf5b4c_befe2aea",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "what about: sizeof(entry_-\u003eregister_indexes)",
+      "range": {
+        "startLine": 246,
+        "startChar": 41,
+        "endLine": 246,
+        "endChar": 52
+      },
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf2f36d_1b5284c2",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "clang-format puts this comment in a weird spot. Can we drop it, or would clang-format add it back?",
+      "range": {
+        "startLine": 295,
+        "startChar": 29,
+        "endLine": 295,
+        "endChar": 37
+      },
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7032149_eba13157",
+        "filename": "src/codegen/safepoint-table.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "Can we move this before the non-static fields?",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc6d467_2885c92b",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "nit: This line has too many \"safepoint\" in it for my taste. I wouldn\u0027t mind an \"auto\" here.",
+      "range": {
+        "startLine": 589,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 44
+      },
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1529f19_fc292d1b",
+        "filename": "src/utils/bit-vector.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "I wonder if it would be better to also check the length for Equality here (for GrowableBitVector only), and remove that check in callers.",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c8ddca_2b82c1c6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "nit: auto?",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27722a07_c9d3d88a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6448,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "nit: auto?",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33dcbfa4_a4ed5746",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6454,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-23T13:05:24Z",
+      "side": 1,
+      "message": "nit: auto?",
+      "revId": "9f25d312e9169cdbc0c91e3005caf5e629b31214",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
