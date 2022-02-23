@@ -70,6 +70,30 @@
       },
       "revId": "838b755a22c4c5502b5d6d9c80aaf77b28ef0882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cf7b55_73ec682a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T02:19:21Z",
+      "side": 1,
+      "message": "Thanks, I will pay attention to the commit message.",
+      "parentUuid": "774d030f_d1f1a717",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "838b755a22c4c5502b5d6d9c80aaf77b28ef0882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
