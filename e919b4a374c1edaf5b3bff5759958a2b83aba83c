@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11584c6e_80e55708",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60dd0a7_ac48ab80",
+      "range": {
+        "startLine": 1334,
+        "startChar": 2,
+        "endLine": 1334,
+        "endChar": 34
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62ef58b_d682f4d2",
@@ -85,6 +109,30 @@
       "writtenOn": "2022-02-23T11:56:12Z",
       "side": 1,
       "message": "actually, how about hoisting this out of here and into CopyDataPropertiesWithExcludedPropertiesOnStack? Then you can pass that target into here same as for CopyDataProperties, and make `target` non-optional again.",
+      "range": {
+        "startLine": 809,
+        "startChar": 8,
+        "endLine": 809,
+        "endChar": 49
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81396e78_54d7d502",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62ef58b_d682f4d2",
       "range": {
         "startLine": 809,
         "startChar": 8,
@@ -118,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab6820a_ba062d0f",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be796417_f7af5455",
+      "range": {
+        "startLine": 812,
+        "startChar": 0,
+        "endLine": 817,
+        "endChar": 56
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945face3_ca277a6e",
@@ -131,6 +203,30 @@
       "writtenOn": "2022-02-23T11:56:12Z",
       "side": 1,
       "message": "why conditional here, and not always jump to if_done?",
+      "range": {
+        "startLine": 855,
+        "startChar": 0,
+        "endLine": 859,
+        "endChar": 7
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a651c57_4e544657",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "945face3_ca277a6e",
       "range": {
         "startLine": 855,
         "startChar": 0,
@@ -164,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "185ea6f4_ce899e8f",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca58686a_2e47b58b",
+      "range": {
+        "startLine": 877,
+        "startChar": 13,
+        "endLine": 877,
+        "endChar": 33
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2298c6e7_14456c34",
@@ -187,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43c361a_29ac35c0",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2298c6e7_14456c34",
+      "range": {
+        "startLine": 879,
+        "startChar": 13,
+        "endLine": 879,
+        "endChar": 45
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "076f0ffc_01819111",
@@ -200,6 +344,30 @@
       "writtenOn": "2022-02-23T11:56:12Z",
       "side": 1,
       "message": "why put this as a value in the RegisterList rather than inferring it from the RegisterList length directly?",
+      "range": {
+        "startLine": 4316,
+        "startChar": 3,
+        "endLine": 4317,
+        "endChar": 68
+      },
+      "revId": "e919b4a374c1edaf5b3bff5759958a2b83aba83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603d109b_10d517e1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4317,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-23T15:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "076f0ffc_01819111",
       "range": {
         "startLine": 4316,
         "startChar": 3,
