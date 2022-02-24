@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8425fe_34e00476",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T09:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c5a40ee_2fc6d405",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 42
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06eab15a_468442a0",
@@ -215,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68aa615d_fdd90522",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T09:41:02Z",
+      "side": 1,
+      "message": "Looking into the truncation here again, this is something I did in quite a few places: I set the truncation here to Any, because due to this being a checked operator, there is no value going through that doesn\u0027t go into the Word32 range anyway (except for the -0 potentially).\n\nIt might be a more general and consistent strategy to set the truncation explicitly to what the output representation of the operator actually allows (here Truncation::Word32) and have GeneralizeTruncation take of generalizing this back to Any based on the provided type.\n\nWdyt?",
+      "parentUuid": "e1e3a4b4_d8b29eae",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 59
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cfab6022_81f6ae4b",
         "filename": "src/compiler/simplified-lowering-verifier.cc",
         "patchSetId": 5
@@ -274,6 +322,30 @@
       "side": 1,
       "message": "A type that allows -0 is actually fine. We can have a computation like (-0 + -0) | 0.",
       "parentUuid": "64649d2b_5e345e36",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc9dd9f_7a7082ed",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T09:41:02Z",
+      "side": 1,
+      "message": "Sure, but the inputs of Int32Add are always Word32 represented so there is no way they can distinguish -0. So the check would be.\nCHECK_IMPLIES(left_type.Maybe(Type::MinusZero()), left_trunc.IdentifiesZeroAndMinusZero());",
+      "parentUuid": "ba8272e7_484af61f",
       "range": {
         "startLine": 119,
         "startChar": 6,
@@ -486,6 +558,30 @@
       "side": 1,
       "message": "You are right, since this doesn\u0027t conflate any values, it\u0027s fine to forward whatever truncation we have. Even the Word64 truncation is not really necessary I guess.",
       "parentUuid": "b92c04a2_28a20e1d",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 270,
+        "endChar": 68
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfc6ff4_9e2746eb",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T09:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d79225b3_1570190e",
       "range": {
         "startLine": 268,
         "startChar": 6,
