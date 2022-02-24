@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9839b261_45c020bb",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-24T15:12:57Z",
+      "side": 1,
+      "message": "Thanks for the explanation, that makes sense. In which case, I think adding a section to the commit message briefly explaining why Keyed*StoreIC isn\u0027t changed should be enough.",
+      "parentUuid": "4f3ca0d1_f5827d4e",
+      "range": {
+        "startLine": 924,
+        "startChar": 23,
+        "endLine": 924,
+        "endChar": 47
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e159af2_35a5085d",
         "filename": "src/baseline/baseline-compiler.cc",
         "patchSetId": 15
@@ -126,6 +150,30 @@
       "writtenOn": "2022-02-24T09:23:59Z",
       "side": 1,
       "message": "[Keyed]StoreIC is now inconsistent with the rest, is this intentional? If yes, can you add a \"not changed\" section to the commit message, with reasoning as to which names you opted out of making consistent (e.g. here maybe you wanted to keep symmetry with LoadIC/StoreIC?)",
+      "range": {
+        "startLine": 925,
+        "startChar": 23,
+        "endLine": 925,
+        "endChar": 39
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590a8f6e_22225d23",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-24T15:12:57Z",
+      "side": 1,
+      "message": "Based on the above description, I think the Baseline functions should be renamed too, since they are implementing the corresponding interpreter handler and the fact that they call StoreIC internally is an \"implementation detail\".",
+      "parentUuid": "2e159af2_35a5085d",
       "range": {
         "startLine": 925,
         "startChar": 23,
