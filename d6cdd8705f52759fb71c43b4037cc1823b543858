@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7afbe3_04c1978f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Looks mostly good to me, but I\u0027d like to understand the double vs int64 thing in `SystemUTCEpochNanoseconds` first.",
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68629c00_97700758",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Typo: is",
+      "range": {
+        "startLine": 547,
+        "startChar": 9,
+        "endLine": 547,
+        "endChar": 12
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df72f65_7e743219",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Naming nit: Maybe `DefaultTimeZoneString`, since other `TimeZone` methods return `JSTemporalTimeZone`.",
+      "range": {
+        "startLine": 292,
+        "startChar": 20,
+        "endLine": 292,
+        "endChar": 35
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75eca196_6c92c737",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "I remain generally unhappy that this is ns precision and requires a BigInt. 😞",
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e3c2b41_ad0d5506",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Why not always use `BigInt::FromNumber`, since ms is already a double? Is there a reason for checking for the int64 case?",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 3
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ca7f4b8_2ce62c55",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Naming nit: `method_name`",
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6154159d_14425bf5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Naming nit: `method_name`",
+      "range": {
+        "startLine": 1559,
+        "startChar": 46,
+        "endLine": 1559,
+        "endChar": 52
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999e4137_ce318249",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3947,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T01:29:30Z",
+      "side": 1,
+      "message": "Nit: Please do a search-replace for `const char* method` with `const char* method_name`.",
+      "range": {
+        "startLine": 3947,
+        "startChar": 14,
+        "endLine": 3947,
+        "endChar": 20
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
