@@ -16,6 +16,189 @@
       "message": "ping",
       "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b87bb4_04311653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "The main issue here is `Intl::ToIntlMathematicalValueAsNumberBigIntOrString` is wrong, which I didn\u0027t notice in the earlier parts.",
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03456387_bb075b14",
+        "filename": "src/builtins/builtins-intl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Please make this a template argument instead of a function pointer argument.",
+      "range": {
+        "startLine": 534,
+        "startChar": 0,
+        "endLine": 535,
+        "endChar": 44
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125a014a_d6c0cc7a",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Please cast directly to `JSFunction` above.",
+      "range": {
+        "startLine": 5310,
+        "startChar": 0,
+        "endLine": 5311,
+        "endChar": 77
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5475732e_0a8edee9",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2957,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Please remove this line.",
+      "range": {
+        "startLine": 2957,
+        "startChar": 0,
+        "endLine": 2957,
+        "endChar": 20
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f38f16c_54bae688",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Style nit: With this having moved out of js-date-time-format.cc, this is probably better as an `enum class`.\n\nAdditionally, `Source` is too generic a name in the header file. `FormatRangeSource`?",
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eedb885_e99325bd",
+        "filename": "src/objects/intl-objects.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Similarly, `SourceTracker` is too generic a name now. `FormatRangeSourceTracker`?",
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6468f5f_73d542c7",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1901,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Does this `if` also need a `if (FLAG_harmony_intl_number_format_v3)`?",
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71aefc59_9a16fd2e",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Can this be a template argument?",
+      "range": {
+        "startLine": 1951,
+        "startChar": 0,
+        "endLine": 1954,
+        "endChar": 36
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bf4b88_5e74fb82",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T00:21:31Z",
+      "side": 1,
+      "message": "Hm, this is pretty wrong. Why is this checking for string equality against \"NaN\"?\n\nFirst, I noticed that the spec draft for `ToIntlMathematicalValue` is not yet fixed (https://github.com/tc39/proposal-intl-numberformat-v3/pull/72).\n\nSecond, `Intl::ToIntlMathematicalValueAsNumberBigIntOrString` doesn\u0027t do number parsing and instead allows *any string*, so this method would allow x or y to be, for example, \"foo\", and it ends up flowing to `Object::Compare` below, which will do lexicographic comparison.\n\nNot sure what the best way to fix is -- refactoring out the number literal scanning from the scanner? More problematic to me is why we need arbitrary precision decimals for this API... I\u0027ll start a thread with you and Shane.",
+      "range": {
+        "startLine": 1987,
+        "startChar": 1,
+        "endLine": 1988,
+        "endChar": 73
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
