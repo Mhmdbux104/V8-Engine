@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d536b7fe_fd22919b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-24T15:17:18Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like your CL fixed the flake, so we should still disable the test I guess.",
+      "revId": "ac5c2cf90edc961fb8d04d64212316259a8b5233",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
