@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4556c94_13ec7a5e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1844,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-02-24T09:13:34Z",
+      "side": 1,
+      "message": "It will soon be the case that the type timer pointers will be null, hence the conditions in the two `if` that follow.",
+      "revId": "78dc85c17f4571429e1144dfdae0a36382a3b783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
