@@ -276,6 +276,9 @@
 
   # BUG(v8:12645)
   'shared-memory/shared-struct-workers': [SKIP],
+
+  # BUG(v8:12647)
+  'shared-memory/shared-string-in-code-object': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
