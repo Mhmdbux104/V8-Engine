@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5d10894_78c3b851",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-24T13:13:47Z",
+      "side": 1,
+      "message": "Currently the hierarchy is like this:\n\n- StoreGlobalIC and KeyedStoreIC inherit from StoreIC and reuse some of its code, DefineNamedOwnIC does not have its own class but also reuse some of the StoreIC code. IIUC, StoreIC was meant for SetNamed operations, but as the code evolves it now effectively contains mixed logic for both Set and Define + named and keyed operations, and the path are controlled with feedback kinds.\n- KeyedStoreIC was meant for SetKeyed operations, but it\u0027s currently being reused by DefineKeyedOwnIC and StoreInArrayLiteralIC - these two don\u0027t have their own class. KeyedStoreIC is in a similar situation to StoreIC - it has mixed logic for both Set and Define operations, and the path are controlled with feedback kinds. \n\nSo far the mixed logic is mostly in the IC layer and the runtime layer, things are pretty separated in the interpreter and compiler, so renaming those parts already makes sense without refactoring.\n\nMy follow-up plan is to refactor a DefineNamedOwnIC out of StoreIC, which would inherit from it, following that it might also make sense to refactor a SetNamedIC out of StoreIC, and leave StoreIC as a base class with a bunch of helpers that are shared by all these subclasses.\n\nI am not sure about KeyedStoreIC though, one solution could be to refactor DefineKeyedOwnIC, SetKeyedOwnIC and StoreInArrayLiteralIC out, and have them all inherit from a generic KeyedStoreIC base class, which similarly contains a bunch of helpers reused by them. It might also make sense to rename StoreInArrayLiteralIC to DefineKeyedOwnInLiteralIC now, and leave a TODO to make it a variant of DefineKeyedOwnIC controlled with a InLiteral flag, as mentioned by Shu in the renaming doc.\n\nWith this in mind, it seems reasonable to keep the name StoreIC and KeyedStoreIC, since the final picture is to have them as generic base classes for both Set and Define operations. What\u0027s currently lacking in this patch is:\n\n- renaming StoreInArrayLiteralIC to DefineKeyedOwnInLiteralIC\n- leave some TODOs about the refactoring plan\n- update the CL description about this situation\n\nWDYT?",
+      "parentUuid": "2032f020_fed8c522",
+      "range": {
+        "startLine": 924,
+        "startChar": 23,
+        "endLine": 924,
+        "endChar": 47
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e159af2_35a5085d",
         "filename": "src/baseline/baseline-compiler.cc",
         "patchSetId": 15
