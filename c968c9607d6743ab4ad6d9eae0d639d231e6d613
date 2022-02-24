@@ -216,6 +216,29 @@
       },
       "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75feb30b_11bbc3f9",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-24T16:05:26Z",
+      "side": 1,
+      "message": "The more I think about it, the more I prefer just \"SetNamedProperty\" (and renaming LdaNamedProperty to LoadNamedProperty). We don\u0027t have LdaCall, we don\u0027t have StaAdd -- the accumulator use is already implicit, and we got rid of the LdrFoo bytecodes a long time ago. How do you feel about changing LdaFoo to LoadFoo and getting rid of the Sta prefix?",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 23
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
