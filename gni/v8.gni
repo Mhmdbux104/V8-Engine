@@ -73,8 +73,9 @@ declare_args() {
   # executed as standard JavaScript instead.
   v8_enable_webassembly = ""
 
-  # Enable runtime call stats.
-  v8_enable_runtime_call_stats = !is_on_release_branch
+  # Enable runtime call stats except on release branches.
+  # Temporarily always-on for Fuchsia due to crbug.com/1300185.
+  v8_enable_runtime_call_stats = !is_on_release_branch || is_fuchsia
 
   # Add fuzzilli fuzzer support.
   v8_fuzzilli = false
