@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2d218f_e13331f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T12:05:32Z",
+      "side": 1,
+      "message": "Just nits, otherwise lgtm",
+      "revId": "7b851fbfe610f97b6cc1293bbcd09ab0fda9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d80a2ec_fc24a1e9",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T12:05:32Z",
+      "side": 1,
+      "message": "nit: move to private unless it\u0027s part of the public API",
+      "revId": "7b851fbfe610f97b6cc1293bbcd09ab0fda9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db76430_3f415d4e",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T12:05:32Z",
+      "side": 1,
+      "message": "nit: can we pass by reference?",
+      "revId": "7b851fbfe610f97b6cc1293bbcd09ab0fda9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacc1d08_71933bc4",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T12:05:32Z",
+      "side": 1,
+      "message": "nit: const would clarify it\u0027s not modified after construction (also perhaps `SFRegAlloc* const` above)",
+      "revId": "7b851fbfe610f97b6cc1293bbcd09ab0fda9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab2a082_a1a63b2b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T12:05:32Z",
+      "side": 1,
+      "message": "nit: num_registers_to_clear or so",
+      "revId": "7b851fbfe610f97b6cc1293bbcd09ab0fda9bf9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
