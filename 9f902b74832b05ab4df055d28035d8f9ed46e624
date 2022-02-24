@@ -33,6 +33,24 @@
       "message": "Hi Fanchen, with the CL reverted and work in progress on our side on the tiering system, I think it makes sense to hold off on this. We\u0027ll want something that fits well into our new system and that seems a lot easier for all sides if we either finish that first, or plop in concurrent OSR, based on your change, ourselves. WDYT?",
       "revId": "9f902b74832b05ab4df055d28035d8f9ed46e624",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "001a1228_7116984f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2022-02-24T07:13:35Z",
+      "side": 1,
+      "message": "Hi Jakob, we are glad to see the upcoming changes on the tiering system and are interested in the timeline of this work. \n\nAs the current implementation has immediate performance impact on JetStream2 for +3%, what about landing this CL first if the change on tiering system on your side is not very urgent? If that is acceptable, the latest patchset for relanding is located at https://chromium-review.googlesource.com/c/v8/v8/+/3478715/1..2\n\nIf not, we are also happy to hold this change until the work on tiering system being finished.",
+      "parentUuid": "25e0fcb1_8cc5d6e7",
+      "revId": "9f902b74832b05ab4df055d28035d8f9ed46e624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
