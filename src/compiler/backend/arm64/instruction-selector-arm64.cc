@@ -2767,6 +2767,28 @@ void VisitAtomicBinop(InstructionSelector* selector, Node* node,
                  arraysize(temps), temps);
 }
 
+// Used instead of CanCover in VisitWordCompareZero: even if CanCover(user,
+// node) returns false, if |node| is a comparison, then it does not require any
+// registers, and can thus be covered by |user|.
+bool CanCoverForCompareZero(InstructionSelector* selector, Node* user,
+                            Node* node) {
+  if (selector->CanCover(user, node)) {
+    return true;
+  }
+  // Checking if |node| is a comparison. If so, it doesn't required any
+  // registers, and, as such, it can always be covered by |user|.
+  switch (node->opcode()) {
+#define CHECK_CMP_OP(op) \
+  case IrOpcode::k##op:  \
+    return true;
+    MACHINE_COMPARE_BINOP_LIST(CHECK_CMP_OP)
+#undef CHECK_CMP_OP
+    default:
+      break;
+  }
+  return false;
+}
+
 }  // namespace
 
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
@@ -2948,6 +2970,67 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       default:
         break;
     }
+  }
+
+  // Checking if |value| is a comparison. If so, it doesn't required any
+  // registers, and, as such, it can always be covered by |user|.
+  switch (value->opcode()) {
+    case IrOpcode::kWord32Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kInt32LessThan:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThan);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kInt32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kUint32LessThan:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kUint32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+
+    case IrOpcode::kWord64Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+    case IrOpcode::kInt64LessThan:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThan);
+      return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+    case IrOpcode::kInt64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+      return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+    case IrOpcode::kUint64LessThan:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
+      return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+    case IrOpcode::kUint64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
+      return VisitWordCompare(this, value, kArm64Cmp, cont, kArithmeticImm);
+
+    case IrOpcode::kFloat32Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat32LessThan:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThan);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThanOrEqual);
+      return VisitFloat32Compare(this, value, cont);
+
+    case IrOpcode::kFloat64Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitFloat64Compare(this, value, cont);
+    case IrOpcode::kFloat64LessThan:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThan);
+      return VisitFloat64Compare(this, value, cont);
+    case IrOpcode::kFloat64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThanOrEqual);
+      return VisitFloat64Compare(this, value, cont);
   }
 
   // Branch could not be combined with a compare, compare against 0 and branch.
