@@ -2950,6 +2950,75 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
     }
   }
 
+  // Checking if |value| is a comparison. If so, it doesn't required any
+  // registers, and, as such, it can always be covered by |user|.
+  switch (value->opcode()) {
+    case IrOpcode::kWord32Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kInt32LessThan:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThan);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kInt32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kUint32LessThan:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+    case IrOpcode::kUint32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
+      return VisitBinop<Int32BinopMatcher>(this, value, kArm64Cmp32,
+                                           kArithmeticImm, cont);
+
+      // case IrOpcode::kWord64Equal:
+      //   cont->OverwriteAndNegateIfEqual(kEqual);
+      //   return VisitWordCompare(this, value, kArm64Cmp, cont,
+      //   kArithmeticImm);
+      // case IrOpcode::kInt64LessThan:
+      //   cont->OverwriteAndNegateIfEqual(kSignedLessThan);
+      //   return VisitWordCompare(this, value, kArm64Cmp, cont,
+      //   kArithmeticImm);
+      // case IrOpcode::kInt64LessThanOrEqual:
+      //   cont->OverwriteAndNegateIfEqual(kSignedLessThanOrEqual);
+      //   return VisitWordCompare(this, value, kArm64Cmp, cont,
+      //   kArithmeticImm);
+      // case IrOpcode::kUint64LessThan:
+      //   cont->OverwriteAndNegateIfEqual(kUnsignedLessThan);
+      //   return VisitWordCompare(this, value, kArm64Cmp, cont,
+      //   kArithmeticImm);
+      // case IrOpcode::kUint64LessThanOrEqual:
+      //   cont->OverwriteAndNegateIfEqual(kUnsignedLessThanOrEqual);
+      //   return VisitWordCompare(this, value, kArm64Cmp, cont,
+      //   kArithmeticImm);
+
+    case IrOpcode::kFloat32Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat32LessThan:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThan);
+      return VisitFloat32Compare(this, value, cont);
+    case IrOpcode::kFloat32LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThanOrEqual);
+      return VisitFloat32Compare(this, value, cont);
+
+    case IrOpcode::kFloat64Equal:
+      cont->OverwriteAndNegateIfEqual(kEqual);
+      return VisitFloat64Compare(this, value, cont);
+    case IrOpcode::kFloat64LessThan:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThan);
+      return VisitFloat64Compare(this, value, cont);
+    case IrOpcode::kFloat64LessThanOrEqual:
+      cont->OverwriteAndNegateIfEqual(kFloatLessThanOrEqual);
+      return VisitFloat64Compare(this, value, cont);
+
+    default:
+      break;
+  }
+
   // Branch could not be combined with a compare, compare against 0 and branch.
   if (cont->IsBranch()) {
     Emit(cont->Encode(kArm64CompareAndBranch32), g.NoOutput(),
