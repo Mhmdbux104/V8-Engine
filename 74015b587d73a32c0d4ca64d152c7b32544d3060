@@ -33,6 +33,24 @@
       "message": "Invert the loop logic and put the for loop inside the conditional maybe?",
       "revId": "74015b587d73a32c0d4ca64d152c7b32544d3060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac79332c_50eba389",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-24T14:02:42Z",
+      "side": 1,
+      "message": "I could... but too lazy to change this now. Will rip out this code again soon and then it\u0027s gone forever...",
+      "parentUuid": "18d2d0bf_bcf46513",
+      "revId": "74015b587d73a32c0d4ca64d152c7b32544d3060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
