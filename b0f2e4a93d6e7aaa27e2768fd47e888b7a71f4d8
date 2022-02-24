@@ -16,6 +16,24 @@
       "message": "I believe this is already covered by the tests I added to third_party/blink/web_tests/http/tests/devtools/runtime/runtime-evaluate-bad-unicode.js while fixing https://bugs.chromium.org/p/chromium/issues/detail?id\u003d848823. The CL where I added the tests is here: https://chromium-review.googlesource.com/c/chromium/src/+/2002813\n\nThe change LGTM but it might be somewhat redundant. If we want to add coverage for this entire range of characters we could also add them to the existing test instead. Up to you.",
       "revId": "b0f2e4a93d6e7aaa27e2768fd47e888b7a71f4d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd43ecbb_396efd69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2022-02-24T20:45:33Z",
+      "side": 1,
+      "message": "To clarify, I think not all characters in the range U+FDD0..U+FFFF were problematic, but just the Unicode non-characters (at least, that’s the bug I fixed in the issue I mentioned). All non-characters are already covered in the tests that I’ve added. If I got that wrong and any non-non-characters (heh) were problematic as well, then we could land this, but otherwise we’re already covered.",
+      "parentUuid": "180df212_8b731322",
+      "revId": "b0f2e4a93d6e7aaa27e2768fd47e888b7a71f4d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
