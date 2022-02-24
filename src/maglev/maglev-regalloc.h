@@ -8,6 +8,7 @@
 #include "src/maglev/maglev-compilation-data.h"
 #include "src/maglev/maglev-graph.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/maglev/maglev-regalloc-data.h"
 
 namespace v8 {
 namespace internal {
@@ -53,7 +54,8 @@ class StraightForwardRegisterAllocator {
   std::vector<int> future_register_uses_[kAllocatableGeneralRegisterCount];
 
   // Currently live values.
-  std::map<ValueNode*, LiveNodeInfo> values_;
+  typedef std::map<ValueNode*, LiveNodeInfo> LiveNodeInfoMap;
+  LiveNodeInfoMap values_;
 
   base::ThreadedList<StackSlot> free_slots_;
   int top_of_stack_ = 0;
@@ -74,8 +76,61 @@ class StraightForwardRegisterAllocator {
 
   void PrintLiveRegs() const;
 
-  // Update use info and clear now dead registers.
-  void UpdateInputUseAndClearDead(uint32_t use, const Input& input);
+  class InputsUpdater {
+   public:
+    explicit InputsUpdater(StraightForwardRegisterAllocator* allocator,
+                           NodeBase* node)
+        : allocator_(allocator), use_(node->id()) {}
+
+    void UpdateInputUse(const Input& input) {
+      ValueNode* node = input.node();
+      auto it = allocator_->values_.find(node);
+      // If a value is dead, collect it for clearing.
+      if (node->live_range().end == use_) {
+        // Mark the info for clearing by clearing the node.
+        if (it->second.node == nullptr) return;
+        it->second.node = nullptr;
+        to_clear_[clear_id_++] = it;
+      }
+      // Otherwise update the next use.
+      DCHECK_NE(it, allocator_->values_.end());
+      it->second.next_use = input.next_use_id();
+    }
+
+    ~InputsUpdater() {
+      // If no values died, simply return.
+      if (clear_id_ == 0) return;
+      // First clear the registers pointing to to-clear infos.
+      for (int i = 0; i < kAllocatableGeneralRegisterCount; i++) {
+        LiveNodeInfo* value = allocator_->register_values_[i];
+        if (value == nullptr) continue;
+        if (value->node != nullptr) {
+          // The value shouldn't be dead yet.
+          // TODO(verwaest): This won't work yet because of deopt uses.
+          // DCHECK_GT(value->last_use, use_);
+          continue;
+        }
+        allocator_->register_values_[i] = nullptr;
+      }
+      // Then clear the infos.
+      for (int i = 0; i < clear_id_; i++) Clear(to_clear_[i]);
+    }
+
+    void Clear(LiveNodeInfoMap::iterator it) {
+      LiveNodeInfo& info = it->second;
+      // If the stack slot is a local slot, free it so it can be reused.
+      if (info.stack_slot != nullptr && info.stack_slot->slot.index() > 0) {
+        allocator_->free_slots_.Add(info.stack_slot);
+      }
+      allocator_->values_.erase(it);
+    }
+
+   private:
+    StraightForwardRegisterAllocator* allocator_;
+    uint32_t use_;
+    LiveNodeInfoMap::iterator to_clear_[kAllocatableGeneralRegisterCount];
+    int clear_id_ = 0;
+  };
 
   void AllocateControlNode(ControlNode* node, BasicBlock* block);
   void AllocateNode(Node* node);
