@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e8eba4_87b9f40f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T09:58:33Z",
+      "side": 1,
+      "message": "The ia32 run seems to time out after 20 minutes, I wonder why that is, given that successful runs (e.g. https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_linux_rel_ng_triggered/b8821363123719700753/overview) take ~30 minutes.",
+      "revId": "a713a8fd567188a48802a79363c742e4d79fc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
