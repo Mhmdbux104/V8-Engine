@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fe5150_6c3734b5",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T15:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d6e0de4_55365e21",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 58
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f10e36cb_4ade7e92",
@@ -275,6 +299,30 @@
       "side": 1,
       "message": "Yes, I like that.",
       "parentUuid": "68aa615d_fdd90522",
+      "range": {
+        "startLine": 104,
+        "startChar": 6,
+        "endLine": 105,
+        "endChar": 59
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab7c340_28f59692",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T15:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61470b54_6cdac59e",
       "range": {
         "startLine": 104,
         "startChar": 6,
@@ -394,6 +442,30 @@
       "side": 1,
       "message": "One could, but that would mean that the incoming type+truncation is already inconsistent, so I don\u0027t think it\u0027s necessary to check this here.",
       "parentUuid": "9bc9dd9f_7a7082ed",
+      "range": {
+        "startLine": 119,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 49
+      },
+      "revId": "c4b4c1d49bfd3a8c4c2c9e2f86e8dbb1e65f7b0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04090ef0_56645ef0",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-02-24T15:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb798dbc_3de4ca16",
       "range": {
         "startLine": 119,
         "startChar": 6,
