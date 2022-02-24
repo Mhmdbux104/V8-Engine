@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56d3ca1_092b0de5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-24T09:09:57Z",
+      "side": 1,
+      "message": "Is this still correct even if the parameter conversion has decreased the length? Can we still LoadElement in that case?\n\nIn any case, a comment here would be good.\n\nCould you also add tests that the optimized code still works for the above mentioned case? Looks like this CL only has perf tests, but I think we\u0027d need correctness tests too...",
+      "range": {
+        "startLine": 2088,
+        "startChar": 12,
+        "endLine": 2089,
+        "endChar": 72
+      },
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
