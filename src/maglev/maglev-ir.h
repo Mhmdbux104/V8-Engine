@@ -515,7 +515,7 @@ class ValueNode : public Node {
     return spill_or_hint_.IsStackSlot();
   }
 
-  void Spill(compiler::AllocatedOperand operand) {
+  void Spill(compiler::InstructionOperand operand) {
 #ifdef DEBUG
     if (state_ == kLastUse) {
       state_ = kSpillOrHint;
