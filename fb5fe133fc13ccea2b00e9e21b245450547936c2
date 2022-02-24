@@ -22,6 +22,30 @@
       },
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5633521_ed9cb6b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T09:15:16Z",
+      "side": 1,
+      "message": "Thanks for the review! if the parameter is not smi, It\u0027ll bailout in :2047, so it won\u0027t reach here?",
+      "parentUuid": "a56d3ca1_092b0de5",
+      "range": {
+        "startLine": 2088,
+        "startChar": 12,
+        "endLine": 2089,
+        "endChar": 72
+      },
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
