@@ -397,6 +397,30 @@
       },
       "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b37ac6a_702a5ab7",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1181561
+      },
+      "writtenOn": "2022-02-24T20:13:45Z",
+      "side": 1,
+      "message": "My intention was that V8 should already have a function that implements the StringNumericLiteral grammar, and we\u0027d be able to leverage that existing implementation in a way that preserves the extra precision.\n\nPlease refer to https://github.com/tc39/proposal-intl-numberformat-v3/pull/82 for the latest draft of the exact spec language (which has been waiting for review from bakkot -- unless you would like to review it instead, syg?).  PR 82 supersedes PR 72.\n\nhttps://github.com/tc39/proposal-intl-numberformat-v3/issues/54 is the main discussion issue.",
+      "parentUuid": "31c1a574_16f26c35",
+      "range": {
+        "startLine": 1987,
+        "startChar": 1,
+        "endLine": 1988,
+        "endChar": 73
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
