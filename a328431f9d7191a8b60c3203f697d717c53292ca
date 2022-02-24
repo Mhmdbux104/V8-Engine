@@ -373,6 +373,30 @@
       },
       "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c1a574_16f26c35",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T16:26:37Z",
+      "side": 1,
+      "message": "I agree that hashing out what to do about arbitrary precision decimals in general should not blocking landing this CL. But assuming the current consensus holds, the current implementation is still wrong because we need to actually parse the string and verify that it is a number. *That* fix does block landing this CL, since currently it\u0027s doing lexicographic comparison on arbitrary strings.",
+      "parentUuid": "2ac05280_75d5fe0b",
+      "range": {
+        "startLine": 1987,
+        "startChar": 1,
+        "endLine": 1988,
+        "endChar": 73
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
