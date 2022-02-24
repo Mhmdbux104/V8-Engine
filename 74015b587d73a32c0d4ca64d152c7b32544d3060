@@ -51,6 +51,24 @@
       "parentUuid": "18d2d0bf_bcf46513",
       "revId": "74015b587d73a32c0d4ca64d152c7b32544d3060",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776d2fb0_a58e9b1e",
+        "filename": "generators.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-02-24T14:04:14Z",
+      "side": 1,
+      "message": "The pattern like this is called guard clauses. Read a ttot at some point and prefer it in many cases as it keeps the nesting level low.",
+      "parentUuid": "ac79332c_50eba389",
+      "revId": "74015b587d73a32c0d4ca64d152c7b32544d3060",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
