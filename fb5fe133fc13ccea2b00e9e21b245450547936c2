@@ -3,6 +3,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f63238c_6258c379",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "nit: the rename isn\u0027t necessary.. just refer to `start` in the remaining code?",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91021923_321574fe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "please DCHECK(IsHoleyElementsKind(elements_kind))",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad64e64_36e5bf3d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "Please remove unused params again.",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2791e4e3_ff8b8ddf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "DCHECK(IsFastPackedElementsKind)",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951ad32b_23810f3f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "Please call this is_finite_number or so, \u0027check\u0027 means deopt in TF terms.",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463a6990_7d3f542e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "Isn\u0027t this done by ObjectIsFiniteNumber above? Why the Check?",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a56d3ca1_092b0de5",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -68,6 +170,57 @@
         "endLine": 2089,
         "endChar": 72
       },
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9af78d5_6a2cdf9c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "nit: I dislike all the if-else\u0027s on variant - could we clean those up through constants like\n\n fail_value \u003d variant \u003d\u003d ArrayIndexOfIncludesVariant::kIncludes\n   ? FalseConstant : -1;",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0890223a_74d2221f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a791fe_d3f814ed",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-02-24T11:16:59Z",
+      "side": 1,
+      "message": "Is this correct? include uses SameValueZero, indexOf uses IsStrictlyEqual. https://tc39.es/ecma262/#sec-array.prototype.includes",
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
