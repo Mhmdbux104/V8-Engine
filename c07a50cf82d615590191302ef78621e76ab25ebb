@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71de848_d1145b16",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-24T11:40:04Z",
+      "side": 1,
+      "message": "reverted to less aggressive changes in the lastest CL.",
+      "parentUuid": "1e541674_a6726953",
+      "revId": "c07a50cf82d615590191302ef78621e76ab25ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cd69d88_4ecd8379",
