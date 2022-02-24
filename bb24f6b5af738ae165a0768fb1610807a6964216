@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f95ce3e8_8e532dc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Thanks for the review! It seems that because there is no callback in Array.prototype.includes/indexOf, the CheckPoint and deopt IndexOf/IncludesLoopEagerDeoptContinuation are not necessary in the continuation path? So there is no need to test paths through the continuations?",
+      "parentUuid": "652f19f3_43317a68",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ba787fe_13de380f",
         "filename": "BUILD.bazel",
         "patchSetId": 2
@@ -83,6 +101,24 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "alpha-sort please..",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747863d7_96f1284a",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba787fe_13de380f",
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d481ea1_d369b050",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1627,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03814d2e_ec117d7d",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b50da448_115dc9bf",
@@ -117,6 +171,30 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "s/every/includes/",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdf1198b_a52b9ea4",
+        "filename": "src/builtins/array-includes.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b50da448_115dc9bf",
       "range": {
         "startLine": 11,
         "startChar": 46,
@@ -176,6 +254,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92c06c4c_11607453",
+        "filename": "src/builtins/array-includes.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Thanks for the review! get it. It seems that because there is no callback in Array.prototype.includes/indexOf, the CheckPoint is not necessary in the continuation path? And so I removed the CheckPoint and deopt IndexOf/IncludesLoopEagerDeoptContinuation.",
+      "parentUuid": "74c6c7b2_6638c70a",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4905f78d_123508d5",
         "filename": "src/builtins/array-index-of.tq",
         "patchSetId": 2
@@ -187,6 +289,30 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "indexOf",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 51
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7ffefd_08e5ccf7",
+        "filename": "src/builtins/array-index-of.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4905f78d_123508d5",
       "range": {
         "startLine": 11,
         "startChar": 46,
@@ -214,6 +340,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7659687_89d4ee3e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d513dd_0c473991",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997b065b_9a91712b",
@@ -227,6 +371,24 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "nit: please swap the parameter order s.t. start comes first:\n\n TNode\u003cNumber\u003e start, TNode\u003cNumber\u003e excluded_limit",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7ff330_a9ee5fcb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997b065b_9a91712b",
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +410,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3d736b_7f7b536f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbfd2952_6e828b39",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20156f3_756cff82",
@@ -261,6 +441,24 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "This can be removed.",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a0b2176_9f9b8a3d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d20156f3_756cff82",
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -282,6 +480,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be72622_6e58a117",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2135,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "081b23ac_f9dcbd0d",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beed7730_b5e2acdc",
@@ -299,6 +515,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0328aa_bcfc19ec",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2169,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beed7730_b5e2acdc",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d5b786_41d10a48",
@@ -312,6 +546,24 @@
       "writtenOn": "2022-02-23T08:52:01Z",
       "side": 1,
       "message": "nit:\n\n Bind(\u0026out):\n return variant \u003d\u003d foo \n   ? PhiAt\u003cBoolean\u003e\n   : PhiAt\u003cNumber\u003e",
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f2b457_3407287c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2204,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Here, if like `return variant \u003d\u003d foo ? PhiAt\u003cBoolean\u003e: PhiAt\u003cNumber\u003e`, compiler will complain return type is not consistent.",
+      "parentUuid": "05d5b786_41d10a48",
       "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -339,6 +591,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c02d46_f7a9040a",
+        "filename": "test/js-perf-test/Array/includes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d797c19_d54ebdd9",
+      "range": {
+        "startLine": 6,
+        "startChar": 2,
+        "endLine": 6,
+        "endChar": 5
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc37d1a2_81eaf5a2",
@@ -352,6 +628,30 @@
       "writtenOn": "2022-02-23T12:47:34Z",
       "side": 1,
       "message": "Nit: the formatting is inconsistent here",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "bb24f6b5af738ae165a0768fb1610807a6964216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0454ab4_a813aa24",
+        "filename": "test/js-perf-test/JSTests2.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T08:57:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc37d1a2_81eaf5a2",
       "range": {
         "startLine": 191,
         "startChar": 16,
