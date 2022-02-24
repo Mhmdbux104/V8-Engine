@@ -637,7 +637,8 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node) {
 WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
     Node* node, Node* object, Node* value, AllocationState const* state,
     WriteBarrierKind write_barrier_kind) {
-  if (state && state->IsYoungGenerationAllocation() &&
+  if (FLAG_turbo_young_gen_write_barrier_elimination && state &&
+      state->IsYoungGenerationAllocation() &&
       state->group()->Contains(object)) {
     write_barrier_kind = kNoWriteBarrier;
   }
