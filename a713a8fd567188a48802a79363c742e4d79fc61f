@@ -33,6 +33,24 @@
       "message": "talked to Liviu, we technically don\u0027t have to build gcmole and can use https://ci.chromium.org/p/v8-internal/builders/ci/GCMole%20builder",
       "revId": "a713a8fd567188a48802a79363c742e4d79fc61f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8823d49a_6e86e0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T10:36:56Z",
+      "side": 1,
+      "message": "Thanks and sorry the link got lost in the other discussion (https://chromium-review.googlesource.com/c/v8/v8/+/3480095/8..16/tools/gcmole/gcmole-tools.tar.gz.sha1#b1). Are we supposed to use the bot on-demand and do we use it only for official builds only?",
+      "parentUuid": "05c51707_781b5544",
+      "revId": "a713a8fd567188a48802a79363c742e4d79fc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
