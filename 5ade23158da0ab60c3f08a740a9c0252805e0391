@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8cc009_a0e97e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T09:12:44Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ll rebase first.",
+      "revId": "5ade23158da0ab60c3f08a740a9c0252805e0391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
