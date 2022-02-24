@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb996505_b6a1d2f7",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-02-24T11:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0420fa3d_8be60d11",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "ca6043e46aaa1066692a7847e0675ff668d12227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2911db91_a25fb045",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-24T11:36:23Z",
       "side": 1,
       "message": "nit: move definition to .cc",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "ca6043e46aaa1066692a7847e0675ff668d12227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f105ce_340c9569",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-02-24T11:47:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2911db91_a25fb045",
       "range": {
         "startLine": 79,
         "startChar": 8,
