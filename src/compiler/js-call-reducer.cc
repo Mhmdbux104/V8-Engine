@@ -260,6 +260,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
       TNode<Object> value,
       NumberOperationHint hint = NumberOperationHint::kNumberOrOddball);
   TNode<Smi> CheckSmi(TNode<Object> value);
+  TNode<Number> CheckNumber(TNode<Object> value);
   TNode<String> CheckString(TNode<Object> value);
   TNode<Number> CheckBounds(TNode<Number> value, TNode<Number> limit);
 
@@ -519,7 +520,11 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   };
 
   ForBuilder0 ForZeroUntil(TNode<Number> excluded_limit) {
-    TNode<Number> initial_value = ZeroConstant();
+    return ForStartUntil(ZeroConstant(), excluded_limit);
+  }
+
+  ForBuilder0 ForStartUntil(TNode<Number> start, TNode<Number> excluded_limit) {
+    TNode<Number> initial_value = start;
     auto cond = [=](TNode<Number> i) {
       return NumberLessThan(i, excluded_limit);
     };
@@ -716,7 +721,10 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
       ElementsKind kind, const SharedFunctionInfoRef& shared,
       const NativeContextRef& native_context, ArrayEverySomeVariant variant);
   TNode<Object> ReduceArrayPrototypeIndexOfIncludes(
-      ElementsKind kind, ArrayIndexOfIncludesVariant variant);
+      MapInference* inference, const bool has_stability_dependency,
+      ElementsKind kind, const SharedFunctionInfoRef& shared,
+      const NativeContextRef& native_context,
+      ArrayIndexOfIncludesVariant variant);
 
  private:
   // Returns {index,value}. Assumes that the map has not changed, but possibly
@@ -1030,6 +1038,11 @@ TNode<Number> JSCallReducerAssembler::SpeculativeToNumber(
 TNode<Smi> JSCallReducerAssembler::CheckSmi(TNode<Object> value) {
   return AddNode<Smi>(graph()->NewNode(simplified()->CheckSmi(feedback()),
                                        value, effect(), control()));
+}
+
+TNode<Number> JSCallReducerAssembler::CheckNumber(TNode<Object> value) {
+  return AddNode<Number>(graph()->NewNode(simplified()->CheckNumber(feedback()),
+                                          value, effect(), control()));
 }
 
 TNode<String> JSCallReducerAssembler::CheckString(TNode<Object> value) {
@@ -1985,36 +1998,30 @@ Callable GetCallableForArrayIndexOfIncludes(ArrayIndexOfIncludesVariant variant,
                                             Isolate* isolate) {
   if (variant == ArrayIndexOfIncludesVariant::kIndexOf) {
     switch (elements_kind) {
-      case PACKED_SMI_ELEMENTS:
       case HOLEY_SMI_ELEMENTS:
-      case PACKED_ELEMENTS:
       case HOLEY_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIndexOfSmiOrObject);
-      case PACKED_DOUBLE_ELEMENTS:
-        return Builtins::CallableFor(isolate,
-                                     Builtin::kArrayIndexOfPackedDoubles);
-      default:
-        DCHECK_EQ(HOLEY_DOUBLE_ELEMENTS, elements_kind);
+      case HOLEY_DOUBLE_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIndexOfHoleyDoubles);
+      default: {
+        UNREACHABLE();
+      }
     }
   } else {
     DCHECK_EQ(variant, ArrayIndexOfIncludesVariant::kIncludes);
     switch (elements_kind) {
-      case PACKED_SMI_ELEMENTS:
       case HOLEY_SMI_ELEMENTS:
-      case PACKED_ELEMENTS:
       case HOLEY_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIncludesSmiOrObject);
-      case PACKED_DOUBLE_ELEMENTS:
-        return Builtins::CallableFor(isolate,
-                                     Builtin::kArrayIncludesPackedDoubles);
-      default:
-        DCHECK_EQ(HOLEY_DOUBLE_ELEMENTS, elements_kind);
+      case HOLEY_DOUBLE_ELEMENTS:
         return Builtins::CallableFor(isolate,
                                      Builtin::kArrayIncludesHoleyDoubles);
+      default: {
+        UNREACHABLE();
+      }
     }
   }
   UNREACHABLE();
@@ -2024,19 +2031,16 @@ Callable GetCallableForArrayIndexOfIncludes(ArrayIndexOfIncludesVariant variant,
 
 TNode<Object>
 IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
-    ElementsKind kind, ArrayIndexOfIncludesVariant variant) {
+    MapInference* inference, const bool has_stability_dependency,
+    ElementsKind kind, const SharedFunctionInfoRef& shared,
+    const NativeContextRef& native_context,
+    ArrayIndexOfIncludesVariant variant) {
   TNode<Context> context = ContextInput();
   TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
   TNode<Object> search_element = ArgumentOrUndefined(0);
   TNode<Object> from_index = ArgumentOrZero(1);
 
-  // TODO(jgruber): This currently only reduces to a stub call. Create a full
-  // reduction (similar to other higher-order array builtins) instead of
-  // lowering to a builtin call. E.g. Array.p.every and Array.p.some have almost
-  // identical functionality.
-
-  TNode<Number> length = LoadJSArrayLength(receiver, kind);
-  TNode<FixedArrayBase> elements = LoadElements(receiver);
+  TNode<Number> original_length = LoadJSArrayLength(receiver, kind);
 
   const bool have_from_index = ArgumentCount() > 1;
   if (have_from_index) {
@@ -2046,18 +2050,105 @@ IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeIndexOfIncludes(
     // therefore needs to be added to the length. If the result is still
     // negative, it needs to be clamped to 0.
     TNode<Boolean> cond = NumberLessThan(from_index_smi, ZeroConstant());
-    from_index = SelectIf<Number>(cond)
-                     .Then(_ {
-                       return NumberMax(NumberAdd(length, from_index_smi),
-                                        ZeroConstant());
-                     })
-                     .Else(_ { return from_index_smi; })
-                     .ExpectFalse()
-                     .Value();
+    from_index =
+        SelectIf<Number>(cond)
+            .Then(_ {
+              return NumberMax(NumberAdd(original_length, from_index_smi),
+                               ZeroConstant());
+            })
+            .Else(_ { return from_index_smi; })
+            .ExpectFalse()
+            .Value();
   }
 
-  return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
-               context, elements, search_element, length, from_index);
+  if (IsHoleyElementsKind(kind)) {
+    TNode<FixedArrayBase> elements = LoadElements(receiver);
+    return Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
+                 context, elements, search_element, original_length,
+                 from_index);
+  }
+  auto out = MakeLabel(MachineRepresentation::kTagged);
+
+  auto slow = MakeLabel();
+
+  switch (kind) {
+    case PACKED_SMI_ELEMENTS:
+    case PACKED_DOUBLE_ELEMENTS: {
+      TNode<Boolean> check_finite_number = AddNode<Boolean>(graph()->NewNode(
+          simplified()->ObjectIsFiniteNumber(), search_element));
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        GotoIfNot(check_finite_number, &out, FalseConstant());
+      } else {
+        GotoIfNot(check_finite_number, &out, NumberConstant(-1));
+      }
+      TNode<Number> search_element_number = CheckNumber(search_element);
+      TNode<FixedArrayBase> elements = LoadElements(receiver);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+            auto cond = NumberEqual(search_element_number,
+                                    TNode<Number>::UncheckedCast(element));
+            if (variant == ArrayIndexOfIncludesVariant::kIndexOf) {
+              GotoIf(cond, &out, k);
+            } else {
+              DCHECK_EQ(variant, ArrayIndexOfIncludesVariant::kIncludes);
+              GotoIf(cond, &out, TrueConstant());
+            }
+          });
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Goto(&out, FalseConstant());
+      } else {
+        Goto(&out, NumberConstant(-1));
+      }
+      break;
+    }
+    case PACKED_ELEMENTS: {
+      auto check_receiver = AddNode(
+          graph()->NewNode(simplified()->ObjectIsReceiver(), search_element));
+      GotoIfNot(check_receiver, &slow);
+      TNode<FixedArrayBase> elements = LoadElements(receiver);
+      ForStartUntil(TNode<Number>::UncheckedCast(from_index), original_length)
+          .Do([&](TNode<Number> k) {
+            TNode<Object> element = LoadElement<Object>(
+                AccessBuilder::ForFixedArrayElement(kind), elements, k);
+
+            auto cond = ReferenceEqual(search_element, element);
+            if (variant == ArrayIndexOfIncludesVariant::kIndexOf) {
+              GotoIf(cond, &out, k);
+            } else {
+              DCHECK_EQ(variant, ArrayIndexOfIncludesVariant::kIncludes);
+              GotoIf(cond, &out, TrueConstant());
+            }
+          });
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Goto(&out, FalseConstant());
+      } else {
+        Goto(&out, NumberConstant(-1));
+      }
+      Bind(&slow);
+      auto node =
+          Call4(GetCallableForArrayIndexOfIncludes(variant, kind, isolate()),
+                context, elements, search_element, original_length, from_index);
+      if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+        Goto(&out, TNode<Boolean>::UncheckedCast(node));
+      } else {
+        Goto(&out, TNode<Number>::UncheckedCast(node));
+      }
+
+      break;
+    }
+    default: {
+      UNREACHABLE();
+    }
+  }
+  Bind(&out);
+  if (variant == ArrayIndexOfIncludesVariant::kIncludes) {
+    return out.PhiAt<Boolean>(0);
+  } else {
+    return out.PhiAt<Number>(0);
+  }
 }
 
 namespace {
@@ -3402,7 +3493,8 @@ Reduction JSCallReducer::ReduceArrayEvery(Node* node,
 
 // ES7 Array.prototype.inludes(searchElement[, fromIndex])
 // #sec-array.prototype.includes
-Reduction JSCallReducer::ReduceArrayIncludes(Node* node) {
+Reduction JSCallReducer::ReduceArrayIncludes(
+    Node* node, const SharedFunctionInfoRef& shared) {
   IteratingArrayBuiltinHelper h(node, broker(), jsgraph(), dependencies());
   if (!h.can_reduce()) return h.inference()->NoChange();
 
@@ -3410,13 +3502,15 @@ Reduction JSCallReducer::ReduceArrayIncludes(Node* node) {
   a.InitializeEffectControl(h.effect(), h.control());
 
   TNode<Object> subgraph = a.ReduceArrayPrototypeIndexOfIncludes(
-      h.elements_kind(), ArrayIndexOfIncludesVariant::kIncludes);
+      h.inference(), h.has_stability_dependency(), h.elements_kind(), shared,
+      native_context(), ArrayIndexOfIncludesVariant::kIncludes);
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
 // ES6 Array.prototype.indexOf(searchElement[, fromIndex])
 // #sec-array.prototype.indexof
-Reduction JSCallReducer::ReduceArrayIndexOf(Node* node) {
+Reduction JSCallReducer::ReduceArrayIndexOf(
+    Node* node, const SharedFunctionInfoRef& shared) {
   IteratingArrayBuiltinHelper h(node, broker(), jsgraph(), dependencies());
   if (!h.can_reduce()) return h.inference()->NoChange();
 
@@ -3424,7 +3518,8 @@ Reduction JSCallReducer::ReduceArrayIndexOf(Node* node) {
   a.InitializeEffectControl(h.effect(), h.control());
 
   TNode<Object> subgraph = a.ReduceArrayPrototypeIndexOfIncludes(
-      h.elements_kind(), ArrayIndexOfIncludesVariant::kIndexOf);
+      h.inference(), h.has_stability_dependency(), h.elements_kind(), shared,
+      native_context(), ArrayIndexOfIncludesVariant::kIndexOf);
   return ReplaceWithSubgraph(&a, subgraph);
 }
 
@@ -4556,9 +4651,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
     case Builtin::kArrayEvery:
       return ReduceArrayEvery(node, shared);
     case Builtin::kArrayIndexOf:
-      return ReduceArrayIndexOf(node);
+      return ReduceArrayIndexOf(node, shared);
     case Builtin::kArrayIncludes:
-      return ReduceArrayIncludes(node);
+      return ReduceArrayIncludes(node, shared);
     case Builtin::kArraySome:
       return ReduceArraySome(node, shared);
     case Builtin::kArrayPrototypePush:
