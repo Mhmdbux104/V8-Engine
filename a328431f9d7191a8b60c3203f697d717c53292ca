@@ -421,6 +421,30 @@
       },
       "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be4b2a81_22422b3c",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-24T22:08:00Z",
+      "side": 1,
+      "message": "Thanks for the pointer. I trust bakkot to review #82.\n\nAs for the blocker here, I don\u0027t know of a standalone function that verifies a string conforms to StringNumericLiteral.\n\nThere\u0027s Scanner::ScanNumber [0], but that scans all number literals, not just decimal ones, and would need to be refactored. Also unclear how easy it is to use a Scanner instance.\n\nThere\u0027s also StringToDouble [1], but with a cursory reading I\u0027m not convinced it actually handles arbitrary precision [2].\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/scanner.h;l\u003d669;drc\u003d3e9ba672664c1aff2723d1e5e31283d04576ba06\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/numbers/conversions.cc;l\u003d907;drc\u003ddc3638e64423b1d2d5e3323b419028ab631f3923\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/numbers/conversions.cc;l\u003d659;drc\u003ddc3638e64423b1d2d5e3323b419028ab631f3923\n\nI\u0027m leaning towards a refactor to Scanner here to support a way to just scan for a StringNumericLiteral, which should be done in a separate CL that lands before this one.\n\nAlso /cc marja@ for thoughts on how to best refactor a method that verifies a string conforms to StringNumericLiteral.",
+      "parentUuid": "3b37ac6a_702a5ab7",
+      "range": {
+        "startLine": 1987,
+        "startChar": 1,
+        "endLine": 1988,
+        "endChar": 73
+      },
+      "revId": "a328431f9d7191a8b60c3203f697d717c53292ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
