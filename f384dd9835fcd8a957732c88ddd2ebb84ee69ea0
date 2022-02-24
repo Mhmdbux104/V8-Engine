@@ -93,6 +93,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec47ad0d_d5ae1ac9",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-02-24T09:18:08Z",
+      "side": 1,
+      "message": "Sorry, it cannot be used with simulator before;\nI add float support on simulator, and you can use the simulator to reproduce the failure in release version. There are four tests failed now, and the reason is the same;\n test-run-machops/RunCallDoubleCFunction10, \n test-run-calls-to-external-references/RunCallWithSignatureOnlyDouble, \n test-run-calls-to-external-references/RunCallWithSignatureOnlyDouble20 \n test-run-calls-to-external-references/RunCallWithMixedSignatureDoubleInt",
+      "parentUuid": "07a67370_afb14c8b",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
