@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a4bdb7_566b5c01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-24T08:27:58Z",
+      "side": 1,
+      "message": "Hi, I followed the suggestions from https://docs.google.com/document/d/1jvSEvXFHRkxg4JX-j6ho3nRqAF8vZI2Ai7RI8AY54gM/edit#heading\u003dh.n1atlriavj6v and did a renaming of the Set/Define/Store operations to make them more consistent. I tried to limit the scope to just identifier renaming (the only exception is removal of is_any_store_own() which is just a duplicate of IsAnyStoreOwn() and is therefore replaced), and added a few TODOs for further refactoring.\n\nInitially I tried to create incremental patches, but during the process I realized that it would be useful to have a more complete picture of what it\u0027s supposed to look like, which also helped me trace the connections among the operations (some notes can be found here https://docs.google.com/document/d/1x7zWh08vwPDgOls2N8vZ0TJyU7q1d7FU0RfH4UMgc2A/edit) and find a few inconsistencies that were missing from the doc, so I created this big patch. The CL description summarizes the renames and the reasonings. I can still split this into smaller patches if that\u0027s easier to review, WDYT?",
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
