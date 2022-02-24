@@ -33,6 +33,24 @@
       "message": "This looks good, I\u0027ll wait for you to rebase and we can run the CQ",
       "revId": "5ade23158da0ab60c3f08a740a9c0252805e0391",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e879035d_8b5cebdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-24T13:17:11Z",
+      "side": 1,
+      "message": "Hi, I have rebased the code. Could you please try the cq? Thanks!",
+      "parentUuid": "da7123f6_57102d73",
+      "revId": "5ade23158da0ab60c3f08a740a9c0252805e0391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
