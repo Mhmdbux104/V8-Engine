@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5caae9_823cd101",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T17:55:03Z",
+      "side": 1,
+      "message": "nit: \"stale\" is the new \"dead\", right? Then this seems to repeat the first point from the list.",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1720bca_d4f7e3fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T17:55:03Z",
+      "side": 1,
+      "message": "it",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "aa7bdbf7_f87a96ab",
@@ -14,6 +60,69 @@
       "writtenOn": "2022-02-24T10:39:57Z",
       "side": 1,
       "message": "mslekova@ PTAL again for the latest additions",
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7e2c57_c8c20709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T17:55:03Z",
+      "side": 1,
+      "message": "LGTM again, thanks a lot for this work. Just a few nits and a request for a comment.\n\nRegarding the build bot, was this build https://chromium-review.googlesource.com/c/v8/v8/+/3486679 triggered from your previous change \"Make gcmole less verbose by default\"? Then I think the update to gcmole-tools.tar.gz.sha1 shouldn\u0027t be part of your CL, but rather a new \"Update gcmole\" one created by the bot. Sorry for not understanding the bot, Liviu would be able to tell for sure.",
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cefbaaee_7379bc27",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T17:55:03Z",
+      "side": 1,
+      "message": "nit: if you plan to refactor this function, we might extend it with some error reporting, like asserting that mangled \u003d\u003d \"start\".",
+      "range": {
+        "startLine": 352,
+        "startChar": 22,
+        "endLine": 352,
+        "endChar": 29
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a13cdb7a_557d37a1",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-24T17:55:03Z",
+      "side": 1,
+      "message": "Please let me know if I understand the purpose of the following algorithm correctly:\n1) gcmole.py computes the GC causes and stores them in the new format:\n\n```\nname,\nstart,nested\ncause1\n[...]\ncauseN\nend,nested\n```\n\n2) the outer loop tries to reconstruct the callstack that might lead to a GC at this scope\n3) the inner loop goes through cause1, ... causeN for the function `name` until it finds one that is on the currently constructed stack and the outer loop continues from there, operating on the one before it (which is the potential caller).\n\nIt would be nice to have the gccauses file format explained as a short comment either in the Python runner or here.",
+      "range": {
+        "startLine": 1479,
+        "startChar": 9,
+        "endLine": 1479,
+        "endChar": 30
+      },
       "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
