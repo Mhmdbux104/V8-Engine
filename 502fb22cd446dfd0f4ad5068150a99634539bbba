@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a3293b_7fef1477",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6502,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-24T19:55:50Z",
+      "side": 0,
+      "message": "Replacing this line is the key point of the change; the rest is plumbing.",
+      "range": {
+        "startLine": 6502,
+        "startChar": 8,
+        "endLine": 6502,
+        "endChar": 72
+      },
+      "revId": "502fb22cd446dfd0f4ad5068150a99634539bbba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
