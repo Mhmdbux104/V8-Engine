@@ -16,6 +16,23 @@
       "message": "The ia32 run seems to time out after 20 minutes, I wonder why that is, given that successful runs (e.g. https://ci.chromium.org/ui/p/v8/builders/try.triggered/v8_linux_rel_ng_triggered/b8821363123719700753/overview) take ~30 minutes.",
       "revId": "a713a8fd567188a48802a79363c742e4d79fc61f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c51707_781b5544",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-24T10:19:36Z",
+      "side": 1,
+      "message": "talked to Liviu, we technically don\u0027t have to build gcmole and can use https://ci.chromium.org/p/v8-internal/builders/ci/GCMole%20builder",
+      "revId": "a713a8fd567188a48802a79363c742e4d79fc61f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
