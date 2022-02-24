@@ -381,6 +381,10 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   bool IsTailCallForTierUp() const { return flags() & kIsTailCallForTierUp; }
   bool NoFunctionDescriptor() const { return flags() & kNoFunctionDescriptor; }
 
+  LinkageLocation GetTempLocation(size_t index) const {
+    return location_sig_->GetTemp(index);
+  }
+
   LinkageLocation GetReturnLocation(size_t index) const {
     return location_sig_->GetReturn(index);
   }
