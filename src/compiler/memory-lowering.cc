@@ -637,7 +637,8 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node) {
 WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
     Node* node, Node* object, Node* value, AllocationState const* state,
     WriteBarrierKind write_barrier_kind) {
-  if (state && state->IsYoungGenerationAllocation() &&
+  if (FLAG_turbo_young_gen_write_barrier_elimination && state &&
+      state->IsYoungGenerationAllocation() &&
       state->group()->Contains(object)) {
     write_barrier_kind = kNoWriteBarrier;
   }
@@ -647,7 +648,8 @@ WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
   if (FLAG_disable_write_barriers) {
     write_barrier_kind = kNoWriteBarrier;
   }
-  if (write_barrier_kind == WriteBarrierKind::kAssertNoWriteBarrier) {
+  if (FLAG_turbo_young_gen_write_barrier_elimination &&
+      write_barrier_kind == WriteBarrierKind::kAssertNoWriteBarrier) {
     write_barrier_assert_failed_(node, object, function_debug_name_, zone());
   }
   return write_barrier_kind;
