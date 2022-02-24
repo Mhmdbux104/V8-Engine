@@ -16,6 +16,24 @@
       "message": "Please make this a TODO. Also to make sure I understand, the TODO is for hooking it up to Intl?",
       "revId": "c9a49a53b3d850b37702e8d4bcfd47334ad616e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002d27cb_61061c20",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "TODO is to implement \nhttps://tc39.es/proposal-temporal/#sup-defaulttimezone\nfor INTL build \ninstead of just\nhttps://tc39.es/proposal-temporal/#sec-defaulttimezone\nwhich for no_i18n build\n\nnotice once is \"#sup-...\" one is \"#sec-...\" DIFFERENT!!!",
+      "parentUuid": "1c655236_2b4b140c",
+      "revId": "c9a49a53b3d850b37702e8d4bcfd47334ad616e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

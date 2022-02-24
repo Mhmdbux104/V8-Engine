@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cfbe68_7186ae0b",
+        "filename": "src/builtins/builtins-temporal.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68629c00_97700758",
+      "range": {
+        "startLine": 547,
+        "startChar": 9,
+        "endLine": 547,
+        "endChar": 12
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0df72f65_7e743219",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-24T01:29:30Z",
       "side": 1,
       "message": "Naming nit: Maybe `DefaultTimeZoneString`, since other `TimeZone` methods return `JSTemporalTimeZone`.",
+      "range": {
+        "startLine": 292,
+        "startChar": 20,
+        "endLine": 292,
+        "endChar": 35
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111f5a2f_fffe4bf8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "DefaultTimeZone() is the name of AO in \nhttps://tc39.es/proposal-temporal/#sec-defaulttimezone\nand\nhttps://tc39.es/proposal-temporal/#sup-defaulttimezone\n\nI prefer we keep it as DefaultTimeZone() instead of a different name so we can easily align with the spec text.",
+      "parentUuid": "0df72f65_7e743219",
       "range": {
         "startLine": 292,
         "startChar": 20,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6ddd8b_ac5fdca5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e3c2b41_ad0d5506",
+      "range": {
+        "startLine": 388,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 3
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ca7f4b8_2ce62c55",
@@ -117,6 +189,24 @@
       "writtenOn": "2022-02-24T01:29:30Z",
       "side": 1,
       "message": "Naming nit: `method_name`",
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c630f72_bfb6ab69",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ca7f4b8_2ce62c55",
       "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d903121_43fc5f45",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1559,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6154159d_14425bf5",
+      "range": {
+        "startLine": 1559,
+        "startChar": 46,
+        "endLine": 1559,
+        "endChar": 52
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "999e4137_ce318249",
@@ -157,6 +271,30 @@
       "writtenOn": "2022-02-24T01:29:30Z",
       "side": 1,
       "message": "Nit: Please do a search-replace for `const char* method` with `const char* method_name`.",
+      "range": {
+        "startLine": 3947,
+        "startChar": 14,
+        "endLine": 3947,
+        "endChar": 20
+      },
+      "revId": "d6cdd8705f52759fb71c43b4037cc1823b543858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4594364_aa77a8b2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3947,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-02-24T02:39:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "999e4137_ce318249",
       "range": {
         "startLine": 3947,
         "startChar": 14,
