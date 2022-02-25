@@ -67,6 +67,24 @@
       "message": "Missing a `continue` here, since you can wrap other callables.",
       "revId": "9a8a0527ece0e29784c45722d30cd282b5a6d4cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d227ee_82d7a011",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-25T12:17:25Z",
+      "side": 1,
+      "message": "How can I missed this! Sorry about that. Done.",
+      "parentUuid": "739eeb2e_f7c5db88",
+      "revId": "9a8a0527ece0e29784c45722d30cd282b5a6d4cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
