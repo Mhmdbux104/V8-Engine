@@ -16,6 +16,24 @@
       "message": "I guess we can land the CL now. Do you have the rights to submit it to CQ?",
       "revId": "9c38260b5e479feda65eb42f9128b692e127ed1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79d0389_8b40ada0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T13:02:24Z",
+      "side": 1,
+      "message": "\u003e I guess we can land the CL now. Do you have the rights to submit it to CQ?\nSorry, I don\u0027t have access to submit it to CQ, Could you please submit it to CQ? Thanks!",
+      "parentUuid": "5c375ee0_71945b54",
+      "revId": "9c38260b5e479feda65eb42f9128b692e127ed1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
