@@ -209,13 +209,13 @@ in_category(
         name = "V8 Mac64 - debug",
         parent_builder = "V8 Mac64 - debug builder",
     ),
-    main_multibranch_builder(
-        name = "V8 Mac - arm64 - release builder",
+    main_multibranch_builder_pair(
+        name = "V8 Mac - arm64 - release",
         triggered_by_gitiles = True,
         dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
     ),
-    main_multibranch_builder(
-        name = "V8 Mac - arm64 - debug builder",
+    main_multibranch_builder_pair(
+        name = "V8 Mac - arm64 - debug",
         triggered_by_gitiles = True,
         dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
     ),
