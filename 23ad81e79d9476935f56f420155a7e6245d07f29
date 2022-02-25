@@ -3,6 +3,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "093cef08_3ab20399",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-25T16:51:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this rather check for NaN? I fear it behaves wrongly for infinity values.",
+      "range": {
+        "startLine": 2076,
+        "startChar": 20,
+        "endLine": 2076,
+        "endChar": 36
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb74661_f5c1fece",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-25T16:51:26Z",
+      "side": 1,
+      "message": "This should be called `found_value`, no?",
+      "range": {
+        "startLine": 2096,
+        "startChar": 17,
+        "endLine": 2096,
+        "endChar": 27
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2693084_793434b5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2109,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-25T16:51:26Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 2109,
+        "startChar": 22,
+        "endLine": 2109,
+        "endChar": 32
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86bb095a_a9b0e4a6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-25T16:51:26Z",
+      "side": 1,
+      "message": "I guess this is supposed to test for non-numbers? But it currently also fails for infinities.",
+      "range": {
+        "startLine": 2112,
+        "startChar": 10,
+        "endLine": 2114,
+        "endChar": 51
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de82613_dff77574",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-25T16:51:26Z",
+      "side": 1,
+      "message": "as above, `found_value`?",
+      "range": {
+        "startLine": 2168,
+        "startChar": 17,
+        "endLine": 2168,
+        "endChar": 27
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64f9945b_9e12c95b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-25T16:51:26Z",
+      "side": 1,
+      "message": "nit: You can move such constant definitions to the beginning and share them. It results in the same graph, and means that you don\u0027t have to repeat it.",
+      "range": {
+        "startLine": 2174,
+        "startChar": 6,
+        "endLine": 2176,
+        "endChar": 49
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1da1333_1c47492d",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 8
