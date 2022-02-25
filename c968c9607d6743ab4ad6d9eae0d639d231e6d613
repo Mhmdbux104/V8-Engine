@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "357f7b0d_06018c29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-25T16:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e1e9f9_c10223df",
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "40a4bdb7_566b5c01",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 15
@@ -224,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5081e3cf_c8435932",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-25T16:31:34Z",
+      "side": 1,
+      "message": "I\u0027ve updated the commit message with an explanation about this.",
+      "parentUuid": "9839b261_45c020bb",
+      "range": {
+        "startLine": 924,
+        "startChar": 23,
+        "endLine": 924,
+        "endChar": 47
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e159af2_35a5085d",
@@ -295,6 +337,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6bc7c2_80dba153",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-25T16:31:34Z",
+      "side": 1,
+      "message": "I\u0027ve added a \"not changed\" section to the commit message.",
+      "parentUuid": "60001a76_d586e637",
+      "range": {
+        "startLine": 925,
+        "startChar": 23,
+        "endLine": 925,
+        "endChar": 39
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53c45fc8_b16b5ce4",
@@ -343,6 +409,30 @@
       "writtenOn": "2022-02-24T16:05:26Z",
       "side": 1,
       "message": "The more I think about it, the more I prefer just \"SetNamedProperty\" (and renaming LdaNamedProperty to LoadNamedProperty). We don\u0027t have LdaCall, we don\u0027t have StaAdd -- the accumulator use is already implicit, and we got rid of the LdrFoo bytecodes a long time ago. How do you feel about changing LdaFoo to LoadFoo and getting rid of the Sta prefix?",
+      "range": {
+        "startLine": 147,
+        "startChar": 4,
+        "endLine": 147,
+        "endChar": 23
+      },
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbdc24a_97ae76b9",
+        "filename": "src/interpreter/bytecodes.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-25T16:31:34Z",
+      "side": 1,
+      "message": "I\u0027ve renamed the property store and load operations to drop the Sta and Lda prefixes - there are still some Sta and Lda operations left, though those are not related to properties so the distinction between Set and Define is nonexistent or less relevant (e.g. Ldar, Star, LdaZero), and this patch is trying to focus on property operations, therefore I think they could be left for now.",
+      "parentUuid": "75feb30b_11bbc3f9",
       "range": {
         "startLine": 147,
         "startChar": 4,

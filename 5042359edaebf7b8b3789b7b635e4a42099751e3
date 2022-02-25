@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b78b9d4_edd28270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-25T16:31:34Z",
+      "side": 1,
+      "message": "Thanks for the suggestions! I\u0027ve dropped the Sta and Lda prefixes for property operations, added some comments and updated the commit message to explain about the situation with StoreIC and KeyedStoreIC, PTAL, thanks!",
+      "revId": "5042359edaebf7b8b3789b7b635e4a42099751e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
