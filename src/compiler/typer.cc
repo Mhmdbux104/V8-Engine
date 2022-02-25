@@ -71,6 +71,7 @@ class Typer::Visitor : public Reducer {
   }
 
   Type TypeNode(Node* node) {
+    std::cout << node->opcode() << std::endl;
     switch (node->opcode()) {
 #define DECLARE_UNARY_CASE(x, ...) \
   case IrOpcode::k##x:             \
