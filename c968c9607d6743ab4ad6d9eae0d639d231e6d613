@@ -314,6 +314,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee0804e3_1a9e6e72",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-25T13:37:29Z",
+      "side": 1,
+      "message": "This is only used by BytecodeGraphBuilder::BuildNamedStore() as some kind of named boolean to control the opcode being compiled to, the keyed store routines don\u0027t use it currently. From what I can tell even if we create a similar BuildKeyedStore helper for them, it probably cannot reuse this one and instead need another KeyedStoreMode mode with 4 values for StaInArrayLiteral, StaDefineKeyedOwnPropertyInLiteral, StaSetKeyedProperty and StaDefineKeyedOwnProperty, each have their own opcode to compile to and some with different kinds of operands.",
+      "parentUuid": "53c45fc8_b16b5ce4",
+      "revId": "c968c9607d6743ab4ad6d9eae0d639d231e6d613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75feb30b_11bbc3f9",
         "filename": "src/interpreter/bytecodes.h",
         "patchSetId": 15
