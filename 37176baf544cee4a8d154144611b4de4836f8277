@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a3045e_e9468261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-25T13:42:10Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "37176baf544cee4a8d154144611b4de4836f8277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f412c2_ef6f8c30",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4615,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-25T13:42:10Z",
+      "side": 1,
+      "message": "This is an orthogonal bug fix. Without this line, we got `DCHECK_NOT_NULL(value.node)` failures in the graph-builder-interface.",
+      "range": {
+        "startLine": 4615,
+        "startChar": 12,
+        "endLine": 4615,
+        "endChar": 58
+      },
+      "revId": "37176baf544cee4a8d154144611b4de4836f8277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

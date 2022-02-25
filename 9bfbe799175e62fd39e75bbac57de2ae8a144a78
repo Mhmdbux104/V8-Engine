@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06263912_40af7d78",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-25T13:42:10Z",
+      "side": 0,
+      "message": "I\u0027m not sure whether/when `EndControl()` vs `SetSucceedingCodeDynamicallyUnreachable()` makes an observable difference, but it seemed more appropriate to use the latter for cases where we detect based on \"cleverness\" that code is unreachable, as opposed to the module containing an explicit `unreachable` instruction.",
+      "range": {
+        "startLine": 4538,
+        "startChar": 14,
+        "endLine": 4538,
+        "endChar": 27
+      },
+      "revId": "9bfbe799175e62fd39e75bbac57de2ae8a144a78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
