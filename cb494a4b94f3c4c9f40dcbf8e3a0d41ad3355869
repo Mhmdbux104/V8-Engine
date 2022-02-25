@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e4f6c32_ac855c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T06:39:05Z",
+      "side": 1,
+      "message": "Hi, I have updated the bytecode expectations and try to fix the build failure on arm. Could you please to try the cq again? Thanks very much! Very sorry that I don\u0027t have arm build environment to verify the build on arm.",
+      "revId": "cb494a4b94f3c4c9f40dcbf8e3a0d41ad3355869",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
