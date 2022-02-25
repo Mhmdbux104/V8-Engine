@@ -51,6 +51,24 @@
       "parentUuid": "bdec279c_570fe948",
       "revId": "5f98dec256a45950d886c37a73ebebbc992db992",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dea441e_14a21ffa",
+        "filename": "test/message/message.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-02-25T21:35:31Z",
+      "side": 1,
+      "message": "I wanted to *",
+      "parentUuid": "48dfac73_a81bb698",
+      "revId": "5f98dec256a45950d886c37a73ebebbc992db992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
