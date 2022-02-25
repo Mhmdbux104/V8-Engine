@@ -73,6 +73,30 @@
       },
       "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfc02bf8_2ed9256c",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-25T19:06:07Z",
+      "side": 1,
+      "message": "To be clearer, I mean \"global\" in the sense of \"global to this CL\", not over the whole codebase.",
+      "parentUuid": "4bc18694_cb4fc781",
+      "range": {
+        "startLine": 628,
+        "startChar": 5,
+        "endLine": 628,
+        "endChar": 16
+      },
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
