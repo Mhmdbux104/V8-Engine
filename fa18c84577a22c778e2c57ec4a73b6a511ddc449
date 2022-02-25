@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf88a1f9_062d04ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T09:26:48Z",
+      "side": 1,
+      "message": "Hi, I have fixed the failed ReinitializeStringHashSeed test and snapshot build error on node_ci_linux64_rel, Could you please try the cq again? Thanks very much!",
+      "revId": "fa18c84577a22c778e2c57ec4a73b6a511ddc449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
