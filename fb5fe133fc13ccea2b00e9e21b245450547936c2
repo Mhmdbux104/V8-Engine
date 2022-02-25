@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e44c4bd_68e1a68e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f63238c_6258c379",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91021923_321574fe",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-02-24T11:16:59Z",
       "side": 1,
       "message": "please DCHECK(IsHoleyElementsKind(elements_kind))",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997892dd_6c6ffcbf",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91021923_321574fe",
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a30776fc_5b08d6bd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ad64e64_36e5bf3d",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2791e4e3_ff8b8ddf",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-02-24T11:16:59Z",
       "side": 1,
       "message": "DCHECK(IsFastPackedElementsKind)",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d345f4_de89a1b2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2791e4e3_ff8b8ddf",
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3a1efe_7bc115d4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2077,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951ad32b_23810f3f",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "463a6990_7d3f542e",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-02-24T11:16:59Z",
       "side": 1,
       "message": "Isn\u0027t this done by ObjectIsFiniteNumber above? Why the Check?",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16512a04_25e81f5e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2084,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "463a6990_7d3f542e",
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +284,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d75e28ac_01faf70e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "ACK, Thanks for the review! I have added some tests in optimized-array-index-of.js and optimized-array-includes-of.js. I will run against these tests and add more tests.",
+      "parentUuid": "4a168a19_fec180fd",
+      "range": {
+        "startLine": 2088,
+        "startChar": 12,
+        "endLine": 2089,
+        "endChar": 72
+      },
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9af78d5_6a2cdf9c",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -187,6 +319,24 @@
       "writtenOn": "2022-02-24T11:16:59Z",
       "side": 1,
       "message": "nit: I dislike all the if-else\u0027s on variant - could we clean those up through constants like\n\n fail_value \u003d variant \u003d\u003d ArrayIndexOfIncludesVariant::kIncludes\n   ? FalseConstant : -1;",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84aa6f6d_52e1b54c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2100,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9af78d5_6a2cdf9c",
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51702e1_37e579d7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2108,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0890223a_74d2221f",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a791fe_d3f814ed",
@@ -221,6 +389,24 @@
       "writtenOn": "2022-02-24T11:16:59Z",
       "side": 1,
       "message": "Is this correct? include uses SameValueZero, indexOf uses IsStrictlyEqual. https://tc39.es/ecma262/#sec-array.prototype.includes",
+      "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83c59fc_4bcea81e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a791fe_d3f814ed",
       "revId": "fb5fe133fc13ccea2b00e9e21b245450547936c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

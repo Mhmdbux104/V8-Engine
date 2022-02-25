@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1da1333_1c47492d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T05:55:17Z",
+      "side": 1,
+      "message": "Thanks for the review! I try this case\n```\nlet a \u003d [\"123\"];\n\nfunction App(a) {\n  print(a.includes({}));\n}\n\n% PrepareFunctionForOptimization(App);\nApp(a);\n% OptimizeFunctionOnNextCall(App);\nApp(a);\n\n```\nAnd the verifier throws here, search_element is not Number\n```\n#\n# Fatal error in ../../src/compiler/verifier.cc, line 83\n# TypeError: node #88:NumberIsNaN(input @0 \u003d JSCreateEmptyLiteralObject:JSCreateEmptyLiteralObject) type OtherObject is not Number\n#\n#\n#\n#FailureMessage Object: 0x7ffee6d4b180\n```\nBut in :2144, search_element has been checked against with ObjectIsNumber, and I guess here it should be supposed to be a Number. I am not sure why verifier will throw here, Could you please give me some guide? Thanks very much!",
+      "range": {
+        "startLine": 2182,
+        "startChar": 6,
+        "endLine": 2184,
+        "endChar": 74
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
