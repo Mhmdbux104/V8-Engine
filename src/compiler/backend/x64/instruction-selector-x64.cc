@@ -2403,16 +2403,8 @@ void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
   selector->Emit(code, arraysize(outputs), outputs, arraysize(inputs), inputs);
 }
 
-// Used instead of CanCover in VisitWordCompareZero: even if CanCover(user,
-// node) returns false, if |node| is a comparison, then it does not require any
-// registers, and can thus be covered by |user|.
-bool CanCoverForCompareZero(InstructionSelector* selector, Node* user,
-                            Node* node) {
-  if (selector->CanCover(user, node)) {
-    return true;
-  }
-  // Checking if |node| is a comparison. If so, it doesn't required any
-  // registers, and, as such, it can always be covered by |user|.
+// Returns true if |node| is a comparison and false otherwise.
+bool isComparison(Node* node) {
   switch (node->opcode()) {
 #define CHECK_CMP_OP(op) \
   case IrOpcode::k##op:  \
@@ -2430,17 +2422,21 @@ bool CanCoverForCompareZero(InstructionSelector* selector, Node* user,
 // Shared routine for word comparison against zero.
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
+  bool canCover = CanCover(user, value);
+  Node* prev_user = nullptr;
   // Try to combine with comparisons against 0 by simply inverting the branch.
-  while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
+  while (value->opcode() == IrOpcode::kWord32Equal) {
     Int32BinopMatcher m(value);
     if (!m.right().Is(0)) break;
 
+    prev_user = user;
     user = value;
     value = m.left().node();
+    canCover = canCover && CanCover(user, value);
     cont->Negate();
   }
 
-  if (CanCoverForCompareZero(this, user, value)) {
+  if (canCover || isComparison(value)) {
     switch (value->opcode()) {
       case IrOpcode::kWord32Equal:
         cont->OverwriteAndNegateIfEqual(kEqual);
@@ -2460,7 +2456,7 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       case IrOpcode::kWord64Equal: {
         cont->OverwriteAndNegateIfEqual(kEqual);
         Int64BinopMatcher m(value);
-        if (m.right().Is(0) && CanCover(user, value)) {
+        if (canCover && m.right().Is(0)) {  // && CanCover(user, value)) {
           // Try to combine the branch with a comparison.
           Node* const eq_user = m.node();
           Node* const eq_value = m.left().node();
@@ -2570,6 +2566,20 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
         break;
     }
   }
+
+  if (prev_user != nullptr) {
+    // When this function was called, |value| was of the form (e == 0), and the
+    // intial loop transformed into simply e (now, |value| is e). However, the
+    // fact that we reached this point means that |value| is not a comparison.
+    // As such, generating |value| here will use a
+    // virtual register, which will be reused later when another instruction
+    // regenerates |value|. To avoid this, we go one step back: when this
+    // function was called, and restore the initial |node| and |value|.
+    value = user;
+    user = prev_user;
+    cont->Negate();
+  }
+
   // Branch could not be combined with a compare, emit compare against 0.
   VisitCompareZero(this, user, value, kX64Cmp32, cont);
 }
