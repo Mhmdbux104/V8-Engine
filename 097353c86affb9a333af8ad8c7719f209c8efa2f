@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61efbdf_a48b04dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-25T14:28:03Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "097353c86affb9a333af8ad8c7719f209c8efa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053a2df5_a2d3f98e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2428,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-02-25T14:28:03Z",
+      "side": 1,
+      "message": "nit: while you\u0027re here, please follow the convention that member field names end with an underscore, i.e. `locals_offset_`.",
+      "range": {
+        "startLine": 2428,
+        "startChar": 11,
+        "endLine": 2428,
+        "endChar": 24
+      },
+      "revId": "097353c86affb9a333af8ad8c7719f209c8efa2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
