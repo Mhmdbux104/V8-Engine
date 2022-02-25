@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0348996f_281c140c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-25T20:37:55Z",
+      "side": 1,
+      "message": "LGTM, with a suggestion regarding the comments.",
+      "revId": "5f98dec256a45950d886c37a73ebebbc992db992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdec279c_570fe948",
+        "filename": "test/message/message.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-02-25T20:37:55Z",
+      "side": 1,
+      "message": "Please just drop this TODO, I don\u0027t plan to port Liftoff to any more platforms :) \n\nAnd maybe just rewrite the comment above to something like:\n# Skip Liftoff tests on platforms that don\u0027t support Liftoff.",
+      "revId": "5f98dec256a45950d886c37a73ebebbc992db992",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
