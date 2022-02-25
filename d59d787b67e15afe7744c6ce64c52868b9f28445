@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084f6301_f33190c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-25T19:05:29Z",
+      "side": 1,
+      "message": "lgtm modulo tiny nits below. Thanks a lot for this big rename!",
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25d4ca41_be4503dc",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-25T19:05:29Z",
+      "side": 1,
+      "message": "Super minor nit: Start the \"The value to be defined should be in the accumulator\" sentence on the previous line like the previous comments.",
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f045ecb_093bee6a",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-25T19:05:29Z",
+      "side": 1,
+      "message": "Ditto nit: Start the \"The value to be [...]\" sentence on previous line.",
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc18694_cb4fc781",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-02-25T19:05:29Z",
+      "side": 1,
+      "message": "Could you do a global search \u0026 replace `TODO(joyee)` -\u003e `TODO(v8:12548)`?",
+      "range": {
+        "startLine": 628,
+        "startChar": 5,
+        "endLine": 628,
+        "endChar": 16
+      },
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
