@@ -16,6 +16,24 @@
       "message": "Just wanted to make you aware of https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1299940. It looks like a number of Chromium build bots are still on Ubuntu 14.04 and haven\u0027t been updated to 18.04. As a result they probably have glibc 2.19 which is well before the glibc 2.27 required for `memfd_create`. Note that aside from the now eol \"opensuse Leap 15.2\" the minimum glibc in distributions that Chrome claims to support is 2.27. So using `memfd_create` should be fine, but its use is pointing out that some bots need to be updated.",
       "revId": "7b2b3afa8be2b08eeecc533791c081b45796bf4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8b17b3_c75f76d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115871
+      },
+      "writtenOn": "2022-02-25T21:37:34Z",
+      "side": 1,
+      "message": "Correction, these bots are probably on Ubuntu 16.04 and have glibc 2.23.",
+      "parentUuid": "ada99294_d8731127",
+      "revId": "7b2b3afa8be2b08eeecc533791c081b45796bf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
