@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2600181_1bf4a5e7",
+        "filename": "src/codegen/register.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-25T14:47:50Z",
+      "side": 1,
+      "message": "maybe update to `result.RemoveFrom(list)`?",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 32
+      },
+      "revId": "c5c6e58ca4c1bf441dc44f670761e69b4f67dfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63716ab7_636032af",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-25T14:47:50Z",
+      "side": 1,
+      "message": "nit: Register::ListOf(reg)",
+      "range": {
+        "startLine": 738,
+        "startChar": 53,
+        "endLine": 738,
+        "endChar": 62
+      },
+      "revId": "c5c6e58ca4c1bf441dc44f670761e69b4f67dfe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
