@@ -33,6 +33,24 @@
       "message": "Nice, I think this is good to go!",
       "revId": "f63af8bed6cb9b48abc26482150ff344f5b10940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17edec3_92a8981b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-02-25T15:38:14Z",
+      "side": 1,
+      "message": "ACK, Thanks! Do I need to invite reviewer for src/compiler/js-intrinsic-lowering.h and src/compiler/js-intrinsic-lowering.cc?",
+      "parentUuid": "80acd3f4_38231c1e",
+      "revId": "f63af8bed6cb9b48abc26482150ff344f5b10940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
