@@ -260,6 +260,7 @@ in_category(
             "v8-waterfall-sheriff@grotations.appspotmail.com",
             "mtv-sf-v8-sheriff@grotations.appspotmail.com",
         ],
+        close_tree = True,
     ),
     experiment_builder(
         name = "V8 Mac - arm64 - release",
@@ -272,6 +273,7 @@ in_category(
             "v8-waterfall-sheriff@grotations.appspotmail.com",
             "mtv-sf-v8-sheriff@grotations.appspotmail.com",
         ],
+        close_tree = True,
     ),
     experiment_builder(
         name = "V8 Mac - arm64 - sim - debug",
