@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e0a0a6_725bfb2a",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-25T10:13:57Z",
+      "side": 1,
+      "message": "why not allocated?",
+      "range": {
+        "startLine": 518,
+        "startChar": 23,
+        "endLine": 518,
+        "endChar": 41
+      },
+      "revId": "c548295d2f40fed4bcbcf89fb8fd6505c8219390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6be2c6_13be8ad0",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-02-25T10:13:57Z",
+      "side": 1,
+      "message": "want to add a TODO to make this a RegList?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "c548295d2f40fed4bcbcf89fb8fd6505c8219390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
