@@ -103,8 +103,9 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                                  const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayFind(Node* node, const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayForEach(Node* node, const SharedFunctionInfoRef& shared);
-  Reduction ReduceArrayIncludes(Node* node);
-  Reduction ReduceArrayIndexOf(Node* node);
+  Reduction ReduceArrayIncludes(Node* node,
+                                const SharedFunctionInfoRef& shared);
+  Reduction ReduceArrayIndexOf(Node* node, const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayIsArray(Node* node);
   Reduction ReduceArrayMap(Node* node, const SharedFunctionInfoRef& shared);
   Reduction ReduceArrayPrototypePop(Node* node);
