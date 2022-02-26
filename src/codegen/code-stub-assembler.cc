@@ -9605,10 +9605,11 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
       BIND(&if_function_template_info);
       {
         Label runtime(this, Label::kDeferred);
+        Label has_cached_property(this);
         GotoIf(IsSideEffectFreeDebuggingActive(), &runtime);
         TNode<HeapObject> cached_property_name = LoadObjectField<HeapObject>(
             getter, FunctionTemplateInfo::kCachedPropertyNameOffset);
-        GotoIfNot(IsTheHole(cached_property_name), if_bailout);
+        GotoIfNot(IsTheHole(cached_property_name), &has_cached_property);
 
         TNode<NativeContext> creation_context =
             GetCreationContext(CAST(holder), if_bailout);
@@ -9616,6 +9617,12 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
             Builtin::kCallFunctionTemplate_CheckAccessAndCompatibleReceiver,
             creation_context, getter, IntPtrConstant(i::JSParameterCount(0)),
             receiver);
+        Goto(&done);
+
+        Bind(&has_cached_property);
+
+        var_value = GetProperty(context, holder, cached_property_name);
+
         Goto(&done);
 
         BIND(&runtime);
