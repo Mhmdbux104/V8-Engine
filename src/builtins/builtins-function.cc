@@ -207,16 +207,15 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
       isolate, function,
       isolate->factory()->NewJSBoundFunction(target, this_arg, argv));
 
+  // Setup the "length" property based on the "length" of the {target}.
+  // In the fast path, if the targets length is the default JSFunction
+  // accessor, the accessor that's installed by default on the JSBoundFunction
+  // is kept. It lazily computes the value from the underlying internal length.
+  // This slow path copies the target's length to the JSBoundFunction.
   LookupIterator length_lookup(isolate, target,
                                isolate->factory()->length_string(), target,
                                LookupIterator::OWN);
-  // Setup the "length" property based on the "length" of the {target}.
-  // If the targets length is the default JSFunction accessor, we can keep the
-  // accessor that's installed by default on the JSBoundFunction. It lazily
-  // computes the value from the underlying internal length.
-  if (!target->IsJSFunction() ||
-      length_lookup.state() != LookupIterator::ACCESSOR ||
-      !length_lookup.GetAccessors()->IsAccessorInfo()) {
+  {
     Handle<Object> length(Smi::zero(), isolate);
     Maybe<PropertyAttributes> attributes =
         JSReceiver::GetPropertyAttributes(&length_lookup);
@@ -239,15 +238,13 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
   }
 
   // Setup the "name" property based on the "name" of the {target}.
-  // If the target's name is the default JSFunction accessor, we can keep the
-  // accessor that's installed by default on the JSBoundFunction. It lazily
-  // computes the value from the underlying internal name.
+  // In the fast path, if the target's name is the default JSFunction accessor,
+  // the accessor that's installed by default on the JSBoundFunction is kept.
+  // It lazily computes the value from the underlying internal name.
+  // This slow path copies the target's name to the JSBoundFunction.
   LookupIterator name_lookup(isolate, target, isolate->factory()->name_string(),
                              target);
-  if (!target->IsJSFunction() ||
-      name_lookup.state() != LookupIterator::ACCESSOR ||
-      !name_lookup.GetAccessors()->IsAccessorInfo() ||
-      (name_lookup.IsFound() && !name_lookup.HolderIsReceiver())) {
+  {
     Handle<Object> target_name;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, target_name,
                                        Object::GetProperty(&name_lookup));
@@ -257,8 +254,9 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
           isolate, name,
           Name::ToFunctionName(isolate, Handle<String>::cast(target_name)));
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, name, isolate->factory()->NewConsString(
-                             isolate->factory()->bound__string(), name));
+          isolate, name,
+          isolate->factory()->NewConsString(isolate->factory()->bound__string(),
+                                            name));
     } else {
       name = isolate->factory()->bound__string();
     }
