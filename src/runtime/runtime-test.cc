@@ -1597,6 +1597,7 @@ RUNTIME_FUNCTION(Runtime_WebSnapshotDeserialize) {
   Handle<Foreign> foreign_data = args.at<Foreign>(0);
   Handle<FixedArray> injected_references =
       isolate->factory()->empty_fixed_array();
+  FixedArray raw = *injected_references;
   if (args.length() == 2) {
     if (!args[1].IsJSArray()) {
       THROW_NEW_ERROR_RETURN_FAILURE(
@@ -1621,6 +1622,7 @@ RUNTIME_FUNCTION(Runtime_WebSnapshotDeserialize) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewTypeError(MessageTemplate::kWebSnapshotError));
   }
+  PrintF("%d\n", raw.length());
   return *object;
 }
 
