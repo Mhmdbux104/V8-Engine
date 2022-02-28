@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72412378_33ff5257",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2109,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-02-28T11:01:41Z",
+      "side": 1,
+      "message": "Ah, sure! I just didn\u0027t understand it. How about \"Only check for SameValueZero(NaN, elem) when kind is PACKED_DOUBLE_ELEMENTS\"?",
+      "parentUuid": "15ec4e3c_02b490c5",
+      "range": {
+        "startLine": 2109,
+        "startChar": 22,
+        "endLine": 2109,
+        "endChar": 32
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86bb095a_a9b0e4a6",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 8
