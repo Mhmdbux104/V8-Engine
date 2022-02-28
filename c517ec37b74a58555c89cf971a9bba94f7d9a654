@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f02bb14_feaf40df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-28T15:40:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc5caae9_823cd101",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1720bca_d4f7e3fa",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-24T17:55:03Z",
       "side": 1,
       "message": "it",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86691420_0ea6bdae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-28T15:40:48Z",
+      "side": 1,
+      "message": "ups, muscle memory :P",
+      "parentUuid": "f1720bca_d4f7e3fa",
       "range": {
         "startLine": 19,
         "startChar": 45,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "239ec206_d8ef17b8",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-28T15:40:48Z",
+      "side": 1,
+      "message": "let me add that as well.",
+      "parentUuid": "cefbaaee_7379bc27",
+      "range": {
+        "startLine": 352,
+        "startChar": 22,
+        "endLine": 352,
+        "endChar": 29
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a13cdb7a_557d37a1",
@@ -135,6 +207,30 @@
       "writtenOn": "2022-02-24T17:55:03Z",
       "side": 1,
       "message": "Please let me know if I understand the purpose of the following algorithm correctly:\n1) gcmole.py computes the GC causes and stores them in the new format:\n\n```\nname,\nstart,nested\ncause1\n[...]\ncauseN\nend,nested\n```\n\n2) the outer loop tries to reconstruct the callstack that might lead to a GC at this scope\n3) the inner loop goes through cause1, ... causeN for the function `name` until it finds one that is on the currently constructed stack and the outer loop continues from there, operating on the one before it (which is the potential caller).\n\nIt would be nice to have the gccauses file format explained as a short comment either in the Python runner or here.",
+      "range": {
+        "startLine": 1479,
+        "startChar": 9,
+        "endLine": 1479,
+        "endChar": 30
+      },
+      "revId": "c517ec37b74a58555c89cf971a9bba94f7d9a654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7e02aa_efda5b1f",
+        "filename": "tools/gcmole/gcmole.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-02-28T15:40:48Z",
+      "side": 1,
+      "message": "- this is correct.\n- I will add a comment in the python file\n\nThe final algorithm should be slightly more complex by doing a breadth-first search from the current function to an actual GC point.",
+      "parentUuid": "a13cdb7a_557d37a1",
       "range": {
         "startLine": 1479,
         "startChar": 9,
