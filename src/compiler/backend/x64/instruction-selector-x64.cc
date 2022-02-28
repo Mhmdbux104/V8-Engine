@@ -2403,26 +2403,27 @@ void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
   selector->Emit(code, arraysize(outputs), outputs, arraysize(inputs), inputs);
 }
 
-// Used instead of CanCover in VisitWordCompareZero: even if CanCover(user,
-// node) returns false, if |node| is a comparison, then it does not require any
-// registers, and can thus be covered by |user|.
-bool CanCoverForCompareZero(InstructionSelector* selector, Node* user,
-                            Node* node) {
-  if (selector->CanCover(user, node)) {
-    return true;
-  }
-  // Checking if |node| is a comparison. If so, it doesn't required any
-  // registers, and, as such, it can always be covered by |user|.
+// Returns true if the instruction selected for |node| in VisitWordCompareZero
+// will have an output. This happens only when |node| is a Binop (or a
+// kProjection) which sets ZF, except for kInt32Sub and kWord32And, since those
+// are replaced by kX64Cmp32 and kX64Test32.
+bool hasOutputForWordCompareZero(Node* node) {
   switch (node->opcode()) {
-#define CHECK_CMP_OP(op) \
-  case IrOpcode::k##op:  \
-    return true;
-    MACHINE_COMPARE_BINOP_LIST(CHECK_CMP_OP)
-#undef CHECK_CMP_OP
+    case IrOpcode::kInt32Add:
+    case IrOpcode::kWord32Or:
+    case IrOpcode::kInt64Add:
+    case IrOpcode::kInt64Sub:
+    case IrOpcode::kWord64And:
+    case IrOpcode::kWord64Or:
+    case IrOpcode::kWord32Shl:
+    case IrOpcode::kWord32Shr:
+    case IrOpcode::kWord64Shl:
+    case IrOpcode::kWord64Shr:
+    case IrOpcode::kProjection:
+      return true;
     default:
-      break;
+      return false;
   }
-  return false;
 }
 
 }  // namespace
@@ -2430,17 +2431,21 @@ bool CanCoverForCompareZero(InstructionSelector* selector, Node* user,
 // Shared routine for word comparison against zero.
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
+  bool canCover = CanCover(user, value);
+  Node* prev_user = nullptr;
   // Try to combine with comparisons against 0 by simply inverting the branch.
-  while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
+  while (value->opcode() == IrOpcode::kWord32Equal) {
     Int32BinopMatcher m(value);
     if (!m.right().Is(0)) break;
 
+    prev_user = user;
     user = value;
     value = m.left().node();
+    canCover = canCover && CanCover(user, value);
     cont->Negate();
   }
 
-  if (CanCoverForCompareZero(this, user, value)) {
+  if (canCover || !hasOutputForWordCompareZero(value)) {
     switch (value->opcode()) {
       case IrOpcode::kWord32Equal:
         cont->OverwriteAndNegateIfEqual(kEqual);
@@ -2460,21 +2465,22 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
       case IrOpcode::kWord64Equal: {
         cont->OverwriteAndNegateIfEqual(kEqual);
         Int64BinopMatcher m(value);
-        if (m.right().Is(0) && CanCover(user, value)) {
+        if (m.right().Is(0)) {
           // Try to combine the branch with a comparison.
           Node* const eq_user = m.node();
           Node* const eq_value = m.left().node();
-          if (CanCover(eq_user, eq_value)) {
-            switch (eq_value->opcode()) {
-              case IrOpcode::kInt64Sub:
-                return VisitWordCompare(this, eq_value, kX64Cmp, cont);
-              case IrOpcode::kWord64And:
-                return VisitWordCompare(this, eq_value, kX64Test, cont);
-              default:
-                break;
-            }
+          switch (eq_value->opcode()) {
+            case IrOpcode::kInt64Sub:
+              return VisitWordCompare(this, eq_value, kX64Cmp, cont);
+            case IrOpcode::kWord64And:
+              return VisitWordCompare(this, eq_value, kX64Test, cont);
+            default:
+              break;
           }
-          return VisitCompareZero(this, eq_user, eq_value, kX64Cmp, cont);
+          if ((canCover && CanCover(eq_user, eq_value)) ||
+              !hasOutputForWordCompareZero(eq_value)) {
+            return VisitCompareZero(this, eq_user, eq_value, kX64Cmp, cont);
+          }
         }
         return VisitWord64EqualImpl(this, value, cont);
       }
@@ -2570,6 +2576,20 @@ void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
         break;
     }
   }
+
+  if (!canCover && hasOutputForWordCompareZero(value) && prev_user != nullptr) {
+    // When this function was called, |value| was of the form (e == 0), and the
+    // intial loop transformed into simply e (now, |value| is e). However, the
+    // fact that we reached this point means that |value| will use a
+    // virtual register, which will be reused later when another instruction
+    // regenerates |value|. To avoid this, we go one step back: we restore the
+    // previous |value|, which is a comparison (and thus does not require any
+    // register).
+    value = user;
+    user = prev_user;
+    cont->Negate();
+  }
+
   // Branch could not be combined with a compare, emit compare against 0.
   VisitCompareZero(this, user, value, kX64Cmp32, cont);
 }
