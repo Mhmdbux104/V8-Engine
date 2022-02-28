@@ -84,9 +84,19 @@ int localtime_s(tm* out_tm, const time_t* time) {
   return 0;
 }
 
+extern std::unique_ptr<wchar_t[]> ConvertUTF8ToWide(const char* name) {
+  int buffer_size = MultiByteToWideChar(CP_UTF8, 0, name, -1, NULL, 0);
+  CHECK_GT(buffer_size, 0);
+  std::unique_ptr<wchar_t[]> w_name(new wchar_t[buffer_size]);
+  int result =
+      MultiByteToWideChar(CP_UTF8, 0, name, -1, w_name.get(), buffer_size);
+  CHECK_GT(result, 0);
+  return w_name;
+}
 
 int fopen_s(FILE** pFile, const char* filename, const char* mode) {
-  *pFile = fopen(filename, mode);
+  auto w_filename = ConvertUTF8ToWide(filename);
+  *pFile = _wfopen(w_filename.get(), mode);
   return *pFile != nullptr ? 0 : 1;
 }
 
@@ -1131,7 +1141,6 @@ class Win32MemoryMappedFile final : public OS::MemoryMappedFile {
   size_t const size_;
 };
 
-
 // static
 OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
                                                  FileMode mode) {
@@ -1140,8 +1149,11 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
   if (mode == FileMode::kReadWrite) {
     access |= GENERIC_WRITE;
   }
-  HANDLE file = CreateFileA(name, access, FILE_SHARE_READ | FILE_SHARE_WRITE,
-                            nullptr, OPEN_EXISTING, 0, nullptr);
+
+  auto w_name = ConvertUTF8ToWide(name);
+  HANDLE file =
+      CreateFileW(w_name.get(), access, FILE_SHARE_READ | FILE_SHARE_WRITE,
+                  nullptr, OPEN_EXISTING, 0, nullptr);
   if (file == INVALID_HANDLE_VALUE) return nullptr;
 
   DWORD size = GetFileSize(file, nullptr);
@@ -1165,7 +1177,8 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
 OS::MemoryMappedFile* OS::MemoryMappedFile::create(const char* name,
                                                    size_t size, void* initial) {
   // Open a physical file.
-  HANDLE file = CreateFileA(name, GENERIC_READ | GENERIC_WRITE,
+  auto w_name = ConvertUTF8ToWide(name);
+  HANDLE file = CreateFileW(w_name.get(), GENERIC_READ | GENERIC_WRITE,
                             FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
                             OPEN_ALWAYS, 0, nullptr);
   if (file == nullptr) return nullptr;
