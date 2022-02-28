@@ -147,6 +147,9 @@
       'cpu': 'x86-64-avx2',
       'os': 'Ubuntu-18.04',
     },
+    'swarming_task_attrs': {
+      'hard_timeout': 3600,
+    },
     'tests': [
       {'name': 'benchmarks'},
       {'name': 'benchmarks', 'variant': 'extra'},
