@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc485d82_66f897e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-28T15:35:08Z",
+      "side": 1,
+      "message": "Hi shu, would you mind taking a look at this CL? This is a separate part from the previous one https://chromium-review.googlesource.com/c/v8/v8/+/3432729/7..13/src/builtins/builtins-shadow-realms.cc#b50.",
+      "revId": "8ba9407b2271b181642afad05fd24a2718a190c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee181edf_8c36a4b5",
+        "filename": "src/builtins/builtins-shadow-realms.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-02-28T15:35:08Z",
+      "side": 1,
+      "message": "Currently  `Object.getPrototypeOf(globalThis) !\u003d\u003d Object.prototype` , as https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;l\u003d1286;drc\u003dcba00174ca338153b9c4f0c31ddbabaac7dd38c7?q\u003dGenesis::Genesis created an intermediate prototype object for the global object. However, the `SetRealmGlobalObject` in step 10 of ShadowRealm constructor  `10. Perform ? SetRealmGlobalObject(realmRec, undefined, undefined).`  defines creating a global object with the prototype set as the `%%Object.prototype%%`, which is differed from the current behavior of `v8::Context::New`.\n\nAFAICT, Web environments are not affected as they defined their own global object prototype, like Window or WorkerGlobalScope. Node.js uses the default behavior of v8::Context::New, so changing v8::Context::New may cause an observable (maybe breaking) change in Node.js. However, I\u0027m in doubt if there is any user code would depend on this behavior (i.e.  `Object.getPrototypeOf(globalThis) !\u003d\u003d Object.prototype` ). Maybe we can update it in Genesis::Genesis, or add a new option to v8::Context::New just for the ShadowRealm use case?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "8ba9407b2271b181642afad05fd24a2718a190c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
