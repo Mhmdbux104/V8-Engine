@@ -16,6 +16,52 @@
       "message": "Running try jobs, suspecting the test is not correct, but I might be wrong",
       "revId": "05ea2696166e406c6bdac083e9f1ef7fb039d036",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d051ee2_bb682ca1",
+        "filename": "test/mjsunit/optimized-array-includes.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-28T10:39:42Z",
+      "side": 1,
+      "message": "I\u0027m confused, doesn\u0027t PrepareFunctionForOptimization allocate the feedback vector?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "05ea2696166e406c6bdac083e9f1ef7fb039d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e201eb_34fd73c4",
+        "filename": "test/mjsunit/optimized-array-includes.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-02-28T10:39:42Z",
+      "side": 1,
+      "message": "I don\u0027t think this is correct, looks like a copy-paste error from the indexOf test. Could you make sure you run tests locally and they pass before uploading?",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "05ea2696166e406c6bdac083e9f1ef7fb039d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
