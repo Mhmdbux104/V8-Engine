@@ -2564,7 +2564,6 @@
 
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11989
-  'built-ins/ShadowRealm/prototype/evaluate/globalthis-orginary-object': [FAIL],
   'built-ins/ShadowRealm/prototype/importValue/exportName-tostring': [FAIL],
   'built-ins/ShadowRealm/prototype/importValue/import-value': [FAIL],
   'built-ins/ShadowRealm/prototype/importValue/specifier-tostring': [FAIL],
