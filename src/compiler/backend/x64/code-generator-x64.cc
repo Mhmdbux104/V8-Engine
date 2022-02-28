@@ -4470,8 +4470,8 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
     __ jmp(&done, Label::kNear);
   }
   __ bind(&check);
+  __ xorl(reg, reg);
   __ setcc(FlagsConditionToCondition(condition), reg);
-  __ movzxbl(reg, reg);
   __ bind(&done);
 }
 
