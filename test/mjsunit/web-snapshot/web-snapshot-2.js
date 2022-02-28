@@ -114,6 +114,17 @@ function takeAndUseWebSnapshot(createObjects, exports) {
   assertEquals(5, foo.array[0]());
 })();
 
+(function TestInplaceStrings() {
+  function createObjects() {
+    globalThis.foo = {
+      array: ["foo", "bar", "baz"]
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(5, foo.array[0]());
+  // FIXME: how to test they are really in place
+})();
+
 (function TestContextReferencingArray() {
   function createObjects() {
     function outer() {
