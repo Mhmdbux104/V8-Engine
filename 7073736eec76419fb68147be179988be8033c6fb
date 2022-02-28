@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c62da80_2e84b2cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-02-28T08:16:48Z",
+      "side": 1,
+      "message": "Hey Simon,\n\nHere\u0027s another trivial cleanup.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "7073736eec76419fb68147be179988be8033c6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
