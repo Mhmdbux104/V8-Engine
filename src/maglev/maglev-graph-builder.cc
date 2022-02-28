@@ -127,8 +127,9 @@ void MaglevGraphBuilder::VisitLdaNamedProperty() {
     }
   }
 
+  ValueNode* context = GetContext();
   compiler::NameRef name = GetRefOperand<Name>(1);
-  SetAccumulator(AddNewNode<LoadNamedGeneric>({object}, name));
+  SetAccumulator(AddNewNode<LoadNamedGeneric>({context, object}, name));
   MarkPossibleSideEffect();
 }
 void MaglevGraphBuilder::VisitLdaNamedPropertyFromSuper() { UNREACHABLE(); }
@@ -136,6 +137,7 @@ void MaglevGraphBuilder::VisitLdaKeyedProperty() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitLdaModuleVariable() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaModuleVariable() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaNamedProperty() { UNREACHABLE(); }
+
 void MaglevGraphBuilder::VisitStaNamedOwnProperty() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaKeyedProperty() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaKeyedPropertyAsDefine() { UNREACHABLE(); }
