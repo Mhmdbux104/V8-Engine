@@ -40,6 +40,22 @@ BUILTIN(ShadowRealmConstructor) {
       isolate, native_context,
       isolate->RunHostCreateShadowRealmContextCallback());
 
+  // TODO(v8:11989): This is a hack to make the prototype of default globalThis
+  // to be the %%Object.prototype%% rather than an intermediate prototype
+  // object. This is needed to make the default globalThis to be compliant with
+  // step 10.
+  // Embedders can not set the prototype to %%Object.prototype%% with
+  // FunctionTemplate since they don't have access to the intrisincs when
+  // creating the context.
+  Handle<JSGlobalObject> global_object =
+      Handle<JSGlobalObject>(native_context->global_object(), isolate);
+  Handle<JSObject> js_object_prototype =
+      Handle<JSObject>(native_context->object_function_prototype(), isolate);
+  JSObject::SetPrototype(isolate, global_object, js_object_prototype, false,
+                         ShouldThrow::kDontThrow)
+      .Check();
+  CHECK(JSObject::IsExtensible(global_object));
+
   // 2. Let O be ? OrdinaryCreateFromConstructor(NewTarget,
   // "%ShadowRealm.prototype%", « [[ShadowRealm]], [[ExecutionContext]] »).
   Handle<JSObject> result;
