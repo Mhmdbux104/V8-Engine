@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9904bf6a_08c54089",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-28T12:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25d4ca41_be4503dc",
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f045ecb_093bee6a",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-02-25T19:05:29Z",
       "side": 1,
       "message": "Ditto nit: Start the \"The value to be [...]\" sentence on previous line.",
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4571699f_e06a94cd",
+        "filename": "src/interpreter/bytecode-array-builder.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-28T12:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f045ecb_093bee6a",
       "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +142,30 @@
       "side": 1,
       "message": "To be clearer, I mean \"global\" in the sense of \"global to this CL\", not over the whole codebase.",
       "parentUuid": "4bc18694_cb4fc781",
+      "range": {
+        "startLine": 628,
+        "startChar": 5,
+        "endLine": 628,
+        "endChar": 16
+      },
+      "revId": "d59d787b67e15afe7744c6ce64c52868b9f28445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0597ea92_a6317790",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-02-28T12:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc02bf8_2ed9256c",
       "range": {
         "startLine": 628,
         "startChar": 5,
