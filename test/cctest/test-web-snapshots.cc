@@ -17,7 +17,7 @@ void TestWebSnapshotExtensive(
     const char* snapshot_source, const char* test_source,
     std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester,
     uint32_t string_count, uint32_t map_count, uint32_t context_count,
-    uint32_t function_count, uint32_t object_count) {
+    uint32_t function_count, uint32_t object_count, uint32_t array_count) {
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
 
@@ -41,6 +41,7 @@ void TestWebSnapshotExtensive(
     CHECK_EQ(context_count, serializer.context_count());
     CHECK_EQ(function_count, serializer.function_count());
     CHECK_EQ(object_count, serializer.object_count());
+    CHECK_EQ(array_count, serializer.array_count());
   }
 
   {
@@ -63,7 +64,8 @@ void TestWebSnapshotExtensive(
 void TestWebSnapshot(const char* snapshot_source, const char* test_source,
                      const char* expected_result, uint32_t string_count,
                      uint32_t map_count, uint32_t context_count,
-                     uint32_t function_count, uint32_t object_count) {
+                     uint32_t function_count, uint32_t object_count,
+                     uint32_t array_count) {
   TestWebSnapshotExtensive(
       snapshot_source, test_source,
       [test_source, expected_result](v8::Isolate* isolate,
@@ -71,7 +73,8 @@ void TestWebSnapshot(const char* snapshot_source, const char* test_source,
         v8::Local<v8::String> result = CompileRun(test_source).As<v8::String>();
         CHECK(result->Equals(new_context, v8_str(expected_result)).FromJust());
       },
-      string_count, map_count, context_count, function_count, object_count);
+      string_count, map_count, context_count, function_count, object_count,
+      array_count);
 }
 
 }  // namespace
@@ -85,8 +88,10 @@ TEST(Minimal) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 0;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount,
-                  kMapCount, kContextCount, kFunctionCount, kObjectCount);
+                  kMapCount, kContextCount, kFunctionCount, kObjectCount,
+                  kArrayCount);
 }
 
 TEST(EmptyObject) {
@@ -97,6 +102,7 @@ TEST(EmptyObject) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 0;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester =
       [test_source](v8::Isolate* isolate, v8::Local<v8::Context> new_context) {
         v8::Local<v8::Object> result = CompileRun(test_source).As<v8::Object>();
@@ -107,7 +113,7 @@ TEST(EmptyObject) {
       };
   TestWebSnapshotExtensive(snapshot_source, test_source, tester, kStringCount,
                            kMapCount, kContextCount, kFunctionCount,
-                           kObjectCount);
+                           kObjectCount, kArrayCount);
 }
 
 TEST(Numbers) {
@@ -125,6 +131,8 @@ TEST(Numbers) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 0;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
+
   std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester =
       [test_source](v8::Isolate* isolate, v8::Local<v8::Context> new_context) {
         v8::Local<v8::Object> result = CompileRun(test_source).As<v8::Object>();
@@ -161,7 +169,7 @@ TEST(Numbers) {
       };
   TestWebSnapshotExtensive(snapshot_source, test_source, tester, kStringCount,
                            kMapCount, kContextCount, kFunctionCount,
-                           kObjectCount);
+                           kObjectCount, kArrayCount);
 }
 
 TEST(Oddballs) {
@@ -177,6 +185,7 @@ TEST(Oddballs) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 0;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester =
       [test_source](v8::Isolate* isolate, v8::Local<v8::Context> new_context) {
         v8::Local<v8::Object> result = CompileRun(test_source).As<v8::Object>();
@@ -191,7 +200,7 @@ TEST(Oddballs) {
       };
   TestWebSnapshotExtensive(snapshot_source, test_source, tester, kStringCount,
                            kMapCount, kContextCount, kFunctionCount,
-                           kObjectCount);
+                           kObjectCount, kArrayCount);
 }
 
 TEST(Function) {
@@ -204,8 +213,10 @@ TEST(Function) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 1;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount,
-                  kMapCount, kContextCount, kFunctionCount, kObjectCount);
+                  kMapCount, kContextCount, kFunctionCount, kObjectCount,
+                  kArrayCount);
 }
 
 TEST(InnerFunctionWithContext) {
@@ -223,8 +234,10 @@ TEST(InnerFunctionWithContext) {
   uint32_t kContextCount = 1;
   uint32_t kFunctionCount = 1;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount,
-                  kMapCount, kContextCount, kFunctionCount, kObjectCount);
+                  kMapCount, kContextCount, kFunctionCount, kObjectCount,
+                  kArrayCount);
 }
 
 TEST(InnerFunctionWithContextAndParentContext) {
@@ -249,8 +262,10 @@ TEST(InnerFunctionWithContextAndParentContext) {
   uint32_t kContextCount = 2;
   uint32_t kFunctionCount = 1;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount,
-                  kMapCount, kContextCount, kFunctionCount, kObjectCount);
+                  kMapCount, kContextCount, kFunctionCount, kObjectCount,
+                  kArrayCount);
 }
 
 TEST(RegExp) {
@@ -261,6 +276,7 @@ TEST(RegExp) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 0;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester =
       [test_source](v8::Isolate* isolate, v8::Local<v8::Context> new_context) {
         v8::Local<v8::Object> result = CompileRun(test_source).As<v8::Object>();
@@ -279,7 +295,7 @@ TEST(RegExp) {
       };
   TestWebSnapshotExtensive(snapshot_source, test_source, tester, kStringCount,
                            kMapCount, kContextCount, kFunctionCount,
-                           kObjectCount);
+                           kObjectCount, kArrayCount);
 }
 
 TEST(RegExpNoFlags) {
@@ -290,6 +306,7 @@ TEST(RegExpNoFlags) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 0;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester =
       [test_source](v8::Isolate* isolate, v8::Local<v8::Context> new_context) {
         v8::Local<v8::Object> result = CompileRun(test_source).As<v8::Object>();
@@ -308,7 +325,7 @@ TEST(RegExpNoFlags) {
       };
   TestWebSnapshotExtensive(snapshot_source, test_source, tester, kStringCount,
                            kMapCount, kContextCount, kFunctionCount,
-                           kObjectCount);
+                           kObjectCount, kArrayCount);
 }
 
 TEST(SFIDeduplication) {
@@ -678,6 +695,7 @@ TEST(FunctionKinds) {
   uint32_t kContextCount = 0;
   uint32_t kFunctionCount = 6;
   uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 0;
   std::function<void(v8::Isolate*, v8::Local<v8::Context>)> tester =
       [test_source](v8::Isolate* isolate, v8::Local<v8::Context> new_context) {
         v8::Local<v8::Object> result = CompileRun(test_source).As<v8::Object>();
@@ -697,7 +715,7 @@ TEST(FunctionKinds) {
       };
   TestWebSnapshotExtensive(snapshot_source, test_source, tester, kStringCount,
                            kMapCount, kContextCount, kFunctionCount,
-                           kObjectCount);
+                           kObjectCount, kArrayCount);
 }
 
 // Test that concatenating JS code to the snapshot works.
@@ -841,6 +859,21 @@ TEST(CompactedSourceCode) {
         i_isolate);
     CHECK(function_script_source->Equals(*expected_source));
   }
+}
+
+TEST(InPlaceStrings) {
+  const char* snapshot_source = "var foo = ['one', 'two', 'three'];";
+  const char* test_source = "foo.join('');";
+  const char* expected_result = "onetwothree";
+  uint32_t kStringCount = 1;  // 'foo'
+  uint32_t kMapCount = 1;
+  uint32_t kContextCount = 0;
+  uint32_t kFunctionCount = 0;
+  uint32_t kObjectCount = 1;
+  uint32_t kArrayCount = 1;
+  TestWebSnapshot(snapshot_source, test_source, expected_result, kStringCount,
+                  kMapCount, kContextCount, kFunctionCount, kObjectCount,
+                  kArrayCount);
 }
 
 }  // namespace internal
