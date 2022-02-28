@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc39c67e_43c4d45d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2022-02-28T06:44:16Z",
+      "side": 1,
+      "message": "@Tobias Could you please help to find the reviewer? Thanks!\n\nThis optimization is already done by other compilers and suggested by Intel Optimization Manual:\n\nLLVM: https://reviews.llvm.org/D21774\nGCC: https://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d96846\nMozilla: https://bugzilla.mozilla.org/show_bug.cgi?id\u003d869525\nIntel Optimization Manual: https://www.intel.com/content/dam/doc/manual/64-ia-32-architectures-optimization-manual.pdf (Example 3-2)\n",
+      "revId": "71c514b1298783d09e49e40a426168ad93f69ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
