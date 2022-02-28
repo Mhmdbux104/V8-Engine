@@ -33,6 +33,29 @@
       "message": "ping",
       "revId": "4b347071e2832704f305af7d58f78eca9d746f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e35bca6_3f9f7551",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1971,
+      "author": {
+        "id": 1181561
+      },
+      "writtenOn": "2022-02-28T22:53:41Z",
+      "side": 1,
+      "message": "Where is this from? This is not the behavior of the spec since before Stage 3: https://github.com/tc39/proposal-intl-numberformat-v3/commit/b2d1502c8173387908b0bfc3a1f16885c767b12b",
+      "range": {
+        "startLine": 1971,
+        "startChar": 5,
+        "endLine": 1971,
+        "endChar": 6
+      },
+      "revId": "4b347071e2832704f305af7d58f78eca9d746f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
