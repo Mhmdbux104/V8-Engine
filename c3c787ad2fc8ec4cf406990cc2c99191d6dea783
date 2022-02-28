@@ -22,6 +22,30 @@
       },
       "revId": "c3c787ad2fc8ec4cf406990cc2c99191d6dea783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff4e864_91d49bfd",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 22
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-02-28T16:26:06Z",
+      "side": 1,
+      "message": "We might actually have to land this too (or a similar workaround) until we improve the runtime with the Wasm files added - https://bugs.chromium.org/p/v8/issues/detail?id\u003d12660#c5. But an Infra owner could give a definitive word here.",
+      "parentUuid": "ee13eb94_725483c9",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 152,
+        "endChar": 6
+      },
+      "revId": "c3c787ad2fc8ec4cf406990cc2c99191d6dea783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
