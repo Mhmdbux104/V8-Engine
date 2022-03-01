@@ -68,6 +68,23 @@
       "message": "Yes, you would; Tobias, PTAL src/compiler",
       "revId": "f63af8bed6cb9b48abc26482150ff344f5b10940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c869cb_42f50c3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-01T13:11:23Z",
+      "side": 1,
+      "message": "Friendly ping to PTAL, Thanks very much!",
+      "revId": "f63af8bed6cb9b48abc26482150ff344f5b10940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
