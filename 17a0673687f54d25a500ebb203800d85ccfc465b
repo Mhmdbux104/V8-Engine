@@ -16,6 +16,23 @@
       "message": "Igor, this looks right to me but I\u0027d appreciate a second pair of eyes.",
       "revId": "17a0673687f54d25a500ebb203800d85ccfc465b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fa236f_04b42268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-01T12:46:44Z",
+      "side": 1,
+      "message": "looks good but let me double-check",
+      "revId": "17a0673687f54d25a500ebb203800d85ccfc465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
