@@ -411,8 +411,10 @@ CppHeap::CppHeap(
           std::make_shared<CppgcPlatformAdapter>(platform), custom_spaces,
           cppgc::internal::HeapBase::StackSupport::
               kSupportsConservativeStackScan,
-          cppgc::internal::HeapBase::MarkingType::kIncrementalAndConcurrent,
-          cppgc::internal::HeapBase::SweepingType::kIncrementalAndConcurrent),
+          FLAG_single_threaded_gc ? MarkingType::kIncremental
+                                  : MarkingType::kIncrementalAndConcurrent,
+          FLAG_single_threaded_gc ? SweepingType::kIncremental
+                                  : SweepingType::kIncrementalAndConcurrent),
       wrapper_descriptor_(wrapper_descriptor) {
   CHECK_NE(WrapperDescriptor::kUnknownEmbedderId,
            wrapper_descriptor_.embedder_id_for_garbage_collected);
@@ -491,6 +493,28 @@ bool ShouldReduceMemory(CppHeap::GarbageCollectionFlags flags) {
   return IsMemoryReducingGC(flags) || IsForceGC(flags);
 }
 
+using MarkingType = UnifiedHeapMarker::MarkingConfig::MarkingType;
+
+MarkingType SelectMarkingType(CppHeap::GarbageCollectionFlags flags,
+                              bool force_incremental_marking) {
+  if (IsForceGC(flags) && !force_incremental_marking)
+    return MarkingType::kAtomic;
+
+  if (FLAG_single_threaded_gc) return MarkingType::kIncremental;
+
+  return MarkingType::kIncrementalAndConcurrent;
+}
+
+using SweepingType = cppgc::internal::Sweeper::SweepingConfig::SweepingType;
+
+SweepingType SelectSweepingType(CppHeap::GarbageCollectionFlags flags) {
+  if (IsForceGC(flags)) return SweepingType::kAtomic;
+
+  if (FLAG_single_threaded_gc) return SweepingType::kIncremental;
+
+  return SweepingType::kIncrementalAndConcurrent;
+}
+
 }  // namespace
 
 void CppHeap::InitializeTracing(
@@ -515,16 +539,14 @@ void CppHeap::InitializeTracing(
 
   const UnifiedHeapMarker::MarkingConfig marking_config{
       *collection_type_, cppgc::Heap::StackState::kNoHeapPointers,
-      (IsForceGC(current_gc_flags_) && !force_incremental_marking_for_testing_)
-          ? UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic
-          : UnifiedHeapMarker::MarkingConfig::MarkingType::
-                kIncrementalAndConcurrent,
+      SelectMarkingType(current_gc_flags_,
+                        force_incremental_marking_for_testing_),
       IsForceGC(current_gc_flags_)
           ? UnifiedHeapMarker::MarkingConfig::IsForcedGC::kForced
           : UnifiedHeapMarker::MarkingConfig::IsForcedGC::kNotForced};
-  DCHECK_IMPLIES(!isolate_, (cppgc::Heap::MarkingType::kAtomic ==
-                             marking_config.marking_type) ||
-                                force_incremental_marking_for_testing_);
+  DCHECK_IMPLIES(!isolate_,
+                 (MarkingType::kAtomic == marking_config.marking_type) ||
+                     force_incremental_marking_for_testing_);
   if (ShouldReduceMemory(current_gc_flags_)) {
     // Only enable compaction when in a memory reduction garbage collection as
     // it may significantly increase the final garbage collection pause.
@@ -579,8 +601,7 @@ void CppHeap::EnterFinalPause(cppgc::EmbedderStackState stack_state) {
                                  ->GetMutatorMarkingState(),
                              wrapper_descriptor_);
   }
-  compactor_.CancelIfShouldNotCompact(cppgc::Heap::MarkingType::kAtomic,
-                                      stack_state);
+  compactor_.CancelIfShouldNotCompact(MarkingType::kAtomic, stack_state);
 }
 
 void CppHeap::TraceEpilogue() {
@@ -619,21 +640,14 @@ void CppHeap::TraceEpilogue() {
     cppgc::internal::Sweeper::SweepingConfig::CompactableSpaceHandling
         compactable_space_handling = compactor_.CompactSpacesIfEnabled();
     const cppgc::internal::Sweeper::SweepingConfig sweeping_config{
-        // In case the GC was forced, also finalize sweeping right away.
-        IsForceGC(current_gc_flags_)
-            ? cppgc::internal::Sweeper::SweepingConfig::SweepingType::kAtomic
-            : cppgc::internal::Sweeper::SweepingConfig::SweepingType::
-                  kIncrementalAndConcurrent,
-        compactable_space_handling,
+        SelectSweepingType(current_gc_flags_), compactable_space_handling,
         ShouldReduceMemory(current_gc_flags_)
             ? cppgc::internal::Sweeper::SweepingConfig::FreeMemoryHandling::
                   kDiscardWherePossible
             : cppgc::internal::Sweeper::SweepingConfig::FreeMemoryHandling::
                   kDoNotDiscard};
-    DCHECK_IMPLIES(
-        !isolate_,
-        cppgc::internal::Sweeper::SweepingConfig::SweepingType::kAtomic ==
-            sweeping_config.sweeping_type);
+    DCHECK_IMPLIES(!isolate_,
+                   SweepingType::kAtomic == sweeping_config.sweeping_type);
     sweeper().Start(sweeping_config);
   }
   in_atomic_pause_ = false;
