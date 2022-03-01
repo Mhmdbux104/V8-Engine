@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c126135_102b26fd",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-01T15:27:24Z",
+      "side": 1,
+      "message": "Parallel marking ignores this and starts concurrent marking for atomic GCs if it is supported. We should bailout of parallel marking as well for `--single-threaded-gc`.\nWe can limit it the supported marking/sweeping types to just atomic when we set up the heap. I think that should handle both the requested marking types and parallel marking.",
+      "range": {
+        "startLine": 540,
+        "startChar": 6,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "26d684b629fea31fcac2a62693c47e804bc9dbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
