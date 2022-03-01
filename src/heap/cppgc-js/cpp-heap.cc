@@ -491,6 +491,30 @@ bool ShouldReduceMemory(CppHeap::GarbageCollectionFlags flags) {
   return IsMemoryReducingGC(flags) || IsForceGC(flags);
 }
 
+UnifiedHeapMarker::MarkingConfig::MarkingType SelectMarkingType(
+    CppHeap::GarbageCollectionFlags flags, bool force_incremental_marking) {
+  if (IsForceGC(flags) && !force_incremental_marking)
+    return UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic;
+
+  if (FLAG_single_threaded_gc)
+    return UnifiedHeapMarker::MarkingConfig::MarkingType::kIncremental;
+
+  return UnifiedHeapMarker::MarkingConfig::MarkingType::
+      kIncrementalAndConcurrent;
+}
+
+cppgc::internal::Sweeper::SweepingConfig::SweepingType SelectSweepingType(
+    CppHeap::GarbageCollectionFlags flags) {
+  if (IsForceGC(flags))
+    return cppgc::internal::Sweeper::SweepingConfig::SweepingType::kAtomic;
+
+  if (FLAG_single_threaded_gc)
+    return cppgc::internal::Sweeper::SweepingConfig::SweepingType::kIncremental;
+
+  return cppgc::internal::Sweeper::SweepingConfig::SweepingType::
+      kIncrementalAndConcurrent;
+}
+
 }  // namespace
 
 void CppHeap::InitializeTracing(
@@ -515,10 +539,8 @@ void CppHeap::InitializeTracing(
 
   const UnifiedHeapMarker::MarkingConfig marking_config{
       *collection_type_, cppgc::Heap::StackState::kNoHeapPointers,
-      (IsForceGC(current_gc_flags_) && !force_incremental_marking_for_testing_)
-          ? UnifiedHeapMarker::MarkingConfig::MarkingType::kAtomic
-          : UnifiedHeapMarker::MarkingConfig::MarkingType::
-                kIncrementalAndConcurrent,
+      SelectMarkingType(current_gc_flags_,
+                        force_incremental_marking_for_testing_),
       IsForceGC(current_gc_flags_)
           ? UnifiedHeapMarker::MarkingConfig::IsForcedGC::kForced
           : UnifiedHeapMarker::MarkingConfig::IsForcedGC::kNotForced};
@@ -619,12 +641,7 @@ void CppHeap::TraceEpilogue() {
     cppgc::internal::Sweeper::SweepingConfig::CompactableSpaceHandling
         compactable_space_handling = compactor_.CompactSpacesIfEnabled();
     const cppgc::internal::Sweeper::SweepingConfig sweeping_config{
-        // In case the GC was forced, also finalize sweeping right away.
-        IsForceGC(current_gc_flags_)
-            ? cppgc::internal::Sweeper::SweepingConfig::SweepingType::kAtomic
-            : cppgc::internal::Sweeper::SweepingConfig::SweepingType::
-                  kIncrementalAndConcurrent,
-        compactable_space_handling,
+        SelectSweepingType(current_gc_flags_), compactable_space_handling,
         ShouldReduceMemory(current_gc_flags_)
             ? cppgc::internal::Sweeper::SweepingConfig::FreeMemoryHandling::
                   kDiscardWherePossible
