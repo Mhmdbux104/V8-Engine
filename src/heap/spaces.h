@@ -18,6 +18,7 @@
 #include "src/heap/heap.h"
 #include "src/heap/linear-allocation-area.h"
 #include "src/heap/list.h"
+#include "src/heap/mapped-page-tracker.h"
 #include "src/heap/memory-chunk.h"
 #include "src/objects/objects.h"
 #include "src/utils/allocation.h"
@@ -306,6 +307,10 @@ class Page : public MemoryChunk {
 
   void MoveOldToNewRememberedSetForSweeping();
   void MergeOldToNewRememberedSets();
+
+  void AddMappedPages(Address start, Address end);
+  void ReduceMappedPages(ActiveSystemPages updated);
+  void InitializeMappedPages();
 
  private:
   friend class MemoryAllocator;

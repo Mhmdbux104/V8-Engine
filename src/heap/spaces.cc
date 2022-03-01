@@ -21,7 +21,9 @@
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/large-spaces.h"
+#include "src/heap/mapped-page-tracker.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
@@ -238,6 +240,19 @@ void Page::DestroyBlackAreaBackground(Address start, Address end) {
                                           AddressToMarkbitIndex(end));
   heap()->incremental_marking()->IncrementLiveBytesBackground(
       this, -static_cast<intptr_t>(end - start));
+}
+
+void Page::AddMappedPages(Address start, Address end) {
+  mapped_pages_.AddPages(start - address(), end - address());
+}
+
+void Page::ReduceMappedPages(ActiveSystemPages mapped_pages) {
+  mapped_pages_.ReducePages(mapped_pages);
+}
+
+void Page::InitializeMappedPages() {
+  mapped_pages_.ClearPages();
+  mapped_pages_.AddPages(0, MemoryChunkLayout::kMemoryChunkHeaderSize);
 }
 
 // -----------------------------------------------------------------------------

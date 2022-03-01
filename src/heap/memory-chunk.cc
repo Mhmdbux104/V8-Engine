@@ -180,6 +180,8 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
   }
 
   chunk->possibly_empty_buckets_.Initialize();
+  chunk->mapped_pages_.ClearPages();
+  chunk->mapped_pages_.AddPages(0, MemoryChunkLayout::kMemoryChunkHeaderSize);
 
   // All pages of a shared heap need to be marked with this flag.
   if (heap->IsShared()) chunk->SetFlag(IN_SHARED_HEAP);

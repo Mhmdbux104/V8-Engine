@@ -573,6 +573,7 @@ bool PagedSpace::TryAllocationFromFreeListMain(size_t size_in_bytes,
     Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
   }
   SetLinearAllocationArea(start, limit);
+  page->AddMappedPages(start, limit);
 
   return true;
 }
@@ -693,6 +694,7 @@ PagedSpace::TryAllocationFromFreeListBackground(size_t min_size_in_bytes,
     }
     Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
   }
+  page->AddMappedPages(start, limit);
 
   return std::make_pair(start, used_size_in_bytes);
 }

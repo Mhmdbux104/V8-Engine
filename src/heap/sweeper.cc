@@ -10,6 +10,7 @@
 #include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/invalidated-slots-inl.h"
+#include "src/heap/mapped-page-tracker.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/remembered-set.h"
 #include "src/objects/objects-inl.h"
@@ -335,6 +336,10 @@ int Sweeper::RawSweep(
   CodeObjectRegistry* code_object_registry = p->GetCodeObjectRegistry();
   if (code_object_registry) code_object_registry->Clear();
 
+  ActiveSystemPages mapped_pages;
+  // Header page(s) are always used.
+  mapped_pages.AddPages(0, MemoryChunkLayout::kMemoryChunkHeaderSize);
+
   // Phase 2: Free the non-live memory and clean-up the regular remembered set
   // entires.
 
@@ -388,6 +393,7 @@ int Sweeper::RawSweep(
     int size = object.SizeFromMap(map);
     live_bytes += size;
     free_start = free_end + size;
+    mapped_pages.AddPages(free_end - p->address(), free_start - p->address());
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
     p->object_start_bitmap()->SetBit(object.address());
@@ -410,6 +416,8 @@ int Sweeper::RawSweep(
   // Phase 3: Post process the page.
   CleanupInvalidTypedSlotsOfFreeRanges(p, free_ranges_map);
   ClearMarkBitsAndHandleLivenessStatistics(p, live_bytes, free_list_mode);
+
+  p->ReduceMappedPages(mapped_pages);
 
   if (code_object_registry) code_object_registry->Finalize();
   p->set_concurrent_sweeping_state(Page::ConcurrentSweepingState::kDone);
