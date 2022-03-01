@@ -136,7 +136,41 @@ void MaglevGraphBuilder::VisitLdaNamedPropertyFromSuper() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitLdaKeyedProperty() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitLdaModuleVariable() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaModuleVariable() { UNREACHABLE(); }
-void MaglevGraphBuilder::VisitStaNamedProperty() { UNREACHABLE(); }
+void MaglevGraphBuilder::VisitStaNamedProperty() {
+  // StaNamedProperty <object> <name_index> <slot>
+  ValueNode* object = LoadRegister(0);
+
+  // TODO(leszeks): Use JSHeapBroker here.
+  FeedbackNexus nexus(feedback().object() /* TODO(v8:7700) */,
+                      GetSlotOperand(2));
+
+  if (nexus.ic_state() == InlineCacheState::UNINITIALIZED) {
+    EnsureCheckpoint();
+    AddNewNode<SoftDeopt>({});
+  }
+
+  if (nexus.ic_state() == InlineCacheState::MONOMORPHIC) {
+    std::vector<MapAndHandler> maps_and_handlers;
+    nexus.ExtractMapsAndHandlers(&maps_and_handlers);
+    DCHECK_EQ(maps_and_handlers.size(), 1);
+    MapAndHandler& map_and_handler = maps_and_handlers[0];
+    if (map_and_handler.second->IsSmi()) {
+      int handler = map_and_handler.second->ToSmi().value();
+      StoreHandler::Kind kind = StoreHandler::KindBits::decode(handler);
+      if (kind == StoreHandler::Kind::kField) {
+        EnsureCheckpoint();
+        AddNewNode<CheckMaps>({object},
+                              MakeRef(broker(), map_and_handler.first));
+        ValueNode* value = GetAccumulator();
+        AddNewNode<StoreField>({object, value}, handler);
+        return;
+      }
+    }
+  }
+
+  // TODO(victorgomes): Generic store.
+  UNREACHABLE();
+}
 void MaglevGraphBuilder::VisitStaNamedOwnProperty() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaKeyedProperty() { UNREACHABLE(); }
 void MaglevGraphBuilder::VisitStaKeyedPropertyAsDefine() { UNREACHABLE(); }
