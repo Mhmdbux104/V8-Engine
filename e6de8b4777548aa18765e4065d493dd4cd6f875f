@@ -16,6 +16,29 @@
       "message": "Hi Camillo, since you are the person who added the DisallowGarbageCollection scope in statistics extension, would you mind taking a look at this? Thank you!",
       "revId": "e6de8b4777548aa18765e4065d493dd4cd6f875f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d7fbfe5_56b205c3",
+        "filename": "src/extensions/statistics-extension.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-01T18:42:17Z",
+      "side": 1,
+      "message": "this is available for all Code objects.\n\nside-note (and not for this CL :P): seems like there is a bunch of code-metadata that is not account for properly (e.h. deoptimization_data, see also Code::SizeIncludingMetadata()",
+      "range": {
+        "startLine": 139,
+        "startChar": 8,
+        "endLine": 139,
+        "endChar": 58
+      },
+      "revId": "e6de8b4777548aa18765e4065d493dd4cd6f875f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
