@@ -262,8 +262,17 @@ void EmitDeopt(MaglevCodeGenState* code_gen_state, Node* node,
     num_saved_slots++;
   }
   if (checkpoint_state->accumulator()) {
-    __ movq(kInterpreterAccumulatorRegister,
-            GetStackSlot(checkpoint_state->accumulator()->spill_slot()));
+    ValueNode* acc = checkpoint_state->accumulator();
+    if (acc->Is<InitialValue>()) {
+      // This is not an spilled value, but it is located in the stack.
+      __ movq(kInterpreterAccumulatorRegister,
+              GetStackSlot(
+                  compiler::AllocatedOperand::cast(acc->result().operand())));
+    } else {
+      // Value is spilled.
+      __ movq(kInterpreterAccumulatorRegister,
+              GetStackSlot(checkpoint_state->accumulator()->spill_slot()));
+    }
   }
 
   __ RecordComment("Load registers from extra pushed slots");
