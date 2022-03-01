@@ -22,6 +22,30 @@
       },
       "revId": "26d684b629fea31fcac2a62693c47e804bc9dbeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaf79bb_3fc7ef85",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-01T16:20:16Z",
+      "side": 1,
+      "message": "Thanks, I actually restricted the supported type now and reused the restriction when selecting the final type.",
+      "parentUuid": "2c126135_102b26fd",
+      "range": {
+        "startLine": 540,
+        "startChar": 6,
+        "endLine": 540,
+        "endChar": 23
+      },
+      "revId": "26d684b629fea31fcac2a62693c47e804bc9dbeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
