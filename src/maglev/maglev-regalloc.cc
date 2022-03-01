@@ -670,7 +670,7 @@ RegList StraightForwardRegisterAllocator::GetFreeRegisters(int count) {
   while (count > free_register_size_) FreeSomeRegister();
 
   for (int i = 0; i < count; i++) {
-    Register reg = MapIndexToRegister(free_registers_[--free_register_size_]);
+    Register reg = MapIndexToRegister(free_registers_[free_register_size_ - i]);
     free_registers = CombineRegLists(free_registers, Register::ListOf(reg));
   }
 
