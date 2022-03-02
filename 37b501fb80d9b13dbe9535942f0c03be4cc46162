@@ -63,6 +63,30 @@
       },
       "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4051183e_4cfad5b5",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-02T20:09:21Z",
+      "side": 1,
+      "message": "Hm, I think this comment is actually talking about the \"fast path\" of the properties, not of the implementation of Function.prototype.bind, which is kind of confusing. \"Fast path\" here seems to mean the the memory optimization path where we do not need to copy the name and length, which is what these AccessorInfo checks are checking.\n\nWe should try to keep this memory optimization if possible. The right fix here is to change Accessors::BoundFunctionLengthGetter (which uses JSBoundFunction::GetLength [0]) and Accessors::BoundFunctionNameGetter (which uses JSBoundFunction::GetName [1]) to be able to handle wrapped function targets.\n\n[0] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-function.cc;l\u003d248;drc\u003d897aa4ce8ebac6386eccf451ab505f5bec8ceed6\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-function.cc;l\u003d223;drc\u003d897aa4ce8ebac6386eccf451ab505f5bec8ceed6\n\nJSWrappedFunction should get a similar accessor treatment for name and length when implementin https://github.com/tc39/proposal-shadowrealm/pull/348.",
+      "parentUuid": "1d919cba_d824a886",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
