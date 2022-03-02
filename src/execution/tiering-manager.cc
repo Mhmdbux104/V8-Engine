@@ -216,7 +216,10 @@ OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
   const int ticks_for_optimization =
       FLAG_ticks_before_optimization +
       (bytecode.length() / FLAG_bytecode_size_allowance_per_tick);
-  if (ticks >= ticks_for_optimization) {
+  if (ticks >= ticks_for_optimization ||
+      (function.feedback_vector().invocation_count() -
+       function.feedback_vector().last_update_invocation_count()) >=
+          FLAG_invocation_count_before_optimization) {
     return OptimizationReason::kHotAndStable;
   } else if (ShouldOptimizeAsSmallFunction(bytecode.length(),
                                            any_ic_changed_)) {
