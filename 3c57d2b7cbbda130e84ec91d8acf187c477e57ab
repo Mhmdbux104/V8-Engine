@@ -16,6 +16,52 @@
       "message": "ptal",
       "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0047f72e_0e6bb5d7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T13:54:37Z",
+      "side": 1,
+      "message": "nit: How about making this the default arg",
+      "range": {
+        "startLine": 573,
+        "startChar": 30,
+        "endLine": 573,
+        "endChar": 48
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438b61f5_4e3dfe86",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T13:54:37Z",
+      "side": 1,
+      "message": "nit: could you also add second array with some repeated strings in it?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
