@@ -180,6 +180,8 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
   }
 
   chunk->possibly_empty_buckets_.Initialize();
+  chunk->active_system_pages_.Clear();
+  chunk->active_system_pages_.Add(0, MemoryChunkLayout::kMemoryChunkHeaderSize);
 
   // All pages of a shared heap need to be marked with this flag.
   if (heap->IsShared()) chunk->SetFlag(IN_SHARED_HEAP);
@@ -198,7 +200,7 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
 size_t MemoryChunk::CommittedPhysicalMemory() {
   if (!base::OS::HasLazyCommits() || owner_identity() == LO_SPACE)
     return size();
-  return high_water_mark_;
+  return active_system_pages_.Size();
 }
 
 void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
