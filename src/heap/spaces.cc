@@ -13,6 +13,7 @@
 #include "src/base/macros.h"
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
+#include "src/heap/base/active-system-pages.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/gc-tracer.h"
@@ -22,6 +23,7 @@
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
@@ -167,9 +169,9 @@ size_t Page::ShrinkToHighWaterMark() {
   DCHECK_NULL(sweeping_slot_set());
 
   size_t unused = RoundDown(static_cast<size_t>(area_end() - filler.address()),
-                            MemoryAllocator::GetCommitPageSize());
+                            V8::CommitPageSize());
   if (unused > 0) {
-    DCHECK_EQ(0u, unused % MemoryAllocator::GetCommitPageSize());
+    DCHECK_EQ(0u, unused % V8::CommitPageSize());
     if (FLAG_trace_gc_verbose) {
       PrintIsolate(heap()->isolate(), "Shrinking page %p: end %p -> %p\n",
                    reinterpret_cast<void*>(this),
@@ -238,6 +240,23 @@ void Page::DestroyBlackAreaBackground(Address start, Address end) {
                                           AddressToMarkbitIndex(end));
   heap()->incremental_marking()->IncrementLiveBytesBackground(
       this, -static_cast<intptr_t>(end - start));
+}
+
+void Page::AddRangeToActiveSystemPages(PagedSpace* space, Address start,
+                                       Address end) {
+  size_t added_pages = active_system_pages_.Add(
+      start - address(), end - address(), V8::CommitPageSizeBits());
+  space->IncrementCommittedPhysicalMemory(added_pages * V8::CommitPageSize());
+}
+
+void Page::ReduceActiveSystemPages(PagedSpace* space,
+                                   ActiveSystemPages mapped_pages) {
+  size_t reduced_pages = active_system_pages_.Reduce(mapped_pages);
+  space->DecrementCommittedPhysicalMemory(reduced_pages * V8::CommitPageSize());
+}
+
+size_t Page::SizeOfActiveSystemPages() {
+  return active_system_pages_.Size(V8::CommitPageSize());
 }
 
 // -----------------------------------------------------------------------------

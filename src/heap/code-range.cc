@@ -93,7 +93,7 @@ CodeRange::~CodeRange() { Free(); }
 
 // static
 size_t CodeRange::GetWritableReservedAreaSize() {
-  return kReservedCodeRangePages * MemoryAllocator::GetCommitPageSize();
+  return kReservedCodeRangePages * V8::CommitPageSize();
 }
 
 bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,

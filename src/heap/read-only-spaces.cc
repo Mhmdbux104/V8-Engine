@@ -715,9 +715,9 @@ size_t ReadOnlyPage::ShrinkToHighWaterMark() {
   DCHECK_EQ(filler.address() + filler.Size(), area_end());
 
   size_t unused = RoundDown(static_cast<size_t>(area_end() - filler.address()),
-                            MemoryAllocator::GetCommitPageSize());
+                            V8::CommitPageSize());
   if (unused > 0) {
-    DCHECK_EQ(0u, unused % MemoryAllocator::GetCommitPageSize());
+    DCHECK_EQ(0u, unused % V8::CommitPageSize());
     if (FLAG_trace_gc_verbose) {
       PrintIsolate(heap()->isolate(), "Shrinking page %p: end %p -> %p\n",
                    reinterpret_cast<void*>(this),
