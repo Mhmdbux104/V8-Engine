@@ -66,6 +66,11 @@ class RegisterBase {
     return result;
   }
 
+  constexpr void InsertInto(RegList* list) const {
+    DCHECK_NE(bit(), (*list) & bit());
+    *list |= bit();
+  }
+
   constexpr void RemoveFrom(RegList* list) const {
     DCHECK_EQ(bit(), (*list) & bit());
     *list ^= bit();

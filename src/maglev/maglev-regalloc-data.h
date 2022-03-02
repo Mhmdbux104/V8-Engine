@@ -17,15 +17,20 @@ class ValueNode;
 
 #define COUNT(V) +1
 static constexpr int kAllocatableGeneralRegisterCount =
-    ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(COUNT);
+    ALLOCATABLE_GENERAL_REGISTERS(COUNT);
 #undef COUNT
+
+#define LIST_REG(V) V,
+static constexpr RegList kAllocatableGeneralRegisters = Register::ListOf(
+    ALLOCATABLE_GENERAL_REGISTERS(LIST_REG) Register::no_reg());
+#undef LIST_REG
 
 constexpr uint8_t MapRegisterToIndex(Register r) {
   uint8_t count = 0;
 #define EMIT_BRANCH(V)      \
   if (r == V) return count; \
   count++;
-  ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
+  ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
 #undef EMIT_BRANCH
   // TODO(v8:7700): Re-enable UNREACHABLE once we figure out how to to avoid
   // the gcc error 'call to non-constexpr function'.
@@ -38,7 +43,7 @@ constexpr Register MapIndexToRegister(int i) {
 #define EMIT_BRANCH(V)      \
   if (i == count) return V; \
   count++;
-  ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
+  ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
 #undef EMIT_BRANCH
   // TODO(v8:7700): Re-enable UNREACHABLE once we figure out how to to avoid
   // the gcc error 'call to non-constexpr function'.
