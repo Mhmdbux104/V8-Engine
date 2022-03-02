@@ -345,10 +345,6 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
         DCHECK(!function->IsInOptimizationQueue());
         function->ClearOptimizationMarker();
       }
-      // TODO(mythria): Once we have OSR code cache we may not need to mark
-      // the function for non-concurrent compilation. We could arm the loops
-      // early so the second execution uses the already compiled OSR code and
-      // the optimization occurs concurrently off main thread.
       if (!function->HasAvailableOptimizedCode() &&
           function->feedback_vector().invocation_count() > 1) {
         // If we're not already optimized, set to optimize non-concurrently on

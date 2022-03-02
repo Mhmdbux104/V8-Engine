@@ -206,6 +206,11 @@ OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
       int jump_target_offset = iterator.GetJumpTargetOffset();
       if (jump_offset >= current_offset &&
           current_offset >= jump_target_offset) {
+        if (!FLAG_predictable && !FLAG_trace_turbo && !FLAG_assert_types) {
+          Compiler::CompileOptimized(
+              isolate_, Handle<JSFunction>(function, isolate_),
+              ConcurrencyMode::kConcurrent, CodeKind::TURBOFAN);
+        }
         bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
                                             1);
         return OptimizationReason::kHotAndStable;
