@@ -9,6 +9,7 @@
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
