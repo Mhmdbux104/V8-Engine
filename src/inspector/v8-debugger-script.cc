@@ -326,13 +326,10 @@ class ActualScript : public V8DebuggerScript {
         [](const v8::WeakCallbackInfo<ActualScript>& data) {
           data.GetParameter()->WeakCallback();
         },
-        v8::WeakCallbackType::kFinalizer);
+        v8::WeakCallbackType::kParameter);
   }
 
-  void WeakCallback() {
-    m_script.ClearWeak();
-    m_agent->ScriptCollected(this);
-  }
+  void WeakCallback() { m_agent->ScriptCollected(this); }
 
   V8DebuggerAgentImpl* m_agent;
   String16 m_sourceMappingURL;
