@@ -16,6 +16,29 @@
       "message": "Hi shu, according to the steps in https://tc39.es/ecma262/#sec-function.prototype.bind, this could be a bug. PTAL, thank you. :)",
       "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7563719_c6c32b38",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-02T01:03:49Z",
+      "side": 1,
+      "message": "How does the fast path get triggered now? This CL reads to me like we\u0027re unconditionally taking the slow path now for both \"length\" and \"name\", copying them onto the bound function.",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
