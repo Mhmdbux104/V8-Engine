@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9aed56_f5eee022",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-02T11:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dac32a0_9302a09d",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "17a0673687f54d25a500ebb203800d85ccfc465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9270f467_466f1d49",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09977a8c_a0b5ccef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-02T11:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9270f467_466f1d49",
+      "range": {
+        "startLine": 11,
+        "startChar": 52,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "17a0673687f54d25a500ebb203800d85ccfc465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b244321_1a1ade9a",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-01T16:03:43Z",
       "side": 1,
       "message": ".",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 19
+      },
+      "revId": "17a0673687f54d25a500ebb203800d85ccfc465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3a036b_df2b8640",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-02T11:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b244321_1a1ade9a",
       "range": {
         "startLine": 13,
         "startChar": 12,
@@ -117,6 +189,30 @@
       "writtenOn": "2022-03-01T16:03:43Z",
       "side": 1,
       "message": "I think that for the IC use cases (most of the call sites from accessor-assembler.cc) we still want to bailout here because then the IC system will be able to create a named property handler that loads |cached_property_name| directly without doing extra work compared to executing an accessor handler and taking the CallGetterIfAccessor() path.\n\nOn the other hand generic/NoFeedback property loads might benefit from this change.\n\nGiven that this whole machinery was introduced for faster window.document access, I\u0027m not sure that improving just the generic/NoFeedback cases worth the additional complexity. \n\nAnyway, if we decide to move forward then it would make sense to split GetOwnPropertyMode::kCallJSGetter to something like GetOwnPropertyMode::kCallJSGetterDontUseCachedName and GetOwnPropertyMode::kCallJSGetterUseCachedName to distinguish between the two cases.",
+      "range": {
+        "startLine": 9612,
+        "startChar": 51,
+        "endLine": 9612,
+        "endChar": 71
+      },
+      "revId": "17a0673687f54d25a500ebb203800d85ccfc465b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2df737dc_9819ea44",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9612,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-02T11:42:49Z",
+      "side": 1,
+      "message": "Hi, I have updated to split GetOwnPropertyMode::kCallJSGetter to GetOwnPropertyMode::kCallJSGetterDontUseCachedName and GetOwnPropertyMode::kCallJSGetterUseCachedName. And use cached property name when mode is in kCallJSGetterUseCachedName when Generic/NoFeedback load, bailout when mode is kCallJSGetterDontUseCachedName when ic use cases.",
+      "parentUuid": "9563fe65_00a7560b",
       "range": {
         "startLine": 9612,
         "startChar": 51,
