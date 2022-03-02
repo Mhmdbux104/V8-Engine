@@ -15,6 +15,15 @@ namespace internal {
 
 class HeapBase;
 
+struct PreFinalizer final {
+  using Callback = bool (*)(const LivenessBroker&, void*);
+
+  void* object;
+  Callback callback;
+
+  bool operator==(const PreFinalizer& other) const;
+};
+
 class PreFinalizerHandler final {
  public:
   using PreFinalizer =
