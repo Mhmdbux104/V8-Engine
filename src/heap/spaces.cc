@@ -13,6 +13,7 @@
 #include "src/base/macros.h"
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
+#include "src/heap/base/active-system-pages.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/gc-tracer.h"
@@ -22,6 +23,7 @@
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
@@ -238,6 +240,19 @@ void Page::DestroyBlackAreaBackground(Address start, Address end) {
                                           AddressToMarkbitIndex(end));
   heap()->incremental_marking()->IncrementLiveBytesBackground(
       this, -static_cast<intptr_t>(end - start));
+}
+
+void Page::AddMappedPages(Address start, Address end) {
+  active_system_pages_.Add(start - address(), end - address());
+}
+
+void Page::ReduceMappedPages(ActiveSystemPages mapped_pages) {
+  active_system_pages_.Reduce(mapped_pages);
+}
+
+void Page::InitializeMappedPages() {
+  active_system_pages_.Clear();
+  active_system_pages_.Add(0, MemoryChunkLayout::kMemoryChunkHeaderSize);
 }
 
 // -----------------------------------------------------------------------------
