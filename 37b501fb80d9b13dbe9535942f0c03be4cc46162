@@ -39,6 +39,30 @@
       },
       "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d919cba_d824a886",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-02T02:11:30Z",
+      "side": 1,
+      "message": "The Function.prototype.bind is installed with \nTorque implemented FastFunctionPrototypeBind: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/bootstrapper.cc;l\u003d1650?q\u003dbootstrapper.cc%20FunctionPrototypeBind, where it calls into here as the slow path: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/function.tq;l\u003d108?q\u003dFastFunctionPrototypeBind\n\nSo basically this path is the slow path already. As document amendment says: \"This slow path copies the target\u0027s length to the JSBoundFunction\".",
+      "parentUuid": "b7563719_c6c32b38",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
