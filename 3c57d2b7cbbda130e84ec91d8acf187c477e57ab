@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d3fba73_9e23d60b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T14:05:02Z",
+      "side": 1,
+      "message": "nit: maybe add a comment why we have to store the empty string",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 62
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0047f72e_0e6bb5d7",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 5
