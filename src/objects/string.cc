@@ -837,7 +837,6 @@ std::unique_ptr<char[]> String::ToCString(AllowNullsFlag allow_nulls,
 // static
 template <typename sinkchar>
 void String::WriteToFlat(String source, sinkchar* sink, int start, int length) {
-  DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(source));
   return WriteToFlat(source, sink, start, length, GetPtrComprCageBase(source),
                      SharedStringAccessGuardIfNeeded::NotNeeded());
 }
