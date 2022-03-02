@@ -15,12 +15,10 @@ size_t MemoryChunkLayout::CodePageGuardStartOffset() {
   // We are guarding code pages: the first OS page after the header
   // will be protected as non-writable.
   return ::RoundUp(MemoryChunk::kHeaderSize + Bitmap::kSize,
-                   MemoryAllocator::GetCommitPageSize());
+                   V8::CommitPageSize());
 }
 
-size_t MemoryChunkLayout::CodePageGuardSize() {
-  return MemoryAllocator::GetCommitPageSize();
-}
+size_t MemoryChunkLayout::CodePageGuardSize() { return V8::CommitPageSize(); }
 
 intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
   // We are guarding code pages: the first OS page after the header
@@ -31,8 +29,7 @@ intptr_t MemoryChunkLayout::ObjectStartOffsetInCodePage() {
 intptr_t MemoryChunkLayout::ObjectEndOffsetInCodePage() {
   // We are guarding code pages: the last OS page will be protected as
   // non-writable.
-  return MemoryChunk::kPageSize -
-         static_cast<int>(MemoryAllocator::GetCommitPageSize());
+  return MemoryChunk::kPageSize - static_cast<int>(V8::CommitPageSize());
 }
 
 size_t MemoryChunkLayout::AllocatableMemoryInCodePage() {

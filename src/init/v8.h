@@ -41,8 +41,20 @@ class V8 : public AllStatic {
 
   static void SetSnapshotBlob(StartupData* snapshot_blob);
 
+  static size_t CommitPageSize() {
+    DCHECK_NE(os_commit_page_size_, 0);
+    return os_commit_page_size_;
+  }
+  static size_t CommitPageSizeBits() {
+    DCHECK_NE(os_commit_page_size_bits_, 0);
+    return os_commit_page_size_bits_;
+  }
+
  private:
   static v8::Platform* platform_;
+
+  static size_t os_commit_page_size_;
+  static size_t os_commit_page_size_bits_;
 };
 
 }  // namespace internal

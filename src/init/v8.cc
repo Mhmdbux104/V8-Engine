@@ -40,6 +40,9 @@ namespace internal {
 
 v8::Platform* V8::platform_ = nullptr;
 
+size_t V8::os_commit_page_size_ = 0;
+size_t V8::os_commit_page_size_bits_ = 0;
+
 namespace {
 enum class V8StartupState {
   kIdle,
@@ -253,6 +256,12 @@ void V8::Initialize() {
   ExternalReferenceTable::InitializeOncePerProcess();
 
   AdvanceStartupState(V8StartupState::kV8Initialized);
+
+  os_commit_page_size_ = FLAG_v8_os_page_size > 0
+                             ? FLAG_v8_os_page_size * KB
+                             : v8::internal::CommitPageSize();
+  DCHECK(base::bits::IsPowerOfTwo(os_commit_page_size_));
+  os_commit_page_size_bits_ = base::bits::WhichPowerOfTwo(os_commit_page_size_);
 }
 
 #undef DISABLE_FLAG

@@ -323,12 +323,12 @@ V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
     chunk_size = ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInCodePage() +
                                reserve_area_size +
                                MemoryChunkLayout::CodePageGuardSize(),
-                           GetCommitPageSize());
+                           V8::CommitPageSize());
 
     // Size of header (not executable) plus area (executable).
     size_t commit_size = ::RoundUp(
         MemoryChunkLayout::CodePageGuardStartOffset() + commit_area_size,
-        GetCommitPageSize());
+        V8::CommitPageSize());
     base =
         AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
                               executable, address_hint, &reservation);
@@ -347,10 +347,10 @@ V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
   } else {
     chunk_size = ::RoundUp(
         MemoryChunkLayout::ObjectStartOffsetInDataPage() + reserve_area_size,
-        GetCommitPageSize());
+        V8::CommitPageSize());
     size_t commit_size = ::RoundUp(
         MemoryChunkLayout::ObjectStartOffsetInDataPage() + commit_area_size,
-        GetCommitPageSize());
+        V8::CommitPageSize());
     base =
         AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
                               executable, address_hint, &reservation);
@@ -424,7 +424,7 @@ void MemoryAllocator::PartialFreeMemory(BasicMemoryChunk* chunk,
   chunk->set_area_end(new_area_end);
   if (chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE)) {
     // Add guard page at the end.
-    size_t page_size = GetCommitPageSize();
+    size_t page_size = V8::CommitPageSize();
     DCHECK_EQ(0, chunk->area_end() % static_cast<Address>(page_size));
     DCHECK_EQ(chunk->address() + chunk->size(),
               chunk->area_end() + MemoryChunkLayout::CodePageGuardSize());
@@ -619,18 +619,9 @@ void MemoryAllocator::ZapBlock(Address start, size_t size,
                size >> kTaggedSizeLog2);
 }
 
-intptr_t MemoryAllocator::GetCommitPageSize() {
-  if (FLAG_v8_os_page_size != 0) {
-    DCHECK(base::bits::IsPowerOfTwo(FLAG_v8_os_page_size));
-    return FLAG_v8_os_page_size * KB;
-  } else {
-    return CommitPageSize();
-  }
-}
-
 base::AddressRegion MemoryAllocator::ComputeDiscardMemoryArea(Address addr,
                                                               size_t size) {
-  size_t page_size = MemoryAllocator::GetCommitPageSize();
+  size_t page_size = V8::CommitPageSize();
   if (size < page_size + FreeSpace::kSize) {
     return base::AddressRegion(0, 0);
   }
@@ -644,7 +635,7 @@ base::AddressRegion MemoryAllocator::ComputeDiscardMemoryArea(Address addr,
 bool MemoryAllocator::CommitExecutableMemory(VirtualMemory* vm, Address start,
                                              size_t commit_size,
                                              size_t reserved_size) {
-  const size_t page_size = GetCommitPageSize();
+  const size_t page_size = V8::CommitPageSize();
   // All addresses and sizes must be aligned to the commit page size.
   DCHECK(IsAligned(start, page_size));
   DCHECK_EQ(0, commit_size % page_size);

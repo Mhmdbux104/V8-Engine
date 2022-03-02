@@ -60,7 +60,7 @@ void MemoryChunk::DecrementWriteUnprotectCounterAndMaybeSetPermissions(
   if (write_unprotect_counter_ == 0) {
     Address protect_start =
         address() + MemoryChunkLayout::ObjectStartOffsetInCodePage();
-    size_t page_size = MemoryAllocator::GetCommitPageSize();
+    size_t page_size = V8::CommitPageSize();
     DCHECK(IsAligned(protect_start, page_size));
     size_t protect_size = RoundUp(area_size(), page_size);
     CHECK(reservation_.SetPermissions(protect_start, protect_size, permission));
@@ -88,7 +88,7 @@ void MemoryChunk::SetCodeModificationPermissions() {
   if (write_unprotect_counter_ == 1) {
     Address unprotect_start =
         address() + MemoryChunkLayout::ObjectStartOffsetInCodePage();
-    size_t page_size = MemoryAllocator::GetCommitPageSize();
+    size_t page_size = V8::CommitPageSize();
     DCHECK(IsAligned(unprotect_start, page_size));
     size_t unprotect_size = RoundUp(area_size(), page_size);
     // We may use RWX pages to write code. Some CPUs have optimisations to push
@@ -164,7 +164,7 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
       chunk->write_unprotect_counter_ =
           heap->code_space_memory_modification_scope_depth();
     } else {
-      size_t page_size = MemoryAllocator::GetCommitPageSize();
+      size_t page_size = V8::CommitPageSize();
       DCHECK(IsAligned(chunk->area_start(), page_size));
       size_t area_size =
           RoundUp(chunk->area_end() - chunk->area_start(), page_size);
@@ -180,6 +180,9 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
   }
 
   chunk->possibly_empty_buckets_.Initialize();
+  chunk->active_system_pages_.Clear();
+  chunk->active_system_pages_.Add(0, MemoryChunkLayout::kMemoryChunkHeaderSize,
+                                  V8::CommitPageSizeBits());
 
   // All pages of a shared heap need to be marked with this flag.
   if (heap->IsShared()) chunk->SetFlag(IN_SHARED_HEAP);
@@ -198,7 +201,7 @@ MemoryChunk* MemoryChunk::Initialize(BasicMemoryChunk* basic_chunk, Heap* heap,
 size_t MemoryChunk::CommittedPhysicalMemory() {
   if (!base::OS::HasLazyCommits() || owner_identity() == LO_SPACE)
     return size();
-  return high_water_mark_;
+  return active_system_pages_.Size(V8::CommitPageSize());
 }
 
 void MemoryChunk::SetOldGenerationPageFlags(bool is_marking) {
