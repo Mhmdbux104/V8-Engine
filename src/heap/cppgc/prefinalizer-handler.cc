@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "src/base/platform/platform.h"
+#include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/liveness-broker.h"
@@ -16,15 +17,37 @@
 namespace cppgc {
 namespace internal {
 
-PrefinalizerRegistration::PrefinalizerRegistration(void* object,
-                                                   Callback callback) {
-  auto* page = BasePage::FromPayload(object);
-  DCHECK(!page->space().is_compactable());
-  page->heap().prefinalizer_handler()->RegisterPrefinalizer({object, callback});
+PrefinalizerRegistration::PrefinalizerRegistration(
+    void* object, const void* base_object_payload, Callback callback) {
+  BasePage::FromPayload(object)
+      ->heap()
+      .prefinalizer_handler()
+      ->RegisterPrefinalizer(
+          PreFinalizer(object, base_object_payload, callback));
 }
 
 bool PreFinalizer::operator==(const PreFinalizer& other) const {
-  return (object == other.object) && (callback == other.callback);
+  return
+#if defined(CPPGC_CAGED_HEAP)
+      (object_offset == other.object_offset)
+#else   // !defined(CPPGC_CAGED_HEAP)
+      (object_and_base_bit == other.object_and_base_bit)
+#endif  // !defined(CPPGC_CAGED_HEAP)
+      && (callback == other.callback);
+}
+
+PreFinalizer::PreFinalizer(void* object, const void* base_object_payload,
+                           Callback cb)
+    :
+#if defined(CPPGC_CAGED_HEAP)
+      object_offset(CagedHeap::OffsetFromAddress<uint32_t>(object)),
+      base_object_payload_offset(
+          CagedHeap::OffsetFromAddress<uint32_t>(base_object_payload)),
+#else   // !defined(CPPGC_CAGED_HEAP)
+      object_and_base_bit(reinterpret_cast<uintptr_t>(object) |
+                          (object == base_object_payload)),
+#endif  // !defined(CPPGC_CAGED_HEAP)
+      callback(cb) {
 }
 
 PreFinalizerHandler::PreFinalizerHandler(HeapBase& heap)
@@ -48,6 +71,35 @@ void PreFinalizerHandler::RegisterPrefinalizer(PreFinalizer pre_finalizer) {
   current_ordered_pre_finalizers_->push_back(pre_finalizer);
 }
 
+namespace {
+
+// Returns true in case the prefinalizer was invoked.
+V8_INLINE bool InvokeUnmarkedPrefinalizers(void* cage_base,
+                                           const PreFinalizer& pf) {
+#if defined(CPPGC_CAGED_HEAP)
+  void* object = reinterpret_cast<void*>(
+      reinterpret_cast<uintptr_t>(cage_base) + pf.object_offset);
+  const void* base_object_payload = reinterpret_cast<void*>(
+      reinterpret_cast<uintptr_t>(cage_base) + pf.base_object_payload_offset);
+#else   // !defined(CPPGC_CAGED_HEAP)
+  void* object = reinterpret_cast<void*>(
+      pf.object_and_base_bit & PreFinalizer::kObjectIsBaseObjectPayloadMask);
+  void* base_object_payload =
+      pf.object_and_base_bit & ~PreFinalizer::kObjectIsBaseObjectPayloadMask
+          ? object
+          : reinterpret_cast<void*>(BasePage::FromPayload(object)
+                                        ->ObjectHeaderFromInnerAddress(object)
+                                        .ObjectStart());
+#endif  // !defined(CPPGC_CAGED_HEAP)
+
+  if (HeapObjectHeader::FromObject(base_object_payload).IsMarked())
+    return false;
+  pf.callback(object);
+  return true;
+}
+
+}  // namespace
+
 void PreFinalizerHandler::InvokePreFinalizers() {
   StatsCollector::EnabledScope stats_scope(heap_.stats_collector(),
                                            StatsCollector::kAtomicSweep);
@@ -55,11 +107,15 @@ void PreFinalizerHandler::InvokePreFinalizers() {
       heap_.stats_collector(), StatsCollector::kSweepInvokePreFinalizers);
 
   DCHECK(CurrentThreadIsCreationThread());
-  LivenessBroker liveness_broker = LivenessBrokerFactory::Create();
   is_invoking_ = true;
   DCHECK_EQ(0u, bytes_allocated_in_prefinalizers);
   // Reset all LABs to force allocations to the slow path for black allocation.
   heap_.object_allocator().ResetLinearAllocationBuffers();
+
+  void* cage_base = nullptr;
+#if defined(CPPGC_CAGED_HEAP)
+  cage_base = heap_.caged_heap().base();
+#endif  // defined(CPPGC_CAGED_HEAP)
   // Prefinalizers can allocate other objects with prefinalizers, which will
   // modify ordered_pre_finalizers_ and break iterators.
   std::vector<PreFinalizer> new_ordered_pre_finalizers;
@@ -68,8 +124,12 @@ void PreFinalizerHandler::InvokePreFinalizers() {
       ordered_pre_finalizers_.begin(),
       std::remove_if(ordered_pre_finalizers_.rbegin(),
                      ordered_pre_finalizers_.rend(),
-                     [liveness_broker](const PreFinalizer& pf) {
-                       return (pf.callback)(liveness_broker, pf.object);
+                     [
+#if defined(CPPGC_CAGED_HEAP)
+                         cage_base
+#endif  // defined(CPPGC_CAGED_HEAP)
+  ](const PreFinalizer& pf) {
+                       return InvokeUnmarkedPrefinalizers(cage_base, pf);
                      })
           .base());
   // Newly added objects with prefinalizers will always survive the current GC
