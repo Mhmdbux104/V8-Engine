@@ -43,6 +43,92 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63465f42_fc0c75e5",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T14:03:11Z",
+      "side": 1,
+      "message": "I think you can drop this whole branch and just do an early return:\n\n  ...\n  if (!result.already_exists) return\n  ...",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 10
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f665e0f2_5b9a5679",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T14:03:11Z",
+      "side": 1,
+      "message": "nit: dehandlify",
+      "range": {
+        "startLine": 1114,
+        "startChar": 42,
+        "endLine": 1114,
+        "endChar": 48
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d0cebe_9d6fb7ff",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T14:03:11Z",
+      "side": 1,
+      "message": "Maybe DHCECK that the string is in maybe_in_place_strings_ ?",
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9760d3f5_892d7429",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-02T14:03:11Z",
+      "side": 1,
+      "message": "maybe all_strings_ is more descriptive (not really sure)?",
+      "range": {
+        "startLine": 260,
+        "startChar": 50,
+        "endLine": 260,
+        "endChar": 73
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "438b61f5_4e3dfe86",
         "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
         "patchSetId": 5
