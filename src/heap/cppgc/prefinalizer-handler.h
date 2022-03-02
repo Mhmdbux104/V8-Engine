@@ -15,11 +15,34 @@ namespace internal {
 
 class HeapBase;
 
+struct PreFinalizer final {
+  using Callback = void (*)(void*);
+
+  PreFinalizer(void* object, const void* base_object_payload,
+               Callback callback);
+
+#if defined(CPPGC_CAGED_HEAP)
+
+  uint32_t object_offset;
+  uint32_t base_object_payload_offset;
+
+#else  // !defined(CPPGC_CAGED_HEAP)
+
+  static constexpr uintptr_t kObjectIsBaseObjectPayloadMask = ~1u;
+
+  // Contains the object pointer and the LSB also indicates whether object
+  // equals to the base object payload.
+  uintptr_t object_and_base_bit;
+
+#endif  // !defined(CPPGC_CAGED_HEAP)
+
+  Callback callback;
+
+  bool operator==(const PreFinalizer& other) const;
+};
+
 class PreFinalizerHandler final {
  public:
-  using PreFinalizer =
-      cppgc::internal::PreFinalizerRegistrationDispatcher::PreFinalizer;
-
   explicit PreFinalizerHandler(HeapBase& heap);
 
   void RegisterPrefinalizer(PreFinalizer pre_finalizer);

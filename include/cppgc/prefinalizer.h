@@ -6,23 +6,18 @@
 #define INCLUDE_CPPGC_PREFINALIZER_H_
 
 #include "cppgc/internal/compiler-specific.h"
-#include "cppgc/internal/prefinalizer-handler.h"
 #include "cppgc/liveness-broker.h"
 
 namespace cppgc {
 
 namespace internal {
 
-template <typename T>
-class PrefinalizerRegistration final {
+class V8_EXPORT PrefinalizerRegistration final {
  public:
-  explicit PrefinalizerRegistration(T* self) {
-    static_assert(sizeof(&T::InvokePreFinalizer) > 0,
-                  "USING_PRE_FINALIZER(T) must be defined.");
+  using Callback = void(void*);
 
-    cppgc::internal::PreFinalizerRegistrationDispatcher::RegisterPrefinalizer(
-        {self, T::InvokePreFinalizer});
-  }
+  PrefinalizerRegistration(void* object, const void* base_object_payload,
+                           Callback callback);
 
   void* operator new(size_t, void* location) = delete;
   void* operator new(size_t) = delete;
@@ -30,21 +25,21 @@ class PrefinalizerRegistration final {
 
 }  // namespace internal
 
-#define CPPGC_USING_PRE_FINALIZER(Class, PreFinalizer)                         \
- public:                                                                       \
-  static bool InvokePreFinalizer(const cppgc::LivenessBroker& liveness_broker, \
-                                 void* object) {                               \
-    static_assert(cppgc::IsGarbageCollectedOrMixinTypeV<Class>,                \
-                  "Only garbage collected objects can have prefinalizers");    \
-    Class* self = static_cast<Class*>(object);                                 \
-    if (liveness_broker.IsHeapObjectAlive(self)) return false;                 \
-    self->PreFinalizer();                                                      \
-    return true;                                                               \
-  }                                                                            \
-                                                                               \
- private:                                                                      \
-  CPPGC_NO_UNIQUE_ADDRESS cppgc::internal::PrefinalizerRegistration<Class>     \
-      prefinalizer_dummy_{this};                                               \
+#define CPPGC_USING_PRE_FINALIZER(Class, PreFinalizer)                       \
+ public:                                                                     \
+  static void InvokePreFinalizer(void* object) {                             \
+    static_assert(cppgc::IsGarbageCollectedOrMixinTypeV<Class>,              \
+                  "Only garbage collected objects can have prefinalizers");  \
+    Class* self = static_cast<Class*>(object);                               \
+    self->PreFinalizer();                                                    \
+  }                                                                          \
+                                                                             \
+ private:                                                                    \
+  CPPGC_NO_UNIQUE_ADDRESS cppgc::internal::PrefinalizerRegistration          \
+      prefinalizer_dummy_{this,                                              \
+                          cppgc::TraceTrait<Class>::GetTraceDescriptor(this) \
+                              .base_object_payload,                          \
+                          Class::InvokePreFinalizer};                        \
   static_assert(true, "Force semicolon.")
 
 }  // namespace cppgc
