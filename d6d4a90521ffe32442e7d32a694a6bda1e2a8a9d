@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9090652b_f4544820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T18:09:37Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "d6d4a90521ffe32442e7d32a694a6bda1e2a8a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f7159b7_40ba1b9e",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T18:09:37Z",
+      "side": 1,
+      "message": "nit: Shouldn\u0027t happen but maybe `DCHECK(!(object \u0026 ~PreFinalizer::kObjectIsBaseObjectPayloadMask))`? To verify the bit is never set (even though alignment should guarantee that).",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "d6d4a90521ffe32442e7d32a694a6bda1e2a8a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc91b3a_ef3202f3",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T18:09:37Z",
+      "side": 1,
+      "message": "nit nit (feel free to ignore): This should be fine since `true` should always be 1 according to the standard, but something about setting the bit without using the mask just feels odd to me.",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "d6d4a90521ffe32442e7d32a694a6bda1e2a8a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "760fb9f6_9102dc66",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T18:09:37Z",
+      "side": 1,
+      "message": "nit: Introduce CagedHeap::AddressFromOffset (counterpart for OffsetFromAddress)?",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 63
+      },
+      "revId": "d6d4a90521ffe32442e7d32a694a6bda1e2a8a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea0fdc6_56a8de49",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T18:09:37Z",
+      "side": 1,
+      "message": "I think the conditions are reversed. For `object` we need `~PreFinalizer::kObjectIsBaseObjectPayloadMask` for clearing the bit and the base we need `PreFinalizer::kObjectIsBaseObjectPayloadMask` for keeping just the bit.",
+      "range": {
+        "startLine": 88,
+        "startChar": 31,
+        "endLine": 88,
+        "endChar": 32
+      },
+      "revId": "d6d4a90521ffe32442e7d32a694a6bda1e2a8a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
