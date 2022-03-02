@@ -20,8 +20,8 @@ namespace internal {
 RUNTIME_FUNCTION(Runtime_PromiseRejectEventFromStack) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 1);
 
   Handle<Object> rejected_promise = promise;
   if (isolate->debug()->is_active()) {
@@ -44,8 +44,8 @@ RUNTIME_FUNCTION(Runtime_PromiseRejectEventFromStack) {
 RUNTIME_FUNCTION(Runtime_PromiseRejectAfterResolved) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, reason, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, reason, 1);
   isolate->ReportPromiseReject(promise, reason,
                                v8::kPromiseRejectAfterResolved);
   return ReadOnlyRoots(isolate).undefined_value();
@@ -54,8 +54,8 @@ RUNTIME_FUNCTION(Runtime_PromiseRejectAfterResolved) {
 RUNTIME_FUNCTION(Runtime_PromiseResolveAfterResolved) {
   DCHECK_EQ(2, args.length());
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, resolution, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, resolution, 1);
   isolate->ReportPromiseReject(promise, resolution,
                                v8::kPromiseResolveAfterResolved);
   return ReadOnlyRoots(isolate).undefined_value();
@@ -64,7 +64,7 @@ RUNTIME_FUNCTION(Runtime_PromiseResolveAfterResolved) {
 RUNTIME_FUNCTION(Runtime_PromiseRevokeReject) {
   DCHECK_EQ(1, args.length());
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
   // At this point, no revocation has been issued before
   CHECK(!promise->has_handler());
   isolate->ReportPromiseReject(promise, Handle<Object>(),
@@ -75,7 +75,7 @@ RUNTIME_FUNCTION(Runtime_PromiseRevokeReject) {
 RUNTIME_FUNCTION(Runtime_EnqueueMicrotask) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, function, 0);
 
   Handle<CallableTask> microtask = isolate->factory()->NewCallableTask(
       function, handle(function->native_context(), isolate));
@@ -95,8 +95,8 @@ RUNTIME_FUNCTION(Runtime_PerformMicrotaskCheckpoint) {
 RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(Object, microtask_callback, 0);
-  CONVERT_ARG_CHECKED(Object, microtask_data, 1);
+  CONVERT_ARG_DCHECKED(Object, microtask_callback, 0);
+  CONVERT_ARG_DCHECKED(Object, microtask_data, 1);
   MicrotaskCallback callback = ToCData<MicrotaskCallback>(microtask_callback);
   void* data = ToCData<void*>(microtask_data);
   callback(data);
@@ -107,7 +107,7 @@ RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
 RUNTIME_FUNCTION(Runtime_PromiseStatus) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
 
   return Smi::FromInt(promise->status());
 }
@@ -115,8 +115,8 @@ RUNTIME_FUNCTION(Runtime_PromiseStatus) {
 RUNTIME_FUNCTION(Runtime_PromiseHookInit) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, parent, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, parent, 1);
   isolate->RunPromiseHook(PromiseHookType::kInit, promise, parent);
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -124,7 +124,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookInit) {
 RUNTIME_FUNCTION(Runtime_PromiseHookBefore) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, promise, 0);
   if (promise->IsJSPromise()) {
     isolate->OnPromiseBefore(Handle<JSPromise>::cast(promise));
   }
@@ -134,7 +134,7 @@ RUNTIME_FUNCTION(Runtime_PromiseHookBefore) {
 RUNTIME_FUNCTION(Runtime_PromiseHookAfter) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, promise, 0);
   if (promise->IsJSPromise()) {
     isolate->OnPromiseAfter(Handle<JSPromise>::cast(promise));
   }
@@ -144,9 +144,9 @@ RUNTIME_FUNCTION(Runtime_PromiseHookAfter) {
 RUNTIME_FUNCTION(Runtime_RejectPromise) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, reason, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Oddball, debug_event, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, reason, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Oddball, debug_event, 2);
   return *JSPromise::Reject(promise, reason,
                             debug_event->BooleanValue(isolate));
 }
@@ -154,8 +154,8 @@ RUNTIME_FUNCTION(Runtime_RejectPromise) {
 RUNTIME_FUNCTION(Runtime_ResolvePromise) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSPromise, promise, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, resolution, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSPromise, promise, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, resolution, 1);
   Handle<Object> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result,
                                      JSPromise::Resolve(promise, resolution));
@@ -167,10 +167,10 @@ RUNTIME_FUNCTION(Runtime_ResolvePromise) {
 RUNTIME_FUNCTION(Runtime_ConstructAggregateErrorHelper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, target, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, new_target, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, message, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Object, options, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, target, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, new_target, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, message, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, options, 3);
 
   DCHECK_EQ(*target, *isolate->aggregate_error_function());
 
@@ -186,7 +186,7 @@ RUNTIME_FUNCTION(Runtime_ConstructAggregateErrorHelper) {
 RUNTIME_FUNCTION(Runtime_ConstructInternalAggregateErrorHelper) {
   HandleScope scope(isolate);
   DCHECK_GE(args.length(), 1);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, message, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, message, 0);
 
   Handle<Object> arg0;
   if (args.length() >= 2) {

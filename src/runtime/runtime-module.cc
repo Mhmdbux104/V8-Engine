@@ -28,8 +28,8 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
   HandleScope scope(isolate);
   DCHECK_LE(2, args.length());
   DCHECK_GE(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, specifier, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, function, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, specifier, 1);
 
   MaybeHandle<Object> import_assertions;
   if (args.length() == 3) {
@@ -47,7 +47,7 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
 RUNTIME_FUNCTION(Runtime_GetModuleNamespace) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_SMI_ARG_CHECKED(module_request, 0);
+  CONVERT_SMI_ARG_DCHECKED(module_request, 0);
   Handle<SourceTextModule> module(isolate->context().module(), isolate);
   return *SourceTextModule::GetModuleNamespace(isolate, module, module_request);
 }

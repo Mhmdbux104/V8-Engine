@@ -39,7 +39,7 @@ RUNTIME_FUNCTION(Runtime_ThrowUnsupportedSuperError) {
 RUNTIME_FUNCTION(Runtime_ThrowConstructorNonCallableError) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, constructor, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, constructor, 0);
   Handle<String> name(constructor->shared().Name(), isolate);
 
   Handle<Context> context = handle(constructor->native_context(), isolate);
@@ -115,8 +115,8 @@ Object ThrowNotSuperConstructor(Isolate* isolate, Handle<Object> constructor,
 RUNTIME_FUNCTION(Runtime_ThrowNotSuperConstructor) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, constructor, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, constructor, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, function, 1);
   return ThrowNotSuperConstructor(isolate, constructor, function);
 }
 
@@ -664,9 +664,9 @@ MaybeHandle<Object> DefineClass(Isolate* isolate,
 RUNTIME_FUNCTION(Runtime_DefineClass) {
   HandleScope scope(isolate);
   DCHECK_LE(ClassBoilerplate::kFirstDynamicArgumentIndex, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(ClassBoilerplate, class_boilerplate, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, constructor, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, super_class, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(ClassBoilerplate, class_boilerplate, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, constructor, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, super_class, 2);
   DCHECK_EQ(class_boilerplate->arguments_count(), args.length());
 
   RETURN_RESULT_OR_FAILURE(
@@ -718,9 +718,9 @@ MaybeHandle<Object> LoadFromSuper(Isolate* isolate, Handle<Object> receiver,
 RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, home_object, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, home_object, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 2);
 
   PropertyKey key(isolate, name);
 
@@ -732,11 +732,11 @@ RUNTIME_FUNCTION(Runtime_LoadFromSuper) {
 RUNTIME_FUNCTION(Runtime_LoadKeyedFromSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, home_object, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, home_object, 1);
   // TODO(ishell): To improve performance, consider performing the to-string
   // conversion of {key} before calling into the runtime.
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 2);
 
   bool success;
   PropertyKey lookup_key(isolate, key, &success);
@@ -767,10 +767,10 @@ MaybeHandle<Object> StoreToSuper(Isolate* isolate, Handle<JSObject> home_object,
 RUNTIME_FUNCTION(Runtime_StoreToSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, home_object, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, home_object, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 3);
 
   PropertyKey key(isolate, name);
 
@@ -782,12 +782,12 @@ RUNTIME_FUNCTION(Runtime_StoreToSuper) {
 RUNTIME_FUNCTION(Runtime_StoreKeyedToSuper) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, receiver, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, home_object, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, home_object, 1);
   // TODO(ishell): To improve performance, consider performing the to-string
   // conversion of {key} before calling into the runtime.
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 3);
 
   bool success;
   PropertyKey lookup_key(isolate, key, &success);

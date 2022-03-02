@@ -422,8 +422,8 @@ RUNTIME_FUNCTION(Runtime_ObjectHasOwnProperty) {
 RUNTIME_FUNCTION(Runtime_HasOwnConstDataProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, property, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, property, 1);
 
   bool success;
   PropertyKey key(isolate, property, &success);
@@ -481,10 +481,10 @@ RUNTIME_FUNCTION(Runtime_AddDictionaryProperty) {
 RUNTIME_FUNCTION(Runtime_AddPrivateBrand) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 4);
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Symbol, brand, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Context, context, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, depth_smi, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Symbol, brand, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Context, context, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, depth_smi, 3);
   DCHECK(brand->is_private_name());
 
   LookupIterator it(isolate, receiver, brand, LookupIterator::OWN);
@@ -624,8 +624,8 @@ MaybeHandle<Object> Runtime::DefineObjectOwnProperty(
 RUNTIME_FUNCTION(Runtime_InternalSetPrototype) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, obj, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, prototype, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, obj, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, prototype, 1);
   MAYBE_RETURN(
       JSReceiver::SetPrototype(isolate, obj, prototype, false, kThrowOnError),
       ReadOnlyRoots(isolate).exception());
@@ -635,8 +635,8 @@ RUNTIME_FUNCTION(Runtime_InternalSetPrototype) {
 RUNTIME_FUNCTION(Runtime_OptimizeObjectForAddingMultipleProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
-  CONVERT_SMI_ARG_CHECKED(properties, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, object, 0);
+  CONVERT_SMI_ARG_DCHECKED(properties, 1);
   // Conservative upper limit to prevent fuzz tests from going OOM.
   if (properties > 100000) return isolate->ThrowIllegalOperation();
   if (object->HasFastProperties() && !object->IsJSGlobalProxy()) {
@@ -650,7 +650,7 @@ RUNTIME_FUNCTION(Runtime_ObjectValues) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, receiver, 0);
 
   Handle<FixedArray> values;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -664,7 +664,7 @@ RUNTIME_FUNCTION(Runtime_ObjectValuesSkipFastPath) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, receiver, 0);
 
   Handle<FixedArray> value;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -678,7 +678,7 @@ RUNTIME_FUNCTION(Runtime_ObjectEntries) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, receiver, 0);
 
   Handle<FixedArray> entries;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -692,7 +692,7 @@ RUNTIME_FUNCTION(Runtime_ObjectEntriesSkipFastPath) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, receiver, 0);
 
   Handle<FixedArray> entries;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -705,7 +705,7 @@ RUNTIME_FUNCTION(Runtime_ObjectEntriesSkipFastPath) {
 RUNTIME_FUNCTION(Runtime_ObjectIsExtensible) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
 
   Maybe<bool> result =
       object->IsJSReceiver()
@@ -718,7 +718,7 @@ RUNTIME_FUNCTION(Runtime_ObjectIsExtensible) {
 RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsThrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
 
   MAYBE_RETURN(JSReceiver::PreventExtensions(Handle<JSReceiver>::cast(object),
                                              kThrowOnError),
@@ -729,7 +729,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsThrow) {
 RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsDontThrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
 
   Maybe<bool> result = JSReceiver::PreventExtensions(
       Handle<JSReceiver>::cast(object), kDontThrow);
@@ -740,7 +740,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsDontThrow) {
 RUNTIME_FUNCTION(Runtime_JSReceiverGetPrototypeOf) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, receiver, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, receiver, 0);
 
   RETURN_RESULT_OR_FAILURE(isolate,
                            JSReceiver::GetPrototype(isolate, receiver));
@@ -750,8 +750,8 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfThrow) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, proto, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, proto, 1);
 
   MAYBE_RETURN(
       JSReceiver::SetPrototype(isolate, object, proto, true, kThrowOnError),
@@ -764,8 +764,8 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, proto, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, proto, 1);
 
   Maybe<bool> result =
       JSReceiver::SetPrototype(isolate, object, proto, true, kDontThrow);
@@ -776,8 +776,8 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
 RUNTIME_FUNCTION(Runtime_GetProperty) {
   HandleScope scope(isolate);
   DCHECK(args.length() == 3 || args.length() == 2);
-  CONVERT_ARG_HANDLE_CHECKED(Object, lookup_start_obj, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key_obj, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, lookup_start_obj, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key_obj, 1);
   Handle<Object> receiver_obj = lookup_start_obj;
   if (args.length() == 3) {
     CHECK(args[2].IsObject());
@@ -884,9 +884,9 @@ RUNTIME_FUNCTION(Runtime_SetKeyedProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
 
   RETURN_RESULT_OR_FAILURE(
       isolate, Runtime::SetObjectProperty(isolate, object, key, value,
@@ -897,9 +897,9 @@ RUNTIME_FUNCTION(Runtime_DefineObjectOwnProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
 
   RETURN_RESULT_OR_FAILURE(
       isolate, Runtime::DefineObjectOwnProperty(isolate, object, key, value,
@@ -910,9 +910,9 @@ RUNTIME_FUNCTION(Runtime_SetNamedProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
 
   RETURN_RESULT_OR_FAILURE(
       isolate, Runtime::SetObjectProperty(isolate, object, key, value,
@@ -927,9 +927,9 @@ RUNTIME_FUNCTION(Runtime_StoreDataPropertyInLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
 
   PropertyKey lookup_key(isolate, key);
   LookupIterator it(isolate, object, lookup_key, LookupIterator::OWN);
@@ -962,9 +962,9 @@ Object DeleteProperty(Isolate* isolate, Handle<Object> object,
 RUNTIME_FUNCTION(Runtime_DeleteProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
-  CONVERT_SMI_ARG_CHECKED(language_mode, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
+  CONVERT_SMI_ARG_DCHECKED(language_mode, 2);
   return DeleteProperty(isolate, object, key,
                         static_cast<LanguageMode>(language_mode));
 }
@@ -972,7 +972,7 @@ RUNTIME_FUNCTION(Runtime_DeleteProperty) {
 RUNTIME_FUNCTION(Runtime_ShrinkNameDictionary) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(NameDictionary, dictionary, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(NameDictionary, dictionary, 0);
 
   return *NameDictionary::Shrink(isolate, dictionary);
 }
@@ -980,7 +980,7 @@ RUNTIME_FUNCTION(Runtime_ShrinkNameDictionary) {
 RUNTIME_FUNCTION(Runtime_ShrinkSwissNameDictionary) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, dictionary, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, dictionary, 0);
 
   return *SwissNameDictionary::Shrink(isolate, dictionary);
 }
@@ -989,8 +989,8 @@ RUNTIME_FUNCTION(Runtime_ShrinkSwissNameDictionary) {
 RUNTIME_FUNCTION(Runtime_HasProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
 
   // Check that {object} is actually a receiver.
   if (!object->IsJSReceiver()) {
@@ -1014,8 +1014,8 @@ RUNTIME_FUNCTION(Runtime_HasProperty) {
 RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
-  CONVERT_SMI_ARG_CHECKED(filter_value, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
+  CONVERT_SMI_ARG_DCHECKED(filter_value, 1);
   PropertyFilter filter = static_cast<PropertyFilter>(filter_value);
 
   Handle<FixedArray> keys;
@@ -1030,7 +1030,7 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyKeys) {
 RUNTIME_FUNCTION(Runtime_ToFastProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
   if (object->IsJSObject() && !object->IsJSGlobalObject()) {
     JSObject::MigrateSlowToFast(Handle<JSObject>::cast(object), 0,
                                 "RuntimeToFastProperties");
@@ -1047,8 +1047,8 @@ RUNTIME_FUNCTION(Runtime_AllocateHeapNumber) {
 RUNTIME_FUNCTION(Runtime_NewObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, target, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, new_target, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, target, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, new_target, 1);
   RETURN_RESULT_OR_FAILURE(
       isolate,
       JSObject::New(target, new_target, Handle<AllocationSite>::null()));
@@ -1057,9 +1057,9 @@ RUNTIME_FUNCTION(Runtime_NewObject) {
 RUNTIME_FUNCTION(Runtime_GetDerivedMap) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, target, 0);
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, new_target, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, rab_gsab, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, target, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, new_target, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, rab_gsab, 2);
   if (rab_gsab->IsTrue()) {
     return *JSFunction::GetDerivedRabGsabMap(isolate, target, new_target);
   } else {
@@ -1073,7 +1073,7 @@ RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTrackingForMap) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(Map, initial_map, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Map, initial_map, 0);
   MapUpdater::CompleteInobjectSlackTracking(isolate, *initial_map);
 
   return ReadOnlyRoots(isolate).undefined_value();
@@ -1082,7 +1082,7 @@ RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTrackingForMap) {
 RUNTIME_FUNCTION(Runtime_TryMigrateInstance) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, js_object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, js_object, 0);
   // It could have been a DCHECK but we call this function directly from tests.
   if (!js_object->map().is_deprecated()) return Smi::zero();
   // This call must not cause lazy deopts, because it's called from deferred
@@ -1106,12 +1106,12 @@ static bool IsValidAccessor(Isolate* isolate, Handle<Object> obj) {
 RUNTIME_FUNCTION(Runtime_DefineAccessorPropertyUnchecked) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, obj, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, obj, 0);
   CHECK(!obj->IsNull(isolate));
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, getter, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, getter, 2);
   CHECK(IsValidAccessor(isolate, getter));
-  CONVERT_ARG_HANDLE_CHECKED(Object, setter, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, setter, 3);
   CHECK(IsValidAccessor(isolate, setter));
   CONVERT_PROPERTY_ATTRIBUTES_CHECKED(attrs, 4);
 
@@ -1123,12 +1123,12 @@ RUNTIME_FUNCTION(Runtime_DefineAccessorPropertyUnchecked) {
 RUNTIME_FUNCTION(Runtime_DefineDataPropertyInLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
-  CONVERT_SMI_ARG_CHECKED(flag, 3);
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, maybe_vector, 4);
-  CONVERT_TAGGED_INDEX_ARG_CHECKED(index, 5);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
+  CONVERT_SMI_ARG_DCHECKED(flag, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(HeapObject, maybe_vector, 4);
+  CONVERT_TAGGED_INDEX_ARG_DCHECKED(index, 5);
 
   if (!maybe_vector->IsUndefined()) {
     DCHECK(maybe_vector->IsFeedbackVector());
@@ -1183,14 +1183,14 @@ RUNTIME_FUNCTION(Runtime_DefineDataPropertyInLiteral) {
 RUNTIME_FUNCTION(Runtime_CollectTypeProfile) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Smi, position, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, maybe_vector, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, position, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(HeapObject, maybe_vector, 2);
 
   if (maybe_vector->IsUndefined()) {
     return ReadOnlyRoots(isolate).undefined_value();
   }
-  CONVERT_ARG_HANDLE_CHECKED(FeedbackVector, vector, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(FeedbackVector, vector, 2);
 
   Handle<String> type = Object::TypeOf(isolate, value);
   if (value->IsJSReceiver()) {
@@ -1212,7 +1212,7 @@ RUNTIME_FUNCTION(Runtime_CollectTypeProfile) {
 RUNTIME_FUNCTION(Runtime_HasFastPackedElements) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(HeapObject, obj, 0);
+  CONVERT_ARG_DCHECKED(HeapObject, obj, 0);
   return isolate->heap()->ToBoolean(
       IsFastPackedElementsKind(obj.map().elements_kind()));
 }
@@ -1220,23 +1220,23 @@ RUNTIME_FUNCTION(Runtime_HasFastPackedElements) {
 RUNTIME_FUNCTION(Runtime_IsJSReceiver) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, obj, 0);
+  CONVERT_ARG_DCHECKED(Object, obj, 0);
   return isolate->heap()->ToBoolean(obj.IsJSReceiver());
 }
 
 RUNTIME_FUNCTION(Runtime_GetFunctionName) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, function, 0);
   return *JSFunction::GetName(isolate, function);
 }
 
 RUNTIME_FUNCTION(Runtime_DefineGetterPropertyUnchecked) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, getter, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, getter, 2);
   CONVERT_PROPERTY_ATTRIBUTES_CHECKED(attrs, 3);
 
   if (String::cast(getter->shared().Name()).length() == 0) {
@@ -1257,8 +1257,8 @@ RUNTIME_FUNCTION(Runtime_DefineGetterPropertyUnchecked) {
 RUNTIME_FUNCTION(Runtime_SetDataProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, target, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, source, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, target, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, source, 1);
 
   // 2. If source is undefined or null, let keys be an empty List.
   if (source->IsUndefined(isolate) || source->IsNull(isolate)) {
@@ -1275,8 +1275,8 @@ RUNTIME_FUNCTION(Runtime_SetDataProperties) {
 RUNTIME_FUNCTION(Runtime_CopyDataProperties) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, target, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, source, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, target, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, source, 1);
 
   // 2. If source is undefined or null, let keys be an empty List.
   if (source->IsUndefined(isolate) || source->IsNull(isolate)) {
@@ -1294,7 +1294,7 @@ RUNTIME_FUNCTION(Runtime_CopyDataProperties) {
 RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedProperties) {
   HandleScope scope(isolate);
   DCHECK_LE(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, source, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, source, 0);
 
   // If source is undefined or null, throw a non-coercible error.
   if (source->IsNullOrUndefined(isolate)) {
@@ -1331,9 +1331,9 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedProperties) {
 RUNTIME_FUNCTION(Runtime_DefineSetterPropertyUnchecked) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, setter, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSFunction, setter, 2);
   CONVERT_PROPERTY_ATTRIBUTES_CHECKED(attrs, 3);
 
   if (String::cast(setter->shared().Name()).length() == 0) {
@@ -1360,43 +1360,43 @@ RUNTIME_FUNCTION(Runtime_ToObject) {
 RUNTIME_FUNCTION(Runtime_ToNumber) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToNumber(isolate, input));
 }
 
 RUNTIME_FUNCTION(Runtime_ToNumeric) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToNumeric(isolate, input));
 }
 
 RUNTIME_FUNCTION(Runtime_ToLength) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToLength(isolate, input));
 }
 
 RUNTIME_FUNCTION(Runtime_ToString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToString(isolate, input));
 }
 
 RUNTIME_FUNCTION(Runtime_ToName) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, input, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, input, 0);
   RETURN_RESULT_OR_FAILURE(isolate, Object::ToName(isolate, input));
 }
 
 RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, prototype, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, prototype, 1);
   if (!object->IsJSReceiver()) return ReadOnlyRoots(isolate).false_value();
   Maybe<bool> result = JSReceiver::HasInPrototypeChain(
       isolate, Handle<JSReceiver>::cast(object), prototype);
@@ -1408,8 +1408,8 @@ RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
 RUNTIME_FUNCTION(Runtime_CreateIterResultObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, done, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, done, 1);
   return *isolate->factory()->NewJSIteratorResult(value,
                                                   done->BooleanValue(isolate));
 }
@@ -1417,9 +1417,9 @@ RUNTIME_FUNCTION(Runtime_CreateIterResultObject) {
 RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, o, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Object, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, o, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
   bool success;
   PropertyKey lookup_key(isolate, key, &success);
   if (!success) return ReadOnlyRoots(isolate).exception();
@@ -1432,10 +1432,10 @@ RUNTIME_FUNCTION(Runtime_CreateDataProperty) {
 RUNTIME_FUNCTION(Runtime_SetOwnPropertyIgnoreAttributes) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, o, 0);
-  CONVERT_ARG_HANDLE_CHECKED(String, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, attributes, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(JSObject, o, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(String, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, attributes, 3);
 
   RETURN_RESULT_OR_FAILURE(
       isolate, JSObject::SetOwnPropertyIgnoreAttributes(
@@ -1446,8 +1446,8 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptor) {
   HandleScope scope(isolate);
 
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSReceiver, object, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Name, name, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(JSReceiver, object, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, name, 1);
 
   PropertyDescriptor desc;
   Maybe<bool> found =
@@ -1461,7 +1461,7 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptor) {
 RUNTIME_FUNCTION(Runtime_LoadPrivateSetter) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
-  CONVERT_ARG_HANDLE_CHECKED(AccessorPair, pair, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(AccessorPair, pair, 0);
   DCHECK(pair->setter().IsJSFunction());
   return pair->setter();
 }
@@ -1469,7 +1469,7 @@ RUNTIME_FUNCTION(Runtime_LoadPrivateSetter) {
 RUNTIME_FUNCTION(Runtime_LoadPrivateGetter) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
-  CONVERT_ARG_HANDLE_CHECKED(AccessorPair, pair, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(AccessorPair, pair, 0);
   DCHECK(pair->getter().IsJSFunction());
   return pair->getter();
 }
@@ -1488,7 +1488,7 @@ RUNTIME_FUNCTION(Runtime_CreatePrivateAccessors) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableAllocate) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, at_least_space_for, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, at_least_space_for, 0);
 
   return *isolate->factory()->NewSwissNameDictionary(
       at_least_space_for->value(), AllocationType::kYoung);
@@ -1498,10 +1498,10 @@ RUNTIME_FUNCTION(Runtime_SwissTableAllocate) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableAdd) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Name, key, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, details_smi, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, details_smi, 3);
 
   DCHECK(key->IsUniqueName());
 
@@ -1513,8 +1513,8 @@ RUNTIME_FUNCTION(Runtime_SwissTableAdd) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableFindEntry) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Name, key, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Name, key, 1);
 
   InternalIndex index = table->FindEntry(isolate, *key);
   return Smi::FromInt(index.is_found()
@@ -1526,10 +1526,10 @@ RUNTIME_FUNCTION(Runtime_SwissTableFindEntry) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableUpdate) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, index, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Object, value, 2);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, details_smi, 3);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, index, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(Object, value, 2);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, details_smi, 3);
 
   InternalIndex i(Smi::ToInt(*index));
 
@@ -1543,8 +1543,8 @@ RUNTIME_FUNCTION(Runtime_SwissTableUpdate) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableDelete) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, entry, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, entry, 1);
 
   InternalIndex i(Smi::ToInt(*entry));
 
@@ -1555,8 +1555,8 @@ RUNTIME_FUNCTION(Runtime_SwissTableDelete) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableEquals) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, other, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, other, 1);
 
   return Smi::FromInt(table->EqualsForTesting(*other));
 }
@@ -1565,7 +1565,7 @@ RUNTIME_FUNCTION(Runtime_SwissTableEquals) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableElementsCount) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
 
   return Smi::FromInt(table->NumberOfElements());
 }
@@ -1574,8 +1574,8 @@ RUNTIME_FUNCTION(Runtime_SwissTableElementsCount) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableKeyAt) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, entry, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, entry, 1);
 
   return table->KeyAt(InternalIndex(Smi::ToInt(*entry)));
 }
@@ -1584,8 +1584,8 @@ RUNTIME_FUNCTION(Runtime_SwissTableKeyAt) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableValueAt) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, entry, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, entry, 1);
 
   return table->ValueAt(InternalIndex(Smi::ToInt(*entry)));
 }
@@ -1594,8 +1594,8 @@ RUNTIME_FUNCTION(Runtime_SwissTableValueAt) {
 // SwissNameDictionary is work in progress.
 RUNTIME_FUNCTION(Runtime_SwissTableDetailsAt) {
   HandleScope scope(isolate);
-  CONVERT_ARG_HANDLE_CHECKED(SwissNameDictionary, table, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, entry, 1);
+  CONVERT_ARG_HANDLE_DCHECKED(SwissNameDictionary, table, 0);
+  CONVERT_ARG_HANDLE_DCHECKED(Smi, entry, 1);
 
   PropertyDetails d = table->DetailsAt(InternalIndex(Smi::ToInt(*entry)));
   return d.AsSmi();
