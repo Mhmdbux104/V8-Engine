@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ca786c4_97aff178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T17:08:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a159211dee8b44e8ddab8aa946f432ef13c962f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b077f88a_412bef13",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-02T17:08:28Z",
+      "side": 1,
+      "message": "Can we alias Callback in PrefinalizerRegistration?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "a159211dee8b44e8ddab8aa946f432ef13c962f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
