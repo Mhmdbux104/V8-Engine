@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd976c7_07af97bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-02T16:38:12Z",
+      "side": 1,
+      "message": "Turns out we cannot update node types as long as verifier is not complete, because it might set a node\u0027s type to None which leads to the node being removed in a following dead code elimination phase.",
+      "revId": "b2fc3b7fd3975806876ddf402658184f7a434a84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
