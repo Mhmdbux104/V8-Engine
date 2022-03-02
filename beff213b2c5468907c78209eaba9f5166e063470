@@ -22,6 +22,30 @@
       },
       "revId": "beff213b2c5468907c78209eaba9f5166e063470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601850b7_6d8a397f",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-02T15:39:16Z",
+      "side": 1,
+      "message": "Yes, but it also enables other feature loggings, not just exposing the extensions. The extension alone is still useful in testing statistics like in v8:12657.",
+      "parentUuid": "198b5820_026054d5",
+      "range": {
+        "startLine": 1502,
+        "startChar": 0,
+        "endLine": 1502,
+        "endChar": 68
+      },
+      "revId": "beff213b2c5468907c78209eaba9f5166e063470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
