@@ -1,6 +1,132 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5369990e_dea37b50",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "DefineNamedOwnIC?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b2e608_57799992",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "I\u0027d suggest to avoid the the renaming of Lda/Load operations in this CL. The reasons are: \n- we didn\u0027t discuss this renaming yet at all, \n- using \"Get\" instead of \"Load\" might be a better option since it\u0027s more symmetric with the Set/Define naming and it would be unfortunate to rename them once again.\n\nShu, Leszek, WDYT?",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149839aa_84fc82c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "Q for TurboFan owners: JSSetProperty seems to be a more natural name for the high-level operation. WDYT?\n\nAnd same question about JSDefineProperty -\u003e JSDefineKeyedOwnProperty renaming.",
+      "range": {
+        "startLine": 53,
+        "startChar": 30,
+        "endLine": 53,
+        "endChar": 35
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f743eb9_77ff4e81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "Double \"that\".",
+      "range": {
+        "startLine": 75,
+        "startChar": 64,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c195bf_f20783bb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "Suggestion for follow-up change: StoreICMode::kDefault -\u003e StoreICMode::kSet[Named].",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1e2fa7_8fd5b5a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "Is\nAlso, extra : at the end of line.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 6
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "58866953_d4181be0",
@@ -14,6 +140,80 @@
       "writtenOn": "2022-02-28T12:54:17Z",
       "side": 1,
       "message": "I\u0027ve rebased the patch and renamed the benchmark files too to fix the perf regression error. Igor and/or Toon, can you take a look at the ic/ changes again? (also, who should I ping for compiler/?)",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af328b1b_4a6a8af6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "lgtm with nits modulo (a) Lda-\u003eLoad renaming in this CL and (b) questionable renaming of some TurboFan opcodes.\n\nAlso, adding TurboFan owners to the review party.",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f859ee_d567e919",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "Define",
+      "range": {
+        "startLine": 1882,
+        "startChar": 11,
+        "endLine": 1882,
+        "endChar": 18
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b940ce_1d79f1ad",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "This should probably become kSet or kSetNamed.",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a974c9fd_d0f477ce",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-02T11:34:29Z",
+      "side": 1,
+      "message": "TODO(v8:12548): rename to kSet and kDefineKeyedOwnInLiteral",
       "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
