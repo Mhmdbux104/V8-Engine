@@ -111,7 +111,7 @@ RUNTIME_FUNCTION(Runtime_WasmIsValidRefValue) {
   CONVERT_ARG_HANDLE_CHECKED(Object, value, 1);
   // Make sure ValueType fits properly in a Smi.
   STATIC_ASSERT(wasm::ValueType::kLastUsedBit + 1 <= kSmiValueSize);
-  CONVERT_SMI_ARG_CHECKED(raw_type, 2);
+  CONVERT_SMI_ARG_DCHECKED(raw_type, 2);
 
   const wasm::WasmModule* module =
       raw_instance->IsWasmInstanceObject()
@@ -133,7 +133,7 @@ RUNTIME_FUNCTION(Runtime_WasmMemoryGrow) {
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
   // {delta_pages} is checked to be a positive smi in the WasmMemoryGrow builtin
   // which calls this runtime function.
-  CONVERT_UINT32_ARG_CHECKED(delta_pages, 1);
+  CONVERT_UINT32_ARG_DCHECKED(delta_pages, 1);
 
   int ret = WasmMemoryObject::Grow(
       isolate, handle(instance->memory_object(), isolate), delta_pages);
@@ -147,7 +147,7 @@ RUNTIME_FUNCTION(Runtime_ThrowWasmError) {
   ClearThreadInWasmScope flag_scope(isolate);
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_SMI_ARG_CHECKED(message_id, 0);
+  CONVERT_SMI_ARG_DCHECKED(message_id, 0);
   return ThrowWasmError(isolate, MessageTemplateFromInt(message_id));
 }
 
@@ -176,8 +176,8 @@ RUNTIME_FUNCTION(Runtime_WasmThrow) {
   DCHECK_EQ(2, args.length());
   isolate->set_context(GetNativeContextFromWasmInstanceOnStackTop(isolate));
 
-  CONVERT_ARG_CHECKED(WasmExceptionTag, tag_raw, 0);
-  CONVERT_ARG_CHECKED(FixedArray, values_raw, 1);
+  CONVERT_ARG_DCHECKED(WasmExceptionTag, tag_raw, 0);
+  CONVERT_ARG_DCHECKED(FixedArray, values_raw, 1);
   // TODO(wasm): Manually box because parameters are not visited yet.
   Handle<WasmExceptionTag> tag(tag_raw, isolate);
   Handle<FixedArray> values(values_raw, isolate);
@@ -212,7 +212,7 @@ RUNTIME_FUNCTION(Runtime_WasmCompileLazy) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_SMI_ARG_CHECKED(func_index, 1);
+  CONVERT_SMI_ARG_DCHECKED(func_index, 1);
 
 #ifdef DEBUG
   FrameFinder<WasmCompileLazyFrame> frame_finder(isolate);
@@ -328,7 +328,7 @@ RUNTIME_FUNCTION(Runtime_WasmAtomicNotify) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_DOUBLE_ARG_CHECKED(offset_double, 1);
+  CONVERT_DOUBLE_ARG_DCHECKED(offset_double, 1);
   uintptr_t offset = static_cast<uintptr_t>(offset_double);
   CONVERT_NUMBER_CHECKED(uint32_t, count, Uint32, args[2]);
   Handle<JSArrayBuffer> array_buffer{instance->memory_object().array_buffer(),
@@ -344,7 +344,7 @@ RUNTIME_FUNCTION(Runtime_WasmI32AtomicWait) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_DOUBLE_ARG_CHECKED(offset_double, 1);
+  CONVERT_DOUBLE_ARG_DCHECKED(offset_double, 1);
   uintptr_t offset = static_cast<uintptr_t>(offset_double);
   CONVERT_NUMBER_CHECKED(int32_t, expected_value, Int32, args[2]);
   CONVERT_ARG_HANDLE_CHECKED(BigInt, timeout_ns, 3);
@@ -367,7 +367,7 @@ RUNTIME_FUNCTION(Runtime_WasmI64AtomicWait) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_DOUBLE_ARG_CHECKED(offset_double, 1);
+  CONVERT_DOUBLE_ARG_DCHECKED(offset_double, 1);
   uintptr_t offset = static_cast<uintptr_t>(offset_double);
   CONVERT_ARG_HANDLE_CHECKED(BigInt, expected_value, 2);
   CONVERT_ARG_HANDLE_CHECKED(BigInt, timeout_ns, 3);
@@ -403,7 +403,7 @@ RUNTIME_FUNCTION(Runtime_WasmRefFunc) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(function_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(function_index, 1);
 
   return *WasmInstanceObject::GetOrCreateWasmInternalFunction(isolate, instance,
                                                               function_index);
@@ -414,8 +414,8 @@ RUNTIME_FUNCTION(Runtime_WasmFunctionTableGet) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(table_index, 1);
-  CONVERT_UINT32_ARG_CHECKED(entry_index, 2);
+  CONVERT_UINT32_ARG_DCHECKED(table_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(entry_index, 2);
   DCHECK_LT(table_index, instance->tables().length());
   auto table = handle(
       WasmTableObject::cast(instance->tables().get(table_index)), isolate);
@@ -438,9 +438,9 @@ RUNTIME_FUNCTION(Runtime_WasmFunctionTableSet) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(table_index, 1);
-  CONVERT_UINT32_ARG_CHECKED(entry_index, 2);
-  CONVERT_ARG_CHECKED(Object, element_raw, 3);
+  CONVERT_UINT32_ARG_DCHECKED(table_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(entry_index, 2);
+  CONVERT_ARG_DCHECKED(Object, element_raw, 3);
   // TODO(wasm): Manually box because parameters are not visited yet.
   Handle<Object> element(element_raw, isolate);
   DCHECK_LT(table_index, instance->tables().length());
@@ -465,14 +465,14 @@ RUNTIME_FUNCTION(Runtime_WasmTableInit) {
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(table_index, 1);
-  CONVERT_UINT32_ARG_CHECKED(elem_segment_index, 2);
+  CONVERT_UINT32_ARG_DCHECKED(table_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(elem_segment_index, 2);
   static_assert(
       wasm::kV8MaxWasmTableSize < kSmiMaxValue,
       "Make sure clamping to Smi range doesn't make an invalid call valid");
-  CONVERT_UINT32_ARG_CHECKED(dst, 3);
-  CONVERT_UINT32_ARG_CHECKED(src, 4);
-  CONVERT_UINT32_ARG_CHECKED(count, 5);
+  CONVERT_UINT32_ARG_DCHECKED(dst, 3);
+  CONVERT_UINT32_ARG_DCHECKED(src, 4);
+  CONVERT_UINT32_ARG_DCHECKED(count, 5);
 
   DCHECK(!isolate->context().is_null());
 
@@ -487,14 +487,14 @@ RUNTIME_FUNCTION(Runtime_WasmTableCopy) {
   HandleScope scope(isolate);
   DCHECK_EQ(6, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(table_dst_index, 1);
-  CONVERT_UINT32_ARG_CHECKED(table_src_index, 2);
+  CONVERT_UINT32_ARG_DCHECKED(table_dst_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(table_src_index, 2);
   static_assert(
       wasm::kV8MaxWasmTableSize < kSmiMaxValue,
       "Make sure clamping to Smi range doesn't make an invalid call valid");
-  CONVERT_UINT32_ARG_CHECKED(dst, 3);
-  CONVERT_UINT32_ARG_CHECKED(src, 4);
-  CONVERT_UINT32_ARG_CHECKED(count, 5);
+  CONVERT_UINT32_ARG_DCHECKED(dst, 3);
+  CONVERT_UINT32_ARG_DCHECKED(src, 4);
+  CONVERT_UINT32_ARG_DCHECKED(count, 5);
 
   DCHECK(!isolate->context().is_null());
 
@@ -509,11 +509,11 @@ RUNTIME_FUNCTION(Runtime_WasmTableGrow) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(table_index, 1);
-  CONVERT_ARG_CHECKED(Object, value_raw, 2);
+  CONVERT_UINT32_ARG_DCHECKED(table_index, 1);
+  CONVERT_ARG_DCHECKED(Object, value_raw, 2);
   // TODO(wasm): Manually box because parameters are not visited yet.
   Handle<Object> value(value_raw, isolate);
-  CONVERT_UINT32_ARG_CHECKED(delta, 3);
+  CONVERT_UINT32_ARG_DCHECKED(delta, 3);
 
   Handle<WasmTableObject> table(
       WasmTableObject::cast(instance->tables().get(table_index)), isolate);
@@ -527,12 +527,12 @@ RUNTIME_FUNCTION(Runtime_WasmTableFill) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(table_index, 1);
-  CONVERT_UINT32_ARG_CHECKED(start, 2);
-  CONVERT_ARG_CHECKED(Object, value_raw, 3);
+  CONVERT_UINT32_ARG_DCHECKED(table_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(start, 2);
+  CONVERT_ARG_DCHECKED(Object, value_raw, 3);
   // TODO(wasm): Manually box because parameters are not visited yet.
   Handle<Object> value(value_raw, isolate);
-  CONVERT_UINT32_ARG_CHECKED(count, 4);
+  CONVERT_UINT32_ARG_DCHECKED(count, 4);
 
   Handle<WasmTableObject> table(
       WasmTableObject::cast(instance->tables().get(table_index)), isolate);
@@ -654,10 +654,10 @@ RUNTIME_FUNCTION(Runtime_WasmArrayCopy) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmArray, dst_array, 0);
-  CONVERT_UINT32_ARG_CHECKED(dst_index, 1);
+  CONVERT_UINT32_ARG_DCHECKED(dst_index, 1);
   CONVERT_ARG_HANDLE_CHECKED(WasmArray, src_array, 2);
-  CONVERT_UINT32_ARG_CHECKED(src_index, 3);
-  CONVERT_UINT32_ARG_CHECKED(length, 4);
+  CONVERT_UINT32_ARG_DCHECKED(src_index, 3);
+  CONVERT_UINT32_ARG_DCHECKED(length, 4);
   DCHECK_GT(length, 0);
   bool overlapping_ranges =
       dst_array->ptr() == src_array->ptr() &&
@@ -697,9 +697,9 @@ RUNTIME_FUNCTION(Runtime_WasmArrayInitFromData) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   CONVERT_ARG_HANDLE_CHECKED(WasmInstanceObject, instance, 0);
-  CONVERT_UINT32_ARG_CHECKED(data_segment, 1);
-  CONVERT_UINT32_ARG_CHECKED(offset, 2);
-  CONVERT_UINT32_ARG_CHECKED(length, 3);
+  CONVERT_UINT32_ARG_DCHECKED(data_segment, 1);
+  CONVERT_UINT32_ARG_DCHECKED(offset, 2);
+  CONVERT_UINT32_ARG_DCHECKED(length, 3);
   CONVERT_ARG_HANDLE_CHECKED(Map, rtt, 4);
   uint32_t element_size = WasmArray::DecodeElementSizeFromMap(*rtt);
   uint32_t length_in_bytes = length * element_size;

@@ -59,7 +59,7 @@ RUNTIME_FUNCTION(Runtime_FunctionGetScriptSourcePosition) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_CHECKED(JSFunction, fun, 0);
+  CONVERT_ARG_DCHECKED(JSFunction, fun, 0);
   int pos = fun.shared().StartPosition();
   return Smi::FromInt(pos);
 }
@@ -69,7 +69,7 @@ RUNTIME_FUNCTION(Runtime_FunctionIsAPIFunction) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_CHECKED(JSFunction, f, 0);
+  CONVERT_ARG_DCHECKED(JSFunction, f, 0);
   return isolate->heap()->ToBoolean(f.shared().IsApiFunction());
 }
 
@@ -92,7 +92,7 @@ RUNTIME_FUNCTION(Runtime_Call) {
 RUNTIME_FUNCTION(Runtime_IsFunction) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, object, 0);
+  CONVERT_ARG_DCHECKED(Object, object, 0);
   return isolate->heap()->ToBoolean(object.IsFunction());
 }
 

@@ -585,9 +585,9 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(HeapObject, maybe_vector, 0);
-  CONVERT_TAGGED_INDEX_ARG_CHECKED(literals_index, 1);
+  CONVERT_TAGGED_INDEX_ARG_DCHECKED(literals_index, 1);
   CONVERT_ARG_HANDLE_CHECKED(ObjectBoilerplateDescription, description, 2);
-  CONVERT_SMI_ARG_CHECKED(flags, 3);
+  CONVERT_SMI_ARG_DCHECKED(flags, 3);
   Handle<FeedbackVector> vector;
   if (maybe_vector->IsFeedbackVector()) {
     vector = Handle<FeedbackVector>::cast(maybe_vector);
@@ -603,7 +603,7 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteralWithoutAllocationSite) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(ObjectBoilerplateDescription, description, 0);
-  CONVERT_SMI_ARG_CHECKED(flags, 1);
+  CONVERT_SMI_ARG_DCHECKED(flags, 1);
   RETURN_RESULT_OR_FAILURE(
       isolate, CreateLiteralWithoutAllocationSite<ObjectLiteralHelper>(
                    isolate, description, flags));
@@ -613,7 +613,7 @@ RUNTIME_FUNCTION(Runtime_CreateArrayLiteralWithoutAllocationSite) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(ArrayBoilerplateDescription, description, 0);
-  CONVERT_SMI_ARG_CHECKED(flags, 1);
+  CONVERT_SMI_ARG_DCHECKED(flags, 1);
   RETURN_RESULT_OR_FAILURE(
       isolate, CreateLiteralWithoutAllocationSite<ArrayLiteralHelper>(
                    isolate, description, flags));
@@ -623,9 +623,9 @@ RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(HeapObject, maybe_vector, 0);
-  CONVERT_TAGGED_INDEX_ARG_CHECKED(literals_index, 1);
+  CONVERT_TAGGED_INDEX_ARG_DCHECKED(literals_index, 1);
   CONVERT_ARG_HANDLE_CHECKED(ArrayBoilerplateDescription, elements, 2);
-  CONVERT_SMI_ARG_CHECKED(flags, 3);
+  CONVERT_SMI_ARG_DCHECKED(flags, 3);
   Handle<FeedbackVector> vector;
   if (maybe_vector->IsFeedbackVector()) {
     vector = Handle<FeedbackVector>::cast(maybe_vector);
@@ -641,9 +641,9 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   CONVERT_ARG_HANDLE_CHECKED(HeapObject, maybe_vector, 0);
-  CONVERT_TAGGED_INDEX_ARG_CHECKED(index, 1);
+  CONVERT_TAGGED_INDEX_ARG_DCHECKED(index, 1);
   CONVERT_ARG_HANDLE_CHECKED(String, pattern, 2);
-  CONVERT_SMI_ARG_CHECKED(flags, 3);
+  CONVERT_SMI_ARG_DCHECKED(flags, 3);
 
   if (maybe_vector->IsUndefined()) {
     // We don't have a vector; don't create a boilerplate, simply construct a

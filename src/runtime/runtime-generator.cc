@@ -129,7 +129,7 @@ RUNTIME_FUNCTION(Runtime_GeneratorGetResumeMode) {
 RUNTIME_FUNCTION(Runtime_AsyncGeneratorHasCatchHandlerForPC) {
   DisallowGarbageCollection no_gc_scope;
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(JSAsyncGeneratorObject, generator, 0);
+  CONVERT_ARG_DCHECKED(JSAsyncGeneratorObject, generator, 0);
 
   int state = generator.continuation();
   DCHECK_NE(state, JSAsyncGeneratorObject::kGeneratorExecuting);

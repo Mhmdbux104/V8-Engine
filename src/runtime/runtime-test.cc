@@ -402,7 +402,7 @@ RUNTIME_FUNCTION(Runtime_BenchMaglev) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 2);
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
-  CONVERT_SMI_ARG_CHECKED(count, 1);
+  CONVERT_SMI_ARG_DCHECKED(count, 1);
 
   Handle<CodeT> codet;
   base::ElapsedTimer timer;
@@ -984,7 +984,7 @@ RUNTIME_FUNCTION(Runtime_PrintWithNameForAssert) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
 
-  CONVERT_ARG_CHECKED(String, name, 0);
+  CONVERT_ARG_DCHECKED(String, name, 0);
 
   PrintF(" * ");
   StringCharacterStream stream(name);
@@ -1032,7 +1032,7 @@ RUNTIME_FUNCTION(Runtime_GlobalPrint) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_CHECKED(String, string, 0);
+  CONVERT_ARG_DCHECKED(String, string, 0);
   StringCharacterStream stream(string);
   while (stream.HasMore()) {
     uint16_t character = stream.GetNext();
@@ -1053,7 +1053,7 @@ RUNTIME_FUNCTION(Runtime_SystemBreak) {
 RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, arg, 0);
+  CONVERT_ARG_DCHECKED(Object, arg, 0);
   if (arg.IsTrue(isolate)) {
     isolate->set_force_slow_path(true);
   } else {
@@ -1066,7 +1066,7 @@ RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
 RUNTIME_FUNCTION(Runtime_Abort) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_SMI_ARG_CHECKED(message_id, 0);
+  CONVERT_SMI_ARG_DCHECKED(message_id, 0);
   const char* message = GetAbortReason(static_cast<AbortReason>(message_id));
   base::OS::PrintError("abort: %s\n", message);
   isolate->PrintStack(stderr);
@@ -1147,7 +1147,7 @@ RUNTIME_FUNCTION(Runtime_TraceEnter) {
 RUNTIME_FUNCTION(Runtime_TraceExit) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, obj, 0);
+  CONVERT_ARG_DCHECKED(Object, obj, 0);
   PrintIndentation(StackSize(isolate));
   PrintF("} -> ");
   obj.ShortPrint();
@@ -1158,15 +1158,15 @@ RUNTIME_FUNCTION(Runtime_TraceExit) {
 RUNTIME_FUNCTION(Runtime_HaveSameMap) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(JSObject, obj1, 0);
-  CONVERT_ARG_CHECKED(JSObject, obj2, 1);
+  CONVERT_ARG_DCHECKED(JSObject, obj1, 0);
+  CONVERT_ARG_DCHECKED(JSObject, obj2, 1);
   return isolate->heap()->ToBoolean(obj1.map() == obj2.map());
 }
 
 RUNTIME_FUNCTION(Runtime_InLargeObjectSpace) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(HeapObject, obj, 0);
+  CONVERT_ARG_DCHECKED(HeapObject, obj, 0);
   return isolate->heap()->ToBoolean(
       isolate->heap()->new_lo_space()->Contains(obj) ||
       isolate->heap()->code_lo_space()->Contains(obj) ||
@@ -1176,7 +1176,7 @@ RUNTIME_FUNCTION(Runtime_InLargeObjectSpace) {
 RUNTIME_FUNCTION(Runtime_HasElementsInALargeObjectSpace) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(JSArray, array, 0);
+  CONVERT_ARG_DCHECKED(JSArray, array, 0);
   FixedArrayBase elements = array.elements();
   return isolate->heap()->ToBoolean(
       isolate->heap()->new_lo_space()->Contains(elements) ||
@@ -1186,7 +1186,7 @@ RUNTIME_FUNCTION(Runtime_HasElementsInALargeObjectSpace) {
 RUNTIME_FUNCTION(Runtime_InYoungGeneration) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, obj, 0);
+  CONVERT_ARG_DCHECKED(Object, obj, 0);
   return isolate->heap()->ToBoolean(ObjectInYoungGeneration(obj));
 }
 
@@ -1195,7 +1195,7 @@ RUNTIME_FUNCTION(Runtime_PretenureAllocationSite) {
   DisallowGarbageCollection no_gc;
 
   if (args.length() != 1) return CrashUnlessFuzzing(isolate);
-  CONVERT_ARG_CHECKED(Object, arg, 0);
+  CONVERT_ARG_DCHECKED(Object, arg, 0);
   if (!arg.IsJSObject()) return CrashUnlessFuzzing(isolate);
   JSObject object = JSObject::cast(arg);
 
@@ -1227,7 +1227,7 @@ v8::ModifyCodeGenerationFromStringsResult DisallowCodegenFromStringsCallback(
 RUNTIME_FUNCTION(Runtime_DisallowCodegenFromStrings) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_BOOLEAN_ARG_CHECKED(flag, 0);
+  CONVERT_BOOLEAN_ARG_DCHECKED(flag, 0);
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8_isolate->SetModifyCodeGenerationFromStringsCallback(
       flag ? DisallowCodegenFromStringsCallback : nullptr);
@@ -1237,8 +1237,8 @@ RUNTIME_FUNCTION(Runtime_DisallowCodegenFromStrings) {
 RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
-  CONVERT_BOOLEAN_ARG_CHECKED(is_latin1, 1);
+  CONVERT_ARG_DCHECKED(JSRegExp, regexp, 0);
+  CONVERT_BOOLEAN_ARG_DCHECKED(is_latin1, 1);
   bool result;
   if (regexp.type_tag() == JSRegExp::IRREGEXP) {
     result = regexp.bytecode(is_latin1).IsByteArray();
@@ -1251,8 +1251,8 @@ RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
 RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
-  CONVERT_BOOLEAN_ARG_CHECKED(is_latin1, 1);
+  CONVERT_ARG_DCHECKED(JSRegExp, regexp, 0);
+  CONVERT_BOOLEAN_ARG_DCHECKED(is_latin1, 1);
   bool result;
   if (regexp.type_tag() == JSRegExp::IRREGEXP) {
     result = regexp.code(is_latin1).IsCodeT();
@@ -1265,7 +1265,7 @@ RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
 RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
   HandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
+  CONVERT_ARG_DCHECKED(JSRegExp, regexp, 0);
   const char* type_str;
   switch (regexp.type_tag()) {
     case JSRegExp::NOT_COMPILED:
@@ -1294,7 +1294,7 @@ RUNTIME_FUNCTION(Runtime_RegexpIsUnmodified) {
 
 #define ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(Name) \
   RUNTIME_FUNCTION(Runtime_##Name) {               \
-    CONVERT_ARG_CHECKED(JSObject, obj, 0);         \
+    CONVERT_ARG_DCHECKED(JSObject, obj, 0);        \
     return isolate->heap()->ToBoolean(obj.Name()); \
   }
 
@@ -1314,7 +1314,7 @@ ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(HasFastProperties)
 
 #define FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION(Type, type, TYPE, ctype) \
   RUNTIME_FUNCTION(Runtime_HasFixed##Type##Elements) {                     \
-    CONVERT_ARG_CHECKED(JSObject, obj, 0);                                 \
+    CONVERT_ARG_DCHECKED(JSObject, obj, 0);                                \
     return isolate->heap()->ToBoolean(obj.HasFixed##Type##Elements());     \
   }
 
@@ -1508,7 +1508,7 @@ RUNTIME_FUNCTION(Runtime_NewRegExpWithBacktrackLimit) {
 
   CONVERT_ARG_HANDLE_CHECKED(String, pattern, 0);
   CONVERT_ARG_HANDLE_CHECKED(String, flags_string, 1);
-  CONVERT_UINT32_ARG_CHECKED(backtrack_limit, 2);
+  CONVERT_UINT32_ARG_DCHECKED(backtrack_limit, 2);
 
   JSRegExp::Flags flags =
       JSRegExp::FlagsFromString(isolate, flags_string).value();

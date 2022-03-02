@@ -60,7 +60,7 @@ RUNTIME_FUNCTION(Runtime_SymbolDescriptiveString) {
 RUNTIME_FUNCTION(Runtime_SymbolIsPrivate) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Symbol, symbol, 0);
+  CONVERT_ARG_DCHECKED(Symbol, symbol, 0);
   return isolate->heap()->ToBoolean(symbol.is_private());
 }
 }  // namespace internal

@@ -123,7 +123,7 @@ RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeEntry) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BytecodeArray, bytecode_array, 0);
-  CONVERT_SMI_ARG_CHECKED(bytecode_offset, 1);
+  CONVERT_SMI_ARG_DCHECKED(bytecode_offset, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 2);
 
   int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
@@ -173,7 +173,7 @@ RUNTIME_FUNCTION(Runtime_TraceUnoptimizedBytecodeExit) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BytecodeArray, bytecode_array, 0);
-  CONVERT_SMI_ARG_CHECKED(bytecode_offset, 1);
+  CONVERT_SMI_ARG_DCHECKED(bytecode_offset, 1);
   CONVERT_ARG_HANDLE_CHECKED(Object, accumulator, 2);
 
   int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
@@ -206,8 +206,8 @@ RUNTIME_FUNCTION(Runtime_TraceUpdateFeedback) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
-  CONVERT_SMI_ARG_CHECKED(slot, 1);
-  CONVERT_ARG_CHECKED(String, reason, 2);
+  CONVERT_SMI_ARG_DCHECKED(slot, 1);
+  CONVERT_ARG_DCHECKED(String, reason, 2);
 
   int slot_count = function->feedback_vector().metadata().slot_count();
 

@@ -101,7 +101,7 @@ RUNTIME_FUNCTION(Runtime_BigIntBinaryOp) {
   DCHECK_EQ(3, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, left_obj, 0);
   CONVERT_ARG_HANDLE_CHECKED(Object, right_obj, 1);
-  CONVERT_SMI_ARG_CHECKED(opcode, 2);
+  CONVERT_SMI_ARG_DCHECKED(opcode, 2);
   Operation op = static_cast<Operation>(opcode);
 
   if (!left_obj->IsBigInt() || !right_obj->IsBigInt()) {
@@ -158,7 +158,7 @@ RUNTIME_FUNCTION(Runtime_BigIntUnaryOp) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   CONVERT_ARG_HANDLE_CHECKED(BigInt, x, 0);
-  CONVERT_SMI_ARG_CHECKED(opcode, 1);
+  CONVERT_SMI_ARG_DCHECKED(opcode, 1);
   Operation op = static_cast<Operation>(opcode);
 
   MaybeHandle<BigInt> result;

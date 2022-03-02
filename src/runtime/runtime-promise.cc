@@ -95,8 +95,8 @@ RUNTIME_FUNCTION(Runtime_PerformMicrotaskCheckpoint) {
 RUNTIME_FUNCTION(Runtime_RunMicrotaskCallback) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(Object, microtask_callback, 0);
-  CONVERT_ARG_CHECKED(Object, microtask_data, 1);
+  CONVERT_ARG_DCHECKED(Object, microtask_callback, 0);
+  CONVERT_ARG_DCHECKED(Object, microtask_data, 1);
   MicrotaskCallback callback = ToCData<MicrotaskCallback>(microtask_callback);
   void* data = ToCData<void*>(microtask_data);
   callback(data);

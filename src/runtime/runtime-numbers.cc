@@ -79,7 +79,7 @@ RUNTIME_FUNCTION(Runtime_MaxSmi) {
 RUNTIME_FUNCTION(Runtime_IsSmi) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, obj, 0);
+  CONVERT_ARG_DCHECKED(Object, obj, 0);
   return isolate->heap()->ToBoolean(obj.IsSmi());
 }
 

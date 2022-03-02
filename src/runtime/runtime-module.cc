@@ -47,7 +47,7 @@ RUNTIME_FUNCTION(Runtime_DynamicImportCall) {
 RUNTIME_FUNCTION(Runtime_GetModuleNamespace) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_SMI_ARG_CHECKED(module_request, 0);
+  CONVERT_SMI_ARG_DCHECKED(module_request, 0);
   Handle<SourceTextModule> module(isolate->context().module(), isolate);
   return *SourceTextModule::GetModuleNamespace(isolate, module, module_request);
 }
