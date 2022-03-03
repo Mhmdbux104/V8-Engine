@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e621482_d5a7dd86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-03T09:24:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1343f640_82b63743",
+      "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c4ff7498_8d12eca3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6f8fe6_4fabac3e",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-03T09:24:16Z",
+      "side": 1,
+      "message": "I added comments to iterator and condition of DeoptimizeFunction(), and wrapped GetImmediateOperand(1) in a new helper function GetJumpLoopNestingLevel(), I also changed the existing calling to GetImmediateOperand(1).",
+      "parentUuid": "2e06d5f3_9ec0f829",
+      "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d53cd5_8a1cf320",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-03-03T07:18:56Z",
       "side": 1,
       "message": "Did I understand correctly that with immediate operand 1 \u003d\u003d 0 above means we are outside the outermost loop?",
+      "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c58c1b_1fab119b",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-03T09:24:16Z",
+      "side": 1,
+      "message": "Yes, correct understanding. Bytecode is JumpLoop and its immediate operand 1 \u003d\u003d 0 means the bytecode is the last one of the nesting loop.",
+      "parentUuid": "95d53cd5_8a1cf320",
       "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
