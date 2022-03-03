@@ -244,6 +244,14 @@ int BytecodeArrayIterator::GetJumpTargetOffset() const {
   return GetAbsoluteOffset(GetRelativeJumpTargetOffset());
 }
 
+int BytecodeArrayIterator::GetJumpLoopNestingLevel() const {
+  if (current_bytecode() == interpreter::Bytecode::kJumpLoop) {
+    return GetImmediateOperand(1);
+  } else {
+    UNREACHABLE();
+  }
+}
+
 JumpTableTargetOffsets BytecodeArrayIterator::GetJumpTableTargetOffsets()
     const {
   uint32_t table_start, table_size;
