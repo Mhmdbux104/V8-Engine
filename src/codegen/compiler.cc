@@ -2504,6 +2504,13 @@ MaybeHandle<JSFunction> Compiler::GetFunctionFromString(
   MaybeHandle<String> validated_source =
       ValidateDynamicCompilationSource(isolate, context, source, is_code_like)
           .first;
+  // If ValidateDynamicCompilationSource modified the source - which it's
+  // allowed to - and this includes the parameter list, then we need to update
+  // parameters_end_pos.
+  if (parameters_end_pos != kNoSourcePosition && !validated_source.is_null() &&
+      !source.is_identical_to(validated_source.ToHandleChecked())) {
+    parameters_end_pos = kNoSourcePosition;
+  }
   return GetFunctionFromValidatedString(context, validated_source, restriction,
                                         parameters_end_pos);
 }

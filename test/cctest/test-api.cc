@@ -19765,6 +19765,39 @@ TEST(CaptureSourceForCodeGenFromStrings) {
   CHECK(!strcmp(first_fourty_bytes, "42"));
 }
 
+v8::ModifyCodeGenerationFromStringsResult ModifyCodeGenByPrependingSpace(
+    Local<Context> context, Local<Value> source, bool is_code_like) {
+  // To simplify the test case, we'll only handle strings.
+  CHECK(source->IsString());
+  String::Utf8Value source_utf8(context->GetIsolate(), source);
+  CHECK_GT(source_utf8.length(), 0);
+
+  v8::base::ScopedVector<char> prepended_utf8_source(source_utf8.length() + 2);
+  v8::base::SNPrintF(prepended_utf8_source, " %s", *source_utf8);
+  return {/* codegen_allowed= */ true,
+          String::NewFromUtf8(context->GetIsolate(),
+                              prepended_utf8_source.begin())};
+}
+
+TEST(ModifyCodeGenerationFromStringsLengthMismatch) {
+  // Regression test for issue chromium:1247669.
+  LocalContext context;
+  v8::HandleScope scope(context->GetIsolate());
+
+  // Compiling this function should work.
+  TryCatch try_catch(context->GetIsolate());
+  CompileRun("new Function(\"42\");");
+  CHECK(!try_catch.HasCaught());
+
+  // Compiling this function should still work if the callback prepends a
+  // whitespace character.
+  context->GetIsolate()->SetModifyCodeGenerationFromStringsCallback(
+      &ModifyCodeGenByPrependingSpace);
+  context->AllowCodeGenerationFromStrings(false);
+  CompileRun("new Function(\"42\");");
+  CHECK(!try_catch.HasCaught());
+}
+
 static void NonObjectThis(const v8::FunctionCallbackInfo<v8::Value>& args) {
 }
 
