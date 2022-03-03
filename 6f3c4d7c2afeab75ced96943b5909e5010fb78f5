@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc7b3322_154d7320",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9642,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T01:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2dffc03_04d04af5",
+      "revId": "6f3c4d7c2afeab75ced96943b5909e5010fb78f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "729741ae_c59baf5d",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c10193_3060342c",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3147,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T01:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "729741ae_c59baf5d",
+      "revId": "6f3c4d7c2afeab75ced96943b5909e5010fb78f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2642345_5db1523b",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-02T17:33:57Z",
       "side": 1,
       "message": "Please add comments about the meaning of these modes.",
+      "revId": "6f3c4d7c2afeab75ced96943b5909e5010fb78f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a0183ea_dcc84ea5",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3150,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T01:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2642345_5db1523b",
       "revId": "6f3c4d7c2afeab75ced96943b5909e5010fb78f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
