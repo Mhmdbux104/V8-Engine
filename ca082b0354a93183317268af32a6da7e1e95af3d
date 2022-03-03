@@ -16,6 +16,57 @@
       "message": "PTAL again",
       "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e46588_5759fbfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T09:00:14Z",
+      "side": 1,
+      "message": "Thanks! The CHECK-DCHECK change lgtm. A suggestion for removing the macros below (I don\u0027t think they\u0027re 1) needed 2) beneficial).",
+      "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b528c47d_3a058cd0",
+        "filename": "src/runtime/runtime-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T09:00:14Z",
+      "side": 1,
+      "message": "Suggestion: I still find these macro helpers very intransparent in cases where it\u0027s unclear what the resulting type is (e.g. CAST_BOOLEAN creates a bool, CAST_SMI takes a smi and creates an int, etc).\n\nI don\u0027t see why the macros are needed at all.. Why not move whatever helpers (including checks and convenience conversions) as templated functions to Arguments https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/arguments.h;l\u003d57;drc\u003dfa1dd1718cd4860ad3b9cc4d892812f911bb837f?\n\nThen callsites could become super clear again, e.g. instead of\n\n CAST_SMI_ARG(foo, 0);\n CAST_BOOLEAN_ARG(bar, 1);\n CAST_ARG_HANDLE(JSFunction, fisk, 2);\n \nwe could have\n\n const int foo \u003d args.SmiAt(0);\n const bool bar \u003d args.IsTrue(1);\n Handle\u003cJSFunction\u003e fisk \u003d args.at\u003cJSFunction\u003e(2);",
+      "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f8d0be_aa3cc5c8",
+        "filename": "src/runtime/runtime-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T09:00:14Z",
+      "side": 1,
+      "message": "Here and below there\u0027s still the _CHECKED suffix, on purpose?",
+      "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
