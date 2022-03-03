@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdff4538_a48c385d",
+        "filename": "src/maglev/maglev-regalloc-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:33:40Z",
+      "side": 1,
+      "message": "Done -- I couldn\u0027t put it in register.h because that was actually just the RegisterBase, so I did some include rejuggling to make register-arch.h the new register.h (matching behaviour in e.g. macroassembler.h), and moved the old register.h to register-base.h, only included by the foo/register-foo.h headers.",
+      "parentUuid": "6fc2448c_0dbd8c01",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "955e87f2_f141fe5a",
@@ -82,6 +100,24 @@
       "writtenOn": "2022-03-03T06:41:06Z",
       "side": 1,
       "message": "Could this be moved to the class member def? Or would we need more includes for that",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de05407_d514efaf",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:33:40Z",
+      "side": 1,
+      "message": "Seems to work!",
+      "parentUuid": "955e87f2_f141fe5a",
       "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +175,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "785df28f_08d364f5",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdc8fe53_82c732d5",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f99378a7_bc06b240",
         "filename": "src/maglev/maglev-regalloc.cc",
         "patchSetId": 3
@@ -167,6 +221,24 @@
       "writtenOn": "2022-03-03T06:41:06Z",
       "side": 1,
       "message": "nit: Why not `while (num_temporaries_needed \u003e num_free_registers) {...}`? Same effect but seems simpler to me.",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2170a98b_7fd8a24d",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b809e1a_0775d29e",
       "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
