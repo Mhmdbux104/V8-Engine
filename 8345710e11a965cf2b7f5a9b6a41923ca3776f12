@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cae76da_aeed41bc",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T21:47:34Z",
+      "side": 1,
+      "message": "As highlighted in the other comment: Right now for cppgc standalone there\u0027s no real use as we have no growing that would want to finalize in a task (we only have one place where we finalize with a task because we wouldn\u0027t support stack scanning).",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "8345710e11a965cf2b7f5a9b6a41923ca3776f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8f079a_6fd4cfec",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T21:47:34Z",
+      "side": 1,
+      "message": "This is the only place cppgc implicitly runs in a task and wants to run without stack scanning. We have to crash here as we run through a task because we do not support conservative stack scanning per configuration.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "8345710e11a965cf2b7f5a9b6a41923ca3776f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
