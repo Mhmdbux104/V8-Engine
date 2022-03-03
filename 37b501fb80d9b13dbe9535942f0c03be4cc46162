@@ -135,6 +135,30 @@
       },
       "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a46019_fa12681e",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-03T17:55:35Z",
+      "side": 1,
+      "message": "Yeah, I was working on the WrappedFunction name/length until I found that there are conditions that can break the assumption here.",
+      "parentUuid": "9ada2404_e70f7a07",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
