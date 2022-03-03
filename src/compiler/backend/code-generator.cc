@@ -559,6 +559,7 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
           .set_is_turbofanned()
           .set_stack_slots(frame()->GetTotalFrameSlotCount())
           .set_profiler_data(info()->profiler_data())
+          .set_osr_offset(info()->is_osr() ? info()->osr_offset().ToInt() : 0)
           .TryBuild();
 
   Handle<Code> code;
