@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8569493e_c6c68632",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:38:47Z",
+      "side": 1,
+      "message": "nit: Not needed",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0266fa42_104d4941",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:38:47Z",
+      "side": 1,
+      "message": "Reading the implementation and how it\u0027s called: Why not work with just 4k pages? We will not increase V8\u0027s page size anymore and we have enough bits. (std::bitset\u003c64\u003e also works on 32bit)\n\nAlternatively: We could store the page size in the ActiveSystemPages tracker, wdyt?",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7b1c40_1da9a56c",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:38:47Z",
+      "side": 1,
+      "message": "nit: final",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4913764_4f853ace",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:38:47Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 34,
+        "startChar": 31,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab952791_99607304",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:38:47Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
