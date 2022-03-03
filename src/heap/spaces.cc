@@ -13,6 +13,7 @@
 #include "src/base/macros.h"
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
+#include "src/heap/base/active-system-pages.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/gc-tracer.h"
@@ -22,6 +23,7 @@
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
@@ -86,6 +88,9 @@ Page* Page::ConvertNewToOld(Page* old_page) {
   OldSpace* old_space = old_page->heap()->old_space();
   old_page->set_owner(old_space);
   old_page->ClearFlags(Page::kAllFlagsMask);
+  // Simply assume all pages are used and let the next sweep clean this up.
+  old_page->active_system_pages_.Add(0, Page::kPageSize,
+                                     MemoryAllocator::GetCommitPageSizeBits());
   Page* new_page = old_space->InitializePage(old_page);
   old_space->AddPage(new_page);
   return new_page;
@@ -238,6 +243,26 @@ void Page::DestroyBlackAreaBackground(Address start, Address end) {
                                           AddressToMarkbitIndex(end));
   heap()->incremental_marking()->IncrementLiveBytesBackground(
       this, -static_cast<intptr_t>(end - start));
+}
+
+void Page::AddRangeToActiveSystemPages(PagedSpace* space, Address start,
+                                       Address end) {
+  size_t added_pages =
+      active_system_pages_.Add(start - address(), end - address(),
+                               MemoryAllocator::GetCommitPageSizeBits());
+  space->IncrementCommittedPhysicalMemory(added_pages *
+                                          MemoryAllocator::GetCommitPageSize());
+}
+
+void Page::ReduceActiveSystemPages(PagedSpace* space,
+                                   ActiveSystemPages mapped_pages) {
+  size_t reduced_pages = active_system_pages_.Reduce(mapped_pages);
+  space->DecrementCommittedPhysicalMemory(reduced_pages *
+                                          MemoryAllocator::GetCommitPageSize());
+}
+
+size_t Page::SizeOfActiveSystemPages() {
+  return active_system_pages_.Size(MemoryAllocator::GetCommitPageSize());
 }
 
 // -----------------------------------------------------------------------------
