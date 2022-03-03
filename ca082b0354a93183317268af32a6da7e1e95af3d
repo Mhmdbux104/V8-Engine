@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "421aa09b_fe617ec7",
+        "filename": "src/runtime/runtime-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-03T13:57:44Z",
+      "side": 1,
+      "message": "haha, I had that int he first patchset (Igor was in favour of having the macros again) :P\n\n\u003d\u003e I\u0027m in for the \"raw\" code here, @ishell WDYT?",
+      "parentUuid": "b528c47d_3a058cd0",
+      "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09f8d0be_aa3cc5c8",
         "filename": "src/runtime/runtime-utils.h",
         "patchSetId": 6
@@ -65,6 +83,24 @@
       "writtenOn": "2022-03-03T09:00:14Z",
       "side": 1,
       "message": "Here and below there\u0027s still the _CHECKED suffix, on purpose?",
+      "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323e066a_2f2240f5",
+        "filename": "src/runtime/runtime-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-03T13:57:44Z",
+      "side": 1,
+      "message": "ups, missed this one.",
+      "parentUuid": "09f8d0be_aa3cc5c8",
       "revId": "ca082b0354a93183317268af32a6da7e1e95af3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
