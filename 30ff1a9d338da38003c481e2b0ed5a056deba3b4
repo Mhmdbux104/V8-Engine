@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL.",
       "revId": "30ff1a9d338da38003c481e2b0ed5a056deba3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f697fe49_4617c589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-03T23:13:41Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "30ff1a9d338da38003c481e2b0ed5a056deba3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8239003_39c72970",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-03T23:13:41Z",
+      "side": 1,
+      "message": "I suppose it\u0027s guaranteed that the fuzzer won\u0027t try to execute this function?",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 345,
+        "endChar": 20
+      },
+      "revId": "30ff1a9d338da38003c481e2b0ed5a056deba3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
