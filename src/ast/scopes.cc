@@ -750,11 +750,33 @@ void DeclarationScope::DeclareArguments(AstValueFactory* ast_value_factory) {
   // Declare 'arguments' variable which exists in all non arrow functions.  Note
   // that it might never be accessed, in which case it won't be allocated during
   // variable allocation.
-  bool was_added;
-  arguments_ =
-      Declare(zone(), ast_value_factory->arguments_string(), VariableMode::kVar,
-              NORMAL_VARIABLE, kCreatedInitialized, kNotAssigned, &was_added);
-  if (!was_added && IsLexicalVariableMode(arguments_->mode())) {
+  bool was_added = false;
+
+  // check if inner scope have arguments var declare when has_simple_parameters
+  // is false
+  if (!has_simple_parameters_ && inner_scope_ != nullptr) {
+    // look up arguments in inner_scope_
+    arguments_ =
+        inner_scope_->LookupLocal(ast_value_factory->arguments_string());
+  }
+
+  // Here have two conditinos:
+  // First: has_simple_parameters is true or inner_scope_ is nullptr
+  // Second: has_simple_parameters is false and a variable named "arguments"
+  // was declared in inner_scope
+
+  // According to ES#sec-functiondeclarationinstantiation step 27,28, we only
+  // need to bind var declared "arguments" to "arguments exotic object".
+  // And when "arguments" variable was lexical declared, we dont need to
+  // bind, so we still need to declare.
+  if (arguments_ == nullptr || IsLexicalVariableMode(arguments_->mode())) {
+    arguments_ = Declare(zone(), ast_value_factory->arguments_string(),
+                         VariableMode::kVar, NORMAL_VARIABLE,
+                         kCreatedInitialized, kNotAssigned, &was_added);
+  }
+
+  if (!was_added && IsLexicalVariableMode(arguments_->mode()) &&
+      has_simple_parameters_) {
     // Check if there's lexically declared variable named arguments to avoid
     // redeclaration. See ES#sec-functiondeclarationinstantiation, step 20.
     arguments_ = nullptr;
