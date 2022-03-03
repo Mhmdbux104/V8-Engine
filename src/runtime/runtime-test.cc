@@ -70,7 +70,7 @@ V8_WARN_UNUSED_RESULT Object ReturnFuzzSafe(Object value, Isolate* isolate) {
 // Assert that the given argument is a number within the Int32 range
 // and convert it to int32_t.  If the argument is not an Int32 we crash if not
 // in fuzzing mode.
-#define CONVERT_INT32_ARG_FUZZ_SAFE(name, index)                   \
+#define CONVERT_INT32_ARGFUZZ_SAFE(name, index)                    \
   if (!args[index].IsNumber()) return CrashUnlessFuzzing(isolate); \
   int32_t name = 0;                                                \
   if (!args[index].ToInt32(&name)) return CrashUnlessFuzzing(isolate);
@@ -107,8 +107,8 @@ RUNTIME_FUNCTION(Runtime_ClearMegamorphicStubCache) {
 RUNTIME_FUNCTION(Runtime_ConstructDouble) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_NUMBER_CHECKED(uint32_t, hi, Uint32, args[0]);
-  CONVERT_NUMBER_CHECKED(uint32_t, lo, Uint32, args[1]);
+  CONVERT_NUMBER(uint32_t, hi, Uint32, args[0]);
+  CONVERT_NUMBER(uint32_t, lo, Uint32, args[1]);
   uint64_t result = (static_cast<uint64_t>(hi) << 32) | lo;
   return *isolate->factory()->NewNumber(base::uint64_to_double(result));
 }
@@ -116,8 +116,8 @@ RUNTIME_FUNCTION(Runtime_ConstructDouble) {
 RUNTIME_FUNCTION(Runtime_ConstructConsString) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, left, 0);
-  CONVERT_ARG_HANDLE_CHECKED(String, right, 1);
+  CAST_ARG_HANDLE(String, left, 0);
+  CAST_ARG_HANDLE(String, right, 1);
 
   CHECK(left->IsOneByteRepresentation());
   CHECK(right->IsOneByteRepresentation());
@@ -130,8 +130,8 @@ RUNTIME_FUNCTION(Runtime_ConstructConsString) {
 RUNTIME_FUNCTION(Runtime_ConstructSlicedString) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, string, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, index, 1);
+  CAST_ARG_HANDLE(String, string, 0);
+  CAST_ARG_HANDLE(Smi, index, 1);
 
   CHECK(string->IsOneByteRepresentation());
   CHECK_LT(index->value(), string->length());
@@ -146,7 +146,7 @@ RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
+  CAST_ARG_HANDLE(Object, function_object, 0);
   if (!function_object->IsJSFunction()) return CrashUnlessFuzzing(isolate);
   Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
 
@@ -188,7 +188,7 @@ RUNTIME_FUNCTION(Runtime_RunningInSimulator) {
 RUNTIME_FUNCTION(Runtime_RuntimeEvaluateREPL) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, source, 0);
+  CAST_ARG_HANDLE(String, source, 0);
   Handle<Object> result;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, result,
@@ -293,7 +293,7 @@ Object OptimizeFunctionOnNextCall(RuntimeArguments& args, Isolate* isolate) {
     return CrashUnlessFuzzing(isolate);
   }
 
-  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
+  CAST_ARG_HANDLE(Object, function_object, 0);
   if (!function_object->IsJSFunction()) return CrashUnlessFuzzing(isolate);
   Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
 
@@ -307,7 +307,7 @@ Object OptimizeFunctionOnNextCall(RuntimeArguments& args, Isolate* isolate) {
 
   ConcurrencyMode concurrency_mode = ConcurrencyMode::kNotConcurrent;
   if (args.length() == 2) {
-    CONVERT_ARG_HANDLE_CHECKED(Object, type, 1);
+    CAST_ARG_HANDLE(Object, type, 1);
     if (!type->IsString()) return CrashUnlessFuzzing(isolate);
     if (Handle<String>::cast(type)->IsOneByteEqualTo(
             base::StaticCharVector("concurrent")) &&
@@ -368,7 +368,7 @@ RUNTIME_FUNCTION(Runtime_CompileBaseline) {
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
   }
-  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
+  CAST_ARG_HANDLE(Object, function_object, 0);
   if (!function_object->IsJSFunction()) return CrashUnlessFuzzing(isolate);
   Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
 
@@ -401,8 +401,8 @@ RUNTIME_FUNCTION(Runtime_CompileBaseline) {
 RUNTIME_FUNCTION(Runtime_BenchMaglev) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 2);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
-  CONVERT_SMI_ARG_CHECKED(count, 1);
+  CAST_ARG_HANDLE(JSFunction, function, 0);
+  CAST_SMI_ARG(count, 1);
 
   Handle<CodeT> codet;
   base::ElapsedTimer timer;
@@ -429,7 +429,7 @@ RUNTIME_FUNCTION(Runtime_BenchMaglev) {
 RUNTIME_FUNCTION(Runtime_ActiveTierIsMaglev) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CAST_ARG_HANDLE(JSFunction, function, 0);
   return isolate->heap()->ToBoolean(function->ActiveTierIsMaglev());
 }
 
@@ -437,7 +437,7 @@ RUNTIME_FUNCTION(Runtime_ActiveTierIsMaglev) {
 RUNTIME_FUNCTION(Runtime_OptimizeMaglevOnNextCall) {
   HandleScope scope(isolate);
   DCHECK_EQ(args.length(), 1);
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CAST_ARG_HANDLE(JSFunction, function, 0);
 
   static constexpr CodeKind kCodeKind = CodeKind::MAGLEV;
 
@@ -474,7 +474,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeFunctionOnNextCall) {
 RUNTIME_FUNCTION(Runtime_EnsureFeedbackVectorForFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CAST_ARG_HANDLE(JSFunction, function, 0);
   EnsureFeedbackVector(isolate, function);
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -484,11 +484,11 @@ RUNTIME_FUNCTION(Runtime_PrepareFunctionForOptimization) {
   if ((args.length() != 1 && args.length() != 2) || !args[0].IsJSFunction()) {
     return CrashUnlessFuzzing(isolate);
   }
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CAST_ARG_HANDLE(JSFunction, function, 0);
 
   bool allow_heuristic_optimization = false;
   if (args.length() == 2) {
-    CONVERT_ARG_HANDLE_CHECKED(Object, sync_object, 1);
+    CAST_ARG_HANDLE(Object, sync_object, 1);
     if (!sync_object->IsString()) return CrashUnlessFuzzing(isolate);
     Handle<String> sync = Handle<String>::cast(sync_object);
     if (sync->IsOneByteEqualTo(
@@ -617,7 +617,7 @@ RUNTIME_FUNCTION(Runtime_BaselineOsr) {
 RUNTIME_FUNCTION(Runtime_NeverOptimizeFunction) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
+  CAST_ARG_HANDLE(Object, function_object, 0);
   if (!function_object->IsJSFunction()) return CrashUnlessFuzzing(isolate);
   Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
   Handle<SharedFunctionInfo> sfi(function->shared(), isolate);
@@ -656,7 +656,7 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
     status |= static_cast<int>(OptimizationStatus::kMaybeDeopted);
   }
 
-  CONVERT_ARG_HANDLE_CHECKED(Object, function_object, 0);
+  CAST_ARG_HANDLE(Object, function_object, 0);
   if (function_object->IsUndefined()) return Smi::FromInt(status);
   if (!function_object->IsJSFunction()) return CrashUnlessFuzzing(isolate);
   Handle<JSFunction> function = Handle<JSFunction>::cast(function_object);
@@ -790,7 +790,7 @@ RUNTIME_FUNCTION(Runtime_GetCallable) {
 RUNTIME_FUNCTION(Runtime_ClearFunctionFeedback) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, function, 0);
+  CAST_ARG_HANDLE(JSFunction, function, 0);
   function->ClearTypeFeedbackInfo();
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -806,11 +806,11 @@ RUNTIME_FUNCTION(Runtime_SetAllocationTimeout) {
   SealHandleScope shs(isolate);
   DCHECK(args.length() == 2 || args.length() == 3);
 #ifdef V8_ENABLE_ALLOCATION_TIMEOUT
-  CONVERT_INT32_ARG_FUZZ_SAFE(timeout, 1);
+  CONVERT_INT32_ARGFUZZ_SAFE(timeout, 1);
   isolate->heap()->set_allocation_timeout(timeout);
 #endif
 #ifdef DEBUG
-  CONVERT_INT32_ARG_FUZZ_SAFE(interval, 0);
+  CONVERT_INT32_ARGFUZZ_SAFE(interval, 0);
   FLAG_gc_interval = interval;
   if (args.length() == 3) {
     // Enable/disable inline allocation if requested.
@@ -911,7 +911,7 @@ RUNTIME_FUNCTION(Runtime_TakeHeapSnapshot) {
 
   if (args.length() >= 1) {
     HandleScope hs(isolate);
-    CONVERT_ARG_HANDLE_CHECKED(String, filename_as_js_string, 0);
+    CAST_ARG_HANDLE(String, filename_as_js_string, 0);
     std::unique_ptr<char[]> buffer = filename_as_js_string->ToCString();
     filename = std::string(buffer.get());
   }
@@ -984,7 +984,7 @@ RUNTIME_FUNCTION(Runtime_PrintWithNameForAssert) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
 
-  CONVERT_ARG_CHECKED(String, name, 0);
+  CAST_ARG(String, name, 0);
 
   PrintF(" * ");
   StringCharacterStream stream(name);
@@ -1011,10 +1011,10 @@ RUNTIME_FUNCTION(Runtime_DebugTrackRetainingPath) {
   DCHECK_LE(1, args.length());
   DCHECK_GE(2, args.length());
   CHECK(FLAG_track_retaining_path);
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, object, 0);
+  CAST_ARG_HANDLE(HeapObject, object, 0);
   RetainingPathOption option = RetainingPathOption::kDefault;
   if (args.length() == 2) {
-    CONVERT_ARG_HANDLE_CHECKED(String, str, 1);
+    CAST_ARG_HANDLE(String, str, 1);
     const char track_ephemeron_path[] = "track-ephemeron-path";
     if (str->IsOneByteEqualTo(base::StaticCharVector(track_ephemeron_path))) {
       option = RetainingPathOption::kTrackEphemeronPath;
@@ -1032,7 +1032,7 @@ RUNTIME_FUNCTION(Runtime_GlobalPrint) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_CHECKED(String, string, 0);
+  CAST_ARG(String, string, 0);
   StringCharacterStream stream(string);
   while (stream.HasMore()) {
     uint16_t character = stream.GetNext();
@@ -1053,7 +1053,7 @@ RUNTIME_FUNCTION(Runtime_SystemBreak) {
 RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, arg, 0);
+  CAST_ARG(Object, arg, 0);
   if (arg.IsTrue(isolate)) {
     isolate->set_force_slow_path(true);
   } else {
@@ -1066,7 +1066,7 @@ RUNTIME_FUNCTION(Runtime_SetForceSlowPath) {
 RUNTIME_FUNCTION(Runtime_Abort) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_SMI_ARG_CHECKED(message_id, 0);
+  CAST_SMI_ARG(message_id, 0);
   const char* message = GetAbortReason(static_cast<AbortReason>(message_id));
   base::OS::PrintError("abort: %s\n", message);
   isolate->PrintStack(stderr);
@@ -1077,7 +1077,7 @@ RUNTIME_FUNCTION(Runtime_Abort) {
 RUNTIME_FUNCTION(Runtime_AbortJS) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, message, 0);
+  CAST_ARG_HANDLE(String, message, 0);
   if (FLAG_disable_abortjs) {
     base::OS::PrintError("[disabled] abort: %s\n", message->ToCString().get());
     return Object();
@@ -1091,7 +1091,7 @@ RUNTIME_FUNCTION(Runtime_AbortJS) {
 RUNTIME_FUNCTION(Runtime_AbortCSADcheck) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(String, message, 0);
+  CAST_ARG_HANDLE(String, message, 0);
   base::OS::PrintError("abort: CSA_DCHECK failed: %s\n",
                        message->ToCString().get());
   isolate->PrintStack(stderr);
@@ -1104,7 +1104,7 @@ RUNTIME_FUNCTION(Runtime_DisassembleFunction) {
 #ifdef DEBUG
   DCHECK_EQ(1, args.length());
   // Get the function and make sure it is compiled.
-  CONVERT_ARG_HANDLE_CHECKED(JSFunction, func, 0);
+  CAST_ARG_HANDLE(JSFunction, func, 0);
   IsCompiledScope is_compiled_scope;
   CHECK(func->is_compiled() ||
         Compiler::Compile(isolate, func, Compiler::KEEP_EXCEPTION,
@@ -1147,7 +1147,7 @@ RUNTIME_FUNCTION(Runtime_TraceEnter) {
 RUNTIME_FUNCTION(Runtime_TraceExit) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, obj, 0);
+  CAST_ARG(Object, obj, 0);
   PrintIndentation(StackSize(isolate));
   PrintF("} -> ");
   obj.ShortPrint();
@@ -1158,15 +1158,15 @@ RUNTIME_FUNCTION(Runtime_TraceExit) {
 RUNTIME_FUNCTION(Runtime_HaveSameMap) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(JSObject, obj1, 0);
-  CONVERT_ARG_CHECKED(JSObject, obj2, 1);
+  CAST_ARG(JSObject, obj1, 0);
+  CAST_ARG(JSObject, obj2, 1);
   return isolate->heap()->ToBoolean(obj1.map() == obj2.map());
 }
 
 RUNTIME_FUNCTION(Runtime_InLargeObjectSpace) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(HeapObject, obj, 0);
+  CAST_ARG(HeapObject, obj, 0);
   return isolate->heap()->ToBoolean(
       isolate->heap()->new_lo_space()->Contains(obj) ||
       isolate->heap()->code_lo_space()->Contains(obj) ||
@@ -1176,7 +1176,7 @@ RUNTIME_FUNCTION(Runtime_InLargeObjectSpace) {
 RUNTIME_FUNCTION(Runtime_HasElementsInALargeObjectSpace) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(JSArray, array, 0);
+  CAST_ARG(JSArray, array, 0);
   FixedArrayBase elements = array.elements();
   return isolate->heap()->ToBoolean(
       isolate->heap()->new_lo_space()->Contains(elements) ||
@@ -1186,7 +1186,7 @@ RUNTIME_FUNCTION(Runtime_HasElementsInALargeObjectSpace) {
 RUNTIME_FUNCTION(Runtime_InYoungGeneration) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(Object, obj, 0);
+  CAST_ARG(Object, obj, 0);
   return isolate->heap()->ToBoolean(ObjectInYoungGeneration(obj));
 }
 
@@ -1195,7 +1195,7 @@ RUNTIME_FUNCTION(Runtime_PretenureAllocationSite) {
   DisallowGarbageCollection no_gc;
 
   if (args.length() != 1) return CrashUnlessFuzzing(isolate);
-  CONVERT_ARG_CHECKED(Object, arg, 0);
+  CAST_ARG(Object, arg, 0);
   if (!arg.IsJSObject()) return CrashUnlessFuzzing(isolate);
   JSObject object = JSObject::cast(arg);
 
@@ -1227,7 +1227,7 @@ v8::ModifyCodeGenerationFromStringsResult DisallowCodegenFromStringsCallback(
 RUNTIME_FUNCTION(Runtime_DisallowCodegenFromStrings) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_BOOLEAN_ARG_CHECKED(flag, 0);
+  CAST_BOOLEAN_ARG(flag, 0);
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
   v8_isolate->SetModifyCodeGenerationFromStringsCallback(
       flag ? DisallowCodegenFromStringsCallback : nullptr);
@@ -1237,8 +1237,8 @@ RUNTIME_FUNCTION(Runtime_DisallowCodegenFromStrings) {
 RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
-  CONVERT_BOOLEAN_ARG_CHECKED(is_latin1, 1);
+  CAST_ARG(JSRegExp, regexp, 0);
+  CAST_BOOLEAN_ARG(is_latin1, 1);
   bool result;
   if (regexp.type_tag() == JSRegExp::IRREGEXP) {
     result = regexp.bytecode(is_latin1).IsByteArray();
@@ -1251,8 +1251,8 @@ RUNTIME_FUNCTION(Runtime_RegexpHasBytecode) {
 RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
   SealHandleScope shs(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
-  CONVERT_BOOLEAN_ARG_CHECKED(is_latin1, 1);
+  CAST_ARG(JSRegExp, regexp, 0);
+  CAST_BOOLEAN_ARG(is_latin1, 1);
   bool result;
   if (regexp.type_tag() == JSRegExp::IRREGEXP) {
     result = regexp.code(is_latin1).IsCodeT();
@@ -1265,7 +1265,7 @@ RUNTIME_FUNCTION(Runtime_RegexpHasNativeCode) {
 RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
   HandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_CHECKED(JSRegExp, regexp, 0);
+  CAST_ARG(JSRegExp, regexp, 0);
   const char* type_str;
   switch (regexp.type_tag()) {
     case JSRegExp::NOT_COMPILED:
@@ -1287,14 +1287,14 @@ RUNTIME_FUNCTION(Runtime_RegexpTypeTag) {
 RUNTIME_FUNCTION(Runtime_RegexpIsUnmodified) {
   HandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(JSRegExp, regexp, 0);
+  CAST_ARG_HANDLE(JSRegExp, regexp, 0);
   return isolate->heap()->ToBoolean(
       RegExp::IsUnmodifiedRegExp(isolate, regexp));
 }
 
 #define ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(Name) \
   RUNTIME_FUNCTION(Runtime_##Name) {               \
-    CONVERT_ARG_CHECKED(JSObject, obj, 0);         \
+    CAST_ARG(JSObject, obj, 0);                    \
     return isolate->heap()->ToBoolean(obj.Name()); \
   }
 
@@ -1314,7 +1314,7 @@ ELEMENTS_KIND_CHECK_RUNTIME_FUNCTION(HasFastProperties)
 
 #define FIXED_TYPED_ARRAYS_CHECK_RUNTIME_FUNCTION(Type, type, TYPE, ctype) \
   RUNTIME_FUNCTION(Runtime_HasFixed##Type##Elements) {                     \
-    CONVERT_ARG_CHECKED(JSObject, obj, 0);                                 \
+    CAST_ARG(JSObject, obj, 0);                                            \
     return isolate->heap()->ToBoolean(obj.HasFixed##Type##Elements());     \
   }
 
@@ -1403,7 +1403,7 @@ RUNTIME_FUNCTION(Runtime_SerializeDeserializeNow) {
 RUNTIME_FUNCTION(Runtime_HeapObjectVerify) {
   HandleScope shs(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(Object, object, 0);
+  CAST_ARG_HANDLE(Object, object, 0);
 #ifdef VERIFY_HEAP
   object->ObjectVerify(isolate);
 #else
@@ -1433,7 +1433,7 @@ RUNTIME_FUNCTION(Runtime_CompleteInobjectSlackTracking) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(JSObject, object, 0);
+  CAST_ARG_HANDLE(JSObject, object, 0);
   MapUpdater::CompleteInobjectSlackTracking(isolate, object->map());
 
   return ReadOnlyRoots(isolate).undefined_value();
@@ -1506,9 +1506,9 @@ RUNTIME_FUNCTION(Runtime_NewRegExpWithBacktrackLimit) {
   HandleScope scope(isolate);
   DCHECK_EQ(3, args.length());
 
-  CONVERT_ARG_HANDLE_CHECKED(String, pattern, 0);
-  CONVERT_ARG_HANDLE_CHECKED(String, flags_string, 1);
-  CONVERT_UINT32_ARG_CHECKED(backtrack_limit, 2);
+  CAST_ARG_HANDLE(String, pattern, 0);
+  CAST_ARG_HANDLE(String, flags_string, 1);
+  CONVERT_UINT32_ARG(backtrack_limit, 2);
 
   JSRegExp::Flags flags =
       JSRegExp::FlagsFromString(isolate, flags_string).value();
@@ -1532,15 +1532,15 @@ RUNTIME_FUNCTION(Runtime_BigIntMaxLengthBits) {
 RUNTIME_FUNCTION(Runtime_IsSameHeapObject) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, obj1, 0);
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, obj2, 1);
+  CAST_ARG_HANDLE(HeapObject, obj1, 0);
+  CAST_ARG_HANDLE(HeapObject, obj2, 1);
   return isolate->heap()->ToBoolean(obj1->address() == obj2->address());
 }
 
 RUNTIME_FUNCTION(Runtime_IsSharedString) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  CONVERT_ARG_HANDLE_CHECKED(HeapObject, obj, 0);
+  CAST_ARG_HANDLE(HeapObject, obj, 0);
   return isolate->heap()->ToBoolean(obj->IsString() &&
                                     Handle<String>::cast(obj)->IsShared());
 }
