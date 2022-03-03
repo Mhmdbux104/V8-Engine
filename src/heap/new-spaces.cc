@@ -479,6 +479,8 @@ void NewSpace::UpdateLinearAllocationArea(Address known_top) {
   DCHECK_SEMISPACE_ALLOCATION_INFO(allocation_info_, to_space_);
 
   UpdateInlineAllocationLimit(0);
+  to_space_.current_page()->AddRangeToActiveSystemPagesUnaccountedInSpace(
+      top(), limit());
 }
 
 void NewSpace::ResetLinearAllocationArea() {
