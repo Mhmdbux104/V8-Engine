@@ -22,6 +22,30 @@
       },
       "revId": "76293495b474e4856c6ba6a262c855035068befe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eacdbc8a_148ba88f",
+        "filename": "test/mjsunit/optimized-array-includes.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T13:12:31Z",
+      "side": 1,
+      "message": "Ack, Thank you very much!\nVery sorry to bother you, I don\u0027t find why verifier throws, Could you please give me some guide about this? I\u0027d appreciate it very much.\n\nFor example, I try this case\n```\nlet a \u003d [\"123\"];\n \nfunction App(a) {\n  print(a.includes({}));\n}\n \n% PrepareFunctionForOptimization(App);\nApp(a);\n% OptimizeFunctionOnNextCall(App);\nApp(a); \n```\n\nAnd the verifier throws here, search_element is not Number\n```\n#\n# Fatal error in ../../src/compiler/verifier.cc, line 83\n# TypeError: node #88:NumberIsNaN(input @0 \u003d JSCreateEmptyLiteralObject:JSCreateEmptyLiteralObject) type OtherObject is not Number\n#\n#\n#\n#FailureMessage Object: 0x7ffee6d4b180\n```\n\nBut in :2151, search_element has been checked against with ObjectIsNumber, and in this case, the search_element is a JsObject, it should goto ident_loop in :2165 and will not goto number_loop. But the verifier throws in :2186, where I use NumberIsNaN to check if the search_element is NaN when the search_element is already a Number. Could you please give me some guide about why here the verifier throws, Thanks very much!",
+      "parentUuid": "814ff716_9a1b4a93",
+      "range": {
+        "startLine": 66,
+        "startChar": 40,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "76293495b474e4856c6ba6a262c855035068befe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
