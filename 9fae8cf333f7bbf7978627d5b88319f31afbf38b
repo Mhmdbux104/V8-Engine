@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24db310a_e8f7ee9f",
+        "filename": "src/codegen/register-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:53:20Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "66518681_3beff9a5",
+      "revId": "9fae8cf333f7bbf7978627d5b88319f31afbf38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b4b125_f400fa07",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-03-03T09:49:02Z",
       "side": 1,
       "message": "I meant to also remove the `if` - just the `for` by itself has exactly the same behavior, no?",
+      "revId": "9fae8cf333f7bbf7978627d5b88319f31afbf38b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae95887_d937e231",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:53:20Z",
+      "side": 1,
+      "message": "Ha, that\u0027s what I get for making two simplifications independently 🤦‍♂️",
+      "parentUuid": "46b4b125_f400fa07",
       "revId": "9fae8cf333f7bbf7978627d5b88319f31afbf38b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
