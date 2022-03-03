@@ -3,6 +3,138 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e8547e7_3a7caf7f",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:57:02Z",
+      "side": 1,
+      "message": "Here and elsewhere: Since it\u0027s new code, let\u0027s use `const` where appropriate. (Even though compiled code won\u0027t really change)",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472cfa07_d2cefb13",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:57:02Z",
+      "side": 1,
+      "message": "Why do we need this check when you are using std::bitset?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbeb616_20b488ab",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:57:02Z",
+      "side": 1,
+      "message": "start_page_bit",
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef824e47_0e0d9243",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:57:02Z",
+      "side": 1,
+      "message": "end_page_bit",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11473fed_71270975",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:57:02Z",
+      "side": 1,
+      "message": "you can write this as `uint64_t{1}`",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a842c51_5833553e",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T08:57:02Z",
+      "side": 1,
+      "message": "Would it be weird to also get page_size_bits here just to have a uniform API?",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8569493e_c6c68632",
         "filename": "src/heap/base/active-system-pages.h",
         "patchSetId": 11
