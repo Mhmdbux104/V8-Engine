@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb57555b_7ae19144",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T21:22:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f2a2816_0a2b7c58",
+      "range": {
+        "startLine": 23,
+        "startChar": 68,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52889a86_e720f1d1",
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "We can, I just screwed up with adjusting the tests. \n\nI think we have a few unit tests that don\u0027t have an Isolate. In such cases we cannot use the scope. Or maybe we can add another constructor that takes a `LocalEmbedderHeapTracer`. Will check.",
       "parentUuid": "06f7f975_908e1083",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3a6109_1fbd3256",
+        "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T21:22:51Z",
+      "side": 1,
+      "message": "I was able to fully remove `SetEmbedderStackStateForNextFinalizationForTesting()`.",
+      "parentUuid": "94578f3f_93501805",
       "range": {
         "startLine": 123,
         "startChar": 15,
