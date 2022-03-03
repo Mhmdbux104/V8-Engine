@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae510e7_4e676811",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T12:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b79f479b_439fdb0c",
+      "range": {
+        "startLine": 760,
+        "startChar": 33,
+        "endLine": 760,
+        "endChar": 73
+      },
+      "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6a7e61b_41e2392c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c27c0c3_40cbc5f4",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T12:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6a7e61b_41e2392c",
+      "range": {
+        "startLine": 760,
+        "startChar": 4,
+        "endLine": 765,
+        "endChar": 5
+      },
+      "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79966f89_66b82551",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-03T12:15:17Z",
       "side": 1,
       "message": "can you rename these to something more descriptive? e.g.\n\nsimple_parameters_and_non_lexical_arguments\ncomplex_parameters_and_non_lexical_arguments\netc.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a36f5e_e7870460",
+        "filename": "test/mjsunit/regress/regress-v8-12671.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-03T12:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79966f89_66b82551",
       "range": {
         "startLine": 18,
         "startChar": 9,
