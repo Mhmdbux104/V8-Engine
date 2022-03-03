@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a508a1_add42086",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Done (also fixed another reference below).",
+      "parentUuid": "5369990e_dea37b50",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b2e608_57799992",
@@ -113,6 +137,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7085b35_26abbb31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Updated the patch to rename Lda -\u003e Get.",
+      "parentUuid": "5f01fc34_efd185fc",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "149839aa_84fc82c9",
@@ -183,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e6e1fc8_44b730cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f743eb9_77ff4e81",
+      "range": {
+        "startLine": 75,
+        "startChar": 64,
+        "endLine": 76,
+        "endChar": 6
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c195bf_f20783bb",
@@ -200,6 +266,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4422e7f4_c1e6854f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "62c195bf_f20783bb",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae1e2fa7_8fd5b5a4",
@@ -213,6 +297,30 @@
       "writtenOn": "2022-03-02T11:34:29Z",
       "side": 1,
       "message": "Is\nAlso, extra : at the end of line.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 6
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c365c5ec_ff625502",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1e2fa7_8fd5b5a4",
       "range": {
         "startLine": 99,
         "startChar": 4,
@@ -280,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19afa59_3760fb73",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 1882,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f859ee_d567e919",
+      "range": {
+        "startLine": 1882,
+        "startChar": 11,
+        "endLine": 1882,
+        "endChar": 18
+      },
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b940ce_1d79f1ad",
@@ -297,6 +429,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5d1714_a4411fea",
+        "filename": "src/ic/accessor-assembler.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Looks like it\u0027s used by KeyedStoreIC so it probably shouldn\u0027t be kSetNamed - it\u0027s currently being used by StoreInArrayLiteralIC too, though I suspect that it would be fine for StoreInArrayLiteralIC to switch to kDefineKeyedOwn, so I\u0027ll leave a TODO to rename to kSet for now, and rename this later after removing it from StoreInArrayLiteralIC paths.",
+      "parentUuid": "11b940ce_1d79f1ad",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a974c9fd_d0f477ce",
@@ -310,6 +460,24 @@
       "writtenOn": "2022-03-02T11:34:29Z",
       "side": 1,
       "message": "TODO(v8:12548): rename to kSet and kDefineKeyedOwnInLiteral",
+      "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd7e1f34_90498742",
+        "filename": "src/ic/keyed-store-generic.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-03T14:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a974c9fd_d0f477ce",
       "revId": "4fc5826cdcb9739ef5ddae58c54cf6ee13ac851b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
