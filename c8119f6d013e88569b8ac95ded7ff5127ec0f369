@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4b3279_eddf7ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T14:33:34Z",
+      "side": 1,
+      "message": "ptal, I think we can just adjust the API here as this is really something only used from Blink",
+      "revId": "c8119f6d013e88569b8ac95ded7ff5127ec0f369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
