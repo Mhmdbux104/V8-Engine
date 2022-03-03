@@ -16,6 +16,176 @@
       "message": "Jakob, Victor, PTAL both",
       "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ac3ba48_a86335b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "For the comments about RegList API below, they\u0027re all partly notes-to-self. Let\u0027s chat offline where we want to go with it.",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75291a38_07e4cca1",
+        "filename": "src/codegen/register.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Nice, I was surprised in the previous CL how minimal RegList API was, std-style.. A few more convenience functions certainly make sense, and personally I\u0027d even add them to RegList itself (not Register) since they\u0027re more discoverable that way. Either way is fine though.",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc2448c_0dbd8c01",
+        "filename": "src/maglev/maglev-regalloc-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Let\u0027s perhaps move this to src/codegen/register.h since it\u0027s not maglev-specific and seems useful in general.",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955e87f2_f141fe5a",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Could this be moved to the class member def? Or would we need more includes for that",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc15edf5_fef2b625",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Suggestion for API: .IsEmpty()",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4c49c7_f5bd09a9",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Suggestion (not for this CL): \n \n free_registers_ |\u003d MapIndexToRegister(i)\n \nor \n\n free_registers_.Add(MapIndexToRegister(i))",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdc8fe53_82c732d5",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "nit: remove outdated TODO",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99378a7_bc06b240",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Suggestion: \n\n free_registers_ | reg",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b809e1a_0775d29e",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "nit: Why not `while (num_temporaries_needed \u003e num_free_registers) {...}`? Same effect but seems simpler to me.",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c8cfcf_a30d3006",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T06:41:06Z",
+      "side": 1,
+      "message": "Suggestion: Clear()",
+      "revId": "26b8247a9ed22e98e141c7dd3437ac0fca25d149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
