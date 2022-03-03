@@ -56,10 +56,14 @@ void IncrementalMarkingJob::ScheduleTask(Heap* heap, TaskType task_type) {
     SetTaskPending(task_type, true);
     auto taskrunner =
         V8::GetCurrentPlatform()->GetForegroundTaskRunner(isolate);
+
     const EmbedderHeapTracer::EmbedderStackState stack_state =
-        taskrunner->NonNestableTasksEnabled()
-            ? EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers
-            : EmbedderHeapTracer::EmbedderStackState::kMayContainHeapPointers;
+        heap->overriden_stack_state()
+            ? *heap->overriden_stack_state()
+            : taskrunner->NonNestableTasksEnabled()
+                  ? EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers
+                  : EmbedderHeapTracer::EmbedderStackState::
+                        kMayContainHeapPointers;
     auto task =
         std::make_unique<Task>(heap->isolate(), this, stack_state, task_type);
     if (task_type == TaskType::kNormal) {
@@ -97,8 +101,8 @@ void IncrementalMarkingJob::Task::RunInternal() {
   TRACE_EVENT_CALL_STATS_SCOPED(isolate(), "v8", "V8.Task");
 
   Heap* heap = isolate()->heap();
-  EmbedderStackStateScope scope(heap->local_embedder_heap_tracer(),
-                                stack_state_);
+  EmbedderStackStateScope scope(
+      heap, EmbedderStackStateScope::kImplicitThroughTask, stack_state_);
   if (task_type_ == TaskType::kNormal) {
     heap->tracer()->RecordTimeToIncrementalMarkingTask(
         heap->MonotonicallyIncreasingTimeInMs() - job_->scheduled_time_);
