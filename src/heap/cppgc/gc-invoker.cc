@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "include/cppgc/common.h"
 #include "include/cppgc/platform.h"
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/task-handle.h"
@@ -24,6 +25,9 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
   void CollectGarbage(GarbageCollector::Config) final;
   void StartIncrementalGarbageCollection(GarbageCollector::Config) final;
   size_t epoch() const final { return collector_->epoch(); }
+  const EmbedderStackState* override_stack_state() const final {
+    return collector_->override_stack_state();
+  }
 
  private:
   class GCTask final : public cppgc::Task {
@@ -48,6 +52,8 @@ class GCInvoker::GCInvokerImpl final : public GarbageCollector {
 
    private:
     void Run() final {
+      CHECK_NULL(collector_->override_stack_state());
+
       if (handle_.IsCanceled() || (collector_->epoch() != saved_epoch_)) return;
 
       collector_->CollectGarbage(config_);
@@ -136,6 +142,10 @@ void GCInvoker::StartIncrementalGarbageCollection(
 }
 
 size_t GCInvoker::epoch() const { return impl_->epoch(); }
+
+const EmbedderStackState* GCInvoker::override_stack_state() const {
+  return impl_->override_stack_state();
+}
 
 }  // namespace internal
 }  // namespace cppgc
