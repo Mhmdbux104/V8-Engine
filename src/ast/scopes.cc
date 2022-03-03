@@ -750,11 +750,27 @@ void DeclarationScope::DeclareArguments(AstValueFactory* ast_value_factory) {
   // Declare 'arguments' variable which exists in all non arrow functions.  Note
   // that it might never be accessed, in which case it won't be allocated during
   // variable allocation.
-  bool was_added;
-  arguments_ =
-      Declare(zone(), ast_value_factory->arguments_string(), VariableMode::kVar,
-              NORMAL_VARIABLE, kCreatedInitialized, kNotAssigned, &was_added);
-  if (!was_added && IsLexicalVariableMode(arguments_->mode())) {
+  bool was_added = false;
+
+  // check if inner scope have arguments var declare
+  if (!has_simple_parameters_ && inner_scope_ != nullptr) {
+    // look up arguments in inner_scope_
+    arguments_ =
+        inner_scope_->LookupLocal(ast_value_factory->arguments_string());
+    if (arguments_ == nullptr || arguments_->mode() != VariableMode::kVar) {
+      // only need to binding var arguments name
+      arguments_ = Declare(zone(), ast_value_factory->arguments_string(),
+                           VariableMode::kVar, NORMAL_VARIABLE,
+                           kCreatedInitialized, kNotAssigned, &was_added);
+    }
+  } else {
+    arguments_ = Declare(zone(), ast_value_factory->arguments_string(),
+                         VariableMode::kVar, NORMAL_VARIABLE,
+                         kCreatedInitialized, kNotAssigned, &was_added);
+  }
+
+  if (!was_added && IsLexicalVariableMode(arguments_->mode()) &&
+      has_simple_parameters_) {
     // Check if there's lexically declared variable named arguments to avoid
     // redeclaration. See ES#sec-functiondeclarationinstantiation, step 20.
     arguments_ = nullptr;
