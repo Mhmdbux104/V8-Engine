@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ff6a6c_a85f7725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T14:44:29Z",
+      "side": 1,
+      "message": "Igor, PTAL\nSam, FYI\nAo Wang, FYI",
+      "revId": "35695123c77daea1f06a82def77554a1f0843339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
