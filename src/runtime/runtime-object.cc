@@ -3,10 +3,12 @@
 // found in the LICENSE file.
 
 #include "src/ast/prettyprinter.h"
+#include "src/builtins/builtins.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/debug/debug.h"
 #include "src/execution/arguments-inl.h"
+#include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/messages.h"
 #include "src/handles/maybe-handles.h"
@@ -1296,11 +1298,31 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedPropertiesOnStack) {
   DCHECK_LE(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, source, 0);
   CONVERT_ARG_HANDLE_CHECKED(Smi, excluded_property_count_smi, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Foreign, excluded_property_base_foreign, 2);
+  CONVERT_ARG_HANDLE_CHECKED(TaggedIndex, excluded_property_base_offset, 2);
 
   int excluded_property_count = excluded_property_count_smi->value();
-  auto excluded_property_base = reinterpret_cast<Address*>(
-      excluded_property_base_foreign->foreign_address());
+  Address* excluded_property_base;
+  {
+    // The excluded properties are passed on the stack as an offset from the
+    // caller's frame pointer. The caller MUST be
+    // Builtin::kCopyDataPropertiesWithExcludedPropertiesOnStack.
+    //
+    // !!!
+    // IMPORTANT: If this code changes, or calling conventions change, the
+    // CopyDataPropertiesWithExcludedPropertiesOnStack builtin may also need to
+    // be updated. Hopefully these DCHECKs will catch any such changes.
+    // !!!
+    StackFrameIterator it(isolate);
+    DCHECK(!it.done());
+    DCHECK(it.frame()->is_exit());
+    it.Advance();
+    DCHECK(!it.done());
+    DCHECK_EQ(it.frame()->type(), StackFrame::STUB);
+    DCHECK_EQ(it.frame()->LookupCode().builtin_id(),
+              Builtin::kCopyDataPropertiesWithExcludedPropertiesOnStack);
+    excluded_property_base = reinterpret_cast<Address*>(
+        it.frame()->fp() + excluded_property_base_offset->value());
+  }
 
   // If source is undefined or null, throw a non-coercible error.
   if (source->IsNullOrUndefined(isolate)) {
