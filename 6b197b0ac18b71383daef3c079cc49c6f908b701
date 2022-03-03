@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b911859_75e9a7b1",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-03T16:55:14Z",
+      "side": 0,
+      "message": "Without this we lose the ability to force a stack state for standalone GCs (even for testing). Is that intentional? Why?",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

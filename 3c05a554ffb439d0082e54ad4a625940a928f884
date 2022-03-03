@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2482cd_92448a97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-03T16:55:14Z",
+      "side": 1,
+      "message": "Why? What\u0027s the problem with applying to other GCs as well?\n\nAlso, what I understand from the code is that it only updates the embedder stack state in local embedder heap tracer now, which sets the stack state for GC finalizations, regardless of whether it is in a stack or not.",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2a2816_0a2b7c58",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-03T16:55:14Z",
+      "side": 1,
+      "message": "not",
+      "range": {
+        "startLine": 23,
+        "startChar": 68,
+        "endLine": 23,
+        "endChar": 70
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52889a86_e720f1d1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7445,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-03T16:55:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t you just bail out in this case since the stack state was already set?",
+      "range": {
+        "startLine": 7445,
+        "startChar": 0,
+        "endLine": 7445,
+        "endChar": 72
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f7f975_908e1083",
+        "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-03T16:55:14Z",
+      "side": 1,
+      "message": "Why can\u0027t we replace this one with `EmbedderStackStateScope`?\nI\u0027m confused as to why we actually need both.",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
