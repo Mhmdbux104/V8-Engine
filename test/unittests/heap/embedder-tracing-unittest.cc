@@ -120,7 +120,7 @@ TEST_F(LocalEmbedderHeapTracerWithIsolate,
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   LocalEmbedderHeapTracer local_tracer(isolate());
   local_tracer.SetRemoteTracer(&remote_tracer);
-  local_tracer.SetEmbedderStackStateForNextFinalization(
+  local_tracer.SetEmbedderStackStateForNextFinalizationForTesting(
       EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
   EXPECT_CALL(
       remote_tracer,
@@ -135,7 +135,8 @@ TEST_F(LocalEmbedderHeapTracerWithIsolate, TemporaryEmbedderStackState) {
   // Default is unknown, see above.
   {
     EmbedderStackStateScope scope(
-        &local_tracer, EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
+        isolate()->heap(), EmbedderStackStateScope::kExplicitInvocation,
+        EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
     EXPECT_CALL(remote_tracer,
                 EnterFinalPause(
                     EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers));
@@ -151,10 +152,11 @@ TEST_F(LocalEmbedderHeapTracerWithIsolate,
   // Default is unknown, see above.
   {
     EmbedderStackStateScope scope(
-        &local_tracer, EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
+        isolate()->heap(), EmbedderStackStateScope::kExplicitInvocation,
+        EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
     {
       EmbedderStackStateScope nested_scope(
-          &local_tracer,
+          isolate()->heap(), EmbedderStackStateScope::kExplicitInvocation,
           EmbedderHeapTracer::EmbedderStackState::kMayContainHeapPointers);
       EXPECT_CALL(
           remote_tracer,
@@ -173,7 +175,7 @@ TEST_F(LocalEmbedderHeapTracerWithIsolate, TraceEpilogueStackStateResets) {
   StrictMock<MockEmbedderHeapTracer> remote_tracer;
   LocalEmbedderHeapTracer local_tracer(isolate());
   local_tracer.SetRemoteTracer(&remote_tracer);
-  local_tracer.SetEmbedderStackStateForNextFinalization(
+  local_tracer.SetEmbedderStackStateForNextFinalizationForTesting(
       EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers);
   EXPECT_CALL(
       remote_tracer,
