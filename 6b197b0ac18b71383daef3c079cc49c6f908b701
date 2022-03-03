@@ -22,6 +22,30 @@
       },
       "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a363517b_4f006c85",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T19:44:06Z",
+      "side": 0,
+      "message": "This would override the call of a GC that is explicitly passing a stack state.\n\n```\nOverrideEmbedderStackStateScope overrride(WITH_STACK);\nGC(NO_STACK);\n```\n\nThere\u0027s really no need to override the stack state here. Also, that\u0027s not what the scope is actually used for.",
+      "parentUuid": "0b911859_75e9a7b1",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

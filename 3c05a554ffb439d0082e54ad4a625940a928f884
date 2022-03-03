@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9646aa46_bac18c49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T19:44:06Z",
+      "side": 1,
+      "message": "\u003e Why? What\u0027s the problem with applying to other GCs as well?\n\u003e \n\nThe only way to fix the tests in Blink is by adding an override scope to all tasks. There\u0027s simply too many callers of run loops to adjust them. This was also the suggestion on the mail thread in 2020. \n\nUsing the scope in all tasks forces forces a conservative GC for all tests and all GC types through tasks.\n\nMost tests do not run in a task but some do extra stuff and we should ensure that explicit GC calls with empty stack stay as is.\n\n\u003e Also, what I understand from the code is that it only updates the embedder stack state in local embedder heap tracer now, which sets the stack state for GC finalizations, regardless of whether it is in a stack or not.\n\nLocalEmbedderHeapTracer maintains the knowledge whether we have a stack or not which is passed on to unified heap.",
+      "parentUuid": "cd2482cd_92448a97",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2a2816_0a2b7c58",
         "filename": "include/cppgc/testing.h",
         "patchSetId": 3
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "054f0749_43f7d1aa",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7445,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T19:44:06Z",
+      "side": 1,
+      "message": "- EmbedderStackStateScope passese on knowledge that V8/cppgc have around stack.\n- Override then overrides the stack state only if it\u0027s an implicit GC call through a task.",
+      "parentUuid": "52889a86_e720f1d1",
+      "range": {
+        "startLine": 7445,
+        "startChar": 0,
+        "endLine": 7445,
+        "endChar": 72
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06f7f975_908e1083",
         "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
         "patchSetId": 3
@@ -83,6 +131,30 @@
       "writtenOn": "2022-03-03T16:55:14Z",
       "side": 1,
       "message": "Why can\u0027t we replace this one with `EmbedderStackStateScope`?\nI\u0027m confused as to why we actually need both.",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94578f3f_93501805",
+        "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-03T19:44:06Z",
+      "side": 1,
+      "message": "We can, I just screwed up with adjusting the tests. \n\nI think we have a few unit tests that don\u0027t have an Isolate. In such cases we cannot use the scope. Or maybe we can add another constructor that takes a `LocalEmbedderHeapTracer`. Will check.",
+      "parentUuid": "06f7f975_908e1083",
       "range": {
         "startLine": 123,
         "startChar": 15,
