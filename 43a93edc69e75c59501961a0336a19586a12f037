@@ -16,6 +16,92 @@
       "message": "Thanks Jakob for your review comments! Could you please review it further?",
       "revId": "43a93edc69e75c59501961a0336a19586a12f037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aae1c52_ab7df76a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:45:48Z",
+      "side": 1,
+      "message": "I think this looks good from the interpreter side (modulo comments), I\u0027ll leave it to Jakob to +1",
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82aa5fa_1c97dfe6",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:45:48Z",
+      "side": 1,
+      "message": "maybe default to -1 in case we have something weird like osr right at the beginning of the function.",
+      "range": {
+        "startLine": 562,
+        "startChar": 76,
+        "endLine": 562,
+        "endChar": 77
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ee9970_7289673b",
+        "filename": "src/interpreter/bytecode-array-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:45:48Z",
+      "side": 1,
+      "message": "nit: Just `DCHECK_EQ(current_bytecode(), interpreter::Bytecode::kJumpLoop)`",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 63
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46495003_cd26ce49",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T09:45:48Z",
+      "side": 1,
+      "message": "You could terminate this earlier -- you only need to iterate until you find either current `deopt_exit_bytecode_offset \u003c\u003d iterator.current_offset()` (in which case the search succeeded, we found the deopt before the outer loop) or `GetJumpLoopNestingLevel() \u003d\u003d 0` (in which case the search failed, we found the outer loop before the deopt).",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 7
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
