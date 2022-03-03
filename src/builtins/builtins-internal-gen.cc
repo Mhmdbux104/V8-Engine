@@ -888,14 +888,25 @@ TF_BUILTIN(CopyDataPropertiesWithExcludedPropertiesOnStack,
                                  false));
 
   BIND(&if_runtime);
-  TNode<Foreign> excluded_properties_foreign =
-      TNode<Foreign>::UncheckedCast(CallRuntime(Runtime::kNewForeign, context));
-  StoreForeignForeignAddress(
-      excluded_properties_foreign,
-      ReinterpretCast<ExternalPointerT>(excluded_properties));
+  // We can't pass a raw on-stack pointer directly into the runtime (because
+  // all runtime args have to be tagged), so instead pass in the offset from the
+  // current frame pointer.
+  //
+  // The runtime function can then decode this by walking the stack and finding
+  // the frame pointer at this call. Note that the call is a tail call! This
+  // means that the runtime call won't be able to find this function on the
+  // stack -- instead, it should look for the exit frame.
+  //
+  // !!!
+  // IMPORTANT: If this tailcall changes, the runtime function
+  // Runtime_CopyDataPropertiesWithExcludedPropertiesOnStack also has to be
+  // updated.
+  // !!!
+  TNode<IntPtrT> excluded_properties_offset = IntPtrSub(
+      excluded_properties, UncheckedCast<IntPtrT>(LoadFramePointer()));
   TailCallRuntime(Runtime::kCopyDataPropertiesWithExcludedPropertiesOnStack,
                   context, source, SmiTag(excluded_property_count),
-                  excluded_properties_foreign);
+                  SmiTag(excluded_properties_offset));
 }
 
 TF_BUILTIN(CopyDataPropertiesWithExcludedProperties,
