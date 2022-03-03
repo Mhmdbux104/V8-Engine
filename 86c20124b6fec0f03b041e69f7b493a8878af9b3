@@ -45,6 +45,29 @@
       },
       "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79966f89_66b82551",
+        "filename": "test/mjsunit/regress/regress-v8-12671.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T12:15:17Z",
+      "side": 1,
+      "message": "can you rename these to something more descriptive? e.g.\n\nsimple_parameters_and_non_lexical_arguments\ncomplex_parameters_and_non_lexical_arguments\netc.",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 12
+      },
+      "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
