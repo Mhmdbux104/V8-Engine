@@ -16,6 +16,57 @@
       "message": "Could you please have a review?",
       "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3dcbdba_46c852b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T07:18:56Z",
+      "side": 1,
+      "message": "+Leszek for some bytecode expertise, +Tebbi for a TF perspective. I\u0027m carefully positive about this CL in the hope that running the loop in optimized code will pay for the OSR+deopt costs. OTOH, with Maglev we will have a much more general solution to \u0027expensive opt-deopt-reopt\u0027 cycles in TF. Thoughts?",
+      "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e06d5f3_9ec0f829",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T07:18:56Z",
+      "side": 1,
+      "message": "This is really in need of comments - future readers should see at a glance what it\u0027s supposed to do, and e.g. `iterator.GetImmediateOperand(1) \u003d\u003d 0` will mean nothing to most people.\n\nIf we do this, it should be wrapped in a well-named helper function, with the pattern here something like:\n\n if (Foo() || Bar()) { DeoptimizeFunction(); }",
+      "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d53cd5_8a1cf320",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-03T07:18:56Z",
+      "side": 1,
+      "message": "Did I understand correctly that with immediate operand 1 \u003d\u003d 0 above means we are outside the outermost loop?",
+      "revId": "c4421798d145e62a3a7198053f494ea35df99d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
