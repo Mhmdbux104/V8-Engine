@@ -87,6 +87,30 @@
       },
       "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d48813_4d57652e",
+        "filename": "src/builtins/builtins-function.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-03T17:30:41Z",
+      "side": 1,
+      "message": "Sorry, but I may not understand your ideas correctly. This CL doesn\u0027t add support for JSWrappedFunction\u0027s name or length. \n\nIt is fixing an issue that when V8 embedder defines native property \"name\" or \"length\" with `Template::SetNativeDataProperty` on JSFunction, the `func.bind` may violate the spec that the \"name\" and \"length\" are not accessed immediately. `Template::SetNativeDataProperty` is defining the \"name\" and \"length\" as AccessorInfo too. So here the check on AccessorInfo casting can not distinguish `Template::SetNativeDataProperty` defined property with the builtin ones. See `test/cctest/test-api-accessors.cc` for details.\n\nI\u0027ve uploaded a new patch to just narrow down the conditions when it should copy the properties so that we don\u0027t lose this optimization if possible. PTAL :)",
+      "parentUuid": "4051183e_4cfad5b5",
+      "range": {
+        "startLine": 211,
+        "startChar": 5,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "37b501fb80d9b13dbe9535942f0c03be4cc46162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
