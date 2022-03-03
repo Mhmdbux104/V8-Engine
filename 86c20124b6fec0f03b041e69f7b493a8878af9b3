@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79f479b_439fdb0c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T12:14:20Z",
+      "side": 1,
+      "message": "nit: `IsLexicalVariableMode(arguments_-\u003emode())`, and add a comment why you declare it when the found local is lexical",
+      "range": {
+        "startLine": 760,
+        "startChar": 33,
+        "endLine": 760,
+        "endChar": 73
+      },
+      "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a7e61b_41e2392c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-03T12:14:20Z",
+      "side": 1,
+      "message": "could you hoist this out of the parent if, to avoid the two copied declarations? i.e.\n\n    if (!has_simple_params...) {\n      arguments_ \u003d LookupLocal(...);\n    }\n    if (arguments_ \u003d\u003d nullptr \u0026\u0026 ...) {\n      arguments_ \u003d Declare(...);\n    }",
+      "range": {
+        "startLine": 760,
+        "startChar": 4,
+        "endLine": 765,
+        "endChar": 5
+      },
+      "revId": "86c20124b6fec0f03b041e69f7b493a8878af9b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
