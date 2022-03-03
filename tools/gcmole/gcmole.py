@@ -6,7 +6,6 @@
 # This is main driver for gcmole tool. See README for more details.
 # Usage: CLANG_BIN=clang-bin-dir python tools/gcmole/gcmole.py [arm|arm64|ia32|x64]
 
-
 # for py2/py3 compatibility
 from __future__ import print_function
 
@@ -16,10 +15,12 @@ import collections
 import difflib
 import optparse
 import os
+from pathlib import Path
 import re
 import subprocess
 import sys
 import threading
+import optparse
 import json
 
 if sys.version_info.major > 2:
@@ -82,6 +83,15 @@ else:
 ArchCfg = collections.namedtuple(
     "ArchCfg", ["name", "cpu", "triple", "arch_define", "arch_options"])
 
+# Extracted using: gn desc out/$PLATFORM.release ':d8'
+OPTIONS_64BIT = [
+    "-DV8_COMPRESS_POINTERS",
+    "-DV8_COMPRESS_POINTERS_IN_SHARED_CAGE",
+    "-DV8_EXTERNAL_CODE_SPACE",
+    "-DV8_SHORT_BUILTIN_CALLS",
+    "-DV8_SHARED_RO_HEAP",
+]
+
 ARCHITECTURES = {
     "ia32":
         ArchCfg(
@@ -105,15 +115,16 @@ ARCHITECTURES = {
             cpu="x64",
             triple="x86_64-unknown-linux",
             arch_define="V8_TARGET_ARCH_X64",
-            arch_options=[],
-        ),
+            arch_options=OPTIONS_64BIT + [
+                "-DV8_WIN64_UNWINDING_INFO",
+            ]),
     "arm64":
         ArchCfg(
             name="arm64",
             cpu="arm64",
             triple="x86_64-unknown-linux",
             arch_define="V8_TARGET_ARCH_ARM64",
-            arch_options=[],
+            arch_options=OPTIONS_64BIT + [],
         ),
 }
 ARCHITECTURES['x86'] = ARCHITECTURES['ia32']
@@ -149,6 +160,7 @@ def make_clang_command_line(plugin, plugin_args, options):
   return ([
       options.clang_bin_dir / "clang++",
       "-std=c++14",
+      "-std=c++17",
       "-c",
       "-Xclang",
       "-load",
@@ -164,11 +176,21 @@ def make_clang_command_line(plugin, plugin_args, options):
       "-Xclang",
       arch_cfg.triple,
       "-fno-exceptions",
+      "-Wno-everything",
       "-D",
       arch_cfg.arch_define,
       "-DENABLE_DEBUGGER_SUPPORT",
-      "-DV8_INTL_SUPPORT",
+      "-DDEBUG",
+      "-DV8_ADVANCED_BIGINT_ALGORITHMS",
+      "-DV8_ALLOCATION_FOLDING",
+      "-DV8_ALLOCATION_SITE_TRACKING",
+      "-DV8_ATOMIC_OBJECT_FIELD_WRITES",
+      "-DV8_ENABLE_LAZY_SOURCE_POSITIONS",
+      "-DV8_ENABLE_REGEXP_INTERPRETER_THREADED_DISPATCH",
       "-DV8_ENABLE_WEBASSEMBLY",
+      "-DV8_GC_MOLE",
+      "-DV8_INTL_SUPPORT",
+      "-DV8_USE_EXTERNAL_STARTUP_DATA",
       "-I{}".format(options.v8_root_dir),
       "-I{}".format(options.v8_root_dir / 'include'),
       "-I{}".format(options.v8_build_dir / 'gen'),
@@ -253,7 +275,7 @@ def invoke_clang_plugin_for_each_file(filenames, plugin, plugin_args, options):
           else:
             break
         filename, returncode, stdout, stderr = output
-        log(filename, level=1)
+        log(filename, level=2)
         if returncode != 0:
           sys.stderr.write(stderr)
           sys.exit(returncode)
@@ -297,10 +319,10 @@ def evaluate_condition(cond, props):
 
   m = re.match("(\w+):(\w+)", cond)
   if m is None:
-    fatal("failed to parse condition: {}", cond)
+    fatal(f"failed to parse condition: {cond}")
   p, v = m.groups()
   if p not in props:
-    fatal("undefined configuration property: {}", p)
+    fatal(f"undefined configuration property: {p}")
 
   return props[p] == v
 
@@ -424,6 +446,8 @@ class GCSuspectsCollector:
           mark(caller, self.funcs[caller])
         self.add_cause(caller, funcname)
 
+        self.AddCause(caller, funcname)
+
     for funcname, callers in list(self.funcs.items()):
       if self.gc.get(funcname, False):
         mark(funcname, callers)
@@ -439,25 +463,44 @@ def generate_gc_suspects(files, options):
     collector.parse(stdout.splitlines())
   collector.propagate()
   # TODO(cbruni): remove once gcmole.cc is migrated
-  write_gc_suspects(collector, options.v8_root_dir)
-  write_gc_suspects(collector, options.out_dir)
-  log("GCSuspects generated for {}", options.v8_target_cpu)
+  write_gcmole_results(collector, options, options.v8_root_dir)
+  write_gcmole_results(collector, options, options.out_dir)
 
 
-def write_gc_suspects(collector, dst):
+def write_gcmole_results(collector, options, dst):
+  # gcsuspects contains a list("mangled_full_name,name") of all functions that
+  # could cause a gc (directly or indirectly).
+  #
+  # EXAMPLE
+  # _ZN2v88internal4Heap16CreateApiObjectsEv,CreateApiObjects
+  # _ZN2v88internal4Heap17CreateInitialMapsEv,CreateInitialMaps
+  # ...
   with open(dst / "gcsuspects", "w") as out:
-    for name, value in collector.gc.items():
+    for name, value in list(collector.gc.items()):
       if value:
         out.write(name + "\n")
-
+  # gccauses contains a map["mangled_full_name,name"] => list(inner gcsuspects)
+  # Where the inner gcsuspects are functions directly called in the outer
+  # function that can cause a gc. The format is encoded for simplified
+  # deserialization in gcmole.cc.
+  #
+  # EXAMPLE:
+  # _ZN2v88internal4Heap17CreateHeapObjectsEv,CreateHeapObjects
+  # start,nested
+  # _ZN2v88internal4Heap16CreateApiObjectsEv,CreateApiObjects
+  # _ZN2v88internal4Heap17CreateInitialMapsEv,CreateInitialMaps
+  # ...
+  # end,nested
+  # ...
   with open(dst / "gccauses", "w") as out:
-    out.write("GC = {\n")
-    for name, causes in collector.gc_caused.items():
-      out.write("  '{}': [\n".format(name))
+    for name, causes in list(collector.gc_caused.items()):
+      out.write(f"{name}\n")
+      out.write("start,nested\n")
       for cause in causes:
-        out.write("    '{}',\n".format(cause))
-      out.write("  ],\n")
-    out.write("}\n")
+        out.write(f"{cause}\n")
+      out.write("end,nested\n")
+  log("GCSuspects and gccauses generated for {} in '{}'", options.v8_target_cpu,
+      dst)
 
 
 # ------------------------------------------------------------------------------
