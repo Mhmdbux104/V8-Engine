@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffff1afd_dbb1c050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-03-04T03:38:49Z",
+      "side": 1,
+      "message": "LGTM (but untested). Note that you need to mark this PR as \"ready for review\" and add Victor Gomes as reviewer.",
+      "revId": "923aac55a508b302324443f2a73524231c034868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46f65942_1181901c",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2022-03-04T03:38:49Z",
+      "side": 1,
+      "message": "Nit: This map is grouped by the target value, so the new entry should be added after \"arm: arm64\".",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 8
+      },
+      "revId": "923aac55a508b302324443f2a73524231c034868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
