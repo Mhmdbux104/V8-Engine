@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf841fb9_d9f12628",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-04T12:28:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656dc1b5_3cb3741c",
+      "range": {
+        "startLine": 1300,
+        "startChar": 2,
+        "endLine": 1300,
+        "endChar": 34
+      },
+      "revId": "bd82492dd843e7031e2e4dae754df304d03f369c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c1e19a_dd0669ec",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-04T11:30:08Z",
       "side": 1,
       "message": "I\u0027m sorry for going back and forth here but since we are not multiplying the value there\u0027s no actual benefit in using TaggedIndex here. Passing the value as a Smi will be less confusing.\nAlso\n  CONVERT_SMI_ARG_CHECKED(",
+      "range": {
+        "startLine": 1301,
+        "startChar": 2,
+        "endLine": 1301,
+        "endChar": 42
+      },
+      "revId": "bd82492dd843e7031e2e4dae754df304d03f369c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a426085_cf1cace9",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-04T12:28:55Z",
+      "side": 1,
+      "message": "As discussed offline, now passing in as a raw aligned pointer.",
+      "parentUuid": "03c1e19a_dd0669ec",
       "range": {
         "startLine": 1301,
         "startChar": 2,
