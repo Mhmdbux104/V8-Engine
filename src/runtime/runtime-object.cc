@@ -3,10 +3,13 @@
 // found in the LICENSE file.
 
 #include "src/ast/prettyprinter.h"
+#include "src/base/macros.h"
+#include "src/builtins/builtins.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/debug/debug.h"
 #include "src/execution/arguments-inl.h"
+#include "src/execution/frames.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/messages.h"
 #include "src/handles/maybe-handles.h"
@@ -1295,12 +1298,11 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedPropertiesOnStack) {
   HandleScope scope(isolate);
   DCHECK_LE(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(Object, source, 0);
-  CONVERT_ARG_HANDLE_CHECKED(Smi, excluded_property_count_smi, 1);
-  CONVERT_ARG_HANDLE_CHECKED(Foreign, excluded_property_base_foreign, 2);
-
-  int excluded_property_count = excluded_property_count_smi->value();
-  auto excluded_property_base = reinterpret_cast<Address*>(
-      excluded_property_base_foreign->foreign_address());
+  CONVERT_SMI_ARG_CHECKED(excluded_property_count, 1);
+  // The excluded_property_base is passed as a raw stack pointer. This is safe
+  // because the stack pointer is aligned, so it looks like a Smi to the GC.
+  Address* excluded_property_base = reinterpret_cast<Address*>(args[2].ptr());
+  DCHECK(HAS_SMI_TAG(reinterpret_cast<intptr_t>(excluded_property_base)));
 
   // If source is undefined or null, throw a non-coercible error.
   if (source->IsNullOrUndefined(isolate)) {
