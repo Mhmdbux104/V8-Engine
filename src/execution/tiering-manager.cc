@@ -206,6 +206,19 @@ OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
       int jump_target_offset = iterator.GetJumpTargetOffset();
       if (jump_offset >= current_offset &&
           current_offset >= jump_target_offset) {
+        if (!FLAG_predictable && !FLAG_trace_turbo && !FLAG_assert_types) {
+          // Once re-entering OSR code cache related loop, the freedback vector
+          // was created and the feedback slots of loop was collected because
+          // they are dependences of OSR code cache related Turbofan
+          // compilation, the feedback slots after loop and before loop were
+          // collected because the related bytecodes were executed before
+          // re-entering OSR code cache related loop, it's time to trigger
+          // concurrent function optimization.
+          DCHECK_GT(function.feedback_vector().invocation_count(), 1);
+          Compiler::CompileOptimized(
+              isolate_, Handle<JSFunction>(function, isolate_),
+              ConcurrencyMode::kConcurrent, CodeKind::TURBOFAN);
+        }
         bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
                                             1);
         return OptimizationReason::kHotAndStable;
