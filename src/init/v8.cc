@@ -253,6 +253,8 @@ void V8::Initialize() {
   ExternalReferenceTable::InitializeOncePerProcess();
 
   AdvanceStartupState(V8StartupState::kV8Initialized);
+
+  Heap::InitializeOncePerProcess();
 }
 
 #undef DISABLE_FLAG
