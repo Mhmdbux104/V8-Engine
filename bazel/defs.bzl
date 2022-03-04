@@ -383,6 +383,7 @@ def _v8_target_cpu_transition_impl(settings, attr):
         "k8": "x64",
         "x86_64": "x64",
         "darwin": "x64",
+        "darwin_arm64": "arm64",
         "darwin_x86_64": "x64",
         "x64_windows": "x64",
         "x86": "ia32",
