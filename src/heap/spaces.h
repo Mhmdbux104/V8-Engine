@@ -13,6 +13,7 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/base-space.h"
+#include "src/heap/base/active-system-pages.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/free-list.h"
 #include "src/heap/heap.h"
@@ -306,6 +307,14 @@ class Page : public MemoryChunk {
 
   void MoveOldToNewRememberedSetForSweeping();
   void MergeOldToNewRememberedSets();
+
+  void AddRangeToActiveSystemPages(PagedSpace* space, Address start,
+                                   Address end);
+  void AddRangeToActiveSystemPagesUnaccountedInSpace(Address start,
+                                                     Address end);
+  void ReduceActiveSystemPages(PagedSpace* space, ActiveSystemPages updated);
+
+  size_t SizeOfActiveSystemPages() const;
 
  private:
   friend class MemoryAllocator;
