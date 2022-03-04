@@ -750,11 +750,16 @@ void DeclarationScope::DeclareArguments(AstValueFactory* ast_value_factory) {
   // Declare 'arguments' variable which exists in all non arrow functions.  Note
   // that it might never be accessed, in which case it won't be allocated during
   // variable allocation.
-  bool was_added;
+  bool was_added = false;
+
   arguments_ =
       Declare(zone(), ast_value_factory->arguments_string(), VariableMode::kVar,
               NORMAL_VARIABLE, kCreatedInitialized, kNotAssigned, &was_added);
-  if (!was_added && IsLexicalVariableMode(arguments_->mode())) {
+  // According to ES#sec-functiondeclarationinstantiation step 18
+  // we should set argumentsObjectNeeded to false if has lexical
+  // declared arguments only when hasParameterExpressions is false
+  if (!was_added && IsLexicalVariableMode(arguments_->mode()) &&
+      has_simple_parameters_) {
     // Check if there's lexically declared variable named arguments to avoid
     // redeclaration. See ES#sec-functiondeclarationinstantiation, step 20.
     arguments_ = nullptr;
@@ -1779,19 +1784,25 @@ namespace {
 const char* Header(ScopeType scope_type, FunctionKind function_kind,
                    bool is_declaration_scope) {
   switch (scope_type) {
-    case EVAL_SCOPE: return "eval";
+    case EVAL_SCOPE:
+      return "eval";
     case FUNCTION_SCOPE:
       if (IsGeneratorFunction(function_kind)) return "function*";
       if (IsAsyncFunction(function_kind)) return "async function";
       if (IsArrowFunction(function_kind)) return "arrow";
       return "function";
-    case MODULE_SCOPE: return "module";
-    case SCRIPT_SCOPE: return "global";
-    case CATCH_SCOPE: return "catch";
-    case BLOCK_SCOPE: return is_declaration_scope ? "varblock" : "block";
+    case MODULE_SCOPE:
+      return "module";
+    case SCRIPT_SCOPE:
+      return "global";
+    case CATCH_SCOPE:
+      return "catch";
+    case BLOCK_SCOPE:
+      return is_declaration_scope ? "varblock" : "block";
     case CLASS_SCOPE:
       return "class";
-    case WITH_SCOPE: return "with";
+    case WITH_SCOPE:
+      return "with";
   }
   UNREACHABLE();
 }
@@ -2395,7 +2406,6 @@ bool Scope::MustAllocate(Variable* var) {
   return !var->IsGlobalObjectProperty() && var->is_used();
 }
 
-
 bool Scope::MustAllocateInContext(Variable* var) {
   // If var is accessed from an inner scope, or if there is a possibility
   // that it might be accessed from the current or an inner scope (through
@@ -2422,7 +2432,6 @@ void Scope::AllocateStackSlot(Variable* var) {
     var->AllocateTo(VariableLocation::LOCAL, num_stack_slots_++);
   }
 }
-
 
 void Scope::AllocateHeapSlot(Variable* var) {
   var->AllocateTo(VariableLocation::CONTEXT, num_heap_slots_++);
