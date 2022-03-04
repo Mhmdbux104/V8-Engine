@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ada1225_81946621",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-04T09:03:26Z",
+      "side": 1,
+      "message": "This include is wrong. It can only happen if `v8_enable_maglev`.\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20bazel%20-%20builder/1129/overview\n\nConsider either protecting then include with #ifdef, or moving the header from BUILD.gn outside the v8_enable_maglev conditional. The latter case, consider fixing BUILD.bazel as well.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "995217a31b1c110de5b1aceae2e0d8fc34a1142d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
