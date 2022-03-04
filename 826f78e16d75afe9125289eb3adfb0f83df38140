@@ -16,6 +16,23 @@
       "message": "+1 for the interpreter side",
       "revId": "826f78e16d75afe9125289eb3adfb0f83df38140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2bdb2f8_84a53c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-04T13:01:57Z",
+      "side": 1,
+      "message": "+1 from a compiler perspective, I think this change makes perfect sense.",
+      "revId": "826f78e16d75afe9125289eb3adfb0f83df38140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
