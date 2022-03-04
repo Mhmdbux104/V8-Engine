@@ -322,10 +322,6 @@
   # https://github.com/tc39/test262/pull/3250
   'built-ins/Temporal/PlainDate/prototype/since/largestunit-higher-units': [FAIL],
 
-  # Calendar in TemporalTimeString
-  # https://github.com/tc39/test262/pull/3257
-  'built-ins/Temporal/PlainTime/from/argument-string-with-calendar': [FAIL],
-
   # PlainTime RelativeTime
   # https://github.com/tc39/proposal-temporal/pull/1862
   'built-ins/Temporal/Duration/compare/calendar-temporal-object': [FAIL],
@@ -1509,22 +1505,8 @@
   'built-ins/Temporal/PlainTime/compare/calendar-temporal-object': [FAIL],
   'built-ins/Temporal/PlainTime/compare/plaintime-propertybag-no-time-units': [FAIL],
   'built-ins/Temporal/PlainTime/compare/use-internal-slots': [FAIL],
-  'built-ins/Temporal/PlainTime/from/argument-string-with-utc-designator': [FAIL],
   'built-ins/Temporal/PlainTime/from/argument-zoneddatetime-balance-negative-time-units': [FAIL],
   'built-ins/Temporal/PlainTime/from/argument-zoneddatetime-negative-epochnanoseconds': [FAIL],
-  'built-ins/Temporal/PlainTime/from/argument-zoneddatetime-timezone-getoffsetnanosecondsfor-non-integer': [FAIL],
-  'built-ins/Temporal/PlainTime/from/argument-zoneddatetime-timezone-getoffsetnanosecondsfor-not-callable': [FAIL],
-  'built-ins/Temporal/PlainTime/from/argument-zoneddatetime-timezone-getoffsetnanosecondsfor-out-of-range': [FAIL],
-  'built-ins/Temporal/PlainTime/from/argument-zoneddatetime-timezone-getoffsetnanosecondsfor-wrong-type': [FAIL],
-  'built-ins/Temporal/PlainTime/from/calendar-temporal-object': [FAIL],
-  'built-ins/Temporal/PlainTime/from/infinity-throws-rangeerror': [FAIL],
-  'built-ins/Temporal/PlainTime/from/options-undefined': [FAIL],
-  'built-ins/Temporal/PlainTime/from/order-of-operations': [FAIL],
-  'built-ins/Temporal/PlainTime/from/overflow-invalid-string': [FAIL],
-  'built-ins/Temporal/PlainTime/from/overflow-undefined': [FAIL],
-  'built-ins/Temporal/PlainTime/from/overflow-wrong-type': [FAIL],
-  'built-ins/Temporal/PlainTime/from/plaintime-propertybag-no-time-units': [FAIL],
-  'built-ins/Temporal/PlainTime/from/subclassing-ignored': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/add/argument-not-object': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/add/argument-string': [FAIL],
   'built-ins/Temporal/PlainTime/prototype/add/argument-string-negative-fractional-units': [FAIL],
