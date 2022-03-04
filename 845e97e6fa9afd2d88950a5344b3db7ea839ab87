@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f01b5e7_36944549",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Drive-by: I noticed while reviewing this that StringListFromIterable returns a spec List. Why does this builtin return a `JSArray` instead of a `FixedArray`? Can it also use a `FixedArray` or does this array actually escape to script?",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e23c68_373a086e",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Sharing the implementation makes sense to me. Is there plan to refactor StringListFromIterable to use IterableToListOfType in the spec once Temporal lands?",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f7dfd1_61dd0def",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Typo: CalendarFields",
+      "range": {
+        "startLine": 5303,
+        "startChar": 42,
+        "endLine": 5303,
+        "endChar": 56
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f16df9_8398b1dd",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "why is this required",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 51
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53069bb2_9541dc9f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "All three of the `IF_IS_TYPE_$FOO` macros are short enough that I find the code much clearer to read without using them. Using macros favors easier writability than readability, and we should err on the side of readability. Let\u0027s inline that code directly.\n\n`IF_IS_TYPE_CAST_CREATE_DATE` might be worth keeping since it\u0027s more complex. Do you use that macro a lot in follow-up CLs?",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e5d4f6_61bcd1e7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Naming nit: `method_name`",
+      "range": {
+        "startLine": 1393,
+        "startChar": 59,
+        "endLine": 1393,
+        "endChar": 65
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e85d77_69c3500c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "A series of bool parameters is hard to read at call sites. Please make some 2-element enums.",
+      "range": {
+        "startLine": 1424,
+        "startChar": 3,
+        "endLine": 1425,
+        "endChar": 16
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacd2909_9bf516a1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Did you mean `CHECK` or `DCHECK`?",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6355fe08_08fef849",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Since you\u0027re checking that `property_obj-\u003eIsString()`, you can cast directly with `Handle\u003cString\u003e::cast` instead of calling `Object::ToString`.",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2c7f60_419aa9ac",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Consistency nit: `JSReceiver::GetProperty` is used above for Get and `Object::GetPropertyOrElement` is used here. Let\u0027s consistently use `JSReceiver::GetProperty`.",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf54034_929aa6b1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "For all the `property-\u003eEquals` calls, please call the static, handleified version `String::Equals(isolate, str1, str2)` instead. That method should be preferred when an Isolate is available, because it does flattening so subsequent comparisons can be faster.",
+      "range": {
+        "startLine": 1454,
+        "startChar": 0,
+        "endLine": 1454,
+        "endChar": 42
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1995966a_3d84ca3a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "How come the fields in Table 13 that have undefined as the default aren\u0027t handled here?",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e484d4d0_20cce888",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "Please clearly mark which spec steps are from PreparePartialTemporalFields and which are from PrepareTemporalFields, mixing them makes reading this kind of confusing.",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78eb9afa_f7d77d68",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "This macro can be more readable as a template function, with `JSTemporalPlain##Name` as the template parameter, and `isolate-\u003efactory()-\u003ename##FromFields_string()` passed in as an argument.\n\nTemporal is kind of hard enough to read as it is without adding even more macros...",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81f6230_4f7a69c4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:24Z",
+      "side": 1,
+      "message": "To check my understanding, `plain_date_time` is only created for the purpose of validation, and then pulling out its fields? Not needed for this CL, but would be nice to avoid unnecessary intermediate allocations like this.",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
