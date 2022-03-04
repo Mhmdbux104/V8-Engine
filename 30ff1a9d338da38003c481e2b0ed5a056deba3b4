@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c00c52_511521b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-03-04T07:50:39Z",
+      "side": 1,
+      "message": "Thanks fot the review!",
+      "revId": "30ff1a9d338da38003c481e2b0ed5a056deba3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8239003_39c72970",
@@ -48,6 +65,30 @@
       "writtenOn": "2022-03-03T23:13:41Z",
       "side": 1,
       "message": "I suppose it\u0027s guaranteed that the fuzzer won\u0027t try to execute this function?",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 345,
+        "endChar": 20
+      },
+      "revId": "30ff1a9d338da38003c481e2b0ed5a056deba3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e4ab26_7dbabb0c",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-03-04T07:50:39Z",
+      "side": 1,
+      "message": "Correct. Without the feature flag active, a program that would reach here will always be rejected in the decoder.",
+      "parentUuid": "a8239003_39c72970",
       "range": {
         "startLine": 345,
         "startChar": 4,
