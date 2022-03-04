@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70621a1c_f3ce0752",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1690,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-04T00:12:59Z",
+      "side": 1,
+      "message": "sure",
+      "parentUuid": "81868e11_56e75f6e",
+      "range": {
+        "startLine": 1670,
+        "startChar": 0,
+        "endLine": 1690,
+        "endChar": 7
+      },
+      "revId": "dba6fabd7f38aeea1ec6ae2b58fbcb17291a4c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d010fbd3_e44f8f1b",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-02T22:27:13Z",
       "side": 1,
       "message": "I find this name very misleading. I understand that\u0027s what the spec step says, but this implementation isn\u0027t checking that `v` represents a numeric value. I\u0027d rename this to be exactly what it does and also check for the types, maybe `IsFiniteNonMinusZeroNumberOrBigInt`.",
+      "range": {
+        "startLine": 1955,
+        "startChar": 5,
+        "endLine": 1955,
+        "endChar": 24
+      },
+      "revId": "dba6fabd7f38aeea1ec6ae2b58fbcb17291a4c0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08299792_a024c131",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-04T00:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d010fbd3_e44f8f1b",
       "range": {
         "startLine": 1955,
         "startChar": 5,
