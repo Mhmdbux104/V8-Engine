@@ -4,6 +4,8 @@
 
 #include "src/heap/paged-spaces.h"
 
+#include <atomic>
+
 #include "src/base/optional.h"
 #include "src/base/platform/mutex.h"
 #include "src/execution/isolate.h"
@@ -213,12 +215,23 @@ void PagedSpace::MergeCompactionSpace(CompactionSpace* other) {
 size_t PagedSpace::CommittedPhysicalMemory() {
   if (!base::OS::HasLazyCommits()) return CommittedMemory();
   BasicMemoryChunk::UpdateHighWaterMark(allocation_info_->top());
-  base::MutexGuard guard(mutex());
-  size_t size = 0;
-  for (Page* page : *this) {
-    size += page->CommittedPhysicalMemory();
-  }
-  return size;
+  return committed_physical_memory_.load(std::memory_order_relaxed);
+}
+
+void PagedSpace::IncrementCommittedPhysicalMemory(size_t increment_value) {
+  if (increment_value == 0) return;
+  size_t old_value = committed_physical_memory_.fetch_add(
+      increment_value, std::memory_order_relaxed);
+  USE(old_value);
+  DCHECK_LT(old_value, old_value + increment_value);
+}
+
+void PagedSpace::DecrementCommittedPhysicalMemory(size_t decrement_value) {
+  if (decrement_value == 0) return;
+  size_t old_value = committed_physical_memory_.fetch_sub(
+      decrement_value, std::memory_order_relaxed);
+  USE(old_value);
+  DCHECK_LE(decrement_value, old_value);
 }
 
 bool PagedSpace::ContainsSlow(Address addr) const {
@@ -264,6 +277,7 @@ size_t PagedSpace::AddPage(Page* page) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     IncrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
   }
+  IncrementCommittedPhysicalMemory(page->SizeOfActiveSystemPages());
   return RelinkFreeListCategories(page);
 }
 
@@ -278,6 +292,7 @@ void PagedSpace::RemovePage(Page* page) {
     ExternalBackingStoreType t = static_cast<ExternalBackingStoreType>(i);
     DecrementExternalBackingStoreBytes(t, page->ExternalBackingStoreBytes(t));
   }
+  DecrementCommittedPhysicalMemory(page->SizeOfActiveSystemPages());
 }
 
 void PagedSpace::SetTopAndLimit(Address top, Address limit) {
@@ -346,6 +361,8 @@ base::Optional<std::pair<Address, size_t>> PagedSpace::ExpandBackground(
   CHECK_LE(size_in_bytes, page->area_size());
   Free(page->area_start() + size_in_bytes, page->area_size() - size_in_bytes,
        SpaceAccountingMode::kSpaceAccounted);
+  page->AddRangeToActiveSystemPages(this, object_start,
+                                    object_start + size_in_bytes);
   return std::make_pair(object_start, size_in_bytes);
 }
 
@@ -573,6 +590,7 @@ bool PagedSpace::TryAllocationFromFreeListMain(size_t size_in_bytes,
     Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
   }
   SetLinearAllocationArea(start, limit);
+  page->AddRangeToActiveSystemPages(this, start, limit);
 
   return true;
 }
@@ -693,6 +711,7 @@ PagedSpace::TryAllocationFromFreeListBackground(size_t min_size_in_bytes,
     }
     Free(limit, end - limit, SpaceAccountingMode::kSpaceAccounted);
   }
+  page->AddRangeToActiveSystemPages(this, start, limit);
 
   return std::make_pair(start, used_size_in_bytes);
 }
