@@ -56,6 +56,30 @@
       },
       "revId": "025e4aeae6a7cd4dd14413739052b1acc6a37576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1465a800_fd830e30",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-03-04T08:41:54Z",
+      "side": 1,
+      "message": "There\u0027s no concept of `HeapObject` in the public API. We have `v8::Local` as base for all JS exposed values and `v8::Data` to represent some special `v8::internal::Object`s. So `v8::Data` would be the only sensible option, but it doesn\u0027t really provide any value.",
+      "parentUuid": "1f4f059d_cd1e5f8f",
+      "range": {
+        "startLine": 170,
+        "startChar": 37,
+        "endLine": 170,
+        "endChar": 38
+      },
+      "revId": "025e4aeae6a7cd4dd14413739052b1acc6a37576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
