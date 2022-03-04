@@ -4637,5 +4637,107 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
                                          epoch_nanoseconds);
 }
 
+// #sec-temporal.instant.prototype.tozoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
+    Isolate* isolate, Handle<JSTemporalInstant> handle,
+    Handle<Object> item_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Instant.prototype.toZonedDateTime";
+  Factory* factory = isolate->factory();
+  // 1. Let instant be the this value.
+  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
+  // 3. If Type(item) is not Object, then
+  if (!item_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalZonedDateTime);
+  }
+  Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+  // 4. Let calendarLike be ? Get(item, "calendar").
+  Handle<Object> calendar_like;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_like,
+      Object::GetPropertyOrElement(isolate, item, factory->calendar_string()),
+      JSTemporalZonedDateTime);
+  // 5. If calendarLike is undefined, then
+  if (calendar_like->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalZonedDateTime);
+  }
+  // 6. Let calendar be ? ToTemporalCalendar(calendarLike).
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      temporal::ToTemporalCalendar(isolate, calendar_like, method),
+      JSTemporalZonedDateTime);
+
+  // 7. Let temporalTimeZoneLike be ? Get(item, "timeZone").
+  Handle<Object> temporal_time_zone_like;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_time_zone_like,
+      Object::GetPropertyOrElement(isolate, item, factory->timeZone_string()),
+      JSTemporalZonedDateTime);
+  // 8. If temporalTimeZoneLike is undefined, then
+  if (calendar_like->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalZonedDateTime);
+  }
+  // 9. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
+  Handle<JSReceiver> time_zone;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, time_zone,
+      temporal::ToTemporalTimeZone(isolate, temporal_time_zone_like, method),
+      JSTemporalZonedDateTime);
+  // 10. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
+  // calendar).
+  return CreateTemporalZonedDateTime(
+      isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
+      calendar);
+}
+
+// #sec-temporal.instant.prototype.tozoneddatetimeiso
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTimeISO(
+    Isolate* isolate, Handle<JSTemporalInstant> handle,
+    Handle<Object> item_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Instant.prototype.toZonedDateTimeISO";
+  Factory* factory = isolate->factory();
+  // 1. Let instant be the this value.
+  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
+  // 3. If Type(item) is Object, then
+  if (item_obj->IsJSReceiver()) {
+    Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+    // a. Let timeZoneProperty be ? Get(item, "timeZone").
+    Handle<Object> time_zone_property;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, time_zone_property,
+        Object::GetPropertyOrElement(isolate, item, factory->timeZone_string()),
+        JSTemporalZonedDateTime);
+    // b. If timeZoneProperty is not undefined, then
+    if (!time_zone_property->IsUndefined()) {
+      // i. Set item to timeZoneProperty.
+      item_obj = time_zone_property;
+    }
+  }
+  // 4. Let timeZone be ? ToTemporalTimeZone(item).
+  Handle<JSReceiver> time_zone;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, time_zone,
+      temporal::ToTemporalTimeZone(isolate, item_obj, method),
+      JSTemporalZonedDateTime);
+  // 5. Let calendar be ! GetISO8601Calendar().
+  Handle<JSTemporalCalendar> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             temporal::GetISO8601Calendar(isolate),
+                             JSTemporalZonedDateTime);
+  // 6. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
+  // calendar).
+  return CreateTemporalZonedDateTime(
+      isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
+      calendar);
+}
+
 }  // namespace internal
 }  // namespace v8
