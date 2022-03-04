@@ -46,6 +46,30 @@
       },
       "revId": "995217a31b1c110de5b1aceae2e0d8fc34a1142d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f29ca7_5b5e19c1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-04T10:07:38Z",
+      "side": 1,
+      "message": "Thanks!\nI think we should not include maglev in bazel right now.\nLater, we can either do something like webassembly: https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.bazel;drc\u003d6b197b0ac18b71383daef3c079cc49c6f908b701;l\u003d2337\nOr enable maglev by default.",
+      "parentUuid": "c3da2647_1213cc46",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "995217a31b1c110de5b1aceae2e0d8fc34a1142d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
