@@ -16,6 +16,69 @@
       "message": "Looks like this is green, Igor PTAL again",
       "revId": "bd82492dd843e7031e2e4dae754df304d03f369c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4ee59a_ef4946a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-04T11:30:08Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "bd82492dd843e7031e2e4dae754df304d03f369c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656dc1b5_3cb3741c",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-04T11:30:08Z",
+      "side": 1,
+      "message": "While you are here: CONVERT_SMI_ARG_CHECKED(",
+      "range": {
+        "startLine": 1300,
+        "startChar": 2,
+        "endLine": 1300,
+        "endChar": 34
+      },
+      "revId": "bd82492dd843e7031e2e4dae754df304d03f369c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c1e19a_dd0669ec",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-04T11:30:08Z",
+      "side": 1,
+      "message": "I\u0027m sorry for going back and forth here but since we are not multiplying the value there\u0027s no actual benefit in using TaggedIndex here. Passing the value as a Smi will be less confusing.\nAlso\n  CONVERT_SMI_ARG_CHECKED(",
+      "range": {
+        "startLine": 1301,
+        "startChar": 2,
+        "endLine": 1301,
+        "endChar": 42
+      },
+      "revId": "bd82492dd843e7031e2e4dae754df304d03f369c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
