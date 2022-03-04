@@ -52,6 +52,24 @@
       "parentUuid": "002d27cb_61061c20",
       "revId": "c9a49a53b3d850b37702e8d4bcfd47334ad616e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea95308_65055a38",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-04T01:35:01Z",
+      "side": 1,
+      "message": "well... I think that part is TBD\nBecause #sec-defaulttimezone stated:\n\"It returns a String value representing the host environment\u0027s CURRENT time zone\"\nbut also stated:\n\"The minimum implementation of DefaultTimeZone, supporting only the \"UTC\" time zone\" \n\nSo... I still try to figure out with all other part of the spec, what is the minimum of no_i18n should do. From the spec, it seems we can just return \"UTC\". But I do think there are some other part of the spec mandate some other thing sync together.  And I have not yet completed figure out is it really ok just to return \"UTC\" in the no_i18n case without violating any other issue.",
+      "parentUuid": "b3600b0d_26439aa4",
+      "revId": "c9a49a53b3d850b37702e8d4bcfd47334ad616e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
