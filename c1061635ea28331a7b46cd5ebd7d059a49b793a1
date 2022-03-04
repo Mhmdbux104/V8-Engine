@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099aadcd_24f60ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-04T10:26:22Z",
+      "side": 1,
+      "message": "PTAL again, I had to make the message formatting lazy to fix the broken test (which was creating giant message strings by catching assertEqual failures and then assertEqualing those caught errors...)",
+      "revId": "c1061635ea28331a7b46cd5ebd7d059a49b793a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
