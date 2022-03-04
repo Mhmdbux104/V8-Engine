@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49382498_5e372ff8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 1,
+      "message": "I meant that LocalEmbedderHeapTracer sets the stack regardless of whether it\u0027s in a *task* or not. stack was a typo. Sorry.\n\nI understand and agree that we should keep the stack state for explicit calls and override it only for implicit calls. I don\u0027t understand the distinction for tasks because I\u0027m not sure why we can\u0027t have implicit GCs outside of tasks.\nIs it because to have an implicit GC outside of tasks you would need a platform that doesn\u0027t support tasks, in which case you would/should always assume you have a stack?\nRegardless, and this is my main point here, I think the current implementation only distinguishes between explicit and implicit, not between in task and out of task.",
+      "parentUuid": "9646aa46_bac18c49",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f2a2816_0a2b7c58",
         "filename": "include/cppgc/testing.h",
         "patchSetId": 3
@@ -144,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a5580b4_72b8b033",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7445,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 1,
+      "message": "Right. If the new scope is implicit and you already have an override in place, wouldn\u0027t that mean that you\u0027ve already set `local_tracer_-\u003eembedder_stack_state_` and called `local_tracer_-\u003eNotifyEmptyEmbedderStack()` (if needed) and that you don\u0027t need to do that again?\nIf it does, then you can just bail out if the condition is met.\nOtherwise, what am I missing?",
+      "parentUuid": "054f0749_43f7d1aa",
+      "range": {
+        "startLine": 7445,
+        "startChar": 0,
+        "endLine": 7445,
+        "endChar": 72
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06f7f975_908e1083",
         "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
         "patchSetId": 3
@@ -203,6 +251,30 @@
       "side": 1,
       "message": "I was able to fully remove `SetEmbedderStackStateForNextFinalizationForTesting()`.",
       "parentUuid": "94578f3f_93501805",
+      "range": {
+        "startLine": 123,
+        "startChar": 15,
+        "endLine": 123,
+        "endChar": 65
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a603deee_d66739df",
+        "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 1,
+      "message": "Awesome. Thanks.",
+      "parentUuid": "4f3a6109_1fbd3256",
       "range": {
         "startLine": 123,
         "startChar": 15,

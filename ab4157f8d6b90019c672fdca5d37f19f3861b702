@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233250c8_e4d233c4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 7455,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 1,
+      "message": "Is it not possible for origin to be implicit here and that you already have a stack state from a previous scope?\nSeems this ctor assumes origin is explicit, so if that\u0027s the case we should at least DCHECK that it is.",
+      "range": {
+        "startLine": 7455,
+        "startChar": 50,
+        "endLine": 7455,
+        "endChar": 56
+      },
+      "revId": "ab4157f8d6b90019c672fdca5d37f19f3861b702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

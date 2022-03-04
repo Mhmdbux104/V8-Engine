@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b174af8_97857d76",
+        "filename": "include/cppgc/testing.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cae76da_aeed41bc",
+      "range": {
+        "startLine": 30,
+        "startChar": 29,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "8345710e11a965cf2b7f5a9b6a41923ca3776f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df8f079a_6fd4cfec",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-03T21:47:34Z",
       "side": 1,
       "message": "This is the only place cppgc implicitly runs in a task and wants to run without stack scanning. We have to crash here as we run through a task because we do not support conservative stack scanning per configuration.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "8345710e11a965cf2b7f5a9b6a41923ca3776f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90402d1a_4963ca05",
+        "filename": "src/heap/cppgc/gc-invoker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 1,
+      "message": "Took me awhile to follow the code to convince myself we can never reach here when we support conservative stack scanning. Can you add a DCHECK (somewhere within GCTask) to document that it\u0027s not possible?",
+      "parentUuid": "df8f079a_6fd4cfec",
       "range": {
         "startLine": 55,
         "startChar": 6,

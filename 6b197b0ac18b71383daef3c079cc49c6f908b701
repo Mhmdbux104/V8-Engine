@@ -46,6 +46,53 @@
       },
       "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ab8905_42bd9f54",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 0,
+      "message": "I agree that we shouldn\u0027t override an explicit stack state here.\n\nThe comment was about maintaining the ability to force a stack state for standalone/testing purposes. OTOH, I\u0027m a bit surprised we don\u0027t use that ability now, and perhaps it means we just don\u0027t need it. Resolving.",
+      "parentUuid": "a363517b_4f006c85",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 28
+      },
+      "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54effe3_524805e0",
+        "filename": "test/unittests/heap/cppgc/testing-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-04T13:52:23Z",
+      "side": 0,
+      "message": "Was this broken until now? How did we miss this?",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
