@@ -50,6 +50,24 @@
       "message": "Where would `m_script` be cleared (`Reset()`). I guess we should do this after invoking `ScriptCollected()`.",
       "revId": "2daa7f78a358df67946bef4f36a675d864682881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e065ff_c54a35c0",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-03-04T08:44:52Z",
+      "side": 1,
+      "message": "Good catch. We should `Reset()` _before_ calling into `ScriptCollected()`.",
+      "parentUuid": "9850b0d6_15689169",
+      "revId": "2daa7f78a358df67946bef4f36a675d864682881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
