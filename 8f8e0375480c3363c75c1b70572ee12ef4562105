@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b925e75b_f4e4b175",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-04T10:46:36Z",
+      "side": 0,
+      "message": "this is required, please do not remove it.",
+      "range": {
+        "startLine": 840,
+        "startChar": 2,
+        "endLine": 840,
+        "endChar": 61
+      },
+      "revId": "8f8e0375480c3363c75c1b70572ee12ef4562105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
