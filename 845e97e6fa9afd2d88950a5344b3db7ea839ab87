@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2bdc2e_212a0545",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-04T23:38:46Z",
+      "side": 1,
+      "message": "Oops, this was a note to myself, not an actual comment.",
+      "parentUuid": "34f16df9_8398b1dd",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 51
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53069bb2_9541dc9f",
