@@ -218,10 +218,10 @@ TF_BUILTIN(IterableToFixedArrayForWasm, IteratorBuiltinsAssembler) {
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
-TNode<JSArray> IteratorBuiltinsAssembler::StringListFromIterable(
+TNode<FixedArray> IteratorBuiltinsAssembler::StringListFromIterable(
     TNode<Context> context, TNode<Object> iterable) {
-  Label done(this);
   GrowableFixedArray list(state());
+  Label done(this);
   // 1. If iterable is undefined, then
   //   a. Return a new empty List.
   GotoIf(IsUndefined(iterable), &done);
@@ -230,7 +230,6 @@ TNode<JSArray> IteratorBuiltinsAssembler::StringListFromIterable(
   IteratorRecord iterator_record = GetIterator(context, iterable);
 
   // 3. Let list be a new empty List.
-
   Label loop_start(this,
                    {list.var_array(), list.var_length(), list.var_capacity()});
   Goto(&loop_start);
@@ -251,6 +250,7 @@ TNode<JSArray> IteratorBuiltinsAssembler::StringListFromIterable(
     GotoIfNot(IsStringInstanceType(next_value_type), &if_isnotstringtype);
     //   iii. Append nextValue to the end of the List list.
     list.Push(next_value);
+
     Goto(&loop_start);
     // 5.b.ii
     BIND(&if_isnotstringtype);
@@ -278,8 +278,7 @@ TNode<JSArray> IteratorBuiltinsAssembler::StringListFromIterable(
   }
 
   BIND(&done);
-  // 6. Return list.
-  return list.ToJSArray(context);
+  return list.ToFixedArray();
 }
 
 TF_BUILTIN(StringListFromIterable, IteratorBuiltinsAssembler) {
