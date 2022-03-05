@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e80ddf_4309f604",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-05T15:33:16Z",
+      "side": 1,
+      "message": "Hi, I have fixed the failed tests and verified the test262 and mjsunit passed locally, Could you please try the CQ again? Thanks very much!",
+      "revId": "7f4ada1b372d11e903b3b150510745698259d2be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
