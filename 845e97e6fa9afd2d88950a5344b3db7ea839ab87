@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e560c6e9_0e948c1f",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "good point, I think I can just change the return type and not create a new one.",
+      "parentUuid": "6f01b5e7_36944549",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89e23c68_373a086e",
         "filename": "src/builtins/builtins-iterator-gen.cc",
         "patchSetId": 13
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b9cd1a9_a7cc4ca2",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "I think I can merge them.",
+      "parentUuid": "89e23c68_373a086e",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06f7dfd1_61dd0def",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 13
@@ -48,6 +84,30 @@
       "writtenOn": "2022-03-04T23:38:24Z",
       "side": 1,
       "message": "Typo: CalendarFields",
+      "range": {
+        "startLine": 5303,
+        "startChar": 42,
+        "endLine": 5303,
+        "endChar": 56
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e1dfd5_e7e44642",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5303,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f7dfd1_61dd0def",
       "range": {
         "startLine": 5303,
         "startChar": 42,
@@ -122,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fd7a055_0c67d429",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1389,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "no. I will remove it.",
+      "parentUuid": "53069bb2_9541dc9f",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9e5d4f6_61bcd1e7",
@@ -135,6 +213,30 @@
       "writtenOn": "2022-03-04T23:38:24Z",
       "side": 1,
       "message": "Naming nit: `method_name`",
+      "range": {
+        "startLine": 1393,
+        "startChar": 59,
+        "endLine": 1393,
+        "endChar": 65
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a57b46_d47b1e74",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9e5d4f6_61bcd1e7",
       "range": {
         "startLine": 1393,
         "startChar": 59,
@@ -168,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ac882f3_83571adb",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1425,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61e85d77_69c3500c",
+      "range": {
+        "startLine": 1424,
+        "startChar": 3,
+        "endLine": 1425,
+        "endChar": 16
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aacd2909_9bf516a1",
@@ -181,6 +307,24 @@
       "writtenOn": "2022-03-04T23:38:24Z",
       "side": 1,
       "message": "Did you mean `CHECK` or `DCHECK`?",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0fef0da_bc801ad6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aacd2909_9bf516a1",
       "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +346,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0355cba6_6e7be788",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1441,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6355fe08_08fef849",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2c7f60_419aa9ac",
@@ -219,6 +381,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc532eba_e1ca067b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1446,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2c7f60_419aa9ac",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daf54034_929aa6b1",
@@ -232,6 +412,30 @@
       "writtenOn": "2022-03-04T23:38:24Z",
       "side": 1,
       "message": "For all the `property-\u003eEquals` calls, please call the static, handleified version `String::Equals(isolate, str1, str2)` instead. That method should be preferred when an Isolate is available, because it does flattening so subsequent comparisons can be faster.",
+      "range": {
+        "startLine": 1454,
+        "startChar": 0,
+        "endLine": 1454,
+        "endChar": 42
+      },
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29d1be1_0fb8c841",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf54034_929aa6b1",
       "range": {
         "startLine": 1454,
         "startChar": 0,
@@ -261,6 +465,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "424f9b5e_b710644c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "The *value* is already undefined as the first level condition in the outer block. There are no need to assign undefined to *value* again.",
+      "parentUuid": "1995966a_3d84ca3a",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e484d4d0_20cce888",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 13
@@ -272,6 +494,24 @@
       "writtenOn": "2022-03-04T23:38:24Z",
       "side": 1,
       "message": "Please clearly mark which spec steps are from PreparePartialTemporalFields and which are from PrepareTemporalFields, mixing them makes reading this kind of confusing.",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03e2c1e_e98240a0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e484d4d0_20cce888",
       "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -295,6 +535,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f91fee55_ad7413bc",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "The problem is\nif (!result-\u003eIsJSTemporalPlain##Name())\nHow can I pass that in?\n\nIn later CLs, we will add\nIMPL_FROM_FIELDS_ABSTRACT_OPERATION(MonthDay, monthDay)\nIMPL_FROM_FIELDS_ABSTRACT_OPERATION(YearMonth, yearMonth)",
+      "parentUuid": "78eb9afa_f7d77d68",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c81f6230_4f7a69c4",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 13
@@ -306,6 +564,24 @@
       "writtenOn": "2022-03-04T23:38:24Z",
       "side": 1,
       "message": "To check my understanding, `plain_date_time` is only created for the purpose of validation, and then pulling out its fields? Not needed for this CL, but would be nice to avoid unnecessary intermediate allocations like this.",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04510775_16b909b7",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-05T04:29:10Z",
+      "side": 1,
+      "message": "The problem is temporal::BuiltinTimeZoneGetPlainDateTimeFor will internally call the observable getOffsetNanosecondsFor of the timezone\nSee https://tc39.es/proposal-temporal/#sec-temporal-builtintimezonegetplaindatetimefor\n\nSo this is not avoidable because it is an observable behavior, not purely internal.",
+      "parentUuid": "c81f6230_4f7a69c4",
       "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
