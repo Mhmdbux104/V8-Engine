@@ -4405,6 +4405,16 @@ void ParserBase<Impl>::ParseFunctionBody(
           impl()->ReportVarRedeclarationIn(conflict, inner_scope);
         }
       }
+
+      // According to ES#sec-functiondeclarationinstantiation step 27,28
+      // when hasParameterExpressions is true, we need bind var declared
+      // arguments to "arguments exotic object", so we here first declare
+      // "arguments exotic object", then var declared arguments will be
+      // initialized with "arguments exotic object"
+      if (!IsArrowFunction(kind)) {
+        function_scope->DeclareArguments(ast_value_factory());
+      }
+
       impl()->InsertShadowingVarBindingInitializers(inner_block);
     }
   }
@@ -4412,10 +4422,10 @@ void ParserBase<Impl>::ParseFunctionBody(
   ValidateFormalParameters(language_mode(), parameters,
                            allow_duplicate_parameters);
 
-  if (!IsArrowFunction(kind)) {
-    // Declare arguments after parsing the function since lexical 'arguments'
-    // masks the arguments object. Declare arguments before declaring the
-    // function var since the arguments object masks 'function arguments'.
+  // Because when arguments_ is not nullptr, we already declared
+  // "arguments exotic object" to add it into parameters, so here
+  // only declare "arguments exotic object" when arguments_ is nullptr
+  if (!IsArrowFunction(kind) && function_scope->arguments() == nullptr) {
     function_scope->DeclareArguments(ast_value_factory());
   }
 
