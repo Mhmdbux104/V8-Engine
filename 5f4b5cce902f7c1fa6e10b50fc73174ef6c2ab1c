@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b950f87_fbe56322",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516437
+      },
+      "writtenOn": "2022-03-05T06:59:11Z",
+      "side": 1,
+      "message": "Please take a look and start CQ if everything is fine, as I lack permissions.\n\nNote: \nI encounter similar problem with MapViewOfFile3 and UnmapViewOfFile2, however instead of crashing with segfault they fail [a CHECK](https://source.chromium.org/chromium/chromium/src/+/4d105cecb8d882c67fc8c33f29160155c0dbe65b:v8/src/base/virtual-address-space.cc;l\u003d331) in VirtualAddressSpaceTest.TestSubspace test. \nOS::GetLastError returns 6 in that case. It was not immediately obvious to me how to fix that.\n\n",
+      "revId": "5f4b5cce902f7c1fa6e10b50fc73174ef6c2ab1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
