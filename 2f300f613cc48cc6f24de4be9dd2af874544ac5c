@@ -45,6 +45,30 @@
       },
       "revId": "2f300f613cc48cc6f24de4be9dd2af874544ac5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4b08e3_d41be43e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4428,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-07T08:49:10Z",
+      "side": 1,
+      "message": "Done, Thanks for the review! I added `arguments_ !\u003d nullptr` check to early bailout in DeclareArguments.",
+      "parentUuid": "fe3ff0ba_603f8d46",
+      "range": {
+        "startLine": 4428,
+        "startChar": 32,
+        "endLine": 4428,
+        "endChar": 70
+      },
+      "revId": "2f300f613cc48cc6f24de4be9dd2af874544ac5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
