@@ -16,6 +16,24 @@
       "message": "PTAK",
       "revId": "dfc45a26bbf3e9b7ca6a6a75587144d590cf448f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b8726e_1a1de92f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-07T14:19:05Z",
+      "side": 1,
+      "message": "(this was supposed to mean PTAL)",
+      "parentUuid": "240990f5_8c4601d4",
+      "revId": "dfc45a26bbf3e9b7ca6a6a75587144d590cf448f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
