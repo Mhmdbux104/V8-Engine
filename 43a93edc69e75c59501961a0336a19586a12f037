@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8dee52_eec1ebca",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-07T08:34:05Z",
+      "side": 1,
+      "message": "Yeah. I added setting osr_offset_ to -1 in your guided position and other calling to Factory::CodeBuilder of setup-builtins-internal.cc, debug check passed.\nI found many calling to Factory::CodeBuilder in test directories, I\u0027ll update all of them.",
+      "parentUuid": "cac65a47_9cd9400d",
+      "range": {
+        "startLine": 562,
+        "startChar": 76,
+        "endLine": 562,
+        "endChar": 77
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ee9970_7289673b",
