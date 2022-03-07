@@ -195,6 +195,8 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   // Make sure to materialize objects before causing any allocation.
   deoptimizer->MaterializeHeapObjects();
+  BytecodeOffset deopt_exit_bytecode_offset =
+      deoptimizer->deopt_exit_bytecode_offset();
   delete deoptimizer;
 
   // Ensure the context register is updated for materialized objects.
@@ -204,7 +206,27 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   // Invalidate the underlying optimized code on eager and soft deopts.
   if (type == DeoptimizeKind::kEager || type == DeoptimizeKind::kSoft) {
-    Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
+    if (optimized_code->osr_offset() != BytecodeOffset::None().ToInt()) {
+      interpreter::BytecodeArrayIterator iterator(
+          Handle<BytecodeArray>(function->shared().GetBytecodeArray(isolate),
+                                isolate),
+          optimized_code->osr_offset());
+      // Iterate forward from current JumpLoop to the outermost JumpLoop.
+      for (; !iterator.done(); iterator.Advance()) {
+        // Deoptimize function only if deoptimizing at inside of the nesting
+        // loop.
+        if (deopt_exit_bytecode_offset.ToInt() <= iterator.current_offset()) {
+          Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
+          break;
+        }
+        if (iterator.current_bytecode() == interpreter::Bytecode::kJumpLoop &&
+            iterator.GetJumpLoopNestingLevel() == 0) {
+          break;
+        }
+      }
+    } else {
+      Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
+    }
   }
 
   return ReadOnlyRoots(isolate).undefined_value();

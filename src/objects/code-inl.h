@@ -673,6 +673,15 @@ void Code::set_inlined_bytecode_size(unsigned size) {
   RELAXED_WRITE_UINT_FIELD(*this, kInlinedBytecodeSizeOffset, size);
 }
 
+int32_t Code::osr_offset() const {
+  unsigned offset = RELAXED_READ_UINT_FIELD(*this, kOsrOffsetOffset);
+  return offset;
+}
+
+void Code::set_osr_offset(int32_t offset) {
+  RELAXED_WRITE_UINT_FIELD(*this, kOsrOffsetOffset, offset);
+}
+
 bool Code::uses_safepoint_table() const {
   return is_turbofanned() || is_maglevved() || is_wasm_code();
 }
