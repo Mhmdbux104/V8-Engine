@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7334fdf7_6dc8542e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "thanks for review!",
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3fba73_9e23d60b",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-02T14:05:02Z",
       "side": 1,
       "message": "nit: maybe add a comment why we have to store the empty string",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 62
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7747db1a_18493986",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d3fba73_9e23d60b",
       "range": {
         "startLine": 242,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "191c1ee3_f8917aa9",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0047f72e_0e6bb5d7",
+      "range": {
+        "startLine": 573,
+        "startChar": 30,
+        "endLine": 573,
+        "endChar": 48
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63465f42_fc0c75e5",
@@ -77,6 +142,30 @@
       "writtenOn": "2022-03-02T14:03:11Z",
       "side": 1,
       "message": "I think you can drop this whole branch and just do an early return:\n\n  ...\n  if (!result.already_exists) return\n  ...",
+      "range": {
+        "startLine": 713,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 10
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de2e8ae_01b8ceb3",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63465f42_fc0c75e5",
       "range": {
         "startLine": 713,
         "startChar": 0,
@@ -110,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e54fad_ce3e0a97",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Now this internalizes, so I can\u0027t",
+      "parentUuid": "f665e0f2_5b9a5679",
+      "range": {
+        "startLine": 1114,
+        "startChar": 42,
+        "endLine": 1114,
+        "endChar": 48
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93d0cebe_9d6fb7ff",
@@ -123,6 +236,24 @@
       "writtenOn": "2022-03-02T14:03:11Z",
       "side": 1,
       "message": "Maybe DHCECK that the string is in maybe_in_place_strings_ ?",
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b04db26_d9d9c7e7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Done; adding this uncovered some bugs..\n\n1) need to internalize\n2) JSPrimitiveWrapper handling\n\n-\u003e fixed those",
+      "parentUuid": "93d0cebe_9d6fb7ff",
       "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +281,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e323d1ef_e2f22063",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9760d3f5_892d7429",
+      "range": {
+        "startLine": 260,
+        "startChar": 50,
+        "endLine": 260,
+        "endChar": 73
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "438b61f5_4e3dfe86",
@@ -163,6 +318,30 @@
       "writtenOn": "2022-03-02T13:54:37Z",
       "side": 1,
       "message": "nit: could you also add second array with some repeated strings in it?",
+      "range": {
+        "startLine": 120,
+        "startChar": 6,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "3c57d2b7cbbda130e84ec91d8acf187c477e57ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5b3b50_a23ab423",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-2.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-07T08:42:24Z",
+      "side": 1,
+      "message": "Added here and also in the cctest.",
+      "parentUuid": "438b61f5_4e3dfe86",
       "range": {
         "startLine": 120,
         "startChar": 6,
