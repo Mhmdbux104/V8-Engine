@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a85e080_6dba98c0",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-07T08:11:10Z",
+      "side": 1,
+      "message": "Nice, looks like the bug fixing simplified this a lot.",
+      "range": {
+        "startLine": 758,
+        "startChar": 2,
+        "endLine": 760,
+        "endChar": 66
+      },
+      "revId": "2f300f613cc48cc6f24de4be9dd2af874544ac5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3ff0ba_603f8d46",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 4428,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-07T08:11:10Z",
+      "side": 1,
+      "message": "I wonder, maybe it\u0027d be simpler to add an `arguments_ !\u003d nullptr` early bailout in DeclareArguments? If not, then possibly we should add a DCHECK_NULL(arguments_) there?",
+      "range": {
+        "startLine": 4428,
+        "startChar": 32,
+        "endLine": 4428,
+        "endChar": 70
+      },
+      "revId": "2f300f613cc48cc6f24de4be9dd2af874544ac5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
