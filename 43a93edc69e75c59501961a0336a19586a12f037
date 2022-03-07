@@ -164,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d65dbe_f6cd71be",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-07T07:59:24Z",
+      "side": 1,
+      "message": "Thanks! The failure seems not related to signed or unsigned comparison.\nThe failure message is https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;drc\u003d7f5c3f7b81e3e0ba4bd14c83cdca482c17638987;l\u003d4097\n\"The Isolate is incompatible with the embedded blob...... \"\nI guess it means the (use new source code to construct) Isolate is incompatible with the (old) embedded blob.\n\nI looked inside, compared default value 0 and -1, the difference is https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate.cc;drc\u003d7f5c3f7b81e3e0ba4bd14c83cdca482c17638987;l\u003d450\nhash \u003d base::hash_combine(hash, size_t{code_ptr[j]});\nIf the default value is 0, combined hash value is same as before, if the default value is -1, combined hash value changes.\nIsolate::HashIsolateForEmbeddedBlob() was called twice, the first one use new constructed (by code-generator.cc) code object to calculate hash. The second one seems use the existing embedded blob to calculate hash.\n\nI\u0027m investigating the failure, please teach me if you have any guidance.",
+      "parentUuid": "d5c27551_ba081565",
+      "range": {
+        "startLine": 562,
+        "startChar": 76,
+        "endLine": 562,
+        "endChar": 77
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ee9970_7289673b",
