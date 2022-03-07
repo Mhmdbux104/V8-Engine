@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9837d264_678fca10",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-07T08:36:13Z",
+      "side": 1,
+      "message": "are you calling set_osr_offset, or updating Factory::CodeBuilder\u0027s osr_offset_ initialisation? The latter would be simpler.",
+      "parentUuid": "2c8dee52_eec1ebca",
+      "range": {
+        "startLine": 562,
+        "startChar": 76,
+        "endLine": 562,
+        "endChar": 77
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ee9970_7289673b",
