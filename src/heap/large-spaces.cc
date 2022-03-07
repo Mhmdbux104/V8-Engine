@@ -58,7 +58,7 @@ Address LargePage::GetAddressToShrink(Address object_address,
   }
   size_t used_size = ::RoundUp((object_address - address()) + object_size,
                                MemoryAllocator::GetCommitPageSize());
-  if (used_size < CommittedPhysicalMemory()) {
+  if (used_size < size()) {
     return address() + used_size;
   }
   return 0;
