@@ -52,12 +52,17 @@ bool SemiSpace::EnsureCurrentCapacity() {
     // Free all overallocated pages which are behind current_page.
     while (current_page) {
       MemoryChunk* next_current = current_page->list_node().next();
+      // Promoted pages contain live objects and should not be discarded.
+      DCHECK(!current_page->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
+      DCHECK_NE(current_page, current_page_);
       memory_chunk_list_.Remove(current_page);
       // Clear new space flags to avoid this page being treated as a new
       // space page that is potentially being swept.
       current_page->ClearFlags(Page::kIsInYoungGenerationMask);
       heap()->memory_allocator()->Free(MemoryAllocator::kConcurrentlyAndPool,
                                        current_page);
+      DCHECK_GE(current_capacity_, Page::kPageSize);
+      current_capacity_ -= Page::kPageSize;
       current_page = next_current;
     }
 
@@ -458,6 +463,7 @@ void NewSpace::Shrink() {
 }
 
 bool NewSpace::Rebalance() {
+  SLOW_DCHECK(to_space_.ContainsSlow(allocation_info_->top()));
   // Order here is important to make use of the page pool.
   return to_space_.EnsureCurrentCapacity() &&
          from_space_.EnsureCurrentCapacity();
