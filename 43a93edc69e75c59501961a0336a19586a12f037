@@ -284,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8a4a7d_cb0d4d8c",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-07T10:22:07Z",
+      "side": 1,
+      "message": "Yes this is perfect, I like that it also cleans up the condition here. Thanks!",
+      "parentUuid": "6297a2c7_e7a4df4a",
+      "range": {
+        "startLine": 562,
+        "startChar": 76,
+        "endLine": 562,
+        "endChar": 77
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ee9970_7289673b",
