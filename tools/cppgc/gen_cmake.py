@@ -85,134 +85,134 @@ OPS = (
 
 
 class UnsupportedOperation(Exception):
-    pass
+  pass
 
 
 class V8GNTransformer(object):
-    """
+  """
     Traverse GN parse-tree and build resulting object.
     """
-    def __init__(self, builder, filtered_targets):
-        self.builder = builder
-        self.filtered_targets = filtered_targets
-        self.current_target = None
 
-    def Traverse(self, tree):
-        self.builder.BuildPrologue()
-        self.TraverseTargets(tree)
-        self.builder.BuildEpilogue()
+  def __init__(self, builder, filtered_targets):
+    self.builder = builder
+    self.filtered_targets = filtered_targets
+    self.current_target = None
 
-    def TraverseTargets(self, tree):
-        'Traverse top level GN targets and call the builder functions'
-        for stmt in tree.children:
-            if stmt.data != 'call':
-                continue
-            target_type = stmt.children[0]
-            if target_type not in V8_TARGET_TYPES:
-                continue
-            target = stmt.children[1].children[0].strip('\"')
-            if target not in self.filtered_targets:
-                continue
-            self.current_target = target
-            self._Target(target_type, target, stmt.children[2].children)
+  def Traverse(self, tree):
+    self.builder.BuildPrologue()
+    self.TraverseTargets(tree)
+    self.builder.BuildEpilogue()
 
-    def _Target(self, target_type, target, stmts):
-        stmts = self._StatementList(stmts)
-        return self.builder.BuildTarget(target_type, target, stmts)
+  def TraverseTargets(self, tree):
+    'Traverse top level GN targets and call the builder functions'
+    for stmt in tree.children:
+      if stmt.data != 'call':
+        continue
+      target_type = stmt.children[0]
+      if target_type not in V8_TARGET_TYPES:
+        continue
+      target = stmt.children[1].children[0].strip('\"')
+      if target not in self.filtered_targets:
+        continue
+      self.current_target = target
+      self._Target(target_type, target, stmt.children[2].children)
 
-    def _StatementList(self, stmts):
-        built_stmts = []
-        for stmt in stmts:
-            built_stmts.append(self._Statement(stmt))
-        return [stmt for stmt in built_stmts if stmt]
+  def _Target(self, target_type, target, stmts):
+    stmts = self._StatementList(stmts)
+    return self.builder.BuildTarget(target_type, target, stmts)
 
-    def _Statement(self, stmt):
-        # Handle only interesting gn statements.
-        with suppress(KeyError):
-            return self.STATEMENTS[stmt.data](self, *stmt.children)
+  def _StatementList(self, stmts):
+    built_stmts = []
+    for stmt in stmts:
+      built_stmts.append(self._Statement(stmt))
+    return [stmt for stmt in built_stmts if stmt]
 
-    def _Assignment(self, left, op, right):
-        return self.ASSIGN_TYPES[op.data](self, left, right)
+  def _Statement(self, stmt):
+    # Handle only interesting gn statements.
+    with suppress(KeyError):
+      return self.STATEMENTS[stmt.data](self, *stmt.children)
 
-    def _AssignEq(self, left, right):
-        if left == 'sources':
-            return self.builder.BuildSourcesList(
-                self.current_target, [str(token) for token in right.children])
+  def _Assignment(self, left, op, right):
+    return self.ASSIGN_TYPES[op.data](self, left, right)
 
-    def _AssignAdd(self, left, right):
-        if left == 'sources':
-            return self.builder.BuildAppendSources(
-                self.current_target, [str(token) for token in right.children])
+  def _AssignEq(self, left, right):
+    if left == 'sources':
+      return self.builder.BuildSourcesList(
+          self.current_target, [str(token) for token in right.children])
 
-    def _AssignSub(self, left, right):
-        if left == 'sources':
-            return self.builder.BuildRemoveSources(
-                self.current_target, [str(token) for token in right.children])
+  def _AssignAdd(self, left, right):
+    if left == 'sources':
+      return self.builder.BuildAppendSources(
+          self.current_target, [str(token) for token in right.children])
 
-    def _Condition(self, cond_expr, then_stmts, else_stmts=None):
-        'Visit GN condition: if (cond) {then_stmts} else {else_stmts}'
-        cond_expr = self._Expr(cond_expr)
-        then_stmts = self._StatementList(then_stmts.children)
-        if not then_stmts:
-            # Ignore conditions with empty then stmts.
-            return
-        if else_stmts is None:
-            return self.builder.BuildCondition(cond_expr, then_stmts)
-        elif else_stmts.data == 'condition':
-            else_cond = self._Condition(*else_stmts.children)
-            return self.builder.BuildConditionWithElseCond(
-                cond_expr, then_stmts, else_cond)
-        else:
-            assert 'statement_list' == else_stmts.data
-            else_stmts = self._StatementList(else_stmts.children)
-            return self.builder.BuildConditionWithElseStmts(
-                cond_expr, then_stmts, else_stmts)
+  def _AssignSub(self, left, right):
+    if left == 'sources':
+      return self.builder.BuildRemoveSources(
+          self.current_target, [str(token) for token in right.children])
 
-    def _Expr(self, expr):
-        'Post-order traverse expression trees'
-        if isinstance(expr, lark.Token):
-            if expr.type == 'IDENTIFIER':
-                return self.builder.BuildIdentifier(str(expr))
-            elif expr.type == 'INTEGER':
-                return self.builder.BuildInteger(str(expr))
-            else:
-                return self.builder.BuildString(str(expr))
-        if expr.data == 'par_expr':
-            return self.builder.BuildParenthesizedOperation(
-                self._Expr(*expr.children))
-        if expr.data not in OPS:
-            raise UnsupportedOperation(
-                f'The operator "{expr.data}" is not supported')
-        if len(expr.children) == 1:
-            return self._UnaryExpr(expr.data, *expr.children)
-        if len(expr.children) == 2:
-            return self._BinaryExpr(expr.data, *expr.children)
-        raise UnsupportedOperation(f'Unsupported arity {len(expr.children)}')
+  def _Condition(self, cond_expr, then_stmts, else_stmts=None):
+    'Visit GN condition: if (cond) {then_stmts} else {else_stmts}'
+    cond_expr = self._Expr(cond_expr)
+    then_stmts = self._StatementList(then_stmts.children)
+    if not then_stmts:
+      # Ignore conditions with empty then stmts.
+      return
+    if else_stmts is None:
+      return self.builder.BuildCondition(cond_expr, then_stmts)
+    elif else_stmts.data == 'condition':
+      else_cond = self._Condition(*else_stmts.children)
+      return self.builder.BuildConditionWithElseCond(cond_expr, then_stmts,
+                                                     else_cond)
+    else:
+      assert 'statement_list' == else_stmts.data
+      else_stmts = self._StatementList(else_stmts.children)
+      return self.builder.BuildConditionWithElseStmts(cond_expr, then_stmts,
+                                                      else_stmts)
 
-    def _UnaryExpr(self, op, right):
-        right = self._Expr(right)
-        return self.builder.BuildUnaryOperation(op, right)
+  def _Expr(self, expr):
+    'Post-order traverse expression trees'
+    if isinstance(expr, lark.Token):
+      if expr.type == 'IDENTIFIER':
+        return self.builder.BuildIdentifier(str(expr))
+      elif expr.type == 'INTEGER':
+        return self.builder.BuildInteger(str(expr))
+      else:
+        return self.builder.BuildString(str(expr))
+    if expr.data == 'par_expr':
+      return self.builder.BuildParenthesizedOperation(
+          self._Expr(*expr.children))
+    if expr.data not in OPS:
+      raise UnsupportedOperation(f'The operator "{expr.data}" is not supported')
+    if len(expr.children) == 1:
+      return self._UnaryExpr(expr.data, *expr.children)
+    if len(expr.children) == 2:
+      return self._BinaryExpr(expr.data, *expr.children)
+    raise UnsupportedOperation(f'Unsupported arity {len(expr.children)}')
 
-    def _BinaryExpr(self, op, left, right):
-        left = self._Expr(left)
-        right = self._Expr(right)
-        return self.builder.BuildBinaryOperation(left, op, right)
+  def _UnaryExpr(self, op, right):
+    right = self._Expr(right)
+    return self.builder.BuildUnaryOperation(op, right)
 
-    STATEMENTS = {
-        'assignment': _Assignment,
-        'condition': _Condition,
-    }
+  def _BinaryExpr(self, op, left, right):
+    left = self._Expr(left)
+    right = self._Expr(right)
+    return self.builder.BuildBinaryOperation(left, op, right)
 
-    ASSIGN_TYPES = {
-        'asgn_op': _AssignEq,
-        'asgn_add_op': _AssignAdd,
-        'asgn_sub_op': _AssignSub,
-    }
+  STATEMENTS = {
+      'assignment': _Assignment,
+      'condition': _Condition,
+  }
+
+  ASSIGN_TYPES = {
+      'asgn_op': _AssignEq,
+      'asgn_add_op': _AssignAdd,
+      'asgn_sub_op': _AssignSub,
+  }
 
 
 TARGETS = {
     'v8_libbase': 'lib',
-    'v8_cppgc_shared': 'lib',
+    'v8_heap_base': 'lib',
     'cppgc_base': 'lib',
     'cppgc_standalone': 'sample',
     'cppgc_unittests_sources': 'tests',
@@ -221,15 +221,16 @@ TARGETS = {
 
 
 class CMakeBuilder(object):
-    """
+  """
     Builder that produces the main CMakeLists.txt.
     """
-    def __init__(self):
-        self.result = []
-        self.source_sets = {}
 
-    def BuildPrologue(self):
-        self.result.append(f"""
+  def __init__(self):
+    self.result = []
+    self.source_sets = {}
+
+  def BuildPrologue(self):
+    self.result.append(f"""
 # Copyright {datetime.now().year} the V8 project authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -311,115 +312,118 @@ if(NOT googletest_POPULATED)
 endif()
 """)
 
-    def BuildEpilogue(self):
-        self.result.extend(
-            self._GenTargetString(target, sets)
-            for target, sets in self.source_sets.items())
-        self.result.append("\ninstall(TARGETS cppgc)")
+  def BuildEpilogue(self):
+    self.result.extend(
+        self._GenTargetString(target, sets)
+        for target, sets in self.source_sets.items())
+    self.result.append("\ninstall(TARGETS cppgc)")
 
-    def BuildTarget(self, target_type, target, rules):
-        # Don't generate CMake targets yet, defer it to build_epilogue.
-        comment = f"""
+  def BuildTarget(self, target_type, target, rules):
+    # Don't generate CMake targets yet, defer it to build_epilogue.
+    comment = f"""
 #===============================================================================
 # {self._CMakeTarget(target)} sources.
 #==============================================================================="""
-        self.result.append(comment)
-        self.result.extend(rules)
-        self.source_sets.setdefault(
-            TARGETS[target], []).append('${' + self._SourceVar(target) + '}')
+    self.result.append(comment)
+    self.result.extend(rules)
+    self.source_sets.setdefault(TARGETS[target],
+                                []).append('${' + self._SourceVar(target) + '}')
 
-    def BuildSourcesList(self, target, sources):
-        sources = self._ExpandSources(target, sources)
-        return f'set({self._SourceVar(target)} {sources})'
+  def BuildSourcesList(self, target, sources):
+    sources = self._ExpandSources(target, sources)
+    return f'set({self._SourceVar(target)} {sources})'
 
-    def BuildAppendSources(self, target, sources):
-        sources = self._ExpandSources(target, sources)
-        return f'list(APPEND {self._SourceVar(target)} {sources})'
+  def BuildAppendSources(self, target, sources):
+    sources = self._ExpandSources(target, sources)
+    return f'list(APPEND {self._SourceVar(target)} {sources})'
 
-    def BuildRemoveSources(self, target, sources):
-        sources = self._ExpandSources(target, sources)
-        return f'list(REMOVE_ITEM {self._SourceVar(target)} {sources})'
+  def BuildRemoveSources(self, target, sources):
+    sources = self._ExpandSources(target, sources)
+    return f'list(REMOVE_ITEM {self._SourceVar(target)} {sources})'
 
-    def BuildCondition(self, cond, then_stmts):
-        return f"""
+  def BuildCondition(self, cond, then_stmts):
+    return f"""
 if({cond})
   {' '.join(then_stmts)}
 endif()
         """.strip()
 
-    def BuildConditionWithElseStmts(self, cond, then_stmts, else_stmts):
-        return f"""
+  def BuildConditionWithElseStmts(self, cond, then_stmts, else_stmts):
+    return f"""
 if({cond})
   {' '.join(then_stmts)}
 {'else() ' + ' '.join(else_stmts)}
 endif()
         """.strip()
 
-    def BuildConditionWithElseCond(self, cond, then_stmts, else_cond):
-        return f"""
+  def BuildConditionWithElseCond(self, cond, then_stmts, else_cond):
+    return f"""
 if({cond})
   {' '.join(then_stmts)}
 else{else_cond}
         """.strip()
 
-    def BuildParenthesizedOperation(self, operation):
-        return ''.join(['(', operation, ')'])
+  def BuildParenthesizedOperation(self, operation):
+    return ''.join(['(', operation, ')'])
 
-    def BuildUnaryOperation(self, op, right):
-        OPS = {
-            'neg': 'NOT',
-        }
-        return ' '.join([OPS[op], right])
+  def BuildUnaryOperation(self, op, right):
+    OPS = {
+        'neg': 'NOT',
+    }
+    return ' '.join([OPS[op], right])
 
-    def BuildBinaryOperation(self, left, op, right):
-        if op == 'ne':
-            neg_result = self.BuildBinaryOperation(left, 'eq', right)
-            return self.BuildUnaryOperation('neg', neg_result)
-        OPS = {
-            'eq': 'STREQUAL',
-            'le': 'LESS_EQUAL',
-            'lt': 'LESS',
-            'ge': 'GREATER_EQUAL',
-            'gt': 'GREATER',
-            'and': 'AND',
-            'or': 'OR',
-        }
-        return ' '.join([left, OPS[op], right])
+  def BuildBinaryOperation(self, left, op, right):
+    if op == 'ne':
+      neg_result = self.BuildBinaryOperation(left, 'eq', right)
+      return self.BuildUnaryOperation('neg', neg_result)
+    OPS = {
+        'eq': 'STREQUAL',
+        'le': 'LESS_EQUAL',
+        'lt': 'LESS',
+        'ge': 'GREATER_EQUAL',
+        'gt': 'GREATER',
+        'and': 'AND',
+        'or': 'OR',
+    }
+    return ' '.join([left, OPS[op], right])
 
-    def BuildIdentifier(self, token):
-        return self._CMakeVarRef(token)
+  def BuildIdentifier(self, token):
+    return self._CMakeVarRef(token)
 
-    def BuildInteger(self, integer):
-        return integer
+  def BuildInteger(self, integer):
+    return integer
 
-    def BuildString(self, string):
-        return string
+  def BuildString(self, string):
+    return string
 
-    def GetResult(self):
-        return '\n'.join(self.result)
+  def GetResult(self):
+    return '\n'.join(self.result)
 
-    @staticmethod
-    def _GenTargetString(target_type, source_sets):
-        Target = namedtuple('Target', 'name cmake deps desc')
-        CMAKE_TARGETS = {
-            'lib':
-            Target(name='cppgc',
-                   cmake='add_library',
-                   deps=['Threads::Threads'],
-                   desc='Main library'),
-            'sample':
-            Target(name='cppgc_hello_world',
-                   cmake='add_executable',
-                   deps=['cppgc'],
-                   desc='Example'),
-            'tests':
-            Target(name='cppgc_unittests',
-                   cmake='add_executable',
-                   deps=['cppgc', 'gtest', 'gmock'],
-                   desc='Unittests')
-        }
-        target = CMAKE_TARGETS[target_type]
-        return f"""
+  @staticmethod
+  def _GenTargetString(target_type, source_sets):
+    Target = namedtuple('Target', 'name cmake deps desc')
+    CMAKE_TARGETS = {
+        'lib':
+            Target(
+                name='cppgc',
+                cmake='add_library',
+                deps=['Threads::Threads'],
+                desc='Main library'),
+        'sample':
+            Target(
+                name='cppgc_hello_world',
+                cmake='add_executable',
+                deps=['cppgc'],
+                desc='Example'),
+        'tests':
+            Target(
+                name='cppgc_unittests',
+                cmake='add_executable',
+                deps=['cppgc', 'gtest', 'gmock'],
+                desc='Unittests')
+    }
+    target = CMAKE_TARGETS[target_type]
+    return f"""
 # {target.desc} target.
 {target.cmake}({target.name} {' '.join(source_sets)})
 
@@ -441,82 +445,81 @@ if(CPPGC_ENABLE_YOUNG_GENERATION)
   target_compile_definitions({target.name} PRIVATE "-DCPPGC_YOUNG_GENERATION")
 endif()"""
 
-    @staticmethod
-    def _ExpandSources(target, sources):
-        if TARGETS[target] == 'tests':
-            sources = ['\"test/unittests/' + s[1:] for s in sources]
-        return ' '.join(sources)
+  @staticmethod
+  def _ExpandSources(target, sources):
+    if TARGETS[target] == 'tests':
+      sources = ['\"test/unittests/' + s[1:] for s in sources]
+    return ' '.join(sources)
 
-    @staticmethod
-    def _SourceVar(target):
-        return CMakeBuilder._CMakeVar(target) + '_SOURCES'
+  @staticmethod
+  def _SourceVar(target):
+    return CMakeBuilder._CMakeVar(target) + '_SOURCES'
 
-    @staticmethod
-    def _CMakeVar(var):
-        return var.replace('v8_', '').upper()
+  @staticmethod
+  def _CMakeVar(var):
+    return var.replace('v8_', '').upper()
 
-    @staticmethod
-    def _CMakeTarget(var):
-        return var.replace('v8_', '')
+  @staticmethod
+  def _CMakeTarget(var):
+    return var.replace('v8_', '')
 
-    @staticmethod
-    def _CMakeVarRef(var):
-        return '\"${' + CMakeBuilder._CMakeVar(var) + '}"'
+  @staticmethod
+  def _CMakeVarRef(var):
+    return '\"${' + CMakeBuilder._CMakeVar(var) + '}"'
 
 
 def FormatCMake(contents):
-    from cmake_format import configuration, lexer, parse, formatter
-    cfg = configuration.Configuration()
-    tokens = lexer.tokenize(contents)
-    parse_tree = parse.parse(tokens)
-    box_tree = formatter.layout_tree(parse_tree, cfg)
-    return formatter.write_tree(box_tree, cfg, contents)
+  from cmake_format import configuration, lexer, parse, formatter
+  cfg = configuration.Configuration()
+  tokens = lexer.tokenize(contents)
+  parse_tree = parse.parse(tokens)
+  box_tree = formatter.layout_tree(parse_tree, cfg)
+  return formatter.write_tree(box_tree, cfg, contents)
 
 
 def SaveContents(contents, outfile):
-    if outfile == '-':
-        return print(contents)
-    with open(outfile, 'w+') as ofile:
-        ofile.write(contents)
+  if outfile == '-':
+    return print(contents)
+  with open(outfile, 'w+') as ofile:
+    ofile.write(contents)
 
 
 def ParseGN(contents):
-    parser = lark.Lark(GN_GRAMMAR, parser='lalr', start='file')
-    return parser.parse(contents)
+  parser = lark.Lark(GN_GRAMMAR, parser='lalr', start='file')
+  return parser.parse(contents)
 
 
 def ParseGNFile(filename):
-    with open(filename, 'r') as file:
-        contents = file.read()
-        return ParseGN(contents)
+  with open(filename, 'r') as file:
+    contents = file.read()
+    return ParseGN(contents)
 
 
 def GenCMake(main_gn, test_gn, outfile):
-    tree = ParseGNFile(main_gn)
-    tree.children.extend(ParseGNFile(test_gn).children)
-    builder = CMakeBuilder()
-    V8GNTransformer(builder, TARGETS.keys()).Traverse(tree)
-    result = FormatCMake(builder.GetResult())
-    SaveContents(result, outfile)
+  tree = ParseGNFile(main_gn)
+  tree.children.extend(ParseGNFile(test_gn).children)
+  builder = CMakeBuilder()
+  V8GNTransformer(builder, TARGETS.keys()).Traverse(tree)
+  result = FormatCMake(builder.GetResult())
+  SaveContents(result, outfile)
 
 
 def Main():
-    arg_parser = argparse.ArgumentParser(
-        description=
-        'Generate CMake from the main GN file for targets needed to build CppGC.'
-    )
-    arg_parser.add_argument('--out', help='output CMake filename', default='-')
-    arg_parser.add_argument('--main-gn',
-                            help='main BUILD.gn input file',
-                            default='BUILD.gn')
-    arg_parser.add_argument('--test-gn',
-                            help='unittest BUILD.gn input file',
-                            default='test/unittests/BUILD.gn')
-    args = arg_parser.parse_args()
+  arg_parser = argparse.ArgumentParser(
+      description='Generate CMake from the main GN file for targets needed to build CppGC.'
+  )
+  arg_parser.add_argument('--out', help='output CMake filename', default='-')
+  arg_parser.add_argument(
+      '--main-gn', help='main BUILD.gn input file', default='BUILD.gn')
+  arg_parser.add_argument(
+      '--test-gn',
+      help='unittest BUILD.gn input file',
+      default='test/unittests/BUILD.gn')
+  args = arg_parser.parse_args()
 
-    GenCMake(args.main_gn, args.test_gn, args.out)
-    return 0
+  GenCMake(args.main_gn, args.test_gn, args.out)
+  return 0
 
 
 if __name__ == '__main__':
-    sys.exit(Main())
+  sys.exit(Main())
