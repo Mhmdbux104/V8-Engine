@@ -6105,16 +6105,16 @@ TEST(UncommitUnusedLargeObjectMemory) {
                 chunk->owner_identity() == LO_SPACE);
 
   intptr_t size_before = array->Size();
-  size_t committed_memory_before = chunk->CommittedPhysicalMemory();
+  size_t committed_memory_before = chunk->size();
 
   array->Shrink(isolate, 1);
   CHECK(array->Size() < size_before);
 
   CcTest::CollectAllGarbage();
-  CHECK(chunk->CommittedPhysicalMemory() < committed_memory_before);
+  CHECK(chunk->size() < committed_memory_before);
   size_t shrinked_size = RoundUp(
       (array->address() - chunk->address()) + array->Size(), CommitPageSize());
-  CHECK_EQ(shrinked_size, chunk->CommittedPhysicalMemory());
+  CHECK_EQ(shrinked_size, chunk->size());
 }
 
 template <RememberedSetType direction>
