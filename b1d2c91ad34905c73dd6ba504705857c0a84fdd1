@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec1ab7a_213c87cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-07T14:47:43Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "b1d2c91ad34905c73dd6ba504705857c0a84fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14c5bf6_7dcd61a8",
+        "filename": "src/runtime/runtime-bigint.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-07T14:47:43Z",
+      "side": 1,
+      "message": "While you are here (and below), we almost never need to keep Handle\u003cSmi\u003e, so please consider changing CONVERT_ARG_HANDLE_CHECKED(Smi, ... to  args.smi_value_at(...).",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "b1d2c91ad34905c73dd6ba504705857c0a84fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
