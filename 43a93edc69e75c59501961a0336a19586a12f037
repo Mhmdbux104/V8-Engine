@@ -260,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6297a2c7_e7a4df4a",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-07T09:33:57Z",
+      "side": 1,
+      "message": "Thanks! Yes, updating Factory::CodeBuilder\u0027s osr_offset_ initialization is simpler. I used BytecodeOffset::None().ToInt() as initial value and changed type of osr_offset from unsigned to int32_t.\nI didn\u0027t new create kInvalidOsrOffset, reused invalid bytecode offset BytecodeOffset::None().ToInt() as invalid osr offset, is it ok?",
+      "parentUuid": "9837d264_678fca10",
+      "range": {
+        "startLine": 562,
+        "startChar": 76,
+        "endLine": 562,
+        "endChar": 77
+      },
+      "revId": "43a93edc69e75c59501961a0336a19586a12f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ee9970_7289673b",
