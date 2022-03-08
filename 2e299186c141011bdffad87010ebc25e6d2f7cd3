@@ -51,6 +51,24 @@
       "parentUuid": "f80df3d4_fa183bd0",
       "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4f72a7_e52f0178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T09:22:10Z",
+      "side": 1,
+      "message": "I think this is a different counter than what AccountCommitted/AccountUncommitted increments, so I suspect the fix makes sense. But let\u0027s indeed merge the external CL first to avoid conflicts.",
+      "parentUuid": "ccdc5590_3004ee11",
+      "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
