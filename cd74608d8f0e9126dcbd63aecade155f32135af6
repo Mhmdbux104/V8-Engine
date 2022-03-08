@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32ca2b02_b3b8ca5f",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T10:22:32Z",
+      "side": 1,
+      "message": "I think the problem is that the getters are in the header file and therefore inlined into the embedders cc file which means that the fields need to be exported.",
+      "parentUuid": "4de76701_64dbc561",
+      "revId": "cd74608d8f0e9126dcbd63aecade155f32135af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42c4a79a_836b3c5b",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
