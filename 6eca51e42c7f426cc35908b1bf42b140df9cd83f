@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f647be_b1deb2bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-08T09:03:17Z",
+      "side": 1,
+      "message": "This duplicates a lot of code from ArrayLiteral. I think the cleaner approach would be a larger refactoring: move depth, flags, ComputeFlags, BuildBoilerplateDescription, etc. out of ArrayLiteral and ObjectLiteral, and into helpers in bytecode-generator.cc.\n\nThen, you could have array_literals_/object_literals_ be instead lists of some sort of LiteralBoilerplateBuilder which stores the necessary fields (for ArrayLiteralBoilerplate, that\u0027d be elements + first_spread_index), which you create either from an ArrayLiteral or from a ZonePtr\u003cExpression*\u003e list, as appropriate.\n\nThe remaining comments are nits, they might not be up-to-date by the time you do the above refactoring.",
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a65e13b_40db5686",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-08T09:03:17Z",
+      "side": 1,
+      "message": "nit: add `// static`",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 4
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde9aa3c_dd84780b",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-08T09:03:17Z",
+      "side": 1,
+      "message": "it might be cleaner to create a small \"DepthAndFlags\" struct that this function returns, rather than using this many output parameters.",
+      "range": {
+        "startLine": 527,
+        "startChar": 58,
+        "endLine": 528,
+        "endChar": 71
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bb2817_20b25f5e",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-08T09:03:17Z",
+      "side": 1,
+      "message": "could you initialise this in GetDepthAndFlags please, so that callers don\u0027t have to worry about initialising it correctly?",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 47
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20a1119_184b3d4c",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-08T09:03:17Z",
+      "side": 1,
+      "message": "instead of calculating and passing in constants_length here, could you calculate and pass in first_spread_index, and have constant_length as an output parameter?\n\nIf you did this, you could also initialise is_simple inside of GetDepthAndFlags, instead of relying on it being correctly initialised outside of it.",
+      "range": {
+        "startLine": 632,
+        "startChar": 25,
+        "endLine": 632,
+        "endChar": 41
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
