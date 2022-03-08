@@ -95,6 +95,9 @@ V8_WARN_UNUSED_RESULT Handle<String> UnitToString(Isolate* isolate, Unit unit);
 // #sec-temporal-totemporaldisambiguation
 enum class Disambiguation { kCompatible, kEarlier, kLater, kReject };
 
+// #sec-temporal-toshowcalendaroption
+enum class ShowCalendar { kAuto, kAlways, kNever };
+
 // ISO8601 String Parsing
 
 // #sec-temporal-parsetemporalcalendarstring
@@ -1640,6 +1643,93 @@ MaybeHandle<String> FormatTimeZoneOffsetString(Isolate* isolate,
   }
   // 12. Return the string-concatenation of sign, h, the code unit 0x003A
   // (COLON), m, and post.
+  return builder.Finish();
+}
+
+// #sec-temporal-padisoyear
+void PadISOYear(IncrementalStringBuilder* builder, int32_t y) {
+  // 1. Assert: y is an integer.
+  // 2. If y > 999 and y ≤ 9999, then
+  if (y > 999 && y <= 9999) {
+    // a. Return y formatted as a four-digit decimal number.
+    builder->AppendInt(y);
+    return;
+  }
+  // 3. If y ≥ 0, let yearSign be "+"; otherwise, let yearSign be "-".
+  if (y >= 0) {
+    builder->AppendCStringLiteral("+");
+  } else {
+    builder->AppendCStringLiteral("-");
+  }
+  // 4. Let year be abs(y), formatted as a six-digit decimal number, padded to
+  // the left with zeroes as necessary.
+  y = std::abs(y);
+  if (y < 10) {
+    builder->AppendCStringLiteral("00000");
+  } else if (y < 100) {
+    builder->AppendCStringLiteral("0000");
+  } else if (y < 1000) {
+    builder->AppendCStringLiteral("000");
+  } else if (y < 10000) {
+    builder->AppendCStringLiteral("00");
+  } else if (y < 100000) {
+    builder->AppendCStringLiteral("0");
+  }
+  builder->AppendInt(y);
+}
+
+// #sec-temporal-formatcalendarannotation
+MaybeHandle<String> FormatCalendarAnnotation(Isolate* isolate,
+                                             Handle<String> id,
+                                             ShowCalendar show_calendar) {
+  IncrementalStringBuilder builder(isolate);
+  // 1.Assert: showCalendar is "auto", "always", or "never".
+  // 2. If showCalendar is "never", return the empty String.
+  if (show_calendar == ShowCalendar::kNever) {
+    return builder.Finish();
+  }
+  // 3. If showCalendar is "auto" and id is "iso8601", return the empty String.
+  if (show_calendar == ShowCalendar::kAuto &&
+      String::Equals(isolate, id, isolate->factory()->iso8601_string())) {
+    return builder.Finish();
+  }
+  // 4. Return the string-concatenation of "[u-ca=", id, and "]".
+  builder.AppendCStringLiteral("[u-ca=");
+  builder.AppendString(id);
+  builder.AppendCStringLiteral("]");
+  return builder.Finish();
+}
+
+// #sec-temporal-temporaldatetostring
+MaybeHandle<String> TemporalDateToString(Isolate* isolate, int32_t iso_year,
+                                         int32_t iso_month, int32_t iso_day,
+                                         Handle<String> calendar_id,
+                                         ShowCalendar show_calendar) {
+  IncrementalStringBuilder builder(isolate);
+  // 1. Assert: Type(temporalDate) is Object.
+  // 2. Assert: temporalDate has an [[InitializedTemporalDate]] internal slot.
+  // 6. Let calendarID be ? ToString(temporalDate.[[Calendar]]).
+  // 3. Let year be ! PadISOYear(temporalDate.[[ISOYear]]).
+  PadISOYear(&builder, iso_year);
+  // 4. Let month be temporalDate.[[ISOMonth]] formatted as a two-digit
+  // decimal number, padded to the left with a zero if necessary.
+  builder.AppendCString((iso_month < 10) ? "-0" : "-");
+  builder.AppendInt(iso_month);
+  // 5. Let day be temporalDate.[[ISODay]] formatted as a two-digit
+  // decimal number, padded to the left with a zero if necessary.
+  builder.AppendCString((iso_day < 10) ? "-0" : "-");
+  builder.AppendInt(iso_day);
+
+  // 7. Let calendar be ! FormatCalendarAnnotation(calendarID,
+  // showCalendar).
+  Handle<String> calendar_string;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_string,
+      FormatCalendarAnnotation(isolate, calendar_id, show_calendar), String);
+  // 8. Return the string-concatenation of year, the code unit 0x002D
+  // (HYPHEN-MINUS), month, the code unit 0x002D (HYPHEN-MINUS), day, and
+  // calendar.
+  builder.AppendString(calendar_string);
   return builder.Finish();
 }
 
@@ -4012,6 +4102,21 @@ MaybeHandle<JSReceiver> JSTemporalPlainDate::GetISOFields(
   DEFINE_INT_FIELD(fields, isoYear, iso_year, temporal_date)
   // 8. Return fields.
   return fields;
+}
+
+// #sec-temporal.plaindate.prototype.tojson
+MaybeHandle<String> JSTemporalPlainDate::ToJSON(
+    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date) {
+  Handle<String> calendar_id;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_id,
+      Object::ToString(isolate,
+                       Handle<JSReceiver>(temporal_date->calendar(), isolate)),
+      String);
+  // #sec-temporal.plaindate.prototype.tolocalestring
+  return TemporalDateToString(
+      isolate, temporal_date->iso_year(), temporal_date->iso_month(),
+      temporal_date->iso_day(), calendar_id, ShowCalendar::kAuto);
 }
 
 // #sec-temporal-createtemporaldatetime
