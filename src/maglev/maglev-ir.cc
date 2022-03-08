@@ -54,7 +54,10 @@ void DefineAsFixed(MaglevVregAllocationState* vreg_state, Node* node,
                                 vreg_state->AllocateVirtualRegister());
 }
 
-void DefineSameAsFirst(MaglevVregAllocationState* vreg_state, Node* node) {
+// TODO(victorgomes): Use this for smi binary operation and remove attribute
+// [[maybe_unused]].
+[[maybe_unused]] void DefineSameAsFirst(MaglevVregAllocationState* vreg_state,
+                                        Node* node) {
   node->result().SetUnallocated(vreg_state->AllocateVirtualRegister(), 0);
 }
 
@@ -350,6 +353,59 @@ void PrintImpl(std::ostream& os, MaglevGraphLabeller* graph_labeller,
   PrintInputs(os, graph_labeller, node);
   PrintResult(os, graph_labeller, node);
   PrintTargets(os, graph_labeller, node);
+}
+
+const char* OperationToString(Operation operation) {
+  switch (operation) {
+    case Operation::kAdd:
+      return "Add";
+    case Operation::kSubtract:
+      return "Subtract";
+    case Operation::kMultiply:
+      return "Multiply";
+    case Operation::kDivide:
+      return "Divide";
+    case Operation::kModulus:
+      return "Modulus";
+    case Operation::kExponentiate:
+      return "Exponentiate";
+    case Operation::kBitwiseAnd:
+      return "BitwiseAnd";
+    case Operation::kBitwiseOr:
+      return "BitwiseOr";
+    case Operation::kBitwiseXor:
+      return "BitwiseXor";
+    case Operation::kShiftLeft:
+      return "ShiftLeft";
+    case Operation::kShiftRight:
+      return "ShiftRight";
+    case Operation::kShiftRightLogical:
+      return "ShiftRightLogical";
+    case Operation::kBitwiseNot:
+      return "BitwiseNot";
+    case Operation::kNegate:
+      return "Negate";
+    case Operation::kIncrement:
+      return "Increment";
+    case Operation::kDecrement:
+      return "Decrement";
+    case Operation::kEqual:
+      return "Equal";
+    case Operation::kStrictEqual:
+      return "StrictEqual";
+    case Operation::kLessThan:
+      return "LessThan";
+    case Operation::kLessThanOrEqual:
+      return "LessThanOrEqual";
+    case Operation::kGreaterThan:
+      return "GreaterThan";
+    case Operation::kGreaterThanOrEqual:
+      return "GreaterThanOrEqual";
+  }
+}
+
+void PrintOperation(std::ostream& os, Operation operation) {
+  os << "(" << OperationToString(operation) << ")";
 }
 
 }  // namespace
@@ -667,19 +723,8 @@ void GapMove::PrintParams(std::ostream& os,
   os << "(" << source() << " → " << target() << ")";
 }
 
-void Add::AllocateVreg(MaglevVregAllocationState* vreg_state,
-                       const ProcessingState& state) {
-  UseRegister(left_input());
-  UseRegister(right_input());
-  DefineSameAsFirst(vreg_state, this);
-}
-void Add::GenerateCode(MaglevCodeGenState* code_gen_state,
-                       const ProcessingState& state) {
-  UNREACHABLE();
-}
-
 template <class Derived>
-void BinaryWithFeedbackNode<Derived>::AllocateRelationalComparisonVreg(
+void BinaryWithFeedbackNode<Derived>::AllocateVreg(
     MaglevVregAllocationState* vreg_state, const ProcessingState& state) {
   using D = BinaryOp_WithFeedbackDescriptor;
   UseFixed(left_input(), D::GetRegisterParameter(D::kLeft));
@@ -688,7 +733,7 @@ void BinaryWithFeedbackNode<Derived>::AllocateRelationalComparisonVreg(
 }
 
 template <class Derived>
-void BinaryWithFeedbackNode<Derived>::GenerateRelationalComparisonCode(
+void BinaryWithFeedbackNode<Derived>::GenerateCode(
     MaglevCodeGenState* code_gen_state, const ProcessingState& state) {
   using D = BinaryOp_WithFeedbackDescriptor;
   DCHECK_EQ(ToRegister(left_input()), D::GetRegisterParameter(D::kLeft));
@@ -697,19 +742,59 @@ void BinaryWithFeedbackNode<Derived>::GenerateRelationalComparisonCode(
   __ Move(D::GetRegisterParameter(D::kSlot), Immediate(feedback().index()));
   __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
 
-  // TODO(jgruber): Implement full handling.
-
-  switch (this->opcode()) {
-    case Opcode::kLessThan:
+  switch (operation()) {
+    case Operation::kAdd:
+      __ CallBuiltin(Builtin::kAdd_WithFeedback);
+      break;
+    case Operation::kSubtract:
+      __ CallBuiltin(Builtin::kSubtract_WithFeedback);
+      break;
+    case Operation::kMultiply:
+      __ CallBuiltin(Builtin::kMultiply_WithFeedback);
+      break;
+    case Operation::kDivide:
+      __ CallBuiltin(Builtin::kDivide_WithFeedback);
+      break;
+    case Operation::kModulus:
+      __ CallBuiltin(Builtin::kModulus_WithFeedback);
+      break;
+    case Operation::kExponentiate:
+      __ CallBuiltin(Builtin::kExponentiate_WithFeedback);
+      break;
+    case Operation::kBitwiseAnd:
+      __ CallBuiltin(Builtin::kBitwiseAnd_WithFeedback);
+      break;
+    case Operation::kBitwiseOr:
+      __ CallBuiltin(Builtin::kBitwiseOr_WithFeedback);
+      break;
+    case Operation::kBitwiseXor:
+      __ CallBuiltin(Builtin::kBitwiseXor_WithFeedback);
+      break;
+    case Operation::kShiftLeft:
+      __ CallBuiltin(Builtin::kShiftLeft_WithFeedback);
+      break;
+    case Operation::kShiftRight:
+      __ CallBuiltin(Builtin::kShiftRight_WithFeedback);
+      break;
+    case Operation::kShiftRightLogical:
+      __ CallBuiltin(Builtin::kShiftRightLogical_WithFeedback);
+      break;
+    case Operation::kEqual:
+      __ CallBuiltin(Builtin::kEqual_WithFeedback);
+      break;
+    case Operation::kStrictEqual:
+      __ CallBuiltin(Builtin::kStrictEqual_WithFeedback);
+      break;
+    case Operation::kLessThan:
       __ CallBuiltin(Builtin::kLessThan_WithFeedback);
       break;
-    case Opcode::kLessThanOrEqual:
+    case Operation::kLessThanOrEqual:
       __ CallBuiltin(Builtin::kLessThanOrEqual_WithFeedback);
       break;
-    case Opcode::kGreaterThan:
+    case Operation::kGreaterThan:
       __ CallBuiltin(Builtin::kGreaterThan_WithFeedback);
       break;
-    case Opcode::kGreaterThanOrEqual:
+    case Operation::kGreaterThanOrEqual:
       __ CallBuiltin(Builtin::kGreaterThanOrEqual_WithFeedback);
       break;
     default:
@@ -717,40 +802,30 @@ void BinaryWithFeedbackNode<Derived>::GenerateRelationalComparisonCode(
   }
 }
 
-void LessThan::AllocateVreg(MaglevVregAllocationState* vreg_state,
-                            const ProcessingState& state) {
-  Base::AllocateRelationalComparisonVreg(vreg_state, state);
+void BinaryArithmeticGeneric::AllocateVreg(
+    MaglevVregAllocationState* vreg_state, const ProcessingState& state) {
+  Base::AllocateVreg(vreg_state, state);
 }
-void LessThan::GenerateCode(MaglevCodeGenState* code_gen_state,
-                            const ProcessingState& state) {
-  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+void BinaryArithmeticGeneric::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                           const ProcessingState& state) {
+  Base::GenerateCode(code_gen_state, state);
 }
-
-void LessThanOrEqual::AllocateVreg(MaglevVregAllocationState* vreg_state,
-                                   const ProcessingState& state) {
-  Base::AllocateRelationalComparisonVreg(vreg_state, state);
-}
-void LessThanOrEqual::GenerateCode(MaglevCodeGenState* code_gen_state,
-                                   const ProcessingState& state) {
-  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+void BinaryArithmeticGeneric::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  PrintOperation(os, operation());
 }
 
-void GreaterThan::AllocateVreg(MaglevVregAllocationState* vreg_state,
-                               const ProcessingState& state) {
-  Base::AllocateRelationalComparisonVreg(vreg_state, state);
+void BinaryCompareGeneric::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                                        const ProcessingState& state) {
+  Base::AllocateVreg(vreg_state, state);
 }
-void GreaterThan::GenerateCode(MaglevCodeGenState* code_gen_state,
-                               const ProcessingState& state) {
-  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+void BinaryCompareGeneric::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                        const ProcessingState& state) {
+  Base::GenerateCode(code_gen_state, state);
 }
-
-void GreaterThanOrEqual::AllocateVreg(MaglevVregAllocationState* vreg_state,
-                                      const ProcessingState& state) {
-  Base::AllocateRelationalComparisonVreg(vreg_state, state);
-}
-void GreaterThanOrEqual::GenerateCode(MaglevCodeGenState* code_gen_state,
-                                      const ProcessingState& state) {
-  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+void BinaryCompareGeneric::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  PrintOperation(os, operation());
 }
 
 void Phi::AllocateVreg(MaglevVregAllocationState* vreg_state,

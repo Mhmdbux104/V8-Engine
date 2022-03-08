@@ -356,8 +356,15 @@ class MaglevGraphBuilder {
     return block;
   }
 
-  template <typename RelNodeT>
-  void VisitRelNode();
+  template <Operation operation>
+  void BuildArithmetic();
+  template <Operation operation>
+  void BuildArithmeticGeneric();
+
+  template <Operation operation>
+  void BuildCompareGeneric();
+  template <Operation operation>
+  void BuildCompare();
 
   void MergeIntoFrameState(BasicBlock* block, int target);
   void BuildBranchIfTrue(ValueNode* node, int true_target, int false_target);

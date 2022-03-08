@@ -35,23 +35,20 @@ class MaglevVregAllocationState;
 //
 // The macro lists below must match the node class hierarchy.
 
-#define VALUE_NODE_LIST(V) \
-  V(Add)                   \
-  V(CallProperty)          \
-  V(CallUndefinedReceiver) \
-  V(Constant)              \
-  V(GreaterThan)           \
-  V(GreaterThanOrEqual)    \
-  V(Increment)             \
-  V(InitialValue)          \
-  V(LessThan)              \
-  V(LessThanOrEqual)       \
-  V(LoadField)             \
-  V(LoadGlobal)            \
-  V(LoadNamedGeneric)      \
-  V(Phi)                   \
-  V(RegisterInput)         \
-  V(RootConstant)          \
+#define VALUE_NODE_LIST(V)   \
+  V(BinaryArithmeticGeneric) \
+  V(BinaryCompareGeneric)    \
+  V(CallProperty)            \
+  V(CallUndefinedReceiver)   \
+  V(Constant)                \
+  V(Increment)               \
+  V(InitialValue)            \
+  V(LoadField)               \
+  V(LoadGlobal)              \
+  V(LoadNamedGeneric)        \
+  V(Phi)                     \
+  V(RegisterInput)           \
+  V(RootConstant)            \
   V(SmiConstant)
 
 #define NODE_LIST(V) \
@@ -707,6 +704,7 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
 
  public:
   compiler::FeedbackSource feedback() const { return feedback_; }
+  Operation operation() const { return operation_; }
 
   // The implementation currently calls runtime.
   static constexpr OpProperties kProperties = OpProperties::Call();
@@ -718,17 +716,16 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
 
  protected:
   BinaryWithFeedbackNode(size_t input_count,
-                         const compiler::FeedbackSource& feedback)
-      : Base(input_count), feedback_(feedback) {}
+                         const compiler::FeedbackSource& feedback,
+                         Operation operation)
+      : Base(input_count), feedback_(feedback), operation_(operation) {}
 
-  // Only to be called when Derived is a RelationalComparisonNode.
-  void AllocateRelationalComparisonVreg(MaglevVregAllocationState*,
-                                        const ProcessingState&);
-  void GenerateRelationalComparisonCode(MaglevCodeGenState*,
-                                        const ProcessingState&);
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
 
  protected:
   const compiler::FeedbackSource feedback_;
+  const Operation operation_;
 };
 
 class InitialValue : public FixedInputValueNodeT<0, InitialValue> {
@@ -1006,65 +1003,38 @@ class GapMove : public FixedInputNodeT<0, GapMove> {
   compiler::AllocatedOperand target_;
 };
 
-class Add : public BinaryWithFeedbackNode<Add> {
-  using Base = BinaryWithFeedbackNode<Add>;
+class BinaryArithmeticGeneric
+    : public BinaryWithFeedbackNode<BinaryArithmeticGeneric> {
+  using Base = BinaryWithFeedbackNode<BinaryArithmeticGeneric>;
 
  public:
-  explicit Add(size_t input_count, const compiler::FeedbackSource& feedback)
-      : Base(input_count, feedback) {}
+  explicit BinaryArithmeticGeneric(size_t input_count,
+                                   const compiler::FeedbackSource& feedback,
+                                   Operation operation)
+      : Base(input_count, feedback, operation) {
+    // TODO(victorgomes): DCHECK if operation is arithm comparison.
+  }
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 };
 
-class LessThan : public BinaryWithFeedbackNode<LessThan> {
-  using Base = BinaryWithFeedbackNode<LessThan>;
+class BinaryCompareGeneric
+    : public BinaryWithFeedbackNode<BinaryCompareGeneric> {
+  using Base = BinaryWithFeedbackNode<BinaryCompareGeneric>;
 
  public:
-  LessThan(size_t input_count, const compiler::FeedbackSource& feedback)
-      : Base(input_count, feedback) {}
+  explicit BinaryCompareGeneric(size_t input_count,
+                                const compiler::FeedbackSource& feedback,
+                                Operation operation)
+      : Base(input_count, feedback, operation) {
+    // TODO(victorgomes): DCHECK if operation is binary comparison.
+  }
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-};
-
-class LessThanOrEqual : public BinaryWithFeedbackNode<LessThanOrEqual> {
-  using Base = BinaryWithFeedbackNode<LessThanOrEqual>;
-
- public:
-  LessThanOrEqual(size_t input_count, const compiler::FeedbackSource& feedback)
-      : Base(input_count, feedback) {}
-
-  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-};
-
-class GreaterThan : public BinaryWithFeedbackNode<GreaterThan> {
-  using Base = BinaryWithFeedbackNode<GreaterThan>;
-
- public:
-  GreaterThan(size_t input_count, const compiler::FeedbackSource& feedback)
-      : Base(input_count, feedback) {}
-
-  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-};
-
-class GreaterThanOrEqual : public BinaryWithFeedbackNode<GreaterThanOrEqual> {
-  using Base = BinaryWithFeedbackNode<GreaterThanOrEqual>;
-
- public:
-  GreaterThanOrEqual(size_t input_count,
-                     const compiler::FeedbackSource& feedback)
-      : Base(input_count, feedback) {}
-
-  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
-  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+  void PrintParams(std::ostream& os, MaglevGraphLabeller*) const;
 };
 
 // TODO(verwaest): It may make more sense to buffer phis in merged_states until
