@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "cd74608d8f0e9126dcbd63aecade155f32135af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c4a79a_836b3c5b",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-08T09:18:43Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this go into `Isolate::InitializeOncePerProcess()`?",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 32
+      },
+      "revId": "cd74608d8f0e9126dcbd63aecade155f32135af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
