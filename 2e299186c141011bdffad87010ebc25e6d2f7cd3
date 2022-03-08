@@ -104,6 +104,24 @@
       "message": "Could we DCHECK here that current_capacity_ \u003d\u003d expected_pages * kPageSize (or something similar)? I guess current_capacity_ \u003d\u003d target_capacity_ should hold as well?",
       "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00be65af_5d3e6c4e",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-08T10:21:07Z",
+      "side": 1,
+      "message": "That won\u0027t hold. I intentionally don\u0027t increment `current_capacity_` when adding more pages (lines 70-86 above) because we increment it when calling `SemiSpace::AdvancePage`. If we ever need to add pages here, `current_capacity_` will be below `target_capacity_`.",
+      "parentUuid": "9dacaf0e_aa0634df",
+      "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
