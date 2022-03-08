@@ -1154,6 +1154,7 @@ BytecodeGenerator::BytecodeGenerator(
       native_function_literals_(0, zone()),
       object_literals_(0, zone()),
       array_literals_(0, zone()),
+      spread_call_array_literals_(zone()),
       class_literals_(0, zone()),
       template_objects_(0, zone()),
       execution_control_(nullptr),
@@ -1331,6 +1332,18 @@ void BytecodeGenerator::AllocateDeferredConstants(IsolateT* isolate,
     Handle<ArrayBoilerplateDescription> constant_elements =
         array_literal->GetOrBuildBoilerplateDescription(isolate);
     builder()->SetDeferredConstantPoolEntry(literal.second, constant_elements);
+  }
+
+  // Build spread call array literal constant elements
+  for (std::pair<const ZoneList<Expression*>*, size_t> literal :
+       spread_call_array_literals_) {
+    const ZoneList<Expression*>* expr = literal.first;
+    Handle<ArrayBoilerplateDescription> boilerplate_description =
+        ArrayLiteral::BuildBoilerplateDescriptionForSpreadCallArray(isolate,
+                                                                    expr);
+
+    builder()->SetDeferredConstantPoolEntry(literal.second,
+                                            boilerplate_description);
   }
 
   // Build class literal boilerplates.
@@ -3369,7 +3382,7 @@ void BytecodeGenerator::BuildCreateArrayLiteral(
           ->LoadNamedProperty(array, length, length_load_slot)
           .StoreAccumulatorInRegister(index);
     }
-  } else if (expr != nullptr) {
+  } else {
     // There are some elements before the first (if any) spread, and we can
     // use a boilerplate when creating the initial array from those elements.
 
@@ -3377,29 +3390,78 @@ void BytecodeGenerator::BuildCreateArrayLiteral(
     // be created during finalization, and will contain all the constant
     // elements before the first spread. This also handle the empty array case
     // and one-shot optimization.
-    uint8_t flags = CreateArrayLiteralFlags::Encode(
-        expr->IsFastCloningSupported(), expr->ComputeFlags());
-    if (is_empty) {
-      // Empty array literal fast-path.
-      int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
-      DCHECK(expr->IsFastCloningSupported());
-      builder()->CreateEmptyArrayLiteral(literal_index);
+
+    ZonePtrList<Expression>::const_iterator first_spread_or_end = end;
+
+    if (expr != nullptr) {
+      uint8_t flags = CreateArrayLiteralFlags::Encode(
+          expr->IsFastCloningSupported(), expr->ComputeFlags());
+      if (is_empty) {
+        // Empty array literal fast-path.
+        int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+        DCHECK(expr->IsFastCloningSupported());
+        builder()->CreateEmptyArrayLiteral(literal_index);
+      } else {
+        // Create array literal from boilerplate.
+        size_t entry = builder()->AllocateDeferredConstantPoolEntry();
+        array_literals_.push_back(std::make_pair(expr, entry));
+        int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
+        builder()->CreateArrayLiteral(entry, literal_index, flags);
+      }
+      builder()->StoreAccumulatorInRegister(array);
+
+      first_spread_or_end = expr->first_spread_index() >= 0
+                                ? current + expr->first_spread_index()
+                                : end;
+
     } else {
-      // Create array literal from boilerplate.
+      DCHECK(!elements->is_empty());
+
+      bool Is_fast_cloning_supported =
+          elements->length() <=
+                  ConstructorBuiltins::kMaximumClonedShallowArrayElements
+              ? true
+              : false;
+      // we only care if depth == 1;
+      int depth = 1;
+
+      // get depth and check is_fast_cloning_supported
+      for (auto iter = elements->begin(); iter != elements->end(); iter++) {
+        Expression* subexpr = *iter;
+        if (subexpr->AsMaterializedLiteral() != nullptr) {
+          Is_fast_cloning_supported = false;
+          depth = 2;
+          break;
+        }
+      }
+      // get first_spread_or_end
+      for (auto iter = elements->begin(); iter != elements->end(); iter++) {
+        if ((*iter)->IsSpread()) {
+          first_spread_or_end = iter;
+          break;
+        }
+      }
+
+      int compute_flags = AggregateLiteral::kNoFlags |
+                          AggregateLiteral::kNeedsInitialAllocationSite;
+      if (depth == 1) {
+        compute_flags |= AggregateLiteral::kIsShallow;
+      }
+
+      uint8_t flags = CreateArrayLiteralFlags::Encode(Is_fast_cloning_supported,
+                                                      compute_flags);
+
       size_t entry = builder()->AllocateDeferredConstantPoolEntry();
-      array_literals_.push_back(std::make_pair(expr, entry));
+      spread_call_array_literals_.push_back(std::make_pair(elements, entry));
       int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
       builder()->CreateArrayLiteral(entry, literal_index, flags);
+      builder()->StoreAccumulatorInRegister(array);
     }
-    builder()->StoreAccumulatorInRegister(array);
 
     // Insert the missing non-constant elements, up until the first spread
     // index, into the initial array (the remaining elements will be inserted
     // below).
     DCHECK_EQ(current, elements->begin());
-    ZonePtrList<Expression>::const_iterator first_spread_or_end =
-        expr->first_spread_index() >= 0 ? current + expr->first_spread_index()
-                                        : end;
     int array_index = 0;
     for (; current != first_spread_or_end; ++current, array_index++) {
       Expression* subexpr = *current;
@@ -3422,17 +3484,6 @@ void BytecodeGenerator::BuildCreateArrayLiteral(
           ->LoadLiteral(Smi::FromInt(array_index))
           .StoreAccumulatorInRegister(index);
     }
-  } else {
-    // TODO(v8:11582): Support allocating boilerplates here.
-
-    // In other cases, we prepare an empty array to be filled in below.
-    DCHECK(!elements->is_empty());
-    int literal_index = feedback_index(feedback_spec()->AddLiteralSlot());
-    builder()
-        ->CreateEmptyArrayLiteral(literal_index)
-        .StoreAccumulatorInRegister(array);
-    // Prepare the index for the first element.
-    builder()->LoadLiteral(Smi::FromInt(0)).StoreAccumulatorInRegister(index);
   }
 
   // Now build insertions for the remaining elements from current to end.

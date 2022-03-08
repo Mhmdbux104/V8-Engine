@@ -1068,7 +1068,8 @@ class MaterializedLiteral : public Expression {
   // Otherwise, return undefined literal as the placeholder
   // in the object literal boilerplate.
   template <typename IsolateT>
-  Handle<Object> GetBoilerplateValue(Expression* expression, IsolateT* isolate);
+  static Handle<Object> GetBoilerplateValue(Expression* expression,
+                                            IsolateT* isolate);
 };
 
 // Node for capturing a regexp literal.
@@ -1365,6 +1366,12 @@ class ArrayLiteral final : public AggregateLiteral {
   // Populate the depth field and flags, returns the depth.
   int InitDepthAndFlags();
 
+  // Get depth and flags for InitDepthAndFlags Or
+  // BuildBoilerplateDescriptionForSpreadCallArray
+  static void GetDepthAndFlags(const ZoneList<Expression*>* values,
+                               int constants_length, int* depth_acc,
+                               bool* is_simple, ElementsKind* kind);
+
   // Get the boilerplate description, populating it if necessary.
   template <typename IsolateT>
   Handle<ArrayBoilerplateDescription> GetOrBuildBoilerplateDescription(
@@ -1375,9 +1382,24 @@ class ArrayLiteral final : public AggregateLiteral {
     return boilerplate_description_;
   }
 
+  // build boilerplate for spread call arrays where array_literal
+  // is nullptr in BuildCreateArrayLiteral
+  // And spread call array will not be used by other array_literal
+  // so here no need to cache boilerplate
+  template <typename IsolateT>
+  static Handle<ArrayBoilerplateDescription>
+  BuildBoilerplateDescriptionForSpreadCallArray(
+      IsolateT* isolate, const ZoneList<Expression*>* spread_call_array);
+
   // Populate the boilerplate description.
   template <typename IsolateT>
   void BuildBoilerplateDescription(IsolateT* isolate);
+
+  // Build boilerplate elements
+  template <typename IsolateT>
+  static Handle<FixedArrayBase> BuildBoilerplateDescriptionElements(
+      IsolateT* isolate, const ZonePtrList<Expression>* values,
+      int constants_length, int depth, bool is_simple, ElementsKind kind);
 
   // Determines whether the {CreateShallowArrayLiteral} builtin can be used.
   bool IsFastCloningSupported() const;

@@ -523,29 +523,23 @@ bool ObjectLiteral::IsFastCloningSupported() const {
              ConstructorBuiltins::kMaximumClonedShallowObjectProperties;
 }
 
-int ArrayLiteral::InitDepthAndFlags() {
-  if (is_initialized()) return depth();
-
-  int constants_length =
-      first_spread_index_ >= 0 ? first_spread_index_ : values()->length();
-
-  // Fill in the literals.
-  bool is_simple = first_spread_index_ < 0;
-  bool is_holey = false;
-  ElementsKind kind = FIRST_FAST_ELEMENTS_KIND;
-  int depth_acc = 1;
+void ArrayLiteral::GetDepthAndFlags(const ZoneList<Expression*>* values,
+                                    int constants_length, int* depth_acc,
+                                    bool* is_simple, ElementsKind* kind) {
   int array_index = 0;
+  bool is_holey = false;
+
   for (; array_index < constants_length; array_index++) {
-    Expression* element = values()->at(array_index);
+    Expression* element = values->at(array_index);
     MaterializedLiteral* materialized_literal =
         element->AsMaterializedLiteral();
     if (materialized_literal != nullptr) {
       int subliteral_depth = materialized_literal->InitDepthAndFlags() + 1;
-      if (subliteral_depth > depth_acc) depth_acc = subliteral_depth;
+      if (subliteral_depth > *depth_acc) *depth_acc = subliteral_depth;
     }
 
     if (!element->IsCompileTimeValue()) {
-      is_simple = false;
+      *is_simple = false;
 
       // Don't change kind here: non-compile time values resolve to an unknown
       // elements kind, so we allow them to be considered as any one of them.
@@ -560,7 +554,7 @@ int ArrayLiteral::InitDepthAndFlags() {
         // Only arrays and objects are compile-time values but not (primitive)
         // literals.
         DCHECK(element->IsObjectLiteral() || element->IsArrayLiteral());
-        kind = PACKED_ELEMENTS;
+        *kind = PACKED_ELEMENTS;
       } else {
         switch (literal->type()) {
           case Literal::kTheHole:
@@ -569,20 +563,20 @@ int ArrayLiteral::InitDepthAndFlags() {
             // arrays), so ignore it as far as is_all_number is concerned.
             break;
           case Literal::kHeapNumber:
-            if (kind == PACKED_SMI_ELEMENTS) kind = PACKED_DOUBLE_ELEMENTS;
-            DCHECK_EQ(kind,
-                      GetMoreGeneralElementsKind(kind, PACKED_DOUBLE_ELEMENTS));
+            if (*kind == PACKED_SMI_ELEMENTS) *kind = PACKED_DOUBLE_ELEMENTS;
+            DCHECK_EQ(*kind, GetMoreGeneralElementsKind(
+                                 *kind, PACKED_DOUBLE_ELEMENTS));
             break;
           case Literal::kSmi:
-            DCHECK_EQ(kind,
-                      GetMoreGeneralElementsKind(kind, PACKED_SMI_ELEMENTS));
+            DCHECK_EQ(*kind,
+                      GetMoreGeneralElementsKind(*kind, PACKED_SMI_ELEMENTS));
             break;
           case Literal::kBigInt:
           case Literal::kString:
           case Literal::kBoolean:
           case Literal::kUndefined:
           case Literal::kNull:
-            kind = PACKED_ELEMENTS;
+            *kind = PACKED_ELEMENTS;
             break;
         }
       }
@@ -590,8 +584,21 @@ int ArrayLiteral::InitDepthAndFlags() {
   }
 
   if (is_holey) {
-    kind = GetHoleyElementsKind(kind);
+    *kind = GetHoleyElementsKind(*kind);
   }
+}
+
+int ArrayLiteral::InitDepthAndFlags() {
+  if (is_initialized()) return depth();
+
+  int constants_length =
+      first_spread_index_ >= 0 ? first_spread_index_ : values()->length();
+
+  // Fill in the literals.
+  bool is_simple = first_spread_index_ < 0;
+  ElementsKind kind = FIRST_FAST_ELEMENTS_KIND;
+  int depth_acc = 1;
+  GetDepthAndFlags(values(), constants_length, &depth_acc, &is_simple, &kind);
 
   set_depth(depth_acc);
   set_is_simple(is_simple);
@@ -604,12 +611,69 @@ int ArrayLiteral::InitDepthAndFlags() {
 }
 
 template <typename IsolateT>
+Handle<ArrayBoilerplateDescription>
+ArrayLiteral::BuildBoilerplateDescriptionForSpreadCallArray(
+    IsolateT* isolate, const ZoneList<Expression*>* expr) {
+  int constants_length = 0;
+  bool is_simple = true;
+
+  // Get constants length
+  for (auto iter = expr->begin(); iter != expr->end(); iter++) {
+    if ((*iter)->IsSpread()) {
+      is_simple = false;
+      break;
+    }
+    constants_length++;
+  }
+
+  int depth_acc = 1;
+  ElementsKind kind = FIRST_FAST_ELEMENTS_KIND;
+
+  GetDepthAndFlags(expr, constants_length, &depth_acc, &is_simple, &kind);
+
+  Handle<FixedArrayBase> elements = BuildBoilerplateDescriptionElements(
+      isolate, expr, constants_length, depth_acc, is_simple, kind);
+  Handle<ArrayBoilerplateDescription> boilerplate_description =
+      isolate->factory()->NewArrayBoilerplateDescription(kind, elements);
+
+  return boilerplate_description;
+}
+
+template EXPORT_TEMPLATE_DEFINE(
+    V8_BASE_EXPORT) Handle<ArrayBoilerplateDescription> ArrayLiteral::
+    BuildBoilerplateDescriptionForSpreadCallArray(
+        Isolate* isolate, const ZoneList<Expression*>* expr);
+
+template EXPORT_TEMPLATE_DEFINE(
+    V8_BASE_EXPORT) Handle<ArrayBoilerplateDescription> ArrayLiteral::
+    BuildBoilerplateDescriptionForSpreadCallArray(
+        LocalIsolate* isolate, const ZoneList<Expression*>* expr);
+
+template <typename IsolateT>
 void ArrayLiteral::BuildBoilerplateDescription(IsolateT* isolate) {
   if (!boilerplate_description_.is_null()) return;
 
   int constants_length =
       first_spread_index_ >= 0 ? first_spread_index_ : values()->length();
   ElementsKind kind = boilerplate_descriptor_kind();
+
+  Handle<FixedArrayBase> elements = BuildBoilerplateDescriptionElements(
+      isolate, values(), constants_length, depth(), is_simple(), kind);
+  boilerplate_description_ =
+      isolate->factory()->NewArrayBoilerplateDescription(kind, elements);
+}
+template EXPORT_TEMPLATE_DEFINE(
+    V8_BASE_EXPORT) void ArrayLiteral::BuildBoilerplateDescription(Isolate*
+                                                                       isolate);
+template EXPORT_TEMPLATE_DEFINE(
+    V8_BASE_EXPORT) void ArrayLiteral::BuildBoilerplateDescription(LocalIsolate*
+
+                                                                       isolate);
+
+template <typename IsolateT>
+Handle<FixedArrayBase> ArrayLiteral::BuildBoilerplateDescriptionElements(
+    IsolateT* isolate, const ZonePtrList<Expression>* values,
+    int constants_length, int depth, bool is_simple, ElementsKind kind) {
   bool use_doubles = IsDoubleElementsKind(kind);
 
   Handle<FixedArrayBase> elements;
@@ -624,7 +688,7 @@ void ArrayLiteral::BuildBoilerplateDescription(IsolateT* isolate) {
   // Fill in the literals.
   int array_index = 0;
   for (; array_index < constants_length; array_index++) {
-    Expression* element = values()->at(array_index);
+    Expression* element = values->at(array_index);
     DCHECK(!element->IsSpread());
     if (use_doubles) {
       Literal* literal = element->AsLiteral();
@@ -663,11 +727,9 @@ void ArrayLiteral::BuildBoilerplateDescription(IsolateT* isolate) {
         boilerplate_value = Smi::zero();
       }
 
-      DCHECK_EQ(
-          boilerplate_descriptor_kind(),
-          GetMoreGeneralElementsKind(boilerplate_descriptor_kind(),
-                                     boilerplate_value.OptimalElementsKind(
-                                         GetPtrComprCageBase(*elements))));
+      DCHECK_EQ(kind, GetMoreGeneralElementsKind(
+                          kind, boilerplate_value.OptimalElementsKind(
+                                    GetPtrComprCageBase(*elements))));
 
       FixedArray::cast(*elements).set(array_index, boilerplate_value);
     }
@@ -675,21 +737,22 @@ void ArrayLiteral::BuildBoilerplateDescription(IsolateT* isolate) {
 
   // Simple and shallow arrays can be lazily copied, we transform the
   // elements array to a copy-on-write array.
-  if (is_simple() && depth() == 1 && array_index > 0 &&
+  if (is_simple && depth == 1 && array_index > 0 &&
       IsSmiOrObjectElementsKind(kind)) {
     elements->set_map_safe_transition(
         ReadOnlyRoots(isolate).fixed_cow_array_map());
   }
-
-  boilerplate_description_ =
-      isolate->factory()->NewArrayBoilerplateDescription(kind, elements);
+  return elements;
 }
-template EXPORT_TEMPLATE_DEFINE(
-    V8_BASE_EXPORT) void ArrayLiteral::BuildBoilerplateDescription(Isolate*
-                                                                       isolate);
-template EXPORT_TEMPLATE_DEFINE(
-    V8_BASE_EXPORT) void ArrayLiteral::BuildBoilerplateDescription(LocalIsolate*
-                                                                       isolate);
+
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
+    Handle<FixedArrayBase> ArrayLiteral::BuildBoilerplateDescriptionElements(
+        Isolate* isolate, const ZonePtrList<Expression>* values,
+        int constants_length, int depth, bool is_simple, ElementsKind kind);
+template EXPORT_TEMPLATE_DEFINE(V8_BASE_EXPORT)
+    Handle<FixedArrayBase> ArrayLiteral::BuildBoilerplateDescriptionElements(
+        LocalIsolate* isolate, const ZonePtrList<Expression>* values,
+        int constants_length, int depth, bool is_simple, ElementsKind kind);
 
 bool ArrayLiteral::IsFastCloningSupported() const {
   return depth() <= 1 &&
