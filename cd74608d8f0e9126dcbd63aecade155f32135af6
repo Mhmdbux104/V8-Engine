@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a834d69_fad73b4c",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T12:43:15Z",
+      "side": 1,
+      "message": "I don\u0027t believe so but I will try.",
+      "parentUuid": "99ef104c_19745d6a",
+      "revId": "cd74608d8f0e9126dcbd63aecade155f32135af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42c4a79a_836b3c5b",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
@@ -173,6 +191,30 @@
       "side": 1,
       "message": "True, but I went through Heap in that case since MemoryAllocator wasn\u0027t allowed to be accessed from outside src/heap.",
       "parentUuid": "6707400a_a2a16011",
+      "range": {
+        "startLine": 257,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 32
+      },
+      "revId": "cd74608d8f0e9126dcbd63aecade155f32135af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080d890d_903e4aa6",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T12:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe03f40a_22d4588c",
       "range": {
         "startLine": 257,
         "startChar": 8,
