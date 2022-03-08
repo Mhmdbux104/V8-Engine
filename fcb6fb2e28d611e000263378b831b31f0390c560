@@ -16,6 +16,23 @@
       "message": "Thanks Jakob for your review comments!",
       "revId": "fcb6fb2e28d611e000263378b831b31f0390c560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c416e3e_4346ce95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T10:53:03Z",
+      "side": 1,
+      "message": "Thanks Jakob, Leszek and Tobias for your review comments! Do you have any review comments of Patchset 7?",
+      "revId": "fcb6fb2e28d611e000263378b831b31f0390c560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
