@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a82c89_d872b5b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1224759
+      },
+      "writtenOn": "2022-03-08T22:40:41Z",
+      "side": 1,
+      "message": "Hi Yang, \nThis is a WIP cl, but curious about feedback.\nThe context is this is towards enabling gn check in Chromium for the v8/test dir.\n\nThere are some implicit deps that it\u0027s requesting be modified. The dependency chain is:\n  //v8/test/cctest:cctest_sources --\u003e\n  //v8:v8_for_testing --\u003e\n  //v8:v8_base --\u003e\n  //v8:v8_base_without_compiler --[private]--\u003e\n  //v8/src/inspector:inspector\n\nOutput for three rules affected is similar:\nhttps://paste.googleplex.com/4775703871488000\n\nEarlier I had a too-heavy-handed approach (making inspector a public dep of base); this is a little lighter but I still think it feels out of place.\n(and currently two bots fail due to duplicate symbol definitions, but requesting feedback on the rule)\n\nIs having cctest be aware of the inspector the right approach in general? e.g. an adjustment of this change?\n\nThanks!\n",
+      "revId": "f5a5333287e1cf60e2c8ff34312b70cd64a20795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
