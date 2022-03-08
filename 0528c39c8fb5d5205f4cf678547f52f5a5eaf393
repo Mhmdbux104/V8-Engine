@@ -16,6 +16,80 @@
       "message": "PTAL, thanks!",
       "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f1364c_ab47f0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T20:15:36Z",
+      "side": 1,
+      "message": "lgtm, thanks for fix!",
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4edc099_876ae427",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T20:15:36Z",
+      "side": 1,
+      "message": "Drive-by: In ast.h could you amend the `AssignType` enum comments to say that `KEYED_PROPERTY` is used both for `obj[key]` and private fields?",
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "176b5f71_17eded12",
+        "filename": "test/mjsunit/harmony/private-reference-logical-assignment-short-circuit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T20:15:36Z",
+      "side": 1,
+      "message": "Aside: This doesn\u0027t actually affect the throwing behavior in this test, right? Since private reference assignment will throw regardless of strict mode.",
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfd5ab1_2b742a43",
+        "filename": "test/mjsunit/harmony/private-reference-logical-assignment-short-circuit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T20:15:36Z",
+      "side": 1,
+      "message": "For completeness, might as well also add `#readOnlyUndefined` for nullish coalescing.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
