@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99ef104c_19745d6a",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T10:34:27Z",
+      "side": 1,
+      "message": "Does marking the getters instead work?",
+      "parentUuid": "32ca2b02_b3b8ca5f",
+      "revId": "cd74608d8f0e9126dcbd63aecade155f32135af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42c4a79a_836b3c5b",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
