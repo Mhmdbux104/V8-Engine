@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336d9fe7_d4b6adc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T12:40:52Z",
+      "side": 1,
+      "message": "PTAL! We could in theory also use just a single BinaryOperationGeneric, but it is separated in two, so that BuildArithmetic returns a Value but BuildCompare returns a Boolean.",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
