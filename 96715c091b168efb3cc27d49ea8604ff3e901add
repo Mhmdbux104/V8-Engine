@@ -16,6 +16,108 @@
       "message": "Thanks Leszek for your review comments!",
       "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5543d286_0ce3cdb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T08:12:57Z",
+      "side": 1,
+      "message": "lgtm with final comments, thanks!",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25630e0_9a273bd7",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T08:12:57Z",
+      "side": 1,
+      "message": "nit: please move this outside the branch and reference it from below in line 584.",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471d214c_37abc5e4",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T08:12:57Z",
+      "side": 1,
+      "message": "Nice :)",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadec82a_c81a12bf",
+        "filename": "src/objects/code.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T08:12:57Z",
+      "side": 1,
+      "message": "nit: kInt32Size since the accessors are INT32",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8b732f_a926b957",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T08:12:57Z",
+      "side": 1,
+      "message": "Please add the comment (or something like it) on top of this `if`:\n\n```\nNon-OSR\u0027d code is deoptimized unconditionally.\n\nFor OSR\u0027d code, we keep the optimized code around if deoptimization occurs outside the outermost loop (containing the loop that triggered OSR compilation). The reasoning is that OSR is intended to speed up the long-running loop; so if the deopt occurs outside this loop it is still worth jumping to the OSR\u0027d code on the next run. The reduced cost of the loop should pay for the deoptimization costs.\n```",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf7f5ab_e9b8f7d9",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T08:12:57Z",
+      "side": 1,
+      "message": "\u0027Deoptimize the function only if the deopt exit occurred inside the (outermost) loop.\u0027\n\nOr just remove this comment given the suggested explanatory comment above.",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
