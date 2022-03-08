@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4007ef61_eab1c7d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T06:56:51Z",
+      "side": 1,
+      "message": "Thanks Leszek for your review comments and sorry for late response! I didn\u0027t notice the notification mail before.",
+      "revId": "c4e05e8b1382529e82bf589ef71fef600560102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e41c2ab2_23696ad8",
@@ -60,6 +77,30 @@
       "writtenOn": "2022-03-04T10:43:16Z",
       "side": 1,
       "message": "this access to `bytecode` is what is causing your gcmole issues. Compiler::CompileOptimized is allowed to allocate, which could invalidate the bytecode raw pointer.\n\nGenerally, I don\u0027t think it\u0027s clean to have this sideeffect in this function, it\u0027s a violation of the layering -- it\u0027s also strange to both kick off compilation _and_ return kHotAndStable.\n\nMaybe you could change this to return a different reason (e.g. kCachedOsrAvailable)? Or even, move this entire osr cache state check outside of `ShouldOptimize` (since, again, it\u0027s weird that the check is side-effecting), and into MaybeOptimizeFrame -- particularly so that it plays well with TieringManager::MaybeOSR a few lines above.",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 16
+      },
+      "revId": "c4e05e8b1382529e82bf589ef71fef600560102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e539dff1_ec3c5f21",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T06:56:51Z",
+      "side": 1,
+      "message": "Thanks for pointing out the violation and strange sequence of compilation and setting optimization marker! I\u0027ll redesign the solution, it needs some time.",
+      "parentUuid": "019c8634_e440feaf",
       "range": {
         "startLine": 222,
         "startChar": 8,
