@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7497c7bc_0d460945",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T06:18:34Z",
+      "side": 1,
+      "message": "Thanks! I have a few minor comments (IMO convenience shouldn\u0027t suffer from this transition so things like the `CHECK(ToUint32(..))` and `Foo::cast(args[0])` should be wrapped by args), but nothing to block this CL.. Still lgtm.",
+      "revId": "b1d2c91ad34905c73dd6ba504705857c0a84fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14c5bf6_7dcd61a8",
