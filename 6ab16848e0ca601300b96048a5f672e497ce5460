@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7955f902_2e6ed37b",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T01:55:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0358f392_5f7bc923",
+      "range": {
+        "startLine": 677,
+        "startChar": 20,
+        "endLine": 677,
+        "endChar": 43
+      },
+      "revId": "6ab16848e0ca601300b96048a5f672e497ce5460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2392fa3f_e6069e87",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fcb008f_6aeef426",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T01:55:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2392fa3f_e6069e87",
+      "range": {
+        "startLine": 682,
+        "startChar": 2,
+        "endLine": 682,
+        "endChar": 26
+      },
+      "revId": "6ab16848e0ca601300b96048a5f672e497ce5460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eca3ae72_692af9e0",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-07T10:22:07Z",
       "side": 1,
       "message": "Maybe here and in CodeBuilder, you could actually store/return BytecodeOffset directly, and not go via int32_t? Then you could check IsNone() and avoid a couple of ToInt calls.",
+      "range": {
+        "startLine": 458,
+        "startChar": 9,
+        "endLine": 458,
+        "endChar": 16
+      },
+      "revId": "6ab16848e0ca601300b96048a5f672e497ce5460",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a493c4_9ae84a66",
+        "filename": "src/objects/code.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T01:55:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eca3ae72_692af9e0",
       "range": {
         "startLine": 458,
         "startChar": 9,
