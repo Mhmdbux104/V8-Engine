@@ -876,6 +876,15 @@ void WebSnapshotSerializer::DiscoverObject(Handle<JSObject> object) {
     if (!value->IsHeapObject()) continue;
     discovery_queue_.push(Handle<HeapObject>::cast(value));
   }
+
+  // Discover elements.
+  Handle<FixedArray> elements =
+      handle(FixedArray::cast(object->elements()), isolate_);
+  for (int i = 0; i < elements->length(); ++i) {
+    Object object = elements->get(i);
+    if (!object.IsHeapObject()) continue;
+    discovery_queue_.push(handle(HeapObject::cast(object), isolate_));
+  }
 }
 
 // Format (serialized function):
@@ -951,11 +960,18 @@ void WebSnapshotSerializer::SerializeContext(Handle<Context> context) {
 // - Shape id
 // - For each property:
 //   - Serialized value
+// - Number of elements
+// - Max element index (if number of elements > 0)
+// - For each element:
+//   - Index
+//   - Serialized value
+// TODO(v8:11525): Support packed elements with a denser format.
 void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
   Handle<Map> map(object->map(), isolate_);
   uint32_t map_id = GetMapId(*map);
   object_serializer_.WriteUint32(map_id);
 
+  // Properties.
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details =
         map->instance_descriptors(kRelaxedLoad).GetDetails(i);
@@ -963,6 +979,32 @@ void WebSnapshotSerializer::SerializeObject(Handle<JSObject> object) {
     Handle<Object> value = JSObject::FastPropertyAt(
         isolate_, object, details.representation(), field_index);
     WriteValue(value, object_serializer_);
+  }
+
+  // Elements.
+  Handle<FixedArray> elements =
+      handle(FixedArray::cast(object->elements()), isolate_);
+  uint32_t element_count = 0;
+  uint32_t max_element_index = 0;
+  for (int i = 0; i < elements->length(); ++i) {
+    Handle<Object> value = handle(elements->get(i), isolate_);
+    if (!value->IsTheHole()) {
+      ++element_count;
+      if (i > static_cast<int>(max_element_index)) {
+        max_element_index = i;
+      }
+    }
+  }
+  object_serializer_.WriteUint32(element_count);
+  if (element_count > 0) {
+    object_serializer_.WriteUint32(max_element_index);
+  }
+  for (int i = 0; i < elements->length(); ++i) {
+    Handle<Object> value = handle(elements->get(i), isolate_);
+    if (!value->IsTheHole()) {
+      object_serializer_.WriteUint32(i);
+      WriteValue(value, object_serializer_);
+    }
   }
 }
 
@@ -1931,6 +1973,33 @@ void WebSnapshotDeserializer::DeserializeObjects() {
     }
     Handle<JSObject> object = factory()->NewJSObjectFromMap(map);
     object->set_raw_properties_or_hash(*property_array, kRelaxedStore);
+
+    uint32_t element_count = 0;
+    if (!deserializer_.ReadUint32(&element_count) ||
+        element_count > kMaxItemCount) {
+      Throw("Malformed object");
+      return;
+    }
+    if (element_count > 0) {
+      uint32_t max_element_index = 0;
+      if (!deserializer_.ReadUint32(&max_element_index) ||
+          max_element_index >= kMaxItemCount) {
+        Throw("Malformed object");
+        return;
+      }
+      Handle<FixedArray> elements =
+          factory()->NewFixedArray(max_element_index + 1);
+      uint32_t index;
+      for (uint32_t i = 0; i < element_count; ++i) {
+        if (!deserializer_.ReadUint32(&index) || index > max_element_index) {
+          Throw("Malformed object");
+          return;
+        }
+        Object value = ReadValue(elements, index);
+        elements->set(index, value);
+      }
+      object->set_elements(*elements);
+    }
     objects_.set(static_cast<int>(current_object_count_), *object);
   }
 }
