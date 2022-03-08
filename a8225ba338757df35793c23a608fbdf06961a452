@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b64265d_295ec97e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T13:03:38Z",
+      "side": 1,
+      "message": "Got some more information? What are they, how are they implemented? (But see other comments first.)",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "336d9fe7_d4b6adc0",
@@ -31,6 +48,91 @@
       "writtenOn": "2022-03-08T12:47:10Z",
       "side": 1,
       "message": "PS: I tried to avoid macro magic here, but it might be the best choice. Wdyt?",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4946184_78cae6dc",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T13:03:38Z",
+      "side": 1,
+      "message": "The same macro list (see following comments) could maybe be used here.",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501dc136_17260eeb",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T13:03:38Z",
+      "side": 1,
+      "message": "Please also leave at least one-liner comments here (I assume useful ones are possible, not just \u0027build an arithmetic operation\u0027).",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb77754_757b6458",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T13:03:38Z",
+      "side": 1,
+      "message": "I suggest we do this in globals.h, and consider building the enum and ToString with a macro list.",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15f40cd_a3414f75",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T13:03:38Z",
+      "side": 1,
+      "message": "Suggestion: a BuiltinFor(Operation) helper, perhaps generated with the macro list mentioned above.",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9e7026_d326b606",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-08T13:03:38Z",
+      "side": 1,
+      "message": "Personally I\u0027d still vote for an actual class per operation instead of these FooGeneric classes. *If* we keep this approach, a naming suggestion is BinaryArithmeticOperation / BinaryCompareOperation. What speaks against a class per operation \u0026 implementations relying on helper methods?",
       "revId": "a8225ba338757df35793c23a608fbdf06961a452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
