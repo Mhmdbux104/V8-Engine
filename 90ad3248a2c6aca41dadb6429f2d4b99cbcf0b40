@@ -16,6 +16,24 @@
       "message": "Hello Clemens, thanks for reviewing it, could you also add the Code-Owners+1?",
       "revId": "90ad3248a2c6aca41dadb6429f2d4b99cbcf0b40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df81c7f_e1f0b87d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-08T15:26:50Z",
+      "side": 1,
+      "message": "That\u0027s not something I can do. I guess the problem is that I modified the CL description to remove lines that belong to the original CL, so Gerrit sees me as the author of this CL now.\nI think if you modify the CL description again, you are the owner of this CL again and my CR+1 counts. Ping me if that doesn\u0027t work.",
+      "parentUuid": "54d3cd15_79f0b077",
+      "revId": "90ad3248a2c6aca41dadb6429f2d4b99cbcf0b40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
