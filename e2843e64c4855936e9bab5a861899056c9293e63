@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4ea86e_93881d15",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1664,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T01:56:43Z",
+      "side": 1,
+      "message": "Retracted, I missed that this is TFJ linkage, needed for calling from C++.",
+      "parentUuid": "3eef13f9_e7bae064",
+      "revId": "e2843e64c4855936e9bab5a861899056c9293e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcbbad9_d75172cc",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-03-08T00:41:31Z",
       "side": 1,
       "message": "This looks identical to the above now, and can be removed.",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 1
+      },
+      "revId": "e2843e64c4855936e9bab5a861899056c9293e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b1add6_ab23c498",
+        "filename": "src/builtins/builtins-iterator-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T01:56:43Z",
+      "side": 1,
+      "message": "Retracted, this is JS linkage and needed for calling from C++.",
+      "parentUuid": "0dcbbad9_d75172cc",
       "range": {
         "startLine": 292,
         "startChar": 0,
