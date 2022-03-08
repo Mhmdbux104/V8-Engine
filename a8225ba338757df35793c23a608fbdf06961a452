@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5c46bf2f_830e422c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T13:33:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b64265d_295ec97e",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "336d9fe7_d4b6adc0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9589429_8c90a573",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T13:33:44Z",
+      "side": 1,
+      "message": "Yes, I thought about that, but I was trying to avoid macros, but I agree that macro list seems better here. Although, the simple macro list would not work, since the names are unfortunately different. We will need to match Sub to Subtract for instance.",
+      "parentUuid": "a4946184_78cae6dc",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "501dc136_17260eeb",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-03-08T13:03:38Z",
       "side": 1,
       "message": "Please also leave at least one-liner comments here (I assume useful ones are possible, not just \u0027build an arithmetic operation\u0027).",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d57840b_5d03e52c",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T13:33:44Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "501dc136_17260eeb",
       "revId": "a8225ba338757df35793c23a608fbdf06961a452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81117651_749d2958",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T13:33:44Z",
+      "side": 1,
+      "message": "Sg. Will do.",
+      "parentUuid": "cfb77754_757b6458",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e15f40cd_a3414f75",
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3558c88_6e4912cf",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T13:33:44Z",
+      "side": 1,
+      "message": "With a macro list that would work. Nice idea, will do!",
+      "parentUuid": "e15f40cd_a3414f75",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a9e7026_d326b606",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-03-08T13:03:38Z",
       "side": 1,
       "message": "Personally I\u0027d still vote for an actual class per operation instead of these FooGeneric classes. *If* we keep this approach, a naming suggestion is BinaryArithmeticOperation / BinaryCompareOperation. What speaks against a class per operation \u0026 implementations relying on helper methods?",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d01309_971276b9",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T13:33:44Z",
+      "side": 1,
+      "message": "That\u0027s the big question! I also don\u0027t know the answer.\n\nIt looks to me that Arithmetic and Compare operations are so similar (we could maybe also add a Bitwise operation node) that it is not worth to have many dummy nodes just to express it at this level, one can always differentiate the nodes with `operation()`. Note, that this can be different for other more specialised arithmetic/comparison nodes later on. These are supposed to only call the runtime. That\u0027s why I called them Generic.\n\nRe the naming suggestion, I don\u0027t mind. I just wanted to express that these are *non optimised*/generic nodes.\n\nWhat\u0027s you opinion, Leszek?",
+      "parentUuid": "6a9e7026_d326b606",
       "revId": "a8225ba338757df35793c23a608fbdf06961a452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
