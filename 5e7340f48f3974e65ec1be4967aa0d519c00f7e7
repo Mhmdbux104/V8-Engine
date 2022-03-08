@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6559872_8c703b17",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e8547e7_3a7caf7f",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 8
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "472cfa07_d2cefb13",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-03T08:57:02Z",
       "side": 1,
       "message": "Why do we need this check when you are using std::bitset?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce554f8_0ef369d3",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "I simply wanted to prevent passing GetCommitPageSize() as argument instead of GetCommitPageSizeBits(), so e.g. 4096 instead of 12.",
+      "parentUuid": "472cfa07_d2cefb13",
       "range": {
         "startLine": 21,
         "startChar": 2,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af372287_9ae12712",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bbeb616_20b488ab",
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef824e47_0e0d9243",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-03-03T08:57:02Z",
       "side": 1,
       "message": "end_page_bit",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e419b890_39a578de",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef824e47_0e0d9243",
       "range": {
         "startLine": 24,
         "startChar": 12,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d21bf0_7384d3d8",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11473fed_71270975",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a842c51_5833553e",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-03-03T08:57:02Z",
       "side": 1,
       "message": "Would it be weird to also get page_size_bits here just to have a uniform API?",
+      "range": {
+        "startLine": 46,
+        "startChar": 38,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3415b60_9c351e72",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a842c51_5833553e",
       "range": {
         "startLine": 46,
         "startChar": 38,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5225bf17_aa9a50ef",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8569493e_c6c68632",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0266fa42_104d4941",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-03-03T08:38:47Z",
       "side": 1,
       "message": "Reading the implementation and how it\u0027s called: Why not work with just 4k pages? We will not increase V8\u0027s page size anymore and we have enough bits. (std::bitset\u003c64\u003e also works on 32bit)\n\nAlternatively: We could store the page size in the ActiveSystemPages tracker, wdyt?",
+      "range": {
+        "startLine": 18,
+        "startChar": 32,
+        "endLine": 18,
+        "endChar": 44
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1c6136_6f1a7877",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Discussed offline: Using the real page size makes accounting of the effective size simpler.",
+      "parentUuid": "0266fa42_104d4941",
       "range": {
         "startLine": 18,
         "startChar": 32,
@@ -225,6 +411,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8348fb9b_9c400b19",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdd149ee_3f43de75",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53a5611_cccc21ef",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c7b1c40_1da9a56c",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4913764_4f853ace",
@@ -248,6 +482,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168b05d8_60bdc1cf",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4913764_4f853ace",
+      "range": {
+        "startLine": 34,
+        "startChar": 31,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab952791_99607304",
@@ -261,6 +519,24 @@
       "writtenOn": "2022-03-03T08:38:47Z",
       "side": 1,
       "message": "nit: const",
+      "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2104c98_2da68fce",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-08T16:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab952791_99607304",
       "revId": "5e7340f48f3974e65ec1be4967aa0d519c00f7e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
