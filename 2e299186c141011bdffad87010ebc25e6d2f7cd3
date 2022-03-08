@@ -33,6 +33,24 @@
       "message": "I guess this is fixed here as well? \n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3504766",
       "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccdc5590_3004ee11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-08T09:09:05Z",
+      "side": 1,
+      "message": "I believe it is, but the CLs differ. The other CL also increments `current_capacity_` when allocating new pages on rebalance (line 76 in the other CL). I explicitly avoided that because we increment `current_capacity_` in `SemiSpace::AdvancePage`.\nI suspect the other CL might double account now, but maybe the calls to `SemiSpace::Reset` (or some other calls) fix that since all the tests still pass.\n\nI would still like to land the sanity DCHECKs just in case, but I can do that separately after the other CL lands if we decide to go with that one.",
+      "parentUuid": "f80df3d4_fa183bd0",
+      "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
