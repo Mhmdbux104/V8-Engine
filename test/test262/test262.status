@@ -1465,8 +1465,6 @@
   'built-ins/Temporal/PlainMonthDay/prototype/equals/calendar-temporal-object': [FAIL],
   'built-ins/Temporal/PlainMonthDay/prototype/equals/infinity-throws-rangeerror': [FAIL],
   'built-ins/Temporal/PlainMonthDay/prototype/monthCode/basic': [FAIL],
-  'built-ins/Temporal/PlainMonthDay/prototype/toJSON/branding': [FAIL],
-  'built-ins/Temporal/PlainMonthDay/prototype/toJSON/calendarname': [FAIL],
   'built-ins/Temporal/PlainMonthDay/prototype/toLocaleString/branding': [FAIL],
   'built-ins/Temporal/PlainMonthDay/prototype/toPlainDate/argument-not-object': [FAIL],
   'built-ins/Temporal/PlainMonthDay/prototype/toPlainDate/branding': [FAIL],
