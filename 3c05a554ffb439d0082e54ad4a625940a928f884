@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6356bb7b_8d178081",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7445,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-08T15:54:40Z",
+      "side": 1,
+      "message": "Discussed offline. nvm. resolving.",
+      "parentUuid": "3a5580b4_72b8b033",
+      "range": {
+        "startLine": 7445,
+        "startChar": 0,
+        "endLine": 7445,
+        "endChar": 72
+      },
+      "revId": "3c05a554ffb439d0082e54ad4a625940a928f884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06f7f975_908e1083",

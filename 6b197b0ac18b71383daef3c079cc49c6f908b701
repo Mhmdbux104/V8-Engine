@@ -93,6 +93,30 @@
       },
       "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f389fb5a_7744cfc8",
+        "filename": "test/unittests/heap/cppgc/testing-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-08T15:54:40Z",
+      "side": 0,
+      "message": "Discussed offline. Missed the change in OverrideEmbedderStackStateScope meaning. Resolving.",
+      "parentUuid": "d54effe3_524805e0",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 15
+      },
+      "revId": "6b197b0ac18b71383daef3c079cc49c6f908b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
