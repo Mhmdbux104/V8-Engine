@@ -4,6 +4,7 @@
 
 #include "src/heap/new-spaces.h"
 
+#include "src/base/logging.h"
 #include "src/common/globals.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/heap-inl.h"
@@ -39,6 +40,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
   if (IsCommitted()) {
     const int expected_pages =
         static_cast<int>(target_capacity_ / Page::kPageSize);
+    DCHECK_EQ(target_capacity_, expected_pages * Page::kPageSize);
     MemoryChunk* current_page = first_page();
     int actual_pages = 0;
 
@@ -49,22 +51,36 @@ bool SemiSpace::EnsureCurrentCapacity() {
       current_page = current_page->list_node().next();
     }
 
+    DCHECK_LE(actual_pages, expected_pages);
+
     // Free all overallocated pages which are behind current_page.
     while (current_page) {
+      DCHECK_EQ(actual_pages, expected_pages);
+      DCHECK_GT(current_capacity_, target_capacity_);
       MemoryChunk* next_current = current_page->list_node().next();
+      // Promoted pages contain live objects and should not be discarded.
+      DCHECK(!current_page->IsFlagSet(Page::PAGE_NEW_NEW_PROMOTION));
+      DCHECK_NE(current_page, current_page_);
       memory_chunk_list_.Remove(current_page);
       // Clear new space flags to avoid this page being treated as a new
       // space page that is potentially being swept.
       current_page->ClearFlags(Page::kIsInYoungGenerationMask);
       heap()->memory_allocator()->Free(MemoryAllocator::kConcurrentlyAndPool,
                                        current_page);
+      DCHECK_GE(current_capacity_, Page::kPageSize);
+      current_capacity_ -= Page::kPageSize;
       current_page = next_current;
+      DCHECK_IMPLIES(!current_page, current_capacity_ == target_capacity_);
     }
+
+    DCHECK_LE(current_capacity_, target_capacity_);
+    DCHECK_EQ(current_capacity_, actual_pages * Page::kPageSize);
 
     // Add more pages if we have less than expected_pages.
     IncrementalMarking::NonAtomicMarkingState* marking_state =
         heap()->incremental_marking()->non_atomic_marking_state();
     while (actual_pages < expected_pages) {
+      DCHECK_LT(current_capacity_, target_capacity_);
       actual_pages++;
       current_page = heap()->memory_allocator()->AllocatePage(
           MemoryAllocator::kUsePool,
@@ -79,6 +95,8 @@ bool SemiSpace::EnsureCurrentCapacity() {
                                    static_cast<int>(current_page->area_size()),
                                    ClearRecordedSlots::kNo);
     }
+    DCHECK_LE(current_capacity_, target_capacity_);
+    DCHECK_EQ(expected_pages, actual_pages);
   }
   return true;
 }
@@ -458,6 +476,7 @@ void NewSpace::Shrink() {
 }
 
 bool NewSpace::Rebalance() {
+  SLOW_DCHECK(to_space_.ContainsSlow(allocation_info_->top()));
   // Order here is important to make use of the page pool.
   return to_space_.EnsureCurrentCapacity() &&
          from_space_.EnsureCurrentCapacity();
