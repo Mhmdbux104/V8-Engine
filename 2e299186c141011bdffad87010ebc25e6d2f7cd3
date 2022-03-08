@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80df3d4_fa183bd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-08T07:29:13Z",
+      "side": 1,
+      "message": "I guess this is fixed here as well? \n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3504766",
+      "revId": "2e299186c141011bdffad87010ebc25e6d2f7cd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
