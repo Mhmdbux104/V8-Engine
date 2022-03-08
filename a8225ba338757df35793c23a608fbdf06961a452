@@ -16,6 +16,23 @@
       "message": "PTAL! We could in theory also use just a single BinaryOperationGeneric, but it is separated in two, so that BuildArithmetic returns a Value but BuildCompare returns a Boolean.",
       "revId": "a8225ba338757df35793c23a608fbdf06961a452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be60dfe_6e579798",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-08T12:47:10Z",
+      "side": 1,
+      "message": "PS: I tried to avoid macro magic here, but it might be the best choice. Wdyt?",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
