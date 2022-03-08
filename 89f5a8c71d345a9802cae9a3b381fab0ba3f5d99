@@ -50,6 +50,24 @@
       "message": "nit: on second thought, are 16 extra bytes enough? The format string has 3 chars + 16 gives 19, but 2^64 has 20 digits in decimal.",
       "revId": "89f5a8c71d345a9802cae9a3b381fab0ba3f5d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc07b42_62a8a084",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-08T11:46:12Z",
+      "side": 1,
+      "message": "Yeah, it was chosen a bit arbitrarily to be able to hold all \"reasonable values\" (it\u0027s up to ~888PB if my math is correct). But given that we are only one character away from covering all size_t values, I\u0027ll happily spend one more byte on the stack :)",
+      "parentUuid": "a83ce1c7_b8764d41",
+      "revId": "89f5a8c71d345a9802cae9a3b381fab0ba3f5d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
