@@ -16,6 +16,23 @@
       "message": "Just stamping the CP",
       "revId": "085389d53d210a5ba30c3103eff9ae2e5374bda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0530cabd_f7f86b04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-08T08:37:00Z",
+      "side": 1,
+      "message": "FYI, we only have a CQ for beta/stable release branches. For a roll branch you still need to just submit.",
+      "revId": "085389d53d210a5ba30c3103eff9ae2e5374bda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
