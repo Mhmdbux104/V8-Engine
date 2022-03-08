@@ -54,6 +54,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3bdb93ff_366038ea",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T10:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d25630e0_9a273bd7",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "471d214c_37abc5e4",
         "filename": "src/execution/tiering-manager.cc",
         "patchSetId": 6
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efa494a_4832f6d8",
+        "filename": "src/objects/code.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T10:37:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aadec82a_c81a12bf",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8b732f_a926b957",
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53f20cf_74ed90e0",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T10:37:45Z",
+      "side": 1,
+      "message": "Nice comment!",
+      "parentUuid": "5a8b732f_a926b957",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bf7f5ab_e9b8f7d9",
@@ -116,6 +170,24 @@
       "writtenOn": "2022-03-08T08:12:57Z",
       "side": 1,
       "message": "\u0027Deoptimize the function only if the deopt exit occurred inside the (outermost) loop.\u0027\n\nOr just remove this comment given the suggested explanatory comment above.",
+      "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb1783fb_4773579a",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-08T10:37:45Z",
+      "side": 1,
+      "message": "I removed this comment.",
+      "parentUuid": "0bf7f5ab_e9b8f7d9",
       "revId": "96715c091b168efb3cc27d49ea8604ff3e901add",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
