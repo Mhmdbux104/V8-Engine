@@ -4394,7 +4394,7 @@ int32_t ToISOWeekOfYear(Isolate* isolate, int32_t year, int32_t month,
     int32_t name;                                                           \
     name = ToISO##Name(isolate, date->iso_year(), date->iso_month(),        \
                        date->iso_day());                                    \
-    return Handle<Smi>(Smi::FromInt(name), isolate);                        \
+    return handle(Smi::FromInt(name), isolate);                             \
   }
 
 // #sec-temporal.calendar.prototype.dayofweek
