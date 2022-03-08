@@ -367,6 +367,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ee95b94_55fa5069",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T00:41:31Z",
+      "side": 1,
+      "message": "This DCHECK can be completely removed now because `Handle\u003cString\u003e::cast` will perform its own `DCHECK`.",
+      "parentUuid": "d0fef0da_bc801ad6",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6355fe08_08fef849",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 13
@@ -517,6 +535,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf33e671_f3471717",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1470,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T00:41:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "424f9b5e_b710644c",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e484d4d0_20cce888",
@@ -589,6 +625,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e456c156_b1ae837e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1534,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T00:41:31Z",
+      "side": 1,
+      "message": "You can pass in the `InstanceType` directly and check against. `result-\u003emap().instance_type()`.",
+      "parentUuid": "f91fee55_ad7413bc",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c81f6230_4f7a69c4",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 13
@@ -618,6 +672,24 @@
       "side": 1,
       "message": "The problem is temporal::BuiltinTimeZoneGetPlainDateTimeFor will internally call the observable getOffsetNanosecondsFor of the timezone\nSee https://tc39.es/proposal-temporal/#sec-temporal-builtintimezonegetplaindatetimefor\n\nSo this is not avoidable because it is an observable behavior, not purely internal.",
       "parentUuid": "c81f6230_4f7a69c4",
+      "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bb6328_7ef894e0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1728,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-08T00:41:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "04510775_16b909b7",
       "revId": "845e97e6fa9afd2d88950a5344b3db7ea839ab87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
