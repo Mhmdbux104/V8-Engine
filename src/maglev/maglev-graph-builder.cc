@@ -146,18 +146,52 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(StaKeyedPropertyAsDefine)
 MAGLEV_UNIMPLEMENTED_BYTECODE(StaInArrayLiteral)
 MAGLEV_UNIMPLEMENTED_BYTECODE(StaDataPropertyInLiteral)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CollectTypeProfile)
-MAGLEV_UNIMPLEMENTED_BYTECODE(Add)
-MAGLEV_UNIMPLEMENTED_BYTECODE(Sub)
-MAGLEV_UNIMPLEMENTED_BYTECODE(Mul)
-MAGLEV_UNIMPLEMENTED_BYTECODE(Div)
-MAGLEV_UNIMPLEMENTED_BYTECODE(Mod)
-MAGLEV_UNIMPLEMENTED_BYTECODE(Exp)
-MAGLEV_UNIMPLEMENTED_BYTECODE(BitwiseOr)
-MAGLEV_UNIMPLEMENTED_BYTECODE(BitwiseXor)
-MAGLEV_UNIMPLEMENTED_BYTECODE(BitwiseAnd)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ShiftLeft)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ShiftRight)
-MAGLEV_UNIMPLEMENTED_BYTECODE(ShiftRightLogical)
+
+template <Operation operation>
+void MaglevGraphBuilder::BuildArithmeticGeneric() {
+  ValueNode* left = LoadRegister(0);
+  FeedbackSlot slot_index = GetSlotOperand(1);
+  ValueNode* right = GetAccumulator();
+  ValueNode* node = AddNewNode<BinaryArithmeticGeneric>(
+      {left, right}, compiler::FeedbackSource{feedback(), slot_index},
+      operation);
+  SetAccumulator(node);
+  MarkPossibleSideEffect();
+}
+
+template <Operation operation>
+void MaglevGraphBuilder::BuildArithmetic() {
+  // TODO(victorgomes): Use feedback info and create optimized versions.
+  BuildArithmeticGeneric<operation>();
+}
+
+void MaglevGraphBuilder::VisitAdd() { BuildArithmetic<Operation::kAdd>(); }
+void MaglevGraphBuilder::VisitSub() { BuildArithmetic<Operation::kSubtract>(); }
+void MaglevGraphBuilder::VisitMul() { BuildArithmetic<Operation::kMultiply>(); }
+void MaglevGraphBuilder::VisitDiv() { BuildArithmetic<Operation::kDivide>(); }
+void MaglevGraphBuilder::VisitMod() { BuildArithmetic<Operation::kModulus>(); }
+void MaglevGraphBuilder::VisitExp() {
+  BuildArithmetic<Operation::kExponentiate>();
+}
+void MaglevGraphBuilder::VisitBitwiseOr() {
+  BuildArithmetic<Operation::kBitwiseOr>();
+}
+void MaglevGraphBuilder::VisitBitwiseXor() {
+  BuildArithmetic<Operation::kBitwiseXor>();
+}
+void MaglevGraphBuilder::VisitBitwiseAnd() {
+  BuildArithmetic<Operation::kBitwiseAnd>();
+}
+void MaglevGraphBuilder::VisitShiftLeft() {
+  BuildArithmetic<Operation::kShiftLeft>();
+}
+void MaglevGraphBuilder::VisitShiftRight() {
+  BuildArithmetic<Operation::kShiftRight>();
+}
+void MaglevGraphBuilder::VisitShiftRightLogical() {
+  BuildArithmetic<Operation::kShiftRightLogical>();
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(AddSmi)
 MAGLEV_UNIMPLEMENTED_BYTECODE(SubSmi)
 MAGLEV_UNIMPLEMENTED_BYTECODE(MulSmi)
@@ -253,29 +287,35 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(ConstructWithSpread)
 MAGLEV_UNIMPLEMENTED_BYTECODE(TestEqual)
 MAGLEV_UNIMPLEMENTED_BYTECODE(TestEqualStrict)
 
-template <typename RelNodeT>
-void MaglevGraphBuilder::VisitRelNode() {
-  // Test[RelationComparison] <src> <slot>
-
+template <Operation operation>
+void MaglevGraphBuilder::BuildCompareGeneric() {
   ValueNode* left = LoadRegister(0);
   FeedbackSlot slot_index = GetSlotOperand(1);
   ValueNode* right = GetAccumulator();
-
-  USE(slot_index);  // TODO(v8:7700): Use the feedback info.
-
-  ValueNode* node = AddNewNode<RelNodeT>(
-      {left, right}, compiler::FeedbackSource{feedback(), slot_index});
+  ValueNode* node = AddNewNode<BinaryCompareGeneric>(
+      {left, right}, compiler::FeedbackSource{feedback(), slot_index},
+      operation);
   SetAccumulator(node);
   MarkPossibleSideEffect();
 }
 
-void MaglevGraphBuilder::VisitTestLessThan() { VisitRelNode<LessThan>(); }
-void MaglevGraphBuilder::VisitTestLessThanOrEqual() {
-  VisitRelNode<LessThanOrEqual>();
+template <Operation operation>
+void MaglevGraphBuilder::BuildCompare() {
+  // TODO(victorgomes): Use feedback info and create optimized versions.
+  BuildCompareGeneric<operation>();
 }
-void MaglevGraphBuilder::VisitTestGreaterThan() { VisitRelNode<GreaterThan>(); }
+
+void MaglevGraphBuilder::VisitTestLessThan() {
+  BuildCompare<Operation::kLessThan>();
+}
+void MaglevGraphBuilder::VisitTestLessThanOrEqual() {
+  BuildCompare<Operation::kLessThanOrEqual>();
+}
+void MaglevGraphBuilder::VisitTestGreaterThan() {
+  BuildCompare<Operation::kGreaterThan>();
+}
 void MaglevGraphBuilder::VisitTestGreaterThanOrEqual() {
-  VisitRelNode<GreaterThanOrEqual>();
+  BuildCompare<Operation::kGreaterThanOrEqual>();
 }
 
 MAGLEV_UNIMPLEMENTED_BYTECODE(TestInstanceOf)
