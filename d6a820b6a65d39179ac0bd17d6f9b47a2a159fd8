@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b156aca6_6f1fa41b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-09T14:51:32Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to recompute the iterator due to this.",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415bd05f_a80f2162",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-09T14:51:32Z",
+      "side": 1,
+      "message": "You could update the iterator here as well to avoid repeatedly looking at the same node.",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96e940b5_cf0caf89",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-09T14:51:32Z",
+      "side": 1,
+      "message": "If we update the registers above, we don\u0027t need to clear it after the fact, we can just DCHECK.",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a901c15c_a7240184",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-09T14:51:32Z",
+      "side": 1,
+      "message": "Isn\u0027t this a given since we only walk live values now?\n\nI think now we shouldn\u0027t call LoadMergeState anymore if the node is nullptr at all; could add a DCHECK there? Or just get rid of LoadMergeState since now we can just check if it\u0027s a merge where we care (the iterator can provide access to the value directly?)",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
