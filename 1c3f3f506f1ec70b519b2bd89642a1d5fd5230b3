@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "1c3f3f506f1ec70b519b2bd89642a1d5fd5230b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5359807d_86ed6057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-09T08:42:51Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "1c3f3f506f1ec70b519b2bd89642a1d5fd5230b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6ac661d_8722e618",
+        "filename": "test/mjsunit/asm/asm-validation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-09T08:42:51Z",
+      "side": 1,
+      "message": "nit: do we need this if we pass the empty object to it?",
+      "range": {
+        "startLine": 549,
+        "startChar": 24,
+        "endLine": 549,
+        "endChar": 32
+      },
+      "revId": "1c3f3f506f1ec70b519b2bd89642a1d5fd5230b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
