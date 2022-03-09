@@ -93,7 +93,7 @@ Object ObjectDefineAccessor(Isolate* isolate, Handle<Object> object,
   // throwing an exception.
   Maybe<bool> success = JSReceiver::DefineOwnProperty(
       isolate, receiver, name, &desc, Just(kThrowOnError));
-  MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+  if (success.IsNothing()) return isolate->pending_exception_marker();
   if (!success.FromJust()) {
     isolate->CountUsage(v8::Isolate::kDefineGetterOrSetterWouldThrow);
   }
@@ -131,7 +131,7 @@ Object ObjectLookupAccessor(Isolate* isolate, Handle<Object> object,
         PropertyDescriptor desc;
         Maybe<bool> found = JSProxy::GetOwnPropertyDescriptor(
             isolate, it.GetHolder<JSProxy>(), it.GetName(), &desc);
-        MAYBE_RETURN(found, ReadOnlyRoots(isolate).exception());
+        if (found.IsNothing()) return isolate->pending_exception_marker();
         if (found.FromJust()) {
           if (component == ACCESSOR_GETTER && desc.has_get()) {
             return *desc.get();
@@ -300,7 +300,7 @@ BUILTIN(ObjectIsFrozen) {
                            ? JSReceiver::TestIntegrityLevel(
                                  Handle<JSReceiver>::cast(object), FROZEN)
                            : Just(true);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -312,7 +312,7 @@ BUILTIN(ObjectIsSealed) {
                            ? JSReceiver::TestIntegrityLevel(
                                  Handle<JSReceiver>::cast(object), SEALED)
                            : Just(true);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -338,7 +338,9 @@ BUILTIN(ObjectGetOwnPropertyDescriptors) {
     PropertyDescriptor descriptor;
     Maybe<bool> did_get_descriptor = JSReceiver::GetOwnPropertyDescriptor(
         isolate, receiver, key, &descriptor);
-    MAYBE_RETURN(did_get_descriptor, ReadOnlyRoots(isolate).exception());
+    if (did_get_descriptor.IsNothing()) {
+      return isolate->pending_exception_marker();
+    }
 
     if (!did_get_descriptor.FromJust()) continue;
     Handle<Object> from_descriptor = descriptor.ToObject(isolate);

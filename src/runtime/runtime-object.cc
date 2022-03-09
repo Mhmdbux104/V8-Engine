@@ -713,7 +713,7 @@ RUNTIME_FUNCTION(Runtime_ObjectIsExtensible) {
       object->IsJSReceiver()
           ? JSReceiver::IsExtensible(Handle<JSReceiver>::cast(object))
           : Just(false);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -735,7 +735,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsDontThrow) {
 
   Maybe<bool> result = JSReceiver::PreventExtensions(
       Handle<JSReceiver>::cast(object), kDontThrow);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -771,7 +771,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
 
   Maybe<bool> result =
       JSReceiver::SetPrototype(isolate, object, proto, true, kDontThrow);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -956,7 +956,7 @@ Object DeleteProperty(Isolate* isolate, Handle<Object> object,
                                      Object::ToObject(isolate, object));
   Maybe<bool> result =
       Runtime::DeleteObjectProperty(isolate, receiver, key, language_mode);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -1453,7 +1453,7 @@ RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
   if (!object->IsJSReceiver()) return ReadOnlyRoots(isolate).false_value();
   Maybe<bool> result = JSReceiver::HasInPrototypeChain(
       isolate, Handle<JSReceiver>::cast(object), prototype);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -1505,7 +1505,7 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptor) {
   PropertyDescriptor desc;
   Maybe<bool> found =
       JSReceiver::GetOwnPropertyDescriptor(isolate, object, name, &desc);
-  MAYBE_RETURN(found, ReadOnlyRoots(isolate).exception());
+  if (found.IsNothing()) return isolate->pending_exception_marker();
 
   if (!found.FromJust()) return ReadOnlyRoots(isolate).undefined_value();
   return *desc.ToPropertyDescriptorObject(isolate);

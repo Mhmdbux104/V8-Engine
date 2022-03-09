@@ -233,7 +233,7 @@ BUILTIN(TypedArrayPrototypeIncludes) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   Maybe<bool> result =
       elements->IncludesValue(isolate, array, search_element, index, len);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -271,7 +271,7 @@ BUILTIN(TypedArrayPrototypeIndexOf) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   Maybe<int64_t> result =
       elements->IndexOfValue(isolate, array, search_element, index, len);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->NewNumberFromInt64(result.FromJust());
 }
 
@@ -312,7 +312,7 @@ BUILTIN(TypedArrayPrototypeLastIndexOf) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   Maybe<int64_t> result =
       elements->LastIndexOfValue(array, search_element, index);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->NewNumberFromInt64(result.FromJust());
 }
 
