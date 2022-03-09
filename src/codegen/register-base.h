@@ -56,7 +56,7 @@ class RegisterBase {
 
   static constexpr SubType AnyOf(RegList list) {
     DCHECK_NE(kEmptyRegList, list);
-    return from_code(base::bits::CountTrailingZeros(list));
+    return from_code(base::bits::CountTrailingZerosNonZero(list));
   }
 
   static constexpr SubType TakeAny(RegList* list) {
@@ -66,13 +66,15 @@ class RegisterBase {
     return result;
   }
 
+  constexpr bool IsIn(RegList list) const { return list & bit(); }
+
   constexpr void InsertInto(RegList* list) const {
-    DCHECK_NE(bit(), (*list) & bit());
+    DCHECK(!IsIn(*list));
     *list |= bit();
   }
 
   constexpr void RemoveFrom(RegList* list) const {
-    DCHECK_EQ(bit(), (*list) & bit());
+    DCHECK(IsIn(*list));
     *list ^= bit();
   }
 
