@@ -13,6 +13,7 @@
 #include "src/common/globals.h"
 #include "src/heap/allocation-observer.h"
 #include "src/heap/base-space.h"
+#include "src/heap/base/active-system-pages.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/free-list.h"
 #include "src/heap/heap.h"
@@ -194,6 +195,8 @@ class V8_EXPORT_PRIVATE Space : public BaseSpace {
   virtual void Print() = 0;
 #endif
 
+  PagedSpace* CastPagedSpace();
+
  protected:
   AllocationCounter allocation_counter_;
 
@@ -306,6 +309,9 @@ class Page : public MemoryChunk {
 
   void MoveOldToNewRememberedSetForSweeping();
   void MergeOldToNewRememberedSets();
+
+  void AddRangeToActiveSystemPages(Address start, Address end);
+  void ReduceActiveSystemPages(ActiveSystemPages updated);
 
  private:
   friend class MemoryAllocator;

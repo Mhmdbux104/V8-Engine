@@ -13,6 +13,7 @@
 #include "src/base/macros.h"
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
+#include "src/heap/base/active-system-pages.h"
 #include "src/heap/combined-heap.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/gc-tracer.h"
@@ -22,6 +23,7 @@
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
@@ -240,6 +242,33 @@ void Page::DestroyBlackAreaBackground(Address start, Address end) {
       this, -static_cast<intptr_t>(end - start));
 }
 
+void Page::AddRangeToActiveSystemPages(Address start, Address end) {
+  DCHECK_LE(address(), start);
+  DCHECK_LT(start, end);
+  DCHECK_LE(end, address() + Page::kPageSize);
+
+  const size_t added_pages =
+      active_system_pages_.Add(start - address(), end - address(),
+                               MemoryAllocator::GetCommitPageSizeBits());
+
+  // Without lazy commits, we already accounted the full page.
+  if (base::OS::HasLazyCommits() && !InNewSpace()) {
+    PagedSpace* space = owner()->CastPagedSpace();
+    space->IncrementCommittedPhysicalMemory(
+        added_pages * MemoryAllocator::GetCommitPageSize());
+  }
+}
+
+void Page::ReduceActiveSystemPages(ActiveSystemPages mapped_pages) {
+  const size_t reduced_pages = active_system_pages_.Reduce(mapped_pages);
+  // Without lazy commits, we always account the full page.
+  if (base::OS::HasLazyCommits()) {
+    PagedSpace* space = owner()->CastPagedSpace();
+    space->DecrementCommittedPhysicalMemory(
+        reduced_pages * MemoryAllocator::GetCommitPageSize());
+  }
+}
+
 // -----------------------------------------------------------------------------
 // PagedSpace implementation
 
@@ -254,6 +283,12 @@ void Space::RemoveAllocationObserver(AllocationObserver* observer) {
 void Space::PauseAllocationObservers() { allocation_counter_.Pause(); }
 
 void Space::ResumeAllocationObservers() { allocation_counter_.Resume(); }
+
+PagedSpace* Space::CastPagedSpace() {
+  DCHECK(identity() == OLD_SPACE || identity() == MAP_SPACE ||
+         identity() == CODE_SPACE);
+  return static_cast<PagedSpace*>(this);
+}
 
 Address SpaceWithLinearArea::ComputeLimit(Address start, Address end,
                                           size_t min_size) {
