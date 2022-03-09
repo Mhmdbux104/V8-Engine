@@ -250,8 +250,9 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
 
   if (one_byte) {
     Handle<SeqOneByteString> answer;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, answer, isolate->factory()->NewRawOneByteString(length));
+    if (!isolate->factory()->NewRawOneByteString(length).ToHandle(&answer)) {
+      return isolate->pending_exception_marker();
+    }
     DisallowGarbageCollection no_gc;
     StringBuilderConcatHelper(*special, answer->GetChars(no_gc),
                               FixedArray::cast(array->elements()),
@@ -259,8 +260,9 @@ RUNTIME_FUNCTION(Runtime_StringBuilderConcat) {
     return *answer;
   } else {
     Handle<SeqTwoByteString> answer;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, answer, isolate->factory()->NewRawTwoByteString(length));
+    if (!isolate->factory()->NewRawTwoByteString(length).ToHandle(&answer)) {
+      return isolate->pending_exception_marker();
+    }
     DisallowGarbageCollection no_gc;
     StringBuilderConcatHelper(*special, answer->GetChars(no_gc),
                               FixedArray::cast(array->elements()),

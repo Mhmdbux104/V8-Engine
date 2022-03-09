@@ -109,10 +109,12 @@ BUILTIN(StringFromCodePoint) {
   }
 
   Handle<SeqTwoByteString> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      isolate->factory()->NewRawTwoByteString(
-          static_cast<int>(one_byte_buffer.size() + two_byte_buffer.size())));
+  if (!isolate->factory()
+           ->NewRawTwoByteString(static_cast<int>(one_byte_buffer.size() +
+                                                  two_byte_buffer.size()))
+           .ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
 
   DisallowGarbageCollection no_gc;
   CopyChars(result->GetChars(no_gc), one_byte_buffer.data(),
@@ -145,8 +147,10 @@ BUILTIN(StringPrototypeLocaleCompare) {
 #ifdef V8_INTL_SUPPORT
   TO_THIS_STRING(str1, kMethod);
   Handle<String> str2;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, str2, Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&str2)) {
+    return isolate->pending_exception_marker();
+  }
   base::Optional<int> result = Intl::StringLocaleCompare(
       isolate, str1, str2, args.atOrUndefined(isolate, 2),
       args.atOrUndefined(isolate, 3), kMethod);
@@ -160,8 +164,9 @@ BUILTIN(StringPrototypeLocaleCompare) {
 
   TO_THIS_STRING(str1, kMethod);
   Handle<String> str2;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, str2,
-                                     Object::ToString(isolate, args.at(1)));
+  if (!Object::ToString(isolate, args.at(1)).ToHandle(&str2)) {
+    return isolate->pending_exception_marker();
+  }
 
   if (str1.is_identical_to(str2)) return Smi::zero();  // Equal.
   int str1_length = str1->length();
@@ -214,8 +219,9 @@ BUILTIN(StringPrototypeNormalize) {
   if (form_input->IsUndefined(isolate)) return *string;
 
   Handle<String> form;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, form,
-                                     Object::ToString(isolate, form_input));
+  if (!Object::ToString(isolate, form_input).ToHandle(&form)) {
+    return isolate->pending_exception_marker();
+  }
 
   if (!(String::Equals(isolate, form, isolate->factory()->NFC_string()) ||
         String::Equals(isolate, form, isolate->factory()->NFD_string()) ||
@@ -386,12 +392,14 @@ V8_WARN_UNUSED_RESULT static Object ConvertCase(
   DCHECK(answer.IsSmi());
   length = Smi::ToInt(answer);
   if (s->IsOneByteRepresentation() && length > 0) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, isolate->factory()->NewRawOneByteString(length));
+    if (!isolate->factory()->NewRawOneByteString(length).ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
   } else {
     if (length < 0) length = -length;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, isolate->factory()->NewRawTwoByteString(length));
+    if (!isolate->factory()->NewRawTwoByteString(length).ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
   }
   return ConvertCaseHelper(isolate, *s, *result, length, mapping);
 }
@@ -436,21 +444,25 @@ BUILTIN(StringRaw) {
       isolate->factory()->NewStringFromAsciiChecked("raw");
 
   Handle<Object> cooked;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, cooked,
-                                     Object::ToObject(isolate, templ));
+  if (!Object::ToObject(isolate, templ).ToHandle(&cooked)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<Object> raw;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, raw, Object::GetProperty(isolate, cooked, raw_string));
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, raw,
-                                     Object::ToObject(isolate, raw));
+  if (!Object::GetProperty(isolate, cooked, raw_string).ToHandle(&raw)) {
+    return isolate->pending_exception_marker();
+  }
+  if (!Object::ToObject(isolate, raw).ToHandle(&raw)) {
+    return isolate->pending_exception_marker();
+  }
   Handle<Object> raw_len;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, raw_len,
-      Object::GetProperty(isolate, raw, isolate->factory()->length_string()));
-
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, raw_len,
-                                     Object::ToLength(isolate, raw_len));
+  if (!Object::GetProperty(isolate, raw, isolate->factory()->length_string())
+           .ToHandle(&raw_len)) {
+    return isolate->pending_exception_marker();
+  }
+  if (!Object::ToLength(isolate, raw_len).ToHandle(&raw_len)) {
+    return isolate->pending_exception_marker();
+  }
 
   IncrementalStringBuilder result_builder(isolate);
   // Intentional spec violation: we ignore {length} values >= 2^32, because
@@ -461,30 +473,35 @@ BUILTIN(StringRaw) {
                               : static_cast<uint32_t>(raw_len_number);
   if (length > 0) {
     Handle<Object> first_element;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, first_element,
-                                       Object::GetElement(isolate, raw, 0));
+    if (!Object::GetElement(isolate, raw, 0).ToHandle(&first_element)) {
+      return isolate->pending_exception_marker();
+    }
 
     Handle<String> first_string;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, first_string, Object::ToString(isolate, first_element));
+    if (!Object::ToString(isolate, first_element).ToHandle(&first_string)) {
+      return isolate->pending_exception_marker();
+    }
     result_builder.AppendString(first_string);
 
     for (uint32_t i = 1, arg_i = 2; i < length; i++, arg_i++) {
       if (arg_i < argc) {
         Handle<String> argument_string;
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, argument_string,
-            Object::ToString(isolate, args.at(arg_i)));
+        if (!Object::ToString(isolate, args.at(arg_i))
+                 .ToHandle(&argument_string)) {
+          return isolate->pending_exception_marker();
+        }
         result_builder.AppendString(argument_string);
       }
 
       Handle<Object> element;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, element,
-                                         Object::GetElement(isolate, raw, i));
+      if (!Object::GetElement(isolate, raw, i).ToHandle(&element)) {
+        return isolate->pending_exception_marker();
+      }
 
       Handle<String> element_string;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, element_string,
-                                         Object::ToString(isolate, element));
+      if (!Object::ToString(isolate, element).ToHandle(&element_string)) {
+        return isolate->pending_exception_marker();
+      }
       result_builder.AppendString(element_string);
     }
   }

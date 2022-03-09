@@ -983,8 +983,9 @@ Object JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
   }
   // 2. Let key be ToPropertyKey(P).
   // 3. ReturnIfAbrupt(key).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, key,
-                                     Object::ToPropertyKey(isolate, key));
+  if (!Object::ToPropertyKey(isolate, key).ToHandle(&key)) {
+    return isolate->pending_exception_marker();
+  }
   // 4. Let desc be ToPropertyDescriptor(Attributes).
   // 5. ReturnIfAbrupt(desc).
   PropertyDescriptor desc;
@@ -996,7 +997,7 @@ Object JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
       DefineOwnProperty(isolate, Handle<JSReceiver>::cast(object), key, &desc,
                         Just(kThrowOnError));
   // 7. ReturnIfAbrupt(success).
-  MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+  if (success.IsNothing()) return isolate->pending_exception_marker();
   CHECK(success.FromJust());
   // 8. Return O.
   return *object;

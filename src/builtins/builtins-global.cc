@@ -17,9 +17,10 @@ namespace internal {
 BUILTIN(GlobalDecodeURI) {
   HandleScope scope(isolate);
   Handle<String> encoded_uri;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, encoded_uri,
-      Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&encoded_uri)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate, Uri::DecodeUri(isolate, encoded_uri));
 }
@@ -28,9 +29,10 @@ BUILTIN(GlobalDecodeURI) {
 BUILTIN(GlobalDecodeURIComponent) {
   HandleScope scope(isolate);
   Handle<String> encoded_uri_component;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, encoded_uri_component,
-      Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&encoded_uri_component)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(
       isolate, Uri::DecodeUriComponent(isolate, encoded_uri_component));
@@ -40,8 +42,10 @@ BUILTIN(GlobalDecodeURIComponent) {
 BUILTIN(GlobalEncodeURI) {
   HandleScope scope(isolate);
   Handle<String> uri;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, uri, Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&uri)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate, Uri::EncodeUri(isolate, uri));
 }
@@ -50,9 +54,10 @@ BUILTIN(GlobalEncodeURI) {
 BUILTIN(GlobalEncodeURIComponent) {
   HandleScope scope(isolate);
   Handle<String> uri_component;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, uri_component,
-      Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&uri_component)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate,
                            Uri::EncodeUriComponent(isolate, uri_component));
@@ -62,9 +67,10 @@ BUILTIN(GlobalEncodeURIComponent) {
 BUILTIN(GlobalEscape) {
   HandleScope scope(isolate);
   Handle<String> string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, string,
-      Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&string)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate, Uri::Escape(isolate, string));
 }
@@ -73,9 +79,10 @@ BUILTIN(GlobalEscape) {
 BUILTIN(GlobalUnescape) {
   HandleScope scope(isolate);
   Handle<String> string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, string,
-      Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&string)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate, Uri::Unescape(isolate, string));
 }
@@ -102,11 +109,12 @@ BUILTIN(GlobalEval) {
   if (unhandled_object) return *x;
 
   Handle<JSFunction> function;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, function,
-      Compiler::GetFunctionFromValidatedString(
-          handle(target->native_context(), isolate), source,
-          NO_PARSE_RESTRICTION, kNoSourcePosition));
+  if (!Compiler::GetFunctionFromValidatedString(
+           handle(target->native_context(), isolate), source,
+           NO_PARSE_RESTRICTION, kNoSourcePosition)
+           .ToHandle(&function)) {
+    return isolate->pending_exception_marker();
+  }
   RETURN_RESULT_OR_FAILURE(
       isolate,
       Execution::Call(isolate, function, target_global_proxy, 0, nullptr));

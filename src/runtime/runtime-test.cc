@@ -190,11 +190,11 @@ RUNTIME_FUNCTION(Runtime_RuntimeEvaluateREPL) {
   DCHECK_EQ(1, args.length());
   Handle<String> source = args.at<String>(0);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      DebugEvaluate::Global(isolate, source,
-                            debug::EvaluateGlobalMode::kDefault,
-                            REPLMode::kYes));
+  if (!DebugEvaluate::Global(
+           isolate, source, debug::EvaluateGlobalMode::kDefault, REPLMode::kYes)
+           .ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
 
   return *result;
 }
@@ -1564,10 +1564,11 @@ RUNTIME_FUNCTION(Runtime_WebSnapshotSerialize) {
           isolate, NewTypeError(MessageTemplate::kInvalidArgument));
     }
     block_list_js_array = args.at<JSArray>(1);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, block_list,
-        JSReceiver::GetOwnValues(block_list_js_array,
-                                 PropertyFilter::ENUMERABLE_STRINGS));
+    if (!JSReceiver::GetOwnValues(block_list_js_array,
+                                  PropertyFilter::ENUMERABLE_STRINGS)
+             .ToHandle(&block_list)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   auto snapshot_data = std::make_shared<WebSnapshotData>();
@@ -1613,9 +1614,10 @@ RUNTIME_FUNCTION(Runtime_WebSnapshotDeserialize) {
           isolate, NewTypeError(MessageTemplate::kInvalidArgument));
     }
     auto js_array = args.at<JSArray>(1);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, injected_references,
-        JSReceiver::GetOwnValues(js_array, PropertyFilter::ENUMERABLE_STRINGS));
+    if (!JSReceiver::GetOwnValues(js_array, PropertyFilter::ENUMERABLE_STRINGS)
+             .ToHandle(&injected_references)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   auto data = Managed<WebSnapshotData>::cast(*foreign_data).get();

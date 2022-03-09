@@ -248,13 +248,6 @@ class StackMemory;
     }                                                               \
   } while (false)
 
-#define ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, dst, call)                \
-  do {                                                                        \
-    auto* __isolate__ = (isolate);                                            \
-    ASSIGN_RETURN_ON_EXCEPTION_VALUE(__isolate__, dst, call,                  \
-                                     ReadOnlyRoots(__isolate__).exception()); \
-  } while (false)
-
 #define ASSIGN_RETURN_ON_EXCEPTION(isolate, dst, call, T) \
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, dst, call, MaybeHandle<T>())
 
@@ -381,15 +374,6 @@ class StackMemory;
   } while (false)
 
 #define MAYBE_RETURN_NULL(call) MAYBE_RETURN(call, MaybeHandle<Object>())
-
-#define MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, dst, call) \
-  do {                                                               \
-    Isolate* __isolate__ = (isolate);                                \
-    if (!(call).To(&dst)) {                                          \
-      DCHECK(__isolate__->has_pending_exception());                  \
-      return ReadOnlyRoots(__isolate__).exception();                 \
-    }                                                                \
-  } while (false)
 
 #define FOR_WITH_HANDLE_SCOPE(isolate, loop_var_type, init, loop_var,      \
                               limit_check, increment, body)                \
@@ -766,6 +750,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   inline void set_pending_exception(Object exception_obj);
   inline void clear_pending_exception();
   inline bool has_pending_exception();
+  inline Object pending_exception_marker();
 
   THREAD_LOCAL_TOP_ADDRESS(Object, pending_message)
   inline void clear_pending_message();

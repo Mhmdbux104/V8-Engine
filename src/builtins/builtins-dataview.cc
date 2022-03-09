@@ -43,9 +43,10 @@ BUILTIN(DataViewConstructor) {
   Handle<JSArrayBuffer> array_buffer = Handle<JSArrayBuffer>::cast(buffer);
 
   // 3. Let offset be ? ToIndex(byteOffset).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, byte_offset,
-      Object::ToIndex(isolate, byte_offset, MessageTemplate::kInvalidOffset));
+  if (!Object::ToIndex(isolate, byte_offset, MessageTemplate::kInvalidOffset)
+           .ToHandle(&byte_offset)) {
+    return isolate->pending_exception_marker();
+  }
   size_t view_byte_offset = byte_offset->Number();
 
   // 4. If IsDetachedBuffer(buffer) is true, throw a TypeError exception.
@@ -82,10 +83,11 @@ BUILTIN(DataViewConstructor) {
     //       b. Let viewByteLength be byteLengthChecked.
     //       c. If offset + viewByteLength > bufferByteLength, throw a
     //          RangeError exception.
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, byte_length,
-        Object::ToIndex(isolate, byte_length,
-                        MessageTemplate::kInvalidDataViewLength));
+    if (!Object::ToIndex(isolate, byte_length,
+                         MessageTemplate::kInvalidDataViewLength)
+             .ToHandle(&byte_length)) {
+      return isolate->pending_exception_marker();
+    }
     if (view_byte_offset + byte_length->Number() > buffer_byte_length) {
       THROW_NEW_ERROR_RETURN_FAILURE(
           isolate,
@@ -98,9 +100,10 @@ BUILTIN(DataViewConstructor) {
   //     "%DataViewPrototype%", «[[DataView]], [[ViewedArrayBuffer]],
   //     [[ByteLength]], [[ByteOffset]]»).
   Handle<JSObject> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      JSObject::New(target, new_target, Handle<AllocationSite>::null()));
+  if (!JSObject::New(target, new_target, Handle<AllocationSite>::null())
+           .ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   Handle<JSDataView> data_view = Handle<JSDataView>::cast(result);
   for (int i = 0; i < ArrayBufferView::kEmbedderFieldCount; ++i) {
     // TODO(v8:10391, saelo): Handle external pointers in EmbedderDataSlot

@@ -147,8 +147,9 @@ class BuiltinArguments : public JavaScriptArguments {
                      isolate->factory()->NewStringFromAsciiChecked(method))); \
   }                                                                           \
   Handle<String> name;                                                        \
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                                         \
-      isolate, name, Object::ToString(isolate, args.receiver()))
+  if (!Object::ToString(isolate, args.receiver()).ToHandle(&name)) {          \
+    return isolate->pending_exception_marker();                               \
+  }
 
 }  // namespace internal
 }  // namespace v8

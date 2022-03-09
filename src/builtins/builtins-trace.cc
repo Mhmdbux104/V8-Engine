@@ -188,10 +188,11 @@ BUILTIN(Trace) {
     // could have perf costs. It is also subject to all the same
     // limitations as JSON.stringify() as it relates to circular
     // references and value limitations (e.g. BigInt is not supported).
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, arg_json,
-        JsonStringify(isolate, data_arg, isolate->factory()->undefined_value(),
-                      isolate->factory()->undefined_value()));
+    if (!JsonStringify(isolate, data_arg, isolate->factory()->undefined_value(),
+                       isolate->factory()->undefined_value())
+             .ToHandle(&arg_json)) {
+      return isolate->pending_exception_marker();
+    }
     num_args++;
   }
 

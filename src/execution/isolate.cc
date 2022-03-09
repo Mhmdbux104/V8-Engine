@@ -1548,10 +1548,11 @@ Object Isolate::StackOverflow() {
   Handle<Object> options = factory()->undefined_value();
   Handle<Object> no_caller;
   Handle<JSObject> exception;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      this, exception,
-      ErrorUtils::Construct(this, fun, fun, msg, options, SKIP_NONE, no_caller,
-                            ErrorUtils::StackTraceCollection::kEnabled));
+  if (!ErrorUtils::Construct(this, fun, fun, msg, options, SKIP_NONE, no_caller,
+                             ErrorUtils::StackTraceCollection::kEnabled)
+           .ToHandle(&exception)) {
+    return pending_exception_marker();
+  }
   JSObject::AddProperty(this, exception, factory()->wasm_uncatchable_symbol(),
                         factory()->true_value(), NONE);
 

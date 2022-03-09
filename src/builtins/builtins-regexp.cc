@@ -29,26 +29,30 @@ BUILTIN(RegExpPrototypeToString) {
   builder.AppendCharacter('/');
   {
     Handle<Object> source;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, source,
-        JSReceiver::GetProperty(isolate, recv,
-                                isolate->factory()->source_string()));
+    if (!JSReceiver::GetProperty(isolate, recv,
+                                 isolate->factory()->source_string())
+             .ToHandle(&source)) {
+      return isolate->pending_exception_marker();
+    }
     Handle<String> source_str;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, source_str,
-                                       Object::ToString(isolate, source));
+    if (!Object::ToString(isolate, source).ToHandle(&source_str)) {
+      return isolate->pending_exception_marker();
+    }
     builder.AppendString(source_str);
   }
 
   builder.AppendCharacter('/');
   {
     Handle<Object> flags;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, flags,
-        JSReceiver::GetProperty(isolate, recv,
-                                isolate->factory()->flags_string()));
+    if (!JSReceiver::GetProperty(isolate, recv,
+                                 isolate->factory()->flags_string())
+             .ToHandle(&flags)) {
+      return isolate->pending_exception_marker();
+    }
     Handle<String> flags_str;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, flags_str,
-                                       Object::ToString(isolate, flags));
+    if (!Object::ToString(isolate, flags).ToHandle(&flags_str)) {
+      return isolate->pending_exception_marker();
+    }
     builder.AppendString(flags_str);
   }
 
@@ -90,8 +94,9 @@ BUILTIN(RegExpInputSetter) {
   HandleScope scope(isolate);
   Handle<Object> value = args.atOrUndefined(isolate, 1);
   Handle<String> str;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, str,
-                                     Object::ToString(isolate, value));
+  if (!Object::ToString(isolate, value).ToHandle(&str)) {
+    return isolate->pending_exception_marker();
+  }
   isolate->regexp_last_match_info()->SetLastInput(*str);
   return ReadOnlyRoots(isolate).undefined_value();
 }

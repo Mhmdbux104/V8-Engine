@@ -157,8 +157,9 @@ RUNTIME_FUNCTION(Runtime_ResolvePromise) {
   Handle<JSPromise> promise = args.at<JSPromise>(0);
   Handle<Object> resolution = args.at(1);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result,
-                                     JSPromise::Resolve(promise, resolution));
+  if (!JSPromise::Resolve(promise, resolution).ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   return *result;
 }
 
@@ -175,9 +176,10 @@ RUNTIME_FUNCTION(Runtime_ConstructAggregateErrorHelper) {
   DCHECK_EQ(*target, *isolate->aggregate_error_function());
 
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      ErrorUtils::Construct(isolate, target, new_target, message, options));
+  if (!ErrorUtils::Construct(isolate, target, new_target, message, options)
+           .ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   return *result;
 }
 
@@ -214,11 +216,12 @@ RUNTIME_FUNCTION(Runtime_ConstructInternalAggregateErrorHelper) {
       isolate, MessageTemplate(message_template_index), arg0, arg1, arg2);
 
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      ErrorUtils::Construct(isolate, isolate->aggregate_error_function(),
-                            isolate->aggregate_error_function(), message_string,
-                            options));
+  if (!ErrorUtils::Construct(isolate, isolate->aggregate_error_function(),
+                             isolate->aggregate_error_function(),
+                             message_string, options)
+           .ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   return *result;
 }
 

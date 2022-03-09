@@ -2765,7 +2765,9 @@ RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Miss) {
   ic.UpdateState(global, name);
 
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result, ic.Load(name));
+  if (!ic.Load(name).ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   return *result;
 }
 
@@ -2781,7 +2783,9 @@ RUNTIME_FUNCTION(Runtime_LoadGlobalIC_Slow) {
 
   LoadGlobalIC ic(isolate, vector, vector_slot, kind);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result, ic.Load(name, false));
+  if (!ic.Load(name, false).ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   return *result;
 }
 
@@ -3312,8 +3316,9 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
   Handle<JSObject> holder = args.at<JSObject>(2);
 
   if (!receiver->IsJSReceiver()) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, receiver, Object::ConvertReceiver(isolate, receiver));
+    if (!Object::ConvertReceiver(isolate, receiver).ToHandle(&receiver)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   Handle<InterceptorInfo> interceptor(holder->GetNamedInterceptor(), isolate);
@@ -3334,7 +3339,9 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
   }
   // Skip past the interceptor.
   it.Next();
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result, Object::GetProperty(&it));
+  if (!Object::GetProperty(&it).ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
 
   if (it.IsFound()) return *result;
 
@@ -3416,8 +3423,9 @@ RUNTIME_FUNCTION(Runtime_LoadElementWithInterceptor) {
     LookupIterator it(isolate, receiver, index, receiver);
     DCHECK_EQ(LookupIterator::INTERCEPTOR, it.state());
     it.Next();
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result,
-                                       Object::GetProperty(&it));
+    if (!Object::GetProperty(&it).ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   return *result;

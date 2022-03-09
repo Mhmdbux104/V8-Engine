@@ -81,7 +81,7 @@ RUNTIME_FUNCTION(Runtime_SetPropertyWithReceiver) {
   LookupIterator it(isolate, receiver, lookup_key, holder);
   Maybe<bool> result =
       Object::SetSuperProperty(&it, value, StoreOrigin::kMaybeKeyed);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 

@@ -30,14 +30,16 @@ RUNTIME_FUNCTION(Runtime_StringParseInt) {
 
   // Convert {string} to a String first, and flatten it.
   Handle<String> subject;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, subject,
-                                     Object::ToString(isolate, string));
+  if (!Object::ToString(isolate, string).ToHandle(&subject)) {
+    return isolate->pending_exception_marker();
+  }
   subject = String::Flatten(isolate, subject);
 
   // Convert {radix} to Int32.
   if (!radix->IsNumber()) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, radix,
-                                       Object::ToNumber(isolate, radix));
+    if (!Object::ToNumber(isolate, radix).ToHandle(&radix)) {
+      return isolate->pending_exception_marker();
+    }
   }
   int radix32 = DoubleToInt32(radix->Number());
   if (radix32 != 0 && (radix32 < 2 || radix32 > 36)) {

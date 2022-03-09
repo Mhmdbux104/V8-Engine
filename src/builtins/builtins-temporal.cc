@@ -402,24 +402,26 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
                                    args.atOrUndefined(isolate, 1)));          \
   }
 
-#define TEMPORAL_ID_BY_TO_STRING(T)                               \
-  BUILTIN(Temporal##T##PrototypeId) {                             \
-    HandleScope scope(isolate);                                   \
-    Handle<String> id;                                            \
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                           \
-        isolate, id, Object::ToString(isolate, args.receiver())); \
-    return *id;                                                   \
+#define TEMPORAL_ID_BY_TO_STRING(T)                                  \
+  BUILTIN(Temporal##T##PrototypeId) {                                \
+    HandleScope scope(isolate);                                      \
+    Handle<String> id;                                               \
+    if (!Object::ToString(isolate, args.receiver()).ToHandle(&id)) { \
+      return isolate->pending_exception_marker();                    \
+    }                                                                \
+    return *id;                                                      \
   }
 
-#define TEMPORAL_TO_STRING(T)                                       \
-  BUILTIN(Temporal##T##PrototypeToString) {                         \
-    HandleScope scope(isolate);                                     \
-    const char* method = "Temporal." #T ".prototype.toString";      \
-    CHECK_RECEIVER(JSTemporal##T, t, method);                       \
-    Handle<Object> ret;                                             \
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                             \
-        isolate, ret, JSTemporal##T::ToString(isolate, t, method)); \
-    return *ret;                                                    \
+#define TEMPORAL_TO_STRING(T)                                          \
+  BUILTIN(Temporal##T##PrototypeToString) {                            \
+    HandleScope scope(isolate);                                        \
+    const char* method = "Temporal." #T ".prototype.toString";         \
+    CHECK_RECEIVER(JSTemporal##T, t, method);                          \
+    Handle<Object> ret;                                                \
+    if (!JSTemporal##T::ToString(isolate, t, method).ToHandle(&ret)) { \
+      return isolate->pending_exception_marker();                      \
+    }                                                                  \
+    return *ret;                                                       \
   }
 
 #define TEMPORAL_PROTOTYPE_METHOD0(T, METHOD, name)                          \
@@ -489,32 +491,34 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     return obj->field();                                          \
   }
 
-#define TEMPORAL_GET_NUMBER_AFTER_DIVID(T, M, field, scale, name)         \
-  BUILTIN(Temporal##T##Prototype##M) {                                    \
-    HandleScope scope(isolate);                                           \
-    const char* method = "get Temporal." #T ".prototype." #name;          \
-    CHECK_RECEIVER(JSTemporal##T, handle, method);                        \
-    Handle<BigInt> value;                                                 \
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                                   \
-        isolate, value,                                                   \
-        BigInt::Divide(isolate, Handle<BigInt>(handle->field(), isolate), \
-                       BigInt::FromUint64(isolate, scale)));              \
-    Handle<Object> number = BigInt::ToNumber(isolate, value);             \
-    DCHECK(std::isfinite(number->Number()));                              \
-    return *number;                                                       \
+#define TEMPORAL_GET_NUMBER_AFTER_DIVID(T, M, field, scale, name)          \
+  BUILTIN(Temporal##T##Prototype##M) {                                     \
+    HandleScope scope(isolate);                                            \
+    const char* method = "get Temporal." #T ".prototype." #name;           \
+    CHECK_RECEIVER(JSTemporal##T, handle, method);                         \
+    Handle<BigInt> value;                                                  \
+    if (!BigInt::Divide(isolate, Handle<BigInt>(handle->field(), isolate), \
+                        BigInt::FromUint64(isolate, scale))                \
+             .ToHandle(&value)) {                                          \
+      return isolate->pending_exception_marker();                          \
+    }                                                                      \
+    Handle<Object> number = BigInt::ToNumber(isolate, value);              \
+    DCHECK(std::isfinite(number->Number()));                               \
+    return *number;                                                        \
   }
 
-#define TEMPORAL_GET_BIGINT_AFTER_DIVID(T, M, field, scale, name)         \
-  BUILTIN(Temporal##T##Prototype##M) {                                    \
-    HandleScope scope(isolate);                                           \
-    const char* method = "get Temporal." #T ".prototype." #name;          \
-    CHECK_RECEIVER(JSTemporal##T, handle, method);                        \
-    Handle<BigInt> value;                                                 \
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                                   \
-        isolate, value,                                                   \
-        BigInt::Divide(isolate, Handle<BigInt>(handle->field(), isolate), \
-                       BigInt::FromUint64(isolate, scale)));              \
-    return *value;                                                        \
+#define TEMPORAL_GET_BIGINT_AFTER_DIVID(T, M, field, scale, name)          \
+  BUILTIN(Temporal##T##Prototype##M) {                                     \
+    HandleScope scope(isolate);                                            \
+    const char* method = "get Temporal." #T ".prototype." #name;           \
+    CHECK_RECEIVER(JSTemporal##T, handle, method);                         \
+    Handle<BigInt> value;                                                  \
+    if (!BigInt::Divide(isolate, Handle<BigInt>(handle->field(), isolate), \
+                        BigInt::FromUint64(isolate, scale))                \
+             .ToHandle(&value)) {                                          \
+      return isolate->pending_exception_marker();                          \
+    }                                                                      \
+    return *value;                                                         \
   }
 
 #define TEMPORAL_GET_BY_FORWARD_CALENDAR(T, METHOD, name)                     \
@@ -523,8 +527,12 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     const char* method = "get Temporal." #T ".prototype." #name;              \
     CHECK_RECEIVER(JSTemporal##T, temporal_date, method);                     \
     Handle<JSReceiver> calendar = handle(temporal_date->calendar(), isolate); \
-    RETURN_RESULT_OR_FAILURE(isolate, temporal::Calendar##METHOD(             \
-                                          isolate, calendar, temporal_date)); \
+    Handle<Object> result;                                                    \
+    if (!temporal::Calendar##METHOD(isolate, calendar, temporal_date)         \
+             .ToHandle(&result)) {                                            \
+      return isolate->pending_exception_marker();                             \
+    }                                                                         \
+    return *result;                                                           \
   }
 
 #define TEMPORAL_GET_BY_INVOKE_CALENDAR_METHOD(T, METHOD, name)              \
@@ -537,10 +545,14 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     /* 3. Let calendar be temporalDate.[[Calendar]]. */                      \
     Handle<JSReceiver> calendar = handle(date_like->calendar(), isolate);    \
     /* 2. Return ? Invoke(calendar, "name", « dateLike »).  */             \
-    RETURN_RESULT_OR_FAILURE(                                                \
-        isolate, temporal::InvokeCalendarMethod(                             \
-                     isolate, calendar, isolate->factory()->name##_string(), \
-                     date_like));                                            \
+    Handle<Object> result;                                                   \
+    if (!temporal::InvokeCalendarMethod(isolate, calendar,                   \
+                                        isolate->factory()->name##_string(), \
+                                        date_like)                           \
+             .ToHandle(&result)) {                                           \
+      return isolate->pending_exception_marker();                            \
+    }                                                                        \
+    return *result;                                                          \
   }
 
 // Now
@@ -692,33 +704,35 @@ TEMPORAL_VALUE_OF(PlainMonthDay)
 
 // ZonedDateTime
 
-#define TEMPORAL_ZONED_DATE_TIME_GET_PREPARE(M)                               \
-  HandleScope scope(isolate);                                                 \
-  const char* method = "get Temporal.ZonedDateTime.prototype." #M;            \
-  /* 1. Let zonedDateTime be the this value. */                               \
-  /* 2. Perform ? RequireInternalSlot(zonedDateTime, */                       \
-  /* [[InitializedTemporalZonedDateTime]]). */                                \
-  CHECK_RECEIVER(JSTemporalZonedDateTime, zoned_date_time, method);           \
-  /* 3. Let timeZone be zonedDateTime.[[TimeZone]]. */                        \
-  Handle<JSReceiver> time_zone =                                              \
-      handle(zoned_date_time->time_zone(), isolate);                          \
-  /* 4. Let instant be ?                                   */                 \
-  /* CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]). */                 \
-  Handle<JSTemporalInstant> instant;                                          \
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                                         \
-      isolate, instant,                                                       \
-      temporal::CreateTemporalInstant(                                        \
-          isolate, Handle<BigInt>(zoned_date_time->nanoseconds(), isolate))); \
-  /* 5. Let calendar be zonedDateTime.[[Calendar]]. */                        \
-  Handle<JSReceiver> calendar = handle(zoned_date_time->calendar(), isolate); \
-  /* 6. Let temporalDateTime be ?                 */                          \
-  /* BuiltinTimeZoneGetPlainDateTimeFor(timeZone, */                          \
-  /* instant, calendar). */                                                   \
-  Handle<JSTemporalPlainDateTime> temporal_date_time;                         \
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(                                         \
-      isolate, temporal_date_time,                                            \
-      temporal::BuiltinTimeZoneGetPlainDateTimeFor(                           \
-          isolate, time_zone, instant, calendar, method));
+#define TEMPORAL_ZONED_DATE_TIME_GET_PREPARE(M)                                \
+  HandleScope scope(isolate);                                                  \
+  const char* method = "get Temporal.ZonedDateTime.prototype." #M;             \
+  /* 1. Let zonedDateTime be the this value. */                                \
+  /* 2. Perform ? RequireInternalSlot(zonedDateTime, */                        \
+  /* [[InitializedTemporalZonedDateTime]]). */                                 \
+  CHECK_RECEIVER(JSTemporalZonedDateTime, zoned_date_time, method);            \
+  /* 3. Let timeZone be zonedDateTime.[[TimeZone]]. */                         \
+  Handle<JSReceiver> time_zone =                                               \
+      handle(zoned_date_time->time_zone(), isolate);                           \
+  /* 4. Let instant be ?                                   */                  \
+  /* CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]). */                  \
+  Handle<JSTemporalInstant> instant;                                           \
+  if (!temporal::CreateTemporalInstant(                                        \
+           isolate, Handle<BigInt>(zoned_date_time->nanoseconds(), isolate))   \
+           .ToHandle(&instant)) {                                              \
+    return isolate->pending_exception_marker();                                \
+  }                                                                            \
+  /* 5. Let calendar be zonedDateTime.[[Calendar]]. */                         \
+  Handle<JSReceiver> calendar = handle(zoned_date_time->calendar(), isolate);  \
+  /* 6. Let temporalDateTime be ?                 */                           \
+  /* BuiltinTimeZoneGetPlainDateTimeFor(timeZone, */                           \
+  /* instant, calendar). */                                                    \
+  Handle<JSTemporalPlainDateTime> temporal_date_time;                          \
+  if (!temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone,        \
+                                                    instant, calendar, method) \
+           .ToHandle(&temporal_date_time)) {                                   \
+    return isolate->pending_exception_marker();                                \
+  }
 
 #define TEMPORAL_ZONED_DATE_TIME_GET_INT_BY_FORWARD_TIME_ZONE(M, field) \
   BUILTIN(TemporalZonedDateTimePrototype##M) {                          \

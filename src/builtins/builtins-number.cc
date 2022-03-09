@@ -38,8 +38,9 @@ BUILTIN(NumberPrototypeToExponential) {
   double const value_number = value->Number();
 
   // Convert the {fraction_digits} to an integer first.
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, fraction_digits, Object::ToInteger(isolate, fraction_digits));
+  if (!Object::ToInteger(isolate, fraction_digits).ToHandle(&fraction_digits)) {
+    return isolate->pending_exception_marker();
+  }
   double const fraction_digits_number = fraction_digits->Number();
 
   if (std::isnan(value_number)) return ReadOnlyRoots(isolate).NaN_string();
@@ -83,8 +84,9 @@ BUILTIN(NumberPrototypeToFixed) {
   double const value_number = value->Number();
 
   // Convert the {fraction_digits} to an integer first.
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, fraction_digits, Object::ToInteger(isolate, fraction_digits));
+  if (!Object::ToInteger(isolate, fraction_digits).ToHandle(&fraction_digits)) {
+    return isolate->pending_exception_marker();
+  }
   double const fraction_digits_number = fraction_digits->Number();
 
   // Check if the {fraction_digits} are in the supported range.
@@ -166,8 +168,9 @@ BUILTIN(NumberPrototypeToPrecision) {
   }
 
   // Convert the {precision} to an integer first.
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, precision,
-                                     Object::ToInteger(isolate, precision));
+  if (!Object::ToInteger(isolate, precision).ToHandle(&precision)) {
+    return isolate->pending_exception_marker();
+  }
   double const precision_number = precision->Number();
 
   if (std::isnan(value_number)) return ReadOnlyRoots(isolate).NaN_string();

@@ -3833,14 +3833,17 @@ class TypedElementsAccessor
     for (size_t i = 0; i < length; i++) {
       Handle<Object> elem;
       LookupIterator it(isolate, source, i);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
-                                         Object::GetProperty(&it));
+      if (!Object::GetProperty(&it).ToHandle(&elem)) {
+        return isolate->pending_exception_marker();
+      }
       if (IsBigIntTypedArrayElementsKind(Kind)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
-                                           BigInt::FromObject(isolate, elem));
+        if (!BigInt::FromObject(isolate, elem).ToHandle(&elem)) {
+          return isolate->pending_exception_marker();
+        }
       } else {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, elem,
-                                           Object::ToNumber(isolate, elem));
+        if (!Object::ToNumber(isolate, elem).ToHandle(&elem)) {
+          return isolate->pending_exception_marker();
+        }
       }
       bool out_of_bounds = false;
       size_t new_length = destination->GetLengthOrOutOfBounds(out_of_bounds);

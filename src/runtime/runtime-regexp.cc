@@ -586,7 +586,9 @@ V8_WARN_UNUSED_RESULT static Object StringReplaceGlobalAtomRegExpWithString(
     maybe_res = isolate->factory()->NewRawTwoByteString(result_len);
   }
   Handle<SeqString> untyped_res;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, untyped_res, maybe_res);
+  if (!maybe_res.ToHandle(&untyped_res)) {
+    return isolate->pending_exception_marker();
+  }
   Handle<ResultSeqString> result = Handle<ResultSeqString>::cast(untyped_res);
 
   DisallowGarbageCollection no_gc;
@@ -1511,8 +1513,9 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   uint32_t last_index = 0;
   if (sticky) {
     Handle<Object> last_index_obj(regexp->last_index(), isolate);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, last_index_obj, Object::ToLength(isolate, last_index_obj));
+    if (!Object::ToLength(isolate, last_index_obj).ToHandle(&last_index_obj)) {
+      return isolate->pending_exception_marker();
+    }
     last_index = PositiveNumberToUint32(*last_index_obj);
   }
 
@@ -1522,9 +1525,10 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   // A lastIndex exceeding the string length always returns null (signalling
   // failure) in RegExpBuiltinExec, thus we can skip the call.
   if (last_index <= static_cast<uint32_t>(subject->length())) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, match_indices_obj,
-        RegExp::Exec(isolate, regexp, subject, last_index, last_match_info));
+    if (!RegExp::Exec(isolate, regexp, subject, last_index, last_match_info)
+             .ToHandle(&match_indices_obj)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   if (match_indices_obj->IsNull(isolate)) {
@@ -1594,14 +1598,16 @@ RUNTIME_FUNCTION(Runtime_StringReplaceNonGlobalRegExpWithFunction) {
   DCHECK_EQ(cursor, argc);
 
   Handle<Object> replacement_obj;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, replacement_obj,
-      Execution::Call(isolate, replace_obj, factory->undefined_value(), argc,
-                      argv.begin()));
+  if (!Execution::Call(isolate, replace_obj, factory->undefined_value(), argc,
+                       argv.begin())
+           .ToHandle(&replacement_obj)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<String> replacement;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, replacement, Object::ToString(isolate, replacement_obj));
+  if (!Object::ToString(isolate, replacement_obj).ToHandle(&replacement)) {
+    return isolate->pending_exception_marker();
+  }
 
   builder.AppendString(replacement);
   builder.AppendString(
@@ -1651,17 +1657,20 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
 
   Handle<JSFunction> regexp_fun = isolate->regexp_function();
   Handle<Object> ctor;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, ctor, Object::SpeciesConstructor(isolate, recv, regexp_fun));
+  if (!Object::SpeciesConstructor(isolate, recv, regexp_fun).ToHandle(&ctor)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<Object> flags_obj;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, flags_obj,
-      JSObject::GetProperty(isolate, recv, factory->flags_string()));
+  if (!JSObject::GetProperty(isolate, recv, factory->flags_string())
+           .ToHandle(&flags_obj)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<String> flags;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, flags,
-                                     Object::ToString(isolate, flags_obj));
+  if (!Object::ToString(isolate, flags_obj).ToHandle(&flags)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<String> u_str = factory->LookupSingleCharacterStringFromCode('u');
   const bool unicode = (String::IndexOf(isolate, flags, u_str, 0) >= 0);
@@ -1671,8 +1680,9 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
 
   Handle<String> new_flags = flags;
   if (!sticky) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, new_flags,
-                                       factory->NewConsString(flags, y_str));
+    if (!factory->NewConsString(flags, y_str).ToHandle(&new_flags)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   Handle<JSReceiver> splitter;
@@ -1684,9 +1694,10 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
     argv[1] = new_flags;
 
     Handle<Object> splitter_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, splitter_obj,
-        Execution::New(isolate, ctor, argc, argv.begin()));
+    if (!Execution::New(isolate, ctor, argc, argv.begin())
+             .ToHandle(&splitter_obj)) {
+      return isolate->pending_exception_marker();
+    }
 
     splitter = Handle<JSReceiver>::cast(splitter_obj);
   }
@@ -1700,9 +1711,11 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
 
   if (length == 0) {
     Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, RegExpUtils::RegExpExec(isolate, splitter, string,
-                                                 factory->undefined_value()));
+    if (!RegExpUtils::RegExpExec(isolate, splitter, string,
+                                 factory->undefined_value())
+             .ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
 
     if (!result->IsNull(isolate)) return *factory->NewJSArray(0);
 
@@ -1722,9 +1735,11 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
         isolate, RegExpUtils::SetLastIndex(isolate, splitter, string_index));
 
     Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, RegExpUtils::RegExpExec(isolate, splitter, string,
-                                                 factory->undefined_value()));
+    if (!RegExpUtils::RegExpExec(isolate, splitter, string,
+                                 factory->undefined_value())
+             .ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
 
     if (result->IsNull(isolate)) {
       string_index = static_cast<uint32_t>(
@@ -1733,11 +1748,13 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
     }
 
     Handle<Object> last_index_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, last_index_obj, RegExpUtils::GetLastIndex(isolate, splitter));
-
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, last_index_obj, Object::ToLength(isolate, last_index_obj));
+    if (!RegExpUtils::GetLastIndex(isolate, splitter)
+             .ToHandle(&last_index_obj)) {
+      return isolate->pending_exception_marker();
+    }
+    if (!Object::ToLength(isolate, last_index_obj).ToHandle(&last_index_obj)) {
+      return isolate->pending_exception_marker();
+    }
 
     const uint32_t end =
         std::min(PositiveNumberToUint32(*last_index_obj), length);
@@ -1759,19 +1776,22 @@ RUNTIME_FUNCTION(Runtime_RegExpSplit) {
     prev_string_index = end;
 
     Handle<Object> num_captures_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, num_captures_obj,
-        Object::GetProperty(isolate, result,
-                            isolate->factory()->length_string()));
-
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, num_captures_obj, Object::ToLength(isolate, num_captures_obj));
+    if (!Object::GetProperty(isolate, result,
+                             isolate->factory()->length_string())
+             .ToHandle(&num_captures_obj)) {
+      return isolate->pending_exception_marker();
+    }
+    if (!Object::ToLength(isolate, num_captures_obj)
+             .ToHandle(&num_captures_obj)) {
+      return isolate->pending_exception_marker();
+    }
     const uint32_t num_captures = PositiveNumberToUint32(*num_captures_obj);
 
     for (uint32_t i = 1; i < num_captures; i++) {
       Handle<Object> capture;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, capture, Object::GetElement(isolate, result, i));
+      if (!Object::GetElement(isolate, result, i).ToHandle(&capture)) {
+        return isolate->pending_exception_marker();
+      }
       elems = FixedArray::SetAndGrow(isolate, elems, num_elems++, capture);
       if (num_elems == limit) {
         return *NewJSArrayWithElements(isolate, elems, num_elems);
@@ -1809,8 +1829,9 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
 
   Handle<String> replace;
   if (!functional_replace) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, replace,
-                                       Object::ToString(isolate, replace_obj));
+    if (!Object::ToString(isolate, replace_obj).ToHandle(&replace)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   // Fast-path for unmodified JSRegExps (and non-functional replace).
@@ -1819,9 +1840,10 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     // regexp and functional replace should be fully handled in CSA code.
     CHECK(!functional_replace);
     Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result,
-        RegExpReplace(isolate, Handle<JSRegExp>::cast(recv), string, replace));
+    if (!RegExpReplace(isolate, Handle<JSRegExp>::cast(recv), string, replace)
+             .ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
     DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, recv));
     return *result;
   }
@@ -1829,17 +1851,19 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
   const uint32_t length = string->length();
 
   Handle<Object> global_obj;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, global_obj,
-      JSReceiver::GetProperty(isolate, recv, factory->global_string()));
+  if (!JSReceiver::GetProperty(isolate, recv, factory->global_string())
+           .ToHandle(&global_obj)) {
+    return isolate->pending_exception_marker();
+  }
   const bool global = global_obj->BooleanValue(isolate);
 
   bool unicode = false;
   if (global) {
     Handle<Object> unicode_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, unicode_obj,
-        JSReceiver::GetProperty(isolate, recv, factory->unicode_string()));
+    if (!JSReceiver::GetProperty(isolate, recv, factory->unicode_string())
+             .ToHandle(&unicode_obj)) {
+      return isolate->pending_exception_marker();
+    }
     unicode = unicode_obj->BooleanValue(isolate);
 
     RETURN_FAILURE_ON_EXCEPTION(isolate,
@@ -1850,9 +1874,11 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
 
   while (true) {
     Handle<Object> result;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, RegExpUtils::RegExpExec(isolate, recv, string,
-                                                 factory->undefined_value()));
+    if (!RegExpUtils::RegExpExec(isolate, recv, string,
+                                 factory->undefined_value())
+             .ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
 
     if (result->IsNull(isolate)) break;
 
@@ -1860,12 +1886,14 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
     if (!global) break;
 
     Handle<Object> match_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match_obj,
-                                       Object::GetElement(isolate, result, 0));
+    if (!Object::GetElement(isolate, result, 0).ToHandle(&match_obj)) {
+      return isolate->pending_exception_marker();
+    }
 
     Handle<String> match;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match,
-                                       Object::ToString(isolate, match_obj));
+    if (!Object::ToString(isolate, match_obj).ToHandle(&match)) {
+      return isolate->pending_exception_marker();
+    }
 
     if (match->length() == 0) {
       RETURN_FAILURE_ON_EXCEPTION(isolate, RegExpUtils::SetAdvancedStringIndex(
@@ -1880,33 +1908,37 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
   for (const auto& result : results) {
     HandleScope handle_scope(isolate);
     Handle<Object> captures_length_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, captures_length_obj,
-        Object::GetProperty(isolate, result, factory->length_string()));
-
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, captures_length_obj,
-        Object::ToLength(isolate, captures_length_obj));
+    if (!Object::GetProperty(isolate, result, factory->length_string())
+             .ToHandle(&captures_length_obj)) {
+      return isolate->pending_exception_marker();
+    }
+    if (!Object::ToLength(isolate, captures_length_obj)
+             .ToHandle(&captures_length_obj)) {
+      return isolate->pending_exception_marker();
+    }
     const uint32_t captures_length =
         PositiveNumberToUint32(*captures_length_obj);
 
     Handle<Object> match_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match_obj,
-                                       Object::GetElement(isolate, result, 0));
+    if (!Object::GetElement(isolate, result, 0).ToHandle(&match_obj)) {
+      return isolate->pending_exception_marker();
+    }
 
     Handle<String> match;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, match,
-                                       Object::ToString(isolate, match_obj));
+    if (!Object::ToString(isolate, match_obj).ToHandle(&match)) {
+      return isolate->pending_exception_marker();
+    }
 
     const int match_length = match->length();
 
     Handle<Object> position_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, position_obj,
-        Object::GetProperty(isolate, result, factory->index_string()));
-
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, position_obj, Object::ToInteger(isolate, position_obj));
+    if (!Object::GetProperty(isolate, result, factory->index_string())
+             .ToHandle(&position_obj)) {
+      return isolate->pending_exception_marker();
+    }
+    if (!Object::ToInteger(isolate, position_obj).ToHandle(&position_obj)) {
+      return isolate->pending_exception_marker();
+    }
     const uint32_t position =
         std::min(PositiveNumberToUint32(*position_obj), length);
 
@@ -1915,20 +1947,23 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
 
     for (uint32_t n = 0; n < captures_length; n++) {
       Handle<Object> capture;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, capture, Object::GetElement(isolate, result, n));
+      if (!Object::GetElement(isolate, result, n).ToHandle(&capture)) {
+        return isolate->pending_exception_marker();
+      }
 
       if (!capture->IsUndefined(isolate)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, capture,
-                                           Object::ToString(isolate, capture));
+        if (!Object::ToString(isolate, capture).ToHandle(&capture)) {
+          return isolate->pending_exception_marker();
+        }
       }
       captures.emplace_back(capture);
     }
 
     Handle<Object> groups_obj = isolate->factory()->undefined_value();
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups_obj,
-        Object::GetProperty(isolate, result, factory->groups_string()));
+    if (!Object::GetProperty(isolate, result, factory->groups_string())
+             .ToHandle(&groups_obj)) {
+      return isolate->pending_exception_marker();
+    }
 
     const bool has_named_captures = !groups_obj->IsUndefined(isolate);
 
@@ -1955,23 +1990,27 @@ RUNTIME_FUNCTION(Runtime_RegExpReplaceRT) {
       DCHECK_EQ(cursor, argc);
 
       Handle<Object> replacement_obj;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, replacement_obj,
-          Execution::Call(isolate, replace_obj, factory->undefined_value(),
-                          argc, argv.begin()));
-
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, replacement, Object::ToString(isolate, replacement_obj));
+      if (!Execution::Call(isolate, replace_obj, factory->undefined_value(),
+                           argc, argv.begin())
+               .ToHandle(&replacement_obj)) {
+        return isolate->pending_exception_marker();
+      }
+      if (!Object::ToString(isolate, replacement_obj).ToHandle(&replacement)) {
+        return isolate->pending_exception_marker();
+      }
     } else {
       DCHECK(!functional_replace);
       if (!groups_obj->IsUndefined(isolate)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, groups_obj, Object::ToObject(isolate, groups_obj));
+        if (!Object::ToObject(isolate, groups_obj).ToHandle(&groups_obj)) {
+          return isolate->pending_exception_marker();
+        }
       }
       VectorBackedMatch m(isolate, string, match, position,
                           base::VectorOf(captures), groups_obj);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, replacement, String::GetSubstitution(isolate, &m, replace));
+      if (!String::GetSubstitution(isolate, &m, replace)
+               .ToHandle(&replacement)) {
+        return isolate->pending_exception_marker();
+      }
     }
 
     if (position >= next_source_position) {

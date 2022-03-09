@@ -258,13 +258,15 @@ BUILTIN(ArrayPrototypeFill) {
 
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, receiver, Object::ToObject(isolate, args.receiver()));
+  if (!Object::ToObject(isolate, args.receiver()).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let len be ? ToLength(? Get(O, "length")).
   double length;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, length, GetLengthProperty(isolate, receiver));
+  if (!GetLengthProperty(isolate, receiver).To(&length)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. Let relativeStart be ? ToInteger(start).
   // 4. If relativeStart < 0, let k be max((len + relativeStart), 0);
@@ -272,8 +274,9 @@ BUILTIN(ArrayPrototypeFill) {
   Handle<Object> start = args.atOrUndefined(isolate, 2);
 
   double start_index;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, start_index, GetRelativeIndex(isolate, length, start, 0));
+  if (!GetRelativeIndex(isolate, length, start, 0).To(&start_index)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 5. If end is undefined, let relativeEnd be len;
   //    else let relativeEnd be ? ToInteger(end).
@@ -282,8 +285,9 @@ BUILTIN(ArrayPrototypeFill) {
   Handle<Object> end = args.atOrUndefined(isolate, 3);
 
   double end_index;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, end_index, GetRelativeIndex(isolate, length, end, length));
+  if (!GetRelativeIndex(isolate, length, end, length).To(&end_index)) {
+    return isolate->pending_exception_marker();
+  }
 
   if (start_index >= end_index) return *receiver;
 
@@ -295,10 +299,10 @@ BUILTIN(ArrayPrototypeFill) {
   Handle<Object> value = args.atOrUndefined(isolate, 1);
 
   bool success;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, success,
-      TryFastArrayFill(isolate, &args, receiver, value, start_index,
-                       end_index));
+  if (!TryFastArrayFill(isolate, &args, receiver, value, start_index, end_index)
+           .To(&success)) {
+    return isolate->pending_exception_marker();
+  }
   if (success) return *receiver;
   return GenericArrayFill(isolate, receiver, value, start_index, end_index);
 }
@@ -308,14 +312,16 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPush(Isolate* isolate,
                                               BuiltinArguments* args) {
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, receiver, Object::ToObject(isolate, args->receiver()));
+  if (!Object::ToObject(isolate, args->receiver()).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let len be ? ToLength(? Get(O, "length")).
   Handle<Object> raw_length_number;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, raw_length_number,
-      Object::GetLengthFromArrayLike(isolate, receiver));
+  if (!Object::GetLengthFromArrayLike(isolate, receiver)
+           .ToHandle(&raw_length_number)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. Let args be a List whose elements are, in left to right order,
   //    the arguments that were passed to this function invocation.
@@ -390,8 +396,9 @@ BUILTIN(ArrayPush) {
 
   ElementsAccessor* accessor = array->GetElementsAccessor();
   uint32_t new_length;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, new_length, accessor->Push(array, &args, to_add));
+  if (!accessor->Push(array, &args, to_add).To(&new_length)) {
+    return isolate->pending_exception_marker();
+  }
   return *isolate->factory()->NewNumberFromUint((new_length));
 }
 
@@ -401,14 +408,16 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPop(Isolate* isolate,
                                              BuiltinArguments* args) {
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, receiver, Object::ToObject(isolate, args->receiver()));
+  if (!Object::ToObject(isolate, args->receiver()).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let len be ? ToLength(? Get(O, "length")).
   Handle<Object> raw_length_number;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, raw_length_number,
-      Object::GetLengthFromArrayLike(isolate, receiver));
+  if (!Object::GetLengthFromArrayLike(isolate, receiver)
+           .ToHandle(&raw_length_number)) {
+    return isolate->pending_exception_marker();
+  }
   double length = raw_length_number->Number();
 
   // 3. If len is zero, then.
@@ -434,8 +443,10 @@ V8_WARN_UNUSED_RESULT Object GenericArrayPop(Isolate* isolate,
 
   // c. Let element be ? Get(O, index).
   Handle<Object> element;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, element, Object::GetPropertyOrElement(isolate, receiver, index));
+  if (!Object::GetPropertyOrElement(isolate, receiver, index)
+           .ToHandle(&element)) {
+    return isolate->pending_exception_marker();
+  }
 
   // d. Perform ? DeletePropertyOrThrow(O, index).
   MAYBE_RETURN(JSReceiver::DeletePropertyOrElement(receiver, index,
@@ -474,13 +485,15 @@ BUILTIN(ArrayPop) {
   Handle<Object> result;
   if (IsJSArrayFastElementMovingAllowed(isolate, JSArray::cast(*receiver))) {
     // Fast Elements Path
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, array->GetElementsAccessor()->Pop(array));
+    if (!array->GetElementsAccessor()->Pop(array).ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
   } else {
     // Use Slow Lookup otherwise
     uint32_t new_length = len - 1;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, result, JSReceiver::GetElement(isolate, array, new_length));
+    if (!JSReceiver::GetElement(isolate, array, new_length).ToHandle(&result)) {
+      return isolate->pending_exception_marker();
+    }
 
     // The length could have become read-only during the last GetElement() call,
     // so check again.
@@ -491,8 +504,9 @@ BUILTIN(ArrayPop) {
                                 Object::TypeOf(isolate, array), array));
     }
     bool set_len_ok;
-    MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, set_len_ok, JSArray::SetLength(array, new_length));
+    if (!JSArray::SetLength(array, new_length).To(&set_len_ok)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   return *result;
@@ -518,8 +532,9 @@ V8_WARN_UNUSED_RESULT Object GenericArrayShift(Isolate* isolate,
                                                double length) {
   // 4. Let first be ? Get(O, "0").
   Handle<Object> first;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, first,
-                                     Object::GetElement(isolate, receiver, 0));
+  if (!Object::GetElement(isolate, receiver, 0).ToHandle(&first)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 5. Let k be 1.
   double k = 1;
@@ -536,17 +551,18 @@ V8_WARN_UNUSED_RESULT Object GenericArrayShift(Isolate* isolate,
 
     // c. Let fromPresent be ? HasProperty(O, from).
     bool from_present;
-    MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, from_present,
-        JSReceiver::HasProperty(isolate, receiver, from));
+    if (!JSReceiver::HasProperty(isolate, receiver, from).To(&from_present)) {
+      return isolate->pending_exception_marker();
+    }
 
     // d. If fromPresent is true, then.
     if (from_present) {
       // i. Let fromVal be ? Get(O, from).
       Handle<Object> from_val;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, from_val,
-          Object::GetPropertyOrElement(isolate, receiver, from));
+      if (!Object::GetPropertyOrElement(isolate, receiver, from)
+               .ToHandle(&from_val)) {
+        return isolate->pending_exception_marker();
+      }
 
       // ii. Perform ? Set(O, to, fromVal, true).
       RETURN_FAILURE_ON_EXCEPTION(
@@ -585,13 +601,15 @@ BUILTIN(ArrayShift) {
 
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, receiver, Object::ToObject(isolate, args.receiver()));
+  if (!Object::ToObject(isolate, args.receiver()).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let len be ? ToLength(? Get(O, "length")).
   double length;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, length, GetLengthProperty(isolate, receiver));
+  if (!GetLengthProperty(isolate, receiver).To(&length)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. If len is zero, then.
   if (length == 0) {
@@ -635,8 +653,9 @@ BUILTIN(ArrayUnshift) {
 
   ElementsAccessor* accessor = array->GetElementsAccessor();
   uint32_t new_length;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, new_length, accessor->Unshift(array, &args, to_add));
+  if (!accessor->Unshift(array, &args, to_add).To(&new_length)) {
+    return isolate->pending_exception_marker();
+  }
   return Smi::FromInt(new_length);
 }
 
@@ -1409,9 +1428,10 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
     DCHECK(species->IsConstructor());
     Handle<Object> length(Smi::zero(), isolate);
     Handle<Object> storage_object;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, storage_object,
-        Execution::New(isolate, species, species, 1, &length));
+    if (!Execution::New(isolate, species, species, 1, &length)
+             .ToHandle(&storage_object)) {
+      return isolate->pending_exception_marker();
+    }
     storage = Handle<HeapObject>::cast(storage_object);
   }
 
@@ -1420,7 +1440,7 @@ Object Slow_ArrayConcat(BuiltinArguments* args, Handle<Object> species,
   for (int i = 0; i < argument_count; i++) {
     Handle<Object> obj = args->at(i);
     Maybe<bool> spreadable = IsConcatSpreadable(isolate, obj);
-    MAYBE_RETURN(spreadable, ReadOnlyRoots(isolate).exception());
+    if (spreadable.IsNothing()) return isolate->pending_exception_marker();
     if (spreadable.FromJust()) {
       Handle<JSReceiver> object = Handle<JSReceiver>::cast(obj);
       if (!IterateElements(isolate, object, &visitor)) {
@@ -1512,9 +1532,10 @@ BUILTIN(ArrayConcat) {
   HandleScope scope(isolate);
 
   Handle<Object> receiver = args.receiver();
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, receiver,
-      Object::ToObject(isolate, args.receiver(), "Array.prototype.concat"));
+  if (!Object::ToObject(isolate, args.receiver(), "Array.prototype.concat")
+           .ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
   args.set_at(0, *receiver);
 
   Handle<JSArray> result_array;
@@ -1532,8 +1553,9 @@ BUILTIN(ArrayConcat) {
   // Reading @@species happens before anything else with a side effect, so
   // we can do it here to determine whether to take the fast path.
   Handle<Object> species;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, species, Object::ArraySpeciesConstructor(isolate, receiver));
+  if (!Object::ArraySpeciesConstructor(isolate, receiver).ToHandle(&species)) {
+    return isolate->pending_exception_marker();
+  }
   if (*species == *isolate->array_function()) {
     if (Fast_ArrayConcat(isolate, &args).ToHandle(&result_array)) {
       return *result_array;
@@ -1721,13 +1743,15 @@ BUILTIN(ArrayPrototypeGroupBy) {
 
   Handle<JSReceiver> O;
   // 1. Let O be ? ToObject(this value).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, O, Object::ToObject(isolate, args.receiver(), kMethodName));
+  if (!Object::ToObject(isolate, args.receiver(), kMethodName).ToHandle(&O)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let len be ? LengthOfArrayLike(O).
   double len;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len,
-                                           GetLengthProperty(isolate, O));
+  if (!GetLengthProperty(isolate, O).To(&len)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. If IsCallable(callbackfn) is false, throw a TypeError exception.
   Handle<Object> callbackfn = args.atOrUndefined(isolate, 1);
@@ -1742,18 +1766,20 @@ BUILTIN(ArrayPrototypeGroupBy) {
   ElementsKind elements_kind = ElementsKind::NO_ELEMENTS;
   if (IsFastArray(O)) {
     Handle<JSArray> array = Handle<JSArray>::cast(O);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        FastArrayGroupBy<GroupByMode::kToObject>(isolate, array, callbackfn,
-                                                 groups, len));
+    if (!FastArrayGroupBy<GroupByMode::kToObject>(isolate, array, callbackfn,
+                                                  groups, len)
+             .ToHandle(&groups)) {
+      return isolate->pending_exception_marker();
+    }
     // Get array's elements kind after called into javascript.
     elements_kind = array->GetElementsKind();
   } else {
     // 4. Let k be 0.
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        GenericArrayGroupBy<GroupByMode::kToObject>(isolate, O, callbackfn,
-                                                    groups, 0, len));
+    if (!GenericArrayGroupBy<GroupByMode::kToObject>(isolate, O, callbackfn,
+                                                     groups, 0, len)
+             .ToHandle(&groups)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   // 7. Let obj be ! OrdinaryObjectCreate(null).
@@ -1787,13 +1813,15 @@ BUILTIN(ArrayPrototypeGroupByToMap) {
 
   Handle<JSReceiver> O;
   // 1. Let O be ? ToObject(this value).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, O, Object::ToObject(isolate, args.receiver(), kMethodName));
+  if (!Object::ToObject(isolate, args.receiver(), kMethodName).ToHandle(&O)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let len be ? LengthOfArrayLike(O).
   double len;
-  MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len,
-                                           GetLengthProperty(isolate, O));
+  if (!GetLengthProperty(isolate, O).To(&len)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. If IsCallable(callbackfn) is false, throw a TypeError exception.
   Handle<Object> callbackfn = args.atOrUndefined(isolate, 1);
@@ -1808,18 +1836,20 @@ BUILTIN(ArrayPrototypeGroupByToMap) {
   ElementsKind elements_kind = ElementsKind::NO_ELEMENTS;
   if (IsFastArray(O)) {
     Handle<JSArray> array = Handle<JSArray>::cast(O);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        FastArrayGroupBy<GroupByMode::kToMap>(isolate, array, callbackfn,
-                                              groups, len));
+    if (!FastArrayGroupBy<GroupByMode::kToMap>(isolate, array, callbackfn,
+                                               groups, len)
+             .ToHandle(&groups)) {
+      return isolate->pending_exception_marker();
+    }
     // Get array's elements kind after called into javascript.
     elements_kind = array->GetElementsKind();
   } else {
     // 4. Let k be 0.
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, groups,
-        GenericArrayGroupBy<GroupByMode::kToMap>(isolate, O, callbackfn, groups,
-                                                 0, len));
+    if (!GenericArrayGroupBy<GroupByMode::kToMap>(isolate, O, callbackfn,
+                                                  groups, 0, len)
+             .ToHandle(&groups)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   // 7. Let map be ! Construct(%Map%).

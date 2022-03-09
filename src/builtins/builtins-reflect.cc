@@ -32,8 +32,9 @@ BUILTIN(ReflectDefineProperty) {
   }
 
   Handle<Name> name;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, name,
-                                     Object::ToName(isolate, key));
+  if (!Object::ToName(isolate, key).ToHandle(&name)) {
+    return isolate->pending_exception_marker();
+  }
 
   PropertyDescriptor desc;
   if (!PropertyDescriptor::ToPropertyDescriptor(isolate, attributes, &desc)) {
@@ -42,7 +43,7 @@ BUILTIN(ReflectDefineProperty) {
 
   Maybe<bool> result = JSReceiver::DefineOwnProperty(
       isolate, Handle<JSReceiver>::cast(target), name, &desc, Just(kDontThrow));
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -61,13 +62,14 @@ BUILTIN(ReflectGetOwnPropertyDescriptor) {
   }
 
   Handle<Name> name;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, name,
-                                     Object::ToName(isolate, key));
+  if (!Object::ToName(isolate, key).ToHandle(&name)) {
+    return isolate->pending_exception_marker();
+  }
 
   PropertyDescriptor desc;
   Maybe<bool> found = JSReceiver::GetOwnPropertyDescriptor(
       isolate, Handle<JSReceiver>::cast(target), name, &desc);
-  MAYBE_RETURN(found, ReadOnlyRoots(isolate).exception());
+  if (found.IsNothing()) return isolate->pending_exception_marker();
   if (!found.FromJust()) return ReadOnlyRoots(isolate).undefined_value();
   return *desc.ToObject(isolate);
 }
@@ -86,11 +88,12 @@ BUILTIN(ReflectOwnKeys) {
   }
 
   Handle<FixedArray> keys;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, keys,
-      KeyAccumulator::GetKeys(Handle<JSReceiver>::cast(target),
-                              KeyCollectionMode::kOwnOnly, ALL_PROPERTIES,
-                              GetKeysConversion::kConvertToString));
+  if (!KeyAccumulator::GetKeys(Handle<JSReceiver>::cast(target),
+                               KeyCollectionMode::kOwnOnly, ALL_PROPERTIES,
+                               GetKeysConversion::kConvertToString)
+           .ToHandle(&keys)) {
+    return isolate->pending_exception_marker();
+  }
   return *isolate->factory()->NewJSArrayWithElements(keys);
 }
 
@@ -110,15 +113,16 @@ BUILTIN(ReflectSet) {
   }
 
   Handle<Name> name;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, name,
-                                     Object::ToName(isolate, key));
+  if (!Object::ToName(isolate, key).ToHandle(&name)) {
+    return isolate->pending_exception_marker();
+  }
 
   PropertyKey lookup_key(isolate, name);
   LookupIterator it(isolate, receiver, lookup_key,
                     Handle<JSReceiver>::cast(target));
   Maybe<bool> result = Object::SetSuperProperty(
       &it, value, StoreOrigin::kMaybeKeyed, Just(ShouldThrow::kDontThrow));
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 

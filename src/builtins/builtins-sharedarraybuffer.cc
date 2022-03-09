@@ -43,8 +43,9 @@ inline bool AtomicIsLockFree(double size) {
 BUILTIN(AtomicsIsLockFree) {
   HandleScope scope(isolate);
   Handle<Object> size = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, size,
-                                     Object::ToNumber(isolate, size));
+  if (!Object::ToNumber(isolate, size).ToHandle(&size)) {
+    return isolate->pending_exception_marker();
+  }
   return *isolate->factory()->ToBoolean(AtomicIsLockFree(size->Number()));
 }
 
@@ -130,9 +131,10 @@ BUILTIN(AtomicsNotify) {
   Handle<Object> count = args.atOrUndefined(isolate, 3);
 
   Handle<JSTypedArray> sta;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, sta,
-      ValidateIntegerTypedArray(isolate, array, "Atomics.notify", true));
+  if (!ValidateIntegerTypedArray(isolate, array, "Atomics.notify", true)
+           .ToHandle(&sta)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Let i be ? ValidateAtomicAccess(typedArray, index).
   Maybe<size_t> maybe_index = ValidateAtomicAccess(isolate, sta, index);
@@ -147,8 +149,9 @@ BUILTIN(AtomicsNotify) {
   if (count->IsUndefined(isolate)) {
     c = kMaxUInt32;
   } else {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, count,
-                                       Object::ToInteger(isolate, count));
+    if (!Object::ToInteger(isolate, count).ToHandle(&count)) {
+      return isolate->pending_exception_marker();
+    }
     double count_double = count->Number();
     if (count_double < 0) {
       count_double = 0;
@@ -183,9 +186,10 @@ Object DoWait(Isolate* isolate, FutexEmulation::WaitMode mode,
               Handle<Object> timeout) {
   // 1. Let buffer be ? ValidateIntegerTypedArray(typedArray, true).
   Handle<JSTypedArray> sta;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, sta,
-      ValidateIntegerTypedArray(isolate, array, "Atomics.wait", true));
+  if (!ValidateIntegerTypedArray(isolate, array, "Atomics.wait", true)
+           .ToHandle(&sta)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. If IsSharedArrayBuffer(buffer) is false, throw a TypeError exception.
   if (V8_UNLIKELY(!sta->GetBuffer()->is_shared())) {
@@ -202,12 +206,14 @@ Object DoWait(Isolate* isolate, FutexEmulation::WaitMode mode,
   // 5. If arrayTypeName is "BigInt64Array", let v be ? ToBigInt64(value).
   // 6. Otherwise, let v be ? ToInt32(value).
   if (sta->type() == kExternalBigInt64Array) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                       BigInt::FromObject(isolate, value));
+    if (!BigInt::FromObject(isolate, value).ToHandle(&value)) {
+      return isolate->pending_exception_marker();
+    }
   } else {
     DCHECK(sta->type() == kExternalInt32Array);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                       Object::ToInt32(isolate, value));
+    if (!Object::ToInt32(isolate, value).ToHandle(&value)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   // 7. Let q be ? ToNumber(timeout).
@@ -216,8 +222,9 @@ Object DoWait(Isolate* isolate, FutexEmulation::WaitMode mode,
   if (timeout->IsUndefined(isolate)) {
     timeout_number = ReadOnlyRoots(isolate).infinity_value().Number();
   } else {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, timeout,
-                                       Object::ToNumber(isolate, timeout));
+    if (!Object::ToNumber(isolate, timeout).ToHandle(&timeout)) {
+      return isolate->pending_exception_marker();
+    }
     timeout_number = timeout->Number();
     if (std::isnan(timeout_number))
       timeout_number = ReadOnlyRoots(isolate).infinity_value().Number();

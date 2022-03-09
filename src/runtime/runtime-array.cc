@@ -97,9 +97,10 @@ RUNTIME_FUNCTION(Runtime_NewArray) {
   }
 
   Handle<Map> initial_map;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, initial_map,
-      JSFunction::GetDerivedMap(isolate, constructor, new_target));
+  if (!JSFunction::GetDerivedMap(isolate, constructor, new_target)
+           .ToHandle(&initial_map)) {
+    return isolate->pending_exception_marker();
+  }
 
   ElementsKind to_kind = can_use_type_feedback ? site->GetElementsKind()
                                                : initial_map->elements_kind();
@@ -188,9 +189,11 @@ RUNTIME_FUNCTION(Runtime_GrowArrayElements) {
 
   if (index >= capacity) {
     bool has_grown;
-    MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, has_grown,
-        object->GetElementsAccessor()->GrowCapacity(object, index));
+    if (!object->GetElementsAccessor()
+             ->GrowCapacity(object, index)
+             .To(&has_grown)) {
+      return isolate->pending_exception_marker();
+    }
     if (!has_grown) {
       return Smi::zero();
     }
@@ -205,7 +208,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIsArray) {
   DCHECK_EQ(1, args.length());
   Handle<Object> object = args.at(0);
   Maybe<bool> result = Object::IsArray(object);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -233,9 +236,10 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
 
   // Let O be ? ToObject(this value).
   Handle<JSReceiver> object;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, object,
-      Object::ToObject(isolate, Handle<Object>(args[0], isolate)));
+  if (!Object::ToObject(isolate, Handle<Object>(args[0], isolate))
+           .ToHandle(&object)) {
+    return isolate->pending_exception_marker();
+  }
 
   // Let len be ? ToLength(? Get(O, "length")).
   int64_t len;
@@ -248,13 +252,14 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
       len = len32;
     } else {
       Handle<Object> len_;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, len_,
-          Object::GetProperty(isolate, object,
-                              isolate->factory()->length_string()));
-
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len_,
-                                         Object::ToLength(isolate, len_));
+      if (!Object::GetProperty(isolate, object,
+                               isolate->factory()->length_string())
+               .ToHandle(&len_)) {
+        return isolate->pending_exception_marker();
+      }
+      if (!Object::ToLength(isolate, len_).ToHandle(&len_)) {
+        return isolate->pending_exception_marker();
+      }
       len = static_cast<int64_t>(len_->Number());
       DCHECK_EQ(len, len_->Number());
     }
@@ -266,8 +271,9 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
   // produces the value 0.)
   int64_t index = 0;
   if (!from_index->IsUndefined(isolate)) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, from_index,
-                                       Object::ToInteger(isolate, from_index));
+    if (!Object::ToInteger(isolate, from_index).ToHandle(&from_index)) {
+      return isolate->pending_exception_marker();
+    }
 
     if (V8_LIKELY(from_index->IsSmi())) {
       int start_from = Smi::ToInt(*from_index);
@@ -301,7 +307,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
     ElementsAccessor* elements = obj->GetElementsAccessor();
     Maybe<bool> result =
         elements->IncludesValue(isolate, obj, search_element, index, len);
-    MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+    if (result.IsNothing()) return isolate->pending_exception_marker();
     return *isolate->factory()->ToBoolean(result.FromJust());
   }
 
@@ -314,8 +320,9 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
     {
       PropertyKey key(isolate, static_cast<double>(index));
       LookupIterator it(isolate, object, key);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, element_k,
-                                         Object::GetProperty(&it));
+      if (!Object::GetProperty(&it).ToHandle(&element_k)) {
+        return isolate->pending_exception_marker();
+      }
     }
 
     // If SameValueZero(searchElement, elementK) is true, return true.
@@ -334,9 +341,10 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
 
   // Let O be ? ToObject(this value).
   Handle<JSReceiver> object;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, object,
-      Object::ToObject(isolate, args.at(0), "Array.prototype.indexOf"));
+  if (!Object::ToObject(isolate, args.at(0), "Array.prototype.indexOf")
+           .ToHandle(&object)) {
+    return isolate->pending_exception_marker();
+  }
 
   // Let len be ? ToLength(? Get(O, "length")).
   int64_t len;
@@ -349,13 +357,14 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
       len = len32;
     } else {
       Handle<Object> len_;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, len_,
-          Object::GetProperty(isolate, object,
-                              isolate->factory()->length_string()));
-
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, len_,
-                                         Object::ToLength(isolate, len_));
+      if (!Object::GetProperty(isolate, object,
+                               isolate->factory()->length_string())
+               .ToHandle(&len_)) {
+        return isolate->pending_exception_marker();
+      }
+      if (!Object::ToLength(isolate, len_).ToHandle(&len_)) {
+        return isolate->pending_exception_marker();
+      }
       len = static_cast<int64_t>(len_->Number());
       DCHECK_EQ(len, len_->Number());
     }
@@ -367,8 +376,9 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
   // produces the value 0.)
   int64_t start_from;
   {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, from_index,
-                                       Object::ToInteger(isolate, from_index));
+    if (!Object::ToInteger(isolate, from_index).ToHandle(&from_index)) {
+      return isolate->pending_exception_marker();
+    }
     double fp = from_index->Number();
     if (fp > len) return Smi::FromInt(-1);
     if (V8_LIKELY(fp >=
@@ -399,7 +409,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
     Maybe<int64_t> result = elements->IndexOfValue(isolate, obj, search_element,
                                                    static_cast<uint32_t>(index),
                                                    static_cast<uint32_t>(len));
-    MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+    if (result.IsNothing()) return isolate->pending_exception_marker();
     return *isolate->factory()->NewNumberFromInt64(result.FromJust());
   }
 
@@ -412,10 +422,11 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
       PropertyKey key(isolate, static_cast<double>(index));
       LookupIterator it(isolate, object, key);
       Maybe<bool> present = JSReceiver::HasProperty(&it);
-      MAYBE_RETURN(present, ReadOnlyRoots(isolate).exception());
+      if (present.IsNothing()) return isolate->pending_exception_marker();
       if (!present.FromJust()) continue;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, element_k,
-                                         Object::GetProperty(&it));
+      if (!Object::GetProperty(&it).ToHandle(&element_k)) {
+        return isolate->pending_exception_marker();
+      }
       if (search_element->StrictEquals(*element_k)) {
         return *isolate->factory()->NewNumberFromInt64(index);
       }

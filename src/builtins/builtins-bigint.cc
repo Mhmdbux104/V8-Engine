@@ -25,10 +25,11 @@ BUILTIN(BigIntConstructor) {
   Handle<Object> value = args.atOrUndefined(isolate, 1);
 
   if (value->IsJSReceiver()) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, value,
-        JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(value),
-                                ToPrimitiveHint::kNumber));
+    if (!JSReceiver::ToPrimitive(isolate, Handle<JSReceiver>::cast(value),
+                                 ToPrimitiveHint::kNumber)
+             .ToHandle(&value)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   if (value->IsNumber()) {
@@ -44,13 +45,15 @@ BUILTIN(BigIntAsUintN) {
   Handle<Object> bigint_obj = args.atOrUndefined(isolate, 2);
 
   Handle<Object> bits;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, bits,
-      Object::ToIndex(isolate, bits_obj, MessageTemplate::kInvalidIndex));
+  if (!Object::ToIndex(isolate, bits_obj, MessageTemplate::kInvalidIndex)
+           .ToHandle(&bits)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<BigInt> bigint;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
-                                     BigInt::FromObject(isolate, bigint_obj));
+  if (!BigInt::FromObject(isolate, bigint_obj).ToHandle(&bigint)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate,
                            BigInt::AsUintN(isolate, bits->Number(), bigint));
@@ -62,13 +65,15 @@ BUILTIN(BigIntAsIntN) {
   Handle<Object> bigint_obj = args.atOrUndefined(isolate, 2);
 
   Handle<Object> bits;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, bits,
-      Object::ToIndex(isolate, bits_obj, MessageTemplate::kInvalidIndex));
+  if (!Object::ToIndex(isolate, bits_obj, MessageTemplate::kInvalidIndex)
+           .ToHandle(&bits)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<BigInt> bigint;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
-                                     BigInt::FromObject(isolate, bigint_obj));
+  if (!BigInt::FromObject(isolate, bigint_obj).ToHandle(&bigint)) {
+    return isolate->pending_exception_marker();
+  }
 
   return *BigInt::AsIntN(isolate, bits->Number(), bigint);
 }
@@ -99,15 +104,17 @@ Object BigIntToStringImpl(Handle<Object> receiver, Handle<Object> radix,
                           Isolate* isolate, const char* builtin_name) {
   // 1. Let x be ? thisBigIntValue(this value).
   Handle<BigInt> x;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, x, ThisBigIntValue(isolate, receiver, builtin_name));
+  if (!ThisBigIntValue(isolate, receiver, builtin_name).ToHandle(&x)) {
+    return isolate->pending_exception_marker();
+  }
   // 2. If radix is not present, let radixNumber be 10.
   // 3. Else if radix is undefined, let radixNumber be 10.
   int radix_number = 10;
   if (!radix->IsUndefined(isolate)) {
     // 4. Else, let radixNumber be ? ToInteger(radix).
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, radix,
-                                       Object::ToInteger(isolate, radix));
+    if (!Object::ToInteger(isolate, radix).ToHandle(&radix)) {
+      return isolate->pending_exception_marker();
+    }
     double radix_double = radix->Number();
     // 5. If radixNumber < 2 or radixNumber > 36, throw a RangeError exception.
     if (radix_double < 2 || radix_double > 36) {
@@ -129,8 +136,9 @@ BUILTIN(BigIntPrototypeToLocaleString) {
 #ifdef V8_INTL_SUPPORT
   // 1. Let x be ? thisBigIntValue(this value).
   Handle<BigInt> x;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, x, ThisBigIntValue(isolate, args.receiver(), method_name));
+  if (!ThisBigIntValue(isolate, args.receiver(), method_name).ToHandle(&x)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(
       isolate,

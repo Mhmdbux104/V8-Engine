@@ -56,9 +56,10 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
   ResizableFlag resizable = max_length.is_null() ? ResizableFlag::kNotResizable
                                                  : ResizableFlag::kResizable;
   Handle<JSObject> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result,
-      JSObject::New(target, new_target, Handle<AllocationSite>::null()));
+  if (!JSObject::New(target, new_target, Handle<AllocationSite>::null())
+           .ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   auto array_buffer = Handle<JSArrayBuffer>::cast(result);
   // Ensure that all fields are initialized because BackingStore::Allocate is
   // allowed to GC. Note that we cannot move the allocation of the ArrayBuffer
@@ -140,8 +141,9 @@ BUILTIN(ArrayBufferConstructor) {
   Handle<Object> length = args.atOrUndefined(isolate, 1);
 
   Handle<Object> number_length;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_length,
-                                     Object::ToInteger(isolate, length));
+  if (!Object::ToInteger(isolate, length).ToHandle(&number_length)) {
+    return isolate->pending_exception_marker();
+  }
   if (number_length->Number() < 0.0) {
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
@@ -151,14 +153,17 @@ BUILTIN(ArrayBufferConstructor) {
   if (FLAG_harmony_rab_gsab) {
     Handle<Object> max_length;
     Handle<Object> options = args.atOrUndefined(isolate, 2);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, max_length,
-        JSObject::ReadFromOptionsBag(
-            options, isolate->factory()->max_byte_length_string(), isolate));
+    if (!JSObject::ReadFromOptionsBag(
+             options, isolate->factory()->max_byte_length_string(), isolate)
+             .ToHandle(&max_length)) {
+      return isolate->pending_exception_marker();
+    }
 
     if (!max_length->IsUndefined(isolate)) {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, number_max_length, Object::ToInteger(isolate, max_length));
+      if (!Object::ToInteger(isolate, max_length)
+               .ToHandle(&number_max_length)) {
+        return isolate->pending_exception_marker();
+      }
     }
   }
   return ConstructBuffer(isolate, target, new_target, number_length,
@@ -205,8 +210,9 @@ static Object SliceHelper(BuiltinArguments args, Isolate* isolate,
 
   // * Let relativeStart be ? ToInteger(start).
   Handle<Object> relative_start;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, relative_start,
-                                     Object::ToInteger(isolate, start));
+  if (!Object::ToInteger(isolate, start).ToHandle(&relative_start)) {
+    return isolate->pending_exception_marker();
+  }
 
   // * If relativeStart < 0, let first be max((len + relativeStart), 0); else
   //   let first be min(relativeStart, len).
@@ -221,8 +227,9 @@ static Object SliceHelper(BuiltinArguments args, Isolate* isolate,
     relative_end = len;
   } else {
     Handle<Object> relative_end_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, relative_end_obj,
-                                       Object::ToInteger(isolate, end));
+    if (!Object::ToInteger(isolate, end).ToHandle(&relative_end_obj)) {
+      return isolate->pending_exception_marker();
+    }
     relative_end = relative_end_obj->Number();
   }
 
@@ -241,10 +248,11 @@ static Object SliceHelper(BuiltinArguments args, Isolate* isolate,
                                            ? isolate->shared_array_buffer_fun()
                                            : isolate->array_buffer_fun();
   Handle<Object> ctor;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, ctor,
-      Object::SpeciesConstructor(
-          isolate, Handle<JSReceiver>::cast(args.receiver()), constructor_fun));
+  if (!Object::SpeciesConstructor(
+           isolate, Handle<JSReceiver>::cast(args.receiver()), constructor_fun)
+           .ToHandle(&ctor)) {
+    return isolate->pending_exception_marker();
+  }
 
   // * Let new be ? Construct(ctor, newLen).
   Handle<JSReceiver> new_;
@@ -255,8 +263,9 @@ static Object SliceHelper(BuiltinArguments args, Isolate* isolate,
     argv[0] = new_len_obj;
 
     Handle<Object> new_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, new_obj, Execution::New(isolate, ctor, argc, argv.begin()));
+    if (!Execution::New(isolate, ctor, argc, argv.begin()).ToHandle(&new_obj)) {
+      return isolate->pending_exception_marker();
+    }
 
     new_ = Handle<JSReceiver>::cast(new_obj);
   }
@@ -385,8 +394,10 @@ static Object ResizeHelper(BuiltinArguments args, Isolate* isolate,
   // Let newByteLength to ? ToIntegerOrInfinity(newLength).
   Handle<Object> new_length = args.at(1);
   Handle<Object> number_new_byte_length;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number_new_byte_length,
-                                     Object::ToInteger(isolate, new_length));
+  if (!Object::ToInteger(isolate, new_length)
+           .ToHandle(&number_new_byte_length)) {
+    return isolate->pending_exception_marker();
+  }
 
   // [RAB] If IsDetachedBuffer(O) is true, throw a TypeError exception.
   if (!is_shared && array_buffer->was_detached()) {

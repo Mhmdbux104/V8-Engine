@@ -87,12 +87,14 @@ BUILTIN(NumberFormatPrototypeFormatToParts) {
   if (args.length() >= 2) {
     Handle<Object> value = args.at(1);
     if (FLAG_harmony_intl_number_format_v3) {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, x,
-          Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, value));
+      if (!Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, value)
+               .ToHandle(&x)) {
+        return isolate->pending_exception_marker();
+      }
     } else {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, x,
-                                         Object::ToNumeric(isolate, value));
+      if (!Object::ToNumeric(isolate, value).ToHandle(&x)) {
+        return isolate->pending_exception_marker();
+      }
     }
   } else {
     x = isolate->factory()->nan_value();
@@ -110,9 +112,10 @@ BUILTIN(DateTimeFormatPrototypeResolvedOptions) {
 
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
   Handle<JSDateTimeFormat> date_time_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, date_time_format,
-      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, format_holder));
+  if (!JSDateTimeFormat::UnwrapDateTimeFormat(isolate, format_holder)
+           .ToHandle(&date_time_format)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(
       isolate, JSDateTimeFormat::ResolvedOptions(isolate, date_time_format));
@@ -148,8 +151,9 @@ BUILTIN(DateTimeFormatPrototypeFormatToParts) {
   if (x->IsUndefined(isolate)) {
     x = factory->NewNumber(JSDate::CurrentTimeValue(isolate));
   } else {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, x,
-                                       Object::ToNumber(isolate, args.at(1)));
+    if (!Object::ToNumber(isolate, args.at(1)).ToHandle(&x)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   double date_value = DateCache::TimeClip(x->Number());
@@ -193,13 +197,15 @@ V8_WARN_UNUSED_RESULT Object DateTimeFormatRange(
         isolate, NewTypeError(MessageTemplate::kInvalidTimeValue));
   }
   // 5. Let x be ? ToNumber(startDate).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, start_date,
-                                     Object::ToNumber(isolate, start_date));
+  if (!Object::ToNumber(isolate, start_date).ToHandle(&start_date)) {
+    return isolate->pending_exception_marker();
+  }
   double x = start_date->Number();
 
   // 6. Let y be ? ToNumber(endDate).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, end_date,
-                                     Object::ToNumber(isolate, end_date));
+  if (!Object::ToNumber(isolate, end_date).ToHandle(&end_date)) {
+    return isolate->pending_exception_marker();
+  }
   double y = end_date->Number();
   // 7. If x is greater than y, throw a RangeError exception.
   if (x > y) {
@@ -281,13 +287,15 @@ Object LegacyFormatConstructor(BuiltinArguments args, Isolate* isolate,
   // 2. Let format be ? OrdinaryCreateFromConstructor(newTarget,
   // "%<T>Prototype%", ...).
   Handle<Map> map;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, map, JSFunction::GetDerivedMap(isolate, target, new_target));
+  if (!JSFunction::GetDerivedMap(isolate, target, new_target).ToHandle(&map)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. Perform ? Initialize<T>(Format, locales, options).
   Handle<T> format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, format, T::New(isolate, map, locales, options, method_name));
+  if (!T::New(isolate, map, locales, options, method_name).ToHandle(&format)) {
+    return isolate->pending_exception_marker();
+  }
   // 4. Let this be the this value.
   if (args.new_target()->IsUndefined(isolate)) {
     Handle<Object> receiver = args.receiver();
@@ -295,9 +303,10 @@ Object LegacyFormatConstructor(BuiltinArguments args, Isolate* isolate,
     // is true, then Look up the intrinsic value that has been stored on
     // the context.
     Handle<Object> ordinary_has_instance_obj;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, ordinary_has_instance_obj,
-        Object::OrdinaryHasInstance(isolate, constructor, receiver));
+    if (!Object::OrdinaryHasInstance(isolate, constructor, receiver)
+             .ToHandle(&ordinary_has_instance_obj)) {
+      return isolate->pending_exception_marker();
+    }
     if (ordinary_has_instance_obj->BooleanValue(isolate)) {
       if (!receiver->IsJSReceiver()) {
         THROW_NEW_ERROR_RETURN_FAILURE(
@@ -318,7 +327,7 @@ Object LegacyFormatConstructor(BuiltinArguments args, Isolate* isolate,
       Maybe<bool> success = JSReceiver::DefineOwnProperty(
           isolate, rec, isolate->factory()->intl_fallback_symbol(), &desc,
           Just(kThrowOnError));
-      MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+      if (success.IsNothing()) return isolate->pending_exception_marker();
       CHECK(success.FromJust());
       // b. b. Return this.
       return *receiver;
@@ -352,8 +361,9 @@ Object DisallowCallConstructor(BuiltinArguments args, Isolate* isolate,
   Handle<Map> map;
   // 2. Let result be OrdinaryCreateFromConstructor(NewTarget,
   //    "%<T>Prototype%").
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, map, JSFunction::GetDerivedMap(isolate, target, new_target));
+  if (!JSFunction::GetDerivedMap(isolate, target, new_target).ToHandle(&map)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<Object> locales = args.atOrUndefined(isolate, 1);
   Handle<Object> options = args.atOrUndefined(isolate, 2);
@@ -383,8 +393,9 @@ Object CallOrConstructConstructor(BuiltinArguments args, Isolate* isolate,
   Handle<Object> options = args.atOrUndefined(isolate, 2);
 
   Handle<Map> map;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, map, JSFunction::GetDerivedMap(isolate, target, new_target));
+  if (!JSFunction::GetDerivedMap(isolate, target, new_target).ToHandle(&map)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate,
                            T::New(isolate, map, locales, options, method_name));
@@ -449,9 +460,10 @@ BUILTIN(NumberFormatPrototypeResolvedOptions) {
 
   // 3. Let nf be ? UnwrapNumberFormat(nf)
   Handle<JSNumberFormat> number_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, number_format,
-      JSNumberFormat::UnwrapNumberFormat(isolate, number_format_holder));
+  if (!JSNumberFormat::UnwrapNumberFormat(isolate, number_format_holder)
+           .ToHandle(&number_format)) {
+    return isolate->pending_exception_marker();
+  }
 
   return *JSNumberFormat::ResolvedOptions(isolate, number_format);
 }
@@ -466,9 +478,10 @@ BUILTIN(NumberFormatPrototypeFormatNumber) {
 
   // 3. Let nf be ? UnwrapNumberFormat(nf).
   Handle<JSNumberFormat> number_format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, number_format,
-      JSNumberFormat::UnwrapNumberFormat(isolate, receiver));
+  if (!JSNumberFormat::UnwrapNumberFormat(isolate, receiver)
+           .ToHandle(&number_format)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<Object> bound_format(number_format->bound_format(), isolate);
 
@@ -508,12 +521,14 @@ BUILTIN(NumberFormatInternalFormatNumber) {
   // 4. Let x be ? ToNumeric(value).
   Handle<Object> numeric_obj;
   if (FLAG_harmony_intl_number_format_v3) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, numeric_obj,
-        Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, value));
+    if (!Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, value)
+             .ToHandle(&numeric_obj)) {
+      return isolate->pending_exception_marker();
+    }
   } else {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, numeric_obj,
-                                       Object::ToNumeric(isolate, value));
+    if (!Object::ToNumeric(isolate, value).ToHandle(&numeric_obj)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   icu::number::LocalizedNumberFormatter* icu_localized_number_formatter =
@@ -555,15 +570,17 @@ V8_WARN_UNUSED_RESULT Object NumberFormatRange(BuiltinArguments args,
 
   // 4. Let x be ? ToIntlMathematicalValue(start).
   Handle<Object> x;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, x,
-      Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, start));
+  if (!Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, start)
+           .ToHandle(&x)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 5. Let y be ? ToIntlMathematicalValue(end).
   Handle<Object> y;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, y,
-      Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, end));
+  if (!Intl::ToIntlMathematicalValueAsNumberBigIntOrString(isolate, end)
+           .ToHandle(&y)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(isolate, F(isolate, nf, x, y));
 }
@@ -601,9 +618,10 @@ BUILTIN(DateTimeFormatPrototypeFormat) {
 
   // 3. Let dtf be ? UnwrapDateTimeFormat(dtf).
   Handle<JSDateTimeFormat> format;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, format,
-      JSDateTimeFormat::UnwrapDateTimeFormat(isolate, receiver));
+  if (!JSDateTimeFormat::UnwrapDateTimeFormat(isolate, receiver)
+           .ToHandle(&format)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<Object> bound_format = Handle<Object>(format->bound_format(), isolate);
 
@@ -706,8 +724,9 @@ BUILTIN(LocaleConstructor) {
   Handle<Map> map;
   // 6. Let locale be ? OrdinaryCreateFromConstructor(NewTarget,
   // %LocalePrototype%, internalSlotsList).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, map, JSFunction::GetDerivedMap(isolate, target, new_target));
+  if (!JSFunction::GetDerivedMap(isolate, target, new_target).ToHandle(&map)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 7. If Type(tag) is not String or Object, throw a TypeError exception.
   if (!tag->IsString() && !tag->IsJSReceiver()) {
@@ -723,15 +742,17 @@ BUILTIN(LocaleConstructor) {
     locale_string = JSLocale::ToString(isolate, Handle<JSLocale>::cast(tag));
   } else {  // 9. Else,
     // a. Let tag be ? ToString(tag).
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, locale_string,
-                                       Object::ToString(isolate, tag));
+    if (!Object::ToString(isolate, tag).ToHandle(&locale_string)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   // 10. Set options to ? CoerceOptionsToObject(options).
   Handle<JSReceiver> options_object;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, options_object,
-      CoerceOptionsToObject(isolate, options, method_name));
+  if (!CoerceOptionsToObject(isolate, options, method_name)
+           .ToHandle(&options_object)) {
+    return isolate->pending_exception_marker();
+  }
 
   RETURN_RESULT_OR_FAILURE(
       isolate, JSLocale::New(isolate, map, locale_string, options_object));
@@ -978,8 +999,9 @@ BUILTIN(PluralRulesPrototypeSelect) {
 
   // 3. Let n be ? ToNumber(value).
   Handle<Object> number = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, number,
-                                     Object::ToNumber(isolate, number));
+  if (!Object::ToNumber(isolate, number).ToHandle(&number)) {
+    return isolate->pending_exception_marker();
+  }
   double number_double = number->Number();
 
   // 4. Return ! ResolvePlural(pr, n).
@@ -1071,12 +1093,14 @@ BUILTIN(CollatorInternalCompare) {
 
   // 5. Let X be ? ToString(x).
   Handle<String> string_x;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, string_x,
-                                     Object::ToString(isolate, x));
+  if (!Object::ToString(isolate, x).ToHandle(&string_x)) {
+    return isolate->pending_exception_marker();
+  }
   // 6. Let Y be ? ToString(y).
   Handle<String> string_y;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, string_y,
-                                     Object::ToString(isolate, y));
+  if (!Object::ToString(isolate, y).ToHandle(&string_y)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 7. Return CompareStrings(collator, X, Y).
   icu::Collator* icu_collator = collator->icu_collator().raw();
@@ -1131,8 +1155,9 @@ BUILTIN(SegmenterPrototypeSegment) {
   Handle<Object> input_text = args.atOrUndefined(isolate, 1);
   // 3. Let string be ? ToString(string).
   Handle<String> string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, string,
-                                     Object::ToString(isolate, input_text));
+  if (!Object::ToString(isolate, input_text).ToHandle(&string)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 4. Return ? CreateSegmentsObject(segmenter, string).
   RETURN_RESULT_OR_FAILURE(isolate,
@@ -1147,8 +1172,9 @@ BUILTIN(SegmentsPrototypeContaining) {
   Handle<Object> index = args.atOrUndefined(isolate, 1);
 
   // 6. Let n be ? ToInteger(index).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, index,
-                                     Object::ToInteger(isolate, index));
+  if (!Object::ToInteger(isolate, index).ToHandle(&index)) {
+    return isolate->pending_exception_marker();
+  }
   double const n = index->Number();
 
   RETURN_RESULT_OR_FAILURE(isolate,
@@ -1210,8 +1236,9 @@ BUILTIN(V8BreakIteratorInternalAdoptText) {
 
   Handle<Object> input_text = args.atOrUndefined(isolate, 1);
   Handle<String> text;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, text,
-                                     Object::ToString(isolate, input_text));
+  if (!Object::ToString(isolate, input_text).ToHandle(&text)) {
+    return isolate->pending_exception_marker();
+  }
 
   JSV8BreakIterator::AdoptText(isolate, break_iterator, text);
   return ReadOnlyRoots(isolate).undefined_value();
