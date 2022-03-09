@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aa27b305_d238e60c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-09T14:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d4b582_d234caad",
+      "revId": "332b0cb7416fc0b73b242b650f35fcb69a184243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2fdd59d5_06ef46ae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-09T13:23:56Z",
       "side": 1,
       "message": "these were intentionally unreachable, as we don\u0027t expect to ever see/visit them.",
+      "range": {
+        "startLine": 469,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 72
+      },
+      "revId": "332b0cb7416fc0b73b242b650f35fcb69a184243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90040caf_18b38459",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-09T14:40:14Z",
+      "side": 1,
+      "message": "Thanks! I reverted them!",
+      "parentUuid": "c7715520_0ed685f0",
       "range": {
         "startLine": 469,
         "startChar": 0,
