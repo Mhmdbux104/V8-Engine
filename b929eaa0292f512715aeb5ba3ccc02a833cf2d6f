@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13a5f3a_99c7cc58",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a67f60_e5d7a132",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f001f9d_7fde1b4e",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "nit:... actually get bitcount as argument",
+      "range": {
+        "startLine": 20,
+        "startChar": 18,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e95f9f9_9274460b",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f001f9d_7fde1b4e",
       "range": {
         "startLine": 20,
         "startChar": 18,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709f1540_80fbdb11",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156ebf71_acd4d8aa",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 11
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5114e59b_ac3c3b19",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "super-nit: Let\u0027s move this to the top",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1057447b_441a2b8f",
+        "filename": "src/heap/base/active-system-pages.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5114e59b_ac3c3b19",
       "range": {
         "startLine": 36,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f82ef1_4f03be88",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1588,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "The PagedSpaceIterator needs a non-const pointer atm.",
+      "parentUuid": "6675cffb_042ccb79",
+      "range": {
+        "startLine": 1588,
+        "startChar": 36,
+        "endLine": 1588,
+        "endChar": 39
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb61467c_2d025952",
@@ -163,6 +283,24 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "nit: Since you are here: // DEBUG",
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc635289_e73b4ba1",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 1595,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb61467c_2d025952",
       "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -261,6 +399,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4caccd9f_9e99ce4a",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "This can happen when we reuse memory after a non-memory reducing GC. But also when there is memory left at the end of a LAB that\u0027s added back to the free list and then again used for a later smaller allocation that still fits into that memory.",
+      "parentUuid": "c6a88b6c_b3c13937",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d771d8f3_b187d7bf",
         "filename": "src/heap/paged-spaces.cc",
         "patchSetId": 45
@@ -272,6 +434,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "_LT since you bail out for 0?",
+      "range": {
+        "startLine": 241,
+        "startChar": 9,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26da2325_9d6420f6",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Hmm, I think this still needs to be LE e.g. to decrement the counter to go back to 0.",
+      "parentUuid": "d771d8f3_b187d7bf",
       "range": {
         "startLine": 241,
         "startChar": 9,
@@ -299,6 +485,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66184e1_cb8230f4",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f59da26_cc7d7dc5",
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dbec5e8_6fe281eb",
@@ -312,6 +516,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "nit: const",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 8
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ba13ec_89184af3",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dbec5e8_6fe281eb",
       "range": {
         "startLine": 247,
         "startChar": 2,
@@ -347,6 +575,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc027827_fa549d8b",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "I tried something like that in the beginning but since atm we only have that global counter for all pages on PagedSpace (but not NewSpace), I would need to ensure/DCHECK that we only invoke this on PagedSpaces. I used the PagedSpace argument instead to make the caller aware of that this method only works on PagedSpaces.",
+      "parentUuid": "b3e30c8c_0cf7bcd1",
+      "range": {
+        "startLine": 262,
+        "startChar": 47,
+        "endLine": 262,
+        "endChar": 52
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72105fdc_816c56d4",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 45
@@ -358,6 +610,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "nit: const",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 8
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ef1e6f_312f7d49",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72105fdc_816c56d4",
       "range": {
         "startLine": 264,
         "startChar": 2,
@@ -385,6 +661,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c13c3eb9_feedf7a9",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839aeae3_96cd42ba",
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101f00c4_6d9d55ce",
@@ -398,6 +692,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "super-nit: Proper sentence :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c6c9af_bce8eecc",
+        "filename": "test/unittests/heap/base/active-system-pages-unittest.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T12:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101f00c4_6d9d55ce",
       "range": {
         "startLine": 20,
         "startChar": 5,
