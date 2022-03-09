@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "603f80a5_90da167f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-09T17:23:28Z",
+      "side": 1,
+      "message": "Thanks for the review! I added a new base class `LiteralBoilerplateBuilder` to provide common code for building array and object literal boilerplate, which includes depth, flags, etc, and added a new class `ArrayLiteralBoilerplateBuilder` to build boilerplate for ArrayLiteral and Spread Call elements, and a new class `ObjectLiteralBoilerplateBuilder` to build boilerplate for ObjectLiteral. Depth, flags, ComputeFlags and BuildBoilerplateDescription etc are all handled by `ArrayLiteralBoilerplateBuilder` and `ObjectLiteralBoilerplateBuilder` now. And ArrayLiteral includes `ArrayLiteralBoilerplateBuilder` member, ObjectLiteral includes `ObjectLiteralBoilerplateBuilder` member, which is used to get the boilerplate_description for ArrayLiteral and ObjectLiteral directly when we need to \n`GetBoilerplateValue` of an array literal or an object literal.",
+      "parentUuid": "27f647be_b1deb2bc",
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a65e13b_40db5686",
         "filename": "src/ast/ast.cc",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-08T09:03:17Z",
       "side": 1,
       "message": "nit: add `// static`",
+      "range": {
+        "startLine": 526,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 4
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80709025_2b947539",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-09T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a65e13b_40db5686",
       "range": {
         "startLine": 526,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e7b28e_c5b32a50",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-09T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bde9aa3c_dd84780b",
+      "range": {
+        "startLine": 527,
+        "startChar": 58,
+        "endLine": 528,
+        "endChar": 71
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57bb2817_20b25f5e",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eee99fa_9db721f3",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-09T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57bb2817_20b25f5e",
+      "range": {
+        "startLine": 628,
+        "startChar": 0,
+        "endLine": 630,
+        "endChar": 47
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d20a1119_184b3d4c",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-03-08T09:03:17Z",
       "side": 1,
       "message": "instead of calculating and passing in constants_length here, could you calculate and pass in first_spread_index, and have constant_length as an output parameter?\n\nIf you did this, you could also initialise is_simple inside of GetDepthAndFlags, instead of relying on it being correctly initialised outside of it.",
+      "range": {
+        "startLine": 632,
+        "startChar": 25,
+        "endLine": 632,
+        "endChar": 41
+      },
+      "revId": "6eca51e42c7f426cc35908b1bf42b140df9cd83f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8554ad99_41c6374d",
+        "filename": "src/ast/ast.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-09T17:23:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d20a1119_184b3d4c",
       "range": {
         "startLine": 632,
         "startChar": 25,
