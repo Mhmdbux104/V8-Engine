@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "066acef9_2376630d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T11:15:36Z",
+      "side": 1,
+      "message": "- I hope that `auto x \u003d Foo::cast(args[0]);` is ok.\n- I will do a second pass on CHECK(args[999].ToUint32()) since I think it is has slightly different semantics than `NumberToUint32`, though I think nobody actively relies on it.",
+      "parentUuid": "7497c7bc_0d460945",
+      "revId": "b1d2c91ad34905c73dd6ba504705857c0a84fdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14c5bf6_7dcd61a8",
