@@ -671,6 +671,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93bf80fb_73cd44bf",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T13:15:41Z",
+      "side": 1,
+      "message": "I am currently working on removing the PagedSpace argument, by downcasting the owner() to PagedSpace as discussed. Initially I tried to avoid the extra handling for new space but since I have to handle HasLazyCommit() here anyways, we might as well check for NewSpace also.",
+      "parentUuid": "95eb588a_dc77661f",
+      "range": {
+        "startLine": 262,
+        "startChar": 47,
+        "endLine": 262,
+        "endChar": 52
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "72105fdc_816c56d4",
         "filename": "src/heap/spaces.cc",
         "patchSetId": 45
