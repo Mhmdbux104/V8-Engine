@@ -39,6 +39,30 @@
       },
       "revId": "6722a0c27881b14cd2790ce72adef5a380e4e283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa950530_831ab734",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-09T23:08:31Z",
+      "side": 1,
+      "message": "I don\u0027t think so, because `Object::AddDataProperty` here should always be invoked. It\u0027s called to trigger the error path to ensure the same \"can\u0027t extend object\" error is thrown like for normal objects.\n\n`DCHECK` + `USE` means no invocation on `DEBUG` builds, right?",
+      "parentUuid": "6dd14e52_f128ec3b",
+      "range": {
+        "startLine": 643,
+        "startChar": 2,
+        "endLine": 643,
+        "endChar": 7
+      },
+      "revId": "6722a0c27881b14cd2790ce72adef5a380e4e283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
