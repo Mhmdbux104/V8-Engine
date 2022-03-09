@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "365238fd_730e9ab4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-09T14:25:13Z",
+      "side": 1,
+      "message": "Yeah, I think so.",
+      "parentUuid": "bb3bf079_c44fddb8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "40dddd45f3de317f9c57037300786db319b39ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5559cb30_88c8e3ed",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ad27c3_dfeaa495",
+        "filename": "src/extensions/statistics-extension.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-09T14:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956959cc_c37ee222",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 3
+      },
+      "revId": "40dddd45f3de317f9c57037300786db319b39ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb00ba37_95a617c8",
@@ -111,6 +159,30 @@
       "writtenOn": "2022-03-09T11:49:53Z",
       "side": 1,
       "message": "Why is this needed? If there are no source positions, doesn\u0027t the code below handle it?\n\nIf it\u0027s needed, it could use a comment. E.g., \"Baseline code doesn\u0027t have source positions since it uses interpreter code positions\" + the reason why the code below is not handling that case sufficiently.",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 56
+      },
+      "revId": "40dddd45f3de317f9c57037300786db319b39ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e72ca5d_3b1540a8",
+        "filename": "src/extensions/statistics-extension.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-09T14:25:13Z",
+      "side": 1,
+      "message": "It is because the getter of `source_position_table` has a DCHECK condition on `kind() !\u003d CodeKind::BASELINE`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code-inl.h;l\u003d213?q\u003dkind()%20!%3D%20CodeKind::BASELINE\n\nComment added.",
+      "parentUuid": "cb00ba37_95a617c8",
       "range": {
         "startLine": 140,
         "startChar": 8,
