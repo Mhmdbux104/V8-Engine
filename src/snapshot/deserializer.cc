@@ -451,6 +451,17 @@ void Deserializer<IsolateT>::PostProcessNewJSReceiver(
 }
 
 template <typename IsolateT>
+void Deserializer<IsolateT>::PostProcessJSExternalObject(
+    JSExternalObject object, Isolate* isolate) {
+  DisallowGarbageCollection no_gc;
+  uint32_t index = object.GetResourceRefForDeserialization();
+  Address address =
+      static_cast<Address>(isolate->api_external_references()[index]);
+  object.AllocateExternalPointerEntries(isolate);
+  object.set_value(isolate, reinterpret_cast<void*>(address));
+}
+
+template <typename IsolateT>
 void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
                                                   Handle<HeapObject> obj,
                                                   SnapshotSpace space) {
@@ -545,6 +556,9 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
   } else if (InstanceTypeChecker::IsExternalString(instance_type)) {
     PostProcessExternalString(ExternalString::cast(raw_obj),
                               main_thread_isolate());
+  } else if (InstanceTypeChecker::IsJSExternalObject(instance_type)) {
+    PostProcessJSExternalObject(JSExternalObject::cast(raw_obj),
+                                main_thread_isolate());
   } else if (InstanceTypeChecker::IsJSReceiver(instance_type)) {
     return PostProcessNewJSReceiver(raw_map, Handle<JSReceiver>::cast(obj),
                                     JSReceiver::cast(raw_obj), instance_type,
