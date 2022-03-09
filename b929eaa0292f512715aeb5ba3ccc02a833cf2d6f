@@ -421,6 +421,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b1b3949_cb5878d2",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-09T13:06:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4caccd9f_9e99ce4a",
+      "range": {
+        "startLine": 229,
+        "startChar": 6,
+        "endLine": 229,
+        "endChar": 21
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d771d8f3_b187d7bf",
@@ -458,6 +482,30 @@
       "side": 1,
       "message": "Hmm, I think this still needs to be LE e.g. to decrement the counter to go back to 0.",
       "parentUuid": "d771d8f3_b187d7bf",
+      "range": {
+        "startLine": 241,
+        "startChar": 9,
+        "endLine": 241,
+        "endChar": 11
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f875b7ca_9062de04",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-09T13:06:23Z",
+      "side": 1,
+      "message": "Sorry, misread this one. Why not have the same check as for increment (which I was expecting to see):\n\n`DCHECK_GT(old_value, old_value - decrement_value)`",
+      "parentUuid": "26da2325_9d6420f6",
       "range": {
         "startLine": 241,
         "startChar": 9,
@@ -587,6 +635,30 @@
       "side": 1,
       "message": "I tried something like that in the beginning but since atm we only have that global counter for all pages on PagedSpace (but not NewSpace), I would need to ensure/DCHECK that we only invoke this on PagedSpaces. I used the PagedSpace argument instead to make the caller aware of that this method only works on PagedSpaces.",
       "parentUuid": "b3e30c8c_0cf7bcd1",
+      "range": {
+        "startLine": 262,
+        "startChar": 47,
+        "endLine": 262,
+        "endChar": 52
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95eb588a_dc77661f",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-09T13:06:23Z",
+      "side": 1,
+      "message": "I still find this API a bit unintuitive :/\n\nHow about turning it around and addig the APIs to `PagedSpace` with the help of a \n`friend PagedSpace::active_system_pages(Page*)` getter?",
+      "parentUuid": "dc027827_fa549d8b",
       "range": {
         "startLine": 262,
         "startChar": 47,
