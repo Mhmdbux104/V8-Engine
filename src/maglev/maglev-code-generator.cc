@@ -118,12 +118,18 @@ class MaglevCodeGeneratingNodeProcessor {
     if (std::is_base_of<ValueNode, NodeT>::value) {
       ValueNode* value_node = node->template Cast<ValueNode>();
       if (value_node->is_spilled()) {
-        if (FLAG_code_comments) __ RecordComment("--   Spill:");
         compiler::AllocatedOperand source =
             compiler::AllocatedOperand::cast(value_node->result().operand());
         // We shouldn't spill nodes which already output to the stack.
-        DCHECK(!source.IsStackSlot());
-        __ movq(GetStackSlot(value_node->spill_slot()), ToRegister(source));
+        if (!source.IsStackSlot()) {
+          if (FLAG_code_comments) __ RecordComment("--   Spill:");
+          DCHECK(!source.IsStackSlot());
+          __ movq(GetStackSlot(value_node->spill_slot()), ToRegister(source));
+        } else {
+          // Otherwise, the result source stack slot should be equal to the
+          // spill slot.
+          DCHECK_EQ(source.index(), value_node->spill_slot().index());
+        }
       }
     }
   }
@@ -303,8 +309,8 @@ class MaglevCodeGeneratingNodeProcessor {
 
 class MaglevCodeGeneratorImpl final {
  public:
-  static Handle<Code> Generate(MaglevCompilationUnit* compilation_unit,
-                               Graph* graph) {
+  static MaybeHandle<Code> Generate(MaglevCompilationUnit* compilation_unit,
+                                    Graph* graph) {
     return MaglevCodeGeneratorImpl(compilation_unit, graph).Generate();
   }
 
@@ -315,8 +321,9 @@ class MaglevCodeGeneratorImpl final {
         processor_(compilation_unit, &code_gen_state_),
         graph_(graph) {}
 
-  Handle<Code> Generate() {
+  MaybeHandle<Code> Generate() {
     EmitCode();
+    if (code_gen_state_.found_unsupported_code_paths()) return {};
     EmitMetadata();
     return BuildCodeObject();
   }
@@ -331,14 +338,14 @@ class MaglevCodeGeneratorImpl final {
                                     stack_slot_count_with_fixed_frame());
   }
 
-  Handle<Code> BuildCodeObject() {
+  MaybeHandle<Code> BuildCodeObject() {
     CodeDesc desc;
     static constexpr int kNoHandlerTableOffset = 0;
     masm()->GetCode(isolate(), &desc, safepoint_table_builder(),
                     kNoHandlerTableOffset);
     return Factory::CodeBuilder{isolate(), desc, CodeKind::MAGLEV}
         .set_stack_slots(stack_slot_count_with_fixed_frame())
-        .Build();
+        .TryBuild();
   }
 
   int stack_slot_count() const { return code_gen_state_.vreg_slots(); }
@@ -361,7 +368,7 @@ class MaglevCodeGeneratorImpl final {
 };
 
 // static
-Handle<Code> MaglevCodeGenerator::Generate(
+MaybeHandle<Code> MaglevCodeGenerator::Generate(
     MaglevCompilationUnit* compilation_unit, Graph* graph) {
   return MaglevCodeGeneratorImpl::Generate(compilation_unit, graph);
 }

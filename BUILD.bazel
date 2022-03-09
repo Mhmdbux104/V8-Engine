@@ -409,7 +409,6 @@ filegroup(
         "include/cppgc/internal/name-trait.h",
         "include/cppgc/internal/persistent-node.h",
         "include/cppgc/internal/pointer-policies.h",
-        "include/cppgc/internal/prefinalizer-handler.h",
         "include/cppgc/internal/write-barrier.h",
         "include/cppgc/liveness-broker.h",
         "include/cppgc/macros.h",
@@ -591,6 +590,7 @@ filegroup(
         "src/base/platform/semaphore.h",
         "src/base/platform/time.cc",
         "src/base/platform/time.h",
+        "src/base/pointer-with-payload.h",
         "src/base/platform/wrappers.h",
         "src/base/region-allocator.cc",
         "src/base/region-allocator.h",
@@ -980,7 +980,7 @@ filegroup(
     name = "v8_base_without_compiler_files",
     srcs = [
         ":cppgc_base_files",
-        ":v8_cppgc_shared_files",
+        ":v8_heap_base_files",
         ":v8_bigint",
         ":generated_bytecode_builtins_list",
         "include/cppgc/common.h",
@@ -1116,7 +1116,7 @@ filegroup(
         "src/codegen/optimized-compilation-info.h",
         "src/codegen/pending-optimization-table.cc",
         "src/codegen/pending-optimization-table.h",
-        "src/codegen/register-arch.h",
+        "src/codegen/register-base.h",
         "src/codegen/register-configuration.cc",
         "src/codegen/register-configuration.h",
         "src/codegen/register.h",
@@ -1216,6 +1216,8 @@ filegroup(
         "src/execution/arguments-inl.h",
         "src/execution/arguments.cc",
         "src/execution/arguments.h",
+        "src/execution/clobber-registers.cc",
+        "src/execution/clobber-registers.h",
         "src/execution/encoded-c-signature.cc",
         "src/execution/encoded-c-signature.h",
         "src/execution/embedder-state.h",
@@ -2051,7 +2053,6 @@ filegroup(
         "src/utils/memcopy.h",
         "src/utils/ostreams.cc",
         "src/utils/ostreams.h",
-        "src/utils/pointer-with-payload.h",
         "src/utils/scoped-list.h",
         "src/utils/utils-inl.h",
         "src/utils/utils.cc",
@@ -2854,6 +2855,7 @@ filegroup(
         "src/heap/cppgc/gc-info-table.h",
         "src/heap/cppgc/gc-invoker.cc",
         "src/heap/cppgc/gc-invoker.h",
+        "src/heap/cppgc/globals.h",
         "src/heap/cppgc/heap.cc",
         "src/heap/cppgc/heap.h",
         "src/heap/cppgc/heap-base.cc",
@@ -2931,13 +2933,12 @@ filegroup(
 )
 
 filegroup(
-    name = "v8_cppgc_shared_files",
+    name = "v8_heap_base_files",
     srcs = [
         "src/heap/base/stack.cc",
         "src/heap/base/stack.h",
         "src/heap/base/worklist.cc",
         "src/heap/base/worklist.h",
-        "src/heap/cppgc/globals.h",
     ] + select({
         # Note these cannot be v8_target_is_* selects because these contain
         # inline assembly that runs inside the executable. Since these are

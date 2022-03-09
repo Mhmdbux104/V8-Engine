@@ -54,43 +54,98 @@ std::ostream& operator<<(std::ostream& os, OptimizationReason reason) {
   return os << OptimizationReasonToString(reason);
 }
 
+class OptimizationDecision {
+ public:
+  static constexpr OptimizationDecision Maglev() {
+    // TODO(v8:7700): Consider using another reason here.
+    // TODO(v8:7700): Support concurrency.
+    return {OptimizationReason::kHotAndStable, CodeKind::MAGLEV,
+            ConcurrencyMode::kNotConcurrent};
+  }
+  static constexpr OptimizationDecision TurbofanHotAndStable() {
+    return {OptimizationReason::kHotAndStable, CodeKind::TURBOFAN,
+            ConcurrencyMode::kConcurrent};
+  }
+  static constexpr OptimizationDecision TurbofanSmallFunction() {
+    return {OptimizationReason::kSmallFunction, CodeKind::TURBOFAN,
+            ConcurrencyMode::kConcurrent};
+  }
+  static constexpr OptimizationDecision DoNotOptimize() {
+    return {OptimizationReason::kDoNotOptimize,
+            // These values don't matter but we have to pass something.
+            CodeKind::TURBOFAN, ConcurrencyMode::kConcurrent};
+  }
+
+  constexpr bool should_optimize() const {
+    return optimization_reason != OptimizationReason::kDoNotOptimize;
+  }
+
+  OptimizationReason optimization_reason;
+  CodeKind code_kind;
+  ConcurrencyMode concurrency_mode;
+
+ private:
+  OptimizationDecision() = default;
+  constexpr OptimizationDecision(OptimizationReason optimization_reason,
+                                 CodeKind code_kind,
+                                 ConcurrencyMode concurrency_mode)
+      : optimization_reason(optimization_reason),
+        code_kind(code_kind),
+        concurrency_mode(concurrency_mode) {}
+};
+// Since we pass by value:
+STATIC_ASSERT(sizeof(OptimizationDecision) <= kInt32Size);
+
 namespace {
 
 void TraceInOptimizationQueue(JSFunction function) {
   if (FLAG_trace_opt_verbose) {
-    PrintF("[function ");
+    PrintF("[not marking function ");
     function.PrintName();
-    PrintF(" is already in optimization queue]\n");
+    PrintF(" for optimization: already queued]\n");
   }
 }
 
 void TraceHeuristicOptimizationDisallowed(JSFunction function) {
   if (FLAG_trace_opt_verbose) {
-    PrintF("[function ");
+    PrintF("[not marking function ");
     function.PrintName();
-    PrintF(" has been marked manually for optimization]\n");
+    PrintF(
+        " for optimization: marked with "
+        "%%PrepareFunctionForOptimization for manual optimization]\n");
   }
 }
 
-void TraceRecompile(JSFunction function, OptimizationReason reason,
-                    CodeKind code_kind, Isolate* isolate) {
+void TraceRecompile(Isolate* isolate, JSFunction function,
+                    OptimizationDecision d) {
   if (FLAG_trace_opt) {
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintF(scope.file(), "[marking ");
     function.ShortPrint(scope.file());
-    PrintF(scope.file(), " for optimized recompilation, reason: %s",
-           OptimizationReasonToString(reason));
+    PrintF(scope.file(), " for optimization to %s, %s, reason: %s",
+           CodeKindToString(d.code_kind), ToString(d.concurrency_mode),
+           OptimizationReasonToString(d.optimization_reason));
     PrintF(scope.file(), "]\n");
   }
 }
 
 }  // namespace
 
-void TieringManager::Optimize(JSFunction function, OptimizationReason reason,
-                              CodeKind code_kind) {
-  DCHECK_NE(reason, OptimizationReason::kDoNotOptimize);
-  TraceRecompile(function, reason, code_kind, isolate_);
-  function.MarkForOptimization(ConcurrencyMode::kConcurrent);
+void TraceManualRecompile(JSFunction function, CodeKind code_kind,
+                          ConcurrencyMode concurrency_mode) {
+  if (FLAG_trace_opt) {
+    PrintF("[manually marking ");
+    function.ShortPrint();
+    PrintF(" for optimization to %s, %s]\n", CodeKindToString(code_kind),
+           ToString(concurrency_mode));
+  }
+}
+
+void TieringManager::Optimize(JSFunction function, CodeKind code_kind,
+                              OptimizationDecision d) {
+  DCHECK(d.should_optimize());
+  TraceRecompile(isolate_, function, d);
+  function.MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
 }
 
 void TieringManager::AttemptOnStackReplacement(UnoptimizedFrame* frame,
@@ -120,6 +175,40 @@ void TieringManager::AttemptOnStackReplacement(UnoptimizedFrame* frame,
       {level + loop_nesting_levels, AbstractCode::kMaxLoopNestingMarker}));
 }
 
+namespace {
+
+bool TiersUpToMaglev(CodeKind code_kind) {
+  // TODO(v8:7700): Flip the UNLIKELY when appropriate.
+  return V8_UNLIKELY(FLAG_maglev) && CodeKindIsUnoptimizedJSFunction(code_kind);
+}
+
+bool TiersUpToMaglev(base::Optional<CodeKind> code_kind) {
+  return code_kind.has_value() && TiersUpToMaglev(code_kind.value());
+}
+
+}  // namespace
+
+// static
+int TieringManager::InterruptBudgetFor(Isolate* isolate, JSFunction function) {
+  if (function.has_feedback_vector()) {
+    return TiersUpToMaglev(function.GetActiveTier())
+               ? FLAG_interrupt_budget_for_maglev
+               : FLAG_interrupt_budget;
+  }
+
+  DCHECK(!function.has_feedback_vector());
+  DCHECK(function.shared().is_compiled());
+  return function.shared().GetBytecodeArray(isolate).length() *
+         FLAG_interrupt_budget_factor_for_feedback_allocation;
+}
+
+// static
+int TieringManager::InitialInterruptBudget() {
+  return V8_LIKELY(FLAG_lazy_feedback_allocation)
+             ? FLAG_interrupt_budget_for_feedback_allocation
+             : FLAG_interrupt_budget;
+}
+
 void TieringManager::MaybeOptimizeFrame(JSFunction function,
                                         JavaScriptFrame* frame,
                                         CodeKind code_kind) {
@@ -135,11 +224,11 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     return;
   }
 
+  // TODO(v8:7700): Consider splitting this up for Maglev/Turbofan.
   if (function.shared().optimization_disabled()) return;
 
-  // Note: We currently do not trigger OSR compilation from TP code.
   if (frame->is_unoptimized()) {
-    if (FLAG_always_osr) {
+    if (V8_UNLIKELY(FLAG_always_osr)) {
       AttemptOnStackReplacement(UnoptimizedFrame::cast(frame),
                                 AbstractCode::kMaxLoopNestingMarker);
       // Fall through and do a normal optimized compile as well.
@@ -148,12 +237,8 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
     }
   }
 
-  OptimizationReason reason = ShouldOptimize(
-      function, function.shared().GetBytecodeArray(isolate_), frame);
-
-  if (reason != OptimizationReason::kDoNotOptimize) {
-    Optimize(function, reason, code_kind);
-  }
+  OptimizationDecision d = ShouldOptimize(function, code_kind, frame);
+  if (d.should_optimize()) Optimize(function, code_kind, d);
 }
 
 bool TieringManager::MaybeOSR(JSFunction function, UnoptimizedFrame* frame) {
@@ -180,16 +265,23 @@ bool ShouldOptimizeAsSmallFunction(int bytecode_size, bool any_ic_changed) {
 
 }  // namespace
 
-OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
-                                                  BytecodeArray bytecode,
-                                                  JavaScriptFrame* frame) {
-  if (function.ActiveTierIsTurbofan()) {
-    return OptimizationReason::kDoNotOptimize;
+OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
+                                                    CodeKind code_kind,
+                                                    JavaScriptFrame* frame) {
+  DCHECK_EQ(code_kind, function.GetActiveTier().value());
+
+  if (TiersUpToMaglev(code_kind)) {
+    return OptimizationDecision::Maglev();
+  } else if (code_kind == CodeKind::TURBOFAN) {
+    // Already in the top tier.
+    return OptimizationDecision::DoNotOptimize();
   }
+
   // If function's SFI has OSR cache, once enter loop range of OSR cache, set
   // OSR loop nesting level for matching condition of OSR (loop_depth <
   // osr_level), soon later OSR will be triggered when executing bytecode
   // JumpLoop which is entry of the OSR cache, then hit the OSR cache.
+  BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
   if (V8_UNLIKELY(function.shared().osr_code_cache_state() > kNotCached) &&
       frame->is_unoptimized()) {
     int current_offset =
@@ -205,9 +297,9 @@ OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
       int jump_target_offset = iterator.GetJumpTargetOffset();
       if (jump_offset >= current_offset &&
           current_offset >= jump_target_offset) {
-        bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
+        bytecode.set_osr_loop_nesting_level(iterator.GetJumpLoopNestingLevel() +
                                             1);
-        return OptimizationReason::kHotAndStable;
+        return OptimizationDecision::TurbofanHotAndStable();
       }
     }
   }
@@ -216,12 +308,12 @@ OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
       FLAG_ticks_before_optimization +
       (bytecode.length() / FLAG_bytecode_size_allowance_per_tick);
   if (ticks >= ticks_for_optimization) {
-    return OptimizationReason::kHotAndStable;
+    return OptimizationDecision::TurbofanHotAndStable();
   } else if (ShouldOptimizeAsSmallFunction(bytecode.length(),
                                            any_ic_changed_)) {
     // If no IC was patched since the last tick and this function is very
     // small, optimistically optimize it now.
-    return OptimizationReason::kSmallFunction;
+    return OptimizationDecision::TurbofanSmallFunction();
   } else if (FLAG_trace_opt_verbose) {
     PrintF("[not yet optimizing ");
     function.PrintName();
@@ -233,7 +325,7 @@ OptimizationReason TieringManager::ShouldOptimize(JSFunction function,
              bytecode.length(), FLAG_max_bytecode_size_for_early_opt);
     }
   }
-  return OptimizationReason::kDoNotOptimize;
+  return OptimizationDecision::DoNotOptimize();
 }
 
 TieringManager::OnInterruptTickScope::OnInterruptTickScope(
@@ -260,9 +352,10 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function) {
   // Ensure that the feedback vector has been allocated, and reset the
   // interrupt budget in preparation for the next tick.
   if (had_feedback_vector) {
-    function->SetInterruptBudget();
+    function->SetInterruptBudget(isolate_);
   } else {
-    JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
+    JSFunction::CreateAndAttachFeedbackVector(isolate_, function,
+                                              &is_compiled_scope);
     DCHECK(is_compiled_scope.is_compiled());
     // Also initialize the invocation count here. This is only really needed for
     // OSR. When we OSR functions with lazy feedback allocation we want to have

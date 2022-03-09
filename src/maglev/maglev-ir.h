@@ -9,6 +9,7 @@
 #include "src/base/macros.h"
 #include "src/base/small-vector.h"
 #include "src/base/threaded-list.h"
+#include "src/codegen/reglist.h"
 #include "src/common/globals.h"
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/heap-refs.h"
@@ -39,9 +40,12 @@ class MaglevVregAllocationState;
   V(CallProperty)          \
   V(CallUndefinedReceiver) \
   V(Constant)              \
+  V(GreaterThan)           \
+  V(GreaterThanOrEqual)    \
   V(Increment)             \
   V(InitialValue)          \
   V(LessThan)              \
+  V(LessThanOrEqual)       \
   V(LoadField)             \
   V(LoadGlobal)            \
   V(LoadNamedGeneric)      \
@@ -53,9 +57,10 @@ class MaglevVregAllocationState;
 #define NODE_LIST(V) \
   V(Checkpoint)      \
   V(CheckMaps)       \
-  V(SoftDeopt)       \
-  V(StoreToFrame)    \
   V(GapMove)         \
+  V(SoftDeopt)       \
+  V(StoreField)      \
+  V(StoreToFrame)    \
   VALUE_NODE_LIST(V)
 
 #define CONDITIONAL_CONTROL_NODE_LIST(V) \
@@ -431,6 +436,8 @@ class NodeBase : public ZoneObject {
   }
 
   uint32_t bit_field_;
+
+ private:
   NodeIdT id_ = kInvalidNodeId;
 
   union {
@@ -445,7 +452,6 @@ class NodeBase : public ZoneObject {
   } kTemporariesState = kUnset;
 #endif  // DEBUG
 
- private:
   NodeBase() = delete;
   NodeBase(const NodeBase&) = delete;
   NodeBase(NodeBase&&) = delete;
@@ -554,6 +560,33 @@ class ValueNode : public Node {
   LiveRange live_range() const { return {start_id(), end_id_}; }
   NodeIdT next_use() const { return next_use_; }
 
+  // The following metods should only be used during register allocation, to
+  // mark the _current_ state of this Node according to the register allocator.
+  void set_next_use(NodeIdT use) { next_use_ = use; }
+
+  // A node is dead once it has no more upcoming uses.
+  bool is_dead() const { return next_use_ == kInvalidNodeId; }
+
+  void AddRegister(Register reg) {
+    registers_with_result_ =
+        CombineRegLists(registers_with_result_, Register::ListOf(reg));
+  }
+  void RemoveRegister(Register reg) { reg.RemoveFrom(&registers_with_result_); }
+  RegList ClearRegisters() {
+    return std::exchange(registers_with_result_, kEmptyRegList);
+  }
+  bool has_register() const { return registers_with_result_ != kEmptyRegList; }
+
+  compiler::AllocatedOperand allocation() const {
+    if (has_register()) {
+      return compiler::AllocatedOperand(
+          compiler::LocationOperand::REGISTER, MachineRepresentation::kTagged,
+          Register::AnyOf(registers_with_result_).code());
+    }
+    DCHECK(is_spilled());
+    return compiler::AllocatedOperand::cast(spill_or_hint_);
+  }
+
  protected:
   explicit ValueNode(Opcode opcode, size_t input_count)
       : Node(opcode, input_count),
@@ -571,6 +604,7 @@ class ValueNode : public Node {
   NodeIdT end_id_ = kInvalidNodeId;
   NodeIdT next_use_ = kInvalidNodeId;
   ValueLocation result_;
+  RegList registers_with_result_ = kEmptyRegList;
   union {
     // Pointer to the current last use's next_use_id field. Most of the time
     // this will be a pointer to an Input's next_use_id_ field, but it's
@@ -675,6 +709,9 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
  public:
   compiler::FeedbackSource feedback() const { return feedback_; }
 
+  // The implementation currently calls runtime.
+  static constexpr OpProperties kProperties = OpProperties::Call();
+
   static constexpr int kLeftIndex = 0;
   static constexpr int kRightIndex = 1;
   Input& left_input() { return Node::input(kLeftIndex); }
@@ -684,6 +721,12 @@ class BinaryWithFeedbackNode : public FixedInputValueNodeT<2, Derived> {
   BinaryWithFeedbackNode(size_t input_count,
                          const compiler::FeedbackSource& feedback)
       : Base(input_count), feedback_(feedback) {}
+
+  // Only to be called when Derived is a RelationalComparisonNode.
+  void AllocateRelationalComparisonVreg(MaglevVregAllocationState*,
+                                        const ProcessingState&);
+  void GenerateRelationalComparisonCode(MaglevCodeGenState*,
+                                        const ProcessingState&);
 
  protected:
   const compiler::FeedbackSource feedback_;
@@ -860,6 +903,28 @@ class LoadField : public FixedInputValueNodeT<1, LoadField> {
   const int handler_;
 };
 
+class StoreField : public FixedInputNodeT<2, StoreField> {
+  using Base = FixedInputNodeT<2, StoreField>;
+
+ public:
+  explicit StoreField(size_t input_count, int handler)
+      : Base(input_count), handler_(handler) {}
+
+  int handler() const { return handler_; }
+
+  static constexpr int kObjectIndex = 0;
+  static constexpr int kValueIndex = 1;
+  Input& object_input() { return input(kObjectIndex); }
+  Input& value_input() { return input(kValueIndex); }
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+ private:
+  const int handler_;
+};
+
 class LoadGlobal : public FixedInputValueNodeT<1, LoadGlobal> {
   using Base = FixedInputValueNodeT<1, LoadGlobal>;
 
@@ -881,8 +946,8 @@ class LoadGlobal : public FixedInputValueNodeT<1, LoadGlobal> {
   const compiler::NameRef name_;
 };
 
-class LoadNamedGeneric : public FixedInputValueNodeT<1, LoadNamedGeneric> {
-  using Base = FixedInputValueNodeT<1, LoadNamedGeneric>;
+class LoadNamedGeneric : public FixedInputValueNodeT<2, LoadNamedGeneric> {
+  using Base = FixedInputValueNodeT<2, LoadNamedGeneric>;
 
  public:
   explicit LoadNamedGeneric(size_t input_count, const compiler::NameRef& name)
@@ -893,7 +958,9 @@ class LoadNamedGeneric : public FixedInputValueNodeT<1, LoadNamedGeneric> {
 
   compiler::NameRef name() const { return name_; }
 
-  static constexpr int kObjectIndex = 0;
+  static constexpr int kContextIndex = 0;
+  static constexpr int kObjectIndex = 1;
+  Input& context() { return input(kContextIndex); }
   Input& object_input() { return input(kObjectIndex); }
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
@@ -981,8 +1048,42 @@ class LessThan : public BinaryWithFeedbackNode<LessThan> {
   LessThan(size_t input_count, const compiler::FeedbackSource& feedback)
       : Base(input_count, feedback) {}
 
-  // The implementation currently calls runtime.
-  static constexpr OpProperties kProperties = OpProperties::Call();
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class LessThanOrEqual : public BinaryWithFeedbackNode<LessThanOrEqual> {
+  using Base = BinaryWithFeedbackNode<LessThanOrEqual>;
+
+ public:
+  LessThanOrEqual(size_t input_count, const compiler::FeedbackSource& feedback)
+      : Base(input_count, feedback) {}
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class GreaterThan : public BinaryWithFeedbackNode<GreaterThan> {
+  using Base = BinaryWithFeedbackNode<GreaterThan>;
+
+ public:
+  GreaterThan(size_t input_count, const compiler::FeedbackSource& feedback)
+      : Base(input_count, feedback) {}
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class GreaterThanOrEqual : public BinaryWithFeedbackNode<GreaterThanOrEqual> {
+  using Base = BinaryWithFeedbackNode<GreaterThanOrEqual>;
+
+ public:
+  GreaterThanOrEqual(size_t input_count,
+                     const compiler::FeedbackSource& feedback)
+      : Base(input_count, feedback) {}
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
@@ -1246,8 +1347,6 @@ class ConditionalControlNode : public ControlNode {
         if_true_(if_true_refs),
         if_false_(if_false_refs) {}
 
-  Input& condition_input() { return input(0); }
-
   BasicBlock* if_true() const { return if_true_.block_ptr(); }
   BasicBlock* if_false() const { return if_false_.block_ptr(); }
 
@@ -1256,10 +1355,10 @@ class ConditionalControlNode : public ControlNode {
   BasicBlockRef if_false_;
 };
 
-template <class Derived>
+template <size_t InputCount, class Derived>
 class ConditionalControlNodeT : public ConditionalControlNode {
   STATIC_ASSERT(IsConditionalControlNode(opcode_of<Derived>));
-  static constexpr size_t kInputCount = 1;
+  static constexpr size_t kInputCount = InputCount;
 
  public:
   // Shadowing for static knowledge.
@@ -1320,13 +1419,15 @@ class Return : public ControlNode {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
-class BranchIfTrue : public ConditionalControlNodeT<BranchIfTrue> {
-  using Base = ConditionalControlNodeT<BranchIfTrue>;
+class BranchIfTrue : public ConditionalControlNodeT<1, BranchIfTrue> {
+  using Base = ConditionalControlNodeT<1, BranchIfTrue>;
 
  public:
   explicit BranchIfTrue(size_t input_count, BasicBlockRef* if_true_refs,
                         BasicBlockRef* if_false_refs)
       : Base(input_count, if_true_refs, if_false_refs) {}
+
+  Input& condition_input() { return input(0); }
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
@@ -1334,8 +1435,8 @@ class BranchIfTrue : public ConditionalControlNodeT<BranchIfTrue> {
 };
 
 class BranchIfToBooleanTrue
-    : public ConditionalControlNodeT<BranchIfToBooleanTrue> {
-  using Base = ConditionalControlNodeT<BranchIfToBooleanTrue>;
+    : public ConditionalControlNodeT<1, BranchIfToBooleanTrue> {
+  using Base = ConditionalControlNodeT<1, BranchIfToBooleanTrue>;
 
  public:
   explicit BranchIfToBooleanTrue(size_t input_count,
@@ -1345,9 +1446,34 @@ class BranchIfToBooleanTrue
 
   static constexpr OpProperties kProperties = OpProperties::Call();
 
+  Input& condition_input() { return input(0); }
+
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class BranchIfCompare
+    : public ConditionalControlNodeT<2, BranchIfToBooleanTrue> {
+  using Base = ConditionalControlNodeT<2, BranchIfToBooleanTrue>;
+
+ public:
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& left_input() { return NodeBase::input(kLeftIndex); }
+  Input& right_input() { return NodeBase::input(kRightIndex); }
+
+  explicit BranchIfCompare(size_t input_count, Operation operation,
+                           BasicBlockRef* if_true_refs,
+                           BasicBlockRef* if_false_refs)
+      : Base(input_count, if_true_refs, if_false_refs), operation_(operation) {}
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+
+ private:
+  Operation operation_;
 };
 
 const OpProperties& NodeBase::properties() const {

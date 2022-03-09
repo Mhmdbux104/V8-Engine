@@ -118,6 +118,7 @@ class V8_EXPORT_PRIVATE CppHeap final
       std::unique_ptr<CustomSpaceStatisticsReceiver>);
 
   void FinishSweepingIfRunning();
+  void FinishSweepingIfOutOfWork();
 
   void InitializeTracing(
       cppgc::internal::GarbageCollector::Config::CollectionType,
@@ -156,6 +157,9 @@ class V8_EXPORT_PRIVATE CppHeap final
   void StartIncrementalGarbageCollectionForTesting() final;
   void FinalizeIncrementalGarbageCollectionForTesting(
       cppgc::EmbedderStackState) final;
+
+  MarkingType SelectMarkingType() const;
+  SweepingType SelectSweepingType() const;
 
   Isolate* isolate_ = nullptr;
   bool marking_done_ = false;
