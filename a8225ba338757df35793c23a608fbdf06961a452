@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501366c8_3521af74",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-09T16:18:12Z",
+      "side": 1,
+      "message": "I decided not to use macros here, since the names are different, it is easier and cleaner to call VisitBinary with the right operation name.",
+      "parentUuid": "c9589429_8c90a573",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "501dc136_17260eeb",
@@ -175,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba7648f5_51293873",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-09T16:18:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "81117651_749d2958",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e15f40cd_a3414f75",
@@ -210,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a722fa1_c889a0c1",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-09T16:18:12Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "e3558c88_6e4912cf",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a9e7026_d326b606",
@@ -241,6 +295,24 @@
       "side": 1,
       "message": "That\u0027s the big question! I also don\u0027t know the answer.\n\nIt looks to me that Arithmetic and Compare operations are so similar (we could maybe also add a Bitwise operation node) that it is not worth to have many dummy nodes just to express it at this level, one can always differentiate the nodes with `operation()`. Note, that this can be different for other more specialised arithmetic/comparison nodes later on. These are supposed to only call the runtime. That\u0027s why I called them Generic.\n\nRe the naming suggestion, I don\u0027t mind. I just wanted to express that these are *non optimised*/generic nodes.\n\nWhat\u0027s you opinion, Leszek?",
       "parentUuid": "6a9e7026_d326b606",
+      "revId": "a8225ba338757df35793c23a608fbdf06961a452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570532b4_950d9f7e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-09T16:18:12Z",
+      "side": 1,
+      "message": "As discussed in the sync meeting, we decided to go with an actual class per operation.\nI also tried two other approaches that did not work well:\n1. `using Name \u003d ...`. We forward declare every node, C++ is not happy with `using` and it accuses the types to be different than the forward declaration.\n2. Have a very thin class with no methods, unfortunately we cannot use the methods in `BinaryWithFeedbackNode` without an explicit template declaration. It is easier to have it implicit by calling the Base class in the source file.",
+      "parentUuid": "81d01309_971276b9",
       "revId": "a8225ba338757df35793c23a608fbdf06961a452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
