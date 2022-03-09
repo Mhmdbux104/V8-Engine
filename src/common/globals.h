@@ -1513,33 +1513,54 @@ class CompareOperationFeedback {
   };
 };
 
+#define OPERATIONS_ARITHMETIC(V) \
+  V(Add)                         \
+  V(Subtract)                    \
+  V(Multiply)                    \
+  V(Divide)                      \
+  V(Modulus)                     \
+  V(Exponentiate)                \
+  V(BitwiseAnd)                  \
+  V(BitwiseOr)                   \
+  V(BitwiseXor)                  \
+  V(ShiftLeft)                   \
+  V(ShiftRight)                  \
+  V(ShiftRightLogical)
+
+#define OPERATIONS_UNARY(V) \
+  V(BitwiseNot)             \
+  V(Negate)                 \
+  V(Increment)              \
+  V(Decrement)
+
+#define OPERATIONS_COMPARE(V) \
+  V(Equal)                    \
+  V(StrictEqual)              \
+  V(LessThan)                 \
+  V(LessThanOrEqual)          \
+  V(GreaterThan)              \
+  V(GreaterThanOrEqual)
+
+#define OPERATIONS(V)      \
+  OPERATIONS_ARITHMETIC(V) \
+  OPERATIONS_UNARY(V)      \
+  OPERATIONS_COMPARE(V)
+
 enum class Operation {
-  // Binary operations.
-  kAdd,
-  kSubtract,
-  kMultiply,
-  kDivide,
-  kModulus,
-  kExponentiate,
-  kBitwiseAnd,
-  kBitwiseOr,
-  kBitwiseXor,
-  kShiftLeft,
-  kShiftRight,
-  kShiftRightLogical,
-  // Unary operations.
-  kBitwiseNot,
-  kNegate,
-  kIncrement,
-  kDecrement,
-  // Compare operations.
-  kEqual,
-  kStrictEqual,
-  kLessThan,
-  kLessThanOrEqual,
-  kGreaterThan,
-  kGreaterThanOrEqual,
+#define DEFINE_OP(name) k##name,
+  OPERATIONS(DEFINE_OP)
+#undef DEFINE_OP
 };
+
+inline std::ostream& operator<<(std::ostream& os, const Operation& oper) {
+  switch (oper) {
+#define CASE(name)         \
+  case Operation::k##name: \
+    return os << #name;
+    OPERATIONS(CASE)
+#undef CASE
+  }
+}
 
 // Type feedback is encoded in such a way that, we can combine the feedback
 // at different points by performing an 'OR' operation. Type feedback moves
