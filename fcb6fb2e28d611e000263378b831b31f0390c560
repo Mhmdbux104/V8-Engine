@@ -67,6 +67,24 @@
       "message": "This should use deopt_data.",
       "revId": "fcb6fb2e28d611e000263378b831b31f0390c560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c149ab_bc711468",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-09T01:35:30Z",
+      "side": 1,
+      "message": "Sorry for my carelessness!",
+      "parentUuid": "727a7928_38c68ef8",
+      "revId": "fcb6fb2e28d611e000263378b831b31f0390c560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
