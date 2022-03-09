@@ -35,7 +35,6 @@ namespace internal {
 // allocation and constant-time deallocation of the entire syntax
 // tree.
 
-
 // ----------------------------------------------------------------------------
 // Nodes of the abstract syntax tree. Only concrete classes are
 // enumerated here.
@@ -112,9 +111,9 @@ namespace internal {
 
 #define FAILURE_NODE_LIST(V) V(FailureExpression)
 
-#define AST_NODE_LIST(V)                        \
-  DECLARATION_NODE_LIST(V)                      \
-  STATEMENT_NODE_LIST(V)                        \
+#define AST_NODE_LIST(V)   \
+  DECLARATION_NODE_LIST(V) \
+  STATEMENT_NODE_LIST(V)   \
   EXPRESSION_NODE_LIST(V)
 
 // Forward declarations
@@ -136,7 +135,7 @@ AST_NODE_LIST(DEF_FORWARD_DECLARATION)
 FAILURE_NODE_LIST(DEF_FORWARD_DECLARATION)
 #undef DEF_FORWARD_DECLARATION
 
-class AstNode: public ZoneObject {
+class AstNode : public ZoneObject {
  public:
 #define DECLARE_TYPE_ENUM(type) k##type,
   enum NodeType : uint8_t {
@@ -178,12 +177,10 @@ class AstNode: public ZoneObject {
       : position_(position), bit_field_(NodeTypeField::encode(type)) {}
 };
 
-
 class Statement : public AstNode {
  protected:
   Statement(int position, NodeType type) : AstNode(position, type) {}
 };
-
 
 class Expression : public AstNode {
  public:
@@ -425,7 +422,6 @@ class FunctionDeclaration final : public Declaration {
   FunctionLiteral* fun_;
 };
 
-
 class IterationStatement : public BreakableStatement {
  public:
   Statement* body() const { return body_; }
@@ -439,7 +435,6 @@ class IterationStatement : public BreakableStatement {
  private:
   Statement* body_;
 };
-
 
 class DoWhileStatement final : public IterationStatement {
  public:
@@ -460,7 +455,6 @@ class DoWhileStatement final : public IterationStatement {
   Expression* cond_;
 };
 
-
 class WhileStatement final : public IterationStatement {
  public:
   void Initialize(Expression* cond, Statement* body) {
@@ -479,7 +473,6 @@ class WhileStatement final : public IterationStatement {
 
   Expression* cond_;
 };
-
 
 class ForStatement final : public IterationStatement {
  public:
@@ -514,8 +507,8 @@ class ForStatement final : public IterationStatement {
 class ForEachStatement : public IterationStatement {
  public:
   enum VisitMode {
-    ENUMERATE,   // for (each in subject) body;
-    ITERATE      // for (each of subject) body;
+    ENUMERATE,  // for (each in subject) body;
+    ITERATE     // for (each of subject) body;
   };
 
   using IterationStatement::Initialize;
@@ -582,12 +575,10 @@ class ExpressionStatement final : public Statement {
   Expression* expression_;
 };
 
-
 class JumpStatement : public Statement {
  protected:
   JumpStatement(int pos, NodeType type) : Statement(pos, type) {}
 };
-
 
 class ContinueStatement final : public JumpStatement {
  public:
@@ -603,7 +594,6 @@ class ContinueStatement final : public JumpStatement {
   IterationStatement* target_;
 };
 
-
 class BreakStatement final : public JumpStatement {
  public:
   BreakableStatement* target() const { return target_; }
@@ -617,7 +607,6 @@ class BreakStatement final : public JumpStatement {
 
   BreakableStatement* target_;
 };
-
 
 class ReturnStatement final : public JumpStatement {
  public:
@@ -653,7 +642,6 @@ class ReturnStatement final : public JumpStatement {
 
   using TypeField = JumpStatement::NextBitField<Type, 2>;
 };
-
 
 class WithStatement final : public Statement {
  public:
@@ -698,7 +686,6 @@ class CaseClause final : public ZoneObject {
   ZonePtrList<Statement> statements_;
 };
 
-
 class SwitchStatement final : public BreakableStatement {
  public:
   Expression* tag() const { return tag_; }
@@ -716,7 +703,6 @@ class SwitchStatement final : public BreakableStatement {
   Expression* tag_;
   ZonePtrList<CaseClause> cases_;
 };
-
 
 // If-statements always have non-null references to their then- and
 // else-parts. When parsing if-statements with no explicit else-part,
@@ -751,7 +737,6 @@ class IfStatement final : public Statement {
   Statement* else_statement_;
 };
 
-
 class TryStatement : public Statement {
  public:
   Block* try_block() const { return try_block_; }
@@ -764,7 +749,6 @@ class TryStatement : public Statement {
  private:
   Block* try_block_;
 };
-
 
 class TryCatchStatement final : public TryStatement {
  public:
@@ -849,7 +833,6 @@ class TryCatchStatement final : public TryStatement {
   HandlerTable::CatchPrediction catch_prediction_;
 };
 
-
 class TryFinallyStatement final : public TryStatement {
  public:
   Block* finally_block() const { return finally_block_; }
@@ -866,7 +849,6 @@ class TryFinallyStatement final : public TryStatement {
   Block* finally_block_;
 };
 
-
 class DebuggerStatement final : public Statement {
  private:
   friend class AstNodeFactory;
@@ -875,14 +857,12 @@ class DebuggerStatement final : public Statement {
   explicit DebuggerStatement(int pos) : Statement(pos, kDebuggerStatement) {}
 };
 
-
 class EmptyStatement final : public Statement {
  private:
   friend class AstNodeFactory;
   friend Zone;
   EmptyStatement() : Statement(kNoSourcePosition, kEmptyStatement) {}
 };
-
 
 // Delegates to another statement, which may be overwritten.
 // This was introduced to implement ES2015 Annex B3.3 for conditionally making
@@ -917,7 +897,6 @@ class SloppyBlockFunctionStatement final : public Statement {
   Statement* statement_;
   SloppyBlockFunctionStatement* next_;
 };
-
 
 class Literal final : public Expression {
  public:
@@ -1044,31 +1023,18 @@ class MaterializedLiteral : public Expression {
  public:
   // A Materializedliteral is simple if the values consist of only
   // constants and simple object and array literals.
-  bool IsSimple() const;
+  bool IsSimple();
 
  protected:
   MaterializedLiteral(int pos, NodeType type) : Expression(pos, type) {}
 
-  friend class CompileTimeValue;
-  friend class ArrayLiteral;
-  friend class ObjectLiteral;
-
-  // Populate the depth field and any flags the literal has, returns the depth.
-  int InitDepthAndFlags();
-
   bool NeedsInitialAllocationSite();
 
-  // Populate the constant properties/elements fixed array.
-  template <typename IsolateT>
-  void BuildConstants(IsolateT* isolate);
+  friend class CompileTimeValue;
 
-  // If the expression is a literal, return the literal value;
-  // if the expression is a materialized literal and is_simple
-  // then return an Array or Object Boilerplate Description
-  // Otherwise, return undefined literal as the placeholder
-  // in the object literal boilerplate.
-  template <typename IsolateT>
-  Handle<Object> GetBoilerplateValue(Expression* expression, IsolateT* isolate);
+  friend class LiteralBoilerplateBuilder;
+  friend class ArrayLiteralBoilerplateBuilder;
+  friend class ObjectLiteralBoilerplateBuilder;
 };
 
 // Node for capturing a regexp literal.
@@ -1091,8 +1057,7 @@ class RegExpLiteral final : public MaterializedLiteral {
   const AstRawString* const pattern_;
 };
 
-// Base class for Array and Object literals, providing common code for handling
-// nested subliterals.
+// Base class for Array and Object literals
 class AggregateLiteral : public MaterializedLiteral {
  public:
   enum Flags {
@@ -1103,11 +1068,26 @@ class AggregateLiteral : public MaterializedLiteral {
     kIsShallowAndDisableMementos = kIsShallow | kDisableMementos,
   };
 
-  bool is_initialized() const { return 0 < depth_; }
+ protected:
+  AggregateLiteral(int pos, NodeType type) : MaterializedLiteral(pos, type) {}
+};
+
+class LiteralBoilerplateBuilder {
+ public:
+  bool is_initialized() const { return 0 < DepthField::decode(bit_field_); }
   int depth() const {
     DCHECK(is_initialized());
-    return depth_;
+    return DepthField::decode(bit_field_);
   }
+
+  // If the expression is a literal, return the literal value;
+  // if the expression is a materialized literal and is_simple
+  // then return an Array or Object Boilerplate Description
+  // Otherwise, return undefined literal as the placeholder
+  // in the object literal boilerplate.
+  template <typename IsolateT>
+  static Handle<Object> GetBoilerplateValue(Expression* expression,
+                                            IsolateT* isolate);
 
   bool is_shallow() const { return depth() == 1; }
   bool needs_initial_allocation_site() const {
@@ -1115,10 +1095,11 @@ class AggregateLiteral : public MaterializedLiteral {
   }
 
   int ComputeFlags(bool disable_mementos = false) const {
-    int flags = kNoFlags;
-    if (is_shallow()) flags |= kIsShallow;
-    if (disable_mementos) flags |= kDisableMementos;
-    if (needs_initial_allocation_site()) flags |= kNeedsInitialAllocationSite;
+    int flags = AggregateLiteral::kNoFlags;
+    if (is_shallow()) flags |= AggregateLiteral::kIsShallow;
+    if (disable_mementos) flags |= AggregateLiteral::kDisableMementos;
+    if (needs_initial_allocation_site())
+      flags |= AggregateLiteral::kNeedsInitialAllocationSite;
     return flags;
   }
 
@@ -1131,20 +1112,22 @@ class AggregateLiteral : public MaterializedLiteral {
   }
 
  private:
-  int depth_ : 31;
-  using NeedsInitialAllocationSiteField =
-      MaterializedLiteral::NextBitField<bool, 1>;
+  // we actually only care
+  // depth == 0, uninitialized
+  // depth == 1,
+  // depth == 2
+  using DepthField = base::BitField<int, 0, 2>;
+  using NeedsInitialAllocationSiteField = DepthField::Next<bool, 1>;
   using IsSimpleField = NeedsInitialAllocationSiteField::Next<bool, 1>;
   using BoilerplateDescriptorKindField =
       IsSimpleField::Next<ElementsKind, kFastElementsKindBits>;
 
  protected:
-  friend class AstNodeFactory;
-  friend Zone;
-  AggregateLiteral(int pos, NodeType type)
-      : MaterializedLiteral(pos, type), depth_(0) {
-    bit_field_ |=
-        NeedsInitialAllocationSiteField::encode(false) |
+  uint32_t bit_field_;
+
+  LiteralBoilerplateBuilder() {
+    bit_field_ =
+        DepthField::encode(0) | NeedsInitialAllocationSiteField::encode(false) |
         IsSimpleField::encode(false) |
         BoilerplateDescriptorKindField::encode(FIRST_FAST_ELEMENTS_KIND);
   }
@@ -1160,15 +1143,79 @@ class AggregateLiteral : public MaterializedLiteral {
 
   void set_depth(int depth) {
     DCHECK(!is_initialized());
-    depth_ = depth;
+    DCHECK(depth >= 0 && depth <= 2);
+    bit_field_ = DepthField::update(bit_field_, depth);
   }
 
   void set_needs_initial_allocation_site(bool required) {
     bit_field_ = NeedsInitialAllocationSiteField::update(bit_field_, required);
   }
 
+  // Populate the depth field and any flags the literal builder has
+  static void InitDepthAndFlags(MaterializedLiteral* expr);
+
+  // Populate the constant properties/elements fixed array.
+  template <typename IsolateT>
+  void BuildConstants(IsolateT* isolate, MaterializedLiteral* expr);
+
   template <class T, int size>
   using NextBitField = BoilerplateDescriptorKindField::Next<T, size>;
+};
+
+class ArrayLiteralBoilerplateBuilder : public LiteralBoilerplateBuilder {
+ public:
+  ArrayLiteralBoilerplateBuilder(const ZonePtrList<Expression>* values,
+                                 int first_spread_index)
+      : values_(values), first_spread_index_(first_spread_index) {}
+  Handle<ArrayBoilerplateDescription> boilerplate_description() const {
+    return boilerplate_description_;
+  }
+
+  // Determines whether the {CreateShallowArrayLiteral} builtin can be used.
+  bool IsFastCloningSupported() const;
+
+  // Assemble bitfield of flags for the CreateArrayLiteral helper.
+  int ComputeFlags(bool disable_mementos = false) const {
+    return LiteralBoilerplateBuilder::ComputeFlags(disable_mementos);
+  }
+
+  int first_spread_index() const { return first_spread_index_; }
+
+  // Populate the depth field and flags
+  void InitDepthAndFlags();
+
+  // Get the boilerplate description, populating it if necessary.
+  template <typename IsolateT>
+  Handle<ArrayBoilerplateDescription> GetOrBuildBoilerplateDescription(
+      IsolateT* isolate) {
+    if (boilerplate_description_.is_null()) {
+      BuildBoilerplateDescription(isolate);
+    }
+    return boilerplate_description_;
+  }
+
+  // build boilerplate for spread call arrays where array_literal
+  // is nullptr in BuildCreateArrayLiteral
+  // And spread call array will not be used by other array_literal
+  // so here no need to cache boilerplate
+  template <typename IsolateT>
+  static Handle<ArrayBoilerplateDescription>
+  BuildBoilerplateDescriptionForSpreadCallArray(
+      IsolateT* isolate, const ZoneList<Expression*>* spread_call_array);
+
+  // Populate the boilerplate description.
+  template <typename IsolateT>
+  void BuildBoilerplateDescription(IsolateT* isolate);
+
+  // Build boilerplate elements
+  template <typename IsolateT>
+  static Handle<FixedArrayBase> BuildBoilerplateDescriptionElements(
+      IsolateT* isolate, const ZonePtrList<Expression>* values,
+      int constants_length, int depth, bool is_simple, ElementsKind kind);
+
+  const ZonePtrList<Expression>* values_;
+  int first_spread_index_;
+  Handle<ArrayBoilerplateDescription> boilerplate_description_;
 };
 
 // Common supertype for ObjectLiteralProperty and ClassLiteralProperty
@@ -1230,18 +1277,29 @@ class ObjectLiteralProperty final : public LiteralProperty {
   bool emit_store_;
 };
 
-// An object literal has a boilerplate object that is used
-// for minimizing the work when constructing it at runtime.
-class ObjectLiteral final : public AggregateLiteral {
+class ObjectLiteralBoilerplateBuilder : public LiteralBoilerplateBuilder {
  public:
   using Property = ObjectLiteralProperty;
 
+  ObjectLiteralBoilerplateBuilder(ZoneList<Property*>* properties,
+                                  uint32_t boilerplate_properties,
+                                  bool has_rest_property)
+      : properties_(properties),
+        boilerplate_properties_(boilerplate_properties) {
+    bit_field_ |= HasElementsField::encode(false) |
+                  HasRestPropertyField::encode(has_rest_property) |
+                  FastElementsField::encode(false) |
+                  HasNullPrototypeField::encode(false);
+  }
   Handle<ObjectBoilerplateDescription> boilerplate_description() const {
     DCHECK(!boilerplate_description_.is_null());
     return boilerplate_description_;
   }
+  // Determines whether the {CreateShallowArrayLiteral} builtin can be used.
+  bool IsFastCloningSupported() const;
+
   int properties_count() const { return boilerplate_properties_; }
-  const ZonePtrList<Property>* properties() const { return &properties_; }
+  const ZonePtrList<Property>* properties() const { return properties_; }
   bool has_elements() const { return HasElementsField::decode(bit_field_); }
   bool has_rest_property() const {
     return HasRestPropertyField::decode(bit_field_);
@@ -1251,18 +1309,9 @@ class ObjectLiteral final : public AggregateLiteral {
     return HasNullPrototypeField::decode(bit_field_);
   }
 
-  bool is_empty() const {
-    DCHECK(is_initialized());
-    return !has_elements() && properties_count() == 0 &&
-           properties()->length() == 0;
-  }
-
-  bool IsEmptyObjectLiteral() const {
-    return is_empty() && !has_null_prototype();
-  }
-
-  // Populate the depth field and flags, returns the depth.
-  int InitDepthAndFlags();
+  // Populate the boilerplate description.
+  template <typename IsolateT>
+  void BuildBoilerplateDescription(IsolateT* isolate);
 
   // Get the boilerplate description, populating it if necessary.
   template <typename IsolateT>
@@ -1271,63 +1320,27 @@ class ObjectLiteral final : public AggregateLiteral {
     if (boilerplate_description_.is_null()) {
       BuildBoilerplateDescription(isolate);
     }
-    return boilerplate_description();
+    return boilerplate_description_;
   }
 
-  // Populate the boilerplate description.
-  template <typename IsolateT>
-  void BuildBoilerplateDescription(IsolateT* isolate);
-
-  // Mark all computed expressions that are bound to a key that
-  // is shadowed by a later occurrence of the same key. For the
-  // marked expressions, no store code is emitted.
-  void CalculateEmitStore(Zone* zone);
-
-  // Determines whether the {CreateShallowObjectLiteratal} builtin can be used.
-  bool IsFastCloningSupported() const;
-
+  bool is_empty() const {
+    DCHECK(is_initialized());
+    return !has_elements() && properties_count() == 0 &&
+           properties()->length() == 0;
+  }
   // Assemble bitfield of flags for the CreateObjectLiteral helper.
-  int ComputeFlags(bool disable_mementos = false) const {
-    int flags = AggregateLiteral::ComputeFlags(disable_mementos);
-    if (fast_elements()) flags |= kFastElements;
-    if (has_null_prototype()) flags |= kHasNullPrototype;
-    return flags;
+  int ComputeFlags(bool disable_mementos = false) const;
+
+  bool IsEmptyObjectLiteral() const {
+    return is_empty() && !has_null_prototype();
   }
 
-  int EncodeLiteralType() {
-    int flags = kNoFlags;
-    if (fast_elements()) flags |= kFastElements;
-    if (has_null_prototype()) flags |= kHasNullPrototype;
-    return flags;
-  }
+  int EncodeLiteralType();
 
-  Variable* home_object() const { return home_object_; }
-
-  enum Flags {
-    kFastElements = 1 << 3,
-    kHasNullPrototype = 1 << 4,
-  };
-  STATIC_ASSERT(
-      static_cast<int>(AggregateLiteral::kNeedsInitialAllocationSite) <
-      static_cast<int>(kFastElements));
+  // Populate the depth field and flags, returns the depth.
+  void InitDepthAndFlags();
 
  private:
-  friend class AstNodeFactory;
-  friend Zone;
-
-  ObjectLiteral(Zone* zone, const ScopedPtrList<Property>& properties,
-                uint32_t boilerplate_properties, int pos,
-                bool has_rest_property, Variable* home_object)
-      : AggregateLiteral(pos, kObjectLiteral),
-        boilerplate_properties_(boilerplate_properties),
-        properties_(properties.ToConstVector(), zone),
-        home_object_(home_object) {
-    bit_field_ |= HasElementsField::encode(false) |
-                  HasRestPropertyField::encode(has_rest_property) |
-                  FastElementsField::encode(false) |
-                  HasNullPrototypeField::encode(false);
-  }
-
   void InitFlagsForPendingNullPrototype(int i);
 
   void set_has_elements(bool has_elements) {
@@ -1339,53 +1352,68 @@ class ObjectLiteral final : public AggregateLiteral {
   void set_has_null_protoype(bool has_null_prototype) {
     bit_field_ = HasNullPrototypeField::update(bit_field_, has_null_prototype);
   }
+  ZoneList<Property*>* properties_;
   uint32_t boilerplate_properties_;
   Handle<ObjectBoilerplateDescription> boilerplate_description_;
-  ZoneList<Property*> properties_;
-  Variable* home_object_;
 
-  using HasElementsField = AggregateLiteral::NextBitField<bool, 1>;
+  using HasElementsField = LiteralBoilerplateBuilder::NextBitField<bool, 1>;
   using HasRestPropertyField = HasElementsField::Next<bool, 1>;
   using FastElementsField = HasRestPropertyField::Next<bool, 1>;
   using HasNullPrototypeField = FastElementsField::Next<bool, 1>;
+};
+
+// An object literal has a boilerplate object that is used
+// for minimizing the work when constructing it at runtime.
+class ObjectLiteral final : public AggregateLiteral {
+ public:
+  using Property = ObjectLiteralProperty;
+
+  enum Flags {
+    kFastElements = 1 << 3,
+    kHasNullPrototype = 1 << 4,
+  };
+  STATIC_ASSERT(
+      static_cast<int>(AggregateLiteral::kNeedsInitialAllocationSite) <
+      static_cast<int>(kFastElements));
+
+  // Mark all computed expressions that are bound to a key that
+  // is shadowed by a later occurrence of the same key. For the
+  // marked expressions, no store code is emitted.
+  void CalculateEmitStore(Zone* zone);
+
+  ZoneList<Property*>* properties() { return &properties_; }
+
+  const ObjectLiteralBoilerplateBuilder* builder() const { return &builder_; }
+
+  ObjectLiteralBoilerplateBuilder* builder() { return &builder_; }
+
+  Variable* home_object() const { return home_object_; }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  ObjectLiteral(Zone* zone, const ScopedPtrList<Property>& properties,
+                uint32_t boilerplate_properties, int pos,
+                bool has_rest_property, Variable* home_object)
+      : AggregateLiteral(pos, kObjectLiteral),
+        properties_(properties.ToConstVector(), zone),
+        home_object_(home_object),
+        builder_(&properties_, boilerplate_properties, has_rest_property) {}
+
+  ZoneList<Property*> properties_;
+  Variable* home_object_;
+  ObjectLiteralBoilerplateBuilder builder_;
 };
 
 // An array literal has a literals object that is used
 // for minimizing the work when constructing it at runtime.
 class ArrayLiteral final : public AggregateLiteral {
  public:
-  Handle<ArrayBoilerplateDescription> boilerplate_description() const {
-    return boilerplate_description_;
-  }
-
   const ZonePtrList<Expression>* values() const { return &values_; }
 
-  int first_spread_index() const { return first_spread_index_; }
-
-  // Populate the depth field and flags, returns the depth.
-  int InitDepthAndFlags();
-
-  // Get the boilerplate description, populating it if necessary.
-  template <typename IsolateT>
-  Handle<ArrayBoilerplateDescription> GetOrBuildBoilerplateDescription(
-      IsolateT* isolate) {
-    if (boilerplate_description_.is_null()) {
-      BuildBoilerplateDescription(isolate);
-    }
-    return boilerplate_description_;
-  }
-
-  // Populate the boilerplate description.
-  template <typename IsolateT>
-  void BuildBoilerplateDescription(IsolateT* isolate);
-
-  // Determines whether the {CreateShallowArrayLiteral} builtin can be used.
-  bool IsFastCloningSupported() const;
-
-  // Assemble bitfield of flags for the CreateArrayLiteral helper.
-  int ComputeFlags(bool disable_mementos = false) const {
-    return AggregateLiteral::ComputeFlags(disable_mementos);
-  }
+  const ArrayLiteralBoilerplateBuilder* builder() const { return &builder_; }
+  ArrayLiteralBoilerplateBuilder* builder() { return &builder_; }
 
  private:
   friend class AstNodeFactory;
@@ -1394,12 +1422,11 @@ class ArrayLiteral final : public AggregateLiteral {
   ArrayLiteral(Zone* zone, const ScopedPtrList<Expression>& values,
                int first_spread_index, int pos)
       : AggregateLiteral(pos, kArrayLiteral),
-        first_spread_index_(first_spread_index),
-        values_(values.ToConstVector(), zone) {}
+        values_(values.ToConstVector(), zone),
+        builder_(&values_, first_spread_index) {}
 
-  int first_spread_index_;
-  Handle<ArrayBoilerplateDescription> boilerplate_description_;
   ZonePtrList<Expression> values_;
+  ArrayLiteralBoilerplateBuilder builder_;
 };
 
 enum class HoleCheckMode { kRequired, kElided };
@@ -1777,7 +1804,6 @@ class CallRuntime final : public Expression {
   ZonePtrList<Expression> arguments_;
 };
 
-
 class UnaryOperation final : public Expression {
  public:
   Token::Value op() const { return OperatorField::decode(bit_field_); }
@@ -1797,7 +1823,6 @@ class UnaryOperation final : public Expression {
 
   using OperatorField = Expression::NextBitField<Token::Value, 7>;
 };
-
 
 class BinaryOperation final : public Expression {
  public:
@@ -1909,7 +1934,6 @@ class CountOperation final : public Expression {
   Expression* expression_;
 };
 
-
 class CompareOperation final : public Expression {
  public:
   Token::Value op() const { return OperatorField::decode(bit_field_); }
@@ -1937,7 +1961,6 @@ class CompareOperation final : public Expression {
 
   using OperatorField = Expression::NextBitField<Token::Value, 7>;
 };
-
 
 class Spread final : public Expression {
  public:
@@ -2109,7 +2132,6 @@ class Throw final : public Expression {
 
   Expression* exception_;
 };
-
 
 class FunctionLiteral final : public Expression {
  public:
@@ -2514,7 +2536,6 @@ class ClassLiteral final : public Expression {
   Variable* static_home_object_;
 };
 
-
 class NativeFunctionLiteral final : public Expression {
  public:
   Handle<String> name() const { return name_->string(); }
@@ -2535,7 +2556,6 @@ class NativeFunctionLiteral final : public Expression {
   v8::Extension* extension_;
 };
 
-
 class SuperPropertyReference final : public Expression {
  public:
   VariableProxy* home_object() const { return home_object_; }
@@ -2549,7 +2569,6 @@ class SuperPropertyReference final : public Expression {
 
   VariableProxy* home_object_;
 };
-
 
 class SuperCallReference final : public Expression {
  public:
@@ -2698,8 +2717,8 @@ class AstVisitor {
   Subclass* impl() { return static_cast<Subclass*>(this); }
 };
 
-#define GENERATE_VISIT_CASE(NodeType)                                   \
-  case AstNode::k##NodeType:                                            \
+#define GENERATE_VISIT_CASE(NodeType) \
+  case AstNode::k##NodeType:          \
     return this->impl()->Visit##NodeType(static_cast<NodeType*>(node));
 
 #define GENERATE_FAILURE_CASE(NodeType) \
@@ -2862,10 +2881,8 @@ class AstNodeFactory final {
         expression, ReturnStatement::kSyntheticAsyncReturn, pos, end_position);
   }
 
-  WithStatement* NewWithStatement(Scope* scope,
-                                  Expression* expression,
-                                  Statement* statement,
-                                  int pos) {
+  WithStatement* NewWithStatement(Scope* scope, Expression* expression,
+                                  Statement* statement, int pos) {
     return zone_->New<WithStatement>(scope, expression, statement, pos);
   }
 
@@ -3088,16 +3105,13 @@ class AstNodeFactory final {
     return zone_->New<CallRuntime>(zone_, context_index, arguments, pos);
   }
 
-  UnaryOperation* NewUnaryOperation(Token::Value op,
-                                    Expression* expression,
+  UnaryOperation* NewUnaryOperation(Token::Value op, Expression* expression,
                                     int pos) {
     return zone_->New<UnaryOperation>(op, expression, pos);
   }
 
-  BinaryOperation* NewBinaryOperation(Token::Value op,
-                                      Expression* left,
-                                      Expression* right,
-                                      int pos) {
+  BinaryOperation* NewBinaryOperation(Token::Value op, Expression* left,
+                                      Expression* right, int pos) {
     return zone_->New<BinaryOperation>(op, left, right, pos);
   }
 
@@ -3106,17 +3120,13 @@ class AstNodeFactory final {
     return zone_->New<NaryOperation>(zone_, op, first, initial_subsequent_size);
   }
 
-  CountOperation* NewCountOperation(Token::Value op,
-                                    bool is_prefix,
-                                    Expression* expr,
-                                    int pos) {
+  CountOperation* NewCountOperation(Token::Value op, bool is_prefix,
+                                    Expression* expr, int pos) {
     return zone_->New<CountOperation>(op, is_prefix, expr, pos);
   }
 
-  CompareOperation* NewCompareOperation(Token::Value op,
-                                        Expression* left,
-                                        Expression* right,
-                                        int pos) {
+  CompareOperation* NewCompareOperation(Token::Value op, Expression* left,
+                                        Expression* right, int pos) {
     return zone_->New<CompareOperation>(op, left, right, pos);
   }
 
@@ -3126,16 +3136,13 @@ class AstNodeFactory final {
 
   Conditional* NewConditional(Expression* condition,
                               Expression* then_expression,
-                              Expression* else_expression,
-                              int position) {
+                              Expression* else_expression, int position) {
     return zone_->New<Conditional>(condition, then_expression, else_expression,
                                    position);
   }
 
-  Assignment* NewAssignment(Token::Value op,
-                            Expression* target,
-                            Expression* value,
-                            int pos) {
+  Assignment* NewAssignment(Token::Value op, Expression* target,
+                            Expression* value, int pos) {
     DCHECK(Token::IsAssignmentOp(op));
     DCHECK_NOT_NULL(target);
     DCHECK_NOT_NULL(value);
@@ -3308,7 +3315,6 @@ class AstNodeFactory final {
   class ThisExpression* this_expression_;
   class FailureExpression* failure_expression_;
 };
-
 
 // Type testing & conversion functions overridden by concrete subclasses.
 // Inline functions for AstNode.
