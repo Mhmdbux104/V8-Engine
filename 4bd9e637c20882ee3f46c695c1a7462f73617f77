@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a96ff7_06418de3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-09T14:06:50Z",
+      "side": 1,
+      "message": "Thanks for the comments. Reworked now with using `PointerWithPayload`.",
+      "revId": "4bd9e637c20882ee3f46c695c1a7462f73617f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
