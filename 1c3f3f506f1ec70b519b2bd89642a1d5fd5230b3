@@ -56,6 +56,30 @@
       },
       "revId": "1c3f3f506f1ec70b519b2bd89642a1d5fd5230b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4d23769_fa95fa9f",
+        "filename": "test/mjsunit/asm/asm-validation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-09T09:47:26Z",
+      "side": 1,
+      "message": "It\u0027s needed for any asm.js module, see http://asmjs.org/spec/latest/#validatemodule-f\n\nThe \"foreign\" object for importing functions is always the second parameter. But looking at the spec again, I now changed the names to \"stdlib\" and \"foreign\".",
+      "parentUuid": "a6ac661d_8722e618",
+      "range": {
+        "startLine": 549,
+        "startChar": 24,
+        "endLine": 549,
+        "endChar": 32
+      },
+      "revId": "1c3f3f506f1ec70b519b2bd89642a1d5fd5230b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
