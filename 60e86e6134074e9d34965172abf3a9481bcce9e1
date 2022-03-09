@@ -33,6 +33,24 @@
       "message": "Minor optional dbc: I\u0027d suggest renaming AnyOf to FirstOf so it\u0027s clear two calls to AnyOf on the same list return the same result.",
       "revId": "60e86e6134074e9d34965172abf3a9481bcce9e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05163708_2a637eaf",
+        "filename": "src/codegen/register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-09T10:33:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e1c4a8_bceeaa84",
+      "revId": "60e86e6134074e9d34965172abf3a9481bcce9e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
