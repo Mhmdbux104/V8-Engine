@@ -39,6 +39,30 @@
       },
       "revId": "c8f41f570e40a4b59f4f37f6f4167bb46c5c9e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81c1e26_f6da3ae4",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-09T20:26:13Z",
+      "side": 1,
+      "message": "The check should still work because fixed behaviour matches what TlsGetValue() is supposed to be doing when the key is created but not yet set: https://docs.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-tlsgetvalue\nWithout this fix it\u0027ll just segfault at the next line and wouldn\u0027t even reach the DCHECK you are mentioning.",
+      "parentUuid": "62001800_6dd1f21d",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 23
+      },
+      "revId": "c8f41f570e40a4b59f4f37f6f4167bb46c5c9e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
