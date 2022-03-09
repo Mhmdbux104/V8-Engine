@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c8c1db4_bef5da98",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-09T16:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b156aca6_6f1fa41b",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "415bd05f_a80f2162",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-09T14:51:32Z",
       "side": 1,
       "message": "You could update the iterator here as well to avoid repeatedly looking at the same node.",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab64a3b_36bfcf39",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-09T16:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "415bd05f_a80f2162",
       "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa40ddc7_a967fa2e",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-09T16:09:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96e940b5_cf0caf89",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a901c15c_a7240184",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-03-09T14:51:32Z",
       "side": 1,
       "message": "Isn\u0027t this a given since we only walk live values now?\n\nI think now we shouldn\u0027t call LoadMergeState anymore if the node is nullptr at all; could add a DCHECK there? Or just get rid of LoadMergeState since now we can just check if it\u0027s a merge where we care (the iterator can provide access to the value directly?)",
+      "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026c9dbd_21b85764",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-09T16:09:06Z",
+      "side": 1,
+      "message": "As discussed, we don\u0027t only walk live values.",
+      "parentUuid": "a901c15c_a7240184",
       "revId": "d6a820b6a65d39179ac0bd17d6f9b47a2a159fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
