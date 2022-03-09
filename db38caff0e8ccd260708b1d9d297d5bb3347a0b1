@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d707328_ee3d6a20",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-03-09T19:43:50Z",
+      "side": 1,
+      "message": "Can we make this a constant instead? See kMaxInternalizedStringValueLength.",
+      "range": {
+        "startLine": 269,
+        "startChar": 51,
+        "endLine": 269,
+        "endChar": 53
+      },
+      "revId": "db38caff0e8ccd260708b1d9d297d5bb3347a0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bf3023_553c124d",
+        "filename": "test/mjsunit/messages.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2022-03-09T19:43:50Z",
+      "side": 1,
+      "message": "Do we want the quotes here? Seems like the goal of this test is to explicitly cover the NaN case and not \"NaN\". Same with undefined and Infinity.",
+      "range": {
+        "startLine": 484,
+        "startChar": 13,
+        "endLine": 484,
+        "endChar": 18
+      },
+      "revId": "db38caff0e8ccd260708b1d9d297d5bb3347a0b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
