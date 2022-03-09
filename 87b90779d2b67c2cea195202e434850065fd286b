@@ -16,6 +16,189 @@
       "message": "ptal",
       "revId": "87b90779d2b67c2cea195202e434850065fd286b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "077137cb_de647e03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "LGTM mostly nits for adding more checks.",
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caa8211_5cab14e0",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 991,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "performance-nit:\n- `value \u003d\u003d roots.the_hole_value()` is typically faster (here and below)\n- no handles needed here",
+      "range": {
+        "startLine": 991,
+        "startChar": 16,
+        "endLine": 991,
+        "endChar": 25
+      },
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e34880f_14efce3f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "I think you only need one since `element_count \u003c\u003d max_element_index`",
+      "range": {
+        "startLine": 1000,
+        "startChar": 0,
+        "endLine": 1000,
+        "endChar": 54
+      },
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a22d05a_bce1585b",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1999,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "can you add (either inline or with separate has_seen_heap_object/_the_hole bools that are updated in the loop):\n\n  ElementsKind elements_kind \u003d map-\u003eelements_kind();\n  DCHECK_IMPLIES(value-\u003eIsTheHole(isolate), IsHoleyElementsKind(elements_kind));\n  DCHECK_IMPLIES(value-\u003eIsHeapObject(isolate), IsSmiElementsKind(elements_kind));\n  USE(elements_kind);",
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0ac079_aeb77c02",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-1.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "thanks! 👍",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eceede7b_9f3f23c3",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-3.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "maybe also add one with just Smis",
+      "range": {
+        "startLine": 11,
+        "startChar": 10,
+        "endLine": 11,
+        "endChar": 38
+      },
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11f2345_6cbe6f46",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-3.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "nit: technically no need for quotes here",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd18c31b_741fa7ed",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-3.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "assertTrue(%HasPackedElements(globalThis.foo));",
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b158503b_7509fd7e",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot-3.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-09T10:11:36Z",
+      "side": 1,
+      "message": "assertTrue(%HasHolyElements(globalThis.foo));",
+      "revId": "87b90779d2b67c2cea195202e434850065fd286b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
