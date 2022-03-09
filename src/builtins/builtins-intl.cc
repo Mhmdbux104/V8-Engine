@@ -318,7 +318,7 @@ Object LegacyFormatConstructor(BuiltinArguments args, Isolate* isolate,
       Maybe<bool> success = JSReceiver::DefineOwnProperty(
           isolate, rec, isolate->factory()->intl_fallback_symbol(), &desc,
           Just(kThrowOnError));
-      MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+      if (success.IsNothing()) return isolate->pending_exception_marker();
       CHECK(success.FromJust());
       // b. b. Return this.
       return *receiver;

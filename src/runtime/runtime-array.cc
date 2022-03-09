@@ -205,7 +205,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIsArray) {
   DCHECK_EQ(1, args.length());
   Handle<Object> object = args.at(0);
   Maybe<bool> result = Object::IsArray(object);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -301,7 +301,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIncludes_Slow) {
     ElementsAccessor* elements = obj->GetElementsAccessor();
     Maybe<bool> result =
         elements->IncludesValue(isolate, obj, search_element, index, len);
-    MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+    if (result.IsNothing()) return isolate->pending_exception_marker();
     return *isolate->factory()->ToBoolean(result.FromJust());
   }
 
@@ -399,7 +399,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
     Maybe<int64_t> result = elements->IndexOfValue(isolate, obj, search_element,
                                                    static_cast<uint32_t>(index),
                                                    static_cast<uint32_t>(len));
-    MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+    if (result.IsNothing()) return isolate->pending_exception_marker();
     return *isolate->factory()->NewNumberFromInt64(result.FromJust());
   }
 
@@ -412,7 +412,7 @@ RUNTIME_FUNCTION(Runtime_ArrayIndexOf) {
       PropertyKey key(isolate, static_cast<double>(index));
       LookupIterator it(isolate, object, key);
       Maybe<bool> present = JSReceiver::HasProperty(&it);
-      MAYBE_RETURN(present, ReadOnlyRoots(isolate).exception());
+      if (present.IsNothing()) return isolate->pending_exception_marker();
       if (!present.FromJust()) continue;
       ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, element_k,
                                          Object::GetProperty(&it));

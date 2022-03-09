@@ -996,7 +996,7 @@ Object JSReceiver::DefineProperty(Isolate* isolate, Handle<Object> object,
       DefineOwnProperty(isolate, Handle<JSReceiver>::cast(object), key, &desc,
                         Just(kThrowOnError));
   // 7. ReturnIfAbrupt(success).
-  MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+  if (success.IsNothing()) return isolate->pending_exception_marker();
   CHECK(success.FromJust());
   // 8. Return O.
   return *object;

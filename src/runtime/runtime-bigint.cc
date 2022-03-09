@@ -41,7 +41,7 @@ RUNTIME_FUNCTION(Runtime_BigIntCompareToString) {
   Handle<String> rhs = args.at<String>(2);
   Maybe<ComparisonResult> maybe_result =
       BigInt::CompareToString(isolate, lhs, rhs);
-  MAYBE_RETURN(maybe_result, ReadOnlyRoots(isolate).exception());
+  if (maybe_result.IsNothing()) return isolate->pending_exception_marker();
   bool result = ComparisonResultToBool(static_cast<Operation>(mode),
                                        maybe_result.FromJust());
   return *isolate->factory()->ToBoolean(result);
@@ -71,7 +71,7 @@ RUNTIME_FUNCTION(Runtime_BigIntEqualToString) {
   Handle<BigInt> lhs = args.at<BigInt>(0);
   Handle<String> rhs = args.at<String>(1);
   Maybe<bool> maybe_result = BigInt::EqualToString(isolate, lhs, rhs);
-  MAYBE_RETURN(maybe_result, ReadOnlyRoots(isolate).exception());
+  if (maybe_result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(maybe_result.FromJust());
 }
 
