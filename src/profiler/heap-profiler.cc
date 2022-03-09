@@ -266,7 +266,7 @@ void HeapProfiler::QueryObjects(Handle<Context> context,
       heap(), HeapObjectIterator::kFilterUnreachable);
   for (HeapObject heap_obj = heap_iterator.Next(); !heap_obj.is_null();
        heap_obj = heap_iterator.Next()) {
-    if (!heap_obj.IsJSObject() || heap_obj.IsExternal(isolate())) continue;
+    if (!heap_obj.IsJSObject() || heap_obj.IsJSExternalObject()) continue;
     v8::Local<v8::Object> v8_obj(
         Utils::ToLocal(handle(JSObject::cast(heap_obj), isolate())));
     if (!predicate->Filter(v8_obj)) continue;
