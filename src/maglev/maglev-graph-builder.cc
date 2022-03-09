@@ -18,13 +18,16 @@ namespace internal {
 namespace maglev {
 
 // TODO(v8:7700): Clean up after all bytecodes are supported.
-#define MAGLEV_UNIMPLEMENTED_BYTECODE(Name)                             \
-  void MaglevGraphBuilder::Visit##Name() {                              \
-    std::cerr << "Maglev: Can't compile, bytecode " #Name               \
+#define MAGLEV_UNIMPLEMENTED(BytecodeName)                              \
+  do {                                                                  \
+    std::cerr << "Maglev: Can't compile, bytecode " #BytecodeName       \
                  " is not supported\n";                                 \
     found_unsupported_bytecode_ = true;                                 \
     this_field_will_be_unused_once_all_bytecodes_are_supported_ = true; \
-  }
+  } while (false)
+
+#define MAGLEV_UNIMPLEMENTED_BYTECODE(Name) \
+  void MaglevGraphBuilder::Visit##Name() { MAGLEV_UNIMPLEMENTED(Name); }
 
 void MaglevGraphBuilder::VisitLdar() { SetAccumulator(LoadRegister(0)); }
 
@@ -164,7 +167,7 @@ void MaglevGraphBuilder::VisitSetNamedProperty() {
   }
 
   // TODO(victorgomes): Generic store.
-  UNREACHABLE();
+  MAGLEV_UNIMPLEMENTED(VisitSetNamedProperty);
 }
 
 MAGLEV_UNIMPLEMENTED_BYTECODE(DefineNamedOwnProperty)
@@ -463,10 +466,11 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(Abort)
 SHORT_STAR_BYTECODE_LIST(SHORT_STAR_VISITOR)
 #undef SHORT_STAR_VISITOR
 
-void MaglevGraphBuilder::VisitWide() { UNREACHABLE(); }
-void MaglevGraphBuilder::VisitExtraWide() { UNREACHABLE(); }
+MAGLEV_UNIMPLEMENTED_BYTECODE(Wide)
+MAGLEV_UNIMPLEMENTED_BYTECODE(ExtraWide)
+
 #define DEBUG_BREAK(Name, ...) \
-  void MaglevGraphBuilder::Visit##Name() { UNREACHABLE(); }
+  void MaglevGraphBuilder::Visit##Name() { MAGLEV_UNIMPLEMENTED(Name); }
 DEBUG_BREAK_BYTECODE_LIST(DEBUG_BREAK)
 #undef DEBUG_BREAK
 void MaglevGraphBuilder::VisitIllegal() { UNREACHABLE(); }
