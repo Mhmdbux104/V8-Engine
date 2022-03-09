@@ -351,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad00015_9d732c96",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T16:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "264152e9_5d0eaf9c",
+      "range": {
+        "startLine": 479,
+        "startChar": 28,
+        "endLine": 479,
+        "endChar": 66
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282a6130_5cf02781",
@@ -364,6 +388,30 @@
       "writtenOn": "2022-03-09T09:23:09Z",
       "side": 1,
       "message": "Maybe it would be worth having an `ActiveSystemPages::Init(page_size_bits)` method that just does this DCHECK so that we don\u0027t need to expose that here?",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 11
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fee7fcc_3eb6c3ec",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T16:49:00Z",
+      "side": 1,
+      "message": "This was surprisingly complex. If we want that DCHECK in ActiveSystemPages::Init we not only need page_size_bits but also V8\u0027s/cppgc\u0027s page size as argument. We then need to use Init in MemoryChunk::Initialize but that\u0027s invoked for both regular and large pages. But we don\u0027t know whether we are creating a regular or large page there, the large page flag is set later. (And obviously regular pages are not so regular. One test allocates regular pages of random sizes) So we need an additional argument similar to Executability to disable that DCHECK for large pages.\n\nI added the header pages in ActiveSystemPages::Init as well, then we can use that method in the sweeper as well.",
+      "parentUuid": "282a6130_5cf02781",
       "range": {
         "startLine": 87,
         "startChar": 2,
@@ -707,6 +755,30 @@
       "side": 1,
       "message": "I am currently working on removing the PagedSpace argument, by downcasting the owner() to PagedSpace as discussed. Initially I tried to avoid the extra handling for new space but since I have to handle HasLazyCommit() here anyways, we might as well check for NewSpace also.",
       "parentUuid": "95eb588a_dc77661f",
+      "range": {
+        "startLine": 262,
+        "startChar": 47,
+        "endLine": 262,
+        "endChar": 52
+      },
+      "revId": "b929eaa0292f512715aeb5ba3ccc02a833cf2d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377f742d_aaf4e265",
+        "filename": "src/heap/spaces.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-09T16:49:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93bf80fb_73cd44bf",
       "range": {
         "startLine": 262,
         "startChar": 47,
