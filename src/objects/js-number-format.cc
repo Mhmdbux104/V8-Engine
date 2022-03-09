@@ -825,7 +825,8 @@ Style StyleFromSkeleton(const icu::UnicodeString& skeleton) {
 icu::number::UnlocalizedNumberFormatter SetDigitOptionsToFormatterV2(
     const icu::number::UnlocalizedNumberFormatter& settings,
     const Intl::NumberFormatDigitOptions& digit_options) {
-  icu::number::UnlocalizedNumberFormatter result = settings;
+  icu::number::UnlocalizedNumberFormatter result =
+      settings.roundingMode(UNUM_ROUND_HALFUP);
   if (digit_options.minimum_integer_digits > 1) {
     result = result.integerWidth(icu::number::IntegerWidth::zeroFillTo(
         digit_options.minimum_integer_digits));
@@ -1203,7 +1204,7 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
   // 11. Let dataLocale be r.[[dataLocale]].
 
   icu::number::UnlocalizedNumberFormatter settings =
-      icu::number::UnlocalizedNumberFormatter().roundingMode(UNUM_ROUND_HALFUP);
+      icu::number::UnlocalizedNumberFormatter();
 
   // For 'latn' numbering system, skip the adoptSymbols which would cause
   // 10.1%-13.7% of regression of JSTests/Intl-NewIntlNumberFormat
@@ -1590,8 +1591,12 @@ MaybeHandle<JSNumberFormat> JSNumberFormat::New(Isolate* isolate,
             IntlRoundingMode::HALF_EXPAND);
     MAYBE_RETURN(maybe_rounding_mode, MaybeHandle<JSNumberFormat>());
     IntlRoundingMode rounding_mode = maybe_rounding_mode.FromJust();
-    settings =
-        settings.roundingMode(ToUNumberFormatRoundingMode(rounding_mode));
+    // We know the default for ICU is half even so only call roundingMode for
+    // other values.
+    if (rounding_mode != IntlRoundingMode::HALF_EVEN) {
+      settings =
+          settings.roundingMode(ToUNumberFormatRoundingMode(rounding_mode));
+    }
   }
 
   // 25. Let dataLocaleData be localeData.[[<dataLocale>]].
