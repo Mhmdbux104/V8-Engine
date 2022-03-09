@@ -48,12 +48,14 @@ class InterpreterFrameState {
   void set(interpreter::Register reg, ValueNode* value) {
     DCHECK_IMPLIES(reg.is_parameter(),
                    reg == interpreter::Register::current_context() ||
+                       reg == interpreter::Register::function_closure() ||
                        reg.ToParameterIndex() >= 0);
     frame_[reg] = value;
   }
   ValueNode* get(interpreter::Register reg) const {
     DCHECK_IMPLIES(reg.is_parameter(),
                    reg == interpreter::Register::current_context() ||
+                       reg == interpreter::Register::function_closure() ||
                        reg.ToParameterIndex() >= 0);
     return frame_[reg];
   }
@@ -340,7 +342,7 @@ class MergePointInterpreterFrameState {
 
 #define N(V) RegisterState{nullptr},
   RegisterState register_values_[kAllocatableGeneralRegisterCount] = {
-      ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(N)};
+      ALLOCATABLE_GENERAL_REGISTERS(N)};
 #undef N
 };
 

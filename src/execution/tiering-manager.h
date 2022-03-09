@@ -17,8 +17,12 @@ class Isolate;
 class UnoptimizedFrame;
 class JavaScriptFrame;
 class JSFunction;
-enum class CodeKind;
+class OptimizationDecision;
+enum class CodeKind : uint8_t;
 enum class OptimizationReason : uint8_t;
+
+void TraceManualRecompile(JSFunction function, CodeKind code_kind,
+                          ConcurrencyMode concurrency_mode);
 
 class TieringManager {
  public:
@@ -31,6 +35,11 @@ class TieringManager {
   void AttemptOnStackReplacement(UnoptimizedFrame* frame,
                                  int nesting_levels = 1);
 
+  // For use when a JSFunction is available.
+  static int InterruptBudgetFor(Isolate* isolate, JSFunction function);
+  // For use when no JSFunction is available.
+  static int InitialInterruptBudget();
+
  private:
   // Make the decision whether to optimize the given function, and mark it for
   // optimization if the decision was 'yes'.
@@ -40,11 +49,10 @@ class TieringManager {
   // Potentially attempts OSR from and returns whether no other
   // optimization attempts should be made.
   bool MaybeOSR(JSFunction function, UnoptimizedFrame* frame);
-  OptimizationReason ShouldOptimize(JSFunction function,
-                                    BytecodeArray bytecode_array,
-                                    JavaScriptFrame* frame);
-  void Optimize(JSFunction function, OptimizationReason reason,
-                CodeKind code_kind);
+  OptimizationDecision ShouldOptimize(JSFunction function, CodeKind code_kind,
+                                      JavaScriptFrame* frame);
+  void Optimize(JSFunction function, CodeKind code_kind,
+                OptimizationDecision decision);
   void Baseline(JSFunction function, OptimizationReason reason);
 
   class V8_NODISCARD OnInterruptTickScope final {

@@ -2728,7 +2728,7 @@ v8_header_set("v8_internal_headers") {
     "src/codegen/macro-assembler.h",
     "src/codegen/optimized-compilation-info.h",
     "src/codegen/pending-optimization-table.h",
-    "src/codegen/register-arch.h",
+    "src/codegen/register-base.h",
     "src/codegen/register-configuration.h",
     "src/codegen/register.h",
     "src/codegen/reglist.h",
@@ -2911,6 +2911,7 @@ v8_header_set("v8_internal_headers") {
     "src/diagnostics/unwinder.h",
     "src/execution/arguments-inl.h",
     "src/execution/arguments.h",
+    "src/execution/clobber-registers.h",
     "src/execution/embedder-state.h",
     "src/execution/encoded-c-signature.h",
     "src/execution/execution.h",
@@ -3438,7 +3439,6 @@ v8_header_set("v8_internal_headers") {
     "src/utils/locked-queue.h",
     "src/utils/memcopy.h",
     "src/utils/ostreams.h",
-    "src/utils/pointer-with-payload.h",
     "src/utils/scoped-list.h",
     "src/utils/utils-inl.h",
     "src/utils/utils.h",
@@ -3471,6 +3471,7 @@ v8_header_set("v8_internal_headers") {
       "src/maglev/maglev-code-generator.h",
       "src/maglev/maglev-compilation-data.h",
       "src/maglev/maglev-compiler.h",
+      "src/maglev/maglev-concurrent-dispatcher.h",
       "src/maglev/maglev-graph-builder.h",
       "src/maglev/maglev-graph-labeller.h",
       "src/maglev/maglev-graph-printer.h",
@@ -4169,6 +4170,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/diagnostics/perf-jit.cc",
     "src/diagnostics/unwinder.cc",
     "src/execution/arguments.cc",
+    "src/execution/clobber-registers.cc",
     "src/execution/embedder-state.cc",
     "src/execution/encoded-c-signature.cc",
     "src/execution/execution.cc",
@@ -4494,6 +4496,7 @@ v8_source_set("v8_base_without_compiler") {
       "src/maglev/maglev-code-generator.cc",
       "src/maglev/maglev-compilation-data.cc",
       "src/maglev/maglev-compiler.cc",
+      "src/maglev/maglev-concurrent-dispatcher.cc",
       "src/maglev/maglev-graph-builder.cc",
       "src/maglev/maglev-graph-printer.cc",
       "src/maglev/maglev-ir.cc",
@@ -4844,8 +4847,8 @@ v8_source_set("v8_base_without_compiler") {
   deps = [
     ":torque_generated_definitions",
     ":v8_bigint",
-    ":v8_cppgc_shared",
     ":v8_headers",
+    ":v8_heap_base",
     ":v8_libbase",
     ":v8_shared_internal_headers",
     ":v8_tracing",
@@ -5143,6 +5146,7 @@ v8_component("v8_libbase") {
     "src/base/platform/time.h",
     "src/base/platform/wrappers.h",
     "src/base/platform/yield-processor.h",
+    "src/base/pointer-with-payload.h",
     "src/base/region-allocator.cc",
     "src/base/region-allocator.h",
     "src/base/ring-buffer.h",
@@ -5450,13 +5454,12 @@ v8_source_set("v8_bigint") {
   configs = [ ":internal_config" ]
 }
 
-v8_source_set("v8_cppgc_shared") {
+v8_source_set("v8_heap_base") {
   sources = [
     "src/heap/base/stack.cc",
     "src/heap/base/stack.h",
     "src/heap/base/worklist.cc",
     "src/heap/base/worklist.h",
-    "src/heap/cppgc/globals.h",
   ]
 
   if (is_clang || !is_win) {
@@ -5493,10 +5496,7 @@ v8_source_set("v8_cppgc_shared") {
 
   configs = [ ":internal_config" ]
 
-  public_deps = [
-    ":cppgc_headers",
-    ":v8_libbase",
-  ]
+  public_deps = [ ":v8_libbase" ]
 }
 
 # This is split out to be a non-code containing target that the Chromium browser
@@ -5529,7 +5529,6 @@ v8_header_set("cppgc_headers") {
     "include/cppgc/internal/name-trait.h",
     "include/cppgc/internal/persistent-node.h",
     "include/cppgc/internal/pointer-policies.h",
-    "include/cppgc/internal/prefinalizer-handler.h",
     "include/cppgc/internal/write-barrier.h",
     "include/cppgc/liveness-broker.h",
     "include/cppgc/macros.h",
@@ -5584,6 +5583,7 @@ v8_source_set("cppgc_base") {
     "src/heap/cppgc/gc-info.cc",
     "src/heap/cppgc/gc-invoker.cc",
     "src/heap/cppgc/gc-invoker.h",
+    "src/heap/cppgc/globals.h",
     "src/heap/cppgc/heap-base.cc",
     "src/heap/cppgc/heap-base.h",
     "src/heap/cppgc/heap-consistency.cc",
@@ -5678,7 +5678,7 @@ v8_source_set("cppgc_base") {
 
   public_deps = [
     ":cppgc_headers",
-    ":v8_cppgc_shared",
+    ":v8_heap_base",
     ":v8_libbase",
     ":v8_libplatform",
   ]
@@ -6109,10 +6109,10 @@ if (is_component_build) {
     }
   }
 
-  v8_component("v8_cppgc_shared_for_testing") {
+  v8_component("v8_heap_base_for_testing") {
     testonly = true
 
-    public_deps = [ ":v8_cppgc_shared" ]
+    public_deps = [ ":v8_heap_base" ]
 
     configs = []
     public_configs = [ ":external_config" ]
@@ -6161,10 +6161,10 @@ if (is_component_build) {
     }
   }
 
-  group("v8_cppgc_shared_for_testing") {
+  group("v8_heap_base_for_testing") {
     testonly = true
 
-    public_deps = [ ":v8_cppgc_shared" ]
+    public_deps = [ ":v8_heap_base" ]
 
     public_configs = [ ":external_config" ]
   }

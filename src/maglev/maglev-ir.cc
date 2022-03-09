@@ -30,6 +30,15 @@ const char* ToString(Opcode opcode) {
 
 #define __ code_gen_state->masm()->
 
+// TODO(v8:7700): Clean up after all code paths are supported.
+static bool g_this_field_will_be_unused_once_all_code_paths_are_supported;
+#define UNSUPPORTED()                                                     \
+  do {                                                                    \
+    std::cerr << "Maglev: Can't compile, unsuppored codegen path.\n";     \
+    code_gen_state->set_found_unsupported_code_paths(true);               \
+    g_this_field_will_be_unused_once_all_code_paths_are_supported = true; \
+  } while (false)
+
 namespace {
 
 // ---
@@ -258,12 +267,13 @@ void EmitDeopt(MaglevCodeGenState* code_gen_state, Node* node,
   for (int i = 0; i < compilation_unit->register_count(); ++i) {
     ValueNode* node = checkpoint_state->get(interpreter::Register(i));
     if (node == nullptr) continue;
-    __ Push(GetStackSlot(node->spill_slot()));
+    __ Push(ToMemOperand(node->spill_slot()));
     num_saved_slots++;
   }
-  if (checkpoint_state->accumulator()) {
+  ValueNode* accumulator = checkpoint_state->accumulator();
+  if (accumulator) {
     __ movq(kInterpreterAccumulatorRegister,
-            GetStackSlot(checkpoint_state->accumulator()->spill_slot()));
+            ToMemOperand(accumulator->spill_slot()));
   }
 
   __ RecordComment("Load registers from extra pushed slots");
@@ -387,7 +397,7 @@ void Checkpoint::GenerateCode(MaglevCodeGenState* code_gen_state,
                               const ProcessingState& state) {}
 void Checkpoint::PrintParams(std::ostream& os,
                              MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << accumulator() << ")";
+  os << "(" << PrintNodeLabel(graph_labeller, accumulator()) << ")";
 }
 
 void SoftDeopt::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -498,7 +508,6 @@ void CheckMaps::GenerateCode(MaglevCodeGenState* code_gen_state,
   Register object = ToRegister(actual_map_input());
   RegList temps = temporaries();
   Register map_tmp = Register::TakeAny(&temps);
-  DCHECK_EQ(kEmptyRegList, temps);
 
   __ LoadMap(map_tmp, object);
   __ Cmp(map_tmp, map().object());
@@ -551,7 +560,7 @@ void CheckMaps::GenerateCode(MaglevCodeGenState* code_gen_state,
 }
 void CheckMaps::PrintParams(std::ostream& os,
                             MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << map() << ")";
+  os << "(" << *map().object() << ")";
 }
 
 void LoadField::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -576,11 +585,11 @@ void LoadField::GenerateCode(MaglevCodeGenState* code_gen_state,
     __ DecompressAnyTagged(ToRegister(result()), input_field_operand);
     if (LoadHandler::IsDoubleBits::decode(handler)) {
       // TODO(leszeks): Copy out the value, either as a double or a HeapNumber.
-      UNREACHABLE();
+      UNSUPPORTED();
     }
   } else {
     // TODO(leszeks): Handle out-of-object properties.
-    UNREACHABLE();
+    UNSUPPORTED();
   }
 }
 void LoadField::PrintParams(std::ostream& os,
@@ -588,14 +597,49 @@ void LoadField::PrintParams(std::ostream& os,
   os << "(" << std::hex << handler() << std::dec << ")";
 }
 
+void StoreField::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                              const ProcessingState& state) {
+  UseRegister(object_input());
+  UseRegister(value_input());
+}
+void StoreField::GenerateCode(MaglevCodeGenState* code_gen_state,
+                              const ProcessingState& state) {
+  Register object = ToRegister(object_input());
+  Register value = ToRegister(value_input());
+
+  if (StoreHandler::IsInobjectBits::decode(this->handler())) {
+    Operand operand = FieldOperand(
+        object,
+        StoreHandler::FieldIndexBits::decode(this->handler()) * kTaggedSize);
+    __ StoreTaggedField(operand, value);
+  } else {
+    // TODO(victorgomes): Out-of-object properties.
+    UNSUPPORTED();
+  }
+}
+
+void StoreField::PrintParams(std::ostream& os,
+                             MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << std::hex << handler() << std::dec << ")";
+}
+
 void LoadNamedGeneric::AllocateVreg(MaglevVregAllocationState* vreg_state,
                                     const ProcessingState& state) {
-  UseRegister(object_input());
-  DefineAsRegister(vreg_state, this);
+  using D = LoadNoFeedbackDescriptor;
+  UseFixed(context(), kContextRegister);
+  UseFixed(object_input(), D::GetRegisterParameter(D::kReceiver));
+  DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
 void LoadNamedGeneric::GenerateCode(MaglevCodeGenState* code_gen_state,
                                     const ProcessingState& state) {
-  UNREACHABLE();
+  using D = LoadNoFeedbackDescriptor;
+  const int ic_kind = static_cast<int>(FeedbackSlotKind::kLoadProperty);
+  DCHECK_EQ(ToRegister(context()), kContextRegister);
+  DCHECK_EQ(ToRegister(object_input()), D::GetRegisterParameter(D::kReceiver));
+  __ Move(D::GetRegisterParameter(D::kName), name().object());
+  __ Move(D::GetRegisterParameter(D::kICKind),
+          Immediate(Smi::FromInt(ic_kind)));
+  __ CallBuiltin(Builtin::kLoadIC_NoFeedback);
 }
 void LoadNamedGeneric::PrintParams(std::ostream& os,
                                    MaglevGraphLabeller* graph_labeller) const {
@@ -669,15 +713,18 @@ void Add::GenerateCode(MaglevCodeGenState* code_gen_state,
   UNREACHABLE();
 }
 
-void LessThan::AllocateVreg(MaglevVregAllocationState* vreg_state,
-                            const ProcessingState& state) {
+template <class Derived>
+void BinaryWithFeedbackNode<Derived>::AllocateRelationalComparisonVreg(
+    MaglevVregAllocationState* vreg_state, const ProcessingState& state) {
   using D = BinaryOp_WithFeedbackDescriptor;
   UseFixed(left_input(), D::GetRegisterParameter(D::kLeft));
   UseFixed(right_input(), D::GetRegisterParameter(D::kRight));
   DefineAsFixed(vreg_state, this, kReturnRegister0);
 }
-void LessThan::GenerateCode(MaglevCodeGenState* code_gen_state,
-                            const ProcessingState& state) {
+
+template <class Derived>
+void BinaryWithFeedbackNode<Derived>::GenerateRelationalComparisonCode(
+    MaglevCodeGenState* code_gen_state, const ProcessingState& state) {
   using D = BinaryOp_WithFeedbackDescriptor;
   DCHECK_EQ(ToRegister(left_input()), D::GetRegisterParameter(D::kLeft));
   DCHECK_EQ(ToRegister(right_input()), D::GetRegisterParameter(D::kRight));
@@ -686,7 +733,59 @@ void LessThan::GenerateCode(MaglevCodeGenState* code_gen_state,
   __ Move(D::GetRegisterParameter(D::kFeedbackVector), feedback().vector);
 
   // TODO(jgruber): Implement full handling.
-  __ CallBuiltin(Builtin::kLessThan_WithFeedback);
+
+  switch (this->opcode()) {
+    case Opcode::kLessThan:
+      __ CallBuiltin(Builtin::kLessThan_WithFeedback);
+      break;
+    case Opcode::kLessThanOrEqual:
+      __ CallBuiltin(Builtin::kLessThanOrEqual_WithFeedback);
+      break;
+    case Opcode::kGreaterThan:
+      __ CallBuiltin(Builtin::kGreaterThan_WithFeedback);
+      break;
+    case Opcode::kGreaterThanOrEqual:
+      __ CallBuiltin(Builtin::kGreaterThanOrEqual_WithFeedback);
+      break;
+    default:
+      UNREACHABLE();
+  }
+}
+
+void LessThan::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                            const ProcessingState& state) {
+  Base::AllocateRelationalComparisonVreg(vreg_state, state);
+}
+void LessThan::GenerateCode(MaglevCodeGenState* code_gen_state,
+                            const ProcessingState& state) {
+  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+}
+
+void LessThanOrEqual::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                                   const ProcessingState& state) {
+  Base::AllocateRelationalComparisonVreg(vreg_state, state);
+}
+void LessThanOrEqual::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                   const ProcessingState& state) {
+  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+}
+
+void GreaterThan::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                               const ProcessingState& state) {
+  Base::AllocateRelationalComparisonVreg(vreg_state, state);
+}
+void GreaterThan::GenerateCode(MaglevCodeGenState* code_gen_state,
+                               const ProcessingState& state) {
+  Base::GenerateRelationalComparisonCode(code_gen_state, state);
+}
+
+void GreaterThanOrEqual::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                                      const ProcessingState& state) {
+  Base::AllocateRelationalComparisonVreg(vreg_state, state);
+}
+void GreaterThanOrEqual::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                      const ProcessingState& state) {
+  Base::GenerateRelationalComparisonCode(code_gen_state, state);
 }
 
 void Phi::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -810,6 +909,14 @@ void BranchIfTrue::GenerateCode(MaglevCodeGenState* code_gen_state,
       __ jmp(if_true()->label());
     }
   }
+}
+
+void BranchIfCompare::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                                   const ProcessingState& state) {}
+void BranchIfCompare::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                   const ProcessingState& state) {
+  USE(operation_);
+  UNREACHABLE();
 }
 
 void BranchIfToBooleanTrue::AllocateVreg(MaglevVregAllocationState* vreg_state,

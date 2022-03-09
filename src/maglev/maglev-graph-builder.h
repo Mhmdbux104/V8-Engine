@@ -63,19 +63,14 @@ class MaglevGraphBuilder {
       current_interpreter_frame_.set(reg, AddNewNode<InitialValue>({}, reg));
     }
 
-    // interpreter::Register regs[] = {interpreter::Register::current_context(),
-    //                                 interpreter::Register::function_closure(),
-    //                                 interpreter::Register::bytecode_array(),
-    //                                 interpreter::Register::bytecode_offset()};
-    // for (interpreter::Register& reg : regs) {
-    //   current_interpreter_frame_.set(reg, AddNewNode<InitialValue>({}, reg));
-    // }
-
-    // TODO(leszeks): Extract out a separate "incoming context" node to be able
-    // to read in the context arg but also use the frame-spilled context var.
-    current_interpreter_frame_.set(
-        interpreter::Register::current_context(),
-        AddNewNode<InitialValue>({}, interpreter::Register::current_context()));
+    // TODO(leszeks): Extract out a separate "incoming context/closure" nodes,
+    // to be able to read in the machine register but also use the frame-spilled
+    // slot.
+    interpreter::Register regs[] = {interpreter::Register::current_context(),
+                                    interpreter::Register::function_closure()};
+    for (interpreter::Register& reg : regs) {
+      current_interpreter_frame_.set(reg, AddNewNode<InitialValue>({}, reg));
+    }
 
     interpreter::Register new_target_or_generator_register =
         bytecode().incoming_new_target_or_generator_register();
@@ -111,10 +106,17 @@ class MaglevGraphBuilder {
   void Build() {
     for (iterator_.Reset(); !iterator_.done(); iterator_.Advance()) {
       VisitSingleBytecode();
+      // TODO(v8:7700): Clean up after all bytecodes are supported.
+      if (found_unsupported_bytecode()) break;
     }
   }
 
   Graph* graph() { return &graph_; }
+
+  // TODO(v8:7700): Clean up after all bytecodes are supported.
+  bool found_unsupported_bytecode() const {
+    return found_unsupported_bytecode_;
+  }
 
  private:
   BasicBlock* CreateEmptyBlock(int offset, BasicBlock* predecessor) {
@@ -235,7 +237,7 @@ class MaglevGraphBuilder {
         interpreter::Register::current_context());
   }
 
-  FeedbackSlot GetSlotOperand(int operand_index) {
+  FeedbackSlot GetSlotOperand(int operand_index) const {
     return iterator_.GetSlotOperand(operand_index);
   }
 
@@ -354,6 +356,9 @@ class MaglevGraphBuilder {
     return block;
   }
 
+  template <typename RelNodeT>
+  void VisitRelNode();
+
   void MergeIntoFrameState(BasicBlock* block, int target);
   void BuildBranchIfTrue(ValueNode* node, int true_target, int false_target);
   void BuildBranchIfToBooleanTrue(ValueNode* node, int true_target,
@@ -394,6 +399,11 @@ class MaglevGraphBuilder {
   const compiler::FeedbackVectorRef& feedback() const {
     return compilation_unit_->feedback;
   }
+  const FeedbackNexus feedback_nexus(int slot_operand_index) const {
+    // TODO(leszeks): Use JSHeapBroker here.
+    return FeedbackNexus(feedback().object(),
+                         GetSlotOperand(slot_operand_index));
+  }
   const compiler::BytecodeArrayRef& bytecode() const {
     return compilation_unit_->bytecode;
   }
@@ -425,6 +435,12 @@ class MaglevGraphBuilder {
 
   Graph graph_;
   InterpreterFrameState current_interpreter_frame_;
+
+  // Allow marking some bytecodes as unsupported during graph building, so that
+  // we can test maglev incrementally.
+  // TODO(v8:7700): Clean up after all bytecodes are supported.
+  bool found_unsupported_bytecode_ = false;
+  bool this_field_will_be_unused_once_all_bytecodes_are_supported_;
 };
 
 }  // namespace maglev

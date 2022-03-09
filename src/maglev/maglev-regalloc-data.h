@@ -5,19 +5,19 @@
 #ifndef V8_MAGLEV_MAGLEV_REGALLOC_DATA_H_
 #define V8_MAGLEV_MAGLEV_REGALLOC_DATA_H_
 
+#include "src/base/pointer-with-payload.h"
 #include "src/codegen/register.h"
 #include "src/compiler/backend/instruction.h"
-#include "src/utils/pointer-with-payload.h"
 
 namespace v8 {
 namespace internal {
 namespace maglev {
 
-struct LiveNodeInfo;
+class ValueNode;
 
 #define COUNT(V) +1
 static constexpr int kAllocatableGeneralRegisterCount =
-    ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(COUNT);
+    ALLOCATABLE_GENERAL_REGISTERS(COUNT);
 #undef COUNT
 
 constexpr uint8_t MapRegisterToIndex(Register r) {
@@ -25,9 +25,12 @@ constexpr uint8_t MapRegisterToIndex(Register r) {
 #define EMIT_BRANCH(V)      \
   if (r == V) return count; \
   count++;
-  ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
+  ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
 #undef EMIT_BRANCH
-  UNREACHABLE();
+  // TODO(v8:7700): Re-enable UNREACHABLE once we figure out how to to avoid
+  // the gcc error 'call to non-constexpr function'.
+  // UNREACHABLE();
+  return 255;
 }
 
 constexpr Register MapIndexToRegister(int i) {
@@ -35,9 +38,12 @@ constexpr Register MapIndexToRegister(int i) {
 #define EMIT_BRANCH(V)      \
   if (i == count) return V; \
   count++;
-  ALWAYS_ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
+  ALLOCATABLE_GENERAL_REGISTERS(EMIT_BRANCH)
 #undef EMIT_BRANCH
-  UNREACHABLE();
+  // TODO(v8:7700): Re-enable UNREACHABLE once we figure out how to to avoid
+  // the gcc error 'call to non-constexpr function'.
+  // UNREACHABLE();
+  return no_reg;
 }
 
 struct RegisterStateFlags {
@@ -64,7 +70,7 @@ constexpr bool operator==(const RegisterStateFlags& left,
          left.is_merge == right.is_merge;
 }
 
-typedef PointerWithPayload<void, RegisterStateFlags, 2> RegisterState;
+typedef base::PointerWithPayload<void, RegisterStateFlags, 2> RegisterState;
 
 struct RegisterMerge {
   compiler::AllocatedOperand* operands() {
@@ -72,7 +78,7 @@ struct RegisterMerge {
   }
   compiler::AllocatedOperand& operand(size_t i) { return operands()[i]; }
 
-  LiveNodeInfo* node;
+  ValueNode* node;
 };
 
 inline bool LoadMergeState(RegisterState state, RegisterMerge** merge) {
@@ -85,14 +91,14 @@ inline bool LoadMergeState(RegisterState state, RegisterMerge** merge) {
   return false;
 }
 
-inline bool LoadMergeState(RegisterState state, LiveNodeInfo** node,
+inline bool LoadMergeState(RegisterState state, ValueNode** node,
                            RegisterMerge** merge) {
   DCHECK(state.GetPayload().is_initialized);
   if (LoadMergeState(state, merge)) {
     *node = (*merge)->node;
     return true;
   }
-  *node = static_cast<LiveNodeInfo*>(state.GetPointer());
+  *node = static_cast<ValueNode*>(state.GetPointer());
   return false;
 }
 
