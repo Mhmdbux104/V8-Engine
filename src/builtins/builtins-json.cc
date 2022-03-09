@@ -18,8 +18,9 @@ BUILTIN(JsonParse) {
   Handle<Object> source = args.atOrUndefined(isolate, 1);
   Handle<Object> reviver = args.atOrUndefined(isolate, 2);
   Handle<String> string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, string,
-                                     Object::ToString(isolate, source));
+  if (!Object::ToString(isolate, source).ToHandle(&string)) {
+    return isolate->pending_exception_marker();
+  }
   string = String::Flatten(isolate, string);
   RETURN_RESULT_OR_FAILURE(
       isolate, String::IsOneByteRepresentationUnderneath(*string)

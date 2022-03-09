@@ -405,8 +405,9 @@ Object GetModifySetValueInBuffer(RuntimeArguments args, Isolate* isolate,
 
   if (sta->type() >= kExternalBigInt64Array) {
     Handle<BigInt> bigint;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
-                                       BigInt::FromObject(isolate, value_obj));
+    if (!BigInt::FromObject(isolate, value_obj).ToHandle(&bigint)) {
+      return isolate->pending_exception_marker();
+    }
 
     THROW_ERROR_RETURN_FAILURE_ON_DETACHED(isolate, sta, method_name);
 
@@ -419,8 +420,9 @@ Object GetModifySetValueInBuffer(RuntimeArguments args, Isolate* isolate,
   }
 
   Handle<Object> value;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                     Object::ToInteger(isolate, value_obj));
+  if (!Object::ToInteger(isolate, value_obj).ToHandle(&value)) {
+    return isolate->pending_exception_marker();
+  }
 
   THROW_ERROR_RETURN_FAILURE_ON_DETACHED(isolate, sta, method_name);
 
@@ -472,8 +474,9 @@ RUNTIME_FUNCTION(Runtime_AtomicsStore64) {
                     sta->byte_offset();
 
   Handle<BigInt> bigint;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
-                                     BigInt::FromObject(isolate, value_obj));
+  if (!BigInt::FromObject(isolate, value_obj).ToHandle(&bigint)) {
+    return isolate->pending_exception_marker();
+  }
 
   THROW_ERROR_RETURN_FAILURE_ON_DETACHED(isolate, sta, "Atomics.store");
 
@@ -508,10 +511,12 @@ RUNTIME_FUNCTION(Runtime_AtomicsCompareExchange) {
   if (sta->type() >= kExternalBigInt64Array) {
     Handle<BigInt> old_bigint;
     Handle<BigInt> new_bigint;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, old_bigint, BigInt::FromObject(isolate, old_value_obj));
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, new_bigint, BigInt::FromObject(isolate, new_value_obj));
+    if (!BigInt::FromObject(isolate, old_value_obj).ToHandle(&old_bigint)) {
+      return isolate->pending_exception_marker();
+    }
+    if (!BigInt::FromObject(isolate, new_value_obj).ToHandle(&new_bigint)) {
+      return isolate->pending_exception_marker();
+    }
 
     THROW_ERROR_RETURN_FAILURE_ON_DETACHED(isolate, sta,
                                            "Atomics.compareExchange");
@@ -528,10 +533,12 @@ RUNTIME_FUNCTION(Runtime_AtomicsCompareExchange) {
 
   Handle<Object> old_value;
   Handle<Object> new_value;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, old_value,
-                                     Object::ToInteger(isolate, old_value_obj));
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, new_value,
-                                     Object::ToInteger(isolate, new_value_obj));
+  if (!Object::ToInteger(isolate, old_value_obj).ToHandle(&old_value)) {
+    return isolate->pending_exception_marker();
+  }
+  if (!Object::ToInteger(isolate, new_value_obj).ToHandle(&new_value)) {
+    return isolate->pending_exception_marker();
+  }
 
   THROW_ERROR_RETURN_FAILURE_ON_DETACHED(isolate, sta,
                                          "Atomics.compareExchange");

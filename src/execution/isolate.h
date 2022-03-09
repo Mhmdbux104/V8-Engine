@@ -766,6 +766,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   inline void set_pending_exception(Object exception_obj);
   inline void clear_pending_exception();
   inline bool has_pending_exception();
+  inline Object pending_exception_marker();
 
   THREAD_LOCAL_TOP_ADDRESS(Object, pending_message)
   inline void clear_pending_message();

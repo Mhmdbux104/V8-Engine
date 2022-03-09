@@ -144,50 +144,61 @@ BUILTIN(DateConstructor) {
     if (value->IsJSDate()) {
       time_val = Handle<JSDate>::cast(value)->value().Number();
     } else {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                         Object::ToPrimitive(isolate, value));
+      if (!Object::ToPrimitive(isolate, value).ToHandle(&value)) {
+        return isolate->pending_exception_marker();
+      }
       if (value->IsString()) {
         time_val = ParseDateTimeString(isolate, Handle<String>::cast(value));
       } else {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                           Object::ToNumber(isolate, value));
+        if (!Object::ToNumber(isolate, value).ToHandle(&value)) {
+          return isolate->pending_exception_marker();
+        }
         time_val = value->Number();
       }
     }
   } else {
     Handle<Object> year_object;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, year_object,
-                                       Object::ToNumber(isolate, args.at(1)));
+    if (!Object::ToNumber(isolate, args.at(1)).ToHandle(&year_object)) {
+      return isolate->pending_exception_marker();
+    }
     Handle<Object> month_object;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month_object,
-                                       Object::ToNumber(isolate, args.at(2)));
+    if (!Object::ToNumber(isolate, args.at(2)).ToHandle(&month_object)) {
+      return isolate->pending_exception_marker();
+    }
     double year = year_object->Number();
     double month = month_object->Number();
     double date = 1.0, hours = 0.0, minutes = 0.0, seconds = 0.0, ms = 0.0;
     if (argc >= 3) {
       Handle<Object> date_object;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date_object,
-                                         Object::ToNumber(isolate, args.at(3)));
+      if (!Object::ToNumber(isolate, args.at(3)).ToHandle(&date_object)) {
+        return isolate->pending_exception_marker();
+      }
       date = date_object->Number();
       if (argc >= 4) {
         Handle<Object> hours_object;
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, hours_object, Object::ToNumber(isolate, args.at(4)));
+        if (!Object::ToNumber(isolate, args.at(4)).ToHandle(&hours_object)) {
+          return isolate->pending_exception_marker();
+        }
         hours = hours_object->Number();
         if (argc >= 5) {
           Handle<Object> minutes_object;
-          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-              isolate, minutes_object, Object::ToNumber(isolate, args.at(5)));
+          if (!Object::ToNumber(isolate, args.at(5))
+                   .ToHandle(&minutes_object)) {
+            return isolate->pending_exception_marker();
+          }
           minutes = minutes_object->Number();
           if (argc >= 6) {
             Handle<Object> seconds_object;
-            ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-                isolate, seconds_object, Object::ToNumber(isolate, args.at(6)));
+            if (!Object::ToNumber(isolate, args.at(6))
+                     .ToHandle(&seconds_object)) {
+              return isolate->pending_exception_marker();
+            }
             seconds = seconds_object->Number();
             if (argc >= 7) {
               Handle<Object> ms_object;
-              ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-                  isolate, ms_object, Object::ToNumber(isolate, args.at(7)));
+              if (!Object::ToNumber(isolate, args.at(7)).ToHandle(&ms_object)) {
+                return isolate->pending_exception_marker();
+              }
               ms = ms_object->Number();
             }
           }
@@ -221,9 +232,10 @@ BUILTIN(DateNow) {
 BUILTIN(DateParse) {
   HandleScope scope(isolate);
   Handle<String> string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, string,
-      Object::ToString(isolate, args.atOrUndefined(isolate, 1)));
+  if (!Object::ToString(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&string)) {
+    return isolate->pending_exception_marker();
+  }
   return *isolate->factory()->NewNumber(ParseDateTimeString(isolate, string));
 }
 
@@ -236,39 +248,48 @@ BUILTIN(DateUTC) {
          ms = 0.0;
   if (argc >= 1) {
     Handle<Object> year_object;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, year_object,
-                                       Object::ToNumber(isolate, args.at(1)));
+    if (!Object::ToNumber(isolate, args.at(1)).ToHandle(&year_object)) {
+      return isolate->pending_exception_marker();
+    }
     year = year_object->Number();
     if (argc >= 2) {
       Handle<Object> month_object;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month_object,
-                                         Object::ToNumber(isolate, args.at(2)));
+      if (!Object::ToNumber(isolate, args.at(2)).ToHandle(&month_object)) {
+        return isolate->pending_exception_marker();
+      }
       month = month_object->Number();
       if (argc >= 3) {
         Handle<Object> date_object;
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, date_object, Object::ToNumber(isolate, args.at(3)));
+        if (!Object::ToNumber(isolate, args.at(3)).ToHandle(&date_object)) {
+          return isolate->pending_exception_marker();
+        }
         date = date_object->Number();
         if (argc >= 4) {
           Handle<Object> hours_object;
-          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-              isolate, hours_object, Object::ToNumber(isolate, args.at(4)));
+          if (!Object::ToNumber(isolate, args.at(4)).ToHandle(&hours_object)) {
+            return isolate->pending_exception_marker();
+          }
           hours = hours_object->Number();
           if (argc >= 5) {
             Handle<Object> minutes_object;
-            ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-                isolate, minutes_object, Object::ToNumber(isolate, args.at(5)));
+            if (!Object::ToNumber(isolate, args.at(5))
+                     .ToHandle(&minutes_object)) {
+              return isolate->pending_exception_marker();
+            }
             minutes = minutes_object->Number();
             if (argc >= 6) {
               Handle<Object> seconds_object;
-              ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-                  isolate, seconds_object,
-                  Object::ToNumber(isolate, args.at(6)));
+              if (!Object::ToNumber(isolate, args.at(6))
+                       .ToHandle(&seconds_object)) {
+                return isolate->pending_exception_marker();
+              }
               seconds = seconds_object->Number();
               if (argc >= 7) {
                 Handle<Object> ms_object;
-                ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-                    isolate, ms_object, Object::ToNumber(isolate, args.at(7)));
+                if (!Object::ToNumber(isolate, args.at(7))
+                         .ToHandle(&ms_object)) {
+                  return isolate->pending_exception_marker();
+                }
                 ms = ms_object->Number();
               }
             }
@@ -292,8 +313,9 @@ BUILTIN(DatePrototypeSetDate) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setDate");
   Handle<Object> value = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                     Object::ToNumber(isolate, value));
+  if (!Object::ToNumber(isolate, value).ToHandle(&value)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -313,8 +335,9 @@ BUILTIN(DatePrototypeSetFullYear) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setFullYear");
   int const argc = args.length() - 1;
   Handle<Object> year = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, year,
-                                     Object::ToNumber(isolate, year));
+  if (!Object::ToNumber(isolate, year).ToHandle(&year)) {
+    return isolate->pending_exception_marker();
+  }
   double year_double = year->Number(), month_double = 0.0, day_double = 1.0;
   int time_within_day = 0;
   if (!std::isnan(date->value().Number())) {
@@ -330,13 +353,15 @@ BUILTIN(DatePrototypeSetFullYear) {
   }
   if (argc >= 2) {
     Handle<Object> month = args.at(2);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month,
-                                       Object::ToNumber(isolate, month));
+    if (!Object::ToNumber(isolate, month).ToHandle(&month)) {
+      return isolate->pending_exception_marker();
+    }
     month_double = month->Number();
     if (argc >= 3) {
       Handle<Object> day = args.at(3);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, day,
-                                         Object::ToNumber(isolate, day));
+      if (!Object::ToNumber(isolate, day).ToHandle(&day)) {
+        return isolate->pending_exception_marker();
+      }
       day_double = day->Number();
     }
   }
@@ -351,8 +376,9 @@ BUILTIN(DatePrototypeSetHours) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setHours");
   int const argc = args.length() - 1;
   Handle<Object> hour = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, hour,
-                                     Object::ToNumber(isolate, hour));
+  if (!Object::ToNumber(isolate, hour).ToHandle(&hour)) {
+    return isolate->pending_exception_marker();
+  }
   double h = hour->Number();
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
@@ -365,18 +391,21 @@ BUILTIN(DatePrototypeSetHours) {
     double milli = time_within_day % 1000;
     if (argc >= 2) {
       Handle<Object> min = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
-                                         Object::ToNumber(isolate, min));
+      if (!Object::ToNumber(isolate, min).ToHandle(&min)) {
+        return isolate->pending_exception_marker();
+      }
       m = min->Number();
       if (argc >= 3) {
         Handle<Object> sec = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                           Object::ToNumber(isolate, sec));
+        if (!Object::ToNumber(isolate, sec).ToHandle(&sec)) {
+          return isolate->pending_exception_marker();
+        }
         s = sec->Number();
         if (argc >= 4) {
           Handle<Object> ms = args.at(4);
-          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                             Object::ToNumber(isolate, ms));
+          if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+            return isolate->pending_exception_marker();
+          }
           milli = ms->Number();
         }
       }
@@ -391,8 +420,9 @@ BUILTIN(DatePrototypeSetMilliseconds) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setMilliseconds");
   Handle<Object> ms = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                     Object::ToNumber(isolate, ms));
+  if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -413,8 +443,9 @@ BUILTIN(DatePrototypeSetMinutes) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setMinutes");
   int const argc = args.length() - 1;
   Handle<Object> min = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
-                                     Object::ToNumber(isolate, min));
+  if (!Object::ToNumber(isolate, min).ToHandle(&min)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -427,13 +458,15 @@ BUILTIN(DatePrototypeSetMinutes) {
     double milli = time_within_day % 1000;
     if (argc >= 2) {
       Handle<Object> sec = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                         Object::ToNumber(isolate, sec));
+      if (!Object::ToNumber(isolate, sec).ToHandle(&sec)) {
+        return isolate->pending_exception_marker();
+      }
       s = sec->Number();
       if (argc >= 3) {
         Handle<Object> ms = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                           Object::ToNumber(isolate, ms));
+        if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+          return isolate->pending_exception_marker();
+        }
         milli = ms->Number();
       }
     }
@@ -448,8 +481,9 @@ BUILTIN(DatePrototypeSetMonth) {
   CHECK_RECEIVER(JSDate, this_date, "Date.prototype.setMonth");
   int const argc = args.length() - 1;
   Handle<Object> month = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month,
-                                     Object::ToNumber(isolate, month));
+  if (!Object::ToNumber(isolate, month).ToHandle(&month)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = this_date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -462,8 +496,9 @@ BUILTIN(DatePrototypeSetMonth) {
     double dt = day;
     if (argc >= 2) {
       Handle<Object> date = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date,
-                                         Object::ToNumber(isolate, date));
+      if (!Object::ToNumber(isolate, date).ToHandle(&date)) {
+        return isolate->pending_exception_marker();
+      }
       dt = date->Number();
     }
     time_val = MakeDate(MakeDay(year, m, dt), time_within_day);
@@ -477,8 +512,9 @@ BUILTIN(DatePrototypeSetSeconds) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setSeconds");
   int const argc = args.length() - 1;
   Handle<Object> sec = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                     Object::ToNumber(isolate, sec));
+  if (!Object::ToNumber(isolate, sec).ToHandle(&sec)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -491,8 +527,9 @@ BUILTIN(DatePrototypeSetSeconds) {
     double milli = time_within_day % 1000;
     if (argc >= 2) {
       Handle<Object> ms = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                         Object::ToNumber(isolate, ms));
+      if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+        return isolate->pending_exception_marker();
+      }
       milli = ms->Number();
     }
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
@@ -505,8 +542,9 @@ BUILTIN(DatePrototypeSetTime) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setTime");
   Handle<Object> value = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                     Object::ToNumber(isolate, value));
+  if (!Object::ToNumber(isolate, value).ToHandle(&value)) {
+    return isolate->pending_exception_marker();
+  }
   return *JSDate::SetValue(date, DateCache::TimeClip(value->Number()));
 }
 
@@ -515,8 +553,9 @@ BUILTIN(DatePrototypeSetUTCDate) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setUTCDate");
   Handle<Object> value = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, value,
-                                     Object::ToNumber(isolate, value));
+  if (!Object::ToNumber(isolate, value).ToHandle(&value)) {
+    return isolate->pending_exception_marker();
+  }
   if (std::isnan(date->value().Number())) return date->value();
   int64_t const time_ms = static_cast<int64_t>(date->value().Number());
   int const days = isolate->date_cache()->DaysFromTime(time_ms);
@@ -534,8 +573,9 @@ BUILTIN(DatePrototypeSetUTCFullYear) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setUTCFullYear");
   int const argc = args.length() - 1;
   Handle<Object> year = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, year,
-                                     Object::ToNumber(isolate, year));
+  if (!Object::ToNumber(isolate, year).ToHandle(&year)) {
+    return isolate->pending_exception_marker();
+  }
   double year_double = year->Number(), month_double = 0.0, day_double = 1.0;
   int time_within_day = 0;
   if (!std::isnan(date->value().Number())) {
@@ -550,13 +590,15 @@ BUILTIN(DatePrototypeSetUTCFullYear) {
   }
   if (argc >= 2) {
     Handle<Object> month = args.at(2);
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month,
-                                       Object::ToNumber(isolate, month));
+    if (!Object::ToNumber(isolate, month).ToHandle(&month)) {
+      return isolate->pending_exception_marker();
+    }
     month_double = month->Number();
     if (argc >= 3) {
       Handle<Object> day = args.at(3);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, day,
-                                         Object::ToNumber(isolate, day));
+      if (!Object::ToNumber(isolate, day).ToHandle(&day)) {
+        return isolate->pending_exception_marker();
+      }
       day_double = day->Number();
     }
   }
@@ -571,8 +613,9 @@ BUILTIN(DatePrototypeSetUTCHours) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setUTCHours");
   int const argc = args.length() - 1;
   Handle<Object> hour = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, hour,
-                                     Object::ToNumber(isolate, hour));
+  if (!Object::ToNumber(isolate, hour).ToHandle(&hour)) {
+    return isolate->pending_exception_marker();
+  }
   double h = hour->Number();
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
@@ -584,18 +627,21 @@ BUILTIN(DatePrototypeSetUTCHours) {
     double milli = time_within_day % 1000;
     if (argc >= 2) {
       Handle<Object> min = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
-                                         Object::ToNumber(isolate, min));
+      if (!Object::ToNumber(isolate, min).ToHandle(&min)) {
+        return isolate->pending_exception_marker();
+      }
       m = min->Number();
       if (argc >= 3) {
         Handle<Object> sec = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                           Object::ToNumber(isolate, sec));
+        if (!Object::ToNumber(isolate, sec).ToHandle(&sec)) {
+          return isolate->pending_exception_marker();
+        }
         s = sec->Number();
         if (argc >= 4) {
           Handle<Object> ms = args.at(4);
-          ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                             Object::ToNumber(isolate, ms));
+          if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+            return isolate->pending_exception_marker();
+          }
           milli = ms->Number();
         }
       }
@@ -610,8 +656,9 @@ BUILTIN(DatePrototypeSetUTCMilliseconds) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setUTCMilliseconds");
   Handle<Object> ms = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                     Object::ToNumber(isolate, ms));
+  if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -631,8 +678,9 @@ BUILTIN(DatePrototypeSetUTCMinutes) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setUTCMinutes");
   int const argc = args.length() - 1;
   Handle<Object> min = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, min,
-                                     Object::ToNumber(isolate, min));
+  if (!Object::ToNumber(isolate, min).ToHandle(&min)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -644,13 +692,15 @@ BUILTIN(DatePrototypeSetUTCMinutes) {
     double milli = time_within_day % 1000;
     if (argc >= 2) {
       Handle<Object> sec = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                         Object::ToNumber(isolate, sec));
+      if (!Object::ToNumber(isolate, sec).ToHandle(&sec)) {
+        return isolate->pending_exception_marker();
+      }
       s = sec->Number();
       if (argc >= 3) {
         Handle<Object> ms = args.at(3);
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                           Object::ToNumber(isolate, ms));
+        if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+          return isolate->pending_exception_marker();
+        }
         milli = ms->Number();
       }
     }
@@ -665,8 +715,9 @@ BUILTIN(DatePrototypeSetUTCMonth) {
   CHECK_RECEIVER(JSDate, this_date, "Date.prototype.setUTCMonth");
   int const argc = args.length() - 1;
   Handle<Object> month = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, month,
-                                     Object::ToNumber(isolate, month));
+  if (!Object::ToNumber(isolate, month).ToHandle(&month)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = this_date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -678,8 +729,9 @@ BUILTIN(DatePrototypeSetUTCMonth) {
     double dt = day;
     if (argc >= 2) {
       Handle<Object> date = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, date,
-                                         Object::ToNumber(isolate, date));
+      if (!Object::ToNumber(isolate, date).ToHandle(&date)) {
+        return isolate->pending_exception_marker();
+      }
       dt = date->Number();
     }
     time_val = MakeDate(MakeDay(year, m, dt), time_within_day);
@@ -693,8 +745,9 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setUTCSeconds");
   int const argc = args.length() - 1;
   Handle<Object> sec = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, sec,
-                                     Object::ToNumber(isolate, sec));
+  if (!Object::ToNumber(isolate, sec).ToHandle(&sec)) {
+    return isolate->pending_exception_marker();
+  }
   double time_val = date->value().Number();
   if (!std::isnan(time_val)) {
     int64_t const time_ms = static_cast<int64_t>(time_val);
@@ -706,8 +759,9 @@ BUILTIN(DatePrototypeSetUTCSeconds) {
     double milli = time_within_day % 1000;
     if (argc >= 2) {
       Handle<Object> ms = args.at(2);
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, ms,
-                                         Object::ToNumber(isolate, ms));
+      if (!Object::ToNumber(isolate, ms).ToHandle(&ms)) {
+        return isolate->pending_exception_marker();
+      }
       milli = ms->Number();
     }
     time_val = MakeDate(day, MakeTime(h, m, s, milli));
@@ -874,8 +928,9 @@ BUILTIN(DatePrototypeSetYear) {
   HandleScope scope(isolate);
   CHECK_RECEIVER(JSDate, date, "Date.prototype.setYear");
   Handle<Object> year = args.atOrUndefined(isolate, 1);
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, year,
-                                     Object::ToNumber(isolate, year));
+  if (!Object::ToNumber(isolate, year).ToHandle(&year)) {
+    return isolate->pending_exception_marker();
+  }
   double month_double = 0.0, day_double = 1.0, year_double = year->Number();
   if (!std::isnan(year_double)) {
     double year_int = DoubleToInteger(year_double);
@@ -905,20 +960,23 @@ BUILTIN(DatePrototypeToJson) {
   HandleScope scope(isolate);
   Handle<Object> receiver = args.atOrUndefined(isolate, 0);
   Handle<JSReceiver> receiver_obj;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver_obj,
-                                     Object::ToObject(isolate, receiver));
+  if (!Object::ToObject(isolate, receiver).ToHandle(&receiver_obj)) {
+    return isolate->pending_exception_marker();
+  }
   Handle<Object> primitive;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, primitive,
-      Object::ToPrimitive(isolate, receiver_obj, ToPrimitiveHint::kNumber));
+  if (!Object::ToPrimitive(isolate, receiver_obj, ToPrimitiveHint::kNumber)
+           .ToHandle(&primitive)) {
+    return isolate->pending_exception_marker();
+  }
   if (primitive->IsNumber() && !std::isfinite(primitive->Number())) {
     return ReadOnlyRoots(isolate).null_value();
   } else {
     Handle<String> name =
         isolate->factory()->NewStringFromAsciiChecked("toISOString");
     Handle<Object> function;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, function, Object::GetProperty(isolate, receiver_obj, name));
+    if (!Object::GetProperty(isolate, receiver_obj, name).ToHandle(&function)) {
+      return isolate->pending_exception_marker();
+    }
     if (!function->IsCallable()) {
       THROW_NEW_ERROR_RETURN_FAILURE(
           isolate, NewTypeError(MessageTemplate::kCalledNonCallable, name));

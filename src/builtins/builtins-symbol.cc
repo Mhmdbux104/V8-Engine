@@ -26,8 +26,9 @@ BUILTIN(SymbolConstructor) {
   Handle<Symbol> result = isolate->factory()->NewSymbol();
   Handle<Object> description = args.atOrUndefined(isolate, 1);
   if (!description->IsUndefined(isolate)) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, description,
-                                       Object::ToString(isolate, description));
+    if (!Object::ToString(isolate, description).ToHandle(&description)) {
+      return isolate->pending_exception_marker();
+    }
     result->set_description(String::cast(*description));
   }
   return *result;
@@ -38,8 +39,9 @@ BUILTIN(SymbolFor) {
   HandleScope scope(isolate);
   Handle<Object> key_obj = args.atOrUndefined(isolate, 1);
   Handle<String> key;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, key,
-                                     Object::ToString(isolate, key_obj));
+  if (!Object::ToString(isolate, key_obj).ToHandle(&key)) {
+    return isolate->pending_exception_marker();
+  }
   return *isolate->SymbolFor(RootIndex::kPublicSymbolTable, key, false);
 }
 

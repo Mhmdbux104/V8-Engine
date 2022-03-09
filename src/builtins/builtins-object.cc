@@ -24,10 +24,13 @@ BUILTIN(ObjectPrototypePropertyIsEnumerable) {
   HandleScope scope(isolate);
   Handle<JSReceiver> object;
   Handle<Name> name;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, name, Object::ToName(isolate, args.atOrUndefined(isolate, 1)));
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, object, Object::ToObject(isolate, args.receiver()));
+  if (!Object::ToName(isolate, args.atOrUndefined(isolate, 1))
+           .ToHandle(&name)) {
+    return isolate->pending_exception_marker();
+  }
+  if (!Object::ToObject(isolate, args.receiver()).ToHandle(&object)) {
+    return isolate->pending_exception_marker();
+  }
   Maybe<PropertyAttributes> maybe =
       JSReceiver::GetOwnPropertyAttributes(object, name);
   if (maybe.IsNothing()) return ReadOnlyRoots(isolate).exception();
@@ -64,8 +67,9 @@ Object ObjectDefineAccessor(Isolate* isolate, Handle<Object> object,
                             Handle<Object> name, Handle<Object> accessor) {
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
   // 2. If IsCallable(getter) is false, throw a TypeError exception.
   if (!accessor->IsCallable()) {
     MessageTemplate message =
@@ -86,14 +90,15 @@ Object ObjectDefineAccessor(Isolate* isolate, Handle<Object> object,
   desc.set_enumerable(true);
   desc.set_configurable(true);
   // 4. Let key be ? ToPropertyKey(P).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, name,
-                                     Object::ToPropertyKey(isolate, name));
+  if (!Object::ToPropertyKey(isolate, name).ToHandle(&name)) {
+    return isolate->pending_exception_marker();
+  }
   // 5. Perform ? DefinePropertyOrThrow(O, key, desc).
   // To preserve legacy behavior, we ignore errors silently rather than
   // throwing an exception.
   Maybe<bool> success = JSReceiver::DefineOwnProperty(
       isolate, receiver, name, &desc, Just(kThrowOnError));
-  MAYBE_RETURN(success, ReadOnlyRoots(isolate).exception());
+  if (success.IsNothing()) return isolate->pending_exception_marker();
   if (!success.FromJust()) {
     isolate->CountUsage(v8::Isolate::kDefineGetterOrSetterWouldThrow);
   }
@@ -103,13 +108,15 @@ Object ObjectDefineAccessor(Isolate* isolate, Handle<Object> object,
 
 Object ObjectLookupAccessor(Isolate* isolate, Handle<Object> object,
                             Handle<Object> key, AccessorComponent component) {
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, object,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&object)) {
+    return isolate->pending_exception_marker();
+  }
   // TODO(jkummerow/verwaest): PropertyKey(..., bool*) performs a
   // functionally equivalent conversion, but handles element indices slightly
   // differently. Does one of the approaches have a performance advantage?
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, key,
-                                     Object::ToPropertyKey(isolate, key));
+  if (!Object::ToPropertyKey(isolate, key).ToHandle(&key)) {
+    return isolate->pending_exception_marker();
+  }
   PropertyKey lookup_key(isolate, key);
   LookupIterator it(isolate, object, lookup_key,
                     LookupIterator::PROTOTYPE_CHAIN_SKIP_INTERCEPTOR);
@@ -131,7 +138,7 @@ Object ObjectLookupAccessor(Isolate* isolate, Handle<Object> object,
         PropertyDescriptor desc;
         Maybe<bool> found = JSProxy::GetOwnPropertyDescriptor(
             isolate, it.GetHolder<JSProxy>(), it.GetName(), &desc);
-        MAYBE_RETURN(found, ReadOnlyRoots(isolate).exception());
+        if (found.IsNothing()) return isolate->pending_exception_marker();
         if (found.FromJust()) {
           if (component == ACCESSOR_GETTER && desc.has_get()) {
             return *desc.get();
@@ -142,8 +149,10 @@ Object ObjectLookupAccessor(Isolate* isolate, Handle<Object> object,
           return ReadOnlyRoots(isolate).undefined_value();
         }
         Handle<Object> prototype;
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, prototype, JSProxy::GetPrototype(it.GetHolder<JSProxy>()));
+        if (!JSProxy::GetPrototype(it.GetHolder<JSProxy>())
+                 .ToHandle(&prototype)) {
+          return isolate->pending_exception_marker();
+        }
         if (prototype->IsNull(isolate)) {
           return ReadOnlyRoots(isolate).undefined_value();
         }
@@ -228,8 +237,9 @@ BUILTIN(ObjectPrototypeGetProto) {
   HandleScope scope(isolate);
   // 1. Let O be ? ToObject(this value).
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, receiver, Object::ToObject(isolate, args.receiver()));
+  if (!Object::ToObject(isolate, args.receiver()).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 2. Return ? O.[[GetPrototypeOf]]().
   RETURN_RESULT_OR_FAILURE(isolate,
@@ -275,8 +285,9 @@ Object GetOwnPropertyKeys(Isolate* isolate, BuiltinArguments args,
   HandleScope scope(isolate);
   Handle<Object> object = args.atOrUndefined(isolate, 1);
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
   Handle<FixedArray> keys;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, keys,
@@ -300,7 +311,7 @@ BUILTIN(ObjectIsFrozen) {
                            ? JSReceiver::TestIntegrityLevel(
                                  Handle<JSReceiver>::cast(object), FROZEN)
                            : Just(true);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -312,7 +323,7 @@ BUILTIN(ObjectIsSealed) {
                            ? JSReceiver::TestIntegrityLevel(
                                  Handle<JSReceiver>::cast(object), SEALED)
                            : Just(true);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -321,8 +332,9 @@ BUILTIN(ObjectGetOwnPropertyDescriptors) {
   Handle<Object> object = args.atOrUndefined(isolate, 1);
 
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<FixedArray> keys;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
@@ -338,7 +350,9 @@ BUILTIN(ObjectGetOwnPropertyDescriptors) {
     PropertyDescriptor descriptor;
     Maybe<bool> did_get_descriptor = JSReceiver::GetOwnPropertyDescriptor(
         isolate, receiver, key, &descriptor);
-    MAYBE_RETURN(did_get_descriptor, ReadOnlyRoots(isolate).exception());
+    if (did_get_descriptor.IsNothing()) {
+      return isolate->pending_exception_marker();
+    }
 
     if (!did_get_descriptor.FromJust()) continue;
     Handle<Object> from_descriptor = descriptor.ToObject(isolate);

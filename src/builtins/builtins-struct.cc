@@ -25,15 +25,17 @@ BUILTIN(SharedStructTypeConstructor) {
   auto* factory = isolate->factory();
 
   Handle<JSReceiver> field_names_arg;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, field_names_arg,
-      Object::ToObject(isolate, args.atOrUndefined(isolate, 1), method_name));
+  if (!Object::ToObject(isolate, args.atOrUndefined(isolate, 1), method_name)
+           .ToHandle(&field_names_arg)) {
+    return isolate->pending_exception_marker();
+  }
 
   // Treat field_names_arg as arraylike.
   Handle<Object> raw_length_number;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, raw_length_number,
-      Object::GetLengthFromArrayLike(isolate, field_names_arg));
+  if (!Object::GetLengthFromArrayLike(isolate, field_names_arg)
+           .ToHandle(&raw_length_number)) {
+    return isolate->pending_exception_marker();
+  }
   double num_properties_double = raw_length_number->Number();
   if (num_properties_double < 0 || num_properties_double > kMaxJSStructFields) {
     THROW_NEW_ERROR_RETURN_FAILURE(
@@ -47,12 +49,14 @@ BUILTIN(SharedStructTypeConstructor) {
   // Build up the descriptor array.
   for (int i = 0; i < num_properties; ++i) {
     Handle<Object> raw_field_name;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, raw_field_name,
-        JSReceiver::GetElement(isolate, field_names_arg, i));
+    if (!JSReceiver::GetElement(isolate, field_names_arg, i)
+             .ToHandle(&raw_field_name)) {
+      return isolate->pending_exception_marker();
+    }
     Handle<Name> field_name;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, field_name,
-                                       Object::ToName(isolate, raw_field_name));
+    if (!Object::ToName(isolate, raw_field_name).ToHandle(&field_name)) {
+      return isolate->pending_exception_marker();
+    }
     field_name = factory->InternalizeName(field_name);
 
     // Shared structs' fields need to be aligned, so make it all tagged.

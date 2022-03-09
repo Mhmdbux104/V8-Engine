@@ -71,6 +71,11 @@ bool Isolate::has_pending_exception() {
   return !thread_local_top()->pending_exception_.IsTheHole(this);
 }
 
+Object Isolate::pending_exception_marker() {
+  DCHECK(has_pending_exception());
+  return ReadOnlyRoots(this).exception();
+}
+
 Object Isolate::scheduled_exception() {
   DCHECK(has_scheduled_exception());
   DCHECK(!thread_local_top()->scheduled_exception_.IsException(this));

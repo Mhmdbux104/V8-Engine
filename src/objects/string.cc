@@ -1221,15 +1221,17 @@ Object String::IndexOf(Isolate* isolate, Handle<Object> receiver,
                                   "String.prototype.indexOf")));
   }
   Handle<String> receiver_string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver_string,
-                                     Object::ToString(isolate, receiver));
+  if (!Object::ToString(isolate, receiver).ToHandle(&receiver_string)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<String> search_string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, search_string,
-                                     Object::ToString(isolate, search));
-
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, position,
-                                     Object::ToInteger(isolate, position));
+  if (!Object::ToString(isolate, search).ToHandle(&search_string)) {
+    return isolate->pending_exception_marker();
+  }
+  if (!Object::ToInteger(isolate, position).ToHandle(&position)) {
+    return isolate->pending_exception_marker();
+  }
 
   uint32_t index = ToValidIndex(*receiver_string, *position);
   return Smi::FromInt(
@@ -1487,23 +1489,26 @@ Object String::LastIndexOf(Isolate* isolate, Handle<Object> receiver,
                                   "String.prototype.lastIndexOf")));
   }
   Handle<String> receiver_string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver_string,
-                                     Object::ToString(isolate, receiver));
+  if (!Object::ToString(isolate, receiver).ToHandle(&receiver_string)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<String> search_string;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, search_string,
-                                     Object::ToString(isolate, search));
-
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, position,
-                                     Object::ToNumber(isolate, position));
+  if (!Object::ToString(isolate, search).ToHandle(&search_string)) {
+    return isolate->pending_exception_marker();
+  }
+  if (!Object::ToNumber(isolate, position).ToHandle(&position)) {
+    return isolate->pending_exception_marker();
+  }
 
   uint32_t start_index;
 
   if (position->IsNaN()) {
     start_index = receiver_string->length();
   } else {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, position,
-                                       Object::ToInteger(isolate, position));
+    if (!Object::ToInteger(isolate, position).ToHandle(&position)) {
+      return isolate->pending_exception_marker();
+    }
     start_index = ToValidIndex(*receiver_string, *position);
   }
 

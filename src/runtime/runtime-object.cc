@@ -285,8 +285,9 @@ RUNTIME_FUNCTION(Runtime_ObjectKeys) {
 
   // Convert the {object} to a proper {receiver}.
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // Collect the own keys for the {receiver}.
   Handle<FixedArray> keys;
@@ -305,8 +306,9 @@ RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNames) {
 
   // Convert the {object} to a proper {receiver}.
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   // Collect the own keys for the {receiver}.
   // TODO(v8:9401): We should extend the fast path of KeyAccumulator::GetKeys to
@@ -326,8 +328,9 @@ RUNTIME_FUNCTION(Runtime_ObjectGetOwnPropertyNamesTryFast) {
 
   // Convert the {object} to a proper {receiver}.
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
 
   Handle<Map> map(receiver->map(), isolate);
 
@@ -531,8 +534,9 @@ RUNTIME_FUNCTION(Runtime_ObjectCreate) {
         isolate, NewTypeError(MessageTemplate::kProtoObjectOrNull, prototype));
   }
   // 2. Let obj be ObjectCreate(O).
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, obj, JSObject::ObjectCreate(isolate, prototype));
+  if (!JSObject::ObjectCreate(isolate, prototype).ToHandle(&obj)) {
+    return isolate->pending_exception_marker();
+  }
 
   // 3. If Properties is not undefined, then
   if (!properties->IsUndefined(isolate)) {
@@ -713,7 +717,7 @@ RUNTIME_FUNCTION(Runtime_ObjectIsExtensible) {
       object->IsJSReceiver()
           ? JSReceiver::IsExtensible(Handle<JSReceiver>::cast(object))
           : Just(false);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -735,7 +739,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverPreventExtensionsDontThrow) {
 
   Maybe<bool> result = JSReceiver::PreventExtensions(
       Handle<JSReceiver>::cast(object), kDontThrow);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -771,7 +775,7 @@ RUNTIME_FUNCTION(Runtime_JSReceiverSetPrototypeOfDontThrow) {
 
   Maybe<bool> result =
       JSReceiver::SetPrototype(isolate, object, proto, true, kDontThrow);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -952,11 +956,12 @@ namespace {
 Object DeleteProperty(Isolate* isolate, Handle<Object> object,
                       Handle<Object> key, LanguageMode language_mode) {
   Handle<JSReceiver> receiver;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, receiver,
-                                     Object::ToObject(isolate, object));
+  if (!Object::ToObject(isolate, object).ToHandle(&receiver)) {
+    return isolate->pending_exception_marker();
+  }
   Maybe<bool> result =
       Runtime::DeleteObjectProperty(isolate, receiver, key, language_mode);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -1005,8 +1010,9 @@ RUNTIME_FUNCTION(Runtime_HasProperty) {
 
   // Convert the {key} to a name.
   Handle<Name> name;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, name,
-                                     Object::ToName(isolate, key));
+  if (!Object::ToName(isolate, key).ToHandle(&name)) {
+    return isolate->pending_exception_marker();
+  }
 
   // Lookup the {name} on {receiver}.
   Maybe<bool> maybe = JSReceiver::HasProperty(isolate, receiver, name);
@@ -1453,7 +1459,7 @@ RUNTIME_FUNCTION(Runtime_HasInPrototypeChain) {
   if (!object->IsJSReceiver()) return ReadOnlyRoots(isolate).false_value();
   Maybe<bool> result = JSReceiver::HasInPrototypeChain(
       isolate, Handle<JSReceiver>::cast(object), prototype);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return isolate->heap()->ToBoolean(result.FromJust());
 }
 
@@ -1505,7 +1511,7 @@ RUNTIME_FUNCTION(Runtime_GetOwnPropertyDescriptor) {
   PropertyDescriptor desc;
   Maybe<bool> found =
       JSReceiver::GetOwnPropertyDescriptor(isolate, object, name, &desc);
-  MAYBE_RETURN(found, ReadOnlyRoots(isolate).exception());
+  if (found.IsNothing()) return isolate->pending_exception_marker();
 
   if (!found.FromJust()) return ReadOnlyRoots(isolate).undefined_value();
   return *desc.ToPropertyDescriptorObject(isolate);

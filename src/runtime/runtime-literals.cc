@@ -667,9 +667,10 @@ RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
   CHECK(!HasBoilerplate(literal_site));
 
   Handle<JSRegExp> regexp_instance;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, regexp_instance,
-      JSRegExp::New(isolate, pattern, JSRegExp::Flags(flags)));
+  if (!JSRegExp::New(isolate, pattern, JSRegExp::Flags(flags))
+           .ToHandle(&regexp_instance)) {
+    return isolate->pending_exception_marker();
+  }
 
   // JSRegExp literal sites are initialized in a two-step process:
   // Uninitialized-Preinitialized, and Preinitialized-Initialized.

@@ -130,8 +130,9 @@ RUNTIME_FUNCTION(Runtime_ForInHasProperty) {
   Handle<JSReceiver> receiver = args.at<JSReceiver>(0);
   Handle<Object> key = args.at(1);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result, HasEnumerableProperty(isolate, receiver, key));
+  if (!HasEnumerableProperty(isolate, receiver, key).ToHandle(&result)) {
+    return isolate->pending_exception_marker();
+  }
   return isolate->heap()->ToBoolean(!result->IsUndefined(isolate));
 }
 

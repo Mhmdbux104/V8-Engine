@@ -48,9 +48,10 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
 
   Handle<JSTypedArray> array;
   const char* method_name = "%TypedArray%.prototype.copyWithin";
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, array,
-      JSTypedArray::Validate(isolate, args.receiver(), method_name));
+  if (!JSTypedArray::Validate(isolate, args.receiver(), method_name)
+           .ToHandle(&array)) {
+    return isolate->pending_exception_marker();
+  }
 
   int64_t len = array->GetLength();
   int64_t to = 0;
@@ -59,19 +60,22 @@ BUILTIN(TypedArrayPrototypeCopyWithin) {
 
   if (V8_LIKELY(args.length() > 1)) {
     Handle<Object> num;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, num, Object::ToInteger(isolate, args.at<Object>(1)));
+    if (!Object::ToInteger(isolate, args.at<Object>(1)).ToHandle(&num)) {
+      return isolate->pending_exception_marker();
+    }
     to = CapRelativeIndex(num, 0, len);
 
     if (args.length() > 2) {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, num, Object::ToInteger(isolate, args.at<Object>(2)));
+      if (!Object::ToInteger(isolate, args.at<Object>(2)).ToHandle(&num)) {
+        return isolate->pending_exception_marker();
+      }
       from = CapRelativeIndex(num, 0, len);
 
       Handle<Object> end = args.atOrUndefined(isolate, 3);
       if (!end->IsUndefined(isolate)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, num,
-                                           Object::ToInteger(isolate, end));
+        if (!Object::ToInteger(isolate, end).ToHandle(&num)) {
+          return isolate->pending_exception_marker();
+        }
         final = CapRelativeIndex(num, 0, len);
       }
     }
@@ -141,18 +145,21 @@ BUILTIN(TypedArrayPrototypeFill) {
 
   Handle<JSTypedArray> array;
   const char* method_name = "%TypedArray%.prototype.fill";
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, array,
-      JSTypedArray::Validate(isolate, args.receiver(), method_name));
+  if (!JSTypedArray::Validate(isolate, args.receiver(), method_name)
+           .ToHandle(&array)) {
+    return isolate->pending_exception_marker();
+  }
   ElementsKind kind = array->GetElementsKind();
 
   Handle<Object> obj_value = args.atOrUndefined(isolate, 1);
   if (IsBigIntTypedArrayElementsKind(kind)) {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, obj_value,
-                                       BigInt::FromObject(isolate, obj_value));
+    if (!BigInt::FromObject(isolate, obj_value).ToHandle(&obj_value)) {
+      return isolate->pending_exception_marker();
+    }
   } else {
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, obj_value,
-                                       Object::ToNumber(isolate, obj_value));
+    if (!Object::ToNumber(isolate, obj_value).ToHandle(&obj_value)) {
+      return isolate->pending_exception_marker();
+    }
   }
 
   int64_t len = array->GetLength();
@@ -162,14 +169,16 @@ BUILTIN(TypedArrayPrototypeFill) {
   if (args.length() > 2) {
     Handle<Object> num = args.atOrUndefined(isolate, 2);
     if (!num->IsUndefined(isolate)) {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, num, Object::ToInteger(isolate, num));
+      if (!Object::ToInteger(isolate, num).ToHandle(&num)) {
+        return isolate->pending_exception_marker();
+      }
       start = CapRelativeIndex(num, 0, len);
 
       num = args.atOrUndefined(isolate, 3);
       if (!num->IsUndefined(isolate)) {
-        ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-            isolate, num, Object::ToInteger(isolate, num));
+        if (!Object::ToInteger(isolate, num).ToHandle(&num)) {
+          return isolate->pending_exception_marker();
+        }
         end = CapRelativeIndex(num, 0, len);
       }
     }
@@ -212,9 +221,10 @@ BUILTIN(TypedArrayPrototypeIncludes) {
 
   Handle<JSTypedArray> array;
   const char* method_name = "%TypedArray%.prototype.includes";
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, array,
-      JSTypedArray::Validate(isolate, args.receiver(), method_name));
+  if (!JSTypedArray::Validate(isolate, args.receiver(), method_name)
+           .ToHandle(&array)) {
+    return isolate->pending_exception_marker();
+  }
 
   if (args.length() < 2) return ReadOnlyRoots(isolate).false_value();
 
@@ -224,8 +234,9 @@ BUILTIN(TypedArrayPrototypeIncludes) {
   int64_t index = 0;
   if (args.length() > 2) {
     Handle<Object> num;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, num, Object::ToInteger(isolate, args.at<Object>(2)));
+    if (!Object::ToInteger(isolate, args.at<Object>(2)).ToHandle(&num)) {
+      return isolate->pending_exception_marker();
+    }
     index = CapRelativeIndex(num, 0, len);
   }
 
@@ -233,7 +244,7 @@ BUILTIN(TypedArrayPrototypeIncludes) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   Maybe<bool> result =
       elements->IncludesValue(isolate, array, search_element, index, len);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->ToBoolean(result.FromJust());
 }
 
@@ -242,9 +253,10 @@ BUILTIN(TypedArrayPrototypeIndexOf) {
 
   Handle<JSTypedArray> array;
   const char* method_name = "%TypedArray%.prototype.indexOf";
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, array,
-      JSTypedArray::Validate(isolate, args.receiver(), method_name));
+  if (!JSTypedArray::Validate(isolate, args.receiver(), method_name)
+           .ToHandle(&array)) {
+    return isolate->pending_exception_marker();
+  }
 
   int64_t len = array->GetLength();
   if (len == 0) return Smi::FromInt(-1);
@@ -252,8 +264,9 @@ BUILTIN(TypedArrayPrototypeIndexOf) {
   int64_t index = 0;
   if (args.length() > 2) {
     Handle<Object> num;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, num, Object::ToInteger(isolate, args.at<Object>(2)));
+    if (!Object::ToInteger(isolate, args.at<Object>(2)).ToHandle(&num)) {
+      return isolate->pending_exception_marker();
+    }
     index = CapRelativeIndex(num, 0, len);
   }
 
@@ -271,7 +284,7 @@ BUILTIN(TypedArrayPrototypeIndexOf) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   Maybe<int64_t> result =
       elements->IndexOfValue(isolate, array, search_element, index, len);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->NewNumberFromInt64(result.FromJust());
 }
 
@@ -280,9 +293,10 @@ BUILTIN(TypedArrayPrototypeLastIndexOf) {
 
   Handle<JSTypedArray> array;
   const char* method_name = "%TypedArray%.prototype.lastIndexOf";
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, array,
-      JSTypedArray::Validate(isolate, args.receiver(), method_name));
+  if (!JSTypedArray::Validate(isolate, args.receiver(), method_name)
+           .ToHandle(&array)) {
+    return isolate->pending_exception_marker();
+  }
 
   int64_t len = array->GetLength();
   if (len == 0) return Smi::FromInt(-1);
@@ -290,8 +304,9 @@ BUILTIN(TypedArrayPrototypeLastIndexOf) {
   int64_t index = len - 1;
   if (args.length() > 2) {
     Handle<Object> num;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-        isolate, num, Object::ToInteger(isolate, args.at<Object>(2)));
+    if (!Object::ToInteger(isolate, args.at<Object>(2)).ToHandle(&num)) {
+      return isolate->pending_exception_marker();
+    }
     // Set a negative value (-1) for returning -1 if num is negative and
     // len + num is still negative. Upper bound is len - 1.
     index = std::min<int64_t>(CapRelativeIndex(num, -1, len), len - 1);
@@ -312,7 +327,7 @@ BUILTIN(TypedArrayPrototypeLastIndexOf) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   Maybe<int64_t> result =
       elements->LastIndexOfValue(array, search_element, index);
-  MAYBE_RETURN(result, ReadOnlyRoots(isolate).exception());
+  if (result.IsNothing()) return isolate->pending_exception_marker();
   return *isolate->factory()->NewNumberFromInt64(result.FromJust());
 }
 
@@ -321,9 +336,10 @@ BUILTIN(TypedArrayPrototypeReverse) {
 
   Handle<JSTypedArray> array;
   const char* method_name = "%TypedArray%.prototype.reverse";
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, array,
-      JSTypedArray::Validate(isolate, args.receiver(), method_name));
+  if (!JSTypedArray::Validate(isolate, args.receiver(), method_name)
+           .ToHandle(&array)) {
+    return isolate->pending_exception_marker();
+  }
 
   ElementsAccessor* elements = array->GetElementsAccessor();
   elements->Reverse(*array);
