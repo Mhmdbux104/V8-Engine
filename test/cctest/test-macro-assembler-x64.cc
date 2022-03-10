@@ -102,7 +102,11 @@ static void TestMoveSmi(MacroAssembler* masm, Label* exit, int id, Smi value) {
   __ movl(rax, Immediate(id));
   __ Move(rcx, value);
   __ Move(rdx, static_cast<intptr_t>(value.ptr()));
+#ifdef V8_COMPRESS_POINTERS
+  __ cmpl(rcx, rdx);
+#else
   __ cmpq(rcx, rdx);
+#endif
   __ j(not_equal, exit);
 }
 
