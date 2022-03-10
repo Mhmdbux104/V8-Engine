@@ -34,6 +34,24 @@
       "parentUuid": "b9205b8a_344483c5",
       "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b9c62c_2dbac848",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-10T21:20:33Z",
+      "side": 1,
+      "message": "Thanks. My feeling here is that if the saving is significant, let\u0027s do it. Otherwise I\u0027m wary to couple the logic in V8 so tightly to ICU defaults.",
+      "parentUuid": "2d643bbf_0cd5c25a",
+      "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
