@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ed860f_ec7d4ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-10T08:01:47Z",
+      "side": 1,
+      "message": "I like it! Please just land as is despite my comments. I think it may be useful to avoid visiting the same node multiple times despite it being in various registers; but as you know we don\u0027t have a good answer yet for what to do at merge targets. Perhaps just drop the info that it was in multiple registers...",
+      "revId": "c7c8511917d70b90ad8eb2d2849f60107eb67f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d07546c_75074196",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-10T08:01:47Z",
+      "side": 1,
+      "message": "You could, somewhat similar to above (and right below), update registers ^\u003d node-\u003eregisters() to avoid visiting nodes multiple times.",
+      "revId": "c7c8511917d70b90ad8eb2d2849f60107eb67f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "536bc051_fae18872",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-10T08:01:47Z",
+      "side": 1,
+      "message": "Same here, if we\u0027d ^\u003d node-\u003eregisters() we\u0027d avoid visiting the same node multiple times.\n\nPerhaps this really should just be part of the iteration protocol? :D",
+      "revId": "c7c8511917d70b90ad8eb2d2849f60107eb67f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
