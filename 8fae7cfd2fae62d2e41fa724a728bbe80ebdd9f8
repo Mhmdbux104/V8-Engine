@@ -33,6 +33,24 @@
       "message": "For all comments (here and elsewhere), please use full sentences and end with a \u0027.\u0027.\n\nFor this comment in particular, let\u0027s just remove it? We can see at a glance that it\u0027s reduced to a builtin call.",
       "revId": "8fae7cfd2fae62d2e41fa724a728bbe80ebdd9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec6b3aa_b15b12c5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-10T07:33:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feafad49_91fca209",
+      "revId": "8fae7cfd2fae62d2e41fa724a728bbe80ebdd9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
