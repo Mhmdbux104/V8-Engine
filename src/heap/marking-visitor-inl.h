@@ -555,6 +555,15 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   return size;
 }
 
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitJSExternalObject(
+    Map map, JSExternalObject object) {
+  if (!concrete_visitor()->ShouldVisit(object)) return 0;
+  int size = JSExternalObject::BodyDescriptor::SizeOf(map, object);
+  JSExternalObject::BodyDescriptor::IterateBody(map, object, size, this);
+  return size;
+}
+
 }  // namespace internal
 }  // namespace v8
 
