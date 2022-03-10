@@ -409,6 +409,41 @@ IfValueParameters const& IfValueParametersOf(const Operator* op) {
   return OpParameter<IfValueParameters>(op);
 }
 
+V8_EXPORT_PRIVATE bool operator==(const SLVerifierHintParameters& p1,
+                                  const SLVerifierHintParameters& p2) {
+  return p1.flags() == p2.flags() && p1.input_type() == p2.input_type() &&
+         p1.output_type() == p2.output_type();
+}
+
+size_t hash_value(const SLVerifierHintParameters& p) {
+  return base::hash_combine(static_cast<int>(p.flags()),
+                            hash_value(p.input_type()),
+                            hash_value(p.output_type()));
+}
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& out,
+                                           const SLVerifierHintParameters& p) {
+  bool first = true;
+  if (p.flags() & SLVerifierHintParameters::kCheckInputType) {
+    out << (first ? "" : " | ") << "kCheckInputType";
+    first = false;
+  }
+  if (p.flags() & SLVerifierHintParameters::kOverrideOutputType) {
+    out << (first ? "" : " | ") << "kOverrideOutputType";
+    first = false;
+  }
+  out << (first ? "0, " : ", ");
+  p.input_type().PrintTo(out);
+  out << ", ";
+  p.output_type().PrintTo(out);
+  return out;
+}
+
+const SLVerifierHintParameters& SLVerifierHintParametersOf(const Operator* op) {
+  DCHECK_EQ(op->opcode(), IrOpcode::kSLVerifierHint);
+  return OpParameter<SLVerifierHintParameters>(op);
+}
+
 #define COMMON_CACHED_OP_LIST(V)                          \
   V(Plug, Operator::kNoProperties, 0, 0, 0, 1, 0, 0)      \
   V(Dead, Operator::kFoldable, 0, 0, 0, 1, 1, 1)          \
@@ -911,6 +946,14 @@ const Operator* CommonOperatorBuilder::StaticAssert(const char* source) {
   return zone()->New<Operator1<const char*>>(
       IrOpcode::kStaticAssert, Operator::kFoldable, "StaticAssert", 1, 1, 0, 0,
       1, 0, source);
+}
+
+const Operator* CommonOperatorBuilder::SLVerifierHint(
+    SLVerifierHintParameters::Flags flags, const Type& input_type,
+    const Type& output_type) {
+  return zone()->New<Operator1<SLVerifierHintParameters>>(
+      IrOpcode::kSLVerifierHint, Operator::kNoProperties, "SLVerifierHint", 1,
+      0, 0, 1, 0, 0, SLVerifierHintParameters(flags, input_type, output_type));
 }
 
 const Operator* CommonOperatorBuilder::Branch(BranchHint hint) {

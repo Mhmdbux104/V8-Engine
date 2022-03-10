@@ -420,6 +420,39 @@ const StringConstantBase* StringConstantBaseOf(const Operator* op)
 
 const char* StaticAssertSourceOf(const Operator* op);
 
+class SLVerifierHintParameters final {
+ public:
+  enum Flag {
+    kCheckInputType = 1 << 0,
+    kOverrideOutputType = 1 << 1,
+  };
+  using Flags = base::Flags<Flag>;
+
+  explicit SLVerifierHintParameters(Flags flags, const Type& input_type,
+                                    const Type& output_type)
+      : flags_(flags), input_type_(input_type), output_type_(output_type) {}
+
+  Flags flags() const { return flags_; }
+  const Type& input_type() const { return input_type_; }
+  const Type& output_type() const { return output_type_; }
+
+ private:
+  Flags flags_;
+  Type input_type_;
+  Type output_type_;
+};
+
+V8_EXPORT_PRIVATE bool operator==(const SLVerifierHintParameters& p1,
+                                  const SLVerifierHintParameters& p2);
+
+size_t hash_value(const SLVerifierHintParameters& p);
+
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& out,
+                                           const SLVerifierHintParameters& p);
+
+V8_EXPORT_PRIVATE const SLVerifierHintParameters& SLVerifierHintParametersOf(
+    const Operator* op) V8_WARN_UNUSED_RESULT;
+
 // Interface for building common operators that can be used at any level of IR,
 // including JavaScript, mid-level, and low-level.
 class V8_EXPORT_PRIVATE CommonOperatorBuilder final
@@ -438,6 +471,12 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
   const Operator* DeadValue(MachineRepresentation rep);
   const Operator* Unreachable();
   const Operator* StaticAssert(const char* source);
+  // SLVerifierHint is used only during SimplifiedLowering. It may be introduced
+  // during lowering to provide additional hints for the verifier. These nodes
+  // are removed at the end of SimplifiedLowering after verification.
+  const Operator* SLVerifierHint(SLVerifierHintParameters::Flags flags,
+                                 const Type& input_type = Type::None(),
+                                 const Type& output_type = Type::None());
   const Operator* End(size_t control_input_count);
   const Operator* Branch(BranchHint = BranchHint::kNone);
   const Operator* IfTrue();
