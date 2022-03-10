@@ -1972,6 +1972,9 @@ ParserBase<Impl>::ParsePrimaryExpression() {
 
     case Token::LPAREN: {
       Consume(Token::LPAREN);
+      // clear last next_arrow_function_info tracked strict parameters error.
+      next_arrow_function_info_.ClearStrictParameterError();
+
       if (Check(Token::RPAREN)) {
         // ()=>x.  The continuation that consumes the => is in
         // ParseAssignmentExpressionCoverGrammar.
