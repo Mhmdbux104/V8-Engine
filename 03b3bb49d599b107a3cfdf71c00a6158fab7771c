@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19c31d8_c8c2a41f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T11:13:57Z",
+      "side": 1,
+      "message": "very nice, thanks!",
+      "revId": "03b3bb49d599b107a3cfdf71c00a6158fab7771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c307b1_9d0b8de5",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T11:13:57Z",
+      "side": 1,
+      "message": "nit: !\u003d",
+      "range": {
+        "startLine": 1106,
+        "startChar": 26,
+        "endLine": 1106,
+        "endChar": 27
+      },
+      "revId": "03b3bb49d599b107a3cfdf71c00a6158fab7771c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
