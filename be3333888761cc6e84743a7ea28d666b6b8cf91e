@@ -33,6 +33,40 @@
       "message": "Port maintainers, I\u0027ve done a sketch implementation of the semi-automatable necessary changes in the various headers etc, but didn\u0027t go through all the required changes for these ports. You should be able to adapt the change reasonably mechanically though.",
       "revId": "be3333888761cc6e84743a7ea28d666b6b8cf91e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc22e31_b78975d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-10T13:35:12Z",
+      "side": 1,
+      "message": "regexp lgtm",
+      "revId": "be3333888761cc6e84743a7ea28d666b6b8cf91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e384138c_a9b162d4",
+        "filename": "src/regexp/arm/regexp-macro-assembler-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-10T13:35:12Z",
+      "side": 1,
+      "message": "nit: instead of the copy, why not `registers_to_retain{...}`?",
+      "revId": "be3333888761cc6e84743a7ea28d666b6b8cf91e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
