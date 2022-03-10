@@ -232,98 +232,91 @@ bool EqualV8Registers(const RegisterDump* a, const RegisterDump* b) {
 
 RegList PopulateRegisterArray(Register* w, Register* x, Register* r,
                               int reg_size, int reg_count, RegList allowed) {
-  RegList list = 0;
+  RegList list;
   int i = 0;
-  for (unsigned n = 0; (n < kNumberOfRegisters) && (i < reg_count); n++) {
-    if (((1ULL << n) & allowed) != 0) {
-      // Only assign allowed registers.
-      if (r) {
-        r[i] = Register::Create(n, reg_size);
-      }
-      if (x) {
-        x[i] = Register::Create(n, kXRegSizeInBits);
-      }
-      if (w) {
-        w[i] = Register::Create(n, kWRegSizeInBits);
-      }
-      list |= (1ULL << n);
-      i++;
+  for (Register reg : allowed) {
+    // Only assign allowed registers.
+    if (r) {
+      r[i] = Register::Create(reg.code(), reg_size);
     }
+    if (x) {
+      x[i] = reg.X();
+    }
+    if (w) {
+      w[i] = reg.W();
+    }
+    list.set(reg);
+    i++;
+    if (i == reg_count) break;
   }
   // Check that we got enough registers.
-  CHECK(CountSetBits(list, kNumberOfRegisters) == reg_count);
+  CHECK_EQ(list.Count(), reg_count);
 
   return list;
 }
 
-RegList PopulateVRegisterArray(VRegister* s, VRegister* d, VRegister* v,
-                               int reg_size, int reg_count, RegList allowed) {
-  RegList list = 0;
+DoubleRegList PopulateVRegisterArray(VRegister* s, VRegister* d, VRegister* v,
+                                     int reg_size, int reg_count,
+                                     DoubleRegList allowed) {
+  DoubleRegList list;
   int i = 0;
-  for (unsigned n = 0; (n < kNumberOfVRegisters) && (i < reg_count); n++) {
-    if (((1ULL << n) & allowed) != 0) {
-      // Only assigned allowed registers.
-      if (v) {
-        v[i] = VRegister::Create(n, reg_size);
-      }
-      if (d) {
-        d[i] = VRegister::Create(n, kDRegSizeInBits);
-      }
-      if (s) {
-        s[i] = VRegister::Create(n, kSRegSizeInBits);
-      }
-      list |= (1ULL << n);
-      i++;
+  for (VRegister reg : allowed) {
+    // Only assigned allowed registers.
+    if (v) {
+      v[i] = VRegister::Create(reg.code(), reg_size);
     }
+    if (d) {
+      d[i] = reg.D();
+    }
+    if (s) {
+      s[i] = reg.S();
+    }
+    list.set(reg);
+    i++;
+    if (i == reg_count) break;
   }
   // Check that we got enough registers.
-  CHECK(CountSetBits(list, kNumberOfVRegisters) == reg_count);
+  CHECK_EQ(list.Count(), reg_count);
 
   return list;
 }
-
 
 void Clobber(MacroAssembler* masm, RegList reg_list, uint64_t const value) {
   Register first = NoReg;
-  for (unsigned i = 0; i < kNumberOfRegisters; i++) {
-    if (reg_list & (1ULL << i)) {
-      Register xn = Register::Create(i, kXRegSizeInBits);
-      // We should never write into sp here.
-      CHECK_NE(xn, sp);
-      if (!xn.IsZero()) {
-        if (!first.is_valid()) {
-          // This is the first register we've hit, so construct the literal.
-          __ Mov(xn, value);
-          first = xn;
-        } else {
-          // We've already loaded the literal, so re-use the value already
-          // loaded into the first register we hit.
-          __ Mov(xn, first);
-        }
-      }
-    }
-  }
-}
-
-
-void ClobberFP(MacroAssembler* masm, RegList reg_list, double const value) {
-  VRegister first = NoVReg;
-  for (unsigned i = 0; i < kNumberOfVRegisters; i++) {
-    if (reg_list & (1ULL << i)) {
-      VRegister dn = VRegister::Create(i, kDRegSizeInBits);
+  for (Register reg : reg_list) {
+    Register xn = reg.X();
+    // We should never write into sp here.
+    CHECK_NE(xn, sp);
+    if (!xn.IsZero()) {
       if (!first.is_valid()) {
         // This is the first register we've hit, so construct the literal.
-        __ Fmov(dn, value);
-        first = dn;
+        __ Mov(xn, value);
+        first = xn;
       } else {
-        // We've already loaded the literal, so re-use the value already loaded
-        // into the first register we hit.
-        __ Fmov(dn, first);
+        // We've already loaded the literal, so re-use the value already
+        // loaded into the first register we hit.
+        __ Mov(xn, first);
       }
     }
   }
 }
 
+void ClobberFP(MacroAssembler* masm, DoubleRegList reg_list,
+               double const value) {
+  VRegister first = NoVReg;
+  for (VRegister reg : reg_list) {
+    VRegister dn = reg.D();
+    if (!first.is_valid()) {
+      // This is the first register we've hit, so construct the literal.
+      __ Fmov(dn, value);
+      first = dn;
+    } else {
+      // We've already loaded the literal, so re-use the value already loaded
+      // into the first register we hit.
+      __ Fmov(dn, first);
+    }
+  }
+}
 
 void Clobber(MacroAssembler* masm, CPURegList reg_list) {
   if (reg_list.type() == CPURegister::kRegister) {
