@@ -42,6 +42,9 @@ vars = {
   # reclient CIPD package version
   'reclient_version': 're_client_version:0.40.0.40ff5a5',
 
+  # This variable is overrided in Chromium's DEPS file.
+  'build_with_chromium': False,
+
   # GN CIPD package version.
   'gn_version': 'git_revision:37baefb026b199605affa7bcb24810d1724ce373',
 
@@ -303,6 +306,10 @@ deps = {
       'condition': 'host_cpu != "s390" and host_os != "aix"',
       'dep_type': 'cipd',
   },
+  'third_party/abseil-cpp': {
+    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + '3f6f1caf8d47704b0771d11570d76ac75b279adc',
+    'condition': 'not build_with_chromium',
+  }
 }
 
 include_rules = [

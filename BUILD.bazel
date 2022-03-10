@@ -3522,6 +3522,7 @@ cc_library(
         ":torque_base_headers",
         ":v8_libbase",
     ],
+    deps = [ "@com_google_absl//absl/types:optional" ],
 )
 
 v8_library(
@@ -3618,6 +3619,7 @@ v8_binary(
     ],
     deps = [
         "//external:icu",
+        "@com_google_absl//absl/types:optional",
     ],
 )
 
