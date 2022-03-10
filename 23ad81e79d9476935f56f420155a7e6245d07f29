@@ -238,6 +238,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac3a43cd_b8847d04",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2109,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-10T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de2bde16_dfb5c9c2",
+      "range": {
+        "startLine": 2109,
+        "startChar": 22,
+        "endLine": 2109,
+        "endChar": 32
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86bb095a_a9b0e4a6",
@@ -392,6 +416,30 @@
       "writtenOn": "2022-02-25T05:55:17Z",
       "side": 1,
       "message": "Thanks for the review! I try this case\n```\nlet a \u003d [\"123\"];\n\nfunction App(a) {\n  print(a.includes({}));\n}\n\n% PrepareFunctionForOptimization(App);\nApp(a);\n% OptimizeFunctionOnNextCall(App);\nApp(a);\n\n```\nAnd the verifier throws here, search_element is not Number\n```\n#\n# Fatal error in ../../src/compiler/verifier.cc, line 83\n# TypeError: node #88:NumberIsNaN(input @0 \u003d JSCreateEmptyLiteralObject:JSCreateEmptyLiteralObject) type OtherObject is not Number\n#\n#\n#\n#FailureMessage Object: 0x7ffee6d4b180\n```\nBut in :2144, search_element has been checked against with ObjectIsNumber, and I guess here it should be supposed to be a Number. I am not sure why verifier will throw here, Could you please give me some guide? Thanks very much!",
+      "range": {
+        "startLine": 2182,
+        "startChar": 6,
+        "endLine": 2184,
+        "endChar": 74
+      },
+      "revId": "23ad81e79d9476935f56f420155a7e6245d07f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3bbd2c_a633fc46",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2184,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-10T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1da1333_1c47492d",
       "range": {
         "startLine": 2182,
         "startChar": 6,

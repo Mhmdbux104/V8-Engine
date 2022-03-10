@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1737a0e_3ae44c2b",
+        "filename": "test/mjsunit/optimized-array-includes.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-10T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d051ee2_bb682ca1",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "05ea2696166e406c6bdac083e9f1ef7fb039d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34e201eb_34fd73c4",
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "Very sorry, It\u0027s my fault not updating the newest patch for the tests, I haven\u0027t run against the tests locally, because I haven\u0027t fixed this problem\n\u003e Thanks for the review! I try this case\n\u003e ```\n\u003e let a \u003d [\"123\"];\n\u003e \n\u003e function App(a) {\n\u003e   print(a.includes({}));\n\u003e }\n\u003e \n\u003e % PrepareFunctionForOptimization(App);\n\u003e App(a);\n\u003e % OptimizeFunctionOnNextCall(App);\n\u003e App(a);\n\u003e \n\u003e ```\n\u003e And the verifier throws here, search_element is not Number\n\u003e ```\n\u003e #\n\u003e # Fatal error in ../../src/compiler/verifier.cc, line 83\n\u003e # TypeError: node #88:NumberIsNaN(input @0 \u003d JSCreateEmptyLiteralObject:JSCreateEmptyLiteralObject) type OtherObject is not Number\n\u003e #\n\u003e #\n\u003e #\n\u003e #FailureMessage Object: 0x7ffee6d4b180\n\u003e ```\n\u003e But in :2144, search_element has been checked against with ObjectIsNumber, and I guess here it should be supposed to be a Number. I am not sure why verifier will throw here, Could you please give me some guide? Thanks very much!\n\nAfter fix this problem, I\u0027ll run against the tests locally first, Thanks very much for the review!",
       "parentUuid": "34e201eb_34fd73c4",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "05ea2696166e406c6bdac083e9f1ef7fb039d036",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2112dd4_72bc3f8f",
+        "filename": "test/mjsunit/optimized-array-includes.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-10T07:21:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a987da1_a4f4565e",
       "range": {
         "startLine": 23,
         "startChar": 2,
