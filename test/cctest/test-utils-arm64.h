@@ -230,7 +230,8 @@ RegList PopulateRegisterArray(Register* w, Register* x, Register* r,
 
 // As PopulateRegisterArray, but for floating-point registers.
 RegList PopulateVRegisterArray(VRegister* s, VRegister* d, VRegister* v,
-                               int reg_size, int reg_count, RegList allowed);
+                               int reg_size, int reg_count,
+                               DoubleRegList allowed);
 
 // Ovewrite the contents of the specified registers. This enables tests to
 // check that register contents are written in cases where it's likely that the
