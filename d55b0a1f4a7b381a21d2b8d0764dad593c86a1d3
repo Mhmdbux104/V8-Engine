@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "800f834c_d8ddb44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "lgtm with nits ",
+      "revId": "d55b0a1f4a7b381a21d2b8d0764dad593c86a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89a3849_171e9ca1",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "While you are here:\n  PtrComprCageBase cage_base(isolate());",
+      "revId": "d55b0a1f4a7b381a21d2b8d0764dad593c86a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac9ea38_3db7d10e",
+        "filename": "src/profiler/heap-profiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "Please IsXXX(cage_base) in both cases.",
+      "range": {
+        "startLine": 269,
+        "startChar": 28,
+        "endLine": 269,
+        "endChar": 30
+      },
+      "revId": "d55b0a1f4a7b381a21d2b8d0764dad593c86a1d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

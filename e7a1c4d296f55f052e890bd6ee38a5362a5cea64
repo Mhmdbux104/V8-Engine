@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0c81116_c9f5fc53",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "We are quickly running out of bits here, I think it\u0027s fare to combine this case with the kForeignForeignAddressTag because in the end this value will be stored in/loaded from the Foreign object once the object is passed through the API boundary to/from our internal structures.",
+      "revId": "e7a1c4d296f55f052e890bd6ee38a5362a5cea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff7548f4_d868f491",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "I think we can simplify it even further:\n return obj.IsJSExternalObject();",
+      "revId": "e7a1c4d296f55f052e890bd6ee38a5362a5cea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b81b64_71533283",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6720,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "// nullptr is not allowed here because serialization/deserialization of such external api references is not supported because nullptr value is currently used as an external_references table terminator, see v8::SnapshotCreator() constructors.",
+      "revId": "e7a1c4d296f55f052e890bd6ee38a5362a5cea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23c59997_36c44c05",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T15:36:14Z",
+      "side": 1,
+      "message": "Please add a comment about what are these objects used for.",
+      "revId": "e7a1c4d296f55f052e890bd6ee38a5362a5cea64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
