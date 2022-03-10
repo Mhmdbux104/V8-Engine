@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_STRING_TABLE_H_
 #define V8_OBJECTS_STRING_TABLE_H_
 
+#include "src/base/small-vector.h"
 #include "src/common/assert-scope.h"
 #include "src/objects/string.h"
 #include "src/roots/roots.h"
@@ -94,6 +95,46 @@ class V8_EXPORT_PRIVATE StringTable {
   // NumberOfElements) are allowed to lock it while staying const.
   mutable base::Mutex write_mutex_;
   Isolate* isolate_;
+};
+
+class StringForwardingTable {
+ public:
+  static constexpr int kInitialPageSize = 16;
+  STATIC_ASSERT(base::bits::IsPowerOfTwo(kInitialPageSize));
+  static constexpr int kInitialPageSizeHighestBit =
+      kBitsPerInt - base::bits::CountLeadingZeros32(kInitialPageSize) - 1;
+
+  explicit StringForwardingTable(Isolate* isolate);
+  ~StringForwardingTable();
+
+  // Returns the index of the added string pair.
+  int Add(Isolate* isolate, String string, String forward_to);
+  String GetForwardString(Isolate* isolate, int index) const;
+  static Address GetForwardStringAddress(Isolate* isolate, int index);
+  // Clears the table and transitions all alive strings to ThinStrings.
+  void CleanUpDuringGC(
+      std::function<bool(HeapObject object)> is_dead,
+      std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+          record_thin_slot);
+  void UpdateAfterScavenge();
+
+ private:
+  class Data;
+
+  static constexpr Smi deleted_element() { return Smi::FromInt(0); }
+  inline unsigned int PageForIndex(int index) const;
+  inline unsigned int IndexInPage(int index, unsigned int page) const;
+  inline unsigned int CapacityForPage(unsigned int page) const;
+  void TransitionAliveStrings(
+      Data* data, int up_to_index,
+      std::function<bool(HeapObject object)> is_dead,
+      std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+          record_thin_slot);
+
+  Isolate* isolate_;
+  base::SmallVector<std::atomic<Data*>, 4> pages_;
+  std::atomic<int> next_free_index_;
+  base::Mutex grow_mutex_;
 };
 
 }  // namespace internal

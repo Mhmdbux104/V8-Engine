@@ -24,6 +24,29 @@ uint32_t StringTableKey::hash() const {
   return Name::HashBits::decode(raw_hash_field_);
 }
 
+unsigned int StringForwardingTable::PageForIndex(int index) const {
+  DCHECK_GE(index, 0);
+  // The page is the leftmost set bit of the index, corrected by the size
+  // of the first page.
+  return kBitsPerInt -
+         base::bits::CountLeadingZeros(
+             static_cast<unsigned int>(index + kInitialPageSize)) -
+         kInitialPageSizeHighestBit - 1;
+}
+
+unsigned int StringForwardingTable::IndexInPage(int index,
+                                                unsigned int page) const {
+  DCHECK_GE(index, 0);
+  DCHECK_EQ(PageForIndex(index), page);
+  // Clear out the leftmost set bit (the page) to get the index within the page.
+  return static_cast<unsigned int>(index + kInitialPageSize) &
+         ~(1u << (page + kInitialPageSizeHighestBit));
+}
+
+unsigned int StringForwardingTable::CapacityForPage(unsigned int page) const {
+  return 1u << (page + kInitialPageSizeHighestBit);
+}
+
 }  // namespace internal
 }  // namespace v8
 
