@@ -16,6 +16,24 @@
       "message": "Hey, thanks for the fix. However, I\u0027ve already landed the same CL here: https://chromium-review.googlesource.com/c/v8/v8/+/3516925",
       "revId": "dfcbd36addcfb0352248431ca503a6e5fdda3e8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffeadbd_85823fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-03-10T15:12:47Z",
+      "side": 1,
+      "message": "Ah not a problem, I\u0027ll close this CL.",
+      "parentUuid": "b7ee0e15_1b9edda6",
+      "revId": "dfcbd36addcfb0352248431ca503a6e5fdda3e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
