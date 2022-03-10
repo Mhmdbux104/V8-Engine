@@ -629,7 +629,7 @@
   'test-debug-helper/GetObjectProperties': [SKIP],
   'test-disasm-x64/DisasmX64': [SKIP],
   'test-js-context-specialization/*': [SKIP],
-  'test-macro-assembler-x64/EmbeddedObj': [SKIP],
+  'assembler-x64/EmbeddedObj': [SKIP],
   'test-multiple-return/*': [SKIP],
   'test-regexp/MacroAssemblernativeAtStart': [SKIP],
   'test-regexp/MacroAssemblerNativeBackReferenceLATIN1': [SKIP],
@@ -721,9 +721,9 @@
   'test-interpreter/InterpreterWithNativeStack': [SKIP],
 
   # Crashes on native arm.
-  'test-macro-assembler-arm/ExtractLane': [PASS, ['arch == arm and not simulator_run', SKIP]],
-  'test-macro-assembler-arm/LoadAndStoreWithRepresentation': [PASS, ['arch == arm and not simulator_run', SKIP]],
-  'test-macro-assembler-arm/ReplaceLane': [PASS, ['arch == arm and not simulator_run', SKIP]],
+  'assembler-arm/ExtractLane': [PASS, ['arch == arm and not simulator_run', SKIP]],
+  'assembler-arm/LoadAndStoreWithRepresentation': [PASS, ['arch == arm and not simulator_run', SKIP]],
+  'assembler-arm/ReplaceLane': [PASS, ['arch == arm and not simulator_run', SKIP]],
 
   # Too slow on arm64 simulator on Mac.
   'test-cpu-profiler/MultipleIsolates': [PASS, ['arch == arm64 and system == macos and simulator_run', SKIP]],
