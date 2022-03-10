@@ -577,9 +577,10 @@ void OS::FreeAddressSpaceReservation(AddressSpaceReservation reservation) {
 // static
 PlatformSharedMemoryHandle OS::CreateSharedMemoryHandleForTesting(size_t size) {
 #if V8_OS_LINUX && !V8_OS_ANDROID
-  const char* name = "V8MemFDForTesting";
-  int fd = memfd_create(name, MFD_CLOEXEC);
+  char filename[] = "v8_tmp_file_for_testing_XXXXXX";
+  int fd = mkstemp(filename);
   if (fd == -1) return kInvalidSharedMemoryHandle;
+  CHECK_EQ(0, unlink(filename));
   CHECK_EQ(0, ftruncate(fd, size));
   return SharedMemoryHandleFromFileDescriptor(fd);
 #else
