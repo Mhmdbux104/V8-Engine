@@ -16,6 +16,75 @@
       "message": "ptal, Dominik for handle/heap-related things, Leszek overall.",
       "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f2842f_645b2323",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T14:39:13Z",
+      "side": 1,
+      "message": "what if, instead of the virtual destructor, CanonicalHandleScopeForOptimization\u0027s destructor would detach the identity map and null out the zone? Then this destructor would reset an empty identity map, and delete a nullptr zone.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 34
+      },
+      "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87947ce2_f86cb4bd",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T14:39:13Z",
+      "side": 1,
+      "message": "we\u0027re able to generate Sparkplug code on the background thread. I think we\u0027d want to do the same for Maglev",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "410debc6_2f9c7481",
+        "filename": "src/maglev/maglev.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T14:39:13Z",
+      "side": 1,
+      "message": "creating the MaglevCompiler as a temporary here feels dodgy, can this either be a static function or we keep a `compiler` variable?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
