@@ -10,6 +10,7 @@
 #include "src/execution/isolate.h"
 #include "src/execution/thread-id.h"
 #include "src/handles/maybe-handles.h"
+#include "src/maglev/maglev-concurrent-dispatcher.h"
 #include "src/objects/objects-inl.h"
 #include "src/roots/roots-inl.h"
 #include "src/utils/address-map.h"
@@ -149,11 +150,10 @@ Address HandleScope::current_limit_address(Isolate* isolate) {
   return reinterpret_cast<Address>(&isolate->handle_scope_data()->limit);
 }
 
-CanonicalHandleScope::CanonicalHandleScope(Isolate* isolate,
-                                           OptimizedCompilationInfo* info)
+CanonicalHandleScope::CanonicalHandleScope(Isolate* isolate, Zone* zone)
     : isolate_(isolate),
-      info_(info),
-      zone_(info ? info->zone() : new Zone(isolate->allocator(), ZONE_NAME)) {
+      owns_zone_(zone == nullptr),
+      zone_(owns_zone_ ? new Zone(isolate->allocator(), ZONE_NAME) : zone) {
   HandleScopeData* handle_scope_data = isolate_->handle_scope_data();
   prev_canonical_scope_ = handle_scope_data->canonical_scope;
   handle_scope_data->canonical_scope = this;
@@ -165,15 +165,10 @@ CanonicalHandleScope::CanonicalHandleScope(Isolate* isolate,
 
 CanonicalHandleScope::~CanonicalHandleScope() {
   delete root_index_map_;
-  if (info_) {
-    // If we passed a compilation info as parameter, we created the identity map
-    // on its zone(). Then, we pass it to the compilation info which is
-    // responsible for the disposal.
-    info_->set_canonical_handles(DetachCanonicalHandles());
-  } else {
-    // If we don't have a compilation info, we created the zone manually. To
-    // properly dispose of said zone, we need to first free the identity_map_.
-    // Then we do so manually even though identity_map_ is a unique_ptr.
+  if (owns_zone_) {
+    // We created the zone manually. To properly dispose of said zone, we need
+    // to first free the identity_map_.  Then we do so manually even though
+    // identity_map_ is a unique_ptr.
     identity_map_.reset();
     delete zone_;
   }
@@ -205,6 +200,24 @@ std::unique_ptr<CanonicalHandlesMap>
 CanonicalHandleScope::DetachCanonicalHandles() {
   return std::move(identity_map_);
 }
+
+template <class CompilationInfoT>
+CanonicalHandleScopeForOptimization<CompilationInfoT>::
+    CanonicalHandleScopeForOptimization(Isolate* isolate,
+                                        CompilationInfoT* info)
+    : CanonicalHandleScope(isolate, info->zone()), info_(info) {}
+
+template <class CompilationInfoT>
+CanonicalHandleScopeForOptimization<
+    CompilationInfoT>::~CanonicalHandleScopeForOptimization() {
+  // We created the identity map on the compilation info's zone(). Pass
+  // ownership to the compilation info which is responsible for the disposal.
+  info_->set_canonical_handles(DetachCanonicalHandles());
+}
+
+template class CanonicalHandleScopeForOptimization<OptimizedCompilationInfo>;
+template class CanonicalHandleScopeForOptimization<
+    maglev::ExportedMaglevCompilationInfo>;
 
 }  // namespace internal
 }  // namespace v8
