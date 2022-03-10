@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76227180_34079219",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4278,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-10T15:02:30Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 4278,
+        "startChar": 0,
+        "endLine": 4278,
+        "endChar": 79
+      },
+      "revId": "3edd4ffe63243207288eae4e7bfda74a42b99266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1923d35_a0b4605e",
+        "filename": "src/codegen/arm64/reglist-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-10T15:02:30Z",
+      "side": 1,
+      "message": "nit: braces",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 45
+      },
+      "revId": "3edd4ffe63243207288eae4e7bfda74a42b99266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
