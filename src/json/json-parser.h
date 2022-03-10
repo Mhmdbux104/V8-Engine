@@ -301,6 +301,8 @@ class JsonParser final {
       const JsonContinuation& cont,
       const SmallVector<Handle<Object>>& element_stack);
 
+  static const int kMaxUnexpectedShortStringLength = 20;
+
   // Mark that a parsing error has happened at the current character.
   void ReportUnexpectedCharacter(base::uc32 c);
   // Mark that a parsing error has happened at the current token.
