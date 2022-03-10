@@ -2353,6 +2353,12 @@ void TurboAssembler::Trunc_uw_d(Register rd, FPURegister fs,
                                 FPURegister scratch) {
   DCHECK(fs != scratch);
   DCHECK(rd != at);
+  // Returns 0.0 if fj is less than 0.0 or nan;
+  Label less_than_zero;
+  dmtc1(zero_reg, scratch);
+  mov(rd, zero_reg);
+  CompareF64(OLT, fs, scratch);
+  BranchTrueShortF(&less_than_zero);
 
   {
     // Load 2^31 into scratch as its float representation.
@@ -2383,12 +2389,19 @@ void TurboAssembler::Trunc_uw_d(Register rd, FPURegister fs,
   mfc1(rd, scratch);
 
   bind(&done);
+  bind(&less_than_zero);
 }
 
 void TurboAssembler::Trunc_uw_s(Register rd, FPURegister fs,
                                 FPURegister scratch) {
   DCHECK(fs != scratch);
   DCHECK(rd != at);
+  // Returns 0.0 if fj is less than 0.0 or nan;
+  Label less_than_zero;
+  dmtc1(zero_reg, scratch);
+  mov(rd, zero_reg);
+  CompareF32(OLT, fs, scratch);
+  BranchTrueShortF(&less_than_zero);
 
   {
     // Load 2^31 into scratch as its float representation.
@@ -2418,12 +2431,17 @@ void TurboAssembler::Trunc_uw_s(Register rd, FPURegister fs,
   mfc1(rd, scratch);
 
   bind(&done);
+  bind(&less_than_zero);
 }
 
 void TurboAssembler::Trunc_ul_d(Register rd, FPURegister fs,
                                 FPURegister scratch, Register result) {
   DCHECK(fs != scratch);
   DCHECK(result.is_valid() ? !AreAliased(rd, result, at) : !AreAliased(rd, at));
+  // Returns 0.0 if fj is less than 0.0 or nan;
+  Label less_than_zero;
+  dmtc1(zero_reg, scratch);
+  mov(rd, zero_reg);
 
   Label simple_convert, done, fail;
   if (result.is_valid()) {
@@ -2435,6 +2453,8 @@ void TurboAssembler::Trunc_ul_d(Register rd, FPURegister fs,
     CompareIsNanF64(fs, scratch);
     BranchTrueShortF(&fail);
   }
+  CompareF64(OLT, fs, scratch);
+  BranchTrueShortF(&less_than_zero);
 
   // Load 2^63 into scratch as its double representation.
   li(at, 0x43E0000000000000);
@@ -2473,12 +2493,17 @@ void TurboAssembler::Trunc_ul_d(Register rd, FPURegister fs,
   }
 
   bind(&fail);
+  bind(&less_than_zero);
 }
 
 void TurboAssembler::Trunc_ul_s(Register rd, FPURegister fs,
                                 FPURegister scratch, Register result) {
   DCHECK(fs != scratch);
   DCHECK(result.is_valid() ? !AreAliased(rd, result, at) : !AreAliased(rd, at));
+  // Returns 0.0 if fj is less than 0.0 or nan;
+  Label less_than_zero;
+  dmtc1(zero_reg, scratch);
+  mov(rd, zero_reg);
 
   Label simple_convert, done, fail;
   if (result.is_valid()) {
@@ -2490,6 +2515,8 @@ void TurboAssembler::Trunc_ul_s(Register rd, FPURegister fs,
     CompareIsNanF32(fs, scratch);
     BranchTrueShortF(&fail);
   }
+  CompareF32(OLT, fs, scratch);
+  BranchTrueShortF(&less_than_zero);
 
   {
     // Load 2^63 into scratch as its float representation.
@@ -2532,6 +2559,7 @@ void TurboAssembler::Trunc_ul_s(Register rd, FPURegister fs,
   }
 
   bind(&fail);
+  bind(&less_than_zero);
 }
 
 template <typename RoundFunc>
