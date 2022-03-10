@@ -16,6 +16,23 @@
       "message": "I have fixed the failed tests, Could you please try the CQ again? Thanks very much!",
       "revId": "26a68a556829da81c503b3c6eb2cad296d91dc4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1453aa2b_a510f2b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T16:26:21Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "26a68a556829da81c503b3c6eb2cad296d91dc4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
