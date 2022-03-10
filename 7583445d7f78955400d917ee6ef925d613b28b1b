@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "991c0ff7_4b23b39e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "[ic] Ensure state of bitwise binary operation always progresses\n\nThis CL fixes a deopt loop that might happen in case of mixing\nNumber with BigInt in bitwise binary operations.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4536cd43_224cbd60",
@@ -14,6 +31,188 @@
       "writtenOn": "2022-03-09T10:23:08Z",
       "side": 1,
       "message": "Seems reasonable to me, Igor can you check src/ic?",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6082cdcd_3ccd4fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Thanks! ",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b912669_b8a2db91",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Since we are inlining the UpdateFeedback calls we don\u0027t need this to be a variable.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dea4176_c073b302",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "TNode\u003cSmi\u003e feedback",
+      "range": {
+        "startLine": 651,
+        "startChar": 6,
+        "endLine": 651,
+        "endChar": 14
+      },
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e5cc582_161a3add",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "TNode\u003cSmi\u003e feedback",
+      "range": {
+        "startLine": 670,
+        "startChar": 6,
+        "endLine": 670,
+        "endChar": 14
+      },
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161b684c_9bd48e71",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Please add comment\n// Ensure that the feedback is updated even if the runtime call below\n// would throw.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838b9ea5_ae1e0219",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Please uninline UpdateFeedback logic by moving the UpdateFeedback() down to the done block.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fc2617_c4fa1750",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b5c240e_9672007f",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Please add a comment\n// Ensure that the feedback is updated before we throw.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa65384_679e1fa4",
+        "filename": "src/ic/binary-op-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Here and below: please remove the unused feedback var.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "737a61dc_9ace102e",
+        "filename": "test/mjsunit/regress/regress-binary-bitwise-bigint-smi-mix-opt-depot.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-10T11:50:29Z",
+      "side": 1,
+      "message": "Nit: If the test ends up throwing exception it is treated as a failed test, so instead of making the foo() return 1 or 0 you could let it throw and here use\n  assertThrows(() \u003d\u003e foo(2n), TypeError)",
       "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
