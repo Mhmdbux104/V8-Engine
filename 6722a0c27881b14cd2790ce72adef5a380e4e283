@@ -63,6 +63,30 @@
       },
       "revId": "6722a0c27881b14cd2790ce72adef5a380e4e283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf5028f_7e57dbab",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-10T10:47:08Z",
+      "side": 1,
+      "message": "No, it doesn\u0027t mean that. I\u0027m aware that the function always needs to be invoked. The pattern would be:\n\n  Maybe\u003cbool\u003e no_result \u003d Object::AddDataProperty(...);\n  DCHECK(no_result.IsNothing());\n  USE(no_result);\n\nwhere the point of the `USE` is to silence \"unused variable\" compiler warnings in non-Debug builds.",
+      "parentUuid": "fa950530_831ab734",
+      "range": {
+        "startLine": 643,
+        "startChar": 2,
+        "endLine": 643,
+        "endChar": 7
+      },
+      "revId": "6722a0c27881b14cd2790ce72adef5a380e4e283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
