@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5480db96_c80105dc",
+        "filename": "src/interpreter/bytecode-generator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-10T05:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4edc099_876ae427",
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176b5f71_17eded12",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5673e90f_62e7720b",
+        "filename": "test/mjsunit/harmony/private-reference-logical-assignment-short-circuit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-10T05:19:29Z",
+      "side": 1,
+      "message": "Right, I checked it in sloppy mode and the behavior was the same, the error emitting bytecode aren\u0027t guarded by any anything related to language modes.",
+      "parentUuid": "176b5f71_17eded12",
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcfd5ab1_2b742a43",
@@ -82,6 +118,30 @@
       "writtenOn": "2022-03-08T20:15:36Z",
       "side": 1,
       "message": "For completeness, might as well also add `#readOnlyUndefined` for nullish coalescing.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "0528c39c8fb5d5205f4cf678547f52f5a5eaf393",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a757f9f4_5be8af7b",
+        "filename": "test/mjsunit/harmony/private-reference-logical-assignment-short-circuit.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-10T05:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfd5ab1_2b742a43",
       "range": {
         "startLine": 25,
         "startChar": 0,
