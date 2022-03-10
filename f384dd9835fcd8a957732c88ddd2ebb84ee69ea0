@@ -117,6 +117,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc459ccb_1438a244",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-10T17:19:17Z",
+      "side": 1,
+      "message": "Hello again, I tried debugging with test-run-calls-to-external-references/RunCallWithSignatureOnlyDouble today and indeed I got a crash with the following call stack:\n```\n#\n# Fatal error in ../../test/cctest/compiler/test-run-calls-to-external-references.cc, line 786\n# Check failed: result.\n#\n#\n#\n#FailureMessage Object: 0x7ffd4d331720\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\n  v8::base::debug::StackTrace::StackTrace()+0x1e\n  V8_Fatal(char const*, int, char const*, ...)+0x16f\n  v8::internal::compiler::func_only_double\n  v8::internal::Simulator::CallAnyCTypeFunction(unsigned long, v8::internal::EncodedCSignature const\u0026)+0xb09  v8::internal::Simulator::SoftwareInterrupt()+0x241\n  v8::internal::Simulator::DecodeTypeOp17()+0x18ef\n  v8::internal::Simulator::InstructionDecode(v8::internal::Instruction*)+0x254\n  v8::internal::Simulator::Execute()+0x80\n  v8::internal::Simulator::CallInternal(unsigned long)+0x347\n```\n\nIn the case of this test, we have 10 FP params in total, so the MachineSignature is correctly computed with\n  return_count_ \u003d 1\n  parameter_count_  \u003d 10\n  temp_count_ \u003d 2\n  \nThen in `Simulator::CallImpl` we correctly store the first 8 FP params using `set_fpu_register`, and the remaining 2 FP params using `set_register`, in GP registers with indices 4 and 5. Then we call `Simulator::Execute`, which starts executing the code. I checked with the debugger and `Simulator::registers_[4]` and [5] indeed contain the expected double values of 8.5 and 9.5.\n\nThe thing is then those registers get overwritten. With `icount_ \u003d\u003d 28` we execute a `MOVFR2GR_D` instruction, and `rd_reg \u003d\u003d 4`, so we overwrite GPreg[4] with the value of FPreg[8] (where `fj_reg \u003d\u003d 8`). But FPUregisters_[8] and [9] both contain zeros at that point.\n\nGiven that in the simulator, before the call we don\u0027t currently \"restore\" the temp values to the registers they will be read from, I tried patching your change the following way: in `Simulator::CallImpl` I modified the loop to store the arguments in registers to also store the temps:\n\n```\n  for (int i \u003d 0; !args[i].IsEnd(); i++) {\n    CallArgument arg \u003d args[i];\n    if (arg.IsGP() \u0026\u0026 (index_gp \u003c 8)) {\n      set_register(index_gp + 4, arg.bits());\n      index_gp++;\n    } else if (arg.IsFP() \u0026\u0026 (index_fp \u003c 8)) {\n      set_fpu_register(index_fp++, arg.bits());\n    } else if (arg.IsFP() \u0026\u0026 (index_gp \u003c 8)) {\n      set_fpu_register(index_fp++, arg.bits());    // \u003c--- Here we set also the FP reg\n      set_register(index_gp + 4, arg.bits());\n      index_gp++;\n    } else { ... }\n```\n\nI\u0027m not sure if that\u0027s a proper fix, but it passes the tests we have, including the 4 you mentioned above, so PTAL. Hope that\u0027s helpful! \u003d)",
+      "parentUuid": "ec47ad0d_d5ae1ac9",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
