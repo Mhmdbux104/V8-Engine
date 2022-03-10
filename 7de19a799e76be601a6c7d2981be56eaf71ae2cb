@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33727f92_65f32d5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T09:23:21Z",
+      "side": 1,
+      "message": "Nice refactoring! Small comments, otherwise lgtm.",
+      "revId": "7de19a799e76be601a6c7d2981be56eaf71ae2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20fabe14_0bedcde4",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T09:23:21Z",
+      "side": 1,
+      "message": "in that case, can you change this type from int to an enum of { kUninitialized, kShallow, kNotShallow }",
+      "range": {
+        "startLine": 1138,
+        "startChar": 0,
+        "endLine": 1142,
+        "endChar": 47
+      },
+      "revId": "7de19a799e76be601a6c7d2981be56eaf71ae2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaeb454a_e8a17490",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3388,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-10T09:23:21Z",
+      "side": 1,
+      "message": "no need to move the definition here anymore?",
+      "revId": "7de19a799e76be601a6c7d2981be56eaf71ae2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
