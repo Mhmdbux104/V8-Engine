@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920ab36a_f360b121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-10T13:35:51Z",
+      "side": 1,
+      "message": "I have fixed the build failure on windows msvc, Could you please try the CQ again? Thanks very much!",
+      "revId": "9c302893ad96f3f97dedd55c65545ff176b520e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
