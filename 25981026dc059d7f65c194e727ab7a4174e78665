@@ -16,6 +16,23 @@
       "message": "FYI, this broke https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20debug%20builder/1032/overview",
       "revId": "25981026dc059d7f65c194e727ab7a4174e78665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9425323b_a1de38ab",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-03-10T17:13:08Z",
+      "side": 1,
+      "message": "Hi Dominik, \nThis check is failing during mksnapshot on PPC Simulator.\nNative page_size value on PPC Linux is `65536` while on the simulator it\u0027s \nreturned as `4096` (which is the native x64 linux page size). How would you recommend us fixing the issue on PPC sim?",
+      "revId": "25981026dc059d7f65c194e727ab7a4174e78665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
