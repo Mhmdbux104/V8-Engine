@@ -16,6 +16,24 @@
       "message": "Is there harm in calling `roundingMode` even for the default case? Then we don\u0027t ever have to worry about ICU change its defaults, however unlikely.",
       "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d643bbf_0cd5c25a",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-10T21:14:47Z",
+      "side": 1,
+      "message": "It was suggested by Shane  (who wrote those classes in ICU) a while ago for performance reason. I am not sure how much it will save though.",
+      "parentUuid": "b9205b8a_344483c5",
+      "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
