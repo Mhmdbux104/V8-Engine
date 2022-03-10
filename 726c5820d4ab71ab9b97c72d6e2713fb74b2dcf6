@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff0650a0_46fb6f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516437
+      },
+      "writtenOn": "2022-03-10T05:49:44Z",
+      "side": 1,
+      "message": "Please, trigger a CQ run as:\n\n\u003e Only full committers OR the CL owner if they have tryjob access are allowed to trigger CQ runs.",
+      "revId": "726c5820d4ab71ab9b97c72d6e2713fb74b2dcf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
