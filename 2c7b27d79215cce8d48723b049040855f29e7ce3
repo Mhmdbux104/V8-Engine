@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nsurshar@ PTAL. There are some blink test that would need to be updated, have you dealt with this before. I imagine we could do something like:\n 1. Disable the tests in the blink side.\n 2. Submit this CL.\n 3. Fix and reenable the tests on blink once it syncs with V8.\n  \n ",
       "revId": "2c7b27d79215cce8d48723b049040855f29e7ce3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2059a27b_3690ba64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322339
+      },
+      "writtenOn": "2022-03-11T14:26:47Z",
+      "side": 1,
+      "message": "@lpardosixtos, I have personally never seen this, but have heard folks facing similar cases. Theoretically, what your suggesting can be done, but I believe there\u0027s guideline and tooling in place to avoid manual resolution of this issue. \nCan we use the steps mentioned in the resolution guide: https://v8.dev/docs/blink-layout-tests ?A",
+      "parentUuid": "61e26913_eb51e546",
+      "revId": "2c7b27d79215cce8d48723b049040855f29e7ce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
