@@ -141,6 +141,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1de1d8a_656606ac",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-11T06:36:47Z",
+      "side": 1,
+      "message": "Thanks for your help, it looks like this fix thinks that argument8 always uses f8, but now there are two questions:\n1. In BuildParameterLocations argument8 and argument9 are stored in LinkageLocation::ForAnyRegister, can we be sure that they are always assigned to f8 and f9?\n2. We can modify the simulator storage args, but cannot modify the argument storage of C++ on the physical machine, and it will still fail on the physical machine.",
+      "parentUuid": "fc459ccb_1438a244",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
