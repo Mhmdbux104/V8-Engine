@@ -33,6 +33,24 @@
       "message": "Hi Dominik, \nThis check is failing during mksnapshot on PPC Simulator.\nNative page_size value on PPC Linux is `65536` while on the simulator it\u0027s \nreturned as `4096` (which is the native x64 linux page size). How would you recommend us fixing the issue on PPC sim?",
       "revId": "25981026dc059d7f65c194e727ab7a4174e78665",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b897a166_2fa4ca6e",
+        "filename": "src/heap/base/active-system-pages.cc",
+        "patchSetId": 53
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-11T13:54:47Z",
+      "side": 1,
+      "message": "I see, I think we could increase that constant to 128-bits for such cases. I will be on vacation for a week but then I can look into it.",
+      "parentUuid": "9425323b_a1de38ab",
+      "revId": "25981026dc059d7f65c194e727ab7a4174e78665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
