@@ -52,6 +52,24 @@
       "parentUuid": "2d643bbf_0cd5c25a",
       "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db189417_10d4def5",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1181561
+      },
+      "writtenOn": "2022-03-11T06:56:44Z",
+      "side": 1,
+      "message": "Do you have a pointer to what I said \"a while ago\"?\n\nToday, my feedback is that the performance benefit is minor and only in Java due to the garbage collector. In C++, the only performance consideration for NumberFormatter is that you can re-use instances of LocalizedNumberFormatter and they automatically get faster after you use them multiple times, which doesn\u0027t apply here.",
+      "parentUuid": "34b9c62c_2dbac848",
+      "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
