@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "68a4071a_80740595",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "991c0ff7_4b23b39e",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4536cd43_224cbd60",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe15e16d_132c343e",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b912669_b8a2db91",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dea4176_c073b302",
@@ -82,6 +118,30 @@
       "writtenOn": "2022-03-10T11:50:29Z",
       "side": 1,
       "message": "TNode\u003cSmi\u003e feedback",
+      "range": {
+        "startLine": 651,
+        "startChar": 6,
+        "endLine": 651,
+        "endChar": 14
+      },
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a5d74f_37947dff",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dea4176_c073b302",
       "range": {
         "startLine": 651,
         "startChar": 6,
@@ -115,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7058ba53_b1680ccb",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e5cc582_161a3add",
+      "range": {
+        "startLine": 670,
+        "startChar": 6,
+        "endLine": 670,
+        "endChar": 14
+      },
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "161b684c_9bd48e71",
@@ -128,6 +212,24 @@
       "writtenOn": "2022-03-10T11:50:29Z",
       "side": 1,
       "message": "Please add comment\n// Ensure that the feedback is updated even if the runtime call below\n// would throw.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc10466_e1fcecfe",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161b684c_9bd48e71",
       "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +251,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e1343e_3141f5f7",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "838b9ea5_ae1e0219",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01fc2617_c4fa1750",
@@ -162,6 +282,24 @@
       "writtenOn": "2022-03-10T11:50:29Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07c7936_b9571ba3",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01fc2617_c4fa1750",
       "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +321,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5905db_4891ec83",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5c240e_9672007f",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa65384_679e1fa4",
@@ -200,6 +356,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511c12c6_06ef6004",
+        "filename": "src/ic/binary-op-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa65384_679e1fa4",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "737a61dc_9ace102e",
@@ -213,6 +387,24 @@
       "writtenOn": "2022-03-10T11:50:29Z",
       "side": 1,
       "message": "Nit: If the test ends up throwing exception it is treated as a failed test, so instead of making the foo() return 1 or 0 you could let it throw and here use\n  assertThrows(() \u003d\u003e foo(2n), TypeError)",
+      "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bb3b32_fca29a35",
+        "filename": "test/mjsunit/regress/regress-binary-bitwise-bigint-smi-mix-opt-depot.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2022-03-11T03:45:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "737a61dc_9ace102e",
       "revId": "7583445d7f78955400d917ee6ef925d613b28b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
