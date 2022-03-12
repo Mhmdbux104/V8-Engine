@@ -21,10 +21,13 @@ class FromStringAccumulator;
 
 namespace internal {
 
-void MutableBigInt_AbsoluteAddAndCanonicalize(Address result_addr,
+void MutableBigInt_AbsoluteAddAndCanonicalize(Isolate* isolate,
+                                              Address result_addr,
                                               Address x_addr, Address y_addr);
-int32_t MutableBigInt_AbsoluteCompare(Address x_addr, Address y_addr);
-void MutableBigInt_AbsoluteSubAndCanonicalize(Address result_addr,
+int32_t MutableBigInt_AbsoluteCompare(Isolate* isolate, Address x_addr,
+                                      Address y_addr);
+void MutableBigInt_AbsoluteSubAndCanonicalize(Isolate* isolate,
+                                              Address result_addr,
                                               Address x_addr, Address y_addr);
 
 class BigInt;

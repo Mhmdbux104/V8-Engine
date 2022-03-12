@@ -289,7 +289,11 @@ void TypedArrayBuiltinsAssembler::CallCMemmove(TNode<RawPtrT> dest_ptr,
                                                TNode<UintPtrT> byte_length) {
   TNode<ExternalReference> memmove =
       ExternalConstant(ExternalReference::libc_memmove_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memmove, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
                 std::make_pair(MachineType::Pointer(), dest_ptr),
                 std::make_pair(MachineType::Pointer(), src_ptr),
                 std::make_pair(MachineType::UintPtr(), byte_length));
@@ -300,7 +304,11 @@ void TypedArrayBuiltinsAssembler::CallCRelaxedMemmove(
     TNode<UintPtrT> byte_length) {
   TNode<ExternalReference> memmove =
       ExternalConstant(ExternalReference::relaxed_memmove_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memmove, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
                 std::make_pair(MachineType::Pointer(), dest_ptr),
                 std::make_pair(MachineType::Pointer(), src_ptr),
                 std::make_pair(MachineType::UintPtr(), byte_length));
@@ -311,7 +319,11 @@ void TypedArrayBuiltinsAssembler::CallCMemcpy(TNode<RawPtrT> dest_ptr,
                                               TNode<UintPtrT> byte_length) {
   TNode<ExternalReference> memcpy =
       ExternalConstant(ExternalReference::libc_memcpy_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memcpy, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
                 std::make_pair(MachineType::Pointer(), dest_ptr),
                 std::make_pair(MachineType::Pointer(), src_ptr),
                 std::make_pair(MachineType::UintPtr(), byte_length));
@@ -322,7 +334,11 @@ void TypedArrayBuiltinsAssembler::CallCRelaxedMemcpy(
     TNode<UintPtrT> byte_length) {
   TNode<ExternalReference> relaxed_memcpy =
       ExternalConstant(ExternalReference::relaxed_memcpy_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(relaxed_memcpy, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
                 std::make_pair(MachineType::Pointer(), dest_ptr),
                 std::make_pair(MachineType::Pointer(), src_ptr),
                 std::make_pair(MachineType::UintPtr(), byte_length));
@@ -333,7 +349,12 @@ void TypedArrayBuiltinsAssembler::CallCMemset(TNode<RawPtrT> dest_ptr,
                                               TNode<UintPtrT> length) {
   TNode<ExternalReference> memset =
       ExternalConstant(ExternalReference::libc_memset_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memset, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::Pointer(), dest_ptr),
                 std::make_pair(MachineType::IntPtr(), value),
                 std::make_pair(MachineType::UintPtr(), length));
@@ -347,7 +368,12 @@ void TypedArrayBuiltinsAssembler::
              Word32BinaryNot(IsBigInt64ElementsKind(LoadElementsKind(dest))));
   TNode<ExternalReference> f = ExternalConstant(
       ExternalReference::copy_fast_number_jsarray_elements_to_typed_array());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(f, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::AnyTagged(), context),
                 std::make_pair(MachineType::AnyTagged(), source),
                 std::make_pair(MachineType::AnyTagged(), dest),
@@ -360,7 +386,12 @@ void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsToTypedArray(
     TNode<UintPtrT> source_length, TNode<UintPtrT> offset) {
   TNode<ExternalReference> f = ExternalConstant(
       ExternalReference::copy_typed_array_elements_to_typed_array());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(f, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::AnyTagged(), source),
                 std::make_pair(MachineType::AnyTagged(), dest),
                 std::make_pair(MachineType::UintPtr(), source_length),
@@ -372,7 +403,11 @@ void TypedArrayBuiltinsAssembler::CallCCopyTypedArrayElementsSlice(
     TNode<UintPtrT> end) {
   TNode<ExternalReference> f =
       ExternalConstant(ExternalReference::copy_typed_array_elements_slice());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(f, MachineType::AnyTagged(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
                 std::make_pair(MachineType::AnyTagged(), source),
                 std::make_pair(MachineType::AnyTagged(), dest),
                 std::make_pair(MachineType::UintPtr(), start),

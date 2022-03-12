@@ -43,8 +43,11 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
         ExternalConstant(
             ExternalReference::
                 mutable_big_int_absolute_add_and_canonicalize_function());
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
     CallCFunction(mutable_big_int_absolute_add_and_canonicalize,
                   MachineType::AnyTagged(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
                   std::make_pair(MachineType::AnyTagged(), result),
                   std::make_pair(MachineType::AnyTagged(), x),
                   std::make_pair(MachineType::AnyTagged(), y));
@@ -56,8 +59,11 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
         ExternalConstant(
             ExternalReference::
                 mutable_big_int_absolute_sub_and_canonicalize_function());
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
     CallCFunction(mutable_big_int_absolute_sub_and_canonicalize,
                   MachineType::AnyTagged(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
                   std::make_pair(MachineType::AnyTagged(), result),
                   std::make_pair(MachineType::AnyTagged(), x),
                   std::make_pair(MachineType::AnyTagged(), y));
@@ -67,8 +73,11 @@ class BigIntBuiltinsAssembler : public CodeStubAssembler {
     TNode<ExternalReference> mutable_big_int_absolute_compare =
         ExternalConstant(
             ExternalReference::mutable_big_int_absolute_compare_function());
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
     TNode<Int32T> result = UncheckedCast<Int32T>(
         CallCFunction(mutable_big_int_absolute_compare, MachineType::Int32(),
+                      std::make_pair(MachineType::Pointer(), isolate_ptr),
                       std::make_pair(MachineType::AnyTagged(), x),
                       std::make_pair(MachineType::AnyTagged(), y)));
     return result;

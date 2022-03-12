@@ -6340,7 +6340,12 @@ void Heap::ClearRecordedSlot(HeapObject object, ObjectSlot slot) {
 }
 
 // static
-int Heap::InsertIntoRememberedSetFromCode(MemoryChunk* chunk, Address slot) {
+int Heap::InsertIntoRememberedSetFromCode(Isolate* isolate, MemoryChunk* chunk,
+                                          Address slot) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
   RememberedSet<OLD_TO_NEW>::Insert<AccessMode::NON_ATOMIC>(chunk, slot);
   return 0;
 }
@@ -7222,6 +7227,11 @@ void Heap::RecordEphemeronKeyWrite(EphemeronHashTable table, Address slot) {
 void Heap::EphemeronKeyWriteBarrierFromCode(Address raw_object,
                                             Address key_slot_address,
                                             Isolate* isolate) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   EphemeronHashTable table = EphemeronHashTable::cast(Object(raw_object));
   MaybeObjectSlot key_slot(key_slot_address);
   MaybeObject maybe_key = *key_slot;

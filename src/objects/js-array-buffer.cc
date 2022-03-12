@@ -140,6 +140,7 @@ size_t JSArrayBuffer::GsabByteLength(Isolate* isolate,
   // in bounds checks to minimize the need for calling this function.
   DCHECK(FLAG_harmony_rab_gsab);
   DisallowGarbageCollection no_gc;
+  DisallowHandleAllocation no_handles;
   DisallowJavascriptExecution no_js(isolate);
   JSArrayBuffer buffer = JSArrayBuffer::cast(Object(raw_array_buffer));
   CHECK(buffer.is_resizable());

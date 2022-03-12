@@ -222,18 +222,17 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> ArrayConstructInitializeElements(
 // {raw_context}: Context pointer.
 // {raw_source}: JSArray pointer.
 // {raw_destination}: JSTypedArray pointer.
-void CopyFastNumberJSArrayElementsToTypedArray(Address raw_context,
-                                               Address raw_source,
-                                               Address raw_destination,
-                                               uintptr_t length,
-                                               uintptr_t offset);
+void CopyFastNumberJSArrayElementsToTypedArray(
+    Isolate* isolate, Address raw_context, Address raw_source,
+    Address raw_destination, uintptr_t length, uintptr_t offset);
 // {raw_source}, {raw_destination}: JSTypedArray pointers.
-void CopyTypedArrayElementsToTypedArray(Address raw_source,
+void CopyTypedArrayElementsToTypedArray(Isolate* isolate, Address raw_source,
                                         Address raw_destination,
                                         uintptr_t length, uintptr_t offset);
 // {raw_source}, {raw_destination}: JSTypedArray pointers.
-void CopyTypedArrayElementsSlice(Address raw_source, Address raw_destination,
-                                 uintptr_t start, uintptr_t end);
+void CopyTypedArrayElementsSlice(Isolate* isolate, Address raw_source,
+                                 Address raw_destination, uintptr_t start,
+                                 uintptr_t end);
 
 }  // namespace internal
 }  // namespace v8

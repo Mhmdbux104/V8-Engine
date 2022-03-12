@@ -844,40 +844,71 @@ FUNCTION_REFERENCE_WITH_TYPE(ieee754_tanh_function, base::ieee754::tanh,
 FUNCTION_REFERENCE_WITH_TYPE(ieee754_pow_function, base::ieee754::pow,
                              BUILTIN_FP_FP_CALL)
 
-void* libc_memchr(void* string, int character, size_t search_length) {
+void* libc_memchr(Isolate* isolate, void* string, int character,
+                  size_t search_length) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   return memchr(string, character, search_length);
 }
 
 FUNCTION_REFERENCE(libc_memchr_function, libc_memchr)
 
-void* libc_memcpy(void* dest, const void* src, size_t n) {
+void* libc_memcpy(Isolate* isolate, void* dest, const void* src, size_t n) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   return memcpy(dest, src, n);
 }
 
 FUNCTION_REFERENCE(libc_memcpy_function, libc_memcpy)
 
-void* libc_memmove(void* dest, const void* src, size_t n) {
+void* libc_memmove(Isolate* isolate, void* dest, const void* src, size_t n) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   return memmove(dest, src, n);
 }
 
 FUNCTION_REFERENCE(libc_memmove_function, libc_memmove)
 
-void* libc_memset(void* dest, int value, size_t n) {
+void* libc_memset(Isolate* isolate, void* dest, int value, size_t n) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   DCHECK_EQ(static_cast<byte>(value), value);
   return memset(dest, value, n);
 }
 
 FUNCTION_REFERENCE(libc_memset_function, libc_memset)
 
-void relaxed_memcpy(volatile base::Atomic8* dest,
+void relaxed_memcpy(Isolate* isolate, volatile base::Atomic8* dest,
                     volatile const base::Atomic8* src, size_t n) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   base::Relaxed_Memcpy(dest, src, n);
 }
 
 FUNCTION_REFERENCE(relaxed_memcpy_function, relaxed_memcpy)
 
-void relaxed_memmove(volatile base::Atomic8* dest,
+void relaxed_memmove(Isolate* isolate, volatile base::Atomic8* dest,
                      volatile const base::Atomic8* src, size_t n) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   base::Relaxed_Memmove(dest, src, n);
 }
 
@@ -918,19 +949,34 @@ ExternalReference ExternalReference::search_string_raw_two_two() {
 
 namespace {
 
-void StringWriteToFlatOneByte(Address source, uint8_t* sink, int32_t start,
-                              int32_t length) {
+void StringWriteToFlatOneByte(Isolate* isolate, Address source, uint8_t* sink,
+                              int32_t start, int32_t length) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   return String::WriteToFlat<uint8_t>(String::cast(Object(source)), sink, start,
                                       length);
 }
 
-void StringWriteToFlatTwoByte(Address source, uint16_t* sink, int32_t start,
-                              int32_t length) {
+void StringWriteToFlatTwoByte(Isolate* isolate, Address source, uint16_t* sink,
+                              int32_t start, int32_t length) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   return String::WriteToFlat<uint16_t>(String::cast(Object(source)), sink,
                                        start, length);
 }
 
-const uint8_t* ExternalOneByteStringGetChars(Address string) {
+const uint8_t* ExternalOneByteStringGetChars(Isolate* isolate, Address string) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   PtrComprCageBase cage_base = GetPtrComprCageBaseFromOnHeapAddress(string);
   // The following CHECK is a workaround to prevent a CFI bug where
   // ExternalOneByteStringGetChars() and ExternalTwoByteStringGetChars() are
@@ -940,7 +986,13 @@ const uint8_t* ExternalOneByteStringGetChars(Address string) {
   CHECK(Object(string).IsExternalOneByteString(cage_base));
   return ExternalOneByteString::cast(Object(string)).GetChars(cage_base);
 }
-const uint16_t* ExternalTwoByteStringGetChars(Address string) {
+const uint16_t* ExternalTwoByteStringGetChars(Isolate* isolate,
+                                              Address string) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   PtrComprCageBase cage_base = GetPtrComprCageBaseFromOnHeapAddress(string);
   // The following CHECK is a workaround to prevent a CFI bug where
   // ExternalOneByteStringGetChars() and ExternalTwoByteStringGetChars() are
@@ -980,6 +1032,9 @@ FUNCTION_REFERENCE(jsreceiver_create_identity_hash,
 
 static uint32_t ComputeSeededIntegerHash(Isolate* isolate, int32_t key) {
   DisallowGarbageCollection no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   return ComputeSeededHash(static_cast<uint32_t>(key), HashSeed(isolate));
 }
 
@@ -1016,7 +1071,13 @@ FUNCTION_REFERENCE(check_object_type, CheckObjectType)
 
 #ifdef V8_INTL_SUPPORT
 
-static Address ConvertOneByteToLower(Address raw_src, Address raw_dst) {
+static Address ConvertOneByteToLower(Isolate* isolate, Address raw_src,
+                                     Address raw_dst) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   String src = String::cast(Object(raw_src));
   String dst = String::cast(Object(raw_dst));
   return Intl::ConvertOneByteToLower(src, dst).ptr();
@@ -1366,8 +1427,14 @@ IF_TSAN(FUNCTION_REFERENCE, tsan_relaxed_load_function_32_bits,
 IF_TSAN(FUNCTION_REFERENCE, tsan_relaxed_load_function_64_bits,
         tsan_relaxed_load_64_bits)
 
-static int EnterMicrotaskContextWrapper(HandleScopeImplementer* hsi,
+static int EnterMicrotaskContextWrapper(Isolate* isolate,
+                                        HandleScopeImplementer* hsi,
                                         Address raw_context) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   Context context = Context::cast(Object(raw_context));
   hsi->EnterMicrotaskContext(context);
   return 0;

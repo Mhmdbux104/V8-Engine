@@ -109,8 +109,12 @@ TNode<IntPtrT> StringBuiltinsAssembler::SearchOneByteInOneByteString(
       Unsigned(IntPtrSub(subject_length, start_position));
   const TNode<ExternalReference> memchr =
       ExternalConstant(ExternalReference::libc_memchr_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   const TNode<RawPtrT> result_address = UncheckedCast<RawPtrT>(
       CallCFunction(memchr, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), isolate_ptr),
                     std::make_pair(MachineType::Pointer(), subject_start_ptr),
                     std::make_pair(MachineType::IntPtr(), search_byte),
                     std::make_pair(MachineType::UintPtr(), search_length)));

@@ -4778,7 +4778,11 @@ void CodeStubAssembler::FillFixedArrayWithSmiZero(TNode<FixedArray> array,
   TNode<ExternalReference> memset =
       ExternalConstant(ExternalReference::libc_memset_function());
   STATIC_ASSERT(kSizetSize == kIntptrSize);
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memset, MachineType::Pointer(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
                 std::make_pair(MachineType::Pointer(), backing_store),
                 std::make_pair(MachineType::IntPtr(), IntPtrConstant(0)),
                 std::make_pair(MachineType::UintPtr(), byte_length));
@@ -4800,7 +4804,12 @@ void CodeStubAssembler::FillFixedDoubleArrayWithZero(
   TNode<ExternalReference> memset =
       ExternalConstant(ExternalReference::libc_memset_function());
   STATIC_ASSERT(kSizetSize == kIntptrSize);
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memset, MachineType::Pointer(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::Pointer(), backing_store),
                 std::make_pair(MachineType::IntPtr(), IntPtrConstant(0)),
                 std::make_pair(MachineType::UintPtr(), byte_length));
@@ -4863,7 +4872,12 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
                 ElementOffsetFromIndex(src_index, kind, fa_base_data_offset));
   TNode<ExternalReference> memmove =
       ExternalConstant(ExternalReference::libc_memmove_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memmove, MachineType::Pointer(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::Pointer(), target_data_ptr),
                 std::make_pair(MachineType::Pointer(), source_data_ptr),
                 std::make_pair(MachineType::UintPtr(), source_byte_length));
@@ -4958,7 +4972,12 @@ void CodeStubAssembler::CopyElements(ElementsKind kind,
       IntPtrAdd(dst_elements_intptr, dst_offset_start);
   TNode<ExternalReference> memcpy =
       ExternalConstant(ExternalReference::libc_memcpy_function());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(memcpy, MachineType::Pointer(),
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::Pointer(), dst_data_ptr),
                 std::make_pair(MachineType::Pointer(), source_data_ptr),
                 std::make_pair(MachineType::UintPtr(), source_byte_length));
@@ -8121,7 +8140,12 @@ void CodeStubAssembler::StringWriteToFlatOneByte(TNode<String> source,
                                                  TNode<Int32T> length) {
   TNode<ExternalReference> function =
       ExternalConstant(ExternalReference::string_write_to_flat_one_byte());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(function, base::nullopt,
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::AnyTagged(), source),
                 std::make_pair(MachineType::Pointer(), sink),
                 std::make_pair(MachineType::Int32(), start),
@@ -8134,7 +8158,12 @@ void CodeStubAssembler::StringWriteToFlatTwoByte(TNode<String> source,
                                                  TNode<Int32T> length) {
   TNode<ExternalReference> function =
       ExternalConstant(ExternalReference::string_write_to_flat_two_byte());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   CallCFunction(function, base::nullopt,
+                std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                 std::make_pair(MachineType::AnyTagged(), source),
                 std::make_pair(MachineType::Pointer(), sink),
                 std::make_pair(MachineType::Int32(), start),
@@ -8145,8 +8174,13 @@ TNode<RawPtr<Uint8T>> CodeStubAssembler::ExternalOneByteStringGetChars(
     TNode<ExternalOneByteString> string) {
   TNode<ExternalReference> function =
       ExternalConstant(ExternalReference::external_one_byte_string_get_chars());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   return UncheckedCast<RawPtr<Uint8T>>(
       CallCFunction(function, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                     std::make_pair(MachineType::AnyTagged(), string)));
 }
 
@@ -8154,8 +8188,13 @@ TNode<RawPtr<Uint16T>> CodeStubAssembler::ExternalTwoByteStringGetChars(
     TNode<ExternalTwoByteString> string) {
   TNode<ExternalReference> function =
       ExternalConstant(ExternalReference::external_two_byte_string_get_chars());
+  TNode<ExternalReference> isolate_ptr =
+      ExternalConstant(ExternalReference::isolate_address(isolate()));
+
   return UncheckedCast<RawPtr<Uint16T>>(
       CallCFunction(function, MachineType::Pointer(),
+                    std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                     std::make_pair(MachineType::AnyTagged(), string)));
 }
 
@@ -15625,8 +15664,12 @@ TNode<SwissNameDictionary> CodeStubAssembler::CopySwissNameDictionary(
     TNode<IntPtrT> new_ctrl_table_start_ptr = IntPtrAdd(
         new_table_address_with_tag, ctrl_table_start_offset_minus_tag);
 
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
+
     CallCFunction(
         memcpy, MachineType::Pointer(),
+        std::make_pair(MachineType::Pointer(), isolate_ptr),
         std::make_pair(MachineType::Pointer(), new_ctrl_table_start_ptr),
         std::make_pair(MachineType::Pointer(), old_ctrl_table_start_ptr),
         std::make_pair(MachineType::UintPtr(), ctrl_table_size_bytes));
@@ -15666,7 +15709,12 @@ TNode<SwissNameDictionary> CodeStubAssembler::CopySwissNameDictionary(
         IntPtrAdd(new_meta_table_address_with_tag,
                   IntPtrConstant(ByteArray::kHeaderSize - kHeapObjectTag));
 
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
+
     CallCFunction(memcpy, MachineType::Pointer(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
+
                   std::make_pair(MachineType::Pointer(), new_data_start),
                   std::make_pair(MachineType::Pointer(), old_data_start),
                   std::make_pair(MachineType::UintPtr(), meta_table_size));

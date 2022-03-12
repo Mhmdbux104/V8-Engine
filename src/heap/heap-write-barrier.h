@@ -55,7 +55,8 @@ class V8_EXPORT_PRIVATE WriteBarrier {
   static inline void Marking(JSArrayBuffer host, ArrayBufferExtension*);
   static inline void Marking(DescriptorArray, int number_of_own_descriptors);
   // It is invoked from generated code and has to take raw addresses.
-  static int MarkingFromCode(Address raw_host, Address raw_slot);
+  static int MarkingFromCode(Isolate* isolate, Address raw_host,
+                             Address raw_slot);
   // Invoked from global handles where no host object is available.
   static inline void MarkingFromGlobalHandle(Object value);
   static inline void MarkingFromInternalFields(JSObject host);

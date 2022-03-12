@@ -191,10 +191,13 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
     BIND(&slow_path);
     {
+      TNode<ExternalReference> isolate_ptr =
+          ExternalConstant(ExternalReference::isolate_address(isolate()));
       TNode<ExternalReference> function =
           ExternalConstant(ExternalReference::insert_remembered_set_function());
       CallCFunctionWithCallerSavedRegisters(
           function, MachineTypeOf<Int32T>::value, fp_mode,
+          std::make_pair(MachineType::Pointer(), isolate_ptr),
           std::make_pair(MachineTypeOf<IntPtrT>::value, page),
           std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
       Goto(&next);
@@ -338,8 +341,11 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
           ExternalReference::write_barrier_marking_from_code_function());
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
+      TNode<ExternalReference> isolate_ptr =
+          ExternalConstant(ExternalReference::isolate_address(isolate()));
       CallCFunctionWithCallerSavedRegisters(
           function, MachineTypeOf<Int32T>::value, fp_mode,
+          std::make_pair(MachineType::Pointer(), isolate_ptr),
           std::make_pair(MachineTypeOf<IntPtrT>::value, object),
           std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
       Goto(&next);
@@ -512,8 +518,10 @@ class TSANSeqCstStoreCodeStubAssembler : public CodeStubAssembler {
     auto address = UncheckedParameter<IntPtrT>(TSANStoreDescriptor::kAddress);
     TNode<IntPtrT> value = BitcastTaggedToWord(
         UncheckedParameter<Object>(TSANStoreDescriptor::kValue));
+
     CallCFunctionWithCallerSavedRegisters(
         function, MachineType::Int32(), fp_mode,
+
         std::make_pair(MachineType::IntPtr(), address),
         std::make_pair(MachineType::IntPtr(), value));
     Return(UndefinedConstant());
@@ -571,8 +579,10 @@ class TSANRelaxedLoadCodeStubAssembler : public CodeStubAssembler {
   void GenerateTSANRelaxedLoad(SaveFPRegsMode fp_mode, int size) {
     TNode<ExternalReference> function = GetExternalReference(size);
     auto address = UncheckedParameter<IntPtrT>(TSANLoadDescriptor::kAddress);
+
     CallCFunctionWithCallerSavedRegisters(
         function, MachineType::Int32(), fp_mode,
+
         std::make_pair(MachineType::IntPtr(), address));
     Return(UndefinedConstant());
   }

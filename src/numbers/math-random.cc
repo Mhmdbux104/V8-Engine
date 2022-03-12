@@ -35,6 +35,9 @@ void MathRandom::ResetContext(Context native_context) {
 Address MathRandom::RefillCache(Isolate* isolate, Address raw_native_context) {
   Context native_context = Context::cast(Object(raw_native_context));
   DisallowGarbageCollection no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   PodArray<State> pod =
       PodArray<State>::cast(native_context.math_random_state());
   State state = pod.get(0);
