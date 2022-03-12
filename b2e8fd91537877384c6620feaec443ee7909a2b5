@@ -16,6 +16,57 @@
       "message": "Thanks for the comments!",
       "revId": "b2e8fd91537877384c6620feaec443ee7909a2b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6152f4fc_1011fc23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-12T13:25:17Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "b2e8fd91537877384c6620feaec443ee7909a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6c85925_e51b379e",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-12T13:25:17Z",
+      "side": 1,
+      "message": "Please remove this one too.",
+      "revId": "b2e8fd91537877384c6620feaec443ee7909a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb426d7_319528d7",
+        "filename": "test/mjsunit/regress/regress-binary-bitwise-bigint-smi-mix-opt-depot.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-12T13:25:17Z",
+      "side": 1,
+      "message": "You can just remove the try/catch block.",
+      "revId": "b2e8fd91537877384c6620feaec443ee7909a2b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
