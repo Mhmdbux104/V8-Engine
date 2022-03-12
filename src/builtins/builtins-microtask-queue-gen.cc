@@ -438,7 +438,11 @@ void MicrotaskQueueBuiltinsAssembler::EnterMicrotaskContext(
   {
     TNode<ExternalReference> function =
         ExternalConstant(ExternalReference::call_enter_context_function());
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
+
     CallCFunction(function, MachineType::Int32(),
+                  std::make_pair(MachineType::Pointer(), isolate_ptr),
                   std::make_pair(MachineType::Pointer(), hsi),
                   std::make_pair(MachineType::Pointer(),
                                  BitcastTaggedToWord(native_context)));

@@ -80,7 +80,13 @@ void WriteBarrier::MarkingSlow(Heap* heap, DescriptorArray descriptor_array,
   marking_barrier->Write(descriptor_array, number_of_own_descriptors);
 }
 
-int WriteBarrier::MarkingFromCode(Address raw_host, Address raw_slot) {
+int WriteBarrier::MarkingFromCode(Isolate* isolate, Address raw_host,
+                                  Address raw_slot) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   HeapObject host = HeapObject::cast(Object(raw_host));
   MaybeObjectSlot slot(raw_slot);
   Address value = (*slot).ptr();

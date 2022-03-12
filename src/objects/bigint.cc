@@ -1596,8 +1596,13 @@ void BigIntBase::BigIntBasePrint(std::ostream& os) {
 }
 #endif  // OBJECT_PRINT
 
-void MutableBigInt_AbsoluteAddAndCanonicalize(Address result_addr,
+void MutableBigInt_AbsoluteAddAndCanonicalize(Isolate* isolate,
+                                              Address result_addr,
                                               Address x_addr, Address y_addr) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
   BigInt x = BigInt::cast(Object(x_addr));
   BigInt y = BigInt::cast(Object(y_addr));
   MutableBigInt result = MutableBigInt::cast(Object(result_addr));
@@ -1606,15 +1611,26 @@ void MutableBigInt_AbsoluteAddAndCanonicalize(Address result_addr,
   MutableBigInt::Canonicalize(result);
 }
 
-int32_t MutableBigInt_AbsoluteCompare(Address x_addr, Address y_addr) {
+int32_t MutableBigInt_AbsoluteCompare(Isolate* isolate, Address x_addr,
+                                      Address y_addr) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   BigInt x = BigInt::cast(Object(x_addr));
   BigInt y = BigInt::cast(Object(y_addr));
 
   return bigint::Compare(GetDigits(x), GetDigits(y));
 }
 
-void MutableBigInt_AbsoluteSubAndCanonicalize(Address result_addr,
+void MutableBigInt_AbsoluteSubAndCanonicalize(Isolate* isolate,
+                                              Address result_addr,
                                               Address x_addr, Address y_addr) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
   BigInt x = BigInt::cast(Object(x_addr));
   BigInt y = BigInt::cast(Object(y_addr));
   MutableBigInt result = MutableBigInt::cast(Object(result_addr));

@@ -5213,11 +5213,14 @@ MaybeHandle<Object> ArrayConstructInitializeElements(
   return array;
 }
 
-void CopyFastNumberJSArrayElementsToTypedArray(Address raw_context,
-                                               Address raw_source,
-                                               Address raw_destination,
-                                               uintptr_t length,
-                                               uintptr_t offset) {
+void CopyFastNumberJSArrayElementsToTypedArray(
+    Isolate* isolate, Address raw_context, Address raw_source,
+    Address raw_destination, uintptr_t length, uintptr_t offset) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   Context context = Context::cast(Object(raw_context));
   JSArray source = JSArray::cast(Object(raw_source));
   JSTypedArray destination = JSTypedArray::cast(Object(raw_destination));
@@ -5236,9 +5239,14 @@ void CopyFastNumberJSArrayElementsToTypedArray(Address raw_context,
   }
 }
 
-void CopyTypedArrayElementsToTypedArray(Address raw_source,
+void CopyTypedArrayElementsToTypedArray(Isolate* isolate, Address raw_source,
                                         Address raw_destination,
                                         uintptr_t length, uintptr_t offset) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   JSTypedArray source = JSTypedArray::cast(Object(raw_source));
   JSTypedArray destination = JSTypedArray::cast(Object(raw_destination));
 
@@ -5256,8 +5264,14 @@ void CopyTypedArrayElementsToTypedArray(Address raw_source,
   }
 }
 
-void CopyTypedArrayElementsSlice(Address raw_source, Address raw_destination,
-                                 uintptr_t start, uintptr_t end) {
+void CopyTypedArrayElementsSlice(Isolate* isolate, Address raw_source,
+                                 Address raw_destination, uintptr_t start,
+                                 uintptr_t end) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   JSTypedArray source = JSTypedArray::cast(Object(raw_source));
   JSTypedArray destination = JSTypedArray::cast(Object(raw_destination));
 

@@ -195,6 +195,9 @@ Code Deoptimizer::FindDeoptimizingCode(Address addr) {
 Deoptimizer* Deoptimizer::New(Address raw_function, DeoptimizeKind kind,
                               unsigned deopt_exit_index, Address from,
                               int fp_to_sp_delta, Isolate* isolate) {
+  // Called through CallCFunction.
+  DisallowJavascriptExecution no_js(isolate);
+
   JSFunction function = JSFunction::cast(Object(raw_function));
   Deoptimizer* deoptimizer = new Deoptimizer(
       isolate, function, kind, deopt_exit_index, from, fp_to_sp_delta);
@@ -457,6 +460,12 @@ void Deoptimizer::DeoptimizeFunction(JSFunction function, Code code) {
 }
 
 void Deoptimizer::ComputeOutputFrames(Deoptimizer* deoptimizer) {
+  Isolate* isolate = deoptimizer->isolate();
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   deoptimizer->DoComputeOutputFrames();
 }
 
