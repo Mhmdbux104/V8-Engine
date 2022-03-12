@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da70b042_c64d7a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-12T08:54:40Z",
+      "side": 1,
+      "message": "Here is the benchmark result from the reported issue\nBenchmark code\n```\nconst str \u003d [\n  \u0027hello world\u0027,\n  \u0027foo bar\u0027,\n  \u0027I am 5 miles away of \"the\" nicest thing!\u0027,\n  \u0027hello \u0027.repeat(1000)\n];\nconst start \u003d [\u0027h\u0027, \u0027f\u0027, \u0027hello\u0027, \u0027I am 5 miles\u0027, \u0027hello.\u0027, \u0027he\u0027];\n\nfunction loopChars(str, start) {\n  if (str.length \u003c start.length) {\n    return 0;\n  }\n  for (var i \u003d 0; i \u003c start.length; i++) {\n    if (str[i] !\u003d\u003d start[i]) {\n      return 0;\n    }\n  }\n  return 1;\n}\n\nfunction startsWith(str, start) {\n  if (str.startsWith(start)) {\n    return 1;\n  }\n  return 0;\n}\n\nfunction bench(fn) {\n  console.time(fn.name);\n  let count \u003d 0;\n  for (let i \u003d 0; i \u003c 1e8; i++) {\n    count +\u003d fn(str[i % str.length], start[i % start.length]);\n  }\n  console.timeEnd(fn.name);\n  return count;\n}\n\nfor (let i \u003d 0; i \u003c 3; i++) {\n  bench(loopChars);\n  bench(startsWith);\n}\n\n```\n\nBenchmark command\n```\n./out/x64.release/d8 test.js\n```\n\nBenchmark result\n```\nconsole.timeEnd: loopChars, 1020.341000\nconsole.timeEnd: startsWith, 1309.881000\nconsole.timeEnd: loopChars, 1213.104000\nconsole.timeEnd: startsWith, 1170.002000\nconsole.timeEnd: loopChars, 1196.205000\nconsole.timeEnd: startsWith, 1173.813000\n```",
+      "revId": "f819ecfebb93c31a01ff752d99a024b9ef56ad99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
