@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9201ede_90727c6d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:18:38Z",
+      "side": 1,
+      "message": "Please clarify the message; my understanding is this CL does two things: 1) fix the cmpq in TestMoveSmi (should be cmp_tagged), and 2) optimize Move(Register, Smi) for 31-bit negative smis.",
+      "revId": "778b67debe289026c4a87b9e8762f797ea7e999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621e0ade_8d22668d",
+        "filename": "test/cctest/test-macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:18:38Z",
+      "side": 1,
+      "message": "Suggestion: cmp_tagged to remove the #ifdef",
+      "revId": "778b67debe289026c4a87b9e8762f797ea7e999c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
