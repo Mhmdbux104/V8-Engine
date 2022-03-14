@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37574f7c_ea6c7272",
+        "filename": "src/common/operation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46abcd83_72254dbd",
+      "revId": "fe5cd88156a727ac99a78a8909c4a55116e2002b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c552931c_69ebece5",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-14T12:34:02Z",
       "side": 1,
       "message": "_LIST? Also for UNARY, COMPARISON, and just OPERATIONS.",
+      "revId": "fe5cd88156a727ac99a78a8909c4a55116e2002b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72346d10_ac60f674",
+        "filename": "src/common/operation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:59:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c552931c_69ebece5",
       "revId": "fe5cd88156a727ac99a78a8909c4a55116e2002b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
