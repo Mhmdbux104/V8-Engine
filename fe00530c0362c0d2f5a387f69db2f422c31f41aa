@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54762416_31f4ee6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-14T21:19:06Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47980334_d718de37",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-14T21:19:06Z",
+      "side": 1,
+      "message": "Please update tools/process-wasm-compilation-times.py to deal with this changed output. A minimal set of changes might be:\n- in line 73/74, update the comment\n- in line 78/79, update the indices\n- after line 112, add `if words[1] !\u003d \"function\": continue`\n\n(That script also demonstrates how one can get by without having TF compilation dump the bodysize, but I don\u0027t mind adding that here.)",
+      "range": {
+        "startLine": 3220,
+        "startChar": 41,
+        "endLine": 3220,
+        "endChar": 49
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d16b57_6dc6daa1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-14T21:19:06Z",
+      "side": 1,
+      "message": "With your changes, it\u0027s the maximum now. Is that intentional? If so, please update this comment.",
+      "range": {
+        "startLine": 2049,
+        "startChar": 7,
+        "endLine": 2049,
+        "endChar": 14
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d611f7ff_1b7ec220",
+        "filename": "tools/wasm/code-size-factors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-14T21:19:06Z",
+      "side": 1,
+      "message": "nit: I recently learned that the cool kids nowadays use [\"f-strings\"](https://docs.python.org/3/reference/lexical_analysis.html#f-strings), in this case:\n\n  print(f\"No values for {name}\")\n\nI don\u0027t feel strongly about it, and we certainly have lots of legacy non-f-string Python code in the repository. But we could consider writing new code the modern way.",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
