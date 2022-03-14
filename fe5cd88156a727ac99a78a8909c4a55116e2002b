@@ -16,6 +16,40 @@
       "message": "Thanks Leszek and Jakob!",
       "revId": "fe5cd88156a727ac99a78a8909c4a55116e2002b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46abcd83_72254dbd",
+        "filename": "src/common/operation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T12:34:02Z",
+      "side": 1,
+      "message": "What\u0027s `_` used for, and why choose the name `_` instead of a real name? For me, picking `_` implies that the parameter is unused. \n\nIt\u0027s also super confusing that the uses of OPERATIONS_GENERATOR pass \u0027V\u0027 as the second arg, but the OPERATIONS_GENERATOR itself has V as the first param and `_` as the second param.\n\nNote that V also has a third meaning in OPERATIONS_SIMPLE_NAME... \n\nIn general IMO the macro infrastructure built here is too complex for the problems it solves. What about just simple, flat lists:\n\n ARITHMETIC_OPERATIONS_LIST(V)\n UNARY_OPERATIONS_LIST(V)\n COMPARISON_OPERATIONS_LIST(V)\n OPERATIONS_LIST(V)",
+      "revId": "fe5cd88156a727ac99a78a8909c4a55116e2002b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c552931c_69ebece5",
+        "filename": "src/common/operation.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T12:34:02Z",
+      "side": 1,
+      "message": "_LIST? Also for UNARY, COMPARISON, and just OPERATIONS.",
+      "revId": "fe5cd88156a727ac99a78a8909c4a55116e2002b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
