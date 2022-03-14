@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46e5fc7_d1d73e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-14T22:06:00Z",
+      "side": 1,
+      "message": "I\u0027m sympathetic to the general aim to document and enforce limitations. That said, I\u0027m not convinced this CL in its current form is solving a concrete problem: as mlippautz pointed out, the fact that anything in external-reference.cc must not allocate is well-known, and even for functions in other files, taking `Address raw_object` parameters is a pretty clear indicator. Is there any evidence of actual bugs that would have been prevented by this patch?\n\nI\u0027m opposed to adding additional `Isolate*` parameters just for `Disallow*` scopes -- the whole point of `CallCFunction` calls is that they have as little overhead as possible. So I\u0027d drop the `DisallowJavascriptExecution` scopes. (Maybe we could get a similar effect by having `Invoke` DCHECK that heap allocation (in addition to JS execution) is allowed? I haven\u0027t looked into it more deeply, so I\u0027m not sure whether that\u0027s feasible.)\n\nI\u0027m fine with adding `DisallowHeapAllocation` in cases where it isn\u0027t obvious. For a one-liner like `return memchr(...)`, it\u0027s pretty obvious that there\u0027s no allocation happening there, so adding the annotation there doesn\u0027t add much value, I think.\n\nWhat\u0027s the purpose of adding `DisallowHandleAllocation`? What would break if one of those functions did allocate a handle?",
+      "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
