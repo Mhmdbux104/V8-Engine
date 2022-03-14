@@ -16,6 +16,29 @@
       "message": "Hi Jakob, Leszek, Tobias,\n\nI submitted a new patch to refine the patch \"[runtime-profiler] Use the OSR cache earlier if enter loop range of OSR cache\" https://chromium-review.googlesource.com/c/v8/v8/+/3379240 which can fix some regression of crbug.com/1304870 in https://chromium-review.googlesource.com/c/v8/v8/+/3521186, and submitted Patchset 2 which can fix other regression of crbug.com/1304870.\nCould you please have a review?",
       "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e644a1e7_4e725775",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-14T12:52:50Z",
+      "side": 1,
+      "message": "Can you explain how this change fixes the regression? My understanding was that checking this inside the loop was the correct check.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 7
+      },
+      "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
