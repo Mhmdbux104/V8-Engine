@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f80a1ed_dba6ba5d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2c2cb8_32f51cbd",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "061257a9_2cf7dc98",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-03-14T11:07:21Z",
       "side": 1,
       "message": "nit: Why not spell out \u0027operation\u0027? Still fits on one line..",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62c42c62_68d6d782",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "061257a9_2cf7dc98",
       "revId": "6a22d2351514d15726855ed7ef92785799161302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "945c2f06_d9a3f879",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:10:51Z",
+      "side": 1,
+      "message": "Discussed offline. We\u0027re not using the *using* trick, each operation is an opaque Node. AddNewOperationNode gets an Operation enum and transforms it to the correspondent Node.",
+      "parentUuid": "421b2373_734fb36d",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be09e967_324cea34",
@@ -109,6 +169,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96640099_550acd0a",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be09e967_324cea34",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53930d30_d3ef525c",
@@ -122,6 +200,24 @@
       "writtenOn": "2022-03-14T11:07:21Z",
       "side": 1,
       "message": "Do we need these explicit overrides? If we remove them, won\u0027t the Base functions be used automatically?",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2f85b8_098aed44",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-14T12:10:51Z",
+      "side": 1,
+      "message": "Unfortunately not, as I explained in my previous comment, we cannot use the methods in BinaryWithFeedbackNode without an explicit template declaration (in both header and cc). It is easier IMO to define it here with implicit template instantiation.",
+      "parentUuid": "53930d30_d3ef525c",
       "revId": "6a22d2351514d15726855ed7ef92785799161302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
