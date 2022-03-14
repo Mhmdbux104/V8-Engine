@@ -16,6 +16,23 @@
       "message": "Similar deal as before:\n\njkummerow@ for main review\n\nmlippautz@ for src/base/\n\nPTAL, thank you!",
       "revId": "cad37827b7fe3779b6a463aff9b192f7b2a3f9d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b42b96_b6ccc4ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-14T10:30:42Z",
+      "side": 1,
+      "message": "base/ lgtm, didn\u0027t look at the rest",
+      "revId": "cad37827b7fe3779b6a463aff9b192f7b2a3f9d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
