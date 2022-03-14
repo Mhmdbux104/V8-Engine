@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9775013_e88567b7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-14T15:00:30Z",
+      "side": 1,
+      "message": "Which type is this? Would it make sense to explicitly use Range(0,1) here?",
+      "range": {
+        "startLine": 3551,
+        "startChar": 42,
+        "endLine": 3551,
+        "endChar": 61
+      },
+      "revId": "cbe998ace063c1218274a398ebb2b58d8d33058a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3531a1d4_7432ee77",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-14T15:00:30Z",
+      "side": 1,
+      "message": "Also here, I\u0027m a bit worried that a wrong type sneaks in here. Maybe it would be better to describe the semantics of the lost operation in the hint? If this type is smaller than Type::Number(), I\u0027m pretty sure we\u0027re losing information here that cannot be verified later.",
+      "range": {
+        "startLine": 3565,
+        "startChar": 44,
+        "endLine": 3565,
+        "endChar": 63
+      },
+      "revId": "cbe998ace063c1218274a398ebb2b58d8d33058a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
