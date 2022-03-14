@@ -33,7 +33,7 @@ class CommonOperatorReducerTest : public GraphTest {
     MachineOperatorBuilder machine(zone(), MachineType::PointerRepresentation(),
                                    flags);
     CommonOperatorReducer reducer(editor, graph(), &broker, common(), &machine,
-                                  zone());
+                                  zone(), false);
     return reducer.Reduce(node);
   }
 
