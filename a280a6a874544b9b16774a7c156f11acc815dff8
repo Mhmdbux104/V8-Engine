@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0e800c_2dc76fa8",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-14T15:00:56Z",
+      "side": 1,
+      "message": "nit: why not best \u003d reg?",
+      "range": {
+        "startLine": 650,
+        "startChar": 6,
+        "endLine": 650,
+        "endChar": 37
+      },
+      "revId": "a280a6a874544b9b16774a7c156f11acc815dff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77196762_30e6750d",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-14T15:00:56Z",
+      "side": 1,
+      "message": "short comment that nodes present in multiple registers can be cheaply freed out of one of them?",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 652,
+        "endChar": 5
+      },
+      "revId": "a280a6a874544b9b16774a7c156f11acc815dff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
