@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9544909b_62e9672a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-14T08:27:12Z",
+      "side": 1,
+      "message": "Hi Jakob, Leszek, Tobias,\n\nCould you please have a review?\nThe patch \"[compiler] Don\u0027t remove OSR code cache if deopt at out of loop\" https://chromium-review.googlesource.com/c/v8/v8/+/3494981 exposed potential defect of the patch \"[runtime-profiler] Use the OSR cache earlier if enter loop range of OSR cache\" https://chromium-review.googlesource.com/c/v8/v8/+/3379240. This patch fixed the potential defect which is also some regression of crbug.com/1304870.\ne.g. JetStream2 case hash-map js function run has 3 nesting loops, before the patch \"[compiler] Don\u0027t remove OSR code cache if deopt at out of loop\", there is not multiple OSR caches situation, after the patch \"[compiler] Don\u0027t remove OSR code cache if deopt at out of loop\", all the 3 OSR caches for the 3 nesting loops are kept in the first round, then in the second round, only the first OSR cache can be early used because of not setting optimization marker, this patch makes all the 3 OSR caches can be early used.\n",
+      "revId": "77677e7a2972ec76df90b64dbbf329c92f020e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
