@@ -693,6 +693,11 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
 // static
 Address StringTable::TryStringToIndexOrLookupExisting(Isolate* isolate,
                                                       Address raw_string) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   String string = String::cast(Object(raw_string));
   if (string.IsInternalizedString()) {
     // string could be internalized, if the string table is shared and another

@@ -191,10 +191,13 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
 
     BIND(&slow_path);
     {
+      TNode<ExternalReference> isolate_ptr =
+          ExternalConstant(ExternalReference::isolate_address(isolate()));
       TNode<ExternalReference> function =
           ExternalConstant(ExternalReference::insert_remembered_set_function());
       CallCFunctionWithCallerSavedRegisters(
           function, MachineTypeOf<Int32T>::value, fp_mode,
+          std::make_pair(MachineType::Pointer(), isolate_ptr),
           std::make_pair(MachineTypeOf<IntPtrT>::value, page),
           std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
       Goto(&next);
@@ -338,8 +341,11 @@ class WriteBarrierCodeStubAssembler : public CodeStubAssembler {
           ExternalReference::write_barrier_marking_from_code_function());
       TNode<IntPtrT> object = BitcastTaggedToWord(
           UncheckedParameter<Object>(WriteBarrierDescriptor::kObject));
+      TNode<ExternalReference> isolate_ptr =
+          ExternalConstant(ExternalReference::isolate_address(isolate()));
       CallCFunctionWithCallerSavedRegisters(
           function, MachineTypeOf<Int32T>::value, fp_mode,
+          std::make_pair(MachineType::Pointer(), isolate_ptr),
           std::make_pair(MachineTypeOf<IntPtrT>::value, object),
           std::make_pair(MachineTypeOf<IntPtrT>::value, slot));
       Goto(&next);

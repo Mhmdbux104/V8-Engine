@@ -117,9 +117,12 @@ TF_BUILTIN(StringToLowerCaseIntl, IntlBuiltinsAssembler) {
 
     MachineType type_tagged = MachineType::AnyTagged();
 
+    TNode<ExternalReference> isolate_ptr =
+        ExternalConstant(ExternalReference::isolate_address(isolate()));
     const TNode<String> result = CAST(CallCFunction(
-        function_addr, type_tagged, std::make_pair(type_tagged, src),
-        std::make_pair(type_tagged, dst)));
+        function_addr, type_tagged,
+        std::make_pair(MachineType::Pointer(), isolate_ptr),
+        std::make_pair(type_tagged, src), std::make_pair(type_tagged, dst)));
 
     Return(result);
   }

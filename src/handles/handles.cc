@@ -124,6 +124,11 @@ Address* HandleScope::Extend(Isolate* isolate) {
 }
 
 void HandleScope::DeleteExtensions(Isolate* isolate) {
+  // Called through CallCFunction.
+  DisallowHeapAllocation no_gc;
+  DisallowHandleAllocation no_handles;
+  DisallowJavascriptExecution no_js(isolate);
+
   HandleScopeData* current = isolate->handle_scope_data();
   isolate->handle_scope_implementer()->DeleteExtensions(current->limit);
 }
