@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b78ecd3a_1fcc433f",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-14T13:56:36Z",
+      "side": 1,
+      "message": "I do mean the `owns_zone_` member too, I was visualising it as CanonicalHandleScopeForOptimization doing a last minute \"steal\" of the Zone and IdentityMap.\n\nThe `virtual` argument was more about relying on the composition of these destructors\u0027 behaviours, rather than special casing behaviour in one destructor vs another.",
+      "parentUuid": "3f7a637f_a8b7bd7e",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 34
+      },
+      "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87947ce2_f86cb4bd",
         "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
         "patchSetId": 4
