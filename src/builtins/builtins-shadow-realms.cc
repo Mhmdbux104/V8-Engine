@@ -112,7 +112,7 @@ MaybeHandle<Object> GetWrappedValue(Isolate* isolate, Handle<Object> value,
 // https://tc39.es/proposal-shadowrealm/#sec-shadowrealm.prototype.evaluate
 BUILTIN(ShadowRealmPrototypeEvaluate) {
   HandleScope scope(isolate);
-
+  printf("Hello\n");
   Handle<Object> source_text = args.atOrUndefined(isolate, 1);
   // 1. Let O be this value.
   Handle<Object> receiver = args.receiver();
