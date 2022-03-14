@@ -16,6 +16,24 @@
       "message": "PTAL at bot failures: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/21857/blamelist",
       "revId": "5a968b08b368ea0cac045268adfbf5a2f477e486",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9600cd20_a2b1285a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-03-14T14:40:08Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/3521904 should fix it, thanks!",
+      "parentUuid": "25385119_65c558c0",
+      "revId": "5a968b08b368ea0cac045268adfbf5a2f477e486",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
