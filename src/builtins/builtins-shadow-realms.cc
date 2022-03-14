@@ -338,9 +338,20 @@ BUILTIN(ShadowRealmPrototypeEvaluate) {
 }
 
 // https://tc39.es/proposal-shadowrealm/#sec-shadowrealm.prototype.importvalue
-BUILTIN(ShadowRealmPrototypeImportValue) {
+BUILTIN(ShadowRealmImportValue) {
   HandleScope scope(isolate);
-  return ReadOnlyRoots(isolate).undefined_value();
+  Handle<Object> specifier = args.atOrUndefined(isolate, 1);
+
+  Handle<JSPromise> inner_capability;
+
+  MaybeHandle<Object> import_assertions;
+  Handle<Script> referrer;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, inner_capability,
+      isolate->RunHostImportModuleDynamicallyCallback(referrer, specifier,
+                                                      import_assertions));
+
+  return *inner_capability;
 }
 
 }  // namespace internal

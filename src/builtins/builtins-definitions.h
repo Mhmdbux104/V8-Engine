@@ -879,8 +879,13 @@ namespace internal {
   /* ShadowRealm */                                                            \
   CPP(ShadowRealmConstructor)                                                  \
   CPP(ShadowRealmPrototypeEvaluate)                                            \
-  CPP(ShadowRealmPrototypeImportValue)                                         \
+  TFJ(ShadowRealmPrototypeImportValue, kJSArgcReceiverSlots + 2, kReceiver,    \
+      kSpecifier, kExportName)                                                 \
+  CPP(ShadowRealmImportValue)                                                  \
   CPP(ShadowRealmWrappedFunctionCreate)                                        \
+  TFJ(ShadowRealmImportValueFulfilled, kJSArgcReceiverSlots + 3, kReceiver,    \
+      kSpecifier, kExportName, kExports)                                       \
+  TFJ(ShadowRealmImportValueRejected, kDontAdaptArgumentsSentinel)             \
                                                                                \
   /* SharedArrayBuffer */                                                      \
   CPP(SharedArrayBufferPrototypeGetByteLength)                                 \

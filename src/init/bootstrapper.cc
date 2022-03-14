@@ -4510,6 +4510,31 @@ void Genesis::InitializeGlobal_harmony_shadow_realm() {
 
     native_context()->set_wrapped_function_map(*map);
   }
+
+  // Internal steps of ShadowRealmImportValue
+  {
+    Handle<JSFunction> shadow_realm_import_value =
+        SimpleCreateFunction(isolate(), factory->empty_string(),
+                             Builtin::kShadowRealmImportValue, 1, false);
+    shadow_realm_import_value->shared().set_native(false);
+    native_context()->set_shadow_realm_import_value(*shadow_realm_import_value);
+
+    Handle<JSFunction> shadow_realm_import_value_fulfilled =
+        SimpleCreateFunction(isolate(), factory->empty_string(),
+                             Builtin::kShadowRealmImportValueFulfilled, 1,
+                             false);
+    shadow_realm_import_value_fulfilled->shared().set_native(false);
+    native_context()->set_shadow_realm_import_value_fulfilled(
+        *shadow_realm_import_value_fulfilled);
+
+    Handle<JSFunction> shadow_realm_import_value_rejected =
+        SimpleCreateFunction(isolate(), factory->empty_string(),
+                             Builtin::kShadowRealmImportValueRejected, 1,
+                             false);
+    shadow_realm_import_value_rejected->shared().set_native(false);
+    native_context()->set_shadow_realm_import_value_rejected(
+        *shadow_realm_import_value_rejected);
+  }
 }
 
 void Genesis::InitializeGlobal_harmony_struct() {
