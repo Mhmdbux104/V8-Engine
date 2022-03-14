@@ -45,6 +45,30 @@
       },
       "revId": "cbe998ace063c1218274a398ebb2b58d8d33058a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0933d106_a516f5e1",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3565,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-14T15:38:04Z",
+      "side": 1,
+      "message": "I agree, I don\u0027t see why we shouldn\u0027t be able to use FeedbackType here (I think this is the name of the refined type after SL).",
+      "parentUuid": "3531a1d4_7432ee77",
+      "range": {
+        "startLine": 3565,
+        "startChar": 44,
+        "endLine": 3565,
+        "endChar": 63
+      },
+      "revId": "cbe998ace063c1218274a398ebb2b58d8d33058a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
