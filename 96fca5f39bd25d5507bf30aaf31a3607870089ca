@@ -16,6 +16,46 @@
       "message": "ptal - i\u0027m not at all sure if these are the right places where the flags need to be updated, since i don\u0027t understand the fuzzing infra that deeply...",
       "revId": "96fca5f39bd25d5507bf30aaf31a3607870089ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88449c7_eee84c38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-14T15:24:03Z",
+      "side": 1,
+      "message": "Please ping me after this lands to re-up the fuzzer. There is also a different fuzzer whose code we haven\u0027t migrated. But I think it\u0027s not that important. Worst thing is to pass --harmony twice...",
+      "revId": "96fca5f39bd25d5507bf30aaf31a3607870089ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be21c75_e5167470",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-14T15:24:03Z",
+      "side": 1,
+      "message": "Fine, I just need to also add this to the jobs after this lands.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 16
+      },
+      "revId": "96fca5f39bd25d5507bf30aaf31a3607870089ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
