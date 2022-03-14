@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50784ae5_1ec0e5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-14T17:26:51Z",
+      "side": 1,
+      "message": "PTAL, this is similar to https://chromium-review.googlesource.com/c/v8/v8/+/3300092 but mostly about computed public fields which uses DefineKeyedOwnIC instead of DefineNamedOwnIC.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d93ec40_41e91aa5",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1269,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-14T17:26:51Z",
+      "side": 1,
+      "message": "The UI makes the indentation diffs a bit difficult to read, the changes here just puts the block below into this if branch so we don\u0027t generate found handlers for DefineOwn ICs and just go straight to the slow path (ditto in other blocks skipped with !IsAnyDefineOwn() below)",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5e42a5_6b129396",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-14T17:26:51Z",
+      "side": 1,
+      "message": "I only noticed now that JSReceiver::CheckIfCanDefine() should continue checking extensibility when the field already exists and the configurability check passes, so the patch updates this test too - also creating a new object to test in different cases for clarity.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
