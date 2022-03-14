@@ -362,6 +362,10 @@ declare_args() {
   # TODO(victorgomes): Remove this flag once Chormium no longer needs
   # the deprecated feature.
   v8_fuchsia_use_vmex_resource = is_fuchsia && !build_with_chromium
+
+  # When enabled, allows V8 isolates to enable including source hash in
+  # CallSite objects in Error.prepareStackTrace
+  v8_support_hash_in_stack_trace = true
 }
 
 # Derived defaults.
@@ -998,6 +1002,9 @@ config("features") {
   }
   if (v8_fuchsia_use_vmex_resource) {
     defines += [ "V8_USE_VMEX_RESOURCE" ]
+  }
+  if (v8_support_hash_in_stack_trace) {
+    defines += [ "V8_SUPPORT_HASH_IN_STACK_TRACE" ]
   }
 }
 
@@ -3465,6 +3472,13 @@ v8_header_set("v8_internal_headers") {
     sources -= [ "//base/trace_event/common/trace_event_common.h" ]
   }
 
+  if (v8_support_hash_in_stack_trace) {
+    sources += [
+      "src/utils/hex-format.h",
+      "src/utils/sha-256.h",
+    ]
+  }
+
   if (v8_enable_maglev) {
     sources += [
       "src/maglev/maglev-basic-block.h",
@@ -3970,6 +3984,14 @@ v8_compiler_sources = [
   "src/compiler/verifier.cc",
   "src/compiler/zone-stats.cc",
 ]
+
+if (v8_support_hash_in_stack_trace) {
+  v8_compiler_sources += [
+    # "src/execution/edge_isolate-extensions.cc",
+    "src/utils/hex-format.cc",
+    "src/utils/sha-256.cc",
+  ]
+}
 
 if (v8_enable_webassembly) {
   v8_compiler_sources += [

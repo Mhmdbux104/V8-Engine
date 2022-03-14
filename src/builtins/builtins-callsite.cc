@@ -116,6 +116,12 @@ BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
   return frame->GetScriptNameOrSourceURL();
 }
 
+BUILTIN(CallSitePrototypeGetScriptHash) {
+  HandleScope scope(isolate);
+  CHECK_CALLSITE(frame, "getScriptHash");
+  return *frame->GetScriptHash();
+}
+
 BUILTIN(CallSitePrototypeGetThis) {
   HandleScope scope(isolate);
   CHECK_CALLSITE(frame, "getThis");

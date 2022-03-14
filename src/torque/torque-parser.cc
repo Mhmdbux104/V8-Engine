@@ -68,6 +68,12 @@ class BuildFlags : public ContextualClass<BuildFlags> {
     build_flags_["V8_ENABLE_WEBASSEMBLY"] = false;
 #endif
     build_flags_["DEBUG"] = DEBUG_BOOL;
+
+#ifdef V8_SUPPORT_HASH_IN_STACK_TRACE
+    build_flags_["V8_SUPPORT_HASH_IN_STACK_TRACE"] = true;
+#else
+    build_flags_["V8_SUPPORT_HASH_IN_STACK_TRACE"] = false;
+#endif // V8_SUPPORT_HASH_IN_STACK_TRACE
   }
   static bool GetFlag(const std::string& name, const char* production) {
     auto it = Get().build_flags_.find(name);
