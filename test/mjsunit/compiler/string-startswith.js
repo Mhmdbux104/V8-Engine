@@ -28,7 +28,7 @@
   assertEquals(false, f());
   %OptimizeFunctionOnNextCall(f);
   assertEquals(false, f());
-  assertOptimized(f);
+  assertFalse(isOptimized(f));
 })();
 
 (function() {
