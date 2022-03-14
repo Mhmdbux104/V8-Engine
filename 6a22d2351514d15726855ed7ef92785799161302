@@ -18,6 +18,57 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7efa840_4edc768e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:07:21Z",
+      "side": 1,
+      "message": "lgtm with comments, thanks!",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2c2cb8_32f51cbd",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:07:21Z",
+      "side": 1,
+      "message": "With the (unterminated) macro lists, I wonder if we should introduce e.g. a src/common/operation.h file to reduce global pollution.\n\nAnd a second comment, I think our macro lists are usually called FOO_LIST, e.g.\n\n ARITHMETIC_OPERATIONS_LIST (IMO having \u0027arithmetic\u0027 first is easier to read\u0027)\n ...\n OPERATIONS_LIST\n \nBoth optional and/or for a followup.",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061257a9_2cf7dc98",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1555,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:07:21Z",
+      "side": 1,
+      "message": "nit: Why not spell out \u0027operation\u0027? Still fits on one line..",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "421b2373_734fb36d",
@@ -37,6 +88,40 @@
         "endLine": 39,
         "endChar": 1
       },
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be09e967_324cea34",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 657,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:07:21Z",
+      "side": 1,
+      "message": "nit: static isn\u0027t needed within an anonymous ns, and I guess this could be constexpr",
+      "revId": "6a22d2351514d15726855ed7ef92785799161302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53930d30_d3ef525c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:07:21Z",
+      "side": 1,
+      "message": "Do we need these explicit overrides? If we remove them, won\u0027t the Base functions be used automatically?",
       "revId": "6a22d2351514d15726855ed7ef92785799161302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
