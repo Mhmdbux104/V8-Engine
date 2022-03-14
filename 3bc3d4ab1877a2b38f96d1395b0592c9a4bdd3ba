@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3e9ba2_3b2e867e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:51:24Z",
+      "side": 1,
+      "message": "For this and future CLs, please take care with the commit message style. Subject: proper capitalization, one line. Test: full sentences, proper capitalization, and don\u0027t just repeat the bug text, please instead explain succinctly what the  CL changes.",
+      "revId": "3bc3d4ab1877a2b38f96d1395b0592c9a4bdd3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a9c279_294de7e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:51:24Z",
+      "side": 1,
+      "message": "Thanks! Adding jkummerow for bigint and mlippautz for heap.\n\nIn general I think it\u0027d be nice to have a common entry point for all these CallCFunction targets, in which the DisallowFoo scopes would be bundled. Something like\n\n // Pseudo-code, doesn\u0027t compile.\n template \u003cTarget, Args...\u003e\n uintptr_t CallCFunctionTarget(...) {\n  DisallowHeapAllocation no_gc;\n  DisallowHandleAllocation no_handles;\n  DisallowJavascriptExecution no_js(isolate);\n  return Target(Args...);\n }\n \nThat way we could ensure uniform handling of all these functions (scopes, Isolate as first arg, ...). Theoretically we could also add tracing with a common entry point. \n\nAlso, I\u0027m curious what others think of the addtl Isolate* arg in perf-critical function calls. ",
+      "revId": "3bc3d4ab1877a2b38f96d1395b0592c9a4bdd3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "900cadde_d1d3a022",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-14T11:51:24Z",
+      "side": 1,
+      "message": "nit: remove these spurious changes here and below",
+      "revId": "3bc3d4ab1877a2b38f96d1395b0592c9a4bdd3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
