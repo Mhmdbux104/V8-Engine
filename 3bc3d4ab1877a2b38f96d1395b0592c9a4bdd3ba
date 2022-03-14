@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d729651_f54ba4b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-14T12:10:36Z",
+      "side": 1,
+      "message": "\u003e Thanks! Adding jkummerow for bigint and mlippautz for heap.\n\u003e \n\u003e In general I think it\u0027d be nice to have a common entry point for all these CallCFunction targets, in which the DisallowFoo scopes would be bundled. Something like\n\u003e \n\u003e  // Pseudo-code, doesn\u0027t compile.\n\u003e  template \u003cTarget, Args...\u003e\n\u003e  uintptr_t CallCFunctionTarget(...) {\n\u003e   DisallowHeapAllocation no_gc;\n\u003e   DisallowHandleAllocation no_handles;\n\n\nWhy would this be `DisallowHandleAllocation` be enforced? It\u0027s nice to not create handles but some slow paths may reuse more generic infra that works with handles. Presumably these are not triggered by this CL but we do have code paths that sometimes create spuriouis handles (I think).\n\n\n\u003e   DisallowJavascriptExecution no_js(isolate);\n\u003e   return Target(Args...);\n\u003e  }\n\u003e  \n\u003e That way we could ensure uniform handling of all these functions (scopes, Isolate as first arg, ...). Theoretically we could also add tracing with a common entry point. \n\u003e \n\u003e Also, I\u0027m curious what others think of the addtl Isolate* arg in perf-critical function calls. \n\nIdeally the arg would be eliminated asap for the GC functions, so +1 to the helper. \n\nAs for how useful this is overall (for the GC parts): It serves nice documentation but it\u0027s well known that none of these methods are allowed to allocate or execute JS. I cannot recall a single time in many years working on this where this has gone wrong. Using this data point, we should definitely keep the overhead minimal.",
+      "parentUuid": "96a9c279_294de7e8",
+      "revId": "3bc3d4ab1877a2b38f96d1395b0592c9a4bdd3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "900cadde_d1d3a022",
