@@ -80,6 +80,30 @@
       },
       "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d836786d_f4ea59b6",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-14T13:45:02Z",
+      "side": 1,
+      "message": "I see, so this is checking that the deopt point is _within_ the outermost loop body, not just before the JumpLoop? I guess in that case you could still have this check inside the for loop, but checked for all JumpLoops, e.g. \n\n    for (; !iterator.done(); iterator.Advance()) {\n      if (bytecode \u003d\u003d interpreter::Bytecode::kJumpLoop) continue;\n      if (base::InRange(deopt_offset, iterator.GetJumpTargetOffset(), iterator.current_offset()) {\n        Deoptimize(function);\n        break;\n      }\n      if (iterator.GetJumpLoopNestingLevel() \u003d\u003d 0) {\n        break;\n      }\n    }\n\nMaybe it\u0027d generally be helpful to extract this to a helper, e.g. \"bool IsOffsetReachable(deopt_offset, osr_offset)\", and return true or false above.",
+      "parentUuid": "fedb6eda_ecb569af",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 7
+      },
+      "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
