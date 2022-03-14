@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7550f385_0ac0fd87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-14T13:29:06Z",
+      "side": 1,
+      "message": "Thanks Leszek for your review comment!",
+      "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e644a1e7_4e725775",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-14T12:52:50Z",
       "side": 1,
       "message": "Can you explain how this change fixes the regression? My understanding was that checking this inside the loop was the correct check.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 7
+      },
+      "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fedb6eda_ecb569af",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-14T13:29:06Z",
+      "side": 1,
+      "message": "Out of loop may be after JumpLoop bytecode offset and before jump target bytecode offset, the last version used only after JumpLoop bytecode offset as condition of out of loop. In the case of JetStream2 case hash-map function run, after executing the last OSR compiled loop, execute after loop bytecode, then the special js code \"throw xxx\" may jump to beginning part bytecode, then deoptimize, at this time, deopt_exit_bytecode_offset is before JumpLoop bytecode offset, but it\u0027s out of loop, the OSR cache should not be removed.",
+      "parentUuid": "e644a1e7_4e725775",
       "range": {
         "startLine": 230,
         "startChar": 0,
