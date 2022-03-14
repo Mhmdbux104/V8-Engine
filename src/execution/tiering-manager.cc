@@ -242,6 +242,39 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
 }
 
 bool TieringManager::MaybeOSR(JSFunction function, UnoptimizedFrame* frame) {
+  // If function's SFI has OSR cache, once enter loop range of OSR cache, set
+  // OSR loop nesting level for matching condition of OSR (loop_depth <
+  // osr_level), soon later OSR will be triggered when executing bytecode
+  // JumpLoop which is entry of the OSR cache, then hit the OSR cache.
+  if (V8_UNLIKELY(function.shared().osr_code_cache_state() > kNotCached) &&
+      function.feedback_vector().invocation_count() > 1 &&
+      frame->is_unoptimized()) {
+    BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
+    int current_offset =
+        static_cast<UnoptimizedFrame*>(frame)->GetBytecodeOffset();
+    OSROptimizedCodeCache cache =
+        function.native_context().GetOSROptimizedCodeCache();
+    std::vector<int> bytecode_offsets =
+        cache.GetBytecodeOffsetsFromSFI(function.shared());
+    interpreter::BytecodeArrayIterator iterator(
+        Handle<BytecodeArray>(bytecode, isolate_));
+    for (int jump_offset : bytecode_offsets) {
+      iterator.SetOffset(jump_offset);
+      int jump_target_offset = iterator.GetJumpTargetOffset();
+      if (jump_offset >= current_offset &&
+          current_offset >= jump_target_offset) {
+        if (!function.IsMarkedForOptimization() &&
+            !function.IsMarkedForConcurrentOptimization() &&
+            !function.HasAvailableOptimizedCode()) {
+          Optimize(function, CodeKind::TURBOFAN,
+                   OptimizationDecision::TurbofanHotAndStable());
+        }
+        bytecode.set_osr_loop_nesting_level(iterator.GetJumpLoopNestingLevel() +
+                                            1);
+        return true;
+      }
+    }
+  }
   int ticks = function.feedback_vector().profiler_ticks();
   if (function.IsMarkedForOptimization() ||
       function.IsMarkedForConcurrentOptimization() ||
@@ -277,32 +310,7 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     return OptimizationDecision::DoNotOptimize();
   }
 
-  // If function's SFI has OSR cache, once enter loop range of OSR cache, set
-  // OSR loop nesting level for matching condition of OSR (loop_depth <
-  // osr_level), soon later OSR will be triggered when executing bytecode
-  // JumpLoop which is entry of the OSR cache, then hit the OSR cache.
   BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
-  if (V8_UNLIKELY(function.shared().osr_code_cache_state() > kNotCached) &&
-      frame->is_unoptimized()) {
-    int current_offset =
-        static_cast<UnoptimizedFrame*>(frame)->GetBytecodeOffset();
-    OSROptimizedCodeCache cache =
-        function.context().native_context().GetOSROptimizedCodeCache();
-    std::vector<int> bytecode_offsets =
-        cache.GetBytecodeOffsetsFromSFI(function.shared());
-    interpreter::BytecodeArrayIterator iterator(
-        Handle<BytecodeArray>(bytecode, isolate_));
-    for (int jump_offset : bytecode_offsets) {
-      iterator.SetOffset(jump_offset);
-      int jump_target_offset = iterator.GetJumpTargetOffset();
-      if (jump_offset >= current_offset &&
-          current_offset >= jump_target_offset) {
-        bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
-                                            1);
-        return OptimizationDecision::TurbofanHotAndStable();
-      }
-    }
-  }
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =
       FLAG_ticks_before_optimization +
