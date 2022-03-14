@@ -1005,6 +1005,20 @@ template Handle<FixedArray> String::CalculateLineEnds(LocalIsolate* isolate,
                                                       Handle<String> src,
                                                       bool include_ending_line);
 
+bool String::ConcurrentlyAccessable(Isolate* isolate) const {
+  DisallowGarbageCollection no_gc;
+  // The access guard below protects string accesses related to internalized
+  // strings.
+  // TODO(jgruber): Support other string kinds.
+  Map string_map = map(isolate, kAcquireLoad);
+  InstanceType type = string_map.instance_type();
+  if (!InstanceTypeChecker::IsInternalizedString(type) ||
+      InstanceTypeChecker::IsThinString(type)) {
+    return false;
+  }
+  return true;
+}
+
 bool String::SlowEquals(String other) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*this));
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(other));

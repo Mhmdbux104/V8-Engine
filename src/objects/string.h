@@ -593,6 +593,8 @@ class String : public TorqueGeneratedString<String, Name> {
   static inline bool IsInPlaceInternalizableExcludingExternal(
       InstanceType instance_type);
 
+  bool ConcurrentlyAccessable(Isolate* isloate) const;
+
  private:
   friend class Name;
   friend class StringTableInsertionKey;

@@ -1499,14 +1499,7 @@ ConcurrentLookupIterator::TryGetOwnConstantElement(
 ConcurrentLookupIterator::Result ConcurrentLookupIterator::TryGetOwnChar(
     String* result_out, Isolate* isolate, LocalIsolate* local_isolate,
     String string, size_t index) {
-  DisallowGarbageCollection no_gc;
-  // The access guard below protects string accesses related to internalized
-  // strings.
-  // TODO(jgruber): Support other string kinds.
-  Map string_map = string.map(isolate, kAcquireLoad);
-  InstanceType type = string_map.instance_type();
-  if (!(InstanceTypeChecker::IsInternalizedString(type)) ||
-      InstanceTypeChecker::IsThinString(type)) {
+  if (string.ConcurrentlyAccessable(isolate)) {
     return kGaveUp;
   }
 
