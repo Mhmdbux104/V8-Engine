@@ -41,7 +41,10 @@ void SimplifiedLoweringVerifier::CheckAndSet(Node* node, const Type& type,
           node_type_str.str().c_str());
     }
   } else {
-    NodeProperties::SetType(node, type);
+    // We store the type inferred by the verification pass. We do not update
+    // the node's type directly, because following phases might encounter
+    // unsound types as long as the verification is not complete.
+    SetType(node, type);
   }
   SetTruncation(node, GeneralizeTruncation(trunc, type));
 }
@@ -188,20 +191,7 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
       break;
     }
     case IrOpcode::kTypeGuard: {
-      Type input_type = Type::Any();
-      if (is_recorded_type_guard(node)) {
-        // If this TypeGuard is recorded, it means that it has been introduced
-        // during lowering to provide type information for nodes that cannot be
-        // typed directly (e.g. constants), so we cannot assume the input node
-        // is typed.
-        if (NodeProperties::IsTyped(node->InputAt(0))) {
-          input_type = InputType(node, 0);
-        }
-      } else {
-        input_type = InputType(node, 0);
-      }
-      Type output_type = op_typer.TypeTypeGuard(node->op(), input_type);
-
+      Type output_type = op_typer.TypeTypeGuard(node->op(), InputType(node, 0));
       // TypeGuard has no effect on trunction, but the restricted type may help
       // generalize it.
       CheckAndSet(node, output_type, InputTruncation(node, 0));
@@ -237,6 +227,34 @@ void SimplifiedLoweringVerifier::VisitNode(Node* node,
         // No values must be lost due to truncation.
         CHECK_EQ(input_trunc, Truncation::Any());
       }
+      break;
+    }
+    case IrOpcode::kSLVerifierHint: {
+      Type input_type = InputType(node, 0);
+      Truncation input_trunc = InputTruncation(node, 0);
+      const auto& p = SLVerifierHintParametersOf(node->op());
+
+      if ((p.flags() & SLVerifierHintParameters::kCheckInputType) != 0) {
+        if (!input_type.Is(p.input_type())) {
+          std::ostringstream input_str;
+          input_type.PrintTo(input_str);
+          std::ostringstream expected_str;
+          p.input_type().PrintTo(expected_str);
+
+          FATAL(
+              "SimplifiedLoweringVerifierError: input type %s of node #%d:%s "
+              "does not match with the expected type %s",
+              input_str.str().c_str(), node->id(), node->op()->mnemonic(),
+              expected_str.str().c_str());
+        }
+      }
+
+      if ((p.flags() & SLVerifierHintParameters::kOverrideOutputType) != 0) {
+        input_type = p.output_type();
+      }
+
+      SetType(node, input_type);
+      SetTruncation(node, GeneralizeTruncation(input_trunc, input_type));
       break;
     }
 
