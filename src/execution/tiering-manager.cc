@@ -293,11 +293,8 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     interpreter::BytecodeArrayIterator iterator(
         Handle<BytecodeArray>(bytecode, isolate_));
     for (int jump_offset : bytecode_offsets) {
-      iterator.SetOffset(jump_offset);
-      int jump_target_offset = iterator.GetJumpTargetOffset();
-      if (jump_offset >= current_offset &&
-          current_offset >= jump_target_offset) {
-        bytecode.set_osr_loop_nesting_level(iterator.GetImmediateOperand(1) +
+      if (iterator.IsInJumpLoop(current_offset, jump_offset, false)) {
+        bytecode.set_osr_loop_nesting_level(iterator.GetJumpLoopNestingLevel() +
                                             1);
         return OptimizationDecision::TurbofanHotAndStable();
       }

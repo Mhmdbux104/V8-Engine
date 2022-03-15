@@ -244,6 +244,11 @@ int BytecodeArrayIterator::GetJumpTargetOffset() const {
   return GetAbsoluteOffset(GetRelativeJumpTargetOffset());
 }
 
+int BytecodeArrayIterator::GetJumpLoopNestingLevel() const {
+  DCHECK_EQ(current_bytecode(), interpreter::Bytecode::kJumpLoop);
+  return GetImmediateOperand(1);
+}
+
 JumpTableTargetOffsets BytecodeArrayIterator::GetJumpTableTargetOffsets()
     const {
   uint32_t table_start, table_size;
@@ -263,6 +268,23 @@ JumpTableTargetOffsets BytecodeArrayIterator::GetJumpTableTargetOffsets()
 
 int BytecodeArrayIterator::GetAbsoluteOffset(int relative_offset) const {
   return current_offset() + relative_offset + prefix_size_;
+}
+
+bool BytecodeArrayIterator::IsInJumpLoop(int offset, int jump_loop_offset,
+                                         bool nesting) {
+  SetOffset(jump_loop_offset);
+  DCHECK_EQ(current_bytecode(), interpreter::Bytecode::kJumpLoop);
+  for (; !done(); Advance()) {
+    if (current_bytecode() == interpreter::Bytecode::kJumpLoop) {
+      if (base::IsInRange(offset, GetJumpTargetOffset(), current_offset())) {
+        return true;
+      }
+      if (!nesting || GetJumpLoopNestingLevel() == 0) {
+        return false;
+      }
+    }
+  }
+  return false;
 }
 
 std::ostream& BytecodeArrayIterator::PrintTo(std::ostream& os) const {
