@@ -16,6 +16,74 @@
       "message": "Thanks! I added the runtime lookup of memfd_create now, so PTAL :)",
       "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e980507_aadc69ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T14:54:39Z",
+      "side": 1,
+      "message": "Still LGTM (even better than before, of course), with minor comments.",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71ebb044_85ab5fef",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T14:54:39Z",
+      "side": 1,
+      "message": "nit: should we add a \"// for dlsym\" comment?",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d65b75_ddc8b46d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T14:54:39Z",
+      "side": 1,
+      "message": "nit: add a period at the end of this sentence (see style guide).",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a379c73_4c137410",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T14:54:39Z",
+      "side": 1,
+      "message": "This will fail if mkstemp returned -1, right? Should we only execute it conditionally?",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
