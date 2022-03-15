@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b4401abcf48a2a611adf8c1f917167c21ed71be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c783a2_69708b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-15T13:25:25Z",
+      "side": 1,
+      "message": "Unsetting CQ. Also this should first land after the branch cut.",
+      "revId": "b4401abcf48a2a611adf8c1f917167c21ed71be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
