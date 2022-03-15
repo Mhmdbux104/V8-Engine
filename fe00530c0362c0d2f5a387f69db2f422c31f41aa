@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefb0fe0_da008dcf",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T13:28:34Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "47980334_d718de37",
+      "range": {
+        "startLine": 3220,
+        "startChar": 41,
+        "endLine": 3220,
+        "endChar": 49
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d16b57_6dc6daa1",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb325dd4_0e6a4fa0",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T13:28:34Z",
+      "side": 1,
+      "message": "Ack, that\u0027s intentional, as over-approximation is generally better then under-approximation. But we actually want other platforms to specify their own factors for best performance.\nI adapted the comment.",
+      "parentUuid": "06d16b57_6dc6daa1",
+      "range": {
+        "startLine": 2049,
+        "startChar": 7,
+        "endLine": 2049,
+        "endChar": 14
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d611f7ff_1b7ec220",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-03-14T21:19:06Z",
       "side": 1,
       "message": "nit: I recently learned that the cool kids nowadays use [\"f-strings\"](https://docs.python.org/3/reference/lexical_analysis.html#f-strings), in this case:\n\n  print(f\"No values for {name}\")\n\nI don\u0027t feel strongly about it, and we certainly have lots of legacy non-f-string Python code in the repository. But we could consider writing new code the modern way.",
+      "range": {
+        "startLine": 48,
+        "startChar": 10,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98bc2949_703ee8bf",
+        "filename": "tools/wasm/code-size-factors.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T13:28:34Z",
+      "side": 1,
+      "message": "Ack, that\u0027s nicer. I saw that somewhere else, but never used it before, so I defaulted to the old style. But I agree that f-strings are nicer.\nSwitched now.",
+      "parentUuid": "d611f7ff_1b7ec220",
       "range": {
         "startLine": 48,
         "startChar": 10,
