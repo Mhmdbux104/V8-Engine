@@ -213,6 +213,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7ea55c_693de275",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-15T16:02:45Z",
+      "side": 1,
+      "message": "The stack_slot analogy seems really relevant indeed. Just to check if I get it correctly (or if I\u0027m overcomplicating your idea):\n\n- we\u0027ll emit kMoveFPParamToTemp (better name would be welcome) arch-specific instruction instead of the current kLoong64BitcastDL; kMoveFPParamToTemp will have operands that store the Param-\u003eTemp mapping\n- similar to `InstructionSelector::VisitStackSlot` we could introduce VisitMoveFPParamToTemp to perform the GPR allocation for a given FP param and use the mapping internally; it will then emit `kLoong64BitcastDL`\n\nAlso perfectly fine with the second option, to make Param carry the mapping, but I have a suspicion it might be harder to do it in a way specific to LoongArch.",
+      "parentUuid": "f6739050_88b996e0",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
