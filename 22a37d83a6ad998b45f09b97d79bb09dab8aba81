@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f869e83_ae9d1676",
+        "filename": "third_party/inspector_protocol/check_protocol_compatibility.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:50:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f350ab39_49efa37b",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f21cd87e_6c2f541c",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-03-15T14:13:28Z",
       "side": 1,
       "message": "`str` is always available, so this check is probably obsolete.",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d1a9f5_223c1beb",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:50:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f21cd87e_6c2f541c",
       "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5f6e92_f19d4a1a",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:50:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "53f6977c_5c60eb47",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4d38ead_643165e8",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-03-15T14:13:28Z",
       "side": 1,
       "message": "list not required",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89b745b2_4d52306c",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:50:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f4d38ead_643165e8",
       "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af73dca_9f4bd259",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:50:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d23f5fe6_cf31c144",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d6bef38_06c7598e",
@@ -122,6 +218,24 @@
       "writtenOn": "2022-03-15T14:13:28Z",
       "side": 1,
       "message": "list not required",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ffa76b_f44432f6",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:50:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2d6bef38_06c7598e",
       "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
