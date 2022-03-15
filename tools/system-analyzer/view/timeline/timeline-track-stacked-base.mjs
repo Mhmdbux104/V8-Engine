@@ -108,19 +108,19 @@ export class TimelineTrackStackedBase extends TimelineTrackBase {
   }
 
   _drawItem(item, i, outline = false) {
-    const x = this.timeToPosition(item.time);
+    const x = ((this.timeToPosition(item.time) * 1000) | 0) / 1000;
     const y = (item.depth + 1) * kItemHeight;
-    let width = item.duration * this._timeToPixel;
+    let width = ((item.duration * this._timeToPixel * 1000) | 0) / 1000;
     if (outline) {
       return `<rect x=${x} y=${y} width=${width} height=${
-          kItemHeight - 1} class=flameSelected />`;
+          kItemHeight - 1} class=fs />`;
     }
     let color = this._legend.colorForType(item.type);
     if (i % 2 == 1) {
       color = CSSColor.darken(color, 20);
     }
     return `<rect x=${x} y=${y} width=${width} height=${kItemHeight - 1} fill=${
-        color} class=flame />`;
+        color} class=f />`;
   }
 
   _drawItemText(item) {
