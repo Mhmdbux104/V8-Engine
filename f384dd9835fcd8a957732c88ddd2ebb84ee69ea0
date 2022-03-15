@@ -189,6 +189,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6739050_88b996e0",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-15T12:59:32Z",
+      "side": 1,
+      "message": "Hi Maya,\n1) I didn\u0027t add the mapping between GPR(temps) and FP params, the modification in InstructionSelector::InitializeCallBuffer just uses temps in the order in which FP appears, and reg_code is carried in temps;\n\n2) Maybe it can be implemented like stack_slot? By mapping Param and Temp, or using Param to carry all the information, no longer use Temp？",
+      "parentUuid": "68b3e385_9f14b563",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
