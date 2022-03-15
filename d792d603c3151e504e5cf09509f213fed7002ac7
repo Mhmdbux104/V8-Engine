@@ -16,6 +16,23 @@
       "message": "Hi Toon, with Leszek ooo ptal",
       "revId": "d792d603c3151e504e5cf09509f213fed7002ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c677656_dfc38e8c",
+        "filename": "src/maglev/maglev-compilation-info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-15T17:04:53Z",
+      "side": 1,
+      "message": "shared_ \u003d handle(*shared_, isolate);",
+      "revId": "d792d603c3151e504e5cf09509f213fed7002ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
