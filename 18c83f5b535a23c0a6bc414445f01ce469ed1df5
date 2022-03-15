@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "18c83f5b535a23c0a6bc414445f01ce469ed1df5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63cbcd42_77675841",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-03-15T14:50:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "18c83f5b535a23c0a6bc414445f01ce469ed1df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad347bb_93260c77",
+        "filename": "tools/testrunner/local/pool_unittest.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2022-03-15T14:50:19Z",
+      "side": 1,
+      "message": "nit: `set(range()) | set(range()) ...` would be shorter",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 75
+      },
+      "revId": "18c83f5b535a23c0a6bc414445f01ce469ed1df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
