@@ -10,9 +10,11 @@
 
 #include "include/v8-traced-handle.h"
 #include "src/api/api-inl.h"
+#include "src/base/atomic-utils.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/sanitizer/asan.h"
 #include "src/common/allow-deprecated.h"
+#include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/heap/base/stack.h"
 #include "src/heap/embedder-tracing.h"
@@ -664,9 +666,40 @@ class GlobalHandles::TracedNode final
   bool has_destructor() const { return HasDestructor::decode(flags_); }
   void set_has_destructor(bool v) { flags_ = HasDestructor::update(flags_, v); }
 
-  bool markbit() const { return Markbit::decode(flags_); }
+  template <typename Bit>
+  void AtomicallyUpdateBitfield(typename Bit::FieldType value) {
+    uint8_t new_value;
+    uint8_t old_value;
+    do {
+      old_value = base::AsAtomic8::Relaxed_Load(&flags_);
+      new_value = Bit::update(old_value, value);
+    } while (base::AsAtomic8::Relaxed_CompareAndSwap(&flags_, old_value,
+                                                     new_value) != old_value);
+  }
+
+  template <typename Bit>
+  typename Bit::FieldType AtomicallyGetBitfield() const {
+    return Bit::decode(base::AsAtomic8::Relaxed_Load(&flags_));
+  }
+
+  template <AccessMode access_mode = AccessMode::NON_ATOMIC>
+  void set_markbit() {
+    if constexpr (access_mode == AccessMode::NON_ATOMIC) {
+      flags_ = Markbit::update(flags_, true);
+      return;
+    }
+    AtomicallyUpdateBitfield<Markbit>(true);
+  }
+
+  template <AccessMode access_mode = AccessMode::NON_ATOMIC>
+  bool markbit() const {
+    if constexpr (access_mode == AccessMode::NON_ATOMIC) {
+      return Markbit::decode(flags_);
+    }
+    return AtomicallyGetBitfield<Markbit>();
+  }
+
   void clear_markbit() { flags_ = Markbit::update(flags_, false); }
-  void set_markbit() { flags_ = Markbit::update(flags_, true); }
 
   bool is_on_stack() const { return IsOnStack::decode(flags_); }
   void set_is_on_stack(bool v) { flags_ = IsOnStack::update(flags_, v); }
@@ -718,10 +751,13 @@ class GlobalHandles::TracedNode final
   static void Verify(GlobalHandles* global_handles, const Address* const* slot);
 
  protected:
+  // Bits are generally treated non-atomically.
   using NodeState = base::BitField8<State, 0, 2>;
   using IsInYoungList = NodeState::Next<bool, 1>;
   using IsRoot = IsInYoungList::Next<bool, 1>;
   using HasDestructor = IsRoot::Next<bool, 1>;
+  // The markbit is the exception is it can be set from the main and marker
+  // threads.
   using Markbit = HasDestructor::Next<bool, 1>;
   using IsOnStack = Markbit::Next<bool, 1>;
 
@@ -1164,7 +1200,7 @@ GlobalHandles* GlobalHandles::From(const TracedNode* node) {
 
 void GlobalHandles::MarkTraced(Address* location) {
   TracedNode* node = TracedNode::FromLocation(location);
-  node->set_markbit();
+  node->set_markbit<AccessMode::ATOMIC>();
   DCHECK(node->IsInUse());
 }
 
