@@ -104,6 +104,30 @@
       },
       "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c2b0ce_ec708b38",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-15T02:26:32Z",
+      "side": 1,
+      "message": "Great idea! I added a helper function to BytecodeArrayIterator.",
+      "parentUuid": "d836786d_f4ea59b6",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 7
+      },
+      "revId": "02e25a45246f31721ee444a5e9da1b8b1dc3e33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
