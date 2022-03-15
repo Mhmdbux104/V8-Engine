@@ -33,6 +33,23 @@
       "message": "I think you need an owner from the folder...",
       "revId": "a903baba2a61127b2424e1e67631e7495b24a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d804f36_32bac56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-15T14:46:17Z",
+      "side": 1,
+      "message": "Adding one of the owners",
+      "revId": "a903baba2a61127b2424e1e67631e7495b24a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
