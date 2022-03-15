@@ -1,0 +1,26 @@
+// Copyright 2022 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/heap/cppgc-js/unified-heap-marking-state.h"
+
+#include "src/heap/mark-compact.h"
+
+namespace v8 {
+namespace internal {
+
+UnifiedHeapMarkingState::UnifiedHeapMarkingState(
+    Heap* heap, MarkingWorklists::Local* local_marking_worklist)
+    : heap_(heap),
+      marking_state_(heap_->mark_compact_collector()->marking_state()),
+      local_marking_worklist_(local_marking_worklist) {}
+
+void UnifiedHeapMarkingState::Update(
+    Heap* heap, MarkingWorklists::Local* local_marking_worklist) {
+  heap_ = heap;
+  marking_state_ = heap_->mark_compact_collector()->marking_state();
+  local_marking_worklist_ = local_marking_worklist;
+}
+
+}  // namespace internal
+}  // namespace v8
