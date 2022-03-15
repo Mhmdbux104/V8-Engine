@@ -16,6 +16,24 @@
       "message": "I\u0027m sympathetic to the general aim to document and enforce limitations. That said, I\u0027m not convinced this CL in its current form is solving a concrete problem: as mlippautz pointed out, the fact that anything in external-reference.cc must not allocate is well-known, and even for functions in other files, taking `Address raw_object` parameters is a pretty clear indicator. Is there any evidence of actual bugs that would have been prevented by this patch?\n\nI\u0027m opposed to adding additional `Isolate*` parameters just for `Disallow*` scopes -- the whole point of `CallCFunction` calls is that they have as little overhead as possible. So I\u0027d drop the `DisallowJavascriptExecution` scopes. (Maybe we could get a similar effect by having `Invoke` DCHECK that heap allocation (in addition to JS execution) is allowed? I haven\u0027t looked into it more deeply, so I\u0027m not sure whether that\u0027s feasible.)\n\nI\u0027m fine with adding `DisallowHeapAllocation` in cases where it isn\u0027t obvious. For a one-liner like `return memchr(...)`, it\u0027s pretty obvious that there\u0027s no allocation happening there, so adding the annotation there doesn\u0027t add much value, I think.\n\nWhat\u0027s the purpose of adding `DisallowHandleAllocation`? What would break if one of those functions did allocate a handle?",
       "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf923b9_1a81f562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:26:44Z",
+      "side": 1,
+      "message": "\u003e Is there any evidence of actual bugs that would have been prevented by this patch?\n\nI agree the restriction is 1) well-known and 2) there haven\u0027t been many problems with this in the past.\n\nI\u0027d argue that 1) is not a strong argument against enforced restrictions, because it is fairly easy to add e.g. allocations/jsentry/handles by accident. See crrev.com/c/2165790/6/src/objects/js-objects.cc#b5785 (this was the motivation for crbug.com/v8/10466). Note this isn\u0027t an error that we\u0027d find easily on CQ or the waterfall, instead it was hidden for a long time in obscure crash/ reports.\n\nI do think having disallow scopes in all CallCFunction targets is a good idea; and I do mean *all*, not just some subset - that\u0027s the only way to reliably guard against misuse. +1 on minimal (or debug-only) overhead though.\n\n\u003e I\u0027m opposed to adding additional  Isolate*  parameters just for  Disallow*  scopes \n\nI see the potential problem of adding another arg to frequently-used calls; not sure if it\u0027s an actual performance issue though. And I wonder, couldn\u0027t we use a PerThreadAssertScope for DisallowJavaScriptExecution? At least for the uses in this CL, I don\u0027t think making it per-thread instead of per-Isolate is a problem. \n\n\u003e What\u0027s the purpose of adding  DisallowHandleAllocation ? What would break if one of those functions did allocate a handle?\n\nThere\u0027s no handle scope unless we manually create one (and I\u0027m not sure if that\u0027s possible or if that comes with other problems). In that case, we could manually AllowHandleAllocation.",
+      "parentUuid": "f46e5fc7_d1d73e9c",
+      "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
