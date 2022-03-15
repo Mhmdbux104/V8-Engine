@@ -16,6 +16,132 @@
       "message": "PTAL",
       "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e512237_55949545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-15T11:12:27Z",
+      "side": 1,
+      "message": "Thanks! LGTM with nits.",
+      "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3116f315_b7cbb22f",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-base.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-15T11:12:27Z",
+      "side": 1,
+      "message": "nit: Could use strict equality here.",
+      "range": {
+        "startLine": 557,
+        "startChar": 28,
+        "endLine": 557,
+        "endChar": 30
+      },
+      "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607cdb1b_10b680f7",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-stacked-base.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-15T11:12:27Z",
+      "side": 1,
+      "message": "nit: while this is a nice little rounding trick, I think it might be worth a comment (maybe non obvious for non-js developers like me why this is rounding to 3 post-comma digits)",
+      "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5aa2951_6c35c2ea",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-15T11:12:27Z",
+      "side": 1,
+      "message": "nit: could be removed now?",
+      "range": {
+        "startLine": 187,
+        "startChar": 2,
+        "endLine": 187,
+        "endChar": 8
+      },
+      "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85650e05_57bb3d3a",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-15T11:12:27Z",
+      "side": 1,
+      "message": "nit: same. could be removed I think?",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663ce347_7bbc2d4c",
+        "filename": "tools/system-analyzer/view/tool-tip.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-15T11:12:27Z",
+      "side": 1,
+      "message": "nit: strict equality",
+      "range": {
+        "startLine": 90,
+        "startChar": 26,
+        "endLine": 90,
+        "endChar": 28
+      },
+      "revId": "9576ed91c084cd21dad309fb8f631bbd4de918e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
