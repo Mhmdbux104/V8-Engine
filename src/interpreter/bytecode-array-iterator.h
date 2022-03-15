@@ -141,9 +141,19 @@ class V8_EXPORT_PRIVATE BytecodeArrayIterator {
   // bytecode is not a switch.
   JumpTableTargetOffsets GetJumpTableTargetOffsets() const;
 
+  // Returns loop nesting level of current bytecode.
+  // It is an error to call this method if the bytecode is not for a JumpLoop.
+  int GetJumpLoopNestingLevel() const;
+
   // Returns the absolute offset of the bytecode at the given relative offset
   // from the current bytecode.
   int GetAbsoluteOffset(int relative_offset) const;
+
+  // If nesting is false, returns true if the offset is in the range of {
+  // jump_target_offset, jump_loop_offset }，if nesting is true, returns true if
+  // the offset is in the range of { outermost_jump_target_offset,
+  // outermost_jump_loop_offset }
+  bool IsInJumpLoop(int offset, int jump_loop_offset, bool nesting);
 
   std::ostream& PrintTo(std::ostream& os) const;
 
