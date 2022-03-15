@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c2e8da7_21c0392d",
+        "filename": "src/handles/handles.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T10:22:59Z",
+      "side": 1,
+      "message": "I updated to remove owns_zone_ in PS7, is this what you meant? TBH, personally I prefer the old, explicit way. Wdyt?",
+      "parentUuid": "b78ecd3a_1fcc433f",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 34
+      },
+      "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87947ce2_f86cb4bd",
         "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
         "patchSetId": 4
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "well, the reason I bring it up is that doing so would mean not splitting up Compile and GenerateCode, which is something this CL does.",
       "parentUuid": "8696000f_99ebdcba",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "949fd50c2393caf781fa1c902c11af24bd6177a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1d9035_2a7c9a6d",
+        "filename": "src/maglev/maglev-concurrent-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T10:22:59Z",
+      "side": 1,
+      "message": "I see - I think off-thread codegen for maglev (as opposed to SP) is complex enough that it should be done as a separate task.",
+      "parentUuid": "b74615ac_fc623b62",
       "range": {
         "startLine": 113,
         "startChar": 0,
