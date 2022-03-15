@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef5fbadc_ba1072f3",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T14:39:10Z",
+      "side": 1,
+      "message": "FYI, I tested locally that the script produces correct output (in fact, it failed with an assertion before the changes you suggested).",
+      "parentUuid": "eefb0fe0_da008dcf",
+      "range": {
+        "startLine": 3220,
+        "startChar": 41,
+        "endLine": 3220,
+        "endChar": 49
+      },
+      "revId": "fe00530c0362c0d2f5a387f69db2f422c31f41aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d16b57_6dc6daa1",
