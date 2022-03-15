@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d71bfb8f_6e42f2f2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f6978e_0c272b49",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "549f0ce4_53b23e02",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-15T07:31:43Z",
       "side": 1,
       "message": "`left` is confusing (why left, why not right?). What about `search_string_too_long`?",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086ef74d_71166121",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "549f0ce4_53b23e02",
       "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "694c401a_569e6b42",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1223,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54848a14_5f668226",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "538c08c2_fa1f40e2",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-15T07:31:43Z",
       "side": 1,
       "message": "Might be worth adding a\n\n STATIC_ASSERT(kMaxLength \u003c\u003d std::numeric_limits\u003cuint32_t\u003e::max());",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e5b048d_09fa8dc4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "538c08c2_fa1f40e2",
       "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed85635_274a9391",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d73ab8_e03eeebc",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b4bc7eb_7f7380cf",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a398537c_eed26565",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1227,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4bc7eb_7f7380cf",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d01d026_548f3f19",
@@ -133,6 +241,24 @@
       "writtenOn": "2022-03-15T07:31:43Z",
       "side": 1,
       "message": "nit: ArgumentOrUndefined",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3febf4a_e4c31506",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6447,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d01d026_548f3f19",
       "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +282,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8d8f7ac_c62c4f91",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6450,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done, Thanks very much! I changed to three cases here. If search_element is a string and its length is less or equal than the max inline matching sequence, we could inline the entire matching sequence. And If search_element is definitely not a string, we make no change. And then we try to inline, but have a runtime deopt if search_element is not a string. And I am not sure the best threshold for the max inline matching sequence, so I set it to 10 first.",
+      "parentUuid": "7edf5400_f67e10f2",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0587113_814202cf",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 7
@@ -167,6 +311,24 @@
       "writtenOn": "2022-03-15T07:31:43Z",
       "side": 1,
       "message": "I think this condition is implied by HasResolvedValue. The matcher matches only HeapConstant, which never contains a Smi. If so, that\u0027s not what we want.",
+      "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e01fcc_98739fa6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6462,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T11:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0587113_814202cf",
       "revId": "421cf0780ea325c0a47de1aa85fa41ce8c650697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
