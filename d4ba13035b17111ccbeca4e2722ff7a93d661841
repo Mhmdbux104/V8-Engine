@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c439356c_9b8b904f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-15T11:18:23Z",
+      "side": 1,
+      "message": "Thanks! I got the style of reland patch.",
+      "parentUuid": "f80fe14b_d86c4532",
+      "revId": "d4ba13035b17111ccbeca4e2722ff7a93d661841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b926336_31f4ff91",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
