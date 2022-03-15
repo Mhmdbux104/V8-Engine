@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d3ce5d_ac096e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-15T18:42:03Z",
+      "side": 1,
+      "message": "u",
+      "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9205b8a_344483c5",
@@ -86,6 +103,24 @@
       "side": 1,
       "message": "I remember you verbally told me during the time of v2 design review which lead me to document what is the default value for each setting and use such code pattern in js-number-format.cc around 2019. But I cannot find written notes about such comments. If this won\u0027t impact the performance and syg@ feel that is the case, should I move other pre-existing if (not default) { set } to set unconditionally also? so we can have a consistent pattern in the code?",
       "parentUuid": "db189417_10d4def5",
+      "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b962ba67_cea6b524",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1599,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-15T18:42:03Z",
+      "side": 1,
+      "message": "\u003e If this won\u0027t impact the performance and syg@ feel that is the case, should I move other pre-existing if (not default) { set } to set unconditionally also? so we can have a consistent pattern in the code?\n\nI like that idea a lot if it doesn\u0027t matter for performance. I think it\u0027s much more readable to unconditionally do a set for the default that ecma402 says, instead of implicitly relying on ICU defaults being the same.",
+      "parentUuid": "a50cba1b_0c6b1e59",
       "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
