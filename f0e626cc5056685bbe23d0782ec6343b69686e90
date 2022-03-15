@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c99ca046_1eb11005",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T08:13:42Z",
+      "side": 1,
+      "message": "Here is an example for throwing an exception on cross-context access failure https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-function.cc;l\u003d33-40;drc\u003d8e18ea3913f271dd2035e3a61efb6e49fba530ec. And for example, `BUILTIN(FunctionConstructor)` will call CreateDynamicFunction, and throw type error when cross-context access fails.",
+      "parentUuid": "7194dec5_36cd6a65",
+      "range": {
+        "startLine": 63,
+        "startChar": 5,
+        "endLine": 63,
+        "endChar": 47
+      },
+      "revId": "f0e626cc5056685bbe23d0782ec6343b69686e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16bda9b5_4adaca20",
         "filename": "src/builtins/promise-constructor.tq",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39e2e3df_0886e543",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T08:13:42Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-function.cc;l\u003d33-40;drc\u003d8e18ea3913f271dd2035e3a61efb6e49fba530ec, here will also count usage ` isolate-\u003eCountUsage(v8::Isolate::kFunctionConstructorReturnedUndefined);` if throw an exception. And this crash happens in calling `PromiseConstructor`. For example, this will also crash.\n```\nconst r \u003d Realm.create()\nconst otherPromise \u003d Realm.eval(r, \u0027Promise.resolve()\u0027);\nnew otherPromise.constructor(()\u003d\u003e{})\n\n```\nIt crash in ConstructJSWithTarget before we could handle in `Promise.resolve`.",
+      "parentUuid": "16bda9b5_4adaca20",
+      "range": {
+        "startLine": 66,
+        "startChar": 29,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "f0e626cc5056685bbe23d0782ec6343b69686e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67de2b52_5afe42ab",
         "filename": "src/builtins/promise-constructor.tq",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-14T12:38:38Z",
       "side": 1,
       "message": "please rename",
+      "range": {
+        "startLine": 67,
+        "startChar": 36,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "f0e626cc5056685bbe23d0782ec6343b69686e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5a7d00_3c7b6cbd",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-15T08:13:42Z",
+      "side": 1,
+      "message": "I have changed it to throw kNoAccess, same as other cross-context access failure.",
+      "parentUuid": "67de2b52_5afe42ab",
       "range": {
         "startLine": 67,
         "startChar": 36,
