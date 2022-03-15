@@ -16,6 +16,24 @@
       "message": "Hi Clemens, since you are the current Clusterfuzz sheriff is it possible to let us know if we can remove `tools/release/check_clusterfuzz.py` (i.e. is it still used locally)?",
       "revId": "427579054ec739175ff76a77a6c7d10a2b35fe23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d49bc9_7e9a4765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-15T13:08:08Z",
+      "side": 1,
+      "message": "I was not aware of that script, and I never saw it linked anywhere. I guess it\u0027s fine to remove it.",
+      "parentUuid": "db39ad85_f75ced57",
+      "revId": "427579054ec739175ff76a77a6c7d10a2b35fe23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
