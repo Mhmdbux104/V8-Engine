@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c024487_6b56dc73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "Please add more explanation. What additional code paths does this unlock? What\u0027s the tracking bug? How is it implemented? Also please do this by default for future CLs.",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c1b754ff_e45dcb35",
@@ -14,6 +31,131 @@
       "writtenOn": "2022-03-15T06:24:41Z",
       "side": 1,
       "message": "Could you please help to review this patch?",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec615b0_9db69e23",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "IsConcurrentlyAccessible or IsAccessibleFromCompilerThread or ConcurrentLookupIterator::IsAccessible. I think I prefer the last one since it\u0027s clear where the access logic lives.",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b74fbda_d4f2b79f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "Just adding the condition is not enough.. IsSpecialIndex knows nothing about concurrent accesses and doesn\u0027t protect the access correctly. The intent was to use ConcurrentLookupIterator to do the actual string access, no?",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e79d8ca0_f62ea1a8",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "Please change this to: \n\n  // Bail out when `name` cannot be accessed from this thread.",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "451cc900_05fa31c0",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "I think you forgot to negate: `if (!foo)`",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e07246_dbb07ae8",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "This comment no longer applies in this location, there\u0027s no access guard below. Let\u0027s just remove it (keep the TODO though).",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d4047d_33faccfd",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "Hm.. this condition seems strange. I suspect the original CL (crrev.com/c/2905608/8/src/objects/lookup.cc) got it wrong and we never actually included thin strings in concurrent reads.\n\nI think the condition should be:\n\n return InstanceTypeChecker::IsInternalizedString(type) ||\n        InstanceTypeChecker::IsThinString(type);\n        \nPlease also remove the `StringRef::SupportedStringKind()` function and call this function instead.",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0f0fc5_b7b48229",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-15T06:52:34Z",
+      "side": 1,
+      "message": "`isolate`. Please spell-check future CLs before uploading.",
+      "range": {
+        "startLine": 596,
+        "startChar": 39,
+        "endLine": 596,
+        "endChar": 46
+      },
       "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
