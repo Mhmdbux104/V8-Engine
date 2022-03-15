@@ -47,6 +47,10 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   };
   using Flags = base::Flags<Flag>;
 
+  // Max string length for inlining entire match sequence for
+  // String.prototype.startsWith.
+  static constexpr int kMaxInlineMatchSequence = 10;
+
   JSCallReducer(Editor* editor, JSGraph* jsgraph, JSHeapBroker* broker,
                 Zone* temp_zone, Flags flags)
       : AdvancedReducer(editor),
@@ -148,6 +152,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   Reduction ReduceStringPrototypeStringAt(
       const Operator* string_access_operator, Node* node);
   Reduction ReduceStringPrototypeCharAt(Node* node);
+
   Reduction ReduceStringPrototypeStartsWith(Node* node);
 
 #ifdef V8_INTL_SUPPORT
