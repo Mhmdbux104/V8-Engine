@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f0079f_8887a290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "added some comments",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f350ab39_49efa37b",
+        "filename": "third_party/inspector_protocol/check_protocol_compatibility.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "`json` is a standard lib since Py2.6, so we don\u0027t need the fallback anymore",
+      "range": {
+        "startLine": 57,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f21cd87e_6c2f541c",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "`str` is always available, so this check is probably obsolete.",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f6977c_5c60eb47",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "`.items()` returns an iterator, which we iterate over. So we don\u0027t need to convert the generator to a list?",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4d38ead_643165e8",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "list not required",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23f5fe6_cf31c144",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "list not required",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6bef38_06c7598e",
+        "filename": "third_party/inspector_protocol/code_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T14:13:28Z",
+      "side": 1,
+      "message": "list not required",
+      "revId": "22a37d83a6ad998b45f09b97d79bb09dab8aba81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
