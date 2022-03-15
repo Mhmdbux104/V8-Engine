@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright 2016 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -19,10 +19,10 @@ except ImportError:
 import pdl
 
 try:
-  unicode
+  str
 except NameError:
   # Define unicode for Py3
-  def unicode(s, *_):
+  def str(s, *_):
     return s
 
 # Path handling for libraries and templates
@@ -40,7 +40,7 @@ def read_config():
   def json_to_object(data, output_base, config_base):
     def json_object_hook(object_dict):
       items = [(k, os.path.join(config_base, v) if k == "path" else v)
-               for (k, v) in object_dict.items()]
+               for (k, v) in list(object_dict.items())]
       items = [(k, os.path.join(output_base, v) if k == "output" else v)
                for (k, v) in items]
       keys, values = list(zip(*items))
@@ -67,14 +67,16 @@ def read_config():
 
   try:
     cmdline_parser = argparse.ArgumentParser()
-    cmdline_parser.add_argument("--output_base", type=unicode, required=True)
-    cmdline_parser.add_argument("--jinja_dir", type=unicode, required=True)
-    cmdline_parser.add_argument("--config", type=unicode, required=True)
+    cmdline_parser.add_argument("--output_base", type=str, required=True)
+    cmdline_parser.add_argument("--jinja_dir", type=str, required=True)
+    cmdline_parser.add_argument("--config", type=str, required=True)
     cmdline_parser.add_argument("--config_value", default=[], action="append")
     cmdline_parser.add_argument(
-      "--inspector_protocol_dir", type=unicode, required=True,
-      help=("directory with code_generator.py and C++ encoding / binding "
-          "libraries, relative to the root of the source tree."))
+        "--inspector_protocol_dir",
+        type=str,
+        required=True,
+        help=("directory with code_generator.py and C++ encoding / binding "
+              "libraries, relative to the root of the source tree."))
     arg_options = cmdline_parser.parse_args()
     jinja_dir = arg_options.jinja_dir
     output_base = arg_options.output_base
@@ -684,9 +686,9 @@ def main():
         config, "base_string_adapter.cc")), base_string_adapter_cc_templates)
 
   # Make gyp / make generatos happy, otherwise make rebuilds world.
-  inputs_ts = max(map(os.path.getmtime, inputs))
+  inputs_ts = max(list(map(os.path.getmtime, inputs)))
   up_to_date = True
-  for output_file in outputs.keys():
+  for output_file in list(outputs.keys()):
     if (not os.path.exists(output_file)
         or os.path.getmtime(output_file) < inputs_ts):
       up_to_date = False
@@ -694,7 +696,7 @@ def main():
   if up_to_date:
     sys.exit()
 
-  for file_name, content in outputs.items():
+  for file_name, content in list(outputs.items()):
     # Remove output file first to account for potential case changes.
     try:
       os.remove(file_name)
