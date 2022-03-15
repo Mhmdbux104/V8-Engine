@@ -372,6 +372,7 @@ extern enum MessageTemplate {
   kInvalidIndex,
   kNotConstructor,
   kNotGeneric,
+  kNoAccess,
   kCalledNonCallable,
   kCalledOnNullOrUndefined,
   kCannotConvertToPrimitive,
