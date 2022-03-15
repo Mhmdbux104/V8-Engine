@@ -3375,7 +3375,7 @@ class RepresentationSelector {
       case IrOpcode::kStoreField: {
         FieldAccess access = FieldAccessOf(node->op());
         Node* value_node = node->InputAt(1);
-        NodeInfo* input_info = GetInfo(value_node);
+        // NodeInfo* input_info = GetInfo(value_node);
         MachineRepresentation field_representation =
             access.machine_type.representation();
 
@@ -3384,21 +3384,21 @@ class RepresentationSelector {
             TypeOf(value_node).Is(Type::SignedSmall())) {
           field_representation = MachineRepresentation::kTaggedSigned;
         }
-        WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
-            access.base_is_tagged, field_representation, access.offset,
-            access.type, input_info->representation(), value_node);
+        // WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
+        //    access.base_is_tagged, field_representation, access.offset,
+        //    access.type, input_info->representation(), value_node);
 
         ProcessInput<T>(node, 0, UseInfoForBasePointer(access));
         ProcessInput<T>(
             node, 1, TruncatingUseInfoFromRepresentation(field_representation));
         ProcessRemainingInputs<T>(node, 2);
         SetOutput<T>(node, MachineRepresentation::kNone);
-        if (lower<T>()) {
-          if (write_barrier_kind < access.write_barrier_kind) {
-            access.write_barrier_kind = write_barrier_kind;
-            ChangeOp(node, jsgraph_->simplified()->StoreField(access));
-          }
-        }
+        // if (lower<T>()) {
+        //  if (write_barrier_kind < access.write_barrier_kind) {
+        //    access.write_barrier_kind = write_barrier_kind;
+        //    ChangeOp(node, jsgraph_->simplified()->StoreField(access));
+        //  }
+        //}
         return;
       }
       case IrOpcode::kLoadElement: {
@@ -3416,7 +3416,7 @@ class RepresentationSelector {
       case IrOpcode::kStoreElement: {
         ElementAccess access = ElementAccessOf(node->op());
         Node* value_node = node->InputAt(2);
-        NodeInfo* input_info = GetInfo(value_node);
+        // NodeInfo* input_info = GetInfo(value_node);
         MachineRepresentation element_representation =
             access.machine_type.representation();
 
@@ -3425,9 +3425,9 @@ class RepresentationSelector {
             TypeOf(value_node).Is(Type::SignedSmall())) {
           element_representation = MachineRepresentation::kTaggedSigned;
         }
-        WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
-            access.base_is_tagged, element_representation, access.type,
-            input_info->representation(), value_node);
+        // WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
+        //    access.base_is_tagged, element_representation, access.type,
+        //    input_info->representation(), value_node);
         ProcessInput<T>(node, 0, UseInfoForBasePointer(access));  // base
         ProcessInput<T>(node, 1, UseInfo::Word());                // index
         ProcessInput<T>(node, 2,
@@ -3435,12 +3435,12 @@ class RepresentationSelector {
                             element_representation));  // value
         ProcessRemainingInputs<T>(node, 3);
         SetOutput<T>(node, MachineRepresentation::kNone);
-        if (lower<T>()) {
-          if (write_barrier_kind < access.write_barrier_kind) {
-            access.write_barrier_kind = write_barrier_kind;
-            ChangeOp(node, jsgraph_->simplified()->StoreElement(access));
-          }
-        }
+        // if (lower<T>()) {
+        //  if (write_barrier_kind < access.write_barrier_kind) {
+        //    access.write_barrier_kind = write_barrier_kind;
+        //    ChangeOp(node, jsgraph_->simplified()->StoreElement(access));
+        //  }
+        //}
         return;
       }
       case IrOpcode::kNumberIsFloat64Hole: {

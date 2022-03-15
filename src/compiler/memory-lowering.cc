@@ -505,11 +505,11 @@ Reduction MemoryLowering::ReduceStoreToObject(Node* node,
   ObjectAccess const& access = ObjectAccessOf(node->op());
   Node* object = node->InputAt(0);
   Node* value = node->InputAt(2);
-
-  WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
-      node, object, value, state, access.write_barrier_kind);
   DCHECK(!access.machine_type.IsMapWord());
   MachineRepresentation rep = access.machine_type.representation();
+
+  WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
+      node, object, value, state, access.write_barrier_kind, rep);
   StoreRepresentation store_rep(rep, write_barrier_kind);
   const Operator* store_op = ElementSizeInBytes(rep) > kTaggedSize &&
                                      !machine()->UnalignedStoreSupported(rep)
@@ -528,7 +528,8 @@ Reduction MemoryLowering::ReduceStoreElement(Node* node,
   Node* value = node->InputAt(2);
   node->ReplaceInput(1, ComputeIndex(access, index));
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
-      node, object, value, state, access.write_barrier_kind);
+      node, object, value, state, access.write_barrier_kind,
+      access.machine_type.representation());
   NodeProperties::ChangeOp(
       node, machine()->Store(StoreRepresentation(
                 access.machine_type.representation(), write_barrier_kind)));
@@ -553,7 +554,8 @@ Reduction MemoryLowering::ReduceStoreField(Node* node,
   __ InitializeEffectControl(effect, control);
 
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
-      node, object, value, state, access.write_barrier_kind);
+      node, object, value, state, access.write_barrier_kind,
+      machine_type.representation());
   Node* offset = __ IntPtrConstant(access.offset - access.tag());
   node->InsertInput(graph_zone(), 1, offset);
 
@@ -577,7 +579,8 @@ Reduction MemoryLowering::ReduceStore(Node* node,
   Node* object = node->InputAt(0);
   Node* value = node->InputAt(2);
   WriteBarrierKind write_barrier_kind = ComputeWriteBarrierKind(
-      node, object, value, state, representation.write_barrier_kind());
+      node, object, value, state, representation.write_barrier_kind(),
+      representation.representation());
   if (write_barrier_kind != representation.write_barrier_kind()) {
     NodeProperties::ChangeOp(
         node, machine()->Store(StoreRepresentation(
@@ -636,7 +639,17 @@ Reduction MemoryLowering::ReduceAllocateRaw(Node* node) {
 
 WriteBarrierKind MemoryLowering::ComputeWriteBarrierKind(
     Node* node, Node* object, Node* value, AllocationState const* state,
-    WriteBarrierKind write_barrier_kind) {
+    WriteBarrierKind write_barrier_kind, MachineRepresentation representation) {
+  switch (representation) {
+    case MachineRepresentation::kTagged:
+    case MachineRepresentation::kTaggedPointer:
+    case MachineRepresentation::kMapWord:
+    case MachineRepresentation::kCompressed:
+    case MachineRepresentation::kCompressedPointer:
+      break;
+    default:
+      return kNoWriteBarrier;
+  }
   if (state && state->IsYoungGenerationAllocation() &&
       state->group()->Contains(object)) {
     write_barrier_kind = kNoWriteBarrier;
