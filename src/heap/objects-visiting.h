@@ -39,6 +39,7 @@ namespace internal {
   V(JSWeakRef)                          \
   V(Map)                                \
   V(NativeContext)                      \
+  V(Oddball)                            \
   V(PreparseData)                       \
   V(PropertyArray)                      \
   V(PropertyCell)                       \
