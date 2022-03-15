@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "d8183521bfd63bab0acd5306d501c11bfdb881c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f7939d_78153141",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-03-15T11:56:08Z",
+      "side": 1,
+      "message": "Can we replace the other .format calls in this file as well?",
+      "revId": "d8183521bfd63bab0acd5306d501c11bfdb881c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
