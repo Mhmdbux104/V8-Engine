@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b35f308_73d153fc",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-03-15T15:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71ebb044_85ab5fef",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2d65b75_ddc8b46d",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a637a9c5_b5aabb1d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-03-15T15:47:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2d65b75_ddc8b46d",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a379c73_4c137410",
@@ -82,6 +118,24 @@
       "writtenOn": "2022-03-15T14:54:39Z",
       "side": 1,
       "message": "This will fail if mkstemp returned -1, right? Should we only execute it conditionally?",
+      "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2cac31_99b851cf",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2022-03-15T15:47:17Z",
+      "side": 1,
+      "message": "Ah yeah, good catch, thanks!",
+      "parentUuid": "1a379c73_4c137410",
       "revId": "6bb888588dbf3a605d77c1f8bcee500e7628509f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
