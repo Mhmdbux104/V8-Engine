@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33568437_7a933c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "I have changes incoming, and will also need to rebaseline all inspector-protocol tests with the new properties and re-run mkgrokdump. This is not yet ready for review.",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a09608_a589c5fa",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "This can be removed as I\u0027ve removed the #ifdef checks",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c74a00_7b16c6f0",
+        "filename": "WATCHLISTS",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "Like with the v8-version header, this change appears to have snuck in with the rebase.",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e69dc279_b984ee21",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 5
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "Nit: add periods to the ends of these",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7573d161_71103b15",
+        "filename": "include/v8-version.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "This looks like it snuck in via a rebase and ought to be removed.",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc990683_7a2a5f0e",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1618,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "Nit: Can revert this change.",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d8fbdd_6ee23950",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "Do I need to revisit this for `V8_TARGET_LITTLE_ENDIAN`?",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f52c22_06b098c1",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "This change can be removed.",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b8957e_3ff70ab9",
+        "filename": "src/utils/sha-256.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2022-03-15T19:30:08Z",
+      "side": 1,
+      "message": "Note: Might need to re-visit the Omaha code that, IIRC, had endianness-dependent macros.",
+      "revId": "fdc92d9c153c5e2984c00df8e34974530f98617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
