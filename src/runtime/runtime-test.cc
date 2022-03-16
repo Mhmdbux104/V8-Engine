@@ -585,7 +585,7 @@ RUNTIME_FUNCTION(Runtime_OptimizeOsr) {
   if (it.frame()->is_unoptimized()) {
     isolate->tiering_manager()->AttemptOnStackReplacement(
         UnoptimizedFrame::cast(it.frame()),
-        AbstractCode::kMaxLoopNestingMarker);
+        BytecodeArray::kMaxOsrLoopDepthLimit);
   }
 
   return ReadOnlyRoots(isolate).undefined_value();
