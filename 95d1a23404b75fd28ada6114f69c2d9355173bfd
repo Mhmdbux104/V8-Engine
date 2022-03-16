@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "38feea24_fafa0c0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T10:07:01Z",
+      "side": 1,
+      "message": "This keeps OSR code cache if deopt point is before the outermost loop body. It\u0027s possible in the case of js function is like\n  function foo() {\n    ... // deoptimization occurs after executing OSR code from for loop to throw xxx to here\n    for (;;) {\n    }\n    throw xxx; // will jump backward to beginning part \"...\"\n  }\n\nE.g. JetStream2 case hash-map function run.",
+      "parentUuid": "f852632c_d8187cb4",
+      "revId": "95d1a23404b75fd28ada6114f69c2d9355173bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "569def59_06ce6ac0",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-16T07:14:40Z",
       "side": 1,
       "message": "I\u0027m not sure this generalization makes sense - the `bool nesting` arg is not so easy to understand and in the `false` case the impl of the function (based on a loop) obfuscates that it\u0027s really just a simple range check.\n\nI\u0027d prefer sticking with Leszek\u0027s suggested implementation, i.e. revert this change and create a `bool IsOffsetReachable(deopt_offset, osr_offset)` helper. Please also use the `if (bytecode !\u003d interpreter::Bytecode::kJumpLoop) continue;` he suggested.",
+      "revId": "95d1a23404b75fd28ada6114f69c2d9355173bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1254962_53bb79a9",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T10:07:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "310302fe_dc3f024f",
       "revId": "95d1a23404b75fd28ada6114f69c2d9355173bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
