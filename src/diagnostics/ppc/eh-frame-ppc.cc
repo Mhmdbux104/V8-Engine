@@ -8,7 +8,7 @@
 namespace v8 {
 namespace internal {
 
-const int EhFrameConstants::kCodeAlignmentFactor = 4;
+const int EhFrameConstants::kCodeAlignmentFactor = 1;  // 4;
 // all PPC are 4 bytes instruction
 const int EhFrameConstants::kDataAlignmentFactor = -8;  // 64-bit always -8
 
