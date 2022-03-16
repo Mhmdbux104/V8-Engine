@@ -61,6 +61,17 @@ class Decoder {
   // Returns the length of the disassembled machine instruction in bytes.
   int InstructionDecode(byte* instruction);
 
+  // Prefixed instructions.
+  enum PrefixType { not_prefixed, is_prefixed };
+  // static is used to retain values even with new instances.
+  static PrefixType PrefixStatus;
+  static uint64_t PrefixValue;
+  uint64_t GetPrefixValue();
+  void SetPrefixValue(uint64_t v);
+  void SetAsPrefixed();
+  void ResetPrefix();
+  bool IsPrefixed();
+
  private:
   // Bottleneck functions to print into the out_buffer.
   void PrintChar(const char ch);
@@ -82,6 +93,7 @@ class Decoder {
   void Unknown(Instruction* instr);
   void UnknownFormat(Instruction* instr, const char* opcname);
 
+  void DecodeExtP(Instruction* instr);
   void DecodeExt0(Instruction* instr);
   void DecodeExt1(Instruction* instr);
   void DecodeExt2(Instruction* instr);
@@ -94,6 +106,24 @@ class Decoder {
   base::Vector<char> out_buffer_;
   int out_buffer_pos_;
 };
+
+// Define Prefix functions and values.
+// static
+Decoder::PrefixType Decoder::PrefixStatus = not_prefixed;
+uint64_t Decoder::PrefixValue = 0;
+
+uint64_t Decoder::GetPrefixValue() { return PrefixValue; }
+
+void Decoder::SetPrefixValue(uint64_t v) { PrefixValue = v; }
+
+void Decoder::SetAsPrefixed() { PrefixStatus = is_prefixed; }
+
+void Decoder::ResetPrefix() {
+  PrefixStatus = not_prefixed;
+  PrefixValue = 0;
+}
+
+bool Decoder::IsPrefixed() { return PrefixStatus == is_prefixed; }
 
 // Support for assertions in the Decoder formatting functions.
 #define STRING_STARTS_WITH(string, compare_string) \
@@ -255,9 +285,18 @@ int Decoder::FormatOption(Instruction* instr, const char* format) {
       return FormatVectorRegister(instr, format);
     }
     case 'i': {  // int16
-      int32_t value = (instr->Bits(15, 0) << 16) >> 16;
+      int64_t value;
+      uint32_t addi_value = instr->Bits(15, 0);
+      if (IsPrefixed()) {
+        uint64_t prefix_value = GetPrefixValue();
+        value = SIGN_EXT_IMM34(
+            static_cast<int64_t>((prefix_value << 16) | addi_value));
+        ResetPrefix();
+      } else {
+        value = (static_cast<int64_t>(addi_value) << 48) >> 48;
+      }
       out_buffer_pos_ +=
-          base::SNPrintF(out_buffer_ + out_buffer_pos_, "%d", value);
+          base::SNPrintF(out_buffer_ + out_buffer_pos_, "%ld", value);
       return 5;
     }
     case 'I': {  // IMM8
@@ -423,6 +462,20 @@ void Decoder::UnknownFormat(Instruction* instr, const char* name) {
   char buffer[100];
   snprintf(buffer, sizeof(buffer), "%s (unknown-format)", name);
   Format(instr, buffer);
+}
+
+void Decoder::DecodeExtP(Instruction* instr) {
+  switch (EXTP | (instr->BitField(25, 25))) {
+#define DECODE_PREFIX_INSTRUCTIONS_TYPE_10(name, opcode_name, opcode_value) \
+  case opcode_name: {                                                       \
+    SetPrefixValue(instr->Bits(17, 0));                                     \
+    SetAsPrefixed();                                                        \
+    Format(instr, "prefix");                                                \
+    return;                                                                 \
+  }
+    PPC_PREFIX_OPCODE_TYPE_10_LIST(DECODE_PREFIX_INSTRUCTIONS_TYPE_10)
+#undef DECODE_PREFIX_INSTRUCTIONS_TYPE_10
+  }
 }
 
 void Decoder::DecodeExt0(Instruction* instr) {
@@ -1490,11 +1543,20 @@ int Decoder::InstructionDecode(byte* instr_ptr) {
       break;
     }
     case ADDI: {
-      if (instr->RAValue() == 0) {
-        // this is load immediate
-        Format(instr, "li      'rt, 'int16");
+      if (IsPrefixed()) {
+        if (instr->RAValue() == 0) {
+          // this is load immediate prefixed.
+          Format(instr, "pli     'rt, 'int34");
+        } else {
+          Format(instr, "paddi    'rt, 'ra, 'int34");
+        }
       } else {
-        Format(instr, "addi    'rt, 'ra, 'int16");
+        if (instr->RAValue() == 0) {
+          // this is load immediate
+          Format(instr, "li      'rt, 'int16");
+        } else {
+          Format(instr, "addi    'rt, 'ra, 'int16");
+        }
       }
       break;
     }
@@ -1561,6 +1623,10 @@ int Decoder::InstructionDecode(byte* instr_ptr) {
     }
     case BX: {
       Format(instr, "b'l'a 'target26");
+      break;
+    }
+    case EXTP: {
+      DecodeExtP(instr);
       break;
     }
     case EXT0: {

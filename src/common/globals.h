@@ -610,7 +610,7 @@ constexpr intptr_t kDoubleAlignmentMask = kDoubleAlignment - 1;
 #if V8_TARGET_ARCH_X64
 constexpr int kCodeAlignmentBits = 6;
 #else
-constexpr int kCodeAlignmentBits = 5;
+constexpr int kCodeAlignmentBits = 6;
 #endif
 constexpr intptr_t kCodeAlignment = 1 << kCodeAlignmentBits;
 constexpr intptr_t kCodeAlignmentMask = kCodeAlignment - 1;
