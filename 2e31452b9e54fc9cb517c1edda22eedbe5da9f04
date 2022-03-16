@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb9edaf_69221560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-16T09:04:30Z",
+      "side": 1,
+      "message": "PTAL. I think it\u0027d be good to settle on consistent naming conventions for all related things somewhat soon. For example, we may want to rename OptimizedCompilationInfo to TurbofanCompilationInfo.",
+      "revId": "2e31452b9e54fc9cb517c1edda22eedbe5da9f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

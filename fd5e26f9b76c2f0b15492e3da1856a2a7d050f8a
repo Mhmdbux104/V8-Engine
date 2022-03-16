@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4f04ca_e73b433b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-16T09:04:30Z",
+      "side": 0,
+      "message": "Moved to the (TF-specific) caller. Consistent tracing should be part of future work.",
+      "revId": "fd5e26f9b76c2f0b15492e3da1856a2a7d050f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
