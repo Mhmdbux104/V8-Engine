@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265ef4df_da278778",
+        "filename": "src/codegen/mips64/register-mips64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-16T10:26:32Z",
+      "side": 1,
+      "message": "Why can\u0027t we still clobber all of the double registers?\n\nOtherwise, did you intend to refer to ALLOCATABLE_DOUBLE_REGISTERS list here?",
+      "revId": "3734a57726503b9af642ffad1b01dc2359689191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ded49bf_ca9591b4",
+        "filename": "src/execution/clobber-registers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-16T10:26:32Z",
+      "side": 1,
+      "message": "Did you mean CLOBBER_USE_REGISTER here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "3734a57726503b9af642ffad1b01dc2359689191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
