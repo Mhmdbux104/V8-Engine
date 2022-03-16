@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9941149f_ed951b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-16T09:25:06Z",
+      "side": 1,
+      "message": "ptal.. basic support. If --maglev is set, we now tier up concurrently by default.",
+      "revId": "80bda092716c7966862eb2c05e5e0d1a6eea776d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
