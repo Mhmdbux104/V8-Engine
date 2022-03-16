@@ -755,7 +755,25 @@ Simulator::Simulator(Isolate* isolate) : isolate_(isolate) {
       reinterpret_cast<intptr_t>(stack_) + stack_size - stack_protection_size_;
 
   last_debugger_input_ = nullptr;
+
+  // Initialize Prefixed values.
+  PrefixStatus = not_prefixed;
+  PrefixValue = 0;
 }
+
+// Define Prefix functions.
+uint64_t Simulator::GetPrefixValue() { return PrefixValue; }
+
+void Simulator::SetPrefixValue(uint64_t v) { PrefixValue = v; }
+
+void Simulator::SetAsPrefixed() { PrefixStatus = is_prefixed; }
+
+void Simulator::ResetPrefix() {
+  PrefixStatus = not_prefixed;
+  PrefixValue = 0;
+}
+
+bool Simulator::IsPrefixed() { return PrefixStatus == is_prefixed; }
 
 Simulator::~Simulator() { base::Free(stack_); }
 
@@ -1617,6 +1635,11 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
       condition_reg_ = (condition_reg_ & ~condition_mask) | condition;
       break;
     }
+    case PPADDI: {
+      SetPrefixValue(instr->Bits(17, 0) & kImm18Mask);
+      SetAsPrefixed();
+      break;
+    }
     case ADDIC: {
       int rt = instr->RTValue();
       int ra = instr->RAValue();
@@ -1635,7 +1658,16 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
     case ADDI: {
       int rt = instr->RTValue();
       int ra = instr->RAValue();
-      int32_t im_val = SIGN_EXT_IMM16(instr->Bits(15, 0));
+      int64_t im_val;
+      // Check for prefixed values.
+      if (IsPrefixed()) {
+        uint64_t hi = GetPrefixValue();
+        uint16_t lo = instr->Bits(15, 0);
+        im_val = SIGN_EXT_IMM34(static_cast<int64_t>((hi << 16) | lo));
+        ResetPrefix();
+      } else {
+        im_val = SIGN_EXT_IMM16(instr->Bits(15, 0));
+      }
       intptr_t alu_out;
       if (ra == 0) {
         alu_out = im_val;

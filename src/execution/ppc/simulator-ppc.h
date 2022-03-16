@@ -255,6 +255,16 @@ class Simulator : public SimulatorBase {
 
   enum BCType { BC_OFFSET, BC_LINK_REG, BC_CTR_REG };
 
+  // Prefixed instructions.
+  enum PrefixType { not_prefixed, is_prefixed };
+  PrefixType PrefixStatus;
+  uint64_t PrefixValue;
+  uint64_t GetPrefixValue();
+  void SetPrefixValue(uint64_t v);
+  void SetAsPrefixed();
+  void ResetPrefix();
+  bool IsPrefixed();
+
   // Unsupported instructions use Format to print an error and stop execution.
   void Format(Instruction* instr, const char* format);
 
