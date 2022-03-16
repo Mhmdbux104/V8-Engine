@@ -16,6 +16,23 @@
       "message": "Can someone ok this revert?",
       "revId": "240b00cd69542da8a63724461faf5f99e82a7ca3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc929ee_4ec9a9c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-16T10:00:15Z",
+      "side": 1,
+      "message": "This revert is not needed; the culprit was concurrent sparkplug, see https://crbug.com/v8/12713",
+      "revId": "240b00cd69542da8a63724461faf5f99e82a7ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
