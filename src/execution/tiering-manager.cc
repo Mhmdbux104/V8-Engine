@@ -148,6 +148,32 @@ void TieringManager::Optimize(JSFunction function, CodeKind code_kind,
   function.MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
 }
 
+namespace {
+
+bool HaveCachedOSRCodeForCurrentBytecodeOffset(UnoptimizedFrame* frame,
+                                               int* loop_depth_out) {
+  JSFunction function = frame->function();
+  BytecodeArray bytecode = frame->GetBytecodeArray();
+  const int bytecode_offset = frame->GetBytecodeOffset();
+  if (V8_UNLIKELY(function.shared().osr_code_cache_state() != kNotCached)) {
+    OSROptimizedCodeCache cache =
+        function.context().native_context().GetOSROptimizedCodeCache();
+    interpreter::BytecodeArrayIterator iterator(
+        Handle<BytecodeArray>(bytecode, frame->isolate()));
+    for (int jump_offset : cache.GetBytecodeOffsetsFromSFI(function.shared())) {
+      iterator.SetOffset(jump_offset);
+      if (base::IsInRange(bytecode_offset, iterator.GetJumpTargetOffset(),
+                          jump_offset)) {
+        *loop_depth_out = iterator.GetImmediateOperand(1);
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+}  // namespace
+
 void TieringManager::AttemptOnStackReplacement(UnoptimizedFrame* frame,
                                                int loop_nesting_levels) {
   JSFunction function = frame->function();
@@ -159,6 +185,17 @@ void TieringManager::AttemptOnStackReplacement(UnoptimizedFrame* frame,
   // If the code is not optimizable, don't try OSR.
   if (shared.optimization_disabled()) return;
 
+  // If we've cached any OSR'd code for which the OSR'd loop contains the
+  // current bytecode offset, trigger OSR tierup at the next opportunity.
+  BytecodeArray bytecode = frame->GetBytecodeArray();
+  int loop_depth_of_cached_osr_code;
+  if (HaveCachedOSRCodeForCurrentBytecodeOffset(
+          frame, &loop_depth_of_cached_osr_code)) {
+    // `+ 1` because osr_loop_depth_limit is exclusive.
+    bytecode.set_osr_loop_depth_limit(loop_depth_of_cached_osr_code + 1);
+    return;
+  }
+
   // We're using on-stack replacement: Store new loop nesting level in
   // BytecodeArray header so that certain back edges in any interpreter frame
   // for this bytecode will trigger on-stack replacement for that frame.
@@ -169,10 +206,9 @@ void TieringManager::AttemptOnStackReplacement(UnoptimizedFrame* frame,
     PrintF(scope.file(), "]\n");
   }
 
-  DCHECK(frame->is_unoptimized());
-  int level = frame->GetBytecodeArray().osr_loop_depth_limit();
-  frame->GetBytecodeArray().set_osr_loop_depth_limit(std::min(
-      {level + loop_nesting_levels, BytecodeArray::kMaxOsrLoopDepthLimit}));
+  frame->GetBytecodeArray().set_osr_loop_depth_limit(
+      std::min({bytecode.osr_loop_depth_limit() + loop_nesting_levels,
+                BytecodeArray::kMaxOsrLoopDepthLimit}));
 }
 
 namespace {
@@ -277,31 +313,7 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     return OptimizationDecision::DoNotOptimize();
   }
 
-  // If function's SFI has OSR cache, once enter loop range of OSR cache, set
-  // OSR loop nesting level for matching condition of OSR (loop_depth <
-  // osr_level), soon later OSR will be triggered when executing bytecode
-  // JumpLoop which is entry of the OSR cache, then hit the OSR cache.
   BytecodeArray bytecode = function.shared().GetBytecodeArray(isolate_);
-  if (V8_UNLIKELY(function.shared().osr_code_cache_state() > kNotCached) &&
-      frame->is_unoptimized()) {
-    int current_offset =
-        static_cast<UnoptimizedFrame*>(frame)->GetBytecodeOffset();
-    OSROptimizedCodeCache cache =
-        function.context().native_context().GetOSROptimizedCodeCache();
-    std::vector<int> bytecode_offsets =
-        cache.GetBytecodeOffsetsFromSFI(function.shared());
-    interpreter::BytecodeArrayIterator iterator(
-        Handle<BytecodeArray>(bytecode, isolate_));
-    for (int jump_offset : bytecode_offsets) {
-      iterator.SetOffset(jump_offset);
-      int jump_target_offset = iterator.GetJumpTargetOffset();
-      if (jump_offset >= current_offset &&
-          current_offset >= jump_target_offset) {
-        bytecode.set_osr_loop_depth_limit(iterator.GetImmediateOperand(1) + 1);
-        return OptimizationDecision::TurbofanHotAndStable();
-      }
-    }
-  }
   const int ticks = function.feedback_vector().profiler_ticks();
   const int ticks_for_optimization =
       FLAG_ticks_before_optimization +
@@ -324,6 +336,7 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
              bytecode.length(), FLAG_max_bytecode_size_for_early_opt);
     }
   }
+
   return OptimizationDecision::DoNotOptimize();
 }
 
