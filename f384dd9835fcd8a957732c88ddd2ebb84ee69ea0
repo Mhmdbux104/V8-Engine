@@ -261,6 +261,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f251e64c_77a74ee3",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-03-16T16:55:29Z",
+      "side": 1,
+      "message": "AFAICT the jitted-\u003eC direction is correct, the patch correctly bitcasts the input location to the fixed GP param register (\"temp\") according to the location signature. Looking at the generated code for the failing test, everything looks fine too. So I agree that it sounds more like an issue with the C-\u003ejitted call.\n\nI guess there is a mismatch between the call descriptor of the jitted code (which I assume doesn\u0027t use this convention of using GP regs for FP params), and the calling convention used by the simulator (which looks like it does in this change). I\u0027m not super familiar with this direction, but isn\u0027t it the role of the JSEntry builtin to handle such mismatch?",
+      "parentUuid": "0f519456_5e6e1f6e",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
