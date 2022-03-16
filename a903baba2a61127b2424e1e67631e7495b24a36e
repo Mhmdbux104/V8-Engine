@@ -84,6 +84,23 @@
       "message": "Is that actually enough for the script to work? We\u0027ve had to do more work while doing the same to the chromium twin of the script\nhttps://chromium-review.googlesource.com/c/chromium/src/+/3504226",
       "revId": "a903baba2a61127b2424e1e67631e7495b24a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d607ca8_6363026c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-16T07:33:06Z",
+      "side": 1,
+      "message": "I think this CL is based on some static tool. We didn\u0027t really run this script. Is the Chromium version the same? Then we should probably do any changes there and just copy over the latest version from there.",
+      "revId": "a903baba2a61127b2424e1e67631e7495b24a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
