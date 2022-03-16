@@ -70,8 +70,8 @@ void PlatformEmbeddedFileWriterAIX::AlignToCodeAlignment() {
   STATIC_ASSERT((1 << 6) >= kCodeAlignment);
   fprintf(fp_, ".align 6\n");
 #else
-  STATIC_ASSERT((1 << 5) >= kCodeAlignment);
-  fprintf(fp_, ".align 5\n");
+  STATIC_ASSERT((1 << 6) >= kCodeAlignment);
+  fprintf(fp_, ".align 6\n");
 #endif
 }
 

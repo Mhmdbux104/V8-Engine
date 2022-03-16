@@ -642,8 +642,8 @@ void PlatformEmbeddedFileWriterWin::AlignToCodeAlignment() {
   STATIC_ASSERT(64 >= kCodeAlignment);
   fprintf(fp_, ".balign 64\n");
 #else
-  STATIC_ASSERT(32 >= kCodeAlignment);
-  fprintf(fp_, ".balign 32\n");
+  STATIC_ASSERT(64 >= kCodeAlignment);
+  fprintf(fp_, ".balign 64\n");
 #endif
 }
 
