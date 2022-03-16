@@ -325,6 +325,11 @@ class ConcurrentLookupIterator final : public AllStatic {
     kGaveUp,      // The operation can't be completed.
   };
 
+  // Returns true if 'string' is concurrently accessible.
+  V8_EXPORT_PRIVATE static bool IsAccessible(Isolate* isolate,
+                                             LocalIsolate* local_isolate,
+                                             String string);
+
   // Implements the own data property lookup for the specialized case of
   // fixed_cow_array backing stores (these are only in use for array literal
   // boilerplates). The contract is that the elements, elements kind, and array
