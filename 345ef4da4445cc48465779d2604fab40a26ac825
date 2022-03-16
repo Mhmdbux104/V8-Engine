@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcfd325_61753dc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-16T20:56:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure that \"limit\" gives the right intuition either. We try to find an as outermost loop as possible to OSR, so we only allow low depth at first and higher depth only later. While we do a smaller check, since lower depth is always better, chances for this are slim and the expectation is pretty much that we will hit this level or wait for an even deeper one. So I\u0027d suggest something like `allowed_osr_loop_depth` or `osr_loop_depth_target`, because it\u0027s less of a limit and more of a current target, to be corrected later.",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "345ef4da4445cc48465779d2604fab40a26ac825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "30ef1a0c_854ee516",
