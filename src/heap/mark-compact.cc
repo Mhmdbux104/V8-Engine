@@ -677,19 +677,22 @@ void MarkCompactCollector::VerifyMarkbitsAreClean() {
 
 #endif  // VERIFY_HEAP
 
-void MarkCompactCollector::FinishSweepingIfOutOfWork() {
+bool MarkCompactCollector::FinishSweepingIfOutOfWork() {
+  bool result = false;
   if (sweeper()->sweeping_in_progress() && FLAG_concurrent_sweeping &&
       !sweeper()->AreSweeperTasksRunning()) {
     // At this point we know that all concurrent sweeping tasks have run
     // out of work and quit: all pages are swept. The main thread still needs
     // to complete sweeping though.
     EnsureSweepingCompleted(SweepingForcedFinalizationMode::kV8Only);
+    result = true;
   }
   if (heap()->cpp_heap()) {
     // Ensure that sweeping is also completed for the C++ managed heap, if one
     // exists and it's out of work.
     CppHeap::From(heap()->cpp_heap())->FinishSweepingIfOutOfWork();
   }
+  return result;
 }
 
 void MarkCompactCollector::EnsureSweepingCompleted(

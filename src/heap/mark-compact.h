@@ -530,7 +530,10 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
   bool is_compacting() const { return compacting_; }
   bool is_shared_heap() const { return is_shared_heap_; }
 
-  void FinishSweepingIfOutOfWork();
+  // Try to finalize sweeping, both for the V8 and managed C++ heap, but only if
+  // all concurrent sweeping tasks have run out of work. It teturns true if
+  // sweeping of the V8 heap was finalized.
+  bool FinishSweepingIfOutOfWork();
 
   enum class SweepingForcedFinalizationMode { kUnifiedHeap, kV8Only };
 

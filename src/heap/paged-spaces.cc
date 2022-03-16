@@ -955,18 +955,25 @@ bool PagedSpace::RawRefillLabMain(int size_in_bytes, AllocationOrigin origin) {
   if (TryAllocationFromFreeListMain(size_in_bytes, origin)) return true;
 
   MarkCompactCollector* collector = heap()->mark_compact_collector();
+
   // Sweeping is still in progress.
   if (collector->sweeping_in_progress()) {
+    // If we are on the main thread, not evacuating, and there are no sweeper
+    // tasks running, finish the sweeping here.
+    const bool finalized_sweeping =
+        !is_compaction_space() && collector->FinishSweepingIfOutOfWork();
+
     // First try to refill the free-list, concurrent sweeper threads
     // may have freed some objects in the meantime.
-    RefillFreeList();
+    if (!finalized_sweeping) RefillFreeList();
 
     // Retry the free list allocation.
     if (TryAllocationFromFreeListMain(static_cast<size_t>(size_in_bytes),
                                       origin))
       return true;
 
-    if (ContributeToSweepingMain(size_in_bytes, kMaxPagesToSweep, size_in_bytes,
+    if (!finalized_sweeping &&
+        ContributeToSweepingMain(size_in_bytes, kMaxPagesToSweep, size_in_bytes,
                                  origin))
       return true;
   }
