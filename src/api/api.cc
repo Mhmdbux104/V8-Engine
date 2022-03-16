@@ -5092,8 +5092,7 @@ bool v8::Object::IsConstructor() const {
 
 bool v8::Object::IsApiWrapper() const {
   auto self = i::Handle<i::JSObject>::cast(Utils::OpenHandle(this));
-  // Objects with embedder fields can wrap API objects.
-  return self->MayHaveEmbedderFields();
+  return self->IsApiWrapper();
 }
 
 bool v8::Object::IsUndetectable() const {
