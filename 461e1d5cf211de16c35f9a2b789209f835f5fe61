@@ -16,6 +16,23 @@
       "message": "Please take a look!",
       "revId": "461e1d5cf211de16c35f9a2b789209f835f5fe61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57acaf1_c3ff379e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-16T14:05:23Z",
+      "side": 1,
+      "message": "LGTM (rubber-stamp)",
+      "revId": "461e1d5cf211de16c35f9a2b789209f835f5fe61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
