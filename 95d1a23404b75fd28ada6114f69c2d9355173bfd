@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f852632c_d8187cb4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-16T07:14:40Z",
+      "side": 1,
+      "message": "Let\u0027s briefly explain *why* this helps.",
+      "revId": "95d1a23404b75fd28ada6114f69c2d9355173bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "569def59_06ce6ac0",
@@ -14,6 +31,23 @@
       "writtenOn": "2022-03-15T11:18:23Z",
       "side": 1,
       "message": "Could you please further review?",
+      "revId": "95d1a23404b75fd28ada6114f69c2d9355173bfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310302fe_dc3f024f",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-16T07:14:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure this generalization makes sense - the `bool nesting` arg is not so easy to understand and in the `false` case the impl of the function (based on a loop) obfuscates that it\u0027s really just a simple range check.\n\nI\u0027d prefer sticking with Leszek\u0027s suggested implementation, i.e. revert this change and create a `bool IsOffsetReachable(deopt_offset, osr_offset)` helper. Please also use the `if (bytecode !\u003d interpreter::Bytecode::kJumpLoop) continue;` he suggested.",
       "revId": "95d1a23404b75fd28ada6114f69c2d9355173bfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
