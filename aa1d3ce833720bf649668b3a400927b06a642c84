@@ -16,6 +16,29 @@
       "message": "It remains to be seen if we want this",
       "revId": "aa1d3ce833720bf649668b3a400927b06a642c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "913ee7f8_215af8c0",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-16T21:42:55Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the return value also depend on whether Oilpan finished sweeping?",
+      "range": {
+        "startLine": 695,
+        "startChar": 9,
+        "endLine": 695,
+        "endChar": 15
+      },
+      "revId": "aa1d3ce833720bf649668b3a400927b06a642c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
