@@ -16,6 +16,69 @@
       "message": "PTAL. I think it\u0027d be good to settle on consistent naming conventions for all related things somewhat soon. For example, we may want to rename OptimizedCompilationInfo to TurbofanCompilationInfo.",
       "revId": "2e31452b9e54fc9cb517c1edda22eedbe5da9f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94c676f_9fed37b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-16T15:22:42Z",
+      "side": 1,
+      "message": "Thanks! LGTM",
+      "revId": "2e31452b9e54fc9cb517c1edda22eedbe5da9f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e4ecbd_8ba81495",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-16T15:22:42Z",
+      "side": 1,
+      "message": "Should this be called `FinalizeTurbofanCompilationJob`?",
+      "range": {
+        "startLine": 116,
+        "startChar": 14,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "2e31452b9e54fc9cb517c1edda22eedbe5da9f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77497b02_6c75958f",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-16T15:22:42Z",
+      "side": 1,
+      "message": "Should this argument be dropped and instead pass \"TurboFan\" to the superclass?",
+      "range": {
+        "startLine": 402,
+        "startChar": 25,
+        "endLine": 402,
+        "endChar": 50
+      },
+      "revId": "2e31452b9e54fc9cb517c1edda22eedbe5da9f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
