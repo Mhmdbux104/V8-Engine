@@ -237,6 +237,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f519456_5e6e1f6e",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-16T07:45:39Z",
+      "side": 1,
+      "message": "1) My idea is to store the Param-\u003eTemp mapping in EmitPrepareArguments, but adding the kMoveFPParamToTemp directly is also fine.\n\n2) But just making such a modification doesn\u0027t seem to circumvent the problem exposed in RunCallWithSignatureOnlyDouble. When calling jitted code from C function, jitted code thinks param should be in FPR , but actually param is in GPR.",
+      "parentUuid": "be7ea55c_693de275",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
