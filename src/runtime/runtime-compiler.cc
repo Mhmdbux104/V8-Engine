@@ -303,6 +303,15 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
   MaybeHandle<CodeT> maybe_result;
   Handle<JSFunction> function(frame->function(), isolate);
   if (IsSuitableForOnStackReplacement(isolate, function)) {
+    // Early concurrent function optimization if OSR after the first round.
+    if (!FLAG_predictable && !FLAG_trace_turbo &&
+        function->feedback_vector().invocation_count() > 1 &&
+        !function->IsMarkedForOptimization() &&
+        !function->IsMarkedForConcurrentOptimization() &&
+        !function->HasAvailableOptimizedCode()) {
+      Compiler::CompileOptimized(
+          isolate, function, ConcurrencyMode::kConcurrent, CodeKind::TURBOFAN);
+    }
     if (FLAG_trace_osr) {
       CodeTracer::Scope scope(isolate->GetCodeTracer());
       PrintF(scope.file(), "[OSR - Compiling: ");
@@ -345,10 +354,6 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
         DCHECK(!function->IsInOptimizationQueue());
         function->ClearOptimizationMarker();
       }
-      // TODO(mythria): Once we have OSR code cache we may not need to mark
-      // the function for non-concurrent compilation. We could arm the loops
-      // early so the second execution uses the already compiled OSR code and
-      // the optimization occurs concurrently off main thread.
       if (!function->HasAvailableOptimizedCode() &&
           function->feedback_vector().invocation_count() > 1) {
         // If we're not already optimized, set to optimize non-concurrently on
