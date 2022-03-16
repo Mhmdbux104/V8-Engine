@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7a67eb4_86e0301a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Could you please help to review added commit log?",
+      "parentUuid": "8c024487_6b56dc73",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1b754ff_e45dcb35",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501e1cf0_5e5cff5b",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ec615b0_9db69e23",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b74fbda_d4f2b79f",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-15T06:52:34Z",
       "side": 1,
       "message": "Just adding the condition is not enough.. IsSpecialIndex knows nothing about concurrent accesses and doesn\u0027t protect the access correctly. The intent was to use ConcurrentLookupIterator to do the actual string access, no?",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f800b17f_368aa01e",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Added !SharedStringAccessGuardIfNeeded::IsNeeded(local_isolate) to protect IsSpecialIndex, is it enough?",
+      "parentUuid": "1b74fbda_d4f2b79f",
       "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19339eb6_129cd1a2",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e79d8ca0_f62ea1a8",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "451cc900_05fa31c0",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-03-15T06:52:34Z",
       "side": 1,
       "message": "I think you forgot to negate: `if (!foo)`",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ac87101_3a72565e",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Yes, thanks for correcting me.",
+      "parentUuid": "451cc900_05fa31c0",
       "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ca487d_6d2ee529",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "15e07246_dbb07ae8",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95d4047d_33faccfd",
@@ -137,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e24e46_367dd7cb",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95d4047d_33faccfd",
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a0f0fc5_b7b48229",
@@ -150,6 +276,30 @@
       "writtenOn": "2022-03-15T06:52:34Z",
       "side": 1,
       "message": "`isolate`. Please spell-check future CLs before uploading.",
+      "range": {
+        "startLine": 596,
+        "startChar": 39,
+        "endLine": 596,
+        "endChar": 46
+      },
+      "revId": "9e9d8da17c66852cfc2624ccf4b30ebe566cb555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d42bf8d_322b27d2",
+        "filename": "src/objects/string.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-16T08:45:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a0f0fc5_b7b48229",
       "range": {
         "startLine": 596,
         "startChar": 39,
