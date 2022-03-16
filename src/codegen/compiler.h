@@ -40,6 +40,7 @@ class ParseInfo;
 class Parser;
 class RuntimeCallStats;
 class TimedHistogram;
+class TurbofanCompilationJob;
 class UnoptimizedCompilationInfo;
 class UnoptimizedCompilationJob;
 class WorkerThreadRuntimeCallStats;
@@ -112,7 +113,7 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
                                             ClearExceptionFlag flag);
 
   // Finalize and install optimized code from previously run job.
-  static bool FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
+  static bool FinalizeOptimizedCompilationJob(TurbofanCompilationJob* job,
                                               Isolate* isolate);
 
   // Give the compiler a chance to perform low-latency initialization tasks of
@@ -364,12 +365,8 @@ class UnoptimizedCompilationJob : public CompilationJob {
 // Each of the three phases can either fail or succeed.
 class OptimizedCompilationJob : public CompilationJob {
  public:
-  OptimizedCompilationJob(OptimizedCompilationInfo* compilation_info,
-                          const char* compiler_name,
-                          State initial_state = State::kReadyToPrepare)
-      : CompilationJob(initial_state),
-        compilation_info_(compilation_info),
-        compiler_name_(compiler_name) {}
+  OptimizedCompilationJob(const char* compiler_name, State initial_state)
+      : CompilationJob(initial_state), compiler_name_(compiler_name) {}
 
   // Prepare the compile job. Must be called on the main thread.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Status PrepareJob(Isolate* isolate);
@@ -382,22 +379,7 @@ class OptimizedCompilationJob : public CompilationJob {
   // Finalizes the compile job. Must be called on the main thread.
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Status FinalizeJob(Isolate* isolate);
 
-  // Report a transient failure, try again next time. Should only be called on
-  // optimization compilation jobs.
-  Status RetryOptimization(BailoutReason reason);
-
-  // Report a persistent failure, disable future optimization on the function.
-  // Should only be called on optimization compilation jobs.
-  Status AbortOptimization(BailoutReason reason);
-
-  enum CompilationMode { kConcurrent, kSynchronous };
-  void RecordCompilationStats(CompilationMode mode, Isolate* isolate) const;
-  void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
-                                 Isolate* isolate) const;
-
-  OptimizedCompilationInfo* compilation_info() const {
-    return compilation_info_;
-  }
+  const char* compiler_name() const { return compiler_name_; }
 
  protected:
   // Overridden by the actual implementation.
@@ -406,12 +388,40 @@ class OptimizedCompilationJob : public CompilationJob {
                                 LocalIsolate* local_heap) = 0;
   virtual Status FinalizeJobImpl(Isolate* isolate) = 0;
 
- private:
-  OptimizedCompilationInfo* compilation_info_;
   base::TimeDelta time_taken_to_prepare_;
   base::TimeDelta time_taken_to_execute_;
   base::TimeDelta time_taken_to_finalize_;
-  const char* compiler_name_;
+
+ private:
+  const char* const compiler_name_;
+};
+
+// Thin wrapper to split off Turbofan-specific parts.
+class TurbofanCompilationJob : public OptimizedCompilationJob {
+ public:
+  TurbofanCompilationJob(OptimizedCompilationInfo* compilation_info,
+                         const char* compiler_name, State initial_state)
+      : OptimizedCompilationJob(compiler_name, initial_state),
+        compilation_info_(compilation_info) {}
+
+  OptimizedCompilationInfo* compilation_info() const {
+    return compilation_info_;
+  }
+
+  // Report a transient failure, try again next time. Should only be called on
+  // optimization compilation jobs.
+  Status RetryOptimization(BailoutReason reason);
+
+  // Report a persistent failure, disable future optimization on the function.
+  // Should only be called on optimization compilation jobs.
+  Status AbortOptimization(BailoutReason reason);
+
+  void RecordCompilationStats(ConcurrencyMode mode, Isolate* isolate) const;
+  void RecordFunctionCompilation(CodeEventListener::LogEventsAndTags tag,
+                                 Isolate* isolate) const;
+
+ private:
+  OptimizedCompilationInfo* const compilation_info_;
 };
 
 class FinalizeUnoptimizedCompilationData {
