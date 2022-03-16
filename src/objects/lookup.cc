@@ -1387,6 +1387,18 @@ bool LookupIterator::LookupCachedProperty(Handle<AccessorPair> accessor_pair) {
 }
 
 // static
+bool ConcurrentLookupIterator::IsAccessible(Isolate* isolate,
+                                            LocalIsolate* local_isolate,
+                                            String string) {
+  // TODO(jgruber): Support other string kinds.
+  Map string_map = string.map(isolate, kAcquireLoad);
+  InstanceType type = string_map.instance_type();
+  return (InstanceTypeChecker::IsInternalizedString(type) ||
+          InstanceTypeChecker::IsThinString(type)) &&
+         !SharedStringAccessGuardIfNeeded::IsNeeded(local_isolate);
+}
+
+// static
 base::Optional<Object> ConcurrentLookupIterator::TryGetOwnCowElement(
     Isolate* isolate, FixedArray array_elements, ElementsKind elements_kind,
     int array_length, size_t index) {
@@ -1499,14 +1511,7 @@ ConcurrentLookupIterator::TryGetOwnConstantElement(
 ConcurrentLookupIterator::Result ConcurrentLookupIterator::TryGetOwnChar(
     String* result_out, Isolate* isolate, LocalIsolate* local_isolate,
     String string, size_t index) {
-  DisallowGarbageCollection no_gc;
-  // The access guard below protects string accesses related to internalized
-  // strings.
-  // TODO(jgruber): Support other string kinds.
-  Map string_map = string.map(isolate, kAcquireLoad);
-  InstanceType type = string_map.instance_type();
-  if (!(InstanceTypeChecker::IsInternalizedString(type)) ||
-      InstanceTypeChecker::IsThinString(type)) {
+  if (!IsAccessible(isolate, local_isolate, string)) {
     return kGaveUp;
   }
 
