@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c00701_e2cd789e",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-03-16T06:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba3e335_5dc6429f",
+      "revId": "b1009309b4b4c8463d3cc4e41c5d6ea7753db8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255f0028_68aa55ac",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-14T15:52:50Z",
       "side": 1,
       "message": "LoadElimination is before SimplifiedLowering.\n\nnit: Such callsites with booleans in a long list of parameters are hard to read. We often use enums instead of booleans to improve this.",
+      "range": {
+        "startLine": 1860,
+        "startChar": 69,
+        "endLine": 1860,
+        "endChar": 74
+      },
+      "revId": "b1009309b4b4c8463d3cc4e41c5d6ea7753db8f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d2ba18_48e78ca8",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1860,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-03-16T06:42:16Z",
+      "side": 1,
+      "message": "Good idea, thanks :)",
+      "parentUuid": "255f0028_68aa55ac",
       "range": {
         "startLine": 1860,
         "startChar": 69,

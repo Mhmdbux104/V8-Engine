@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8187d858_9888389e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-03-16T06:42:16Z",
+      "side": 1,
+      "message": "Thanks for the review. Could you check the latest patches please? :)",
+      "revId": "822ae64e80726a0b975010bca6caf99f7a179c2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
