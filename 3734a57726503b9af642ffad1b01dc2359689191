@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d056dc3_ac8ed7db",
+        "filename": "src/codegen/mips64/register-mips64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-17T05:56:12Z",
+      "side": 1,
+      "message": "V8 in mips now uses even float registers and some odd float registers as float parameter registers, so no other odd registers are used, and odd Callee-saved FP registers are not saved and restored before and after C calls to JS.",
+      "parentUuid": "265ef4df_da278778",
+      "revId": "3734a57726503b9af642ffad1b01dc2359689191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ded49bf_ca9591b4",
         "filename": "src/execution/clobber-registers.cc",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-16T10:26:32Z",
       "side": 1,
       "message": "Did you mean CLOBBER_USE_REGISTER here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "3734a57726503b9af642ffad1b01dc2359689191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acec1a2a_4ef945f4",
+        "filename": "src/execution/clobber-registers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-17T05:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ded49bf_ca9591b4",
       "range": {
         "startLine": 70,
         "startChar": 6,
