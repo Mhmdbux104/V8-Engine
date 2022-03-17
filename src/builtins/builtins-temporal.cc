@@ -334,8 +334,6 @@ TO_BE_IMPLEMENTED(TemporalCalendarPrototypeDateAdd)
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeDateUntil)
 /* Temporal #sec-temporal.calendar.prototype.year */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeYear)
-/* Temporal #sec-temporal.calendar.prototype.month */
-TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMonth)
 /* Temporal #sec-temporal.calendar.prototype.monthcode */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMonthCode)
 /* Temporal #sec-temporal.calendar.prototype.day */
@@ -804,6 +802,7 @@ TEMPORAL_GET_BIGINT_AFTER_DIVID(Instant, EpochMicroseconds, nanoseconds, 1000,
 // Calendar
 TEMPORAL_CONSTRUCTOR1(Calendar)
 TEMPORAL_ID_BY_TO_STRING(Calendar)
+TEMPORAL_PROTOTYPE_METHOD1(Calendar, Month, month)
 TEMPORAL_TO_STRING(Calendar)
 // #sec-temporal.calendar.from
 BUILTIN(TemporalCalendarFrom) {
