@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a8ed783_dc82d8e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T10:04:06Z",
+      "side": 1,
+      "message": "Ah indeed. It\u0027s all trade-offs though and it\u0027s unclear to me which is best. \n\nThe current system ensures 1) that we enter TF code on the next call after OSR by requesting non-concurrent optimization, and 2) if we never re-enter the function we don\u0027t waste time creating unused optimized code.\n\nIn fact, OSR itself enters the picture super late - we have to optimize normally first, and only then do we gradually start incrementing the OSR urgency.",
+      "parentUuid": "440b0007_ffa883bc",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 57
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a874e238_51e3b1ea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
