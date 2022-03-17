@@ -357,6 +357,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dedcb722_2a6531c3",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-03-17T16:47:45Z",
+      "side": 1,
+      "message": "That sounds a bit dangerous actually, because this means the register allocator is not aware of these moves, and will make wrong assumptions about liveness.\nIt\u0027s not completely clear to me why the Temp section is there at all, as opposed to just adding the GP registers to the Param section. Then you can just bitcast from the input node to the param location in InitializeCallBuffer. Is it just so that you know which param needs the bitcast?",
+      "parentUuid": "ae87b1d6_a2ca0fe3",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
