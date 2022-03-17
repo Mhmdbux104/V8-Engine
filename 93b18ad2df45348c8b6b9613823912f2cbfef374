@@ -218,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a618f05e_d54834ea",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-17T08:07:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4fec7734_2065dc9d",
+      "range": {
+        "startLine": 178,
+        "startChar": 51,
+        "endLine": 178,
+        "endChar": 70
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10dc1154_d9d5664f",
@@ -255,6 +279,30 @@
       "side": 1,
       "message": "I agree in principle, but my (reverse-engineered) understanding is that the limit is exclusive because the initial (unsigned) value should exclude all loops, including outermost loops with depth 0. \n\nWe could make the field signed, and default to -1, but that\u0027s also somewhat unexpected and I\u0027m not convinced it\u0027s better than the current exclusive limit.",
       "parentUuid": "10dc1154_d9d5664f",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 55
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d366379_5b561158",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-17T08:07:45Z",
+      "side": 1,
+      "message": "I see, makes sense.",
+      "parentUuid": "459daae3_61954343",
       "range": {
         "startLine": 194,
         "startChar": 4,
