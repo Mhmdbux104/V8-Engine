@@ -285,6 +285,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9514c3b_061b90c9",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-17T13:08:25Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with JSEntry builtin, but JSEntry doesn\u0027t seem to be modified in crrev.com/c/3182232 either.",
+      "parentUuid": "f251e64c_77a74ee3",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
