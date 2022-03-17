@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "234a801e_24f230a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T06:22:07Z",
+      "side": 1,
+      "message": "I agree we\u0027ll usually hit exactly the max allowed loop depth in practice, but the way the impl works is that depth below the limit will trigger OSR. I\u0027m not sure I agree with \"because it\u0027s less of a limit and more of a current target\" - the way I understand, it *is* a limit.\n\n- I picked `.._limit` over `max_..` because the limit is exclusive.\n- And `.._loop_depth_..`, because that\u0027s what we compare it against here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/interpreter-generator.cc;l\u003d2180;drc\u003dade314aeedb6d3edb90dfe92118484fc4467c61d\n\nWdyt? I\u0027m still open to further naming discussions.",
+      "parentUuid": "2fcfd325_61753dc6",
+      "range": {
+        "startLine": 18,
+        "startChar": 7,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "345ef4da4445cc48465779d2604fab40a26ac825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "30ef1a0c_854ee516",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-16T19:44:04Z",
       "side": 1,
       "message": "Is the confusion in the \"nesting level\" phrasing the \"nesting\" or the \"level\"? I personally prefer \"nesting depth\". This comment seems to use \"nesting level\" and \"nesting depth\" interchangeably. Since you\u0027re here, WDYT about favoring \"nesting depth\"?",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 35
+      },
+      "revId": "345ef4da4445cc48465779d2604fab40a26ac825",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a028e4e_a39e1990",
+        "filename": "src/interpreter/control-flow-builders.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T06:22:07Z",
+      "side": 1,
+      "message": "My confusion came from \u0027nesting_level\u0027 being an isolated term that neither matches what it\u0027s compared against (\u003d the current `loop_depth`), nor implies anything about the actual usage in the comparison (\u003d `loop_depth \u003c osr_nesting_level`). I\u0027m aiming for a name that will, by itself, explain how the variable is used. Got any suggestions/thoughts?\n\nAs for the comment, I just haven\u0027t updated it - will do once we settle on a name.",
+      "parentUuid": "d8628249_e26ce362",
       "range": {
         "startLine": 80,
         "startChar": 28,
