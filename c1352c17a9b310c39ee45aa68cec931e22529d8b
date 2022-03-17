@@ -70,6 +70,24 @@
       "parentUuid": "337d838c_514f6216",
       "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c131be55_c11f4c70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-17T14:33:11Z",
+      "side": 1,
+      "message": "Without knowing all the callsites, I\u0027d assume that Blink opens up scopes before calling into V8, e.g., https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/script/classic_script.cc;l\u003d189;drc\u003d98cdb728ae59ac1151f4406d426233f86498eedd;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "d3b72810_63f5da06",
+      "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
