@@ -10,8 +10,13 @@ USE_PYTHON3 = True
 
 
 def _RunTests(input_api, output_api):
-  return input_api.RunTests(input_api.canned_checks.GetUnitTestsInDirectory(
-      input_api, output_api, '.', files_to_check=['v8_foozzie_test.py$']))
+  return input_api.RunTests(
+      input_api.canned_checks.GetUnitTestsInDirectory(
+          input_api,
+          output_api,
+          '.',
+          files_to_check=[r'.+_test\.py$', r'.+_unittest\.py$']))
+
 
 def _CommonChecks(input_api, output_api):
   """Checks common to both upload and commit."""
