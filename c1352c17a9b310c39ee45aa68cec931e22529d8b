@@ -52,6 +52,24 @@
       "parentUuid": "4cf923b9_1a81f562",
       "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b72810_63f5da06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T14:12:01Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e Is there any evidence of actual bugs that would have been prevented by this patch?\n\u003e \u003e \n\u003e \u003e I agree the restriction is 1) well-known and 2) there haven\u0027t been many problems with this in the past.\n\u003e \u003e \n\u003e \u003e I\u0027d argue that 1) is not a strong argument against enforced restrictions, because it is fairly easy to add e.g. allocations/jsentry/handles by accident. See crrev.com/c/2165790/6/src/objects/js-objects.cc#b5785 (this was the motivation for crbug.com/v8/10466). Note this isn\u0027t an error that we\u0027d find easily on CQ or the waterfall, instead it was hidden for a long time in obscure crash/ reports.\n\u003e \u003e \n\u003e \u003e I do think having disallow scopes in all CallCFunction targets is a good idea; and I do mean *all*, not just some subset - that\u0027s the only way to reliably guard against misuse. +1 on minimal (or debug-only) overhead though.\n\u003e \u003e \n\u003e \n\u003e I think if the overhead is debug-only, then it\u0027s indeed great to document and enforce the restrictions.\n\u003e \n\u003e \u003e \u003e I\u0027m opposed to adding additional  Isolate*  parameters just for  Disallow*  scopes \n\u003e \u003e \n\u003e \u003e I see the potential problem of adding another arg to frequently-used calls; not sure if it\u0027s an actual performance issue though. And I wonder, couldn\u0027t we use a PerThreadAssertScope for DisallowJavaScriptExecution? At least for the uses in this CL, I don\u0027t think making it per-thread instead of per-Isolate is a problem. \n\u003e \u003e \n\u003e \u003e \u003e What\u0027s the purpose of adding  DisallowHandleAllocation ? What would break if one of those functions did allocate a handle?\n\u003e \u003e \n\u003e \u003e There\u0027s no handle scope unless we manually create one (and I\u0027m not sure if that\u0027s possible or if that comes with other problems). In that case, we could manually AllowHandleAllocation.\n\u003e \n\u003e Shouldn\u0027t there always be a top-level handle scope somewhere?\n\nAt least I\u0027m not aware of one. Are you thinking of a specific \u0027somewhere\u0027?",
+      "parentUuid": "337d838c_514f6216",
+      "revId": "c1352c17a9b310c39ee45aa68cec931e22529d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
