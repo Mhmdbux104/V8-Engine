@@ -309,6 +309,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa82055b_2cb7dd6d",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-03-17T14:21:56Z",
+      "side": 1,
+      "message": "I think I misunderstood how the tests work, it looks like we provide a C calling descriptor to the compiler, not a JS one, so that should match the caller convention. No need for JSEntry.\nThere is another issue: `VisitParameter()` (in `instruction-selector.cc`) has not been updated to use the `GetTempLocation()`, it still uses `GetParamLocation()`. That would be why the generated code \"thinks\" that the extra incoming float arguments are passed in f8 and f9, when they are actually passed in a0 and a1.\nOne fix would be to update `VisitParameter()`, but that would introduce even more platform-specific code in a platform-independent function. It would be better to find a way to make the implementation closer to other platforms, such that `GetParamLocation()` always returns the actual location.",
+      "parentUuid": "d9514c3b_061b90c9",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
