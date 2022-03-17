@@ -33,6 +33,24 @@
       "message": "Hi Tao, I\u0027m just working on this myself, I will upload a CL soon. Please hold off on further OSR work since I\u0027m active in this area currently. Feel free to reach out per mail before you start on further tasks.",
       "revId": "77677e7a2972ec76df90b64dbbf329c92f020e46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9f7394_a3c9f2ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-17T03:53:31Z",
+      "side": 1,
+      "message": "Thanks! It\u0027s great to refine OSR related logic by yourself, I took a look at you uploaded patch crrev.com/c/3529448, it may need to some modification, I wrote a comment in there, please take a look.",
+      "parentUuid": "6222f2a1_079646ae",
+      "revId": "77677e7a2972ec76df90b64dbbf329c92f020e46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
