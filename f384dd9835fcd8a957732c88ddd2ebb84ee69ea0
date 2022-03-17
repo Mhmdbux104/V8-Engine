@@ -333,6 +333,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae87b1d6_a2ca0fe3",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-17T16:02:38Z",
+      "side": 1,
+      "message": "I agree with Thibaud\u0027s advice to try and keep the notion of temps withing loong64-specific code as much as possible.\n\nFor instance, instead of generating the bitcast in instruction-selector.cc, could we use the incoming linkage descriptor in code-generator-loong64.cc to compute the FPR-\u003etemp mapping and emit the necessary moves? Another option would be to compute the mapping in some temporary structure and pass that to `TurboAssembler::PrepareCallCFunction` to perform the moves. Do you think any of these will solve the case with C-\u003ejitted code?",
+      "parentUuid": "fa82055b_2cb7dd6d",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
