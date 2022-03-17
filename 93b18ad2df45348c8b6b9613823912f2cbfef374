@@ -64,6 +64,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b23daa_1a5c4c65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-17T03:41:10Z",
+      "side": 1,
+      "message": "Hi Jakob, my understanding FYI, I think move early-osr logic into AttemptOnStackReplacement won\u0027t work, as AttemptOnStackReplacement is lately executed after setting optimization marker and accumulating allowance of OSR. Please have a look at MaybeOSR() https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/tiering-manager.cc;drc\u003d87f806717cae688dabdee5334470153bed22b266;l\u003d252 \n\n bool TieringManager::MaybeOSR(JSFunction function, UnoptimizedFrame* frame) {\n   int ticks \u003d function.feedback_vector().profiler_ticks();  // btw, I think this line should be in below if branch\n   if (function.IsMarkedForOptimization() ||\n       function.IsMarkedForConcurrentOptimization() ||\n       function.HasAvailableOptimizedCode()) {\n     int64_t allowance \u003d kOSRBytecodeSizeAllowanceBase +\n                         ticks * kOSRBytecodeSizeAllowancePerTick;\n     if (function.shared().GetBytecodeArray(isolate_).length() \u003c\u003d allowance) {\n       AttemptOnStackReplacement(frame);\n     }\n     return true;\n   }\n   return false;\n }\n\nThe related functions execution sequence per profiler tick:\n  Before setting optimization marker:\n    MaybeOSR(): directly return false\n    ShouldOptimize(): set optimization marker if enough profiler ticks\n  After setting optimization marker:\n    MaybeOSR(): accumulate allowance of OSR\n      If allowance of OSR exceed threshold, AttemptOnStackReplacement(): increase loop nesting level for triggering OSR.\n\nAttemptOnStackReplacement() is lately executed.\nShouldOptimize() is conditionally (before setting optimization maker) early executed.\nThe beginning part (before any branch) of MaybeOSR() is definitely early executed.\nEarly and definitely is important to early-OSR logic.\n\ne.g. JetStream2 case gaussian-blur function convolveRGBA\nBefore early-OSR patch, the sequence is:\n  set optimization marker after profiler ticks is 3\n  increase loop nesting level to non-zero after profiler ticks is 20\n\nAfter the early-OSR patch, the sequence is:\n  set optimization marker and increase loop nesting level to non-zero after profiler ticks is 1.\n\nIf move early-OSR logic into AttemptOnStackReplacement, the sequence is same as before the early-OSR patch.",
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "252d9f4b_0cabe657",
