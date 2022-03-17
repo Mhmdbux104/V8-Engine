@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c27f9e_d9117682",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-17T06:26:21Z",
+      "side": 1,
+      "message": "I removed this comment.",
+      "parentUuid": "e41c2ab2_23696ad8",
+      "range": {
+        "startLine": 210,
+        "startChar": 63,
+        "endLine": 210,
+        "endChar": 72
+      },
+      "revId": "c4e05e8b1382529e82bf589ef71fef600560102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7a95c69_8d3ab5b5",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-04T10:43:16Z",
       "side": 1,
       "message": "this comment is a very long sentence and I\u0027m having a hard time understanding it. Could you rephrase it?",
+      "range": {
+        "startLine": 216,
+        "startChar": 45,
+        "endLine": 216,
+        "endChar": 46
+      },
+      "revId": "c4e05e8b1382529e82bf589ef71fef600560102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa17e9b1_52295e26",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-17T06:26:21Z",
+      "side": 1,
+      "message": "I removed this comment.",
+      "parentUuid": "b7a95c69_8d3ab5b5",
       "range": {
         "startLine": 216,
         "startChar": 45,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "Thanks for pointing out the violation and strange sequence of compilation and setting optimization marker! I\u0027ll redesign the solution, it needs some time.",
       "parentUuid": "019c8634_e440feaf",
+      "range": {
+        "startLine": 222,
+        "startChar": 8,
+        "endLine": 222,
+        "endChar": 16
+      },
+      "revId": "c4e05e8b1382529e82bf589ef71fef600560102b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7e6717_215ebbb1",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-17T06:26:21Z",
+      "side": 1,
+      "message": "I moved early concurrent function optimization from tiering-manager.cc to runtime-compiler.cc, it may have resolved the violation and strange sequence problem.",
+      "parentUuid": "e539dff1_ec3c5f21",
       "range": {
         "startLine": 222,
         "startChar": 8,
