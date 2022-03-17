@@ -16,6 +16,40 @@
       "message": "Hi all\ncan you review this CL about BUILD.gn?",
       "revId": "e99386358ab973ac319ccd04c2655b6b2541a505",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bc6a0d_dd12dc2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-03-17T04:54:53Z",
+      "side": 1,
+      "message": "Pls see my new comment.",
+      "revId": "e99386358ab973ac319ccd04c2655b6b2541a505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203d532f_90222f57",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1493,
+      "author": {
+        "id": 1523827
+      },
+      "writtenOn": "2022-03-17T04:54:53Z",
+      "side": 1,
+      "message": "This line should also be isolated.",
+      "revId": "e99386358ab973ac319ccd04c2655b6b2541a505",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
