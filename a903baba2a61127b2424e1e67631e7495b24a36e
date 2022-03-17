@@ -119,6 +119,24 @@
       "parentUuid": "5ad24f04_bf1e4b4d",
       "revId": "a903baba2a61127b2424e1e67631e7495b24a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca93bc8_6fa46f0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-03-17T16:56:13Z",
+      "side": 1,
+      "message": "No, it\u0027s a slightly different script -- not by much, but it carries some v8 specifics. This could have been arguably parameterized out, but I guess it\u0027s probably cheaper to just cherry-pick that change. I\u0027ve created a CL here: https://chromium-review.googlesource.com/c/v8/v8/+/3530110",
+      "parentUuid": "4d607ca8_6363026c",
+      "revId": "a903baba2a61127b2424e1e67631e7495b24a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
