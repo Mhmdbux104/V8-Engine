@@ -173,6 +173,24 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
   return Smi::zero();
 }
 
+static bool IsOffsetReachable(interpreter::BytecodeArrayIterator iterator,
+                              int deopt_offset, int osr_offset) {
+  iterator.SetOffset(osr_offset);
+  DCHECK_EQ(iterator.current_bytecode(), interpreter::Bytecode::kJumpLoop);
+  for (; !iterator.done(); iterator.Advance()) {
+    if (iterator.current_bytecode() != interpreter::Bytecode::kJumpLoop)
+      continue;
+    if (base::IsInRange(deopt_offset, iterator.GetJumpTargetOffset(),
+                        iterator.current_offset())) {
+      return true;
+    }
+    if (iterator.GetJumpLoopNestingLevel() == 0) {
+      return false;
+    }
+  }
+  return false;
+}
+
 RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
@@ -196,6 +214,8 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   // Make sure to materialize objects before causing any allocation.
   deoptimizer->MaterializeHeapObjects();
+  BytecodeOffset deopt_exit_bytecode_offset =
+      deoptimizer->deopt_exit_bytecode_offset();
   delete deoptimizer;
 
   // Ensure the context register is updated for materialized objects.
@@ -205,7 +225,25 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   // Invalidate the underlying optimized code on eager and soft deopts.
   if (type == DeoptimizeKind::kEager || type == DeoptimizeKind::kSoft) {
-    Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
+    // Non-OSR'd code is deoptimized unconditionally.
+    //
+    // For OSR'd code, we keep the optimized code around if deoptimization
+    // occurs outside the outermost loop (containing the loop that triggered OSR
+    // compilation). The reasoning is that OSR is intended to speed up the
+    // long-running loop; so if the deoptimization occurs outside this loop it
+    // is still worth jumping to the OSR'd code on the next run. The reduced
+    // cost of the loop should pay for the deoptimization costs.
+    if (!optimized_code->osr_offset().IsNone()) {
+      if (IsOffsetReachable(
+              interpreter::BytecodeArrayIterator(Handle<BytecodeArray>(
+                  function->shared().GetBytecodeArray(isolate), isolate)),
+              deopt_exit_bytecode_offset.ToInt(),
+              optimized_code->osr_offset().ToInt())) {
+        Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
+      }
+    } else {
+      Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
+    }
   }
 
   return ReadOnlyRoots(isolate).undefined_value();
