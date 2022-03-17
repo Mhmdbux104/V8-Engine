@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd9d0a54_163a0135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T08:00:45Z",
+      "side": 1,
+      "message": "This is close to how \u0027normal\u0027 OSR works - we trigger OSR, and we mark for non-concurrent optimization. The next function entry will trigger optimization, and by that time the ICs are initialized.\n\nWhat you suggest would behave differently only for recursive functions. It does seem reasonable there. OTOH I\u0027m wary of making tierup logic more complex, I\u0027m currently trying to do the opposite :)",
+      "parentUuid": "ed5378ab_f158e8e8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 57
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a874e238_51e3b1ea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-16T21:46:33Z",
       "side": 1,
       "message": "Thanks!",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5946fcba_15143bc6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T08:00:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a874e238_51e3b1ea",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fec7734_2065dc9d",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T08:00:45Z",
+      "side": 1,
+      "message": "Yeah I had the same thought but had ultimately decided against that refactor in this CL. Will do so, perhaps in a followup.",
+      "parentUuid": "252d9f4b_0cabe657",
+      "range": {
+        "startLine": 178,
+        "startChar": 51,
+        "endLine": 178,
+        "endChar": 70
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10dc1154_d9d5664f",
         "filename": "src/execution/tiering-manager.cc",
         "patchSetId": 4
@@ -117,6 +189,30 @@
       "writtenOn": "2022-03-16T21:46:33Z",
       "side": 1,
       "message": "I think it would be less confusing if it was inclusive.",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 55
+      },
+      "revId": "93b18ad2df45348c8b6b9613823912f2cbfef374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459daae3_61954343",
+        "filename": "src/execution/tiering-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-17T08:00:45Z",
+      "side": 1,
+      "message": "I agree in principle, but my (reverse-engineered) understanding is that the limit is exclusive because the initial (unsigned) value should exclude all loops, including outermost loops with depth 0. \n\nWe could make the field signed, and default to -1, but that\u0027s also somewhat unexpected and I\u0027m not convinced it\u0027s better than the current exclusive limit.",
+      "parentUuid": "10dc1154_d9d5664f",
       "range": {
         "startLine": 194,
         "startChar": 4,
