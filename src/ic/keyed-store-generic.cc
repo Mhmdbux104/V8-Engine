@@ -848,7 +848,9 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
       BIND(&data_property);
       {
         Label shared(this);
-        GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
+        if (FLAG_harmony_struct) {
+          GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
+        }
 
         CheckForAssociatedProtector(name, slow);
         OverwriteExistingFastDataProperty(receiver, receiver_map, descriptors,
@@ -856,12 +858,14 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
                                           false);
         exit_point->Return(p->value());
 
-        BIND(&shared);
-        {
-          StoreJSSharedStructField(p->context(), receiver, receiver_map,
-                                   descriptors, name_index, details,
-                                   p->value());
-          exit_point->Return(p->value());
+        if (FLAG_harmony_struct) {
+          BIND(&shared);
+          {
+            StoreJSSharedStructField(p->context(), receiver, receiver_map,
+                                     descriptors, name_index, details,
+                                     p->value());
+            exit_point->Return(p->value());
+          }
         }
       }
     }
