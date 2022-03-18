@@ -5158,6 +5158,37 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
                             millisecond, microsecond, nanosecond);
 }
 
+// #sec-temporal.plaintime.prototype.toplaindatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> temporal_date_like) {
+  const char* method_name = "Temporal.PlainTime.prototype.toPlainDateTime";
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Set temporalDate to ? ToTemporalDate(temporalDate).
+  Handle<JSTemporalPlainDate> temporal_date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date,
+      ToTemporalDate(isolate, temporal_date_like,
+                     isolate->factory()->NewJSObjectWithNullProto(),
+                     method_name),
+      JSTemporalPlainDateTime);
+  // 4. Return ? CreateTemporalDateTime(temporalDate.[[ISOYear]],
+  // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]],
+  // temporalTime.[[ISOHour]], temporalTime.[[ISOMinute]],
+  // temporalTime.[[ISOSecond]], temporalTime.[[ISOMillisecond]],
+  // temporalTime.[[ISOMicrosecond]], temporalTime.[[ISONanosecond]],
+  // temporalDate.[[Calendar]]).
+  return temporal::CreateTemporalDateTime(
+      isolate, temporal_date->iso_year(), temporal_date->iso_month(),
+      temporal_date->iso_day(), temporal_time->iso_hour(),
+      temporal_time->iso_minute(), temporal_time->iso_second(),
+      temporal_time->iso_millisecond(), temporal_time->iso_microsecond(),
+      temporal_time->iso_nanosecond(),
+      Handle<JSReceiver>(temporal_date->calendar(), isolate));
+}
+
 // #sec-temporal.now.plaintimeiso
 MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
     Isolate* isolate, Handle<Object> temporal_time_zone_like) {
