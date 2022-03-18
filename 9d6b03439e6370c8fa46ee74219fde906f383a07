@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10a19dd_4489aeac",
+        "filename": "src/compiler/common-operator-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-03-18T09:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3484c12c_626252fb",
+      "range": {
+        "startLine": 74,
+        "startChar": 31,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "9d6b03439e6370c8fa46ee74219fde906f383a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49659e34_e36d3b4d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-16T09:43:44Z",
       "side": 1,
       "message": "nit: we format enum constants like this: `kJS, kMachine`.\nAlso, generally, `enum class` is preferred over plain `enum`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 34
+      },
+      "revId": "9d6b03439e6370c8fa46ee74219fde906f383a07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7473166a_7c272ff3",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-03-18T09:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49659e34_e36d3b4d",
       "range": {
         "startLine": 40,
         "startChar": 23,
