@@ -106,11 +106,19 @@ const HeapObjectHeader* BasePage::TryObjectHeaderFromInnerAddress(
   }
 
   // |address| is on the heap, so we FromInnerAddress can get the header.
-  const HeapObjectHeader* header =
-      ObjectHeaderFromInnerAddressImpl(this, address);
+  const HeapObjectHeader* header = ObjectHeaderFromInnerAddressImpl(address);
   if (header->IsFree()) return nullptr;
   DCHECK_NE(kFreeListGCInfoIndex, header->GetGCInfoIndex());
   return header;
+}
+
+bool BasePage::CanFindObjectStartInBitmap() const {
+  // Object start bitmap access is only safe during marking and until the
+  // sweeper has been started. User code cannot distinguish between sweeping or
+  // not sweeping, which is why it's only valid to use the bitmap during
+  // marking.
+  return heap().marker() ||
+         (heap().in_atomic_pause() && !heap().sweeper().IsSweepingInProgress());
 }
 
 BasePage::BasePage(HeapBase& heap, BaseSpace& space, PageType type)
