@@ -2617,6 +2617,31 @@ MaybeHandle<String> ParseTemporalCalendarString(Isolate* isolate,
   return id;
 }
 
+// #sec-temporal-calendarequals
+MaybeHandle<Oddball> CalendarEquals(Isolate* isolate, Handle<JSReceiver> one,
+                                    Handle<JSReceiver> two) {
+  // 1. If one and two are the same Object value, return true.
+  Maybe<bool> maybe_equals = Object::Equals(isolate, one, two);
+  MAYBE_RETURN(maybe_equals, Handle<Oddball>());
+  if (maybe_equals.FromJust()) {
+    return isolate->factory()->true_value();
+  }
+  // 2. Let calendarOne be ? ToString(one).
+  Handle<String> calendar_one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
+                             Object::ToString(isolate, one), Oddball);
+  // 3. Let calendarTwo be ? ToString(two).
+  Handle<String> calendar_two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
+                             Object::ToString(isolate, two), Oddball);
+  // 4. If calendarOne is calendarTwo, return true.
+  if (String::Equals(isolate, calendar_one, calendar_two)) {
+    return isolate->factory()->true_value();
+  }
+  // 5. Return false.
+  return isolate->factory()->false_value();
+}
+
 // #sec-temporal-calendarfields
 MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
                                        Handle<JSReceiver> calendar,
@@ -4716,6 +4741,67 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::Constructor(
   // 9. Return ? CreateTemporalDate(y, m, d, calendar, NewTarget).
   return CreateTemporalDate(isolate, target, new_target, iso_year, iso_month,
                             iso_day, calendar);
+}
+
+// #sec-temporal.plaindate.compare
+MaybeHandle<Smi> JSTemporalPlainDate::Compare(Isolate* isolate,
+                                              Handle<Object> one_obj,
+                                              Handle<Object> two_obj) {
+  const char* method_name = "Temporal.PlainDate.compare";
+  // 1. Set one to ? ToTemporalDate(one).
+  Handle<JSTemporalPlainDate> one;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, one,
+      ToTemporalDate(isolate, one_obj,
+                     isolate->factory()->NewJSObjectWithNullProto(),
+                     method_name),
+      Smi);
+  // 2. Set two to ? ToTemporalDate(two).
+  Handle<JSTemporalPlainDate> two;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, two,
+      ToTemporalDate(isolate, two_obj,
+                     isolate->factory()->NewJSObjectWithNullProto(),
+                     method_name),
+      Smi);
+  // 3. Return 𝔽(! CompareISODate(one.[[ISOYear]], one.[[ISOMonth]],
+  // one.[[ISODay]], two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]])).
+  return Handle<Smi>(
+      Smi::FromInt(CompareISODate(isolate, one->iso_year(), one->iso_month(),
+                                  one->iso_day(), two->iso_year(),
+                                  two->iso_month(), two->iso_day())),
+      isolate);
+}
+
+// #sec-temporal.plaindate.prototype.equals
+MaybeHandle<Oddball> JSTemporalPlainDate::Equals(
+    Isolate* isolate, Handle<JSTemporalPlainDate> temporal_date,
+    Handle<Object> other_obj) {
+  const char* method_name = "Temporal.PlainDate.prototype.equals";
+  Factory* factory = isolate->factory();
+  // 1. Let temporalDate be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDate,
+  // [[InitializedTemporalDate]]).
+  // 3. Set other to ? ToTemporalDate(other).
+  Handle<JSTemporalPlainDate> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      ToTemporalDate(isolate, other_obj,
+                     isolate->factory()->NewJSObjectWithNullProto(),
+                     method_name),
+      Oddball);
+  // 4. If temporalDate.[[ISOYear]] ≠ other.[[ISOYear]], return false.
+  if (temporal_date->iso_year() != other->iso_year())
+    return factory->false_value();
+  // 5. If temporalDate.[[ISOMonth]] ≠ other.[[ISOMonth]], return false.
+  if (temporal_date->iso_month() != other->iso_month())
+    return factory->false_value();
+  // 6. If temporalDate.[[ISODay]] ≠ other.[[ISODay]], return false.
+  if (temporal_date->iso_day() != other->iso_day())
+    return factory->false_value();
+  // 7. Return ? CalendarEquals(temporalDate.[[Calendar]], other.[[Calendar]]).
+  return CalendarEquals(isolate, handle(temporal_date->calendar(), isolate),
+                        handle(other->calendar(), isolate));
 }
 
 // #sec-temporal.plaindate.prototype.withcalendar
