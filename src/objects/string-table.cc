@@ -344,16 +344,14 @@ int StringTable::NumberOfElements() const {
 // InternalizedStringKey carries a string/internalized-string object as key.
 class InternalizedStringKey final : public StringTableKey {
  public:
-  explicit InternalizedStringKey(Handle<String> string)
-      : StringTableKey(0, string->length()), string_(string) {
+  explicit InternalizedStringKey(Handle<String> string, uint32_t hash)
+      : StringTableKey(hash, string->length()), string_(string) {
     // When sharing the string table, it's possible that another thread already
     // internalized the key, in which case StringTable::LookupKey will perform a
     // redundant lookup and return the already internalized copy.
     DCHECK_IMPLIES(!FLAG_shared_string_table, !string->IsInternalizedString());
     DCHECK(string->IsFlat());
-    // Make sure hash_field is computed.
-    string->EnsureHash();
-    set_raw_hash_field(string->raw_hash_field());
+    DCHECK(String::IsHashFieldComputed(hash));
   }
 
   bool IsMatch(Isolate* isolate, String string) {
@@ -430,6 +428,29 @@ class InternalizedStringKey final : public StringTableKey {
   MaybeHandle<Map> maybe_internalized_map_;
 };
 
+namespace {
+
+void SetInternalizedReference(Isolate* isolate, String string,
+                              String internalized) {
+  // TODO(v8:12007): Support external strings.
+  if (string.IsShared() && !string.IsExternalString()) {
+    uint32_t field = string.raw_hash_field();
+    // Don't use the forwarding table for strings that have an integer index.
+    // Using the hash field for the integer index is more beneficial than
+    // using it to store the forwarding index to the internalized string.
+    if (Name::IsIntegerIndex(field)) return;
+
+    const int forwarding_index =
+        isolate->string_forwarding_table()->Add(isolate, string, internalized);
+    string.set_raw_hash_field(String::CreateHashFieldValue(
+        forwarding_index, String::HashFieldType::kForwardingIndex));
+  } else {
+    string.MakeThin(isolate, internalized);
+  }
+}
+
+}  // namespace
+
 Handle<String> StringTable::LookupString(Isolate* isolate,
                                          Handle<String> string) {
   // When sharing the string table, internalization is allowed to be concurrent
@@ -464,11 +485,21 @@ Handle<String> StringTable::LookupString(Isolate* isolate,
   string = String::Flatten(isolate, string);
   if (string->IsInternalizedString()) return string;
 
-  InternalizedStringKey key(string);
+  string->EnsureHash();
+  uint32_t raw_hash_field = string->raw_hash_field();
+
+  if (String::IsForwardingIndex(raw_hash_field)) {
+    const int index = String::HashBits::decode(raw_hash_field);
+    return handle(
+        isolate->string_forwarding_table()->GetForwardString(isolate, index),
+        isolate);
+  }
+
+  InternalizedStringKey key(string, raw_hash_field);
   Handle<String> result = LookupKey(isolate, &key);
 
   if (!string->IsInternalizedString()) {
-    string->MakeThin(isolate, *result);
+    SetInternalizedReference(isolate, *string, *result);
   }
 
   return result;
@@ -635,6 +666,20 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
   // causes issues around method and class visibility.
 
   DisallowGarbageCollection no_gc;
+
+  // The source hash is usable if it is not from a sliced string.
+  // For sliced strings we need to recalculate the hash from the given offset.
+  const bool is_source_hash_usable = start == 0;
+
+  // First check if the string constains a forwarding index.
+  uint32_t raw_hash_field = source.raw_hash_field();
+  if (Name::IsForwardingIndex(raw_hash_field) && is_source_hash_usable) {
+    const int index = Name::HashBits::decode(raw_hash_field);
+    String internalized =
+        isolate->string_forwarding_table()->GetForwardString(isolate, index);
+    return internalized.ptr();
+  }
+
   uint64_t seed = HashSeed(isolate);
 
   int length = string.length();
@@ -652,10 +697,15 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
     chars = source.GetChars<Char>(isolate, no_gc, access_guard) + start;
   }
   // TODO(verwaest): Internalize to one-byte when possible.
-  SequentialStringKey<Char> key(base::Vector<const Char>(chars, length), seed);
+  SequentialStringKey<Char> key =
+      Name::IsHashFieldComputed(raw_hash_field) && is_source_hash_usable
+          ? SequentialStringKey<Char>(
+                raw_hash_field, base::Vector<const Char>(chars, length), seed)
+          : SequentialStringKey<Char>(base::Vector<const Char>(chars, length),
+                                      seed);
 
   // String could be an array index.
-  uint32_t raw_hash_field = key.raw_hash_field();
+  raw_hash_field = key.raw_hash_field();
 
   if (Name::ContainsCachedArrayIndex(raw_hash_field)) {
     return Smi::FromInt(String::ArrayIndexValueBits::decode(raw_hash_field))
@@ -683,7 +733,7 @@ Address StringTable::Data::TryStringToIndexOrLookupExisting(Isolate* isolate,
   // there is no way that it can transition to internalized later on. So a last
   // check here is sufficient.
   if (!string.IsInternalizedString()) {
-    string.MakeThin(isolate, internalized);
+    SetInternalizedReference(isolate, string, internalized);
   } else {
     DCHECK(FLAG_shared_string_table);
   }
@@ -769,6 +819,312 @@ void StringTable::UpdateCountersIfOwnedBy(Isolate* isolate) {
   if (!isolate->OwnsStringTable()) return;
   isolate->counters()->string_table_capacity()->Set(Capacity());
   isolate->counters()->number_of_symbols()->Set(NumberOfElements());
+}
+
+class StringForwardingTable::Data {
+ public:
+  static std::unique_ptr<Data> New(int capacity);
+  explicit Data(int capacity);
+  int capacity() const { return capacity_; }
+  void* operator new(size_t size, int capacity);
+  void* operator new(size_t size) = delete;
+  void operator delete(void* data);
+
+  void Set(int index, String string, String forward_to) {
+    DCHECK_LT(index, capacity());
+    Set(IndexOfOriginalString(index), string);
+    Set(IndexOfForwardString(index), forward_to);
+  }
+
+  String GetOriginalString(Isolate* isolate, int index) const {
+    DCHECK_LT(index, capacity());
+    return String::cast(Get(isolate, IndexOfOriginalString(index)));
+  }
+
+  String GetForwardString(Isolate* isolate, int index) const {
+    DCHECK_LT(index, capacity());
+    return String::cast(Get(isolate, IndexOfForwardString(index)));
+  }
+
+  void TransitionStringIfAlive(
+      Isolate* isolate, int index,
+      std::function<bool(HeapObject object)> is_dead,
+      std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+          record_thin_slot);
+
+ private:
+  static constexpr int kRecordSize = 2;
+  static constexpr int kOriginalStringOffset = 0;
+  static constexpr int kForwardStringOffset = 1;
+
+  int IndexOfOriginalString(int index) const {
+    return index * kRecordSize + kOriginalStringOffset;
+  }
+
+  int IndexOfForwardString(int index) const {
+    return index * kRecordSize + kForwardStringOffset;
+  }
+
+  OffHeapObjectSlot slot(int index) const {
+    return OffHeapObjectSlot(&elements_[index]);
+  }
+
+  Object Get(PtrComprCageBase cage_base, int internal_index) const {
+    return slot(internal_index).Acquire_Load(cage_base);
+  }
+
+  void Set(int internal_index, Object object) {
+    slot(internal_index).Release_Store(object);
+  }
+
+  const int capacity_;
+  Tagged_t elements_[1];
+};
+
+StringForwardingTable::Data::Data(int capacity) : capacity_(capacity) {}
+
+void* StringForwardingTable::Data::operator new(size_t size, int capacity) {
+  // Make sure the size given is the size of the Data structure.
+  DCHECK_EQ(size, sizeof(StringForwardingTable::Data));
+  // Make sure that the elements_ array is at the end of Data, with no padding,
+  // so that subsequent elements can be accessed as offsets from elements_.
+  STATIC_ASSERT(offsetof(StringForwardingTable::Data, elements_) ==
+                sizeof(StringForwardingTable::Data) - sizeof(Tagged_t) * 1);
+  // Make sure that elements_ is aligned when StringTable::Data is aligned.
+  STATIC_ASSERT((alignof(StringForwardingTable::Data) +
+                 offsetof(StringForwardingTable::Data, elements_)) %
+                    kTaggedSize ==
+                0);
+
+  const size_t elements_size = capacity * kRecordSize * sizeof(Tagged_t);
+  // Storage for the first element is already supplied by elements_, so subtract
+  // sizeof(Tagged_t).
+  const size_t new_size = size + elements_size - sizeof(Tagged_t);
+  DCHECK_LE(alignof(StringForwardingTable::Data), kSystemPointerSize);
+  return AlignedAlloc(new_size, kSystemPointerSize);
+}
+
+void StringForwardingTable::Data::operator delete(void* data) {
+  AlignedFree(data);
+}
+
+std::unique_ptr<StringForwardingTable::Data> StringForwardingTable::Data::New(
+    int capacity) {
+  return std::unique_ptr<Data>(new (capacity) Data(capacity));
+}
+
+void StringForwardingTable::Data::TransitionStringIfAlive(
+    Isolate* isolate, int index, std::function<bool(HeapObject object)> is_dead,
+    std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+        record_thin_slot) {
+  Object original = Get(isolate, IndexOfOriginalString(index));
+  DCHECK(original.IsHeapObject());
+  if (is_dead(HeapObject::cast(original))) return;
+
+  String orig_string = String::cast(original);
+  // Check if the string was already transitioned. This happens if we have
+  // multiple entries for the same string in the table.
+  if (orig_string.IsThinString()) return;
+
+  Object forward = Get(isolate, IndexOfForwardString(index));
+  DCHECK(forward.IsHeapObject());
+  if (is_dead(HeapObject::cast(forward))) {
+    // TODO(v8:12007): We should mark the internalized strings if the original
+    // is alive to keep them alive in the StringTable.
+    orig_string.set_raw_hash_field(String::kEmptyHashField);
+    return;
+  }
+  String forward_string = String::cast(forward);
+  // Transition the original string to a ThinString and override the forwarding
+  // index with the correct hash.
+  orig_string.MakeThin(isolate, forward_string);
+  orig_string.set_raw_hash_field(forward_string.raw_hash_field());
+  // Record the slot in the remembered set.
+  ObjectSlot slot =
+      ThinString::cast(orig_string).RawField(ThinString::kActualOffset);
+  record_thin_slot(orig_string, slot, forward_string);
+}
+
+class StringForwardingTable::PageVector {
+ public:
+  using Data = StringForwardingTable::Data;
+  using Allocator = std::allocator<Data*>;
+
+  explicit PageVector(size_t capacity);
+  ~PageVector();
+  size_t capacity() const { return capacity_; }
+
+  Data* Acquire_LoadPage(size_t index) {
+    DCHECK_LT(index, size());
+    return base::AsAtomicPointer::Acquire_Load(&begin_[index]);
+  }
+
+  Data* Relaxed_LoadPage(size_t index) {
+    DCHECK_LT(index, size());
+    return base::AsAtomicPointer::Relaxed_Load(&begin_[index]);
+  }
+
+  void AddPage(std::unique_ptr<Data> page) {
+    DCHECK_LT(size(), capacity());
+    base::AsAtomicPointer::Release_Store(&begin_[size_], page.release());
+    size_++;
+  }
+
+  static std::unique_ptr<PageVector> Grow(std::unique_ptr<PageVector> data,
+                                          size_t capacity,
+                                          const base::Mutex& mutex);
+
+  size_t size() const { return size_; }
+
+ private:
+  V8_NO_UNIQUE_ADDRESS Allocator allocator_;
+  const size_t capacity_;
+  std::atomic<size_t> size_;
+  Data** begin_;
+  std::unique_ptr<PageVector> previous_data_;
+};
+
+StringForwardingTable::PageVector::PageVector(size_t capacity)
+    : allocator_(Allocator()),
+      capacity_(capacity),
+      size_(0),
+      previous_data_(nullptr) {
+  begin_ = allocator_.allocate(capacity);
+}
+
+StringForwardingTable::PageVector::~PageVector() {
+  allocator_.deallocate(begin_, capacity());
+}
+
+// static
+std::unique_ptr<StringForwardingTable::PageVector>
+StringForwardingTable::PageVector::Grow(
+    std::unique_ptr<StringForwardingTable::PageVector> data, size_t capacity,
+    const base::Mutex& mutex) {
+  mutex.AssertHeld();
+  std::unique_ptr<PageVector> new_data = std::make_unique<PageVector>(capacity);
+  // Copy pointers to pages from the old to the new vector.
+  for (size_t i = 0; i < data->size(); i++) {
+    base::AsAtomicPointer::Relaxed_Store(&new_data->begin_[i],
+                                         data->Relaxed_LoadPage(i));
+  }
+  new_data->size_ = data->size();
+  // Move current data to previous to keep it alive for other threads that
+  // loaded the vector already.
+  new_data->previous_data_ = std::move(data);
+  return new_data;
+}
+
+StringForwardingTable::StringForwardingTable(Isolate* isolate)
+    : isolate_(isolate), next_free_index_(0) {
+  InitializePageVector();
+}
+
+StringForwardingTable::~StringForwardingTable() {
+  PageVector* pages = pages_.load(std::memory_order_relaxed);
+  for (unsigned int page = 0; page < pages->size(); page++) {
+    delete pages->Relaxed_LoadPage(page);
+  }
+  delete pages;
+}
+
+void StringForwardingTable::InitializePageVector() {
+  std::unique_ptr<PageVector> pages =
+      std::make_unique<PageVector>(kInitialPageVectorCapacity);
+  pages->AddPage(Data::New(kInitialPageSize));
+  pages_.store(pages.release(), std::memory_order_relaxed);
+}
+
+StringForwardingTable::PageVector* StringForwardingTable::EnsureCapacity(
+    unsigned int page) {
+  PageVector* pages = pages_.load(std::memory_order_acquire);
+  if V8_UNLIKELY (page >= pages->size()) {
+    base::MutexGuard table_grow_guard(&grow_mutex_);
+    // Reload the vector, as another thread could have grown it.
+    pages = pages_.load(std::memory_order_relaxed);
+    // Check again if we need to grow under lock.
+    if (page >= pages->size()) {
+      const int capacity = CapacityForPage(page);
+      std::unique_ptr<Data> new_data = Data::New(capacity);
+      // Grow the vector if the page to insert is greater than its capacity.
+      if (page >= pages->capacity()) {
+        std::unique_ptr<PageVector> new_pages =
+            PageVector::Grow(std::unique_ptr<PageVector>(pages),
+                             pages->capacity() * 2, grow_mutex_);
+        pages = new_pages.release();
+        pages_.store(pages, std::memory_order_release);
+      }
+      pages->AddPage(std::move(new_data));
+    }
+  }
+  return pages;
+}
+
+int StringForwardingTable::Add(Isolate* isolate, String string,
+                               String forward_to) {
+  int index = next_free_index_++;
+  const unsigned int page = PageForIndex(index);
+  const int index_in_page = IndexInPage(index, page);
+
+  PageVector* pages = EnsureCapacity(page);
+  Data* data = pages->Acquire_LoadPage(page);
+  data->Set(index_in_page, string, forward_to);
+  return index;
+}
+
+String StringForwardingTable::GetForwardString(Isolate* isolate,
+                                               int index) const {
+  const int page = PageForIndex(index);
+  const int index_in_page = IndexInPage(index, page);
+  Data* data = pages_.load(std::memory_order_acquire)->Acquire_LoadPage(page);
+  return data->GetForwardString(isolate, index_in_page);
+}
+
+// static
+Address StringForwardingTable::GetForwardStringAddress(Isolate* isolate,
+                                                       int index) {
+  return isolate->string_forwarding_table()
+      ->GetForwardString(isolate, index)
+      .ptr();
+}
+
+void StringForwardingTable::TransitionAliveStrings(
+    StringForwardingTable::Data* data, int up_to_index,
+    std::function<bool(HeapObject object)> is_dead,
+    std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+        record_thin_slot) {
+  for (int index = 0; index < up_to_index; ++index) {
+    data->TransitionStringIfAlive(isolate_, index, is_dead, record_thin_slot);
+  }
+}
+
+void StringForwardingTable::CleanUpDuringGC(
+    std::function<bool(HeapObject object)> is_dead,
+    std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+        record_thin_slot) {
+  isolate_->heap()->safepoint()->AssertActive();
+  DCHECK_NE(isolate_->heap()->gc_state(), Heap::NOT_IN_GC);
+
+  if (next_free_index_ == 0) return;  // Early exit if table is empty.
+
+  PageVector* pages = pages_.load(std::memory_order_relaxed);
+  const unsigned int last_page = static_cast<unsigned int>(pages->size() - 1);
+  for (unsigned int page = 0; page < last_page; ++page) {
+    Data* data = pages->Relaxed_LoadPage(page);
+    TransitionAliveStrings(data, data->capacity(), is_dead, record_thin_slot);
+    // Free page after all strings have been processed.
+    delete data;
+  }
+  // Handle last page separately, as it is not filled to capacity.
+  const int max_index = IndexInPage(next_free_index_ - 1, last_page) + 1;
+  Data* data = pages->Relaxed_LoadPage(last_page);
+  TransitionAliveStrings(data, max_index, is_dead, record_thin_slot);
+  delete data;
+
+  // Reset the whole table.
+  delete pages;
+  InitializePageVector();
+  next_free_index_ = 0;
 }
 
 }  // namespace internal
