@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e418cbfe_3c6ae038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-18T23:16:43Z",
+      "side": 1,
+      "message": "Whoops, sent to soon. Mostly looks good just a few nits.",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a552ea08_649279c4",
@@ -20,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0d405f0_ad1e64e0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4307,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-18T23:16:43Z",
+      "side": 1,
+      "message": "Sorry, submitted too soon:\n\nNo need for a variable, this can just be inlined into the call to ToTemporalDate below.",
+      "parentUuid": "a552ea08_649279c4",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a66d929_33e329a6",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 2
@@ -31,6 +66,41 @@
       "writtenOn": "2022-03-18T23:07:23Z",
       "side": 1,
       "message": "It seems unfortunate to allocate an",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcd98ee_09c42e84",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4322,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-18T23:16:43Z",
+      "side": 1,
+      "message": "It seems unfortunate to allocate a known-empty object here just to pass it around, but I guess looking at the way ToTemporalDate is implemented there\u0027s not anything much better for now (since this ends up calling through Execution:Call()). Never mind.",
+      "parentUuid": "0a66d929_33e329a6",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9614c34_0a92c6ff",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4341,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-18T23:16:43Z",
+      "side": 1,
+      "message": "Nit: there\u0027s an even shorter way to write this which is preferred nowadays:\n\nhandle(Smi::FromInt(...), isolate);",
       "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
