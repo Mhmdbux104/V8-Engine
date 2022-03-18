@@ -1,0 +1,261 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81a5e5a_b35bab5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "lgtm modulo style and naming nits below.",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7afa2f_d75eaafc",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Usual nit: `method_name` :)",
+      "range": {
+        "startLine": 265,
+        "startChar": 16,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28679d16_1792563e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Typo: `isolate`",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 20
+      },
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1154f96f_78492a3b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Usual nit: `method_name`",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc776dc3_1292948b",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1894,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Are there uses of this function in future CLs? If not, would be cleaner to make it take a `TimeRecord*`.",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "112798b6_becdba1f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1929,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "If you remove the default you can get better static errors from the compiler about missing cases.",
+      "range": {
+        "startLine": 1928,
+        "startChar": 0,
+        "endLine": 1929,
+        "endChar": 20
+      },
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e48663b_a6f8d33c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1937,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Nit: `method_name`",
+      "range": {
+        "startLine": 1937,
+        "startChar": 60,
+        "endLine": 1937,
+        "endChar": 66
+      },
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f7a1c46_c1ce2ff4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2024,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Can this be a `DCHECK`?",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e913a4fb_47ffae12",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Can this be a `DCHECK`?",
+      "range": {
+        "startLine": 2039,
+        "startChar": 4,
+        "endLine": 2039,
+        "endChar": 9
+      },
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9b735f_68d1a3a2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Please prefer the static version of `String::Equals` since that flattens the string and speeds up future equality checks. And also no need to manually check for `length() \u003e 0`.",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae41bdd_ad29098f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2408,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Isn\u0027t this line dead, since you already manually checked for `maybe_parse.IsNothing()` above and returned if so?",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07039fe9_fe52f532",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2410,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Style nit: You can combine this with the `IsNothing()` check, like:\n\n```\nParsedISO8601Result parsed;\nif (!maybe_parsed.To(\u0026parsed)) {\n  THROW ...\n}\n```",
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6349695c_e88b7ed3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3114,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T01:50:24Z",
+      "side": 1,
+      "message": "Style nit: Prefer `std::array`",
+      "range": {
+        "startLine": 3114,
+        "startChar": 4,
+        "endLine": 3114,
+        "endChar": 12
+      },
+      "revId": "5b710121565239dd259166e6c582c335a449b2c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
