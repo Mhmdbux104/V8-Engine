@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22862055_a57fc52c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-18T21:44:18Z",
+      "side": 1,
+      "message": "Would it make sense to modify the CL to only finalize V8 sweeping (i.e. without Oilpan) and remeasure?",
+      "parentUuid": "708260fe_1a399ad7",
+      "revId": "aa1d3ce833720bf649668b3a400927b06a642c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "913ee7f8_215af8c0",
