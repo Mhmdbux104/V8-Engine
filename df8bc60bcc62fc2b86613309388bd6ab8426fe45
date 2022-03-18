@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c470db_74d40bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-18T16:05:49Z",
+      "side": 1,
+      "message": "ptal, since you looked at this before :) \n\nthe fix is not great, alternatively we can use ManualGCScope in the test which avoids concurrent GC from running there",
+      "revId": "df8bc60bcc62fc2b86613309388bd6ab8426fe45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
