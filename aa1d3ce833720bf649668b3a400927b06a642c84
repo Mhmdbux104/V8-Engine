@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "708260fe_1a399ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-03-18T15:23:26Z",
+      "side": 1,
+      "message": "In a local experiment, I measured time spent in `PagedSpace::RawRefillLabMain`, before and after this patch. The benchmark was telemetry cnn:2021.\n\nIn brief, both the average time and the maximum time spent in this method increased significantly (as was expected), because of the extra time spent in finalizing sweeping if out of work. The maximum time goes from around 7ms to around 30ms, while the average time goes from around 0.003ms to 0.045ms.\n\nThis time is subtracted from somewhere else, as sweeping would be finalized at some point until the beginning of the next GC cycle. However, increasing the maximum time spent in the slow allocation path is not a good idea. By subtracting this time from elsewhere that there\u0027s a significant delay anyway, we don\u0027t gain much; on the contrary, we increase the number of \"slow allocations\". The only gain is an increased probability of not missing the last full GC for each isolate (and, even that, is not guaranteed).\n\nSo at this point, I\u0027m rather against landing this and I am abandoning this CL.",
+      "revId": "aa1d3ce833720bf649668b3a400927b06a642c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "913ee7f8_215af8c0",
