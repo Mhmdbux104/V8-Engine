@@ -90,7 +90,12 @@ class MockTracingPlatform : public TestPlatform {
     // Now that it's completely constructed, make this the current platform.
     i::V8::SetPlatformForTesting(this);
   }
-  ~MockTracingPlatform() override = default;
+  ~MockTracingPlatform() override {
+    // GC using the platform may be still running at this point.
+    CcTest::CollectAllGarbage();
+    CcTest::heap()->CompleteSweepingFull();
+    i::V8::SetPlatformForTesting(old_platform());
+  }
 
   v8::TracingController* GetTracingController() override {
     return &tracing_controller_;
