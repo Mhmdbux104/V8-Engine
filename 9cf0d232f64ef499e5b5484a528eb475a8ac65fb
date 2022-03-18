@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe09d2b8_3824961e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T19:22:20Z",
+      "side": 1,
+      "message": "lgtm, thank you for fixing and especially for updating the spec steps to reflect the current spec.",
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f423a66d_5de10c6f",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-18T19:22:20Z",
+      "side": 1,
+      "message": "lol why does the spec check for IsAccessorDescriptor in the middle of configurable/enumerable/writable?",
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
