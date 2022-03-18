@@ -951,6 +951,22 @@ class ObjectMirror final : public ValueMirror {
                     .setDescription(m_description)
                     .build();
       if (m_hasSubtype) (*result)->setSubtype(m_subtype);
+
+      if (mode == WrapMode::kAddwebDriverValue) {
+        std::unique_ptr<v8_inspector::StringBuffer> bidiSerializeResult =
+            clientFor(context)->bidiSerialize(m_value);
+
+        v8_inspector::String16 result_type =
+            bidiSerializeResult ? toString16(bidiSerializeResult->string())
+                                : "object";
+
+        std::unique_ptr<protocol::Runtime::WebDriverValue> webDriverValue =
+            protocol::Runtime::WebDriverValue::create()
+                .setType(result_type)
+                .build();
+
+        (*result)->setWebDriverValue(std::move(webDriverValue));
+      }
       if (mode == WrapMode::kWithPreview) {
         std::unique_ptr<ObjectPreview> previewValue;
         int nameLimit = 5;
