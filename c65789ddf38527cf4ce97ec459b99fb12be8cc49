@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f1eb6a_a02403b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-18T11:10:00Z",
+      "side": 1,
+      "message": "Had to rework it to accomodate tests that peek into internals.",
+      "revId": "c65789ddf38527cf4ce97ec459b99fb12be8cc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f489adf_8b172605",
+        "filename": "src/heap/cppgc/trace-trait.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-18T11:10:00Z",
+      "side": 1,
+      "message": "Had to put this now explicitly here since there\u0027s a few internal callsites that perform the right checks and would otherwise need a special guard as well.\n\nMoving it here means a little less coverage. It\u0027s probably still okay since we cover all of the user code.",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "c65789ddf38527cf4ce97ec459b99fb12be8cc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
