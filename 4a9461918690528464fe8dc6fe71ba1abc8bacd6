@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a47e03a_69f1428a",
+        "filename": "src/compiler/common-operator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-18T13:17:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f8b6ea8_9bacb94e",
+      "range": {
+        "startLine": 483,
+        "startChar": 18,
+        "endLine": 483,
+        "endChar": 32
+      },
+      "revId": "4a9461918690528464fe8dc6fe71ba1abc8bacd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f5a5633_08ea8b36",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "479622a1_0dc5fed1",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-18T13:17:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3f5a5633_08ea8b36",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "4a9461918690528464fe8dc6fe71ba1abc8bacd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7579fcaa_943eff84",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-03-16T20:37:33Z",
       "side": 1,
       "message": "So you verify the assigned type of `node` and override it with `p.output_type()`. Is it guaranteed that the type of `node` and `p.output_type()` are the same? If so, why do we have both?",
+      "range": {
+        "startLine": 258,
+        "startChar": 7,
+        "endLine": 258,
+        "endChar": 48
+      },
+      "revId": "4a9461918690528464fe8dc6fe71ba1abc8bacd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d69ee12b_65579442",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-18T13:17:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7579fcaa_943eff84",
       "range": {
         "startLine": 258,
         "startChar": 7,
