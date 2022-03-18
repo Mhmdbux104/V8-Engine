@@ -433,7 +433,8 @@ namespace {
 void SetInternalizedReference(Isolate* isolate, String string,
                               String internalized) {
   // TODO(v8:12007): Support external strings.
-  if (string.IsShared() && !string.IsExternalString()) {
+  if ((string.IsShared() || FLAG_always_use_string_forwarding_table) &&
+      !string.IsExternalString()) {
     uint32_t field = string.raw_hash_field();
     // Don't use the forwarding table for strings that have an integer index.
     // Using the hash field for the integer index is more beneficial than
@@ -851,6 +852,8 @@ class StringForwardingTable::Data {
       std::function<bool(HeapObject object)> is_dead,
       std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
           record_thin_slot);
+  void UpdateAfterScavenge(Isolate* isolate);
+  void UpdateAfterScavenge(Isolate* isolate, int up_to_index);
 
  private:
   static constexpr int kRecordSize = 2;
@@ -918,7 +921,13 @@ void StringForwardingTable::Data::TransitionStringIfAlive(
     std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
         record_thin_slot) {
   Object original = Get(isolate, IndexOfOriginalString(index));
-  DCHECK(original.IsHeapObject());
+  if (!original.IsHeapObject()) {
+    // Only if we always use the forwarding table, the string could be a smi,
+    // indicating that the entry died during scavenge.
+    DCHECK(FLAG_always_use_string_forwarding_table);
+    DCHECK_EQ(original, deleted_element());
+    return;
+  }
   if (is_dead(HeapObject::cast(original))) return;
 
   String orig_string = String::cast(original);
@@ -943,6 +952,27 @@ void StringForwardingTable::Data::TransitionStringIfAlive(
   ObjectSlot slot =
       ThinString::cast(orig_string).RawField(ThinString::kActualOffset);
   record_thin_slot(orig_string, slot, forward_string);
+}
+
+void StringForwardingTable::Data::UpdateAfterScavenge(Isolate* isolate) {
+  UpdateAfterScavenge(isolate, capacity_);
+}
+
+void StringForwardingTable::Data::UpdateAfterScavenge(Isolate* isolate,
+                                                      int up_to_index) {
+  DCHECK(FLAG_always_use_string_forwarding_table);
+  for (int index = 0; index < up_to_index; ++index) {
+    Object original = Get(isolate, IndexOfOriginalString(index));
+    if (!original.IsHeapObject()) continue;
+    HeapObject object = HeapObject::cast(original);
+    MapWord map_word = object.map_word(kRelaxedLoad);
+    if (Heap::InFromPage(object) && !map_word.IsForwardingAddress()) {
+      Set(IndexOfOriginalString(index), deleted_element());
+    } else if (map_word.IsForwardingAddress()) {
+      HeapObject forwarded_object = map_word.ToForwardingAddress();
+      Set(IndexOfOriginalString(index), String::cast(forwarded_object));
+    }
+  }
 }
 
 class StringForwardingTable::PageVector {
@@ -1125,6 +1155,22 @@ void StringForwardingTable::CleanUpDuringGC(
   delete pages;
   InitializePageVector();
   next_free_index_ = 0;
+}
+
+void StringForwardingTable::UpdateAfterScavenge() {
+  DCHECK(FLAG_always_use_string_forwarding_table);
+
+  if (next_free_index_ == 0) return;  // Early exit if table is empty.
+
+  PageVector* pages = pages_.load(std::memory_order_relaxed);
+  const unsigned int last_page = static_cast<unsigned int>(pages->size() - 1);
+  for (unsigned int page = 0; page < last_page; ++page) {
+    Data* data = pages->Relaxed_LoadPage(page);
+    data->UpdateAfterScavenge(isolate_);
+  }
+  // Handle last page separately, as it is not filled to capacity.
+  const int max_index = IndexInPage(next_free_index_ - 1, last_page) + 1;
+  pages->Relaxed_LoadPage(last_page)->UpdateAfterScavenge(isolate_, max_index);
 }
 
 }  // namespace internal

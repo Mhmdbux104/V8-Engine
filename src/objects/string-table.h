@@ -125,11 +125,13 @@ class StringForwardingTable {
       std::function<bool(HeapObject object)> is_dead,
       std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
           record_thin_slot);
+  void UpdateAfterScavenge();
 
  private:
   class Data;
   class PageVector;
 
+  static constexpr Smi deleted_element() { return Smi::FromInt(0); }
   static inline unsigned int PageForIndex(int index);
   static inline unsigned int IndexInPage(int index, unsigned int page);
   static inline unsigned int CapacityForPage(unsigned int page);
