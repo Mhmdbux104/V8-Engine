@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e56b685_2b0db527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-03-18T12:36:09Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "c65789ddf38527cf4ce97ec459b99fb12be8cc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a141ee_1ba9dded",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-03-18T12:36:09Z",
+      "side": 1,
+      "message": "The comment should probably mention that `allow_lookup_of_object_start_in_bitmap_` is used to trivially satisfy this check for specific tests.\n\nI found this a bit confusing when I first read the code; I expected an `\u0026\u0026` instead of an `||`, misinterpreting the purpose of this flag.",
+      "revId": "c65789ddf38527cf4ce97ec459b99fb12be8cc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f489adf_8b172605",
