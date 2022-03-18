@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a552ea08_649279c4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4307,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-18T23:07:23Z",
+      "side": 1,
+      "message": "No need for a variable, this can just be inlined into the",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a66d929_33e329a6",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4322,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-18T23:07:23Z",
+      "side": 1,
+      "message": "It seems unfortunate to allocate an",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
