@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e77e38_09345191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-18T13:48:17Z",
+      "side": 1,
+      "message": "Maybe you can add an explicit skip list for the files that are currently failing.\n\nWe need to address them one by one.\n1) Some might just be broken, because they didn\u0027t run in a while.\n2) Some might wait for my Py3 cleanup CL to reland.\n3) Some are not part of our checkout, but synced. We shouldn\u0027t run those. Either we only walk over checked in code, or we provide a hard-coded list of exceptions (probably ok in this case).",
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9e0a45_e6aef14f",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-18T13:48:17Z",
+      "side": 1,
+      "message": "Note there is also script_test.py in this directory and test_scripts calls the other. Maybe one could get a new name so that we don\u0027t run this twice?",
+      "range": {
+        "startLine": 743,
+        "startChar": 43,
+        "endLine": 743,
+        "endChar": 58
+      },
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c4ae59_2ac6f2fe",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-18T13:48:17Z",
+      "side": 1,
+      "message": "You need a few locations to be skipped. E.g. the ones that are synced. E.g.:\ntools/clang (which is also failing, but we don\u0027t care)",
+      "range": {
+        "startLine": 745,
+        "startChar": 12,
+        "endLine": 745,
+        "endChar": 16
+      },
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc449d1d_1643ae00",
@@ -31,6 +94,30 @@
       "writtenOn": "2022-03-17T22:48:12Z",
       "side": 1,
       "message": "we should consider using one naming convention",
+      "range": {
+        "startLine": 747,
+        "startChar": 21,
+        "endLine": 747,
+        "endChar": 47
+      },
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4acdc1d1_d1ab03cf",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-18T13:48:17Z",
+      "side": 1,
+      "message": "I don\u0027t like the second. If you find any files called like that, could you just rename them?",
+      "parentUuid": "bc449d1d_1643ae00",
       "range": {
         "startLine": 747,
         "startChar": 21,
