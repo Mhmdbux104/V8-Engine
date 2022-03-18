@@ -46,6 +46,30 @@
       },
       "revId": "cf25b3bc53a983ccbdd0d7308f63e723bbb28a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "388de0a2_d21bd335",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-18T21:38:19Z",
+      "side": 0,
+      "message": "Nvm. I thought the problem was with executing prefinalizers. Realized now it\u0027s with registering a prefinalizer, which can happen at arbitrary times.",
+      "parentUuid": "922950f7_9d743648",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "cf25b3bc53a983ccbdd0d7308f63e723bbb28a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
