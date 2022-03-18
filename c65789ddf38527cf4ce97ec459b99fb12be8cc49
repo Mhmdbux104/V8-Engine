@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2da2014_a61cd32a",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-18T13:09:03Z",
+      "side": 1,
+      "message": "Added a comment to the field itself.",
+      "parentUuid": "94a141ee_1ba9dded",
+      "revId": "c65789ddf38527cf4ce97ec459b99fb12be8cc49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f489adf_8b172605",
