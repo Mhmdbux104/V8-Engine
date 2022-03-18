@@ -56,8 +56,6 @@ TO_BE_IMPLEMENTED(TemporalPlainDatePrototypeUntil)
 TO_BE_IMPLEMENTED(TemporalPlainDatePrototypeSince)
 /* Temporal #sec-temporal.plaindate.prototype.equals */
 TO_BE_IMPLEMENTED(TemporalPlainDatePrototypeEquals)
-/* Temporal #sec-temporal.plaindate.prototype.toplaindatetime */
-TO_BE_IMPLEMENTED(TemporalPlainDatePrototypeToPlainDateTime)
 /* Temporal #sec-temporal.plaindate.prototype.tozoneddatetime */
 TO_BE_IMPLEMENTED(TemporalPlainDatePrototypeToZonedDateTime)
 /* Temporal #sec-temporal.plaindate.prototype.tostring */
@@ -582,6 +580,7 @@ TEMPORAL_GET_BY_INVOKE_CALENDAR_METHOD(PlainDate, MonthsInYear, monthsInYear)
 TEMPORAL_GET_BY_INVOKE_CALENDAR_METHOD(PlainDate, InLeapYear, inLeapYear)
 TEMPORAL_PROTOTYPE_METHOD1(PlainDate, WithCalendar, withCalendar)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDate, GetISOFields, getISOFields)
+TEMPORAL_PROTOTYPE_METHOD1(PlainDate, ToPlainDateTime, toPlainDateTime)
 TEMPORAL_VALUE_OF(PlainDate)
 
 // PlainTime
