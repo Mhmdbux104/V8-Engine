@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1575e549_ef1f031c",
+        "filename": "include/cppgc/prefinalizer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-18T07:45:36Z",
+      "side": 0,
+      "message": "This is the problematic part which only works during marking as we are otherwise not guaranteed that the page is not being swept (and the object start bitmap just being recreated).\n\nWill add a test separately as we need to backmerge this revert.",
+      "range": {
+        "startLine": 68,
+        "startChar": 26,
+        "endLine": 68,
+        "endChar": 75
+      },
+      "revId": "cf25b3bc53a983ccbdd0d7308f63e723bbb28a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
