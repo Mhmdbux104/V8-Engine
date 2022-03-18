@@ -96,6 +96,58 @@ class V8_EXPORT_PRIVATE StringTable {
   Isolate* isolate_;
 };
 
+// Mapping from forwarding indices (stored in a string's hash field) to
+// internalized strings.
+// The table is organised in "pages". As writes only append new entries, the
+// organisation in pages allows lock-free writes. We need a lock only for
+// growing the table (adding more pages). When the vector holding the pages
+// needs to grow, we keep a copy of the old vector alive to allow concurrent
+// reads while the vector is relocated.
+class StringForwardingTable {
+ public:
+  // Capacity for the first page.
+  static constexpr int kInitialPageSize = 16;
+  STATIC_ASSERT(base::bits::IsPowerOfTwo(kInitialPageSize));
+  static constexpr int kInitialPageSizeHighestBit =
+      kBitsPerInt - base::bits::CountLeadingZeros32(kInitialPageSize) - 1;
+  // Initial capacity in the page vector.
+  static constexpr int kInitialPageVectorCapacity = 4;
+
+  explicit StringForwardingTable(Isolate* isolate);
+  ~StringForwardingTable();
+
+  // Returns the index of the added string pair.
+  int Add(Isolate* isolate, String string, String forward_to);
+  String GetForwardString(Isolate* isolate, int index) const;
+  static Address GetForwardStringAddress(Isolate* isolate, int index);
+  // Clears the table and transitions all alive strings to ThinStrings.
+  void CleanUpDuringGC(
+      std::function<bool(HeapObject object)> is_dead,
+      std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+          record_thin_slot);
+
+ private:
+  class Data;
+  class PageVector;
+
+  static inline unsigned int PageForIndex(int index);
+  static inline unsigned int IndexInPage(int index, unsigned int page);
+  static inline unsigned int CapacityForPage(unsigned int page);
+
+  void InitializePageVector();
+  PageVector* EnsureCapacity(unsigned int page);
+  void TransitionAliveStrings(
+      Data* data, int up_to_index,
+      std::function<bool(HeapObject object)> is_dead,
+      std::function<void(HeapObject object, ObjectSlot slot, HeapObject target)>
+          record_thin_slot);
+
+  Isolate* isolate_;
+  std::atomic<PageVector*> pages_;
+  std::atomic<int> next_free_index_;
+  base::Mutex grow_mutex_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
