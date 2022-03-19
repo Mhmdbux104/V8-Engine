@@ -4574,6 +4574,62 @@ MaybeHandle<JSTemporalCalendar> JSTemporalCalendar::Constructor(
   return CreateTemporalCalendar(isolate, target, new_target, identifier);
 }
 
+namespace {
+
+// #sec-temporal-toisoweekofyear
+int32_t ToISOWeekOfYear(Isolate* isolate, int32_t year, int32_t month,
+                        int32_t day) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year is an integer.
+  // 2. Assert: month is an integer.
+  // 3. Assert: day is an integer.
+  // 4. Let date be the date given by year, month, and day.
+  // 5. Return date's week number according to ISO-8601.
+  int32_t first_day_in_month =
+      isolate->date_cache()->DaysFromYearMonth(year, month - 1);
+  int32_t weekday =
+      isolate->date_cache()->Weekday(first_day_in_month + day - 1);
+  int32_t w = (10 + day + first_day_in_month -
+               isolate->date_cache()->DaysFromYearMonth(year, 0) -
+               (weekday == 0 ? 7 : weekday)) /
+              7;
+  int32_t p = (year + year / 4 - year / 100 + year / 400) % 7;
+  int32_t p1 =
+      (year - 1 + (year - 1) / 4 - (year - 1) / 100 + (year - 1) / 400) % 7;
+  int32_t p2 =
+      (year - 2 + (year - 2) / 4 - (year - 2) / 100 + (year - 2) / 400) % 7;
+  int32_t weeks = 52 + ((p == 4 || p1 == 3) ? 1 : 0);
+  int32_t weeks1 = 52 + ((p1 == 4 || p2 == 3) ? 1 : 0);
+  return (w < 1) ? weeks1 : ((w > weeks) ? 1 : w);
+}
+
+}  // namespace
+
+// #sec-temporal.calendar.prototype.weekofyear
+MaybeHandle<Smi> JSTemporalCalendar::WeekOfYear(
+    Isolate* isolate, Handle<JSTemporalCalendar> calendar,
+    Handle<Object> temporal_date_like) {
+  // 1. Let calendar be the this value.
+  // 2. Perform ? RequireInternalSlot(calendar,
+  // [[InitializedTemporalCalendar]]).
+  // 3. Assert: calendar.[[Identifier]] is "iso8601".
+  // 4. Let temporalDate be ? ToTemporalDate(temporalDateLike).
+  Handle<JSTemporalPlainDate> temporal_date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date,
+      ToTemporalDate(isolate, temporal_date_like,
+                     isolate->factory()->NewJSObjectWithNullProto(),
+                     "Temporal.Calendar.prototype.weekOfYear"),
+      Smi);
+  // a. Let value be ! ToISOWeekOfYear(temporalDate.[[ISOYear]],
+  // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]]).
+  int32_t value =
+      ToISOWeekOfYear(isolate, temporal_date->iso_year(),
+                      temporal_date->iso_month(), temporal_date->iso_day());
+  return handle(Smi::FromInt(value), isolate);
+}
+
 // #sec-temporal.calendar.prototype.tostring
 MaybeHandle<String> JSTemporalCalendar::ToString(
     Isolate* isolate, Handle<JSTemporalCalendar> calendar,
