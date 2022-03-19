@@ -29,6 +29,25 @@
       ]
     },
     {
+      "name": "Object pattern destructuring",
+      "path": ["SixSpeed"],
+      "results_regexp": "^%s\\(Score\\): (.+)$",
+      "tests": [
+        {
+          "name": "ES5",
+          "main": "run.js",
+          "resources": ["object_destructuring/es5.js"],
+          "test_flags": ["object_destructuring/es5"]
+        },
+        {
+          "name": "ES6",
+          "main": "run.js",
+          "resources": ["object_destructuring/es6.js"],
+          "test_flags": ["object_destructuring/es6"]
+        }
+      ]
+    },
+    {
       "name": "Classes",
       "path": ["SixSpeed"],
       "results_regexp": "^%s\\(Score\\): (.+)$",
