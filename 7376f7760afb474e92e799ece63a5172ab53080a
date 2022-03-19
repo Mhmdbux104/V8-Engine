@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e58c2d0_c8125efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:39:24Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "7376f7760afb474e92e799ece63a5172ab53080a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c0853b_27f6171a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4647,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:39:24Z",
+      "side": 1,
+      "message": "Perhaps add a `DCHECK` that `scale` is a multiple of 10, WDYT?",
+      "revId": "7376f7760afb474e92e799ece63a5172ab53080a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56acedb9_b6b03ba4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4671,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:39:24Z",
+      "side": 1,
+      "message": "If you\u0027d like to reuse `epoch_Xseconds_obj`, please get rid of the `_obj` suffix since it might hold a `Number` too.",
+      "revId": "7376f7760afb474e92e799ece63a5172ab53080a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
