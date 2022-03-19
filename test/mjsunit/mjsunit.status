@@ -47,7 +47,6 @@
   'temporal/calendar-date-add': [FAIL],
   'temporal/calendar-date-from-fields': [FAIL],
   'temporal/calendar-date-until': [FAIL],
-  'temporal/calendar-day': [FAIL],
   'temporal/calendar-day-of-week': [FAIL],
   'temporal/calendar-day-of-year': [FAIL],
   'temporal/calendar-days-in-month': [FAIL],
