@@ -296,16 +296,10 @@ TO_BE_IMPLEMENTED(TemporalPlainMonthDayPrototypeToPlainDate)
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetOffsetNanosecondsFor)
 /* Temporal #sec-temporal.timezone.prototype.getoffsetstringfor */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetOffsetStringFor)
-/* Temporal #sec-temporal.timezone.prototype.getplaindatetimefor */
-TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPlainDateTimeFor)
 /* Temporal #sec-temporal.timezone.prototype.getinstantfor */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetInstantFor)
 /* Temporal #sec-temporal.timezone.prototype.getpossibleinstantsfor */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPossibleInstantsFor)
-/* Temporal #sec-temporal.timezone.prototype.getnexttransition */
-TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetNextTransition)
-/* Temporal #sec-temporal.timezone.prototype.getprevioustransition */
-TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeGetPreviousTransition)
 /* Temporal #sec-temporal.timezone.prototype.tojson */
 TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeToJSON)
 
@@ -426,6 +420,17 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
     RETURN_RESULT_OR_FAILURE(                                                  \
         isolate,                                                               \
         JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1))); \
+  }
+
+#define TEMPORAL_PROTOTYPE_METHOD2(T, METHOD, name)                          \
+  BUILTIN(Temporal##T##Prototype##METHOD) {                                  \
+    HandleScope scope(isolate);                                              \
+    const char* method = "Temporal." #T ".prototype." #name;                 \
+    CHECK_RECEIVER(JSTemporal##T, obj, method);                              \
+    RETURN_RESULT_OR_FAILURE(                                                \
+        isolate,                                                             \
+        JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1), \
+                               args.atOrUndefined(isolate, 2)));             \
   }
 
 #define TEMPORAL_PROTOTYPE_METHOD3(T, METHOD, name)                          \
@@ -819,6 +824,10 @@ BUILTIN(TemporalCalendarFrom) {
 TEMPORAL_CONSTRUCTOR1(TimeZone)
 TEMPORAL_ID_BY_TO_STRING(TimeZone)
 TEMPORAL_TO_STRING(TimeZone)
+TEMPORAL_PROTOTYPE_METHOD2(TimeZone, GetPlainDateTimeFor, getPlainDateTimeFor)
+TEMPORAL_PROTOTYPE_METHOD1(TimeZone, GetNextTransition, getNextTransition)
+TEMPORAL_PROTOTYPE_METHOD1(TimeZone, GetPreviousTransition,
+                           getPreviousTransition)
 // #sec-temporal.timezone.from
 BUILTIN(TemporalTimeZoneFrom) {
   HandleScope scope(isolate);
