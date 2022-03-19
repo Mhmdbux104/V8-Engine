@@ -5411,6 +5411,26 @@ MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
   return fields;
 }
 
+namespace {
+#define COMPARE_RESULT_TO_SIGN(r)  \
+  ((r) == ComparisonResult::kEqual \
+       ? 0                         \
+       : ((r) == ComparisonResult::kLessThan ? -1 : 1))
+
+// #sec-temporal-compareepochnanoseconds
+MaybeHandle<Smi> CompareEpochNanoseconds(Isolate* isolate, Handle<BigInt> one,
+                                         Handle<BigInt> two) {
+  TEMPORAL_ENTER_FUNC();
+
+  ComparisonResult result = BigInt::CompareToBigInt(one, two);
+  // 1. If epochNanosecondsOne > epochNanosecondsTwo, return 1.
+  // 2. If epochNanosecondsOne < epochNanosecondsTwo, return -1.
+  // 3. Return 0.
+  return Handle<Smi>(Smi::FromInt(COMPARE_RESULT_TO_SIGN(result)), isolate);
+}
+
+}  // namespace
+
 // #sec-temporal.zoneddatetime
 MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
@@ -5625,14 +5645,13 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
     Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
     Handle<Object> epoch_nanoseconds_obj) {
   TEMPORAL_ENTER_FUNC();
-  const char* method_name = "Temporal.Instant";
   // 1. If NewTarget is undefined, then
   if (new_target->IsUndefined()) {
     // a. Throw a TypeError exception.
     THROW_NEW_ERROR(isolate,
                     NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
                                  isolate->factory()->NewStringFromAsciiChecked(
-                                     method_name)),
+                                     "Temporal.Instant")),
                     JSTemporalInstant);
   }
   // 2. Let epochNanoseconds be ? ToBigInt(epochNanoseconds).
@@ -5738,11 +5757,55 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochNanoseconds(
   return ScaleToNanosecondsVerifyAndMake(isolate, epoch_nanoseconds, 1);
 }
 
+// #sec-temporal.instant.compare
+MaybeHandle<Smi> JSTemporalInstant::Compare(Isolate* isolate,
+                                            Handle<Object> one_obj,
+                                            Handle<Object> two_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method = "Temporal.Instant.compare";
+  // 1. Set one to ? ToTemporalInstant(one).
+  Handle<JSTemporalInstant> one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, one,
+                             ToTemporalInstant(isolate, one_obj, method), Smi);
+  // 2. Set two to ? ToTemporalInstant(two).
+  Handle<JSTemporalInstant> two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, two,
+                             ToTemporalInstant(isolate, two_obj, method), Smi);
+  // 3. Return 𝔽(! CompareEpochNanoseconds(one.[[Nanoseconds]],
+  // two.[[Nanoseconds]])).
+  return CompareEpochNanoseconds(isolate,
+                                 Handle<BigInt>(one->nanoseconds(), isolate),
+                                 Handle<BigInt>(two->nanoseconds(), isolate));
+}
+
+// #sec-temporal.instant.prototype.equals
+MaybeHandle<Oddball> JSTemporalInstant::Equals(Isolate* isolate,
+                                               Handle<JSTemporalInstant> handle,
+                                               Handle<Object> other_obj) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. Let instant be the this value.
+  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
+  // 3. Set other to ? ToTemporalInstant(other).
+  Handle<JSTemporalInstant> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      ToTemporalInstant(isolate, other_obj,
+                        "Temporal.Instant.prototype.equals"),
+      Oddball);
+  // 4. If instant.[[Nanoseconds]] ≠ other.[[Nanoseconds]], return false.
+  // 5. Return true.
+  return BigInt::CompareToBigInt(
+             Handle<BigInt>(handle->nanoseconds(), isolate),
+             Handle<BigInt>(other->nanoseconds(), isolate)) ==
+                 ComparisonResult::kEqual
+             ? isolate->factory()->true_value()
+             : isolate->factory()->false_value();
+}
+
 // #sec-temporal.instant.from
 MaybeHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
                                                        Handle<Object> item) {
   TEMPORAL_ENTER_FUNC();
-  const char* method_name = "Temporal.Instant.from";
   //  1. If Type(item) is Object and item has an [[InitializedTemporalInstant]]
   //  internal slot, then
   if (item->IsJSTemporalInstant()) {
@@ -5751,7 +5814,7 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
         isolate, handle(JSTemporalInstant::cast(*item).nanoseconds(), isolate));
   }
   // 2. Return ? ToTemporalInstant(item).
-  return ToTemporalInstant(isolate, item, method_name);
+  return ToTemporalInstant(isolate, item, "Temporal.Instant.from");
 }
 
 }  // namespace internal
