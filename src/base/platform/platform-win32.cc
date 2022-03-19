@@ -1141,8 +1141,19 @@ OS::MemoryMappedFile* OS::MemoryMappedFile::open(const char* name,
   if (mode == FileMode::kReadWrite) {
     access |= GENERIC_WRITE;
   }
-  HANDLE file = CreateFileA(name, access, FILE_SHARE_READ | FILE_SHARE_WRITE,
-                            nullptr, OPEN_EXISTING, 0, nullptr);
+
+  // Convert utf-8 encoded name to utf-16.
+  std::wstring utf16_name;
+  int name_length = static_cast<int>(strlen(name));
+  int len = MultiByteToWideChar(CP_UTF8, 0, name, name_length, nullptr, 0);
+  if (len > 0) {
+    utf16_name.resize(len);
+    MultiByteToWideChar(CP_UTF8, 0, name, name_length, &utf16_name[0], len);
+  }
+
+  HANDLE file = CreateFileW(utf16_name.c_str(), access,
+                            FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                            OPEN_EXISTING, 0, nullptr);
   if (file == INVALID_HANDLE_VALUE) return nullptr;
 
   DWORD size = GetFileSize(file, nullptr);
