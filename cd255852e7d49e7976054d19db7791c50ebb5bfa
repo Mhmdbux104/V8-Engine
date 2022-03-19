@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0dca3f_3c0817f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Thanks for the cleanup, mostly looks good.\n\nThe main thing is the extensibility check refactor seems to be wrong.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d93ec40_41e91aa5",
@@ -37,6 +54,171 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1a7028d_8d2be694",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Comment could be clearer. Perhaps \"We can skip this for private names since they don\u0027t trigger defineProperty traps\"?",
+      "range": {
+        "startLine": 1888,
+        "startChar": 14,
+        "endLine": 1889,
+        "endChar": 21
+      },
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad000e5e_d60c6374",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Aside: `IsStoreICKind` is poorly named now after the last rename round. Now it\u0027s more like `IsSetNamedICKind`. Could use another cleanup CL probably.",
+      "range": {
+        "startLine": 3152,
+        "startChar": 39,
+        "endLine": 3152,
+        "endChar": 52
+      },
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ac467d_c2b892ed",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Very suspicious, and I\u0027m fairly sure this is wrong. Seem comments for test below, but please double check my understanding.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db3714a8_4d7ae38e",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Is this updated `DCHECK` for adding private fields to the global proxy? I didn\u0027t see any tests below for private fields on the global, could you add some?",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6968286_e44e80c7",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Ultra nit: empty line after this `#endif` please",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5cefb81_0000f883",
+        "filename": "test/mjsunit/regress/regress-crbug-1302527.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Here and below, could you also check that field2/0 got redefined to be writable and enumerable?",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6bc5a33_a793a0d8",
+        "filename": "test/mjsunit/regress/regress-crbug-1302527.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "No `ClassWithPrivateFields`?",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60a03d76_f1f4cdc9",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "Hmm, this seems wrong. Extensibility shouldn\u0027t matter for re-defines of existent fields. \n\nOn line 235 this test function is called with an object that doesn\u0027t have a `field` own property, so indeed that invocation should fail on failing to define `field`.\n\nOn line 237 this is called with an object that *does* have a `field` own property, so re-define should be allowed on `field` but should fail on `nonExtensible`.\n\nDoes that match your understanding?",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2957976b_2aaab984",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "These should be asserting `assertFalse(Object.hasOwnProperty(obj, \u0027nonExtensible\u0027))` instead of just that the read value is undefined.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f5e42a5_6b129396",
         "filename": "test/mjsunit/regress/regress-v8-12421.js",
         "patchSetId": 6
@@ -48,6 +230,24 @@
       "writtenOn": "2022-03-14T17:26:51Z",
       "side": 1,
       "message": "I only noticed now that JSReceiver::CheckIfCanDefine() should continue checking extensibility when the field already exists and the configurability check passes, so the patch updates this test too - also creating a new object to test in different cases for clarity.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1ca6fa_edab994f",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-19T00:01:43Z",
+      "side": 1,
+      "message": "That doesn\u0027t seem right to me. My reading of both Proxies\u0027 [[DefineOwnProperty]] and OrdinaryDefineOwnProperty only check extensibility if there\u0027s no current property descriptor. Different side of the coin for the above comment.",
+      "parentUuid": "6f5e42a5_6b129396",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
