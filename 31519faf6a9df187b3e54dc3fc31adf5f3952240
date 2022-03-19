@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "231566bb_f00b252e",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4307,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-19T01:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d405f0_ad1e64e0",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a66d929_33e329a6",
@@ -101,6 +119,24 @@
       "writtenOn": "2022-03-18T23:16:43Z",
       "side": 1,
       "message": "Nit: there\u0027s an even shorter way to write this which is preferred nowadays:\n\nhandle(Smi::FromInt(...), isolate);",
+      "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7630b528_0732a057",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4341,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-19T01:11:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9614c34_0a92c6ff",
       "revId": "31519faf6a9df187b3e54dc3fc31adf5f3952240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
