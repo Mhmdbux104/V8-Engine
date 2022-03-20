@@ -82,8 +82,6 @@ TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeSince)
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeRound)
 /* Temporal #sec-temporal.plaintime.prototype.equals */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeEquals)
-/* Temporal #sec-temporal.plaintime.prototype.toplaindatetime */
-TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToPlainDateTime)
 /* Temporal #sec-temporal.plaintime.prototype.tozoneddatetime */
 TO_BE_IMPLEMENTED(TemporalPlainTimePrototypeToZonedDateTime)
 /* Temporal #sec-temporal.plaintime.prototype.tostring */
@@ -604,6 +602,7 @@ TEMPORAL_GET_SMI(PlainTime, Microsecond, iso_microsecond)
 TEMPORAL_GET_SMI(PlainTime, Nanosecond, iso_nanosecond)
 TEMPORAL_METHOD2(PlainTime, From)
 TEMPORAL_PROTOTYPE_METHOD0(PlainTime, GetISOFields, getISOFields)
+TEMPORAL_PROTOTYPE_METHOD1(PlainTime, ToPlainDateTime, toPlainDateTime)
 TEMPORAL_VALUE_OF(PlainTime)
 
 // PlainDateTime
