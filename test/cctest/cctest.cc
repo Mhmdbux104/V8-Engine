@@ -458,3 +458,115 @@ ManualGCScope::~ManualGCScope() {
   i::FLAG_detect_ineffective_gcs_near_heap_limit =
       flag_detect_ineffective_gcs_near_heap_limit_;
 }
+
+TestPlatform::TestPlatform() : old_platform_(i::V8::GetCurrentPlatform()) {}
+
+v8::PageAllocator* TestPlatform::GetPageAllocator() {
+  return old_platform()->GetPageAllocator();
+}
+
+void TestPlatform::OnCriticalMemoryPressure() {
+  old_platform()->OnCriticalMemoryPressure();
+}
+
+bool TestPlatform::OnCriticalMemoryPressure(size_t length) {
+  return old_platform()->OnCriticalMemoryPressure(length);
+}
+
+int TestPlatform::NumberOfWorkerThreads() {
+  return old_platform()->NumberOfWorkerThreads();
+}
+
+std::shared_ptr<v8::TaskRunner> TestPlatform::GetForegroundTaskRunner(
+    v8::Isolate* isolate) {
+  return old_platform()->GetForegroundTaskRunner(isolate);
+}
+
+void TestPlatform::CallOnWorkerThread(std::unique_ptr<v8::Task> task) {
+  old_platform()->CallOnWorkerThread(std::move(task));
+}
+
+void TestPlatform::CallDelayedOnWorkerThread(std::unique_ptr<v8::Task> task,
+                                             double delay_in_seconds) {
+  old_platform()->CallDelayedOnWorkerThread(std::move(task), delay_in_seconds);
+}
+
+std::unique_ptr<v8::JobHandle> TestPlatform::PostJob(
+    v8::TaskPriority priority, std::unique_ptr<v8::JobTask> job_task) {
+  return old_platform()->PostJob(priority, std::move(job_task));
+}
+
+double TestPlatform::MonotonicallyIncreasingTime() {
+  return old_platform()->MonotonicallyIncreasingTime();
+}
+
+double TestPlatform::CurrentClockTimeMillis() {
+  return old_platform()->CurrentClockTimeMillis();
+}
+
+bool TestPlatform::IdleTasksEnabled(v8::Isolate* isolate) {
+  return old_platform()->IdleTasksEnabled(isolate);
+}
+
+v8::TracingController* TestPlatform::GetTracingController() {
+  return old_platform()->GetTracingController();
+}
+
+namespace {
+
+class ShutdownTask final : public v8::Task {
+ public:
+  ShutdownTask(v8::base::Semaphore* destruction_barrier,
+               v8::base::Mutex* destruction_mutex,
+               v8::base::ConditionVariable* destruction_condition,
+               bool* can_destruct)
+      : destruction_barrier_(destruction_barrier),
+        destruction_mutex_(destruction_mutex),
+        destruction_condition_(destruction_condition),
+        can_destruct_(can_destruct)
+
+  {}
+
+  void Run() final {
+    destruction_barrier_->Signal();
+    v8::base::MutexGuard guard(destruction_mutex_);
+    while (!can_destruct_) {
+      destruction_condition_->Wait(destruction_mutex_);
+    }
+  }
+
+ private:
+  v8::base::Semaphore* destruction_barrier_;
+  v8::base::Mutex* destruction_mutex_;
+  v8::base::ConditionVariable* destruction_condition_;
+  bool can_destruct_;
+};
+
+}  // namespace
+
+TestPlatform::~TestPlatform() {
+  // Destruction helpers.
+  // Barrier to wait until all shutdown tasks actually run (and subsequently
+  // block).
+  v8::base::Semaphore destruction_barrier{0};
+  // Primitives for blocking until `can_destruct` is true.
+  v8::base::Mutex destruction_mutex;
+  v8::base::ConditionVariable destruction_condition;
+  bool can_destruct = false;
+
+  for (int i = 0; i < NumberOfWorkerThreads(); i++) {
+    CallOnWorkerThread(
+        std::make_unique<ShutdownTask>(&destruction_barrier, &destruction_mutex,
+                                       &destruction_condition, &can_destruct));
+    destruction_barrier.Wait();
+  }
+  // At this point all worker threads are blocked, so the platform can be
+  // swapped back.
+  i::V8::SetPlatformForTesting(old_platform_);
+  // Release all worker threads again.
+  {
+    v8::base::MutexGuard guard(&destruction_mutex);
+    can_destruct = true;
+    destruction_condition.NotifyAll();
+  }
+}
