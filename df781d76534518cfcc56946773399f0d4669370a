@@ -63,6 +63,30 @@
       },
       "revId": "df781d76534518cfcc56946773399f0d4669370a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64ea412_78498c31",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-21T07:34:55Z",
+      "side": 1,
+      "message": "You misunderstand my question (or I misunderstand your answer). I\u0027m saying that this condition will be true when the newly added condition is true, so this code will start both concurrent and non-concurrent normal TF compilation (in addition to starting OSR compilation)",
+      "parentUuid": "9fa86f89_cf8ce391",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 57
+      },
+      "revId": "df781d76534518cfcc56946773399f0d4669370a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
