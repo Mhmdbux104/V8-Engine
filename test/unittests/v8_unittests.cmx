@@ -1,0 +1,8 @@
+{
+  "include": [
+    "gni/v8.cmx"
+  ],
+  "program": {
+    "binary": "unittests"
+  }
+}
