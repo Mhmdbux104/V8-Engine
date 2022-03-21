@@ -16,6 +16,29 @@
       "message": "ptal. I realized the regression test was only covering specifically what you tried to do. Hopefully the DCHECK will be more comprehensive.",
       "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706db290_9574e755",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-21T15:59:55Z",
+      "side": 1,
+      "message": "I deliberately didn\u0027t put it here because there\u0027s code in e.g. pointer-policies.cc that runs in production that we will crash here. The scope to override the condition is only available in test builds.",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
