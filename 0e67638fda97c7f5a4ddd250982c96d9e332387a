@@ -63,6 +63,30 @@
       },
       "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0739680_f5e40e82",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-21T17:15:20Z",
+      "side": 1,
+      "message": "Ah, you are not referring to `HeapBase::CanLookupObjectStartInBitmap()`, but rather implementing some logic on top. Missed that part.\n\nInstead of using the inside-out dependency, can we add a `bool fully_populated_` that is false on `Clear()` and explicitly set to true when we are done?\n\n(`IsSweepingInProgress()` doesn\u0027t cover compaction iiuc)",
+      "parentUuid": "0d48951a_17dc8d1c",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
