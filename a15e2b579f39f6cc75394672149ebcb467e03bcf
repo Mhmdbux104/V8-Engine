@@ -22,6 +22,30 @@
       },
       "revId": "a15e2b579f39f6cc75394672149ebcb467e03bcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "791871c0_b89ac8b4",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-21T07:30:07Z",
+      "side": 0,
+      "message": "I think this TODO includes two things.\n1. \"arm the loops early\" was resolved by \"[runtime-profiler] Use the OSR cache earlier if enter loop range of OSR cache\" https://chromium-review.googlesource.com/c/v8/v8/+/3379240\n2. This patch is for resolving the \"the optimization occurs concurrently off main thread\"",
+      "parentUuid": "97b87df4_f853f7a6",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 369,
+        "endChar": 58
+      },
+      "revId": "a15e2b579f39f6cc75394672149ebcb467e03bcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
