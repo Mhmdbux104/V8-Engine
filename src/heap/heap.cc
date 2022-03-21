@@ -2428,7 +2428,8 @@ void Heap::CompleteSweepingYoung(GarbageCollector collector) {
   // If sweeping is in progress and there are no sweeper tasks running, finish
   // the sweeping here, to avoid having to pause and resume during the young
   // generation GC.
-  mark_compact_collector()->FinishSweepingIfOutOfWork();
+  mark_compact_collector()->FinishSweepingIfOutOfWork(
+      MarkCompactCollector::SweepingForcedFinalizationMode::kUnifiedHeap);
 }
 
 void Heap::EnsureSweepingCompleted(HeapObject object) {
