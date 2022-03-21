@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1690c7d4_9e671aa2",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-21T10:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4251db59_1f2e7390",
+      "range": {
+        "startLine": 26,
+        "startChar": 43,
+        "endLine": 26,
+        "endChar": 68
+      },
+      "revId": "5f03d30d50afa9a8d3383f1de317b948ba49ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "584fbfe5_6c39f0b7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-18T14:20:29Z",
       "side": 1,
       "message": "Shouldn\u0027t this be output_type in the case of semantics?",
+      "range": {
+        "startLine": 259,
+        "startChar": 20,
+        "endLine": 259,
+        "endChar": 30
+      },
+      "revId": "5f03d30d50afa9a8d3383f1de317b948ba49ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2951f6a_4c609376",
+        "filename": "src/compiler/simplified-lowering-verifier.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-21T10:55:11Z",
+      "side": 1,
+      "message": "Yes, I think so.",
+      "parentUuid": "584fbfe5_6c39f0b7",
       "range": {
         "startLine": 259,
         "startChar": 20,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3267c7e_466277b8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4097,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-21T10:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aece8040_6f281e29",
+      "range": {
+        "startLine": 4097,
+        "startChar": 18,
+        "endLine": 4097,
+        "endChar": 22
+      },
+      "revId": "5f03d30d50afa9a8d3383f1de317b948ba49ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5471f26f_e05f5462",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-18T14:20:29Z",
       "side": 1,
       "message": "Did you want to drop this parameter?",
+      "range": {
+        "startLine": 4098,
+        "startChar": 34,
+        "endLine": 4098,
+        "endChar": 69
+      },
+      "revId": "5f03d30d50afa9a8d3383f1de317b948ba49ec28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1ddaf9_28ea319b",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4098,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-21T10:55:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5471f26f_e05f5462",
       "range": {
         "startLine": 4098,
         "startChar": 34,
