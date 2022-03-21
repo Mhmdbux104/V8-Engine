@@ -470,8 +470,9 @@ RUNTIME_FUNCTION(Runtime_AllocateSeqOneByteString) {
   int length = args.smi_value_at(0);
   if (length == 0) return ReadOnlyRoots(isolate).empty_string();
   Handle<SeqOneByteString> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result, isolate->factory()->NewRawOneByteString(length));
+  if (!isolate->factory()->NewRawOneByteString(length).ToHandle(&result)) {
+    return isolate->exception();
+  }
   return *result;
 }
 
@@ -481,8 +482,9 @@ RUNTIME_FUNCTION(Runtime_AllocateSeqTwoByteString) {
   int length = args.smi_value_at(0);
   if (length == 0) return ReadOnlyRoots(isolate).empty_string();
   Handle<SeqTwoByteString> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result, isolate->factory()->NewRawTwoByteString(length));
+  if (!isolate->factory()->NewRawTwoByteString(length).ToHandle(&result)) {
+    return isolate->exception();
+  }
   return *result;
 }
 
@@ -639,10 +641,11 @@ RUNTIME_FUNCTION(Runtime_CreateAsyncFromSyncIterator) {
   }
 
   Handle<Object> next;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, next,
-      Object::GetProperty(isolate, sync_iterator,
-                          isolate->factory()->next_string()));
+  if (!Object::GetProperty(isolate, sync_iterator,
+                           isolate->factory()->next_string())
+           .ToHandle(&next)) {
+    return isolate->exception();
+  }
 
   return *isolate->factory()->NewJSAsyncFromSyncIterator(
       Handle<JSReceiver>::cast(sync_iterator), next);
@@ -710,8 +713,10 @@ RUNTIME_FUNCTION(Runtime_SharedValueBarrierSlow) {
   DCHECK_EQ(1, args.length());
   Handle<HeapObject> value = args.at<HeapObject>(0);
   Handle<Object> shared_value;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, shared_value, Object::ShareSlow(isolate, value, kThrowOnError));
+  if (!Object::ShareSlow(isolate, value, kThrowOnError)
+           .ToHandle(&shared_value)) {
+    return isolate->exception();
+  }
   return *shared_value;
 }
 

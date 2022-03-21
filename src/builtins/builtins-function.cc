@@ -132,8 +132,9 @@ MaybeHandle<Object> CreateDynamicFunction(Isolate* isolate,
 BUILTIN(FunctionConstructor) {
   HandleScope scope(isolate);
   Handle<Object> result;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, result, CreateDynamicFunction(isolate, args, "function"));
+  if (!CreateDynamicFunction(isolate, args, "function").ToHandle(&result)) {
+    return isolate->exception();
+  }
   return *result;
 }
 
@@ -147,9 +148,10 @@ BUILTIN(GeneratorFunctionConstructor) {
 BUILTIN(AsyncFunctionConstructor) {
   HandleScope scope(isolate);
   Handle<Object> maybe_func;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, maybe_func,
-      CreateDynamicFunction(isolate, args, "async function"));
+  if (!CreateDynamicFunction(isolate, args, "async function")
+           .ToHandle(&maybe_func)) {
+    return isolate->exception();
+  }
   if (!maybe_func->IsJSFunction()) return *maybe_func;
 
   // Do not lazily compute eval position for AsyncFunction, as they may not be
@@ -166,9 +168,10 @@ BUILTIN(AsyncFunctionConstructor) {
 BUILTIN(AsyncGeneratorFunctionConstructor) {
   HandleScope scope(isolate);
   Handle<Object> maybe_func;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, maybe_func,
-      CreateDynamicFunction(isolate, args, "async function*"));
+  if (!CreateDynamicFunction(isolate, args, "async function*")
+           .ToHandle(&maybe_func)) {
+    return isolate->exception();
+  }
   if (!maybe_func->IsJSFunction()) return *maybe_func;
 
   // Do not lazily compute eval position for AsyncFunction, as they may not be
@@ -203,9 +206,11 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
     }
   }
   Handle<JSBoundFunction> function;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, function,
-      isolate->factory()->NewJSBoundFunction(target, this_arg, argv));
+  if (!isolate->factory()
+           ->NewJSBoundFunction(target, this_arg, argv)
+           .ToHandle(&function)) {
+    return isolate->exception();
+  }
 
   // Setup the "length" property based on the "length" of the {target}.
   // If the targets length is the default JSFunction accessor, we can keep the
@@ -225,8 +230,9 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
     if (attributes.IsNothing()) return ReadOnlyRoots(isolate).exception();
     if (attributes.FromJust() != ABSENT) {
       Handle<Object> target_length;
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, target_length,
-                                         Object::GetProperty(&length_lookup));
+      if (!Object::GetProperty(&length_lookup).ToHandle(&target_length)) {
+        return isolate->exception();
+      }
       if (target_length->IsNumber()) {
         length = isolate->factory()->NewNumber(std::max(
             0.0, DoubleToInteger(target_length->Number()) - argv.length()));
@@ -253,17 +259,20 @@ Object DoFunctionBind(Isolate* isolate, BuiltinArguments args) {
       !name_lookup.GetAccessors().is_identical_to(function_name_accessor) ||
       (name_lookup.IsFound() && !name_lookup.HolderIsReceiver())) {
     Handle<Object> target_name;
-    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, target_name,
-                                       Object::GetProperty(&name_lookup));
+    if (!Object::GetProperty(&name_lookup).ToHandle(&target_name)) {
+      return isolate->exception();
+    }
     Handle<String> name;
     if (target_name->IsString()) {
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, name,
-          Name::ToFunctionName(isolate, Handle<String>::cast(target_name)));
-      ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-          isolate, name,
-          isolate->factory()->NewConsString(isolate->factory()->bound__string(),
-                                            name));
+      if (!Name::ToFunctionName(isolate, Handle<String>::cast(target_name))
+               .ToHandle(&name)) {
+        return isolate->exception();
+      }
+      if (!isolate->factory()
+               ->NewConsString(isolate->factory()->bound__string(), name)
+               .ToHandle(&name)) {
+        return isolate->exception();
+      }
     } else {
       name = isolate->factory()->bound__string();
     }

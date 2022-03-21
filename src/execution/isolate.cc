@@ -1547,15 +1547,17 @@ Object Isolate::StackOverflow() {
       MessageFormatter::TemplateString(MessageTemplate::kStackOverflow));
   Handle<Object> options = factory()->undefined_value();
   Handle<Object> no_caller;
-  Handle<JSObject> exception;
-  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      this, exception,
-      ErrorUtils::Construct(this, fun, fun, msg, options, SKIP_NONE, no_caller,
-                            ErrorUtils::StackTraceCollection::kEnabled));
-  JSObject::AddProperty(this, exception, factory()->wasm_uncatchable_symbol(),
+  Handle<JSObject> exception_obj;
+  if (!ErrorUtils::Construct(this, fun, fun, msg, options, SKIP_NONE, no_caller,
+                             ErrorUtils::StackTraceCollection::kEnabled)
+           .ToHandle(&exception_obj)) {
+    return exception();
+  }
+  JSObject::AddProperty(this, exception_obj,
+                        factory()->wasm_uncatchable_symbol(),
                         factory()->true_value(), NONE);
 
-  Throw(*exception);
+  Throw(*exception_obj);
 
 #ifdef VERIFY_HEAP
   if (FLAG_verify_heap && FLAG_stress_compaction) {
@@ -1564,7 +1566,7 @@ Object Isolate::StackOverflow() {
   }
 #endif  // VERIFY_HEAP
 
-  return ReadOnlyRoots(heap()).exception();
+  return exception();
 }
 
 Object Isolate::ThrowAt(Handle<JSObject> exception, MessageLocation* location) {
