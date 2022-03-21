@@ -381,6 +381,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822adaad_58fc5904",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-21T12:08:24Z",
+      "side": 1,
+      "message": "There are two reasons:\n1) It is really necessary to know which param requires bitcast;\n2) I wish to save the MachineType of the floating point param; \n\nAlthough the param is placed in the GPR, it is a floating point number, so I think the output of param\u0027s node should also be a float. After c-\u003ejitted, the param in a0 should be moved into FPR to participate in subsequent operations, whether CallCFunction or ordinary floating-point operations.\n\nI try to add the code to InstructionSelector::VisitParameter,\n  if (linkage()-\u003eGetParameterLocation(index).IsAnyRegister()) {\n    InstructionOperand out_op \u003d g.TempLocation(\n                   linkage()-\u003eGetIncomingDescriptor()-\u003eGetTempLocation(???));\n    Emit(kArchNop, out_op);\n    Emit(kLoong64BitcastLD, op, out_op);\n  } else {\n    Emit(kArchNop, op);\n  }\n\nBut there is no way to map param and temp, and it still seems to affect the simulator\u0027s judgment about the position of the param.",
+      "parentUuid": "dedcb722_2a6531c3",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
