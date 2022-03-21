@@ -132,9 +132,8 @@ namespace {
 
 class MockPlatform : public TestPlatform {
  public:
-  MockPlatform() : TestPlatform(), mock_task_runner_(new MockTaskRunner()) {
-    // Now that it's completely constructed, make this the current platform.
-    i::V8::SetPlatformForTesting(this);
+  MockPlatform() : mock_task_runner_(new MockTaskRunner()) {
+    NotifyPlatformReady();
   }
 
   std::shared_ptr<v8::TaskRunner> GetForegroundTaskRunner(
