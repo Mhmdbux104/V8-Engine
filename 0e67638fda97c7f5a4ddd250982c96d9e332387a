@@ -87,6 +87,30 @@
       },
       "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6514713b_e9ffb786",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T23:24:43Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. I\u0027m uploading a revised patchset.",
+      "parentUuid": "d0739680_f5e40e82",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
