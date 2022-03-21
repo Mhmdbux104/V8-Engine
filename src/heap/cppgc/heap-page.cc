@@ -119,6 +119,12 @@ BasePage::BasePage(HeapBase& heap, BaseSpace& space, PageType type)
   DCHECK_EQ(&heap_.raw_heap(), space_.raw_heap());
 }
 
+#if DEBUG
+bool BasePage::IsSafeToUseObjectStartBitmap() const {
+  return !heap().sweeper().IsSweepingInProgress();
+}
+#endif  // DEBUG
+
 // static
 NormalPage* NormalPage::Create(PageBackend& page_backend,
                                NormalPageSpace& space) {
