@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a50990de_201dfb4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-21T20:45:29Z",
+      "side": 1,
+      "message": "LGTM % test formatting.\n\nWould it be worth adding \"adversarial\" tests for this, i.e. `evil` parameters as the index and/or property descriptor object? I suppose as long as the runtime implementation is what we have today, it\u0027s pretty much ruled out that there be dragons in that area, so such tests would mostly be future-proofing towards possible CSA (or similar) optimization of `defineProperty` (which we might never due for unrelated reasons). So I do mean this as an open question; I\u0027m happy with the existing test coverage.",
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f423a66d_5de10c6f",
         "filename": "src/objects/js-array-buffer.cc",
         "patchSetId": 2
@@ -31,6 +48,75 @@
       "writtenOn": "2022-03-18T19:22:20Z",
       "side": 1,
       "message": "lol why does the spec check for IsAccessorDescriptor in the middle of configurable/enumerable/writable?",
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8835b54_fa885818",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3572,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-21T20:45:29Z",
+      "side": 1,
+      "message": "nit: indentation. (The previous line should probably get two more spaces as well.)",
+      "range": {
+        "startLine": 3572,
+        "startChar": 2,
+        "endLine": 3572,
+        "endChar": 5
+      },
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ecea689_cd8034f4",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-21T20:45:29Z",
+      "side": 1,
+      "message": "nit: 80col, again below.",
+      "range": {
+        "startLine": 3576,
+        "startChar": 80,
+        "endLine": 3576,
+        "endChar": 82
+      },
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc81c38_81c2e050",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-21T20:45:29Z",
+      "side": 1,
+      "message": "nit: 80col, again below",
+      "range": {
+        "startLine": 1491,
+        "startChar": 80,
+        "endLine": 1491,
+        "endChar": 81
+      },
       "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
