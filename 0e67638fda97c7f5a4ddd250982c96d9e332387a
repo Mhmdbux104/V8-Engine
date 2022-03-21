@@ -39,6 +39,30 @@
       },
       "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d48951a_17dc8d1c",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T16:29:05Z",
+      "side": 1,
+      "message": "Assuming you\u0027re referring to the call in [1], that should never be reached while sweeping is in progress (which is the same condition as in the DCHECK).\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/pointer-policies.cc;drc\u003d9e7459aafcd26da693f6377fd57133e5566cb2be;l\u003d69",
+      "parentUuid": "706db290_9574e755",
+      "range": {
+        "startLine": 285,
+        "startChar": 9,
+        "endLine": 285,
+        "endChar": 37
+      },
+      "revId": "0e67638fda97c7f5a4ddd250982c96d9e332387a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
