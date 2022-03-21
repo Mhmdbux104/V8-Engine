@@ -50,6 +50,23 @@
       "message": "BUILD.gn LGTM.\n\nIf you care about supporting the Bazel build for riscv, you may also want to update BUILD.bazel.",
       "revId": "5335e89b99d52f64762270a7772458ec7d6f015f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0dc95a0_78256165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-21T18:42:12Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like you need my review here (nor do I know anything about riscv64!), so removing myself.",
+      "revId": "5335e89b99d52f64762270a7772458ec7d6f015f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
