@@ -9900,11 +9900,19 @@ void CpuProfiler::SetUsePreciseSampling(bool use_precise_sampling) {
       use_precise_sampling);
 }
 
+CpuProfilingResult CpuProfiler::StartProfiling(
+    CpuProfilingOptions options,
+    std::unique_ptr<DiscardedSamplesDelegate> delegate) {
+  return reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
+      options, std::move(delegate));
+}
+
 CpuProfilingStatus CpuProfiler::StartProfiling(
     Local<String> title, CpuProfilingOptions options,
     std::unique_ptr<DiscardedSamplesDelegate> delegate) {
-  return reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), options, std::move(delegate));
+  return reinterpret_cast<i::CpuProfiler*>(this)
+      ->StartProfiling(*Utils::OpenHandle(*title), options, std::move(delegate))
+      .status;
 }
 
 CpuProfilingStatus CpuProfiler::StartProfiling(Local<String> title,
@@ -9912,8 +9920,9 @@ CpuProfilingStatus CpuProfiler::StartProfiling(Local<String> title,
   CpuProfilingOptions options(
       kLeafNodeLineNumbers,
       record_samples ? CpuProfilingOptions::kNoSampleLimit : 0);
-  return reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), options);
+  return reinterpret_cast<i::CpuProfiler*>(this)
+      ->StartProfiling(*Utils::OpenHandle(*title), options)
+      .status;
 }
 
 CpuProfilingStatus CpuProfiler::StartProfiling(Local<String> title,
@@ -9921,14 +9930,20 @@ CpuProfilingStatus CpuProfiler::StartProfiling(Local<String> title,
                                                bool record_samples,
                                                unsigned max_samples) {
   CpuProfilingOptions options(mode, record_samples ? max_samples : 0);
-  return reinterpret_cast<i::CpuProfiler*>(this)->StartProfiling(
-      *Utils::OpenHandle(*title), options);
+  return reinterpret_cast<i::CpuProfiler*>(this)
+      ->StartProfiling(*Utils::OpenHandle(*title), options)
+      .status;
 }
 
 CpuProfile* CpuProfiler::StopProfiling(Local<String> title) {
   return reinterpret_cast<CpuProfile*>(
       reinterpret_cast<i::CpuProfiler*>(this)->StopProfiling(
           *Utils::OpenHandle(*title)));
+}
+
+CpuProfile* CpuProfiler::StopProfiling(uint32_t id) {
+  return reinterpret_cast<CpuProfile*>(
+      reinterpret_cast<i::CpuProfiler*>(this)->StopProfiling(id));
 }
 
 void CpuProfiler::UseDetailedSourcePositionsForProfiling(Isolate* isolate) {
