@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a8e91a_b4748be3",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "nit: `if (new_value \u003d\u003d old_value) return;`",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 4
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618a18af_ce1a24dc",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "This is only ever called atomically. We can clean it up a bit by removing the non atomic version.",
+      "range": {
+        "startLine": 686,
+        "startChar": 7,
+        "endLine": 686,
+        "endChar": 18
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec6ca09b_5e912ac1",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "as",
+      "range": {
+        "startLine": 759,
+        "startChar": 34,
+        "endLine": 759,
+        "endChar": 36
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa87d6f1_d24473e2",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "This could be nullptr for detached (for testing) heaps. This wasn\u0027t a problem before because we never dereferenced it for detached heaps. With your CL you will try to get `mark_compact_collector()` for obtaining the marking state.",
+      "range": {
+        "startLine": 279,
+        "startChar": 43,
+        "endLine": 279,
+        "endChar": 50
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc12f68_d397091d",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "nit: If `v8_heap` is already available here, why not initialize `mutator_unified_heap_marking_state_` with a heap now and make it const instead of setting the heap later in `StartTracing`?\nUnfortunately the marking state and marking worklists are not yet initialized at this point so we would still need to update the marking state and local marking worklists when we start marking.",
+      "range": {
+        "startLine": 284,
+        "startChar": 6,
+        "endLine": 284,
+        "endChar": 41
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce233a13_4e770ce9",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "nit: DCHECK_NOT_NULL?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4282a843_d49e0056",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "This method doesn\u0027t seem to be thread safe. It is currently only called from incremental marking, not concurrent marking.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f2bdef4_b2cb9eb9",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "Not for this CL, but with MinorMC and unified young gen, we will need to branch here between `mark_compact_collector` and `minor_mark_compact_collector` based on GC type.",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43eea77e_9397240b",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "In Oilpan we explicitly publish the worklists at the end of the marking. We avoided implicit flushing to avoid \"hiding\" bugs. Can we do the same here?",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a6bcf3_e5dcff02",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "Doesn\u0027t this overshadow the `unified_heap_marking_state_` field of `UnifiedHeapMarkingVisitorBase`?",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ff763a_b8e94daf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "How far are we from prohibiting this interleaving? Would it make sense to land that first so that we never need to deal with pausing concurrent markers?",
+      "range": {
+        "startLine": 2601,
+        "startChar": 5,
+        "endLine": 2601,
+        "endChar": 40
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33b46a01_05583402",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "Would it make sense to move the CppHeap scope inside ConcurrentMarking::PauseScope? That way both V8 and Oilpan are always stopped together.",
+      "range": {
+        "startLine": 2607,
+        "startChar": 11,
+        "endLine": 2607,
+        "endChar": 38
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d7c92c_f8f44b50",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-21T15:31:50Z",
+      "side": 1,
+      "message": "Between these scopes and `Heap::EvacuateYoungGeneration` there is only `tracer()-\u003eNotifyYoungGenerationHandling`. Can we establish the scopes earlier and avoid pausing concurrent markers in `Heap::EvacuateYoungGeneration`? It seems weird to stop markers, restart them and the immediately stop them again.",
+      "range": {
+        "startLine": 2725,
+        "startChar": 2,
+        "endLine": 2725,
+        "endChar": 19
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
