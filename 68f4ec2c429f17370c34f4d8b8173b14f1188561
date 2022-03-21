@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbbbf7d_547a5b92",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-21T17:05:40Z",
+      "side": 1,
+      "message": "For posterity: That\u0027s implementing a simple version of //base `WaitableEvent` that we don\u0027t have in V8.",
+      "range": {
+        "startLine": 559,
+        "startChar": 12,
+        "endLine": 559,
+        "endChar": 17
+      },
+      "revId": "68f4ec2c429f17370c34f4d8b8173b14f1188561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
