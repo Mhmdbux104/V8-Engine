@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7956776a_9fe0d1da",
+        "filename": "src/builtins/promise-constructor.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-21T11:29:41Z",
+      "side": 1,
+      "message": "Done. Thanks very much for the review!",
+      "parentUuid": "9d4436c4_f2a1e778",
+      "range": {
+        "startLine": 66,
+        "startChar": 29,
+        "endLine": 66,
+        "endChar": 65
+      },
+      "revId": "f0e626cc5056685bbe23d0782ec6343b69686e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67de2b52_5afe42ab",
