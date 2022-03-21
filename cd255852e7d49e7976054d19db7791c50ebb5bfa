@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9550d0d9_92d5b735",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-21T16:08:59Z",
+      "side": 1,
+      "message": "Using this path for private names but then branching out is a little weird, inefficient, and dangerous. Can\u0027t we forbid private names from going through these paths? Perhaps we should have a separate LookupPrivateIterator and related runtime functions and methods?",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1a7028d_8d2be694",
         "filename": "src/ic/ic.cc",
         "patchSetId": 6
