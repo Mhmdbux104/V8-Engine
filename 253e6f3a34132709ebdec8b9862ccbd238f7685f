@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee05577_ffb4d57a",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-21T14:51:08Z",
+      "side": 1,
+      "message": "Please add\n  // On Windows wchar_t must be a 16-bit value.\n  static_assert(sizeof(wchar_t) \u003d\u003d 2, \"wrong wchar_t size\");",
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca70c1ab_8d3b1eba",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-21T14:51:08Z",
+      "side": 1,
+      "message": "Please extract the conversion logic into a separate function and use it also in OS::MemoryMappedFile::create.",
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7efa04_c8738677",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-21T14:51:08Z",
+      "side": 1,
+      "message": "File name is expected to be null-terminated. Please make sure the wstring value always includes the terminator and express that in the comment.",
+      "range": {
+        "startLine": 1154,
+        "startChar": 28,
+        "endLine": 1154,
+        "endChar": 46
+      },
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
