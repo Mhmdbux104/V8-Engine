@@ -370,6 +370,7 @@ void CompactPage(NormalPage* page, CompactionState& compaction_state) {
   }
 
   compaction_state.FinishCompactingPage(page);
+  page->object_start_bitmap().MarkAsFullyPopulated();
 }
 
 void CompactSpace(NormalPageSpace* space,
