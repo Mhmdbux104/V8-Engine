@@ -86,10 +86,7 @@ class MockTracingController : public v8::TracingController {
 
 class MockTracingPlatform : public TestPlatform {
  public:
-  MockTracingPlatform() {
-    // Now that it's completely constructed, make this the current platform.
-    i::V8::SetPlatformForTesting(this);
-  }
+  MockTracingPlatform() { NotifyPlatformReady(); }
   ~MockTracingPlatform() override = default;
 
   v8::TracingController* GetTracingController() override {

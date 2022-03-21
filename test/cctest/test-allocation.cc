@@ -34,8 +34,7 @@ class AllocationPlatform : public TestPlatform {
  public:
   AllocationPlatform() {
     current_platform = this;
-    // Now that it's completely constructed, make this the current platform.
-    i::V8::SetPlatformForTesting(this);
+    NotifyPlatformReady();
   }
   ~AllocationPlatform() override = default;
 
