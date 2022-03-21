@@ -94,6 +94,10 @@ class V8_EXPORT_PRIVATE BasePage {
   const HeapObjectHeader* ObjectHeaderFromInnerAddressImpl(
       const void* address) const;
 
+#if DEBUG
+  bool IsSafeToUseObjectStartBitmap() const;
+#endif  // DEBUG
+
   HeapBase& heap_;
   BaseSpace& space_;
   PageType type_;
@@ -278,6 +282,7 @@ const BasePage* BasePage::FromPayload(const void* payload) {
 template <AccessMode mode>
 const HeapObjectHeader* BasePage::ObjectHeaderFromInnerAddressImpl(
     const void* address) const {
+  DCHECK(IsSafeToUseObjectStartBitmap());
   if (is_large()) {
     return LargePage::From(this)->ObjectHeader();
   }
