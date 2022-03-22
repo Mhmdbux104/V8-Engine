@@ -1567,6 +1567,14 @@ class ScheduleLateNodeVisitor {
 
     // The schedule early block dominates the schedule late block.
     BasicBlock* min_block = scheduler_->GetData(node)->minimum_block_;
+    if (min_block != BasicBlock::GetCommonDominator(block, min_block)) {
+      node->Print();
+      PrintF("123\n");
+      PrintF("%p %p\n", min_block,
+             BasicBlock::GetCommonDominator(block, min_block));
+      min_block->Print();
+      abort();
+    }
     DCHECK_EQ(min_block, BasicBlock::GetCommonDominator(block, min_block));
 
     TRACE(
@@ -1729,16 +1737,125 @@ class ScheduleLateNodeVisitor {
     return nullptr;
   }
 
+  bool IsEndCondition(Node* node) {
+    return node->opcode() == IrOpcode::kTailCall ||
+           // node->opcode() == IrOpcode::kStore;
+           !node->op()->HasProperty(v8::internal::compiler::Operator::kNoWrite);
+  }
+
+  bool FindEffectedBasicBlock(Edge edge,
+                              ZoneVector<BasicBlock*>* effectedBlocks,
+                              ZoneVector<Node*>* effectedNodes) {
+    Node* node = edge.from();
+    if (!NodeProperties::IsEffectEdge(edge)) return false;
+
+    ZoneQueue<Node*> queue(zone_);
+    ZoneSet<Node*> set(zone_);
+    ZoneVector<BasicBlock*> blocks(zone_);
+    ZoneVector<Node*> nodes(zone_);
+
+    // BFS for all effect edge child for node
+    queue.push(node);
+    set.insert(node);
+    while (!queue.empty()) {
+      Node* bfs_node = queue.front();
+      // traversal all NoWrite children node
+      if (bfs_node->op()->HasProperty(
+              v8::internal::compiler::Operator::kNoWrite)) {
+        for (Edge use : bfs_node->use_edges()) {
+          Node* use_node = use.from();
+          // push effect edge to queue
+          if (NodeProperties::IsEffectEdge(use) && set.count(use_node) == 0) {
+            queue.push(use_node);
+            set.insert(use_node);
+          }
+        }
+      } else if (IsEndCondition(bfs_node)) {
+        // we only take TailCall node as end condition.
+        BasicBlock* bb = schedule_->block(bfs_node);
+        // add really used block to list
+        if (bb != nullptr) {
+          blocks.push_back(bb);
+          nodes.push_back(bfs_node);
+          // effectedNodes->push_back(bfs_node);
+        }
+      } else {
+        return false;
+      }
+      queue.pop();
+    }
+    if (blocks.size() == 0) return false;
+    for (auto bb : blocks) effectedBlocks->push_back(bb);
+    for (auto n : nodes) effectedNodes->push_back(n);
+    return true;
+  }
+
+  // check whether b2 is a successor of b1, except loop.
+  bool HasSuccessor(BasicBlock* b1, BasicBlock* b2) {
+    if (b1 == b2) return false;
+    ZoneQueue<BasicBlock*> bbQueue(zone_);
+    ZoneSet<BasicBlock*> bbSet(zone_);
+    bbQueue.push(b1);
+    bbSet.insert(b1);
+    while (!bbQueue.empty()) {
+      BasicBlock* bb = bbQueue.front();
+      bbQueue.pop();
+      if (bb->IsLoopHeader()) {
+        // skip loop block.
+        continue;
+      }
+      if (bb == b2) return true;
+      for (auto succ : bb->successors()) {
+        if (bbSet.count(succ) == 0) {
+          bbQueue.push(succ);
+          bbSet.insert(succ);
+        }
+      }
+    }
+    return false;
+  }
+
   BasicBlock* GetCommonDominatorOfUses(Node* node) {
     BasicBlock* block = nullptr;
+    ZoneVector<BasicBlock*> effectedBlocks(zone_);
+    ZoneVector<Node*> effectedNodes(zone_);
     for (Edge edge : node->use_edges()) {
       if (!scheduler_->IsLive(edge.from())) continue;
       BasicBlock* use_block = GetBlockForUse(edge);
+      if (FLAG_turbo_traverse_effect_edge &&
+          NodeProperties::IsEffectEdge(edge) &&
+          node->opcode() == IrOpcode::kLoad) {
+        // avoid using directly linked edge, we used really dependenced node
+        if (FindEffectedBasicBlock(edge, &effectedBlocks, &effectedNodes))
+          continue;
+      }
       block = block == nullptr
                   ? use_block
                   : use_block == nullptr
                         ? block
                         : scheduler_->GetCommonDominator(block, use_block);
+    }
+    if (block == nullptr) {
+      FLAG_turbo_traverse_effect_edge = false;
+      return GetCommonDominatorOfUses(node);
+    }
+    if (FLAG_turbo_traverse_effect_edge) {
+      for (auto bb : effectedBlocks) {
+        // use previous stored block list to update final result
+        if (HasSuccessor(bb, block)) {
+          block = scheduler_->GetCommonDominator(bb, block);
+        }
+      }
+    }
+    if (node->id() == 641) {
+      if (effectedBlocks.size() == effectedNodes.size()) {
+        for (int i = 0; i < static_cast<int>(effectedBlocks.size()); i++) {
+          effectedNodes[i]->Print();
+          effectedBlocks[i]->Print();
+        }
+      } else {
+        PrintF("not equal!\n");
+      }
     }
     return block;
   }

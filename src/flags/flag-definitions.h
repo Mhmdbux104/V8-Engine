@@ -799,6 +799,8 @@ DEFINE_BOOL(turbo_sp_frame_access, false,
 DEFINE_BOOL(
     stress_turbo_late_spilling, false,
     "optimize placement of all spill instructions, not just loop-top phis")
+DEFINE_BOOL(turbo_traverse_effect_edge, false,
+            "find the real dependece effetc edge in schedule phase")
 
 DEFINE_STRING(turbo_filter, "*", "optimization filter for TurboFan compiler")
 DEFINE_BOOL(trace_turbo, false, "trace generated TurboFan IR")
