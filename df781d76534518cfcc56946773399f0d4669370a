@@ -159,6 +159,30 @@
       },
       "revId": "df781d76534518cfcc56946773399f0d4669370a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9954211_3617e9e5",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-22T04:11:33Z",
+      "side": 1,
+      "message": "Please correct me if any misunderstanding.\nYes, triggering concurrent TF compilation mutates the optimization marker to InOptimizationQueue.\nI think there isn\u0027t multiple duplicate compilations currently (without concurrent OSR).\nThe condition of checking optimization marker and whether has optimized code is used for avoiding duplicate compilations. Even though the InOptimizationQueue marker will be cleared by later OSR compilation, the optimization marker will be set to kCompileTurbofan_NotConcurrent finally before exit this native runtime function. So there are two possible situations in the next time enter this native runtime function. One is the new added concurrent TF compilation finished, the duplicate compilation is avoided by checking whether has optimized code, else the duplicate compilation is avoided by checking optimization marker, the optimization marker is still kCompileTurbofan_NotConcurrent.\nI assume concurrent OSR won\u0027t modify optimization marker in background thread, there should be no multiple duplicate compilations.\n\nAnyway, I\u0027m ok hold off on this CL until concurrent OSR lands.",
+      "parentUuid": "62ebf522_f1c043c4",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 376,
+        "endChar": 57
+      },
+      "revId": "df781d76534518cfcc56946773399f0d4669370a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
