@@ -264,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddaf803b_a6507277",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-22T05:49:25Z",
+      "side": 1,
+      "message": "I gave it a try, and realized that we probably cannot simply delete the properties because there is a DisallowGarbageCollection scope, and the deletion turns the object into dictionary mode which incurs a copy of the map to normalize it (other than that, we may want to keep the object fast after the snapshot is taken, as the user might continue execution). Is there any existing mechanism to hide the property temporarily without these side effects? As an alternative, it might be possible to insert some ad-hoc code in the object serializer to check if the object is the error function of the creation context and do some special handling if that\u0027s true, but that seems a bit messy.",
+      "parentUuid": "882cc70c_ec97be7c",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 65
+      },
+      "revId": "c1b2bbb905fc6c37777319cc10fdda962e5928fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "780432f2_c225b56b",
