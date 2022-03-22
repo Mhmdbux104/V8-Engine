@@ -101,9 +101,6 @@ void StatisticsExtension::GetCounters(
 
   const StatisticNumber numbers[] = {
       {heap->memory_allocator()->Size(), "total_committed_bytes"},
-      {heap->new_space()->Size(), "new_space_live_bytes"},
-      {heap->new_space()->Available(), "new_space_available_bytes"},
-      {heap->new_space()->CommittedMemory(), "new_space_commited_bytes"},
       {heap->old_space()->Size(), "old_space_live_bytes"},
       {heap->old_space()->Available(), "old_space_available_bytes"},
       {heap->old_space()->CommittedMemory(), "old_space_commited_bytes"},
@@ -121,6 +118,18 @@ void StatisticsExtension::GetCounters(
 
   for (size_t i = 0; i < arraysize(numbers); i++) {
     AddNumber(args.GetIsolate(), result, numbers[i].number, numbers[i].name);
+  }
+
+  if (!FLAG_single_generation) {
+    DCHECK_NE(heap->new_space(), nullptr);
+    const StatisticNumber numbers[] = {
+        {heap->new_space()->Size(), "new_space_live_bytes"},
+        {heap->new_space()->Available(), "new_space_available_bytes"},
+        {heap->new_space()->CommittedMemory(), "new_space_commited_bytes"},
+    };
+    for (size_t i = 0; i < arraysize(numbers); i++) {
+      AddNumber(args.GetIsolate(), result, numbers[i].number, numbers[i].name);
+    }
   }
 
   AddNumber64(args.GetIsolate(), result, heap->external_memory(),
