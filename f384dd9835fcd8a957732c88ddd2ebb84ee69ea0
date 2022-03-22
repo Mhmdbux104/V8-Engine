@@ -405,6 +405,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309758a3_b25fe84a",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-22T14:16:39Z",
+      "side": 1,
+      "message": "Okay, so currently it seems that the jitted code is trying to be platform agnostic, by storing and reading FP params from FP registers. This is incompatible by the C calling convention for loong64, so the Temp locations are introduced to perform translation between the jitted and C conventions (in both directions). This leads to the issue that call chains like c-\u003ejitted-\u003ec-\u003e... need translations on all \"-\u003e\" transitions, which involve moves. So the current solution is to perform moves during instruction selection. But if we introduce the moves during code generation (as I obliviously suggested above), then the register allocator will compute wrong live ranges, so that\u0027s a no-go approach.\n\nIt seems though that there exists a helper class InstructionOperandConverter (which is inherited by the platform-specific Loong64OperandConverter) which performs conversions to operands for a specific instruction to hardware registers. It looks like it doesn\u0027t perform moves, could we extend it to map a float/double InstructionOperand to a GPR register, by e.g. modifying InputDoubleRegister? This approach won\u0027t need to emit explicit moves between the FPR and the GPRs, but (if I\u0027m not completely wrong in my understanding) will unify the calling conventions regarding FP params for both jitted and C code, which will remove the need for the translation layers mentioned above.",
+      "parentUuid": "822adaad_58fc5904",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
