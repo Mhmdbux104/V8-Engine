@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "020238e2_26a16be1",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-22T09:38:48Z",
+      "side": 1,
+      "message": "and fopen_s probably as well",
+      "parentUuid": "ca70c1ab_8d3b1eba",
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae7efa04_c8738677",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 3
