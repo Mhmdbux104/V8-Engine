@@ -286,7 +286,6 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
   FinalizationBuilder builder(*page, page_allocator);
 
   PlatformAwareObjectStartBitmap& bitmap = page->object_start_bitmap();
-  bitmap.Clear();
 
   size_t largest_new_free_list_entry = 0;
   size_t live_bytes = 0;
@@ -298,6 +297,7 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
     const size_t size = header->AllocatedSize();
     // Check if this is a free list entry.
     if (header->IsFree<kAtomicAccess>()) {
+      DCHECK(!bitmap.CheckBit<AccessMode::kAtomic>(begin));
       SetMemoryInaccessible(header, std::min(kFreeListEntrySize, size));
       // This prevents memory from being discarded in configurations where
       // `CheckMemoryIsInaccessibleIsNoop()` is false.
@@ -305,8 +305,10 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
       begin += size;
       continue;
     }
+    DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(begin));
     // Check if object is not marked (not reachable).
     if (!header->IsMarked<kAtomicAccess>()) {
+      bitmap.ClearBit<AccessMode::kAtomic>(begin);
       builder.AddFinalizer(header, size);
       begin += size;
       continue;
@@ -319,10 +321,8 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
       builder.AddFreeListEntry(start_of_gap, new_free_list_entry_size);
       largest_new_free_list_entry =
           std::max(largest_new_free_list_entry, new_free_list_entry_size);
-      bitmap.SetBit(start_of_gap);
     }
     StickyUnmark(header);
-    bitmap.SetBit(begin);
     begin += size;
     start_of_gap = begin;
     live_bytes += size;
@@ -332,7 +332,6 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
       start_of_gap != page->PayloadEnd()) {
     builder.AddFreeListEntry(
         start_of_gap, static_cast<size_t>(page->PayloadEnd() - start_of_gap));
-    bitmap.SetBit(start_of_gap);
   }
   page->SetAllocatedBytesAtLastGC(live_bytes);
 
