@@ -39,6 +39,30 @@
       },
       "revId": "3b17d35212f9b433cb9261264ad215e3570f8075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5ef4a62_63decac3",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T12:23:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a923f6ae_ed753325",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 49
+      },
+      "revId": "3b17d35212f9b433cb9261264ad215e3570f8075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
