@@ -50,6 +50,24 @@
       "message": "This error message is a little confusing. Maybe \"Compilation hint tiers must be 0 \u003d default, 1 \u003d baseline and 2 \u003d top-tier\" or split up the assert and have individual error messages for each tier.",
       "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0756cc2a_fe1e5b55",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-23T17:05:34Z",
+      "side": 1,
+      "message": "This is only a static assertion to ensure that the following two lines do the right thing. Or do you suggest to change the error message below (in line 1304)?",
+      "parentUuid": "7a560aa3_509b91f2",
+      "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
