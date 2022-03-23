@@ -145,6 +145,24 @@
       "parentUuid": "90945cc9_c30a7d22",
       "revId": "374884a5323d675c33fdda72ee119f746fef1429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489cbc07_537a0c16",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4262,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-23T15:23:47Z",
+      "side": 1,
+      "message": "Another option would be to explicitly put the Torque type into the C++ definition as a String essentially, next to the accessor definition. Something like `TORQUE_TYPE(to_number_raw, float64)` that expands to something like `static constexpr const char* kTorqueFieldType_to_number_raw \u003d \"float64\";`. And then just make Torque emit a static_assert that compares the two string literals. No magic involved, but it makes sure that we update both definitions in lockstep and always have the Torque type and the matching C++ type right next to each other.",
+      "parentUuid": "7f63f782_fd744b33",
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
