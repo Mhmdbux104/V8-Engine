@@ -49,6 +49,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c2765c1_81feee19",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-23T17:03:35Z",
+      "side": 1,
+      "message": "Trying to understand why TSAN doesn\u0027t report races for this: IIUC TSAN would report a race when e.g. the marker sets the mark-bit on a background thread but the main thread loads one of those non-atomic fields here. So I guess we rely on the invariant that all accesses to those fields are in a GC pause, no? From looking at the code that could hold. If so, I think we should document this here.",
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec6ca09b_5e912ac1",
         "filename": "src/handles/global-handles.cc",
         "patchSetId": 15
@@ -290,6 +307,30 @@
       "writtenOn": "2022-03-21T15:31:50Z",
       "side": 1,
       "message": "Between these scopes and `Heap::EvacuateYoungGeneration` there is only `tracer()-\u003eNotifyYoungGenerationHandling`. Can we establish the scopes earlier and avoid pausing concurrent markers in `Heap::EvacuateYoungGeneration`? It seems weird to stop markers, restart them and the immediately stop them again.",
+      "range": {
+        "startLine": 2725,
+        "startChar": 2,
+        "endLine": 2725,
+        "endChar": 19
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8dd77a_0bb8f370",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-23T17:03:35Z",
+      "side": 1,
+      "message": "IIUC we return after EvacuateYoungGeneration(), so we shouldn\u0027t immediately restart markers here at least.",
+      "parentUuid": "c0d7c92c_f8f44b50",
       "range": {
         "startLine": 2725,
         "startChar": 2,
