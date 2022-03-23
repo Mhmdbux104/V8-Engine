@@ -62,6 +62,23 @@
       },
       "revId": "374884a5323d675c33fdda72ee119f746fef1429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90945cc9_c30a7d22",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4262,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-23T09:38:33Z",
+      "side": 1,
+      "message": "Would it make sense to also verify the type of the C++ getter vs the Torque version?",
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
