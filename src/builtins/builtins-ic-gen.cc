@@ -14,6 +14,11 @@ void Builtins::Generate_LoadIC(compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);
   assembler.GenerateLoadIC();
 }
+void Builtins::Generate_LoadIC_WithFeedback(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateLoadIC_WithFeedback();
+}
 void Builtins::Generate_LoadIC_Megamorphic(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

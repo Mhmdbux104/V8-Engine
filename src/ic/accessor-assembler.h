@@ -24,6 +24,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 
   void GenerateLoadIC();
+  void GenerateLoadIC_WithFeedback();
   void GenerateLoadIC_Megamorphic();
   void GenerateLoadIC_Noninlined();
   void GenerateLoadIC_NoFeedback();
@@ -299,6 +300,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   // LoadIC contains the full LoadIC logic, while LoadIC_Noninlined contains
   // logic not inlined into Ignition bytecode handlers.
   void LoadIC(const LoadICParameters* p);
+  void LoadIC_WithFeedback(const LoadICParameters* p);
 
   // Can be used in the receiver != lookup_start_object case.
   void LoadIC_Noninlined(const LoadICParameters* p,

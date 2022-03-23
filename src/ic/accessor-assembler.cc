@@ -3118,6 +3118,56 @@ void AccessorAssembler::LoadIC(const LoadICParameters* p) {
                                 p->name(), p->slot(), p->vector());
 }
 
+void AccessorAssembler::LoadIC_WithFeedback(const LoadICParameters* p) {
+  // Must be kept in sync with LoadIC_BytecodeHandler.
+
+  ExitPoint direct_exit(this);
+
+  TVARIABLE(MaybeObject, var_handler);
+  Label if_handler(this, &var_handler), non_inlined(this, Label::kDeferred),
+      try_polymorphic(this), miss(this, Label::kDeferred);
+
+  // auto receiver = p->receiver_and_lookup_start_object();
+  // TNode<Map> lookup_start_object_map = SelectFalse<Map>(
+  //     TaggedIsSmi(receiver), [=] { return HeapNumberMapConstant(); },
+  //     [=] { return LoadMap(UncheckedCast<HeapObject>(receiver)); });
+  TNode<Map> lookup_start_object_map =
+      LoadReceiverMap(p->receiver_and_lookup_start_object());
+  GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
+
+  // Check monomorphic case.
+  TNode<MaybeObject> feedback =
+      TryMonomorphicCase(p->slot(), CAST(p->vector()), lookup_start_object_map,
+                         &if_handler, &var_handler, &try_polymorphic);
+  BIND(&if_handler);
+  {
+    LazyLoadICParameters lazy_p(p);
+    HandleLoadICHandlerCase(&lazy_p, CAST(var_handler.value()), &miss,
+                            &direct_exit);
+  }
+
+  BIND(&try_polymorphic);
+  TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
+  {
+    // Check polymorphic case.
+    Comment("LoadIC_try_polymorphic");
+    GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &non_inlined);
+    HandlePolymorphicCase(lookup_start_object_map, CAST(strong_feedback),
+                          &if_handler, &var_handler, &miss);
+  }
+
+  BIND(&non_inlined);
+  {
+    LoadIC_Noninlined(p, lookup_start_object_map, strong_feedback, &var_handler,
+                      &if_handler, &miss, &direct_exit);
+  }
+
+  BIND(&miss);
+  direct_exit.ReturnCallRuntime(Runtime::kLoadIC_Miss, p->context(),
+                                p->receiver_and_lookup_start_object(),
+                                p->name(), p->slot(), p->vector());
+}
+
 void AccessorAssembler::LoadSuperIC(const LoadICParameters* p) {
   ExitPoint direct_exit(this);
 
@@ -4153,6 +4203,19 @@ void AccessorAssembler::GenerateLoadIC() {
   LoadIC(&p);
 }
 
+void AccessorAssembler::GenerateLoadIC_WithFeedback() {
+  using Descriptor = LoadWithVectorDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  LoadICParameters p(context, receiver, name, slot, vector);
+  LoadIC_WithFeedback(&p);
+}
+
 void AccessorAssembler::GenerateLoadIC_Megamorphic() {
   using Descriptor = LoadWithVectorDescriptor;
 
@@ -4255,7 +4318,8 @@ void AccessorAssembler::GenerateLoadICBaseline() {
   TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
   TNode<Context> context = LoadContextFromBaseline();
 
-  TailCallBuiltin(Builtin::kLoadIC, context, receiver, name, slot, vector);
+  TailCallBuiltin(Builtin::kLoadIC_WithFeedback, context, receiver, name, slot,
+                  vector);
 }
 
 void AccessorAssembler::GenerateLoadICTrampoline_Megamorphic() {

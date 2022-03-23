@@ -2481,9 +2481,65 @@ void VisitAtomicCompareExchange(InstructionSelector* selector, Node* node,
 
 }  // namespace
 
+// bool IsParameter(Node* node){
+//   if (node->opcode() == IrOpcode::kBitcastTaggedToWordForTagAndSmiBits) {
+//     return IsParameter(node->InputAt(0));
+//   } else {
+//     return node->opcode() == IrOpcode::kParameter;
+//   }
+// }
+
+// void TryCloneConditionFromParameter(InstructionSelector* selector, Node*
+// &user, Node* &value){
+//   X64OperandGenerator g(selector);
+//   Node* branch = user;
+//   Node* condition = value;
+
+//   // Comparisons against 0 can be combined by simply inverting the branch.
+//   while (value->opcode() == IrOpcode::kWord32Equal) {
+//     Int32BinopMatcher m(value);
+//     if (!m.right().Is(0)) break;
+
+//     Node* left = m.left().node();
+//     if (!selector->CanCover(value, left)) break;
+//     user = value;
+//     value = left;
+//   }
+
+//   bool do_clone_branch = false;
+//   if (IsParameter(value)){
+//     do_clone_branch = true;
+//   } else if (value->opcode() == IrOpcode::kWord32And &&
+//   selector->CanCover(user, value)){
+//     // Word32And + WordCompareZero is identical to X64Test32 in x64.
+//     Node* left = value->InputAt(0);
+//     Node* right = value->InputAt(1);
+//     if (left->opcode() == IrOpcode::kTruncateInt64ToInt32) {
+//       left = left->InputAt(0);
+//     }
+//     if (right->opcode() == IrOpcode::kTruncateInt64ToInt32) {
+//       right = right->InputAt(0);
+//     }
+
+//     if (g.CanBeImmediate(right)) {
+//       do_clone_branch = IsParameter(left);
+//     } else if (g.CanBeImmediate(left)) {
+//       do_clone_branch = IsParameter(right);
+//     }
+//   }
+
+//   if (do_clone_branch){
+//     selector->schedule()->
+//   }
+// }
+
 // Shared routine for word comparison against zero.
 void InstructionSelector::VisitWordCompareZero(Node* user, Node* value,
                                                FlagsContinuation* cont) {
+  // if (cont->IsBranch() && schedule()->block(user) !=
+  // schedule()->block(value)){
+  //   TryCloneConditionFromParameter(this, user, value);
+  // }
   // Try to combine with comparisons against 0 by simply inverting the branch.
   while (value->opcode() == IrOpcode::kWord32Equal && CanCover(user, value)) {
     Int32BinopMatcher m(value);
