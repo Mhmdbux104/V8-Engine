@@ -46,6 +46,30 @@
       },
       "revId": "164a040a2a06b854b19cb11fee4be6f81d1ce55f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4359ee99_e1d2083b",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T12:00:00Z",
+      "side": 0,
+      "message": "Sorry, that was not a stale change. It was needed after all.\nBasically the first assert in this test checks the alignment of the object start and the second assert checks the alignment of the object end. These are needed for creating the right conditions needed for the test (e.g. whether the next object would be allocated at an address aligned to a double word or not).\nAdding a field to object start bitmap, changed the address at which the first object is allocated, and thus the size of the object needs to be adjusted to maintain the right conditions for allocating the second object.",
+      "parentUuid": "508c7ddf_f42c96c7",
+      "range": {
+        "startLine": 187,
+        "startChar": 41,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "164a040a2a06b854b19cb11fee4be6f81d1ce55f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
