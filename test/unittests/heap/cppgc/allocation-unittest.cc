@@ -186,8 +186,7 @@ TEST_F(CppgcAllocationTest, AlignToDoubleWordFromUnaligned) {
   auto* padding_object =
       MakeGarbageCollected<CustomPadding<16>>(GetAllocationHandle());
   // First allocation is not aligned.
-  ASSERT_EQ(kWord,
-            reinterpret_cast<uintptr_t>(padding_object) & kAlignmentMask);
+  ASSERT_EQ(0u, reinterpret_cast<uintptr_t>(padding_object) & kAlignmentMask);
   // The end should also not be properly aligned.
   ASSERT_EQ(kWord, (reinterpret_cast<uintptr_t>(padding_object) +
                     sizeof(*padding_object)) &
@@ -204,10 +203,9 @@ TEST_F(CppgcAllocationTest, AlignToDoubleWordFromUnaligned) {
 TEST_F(CppgcAllocationTest, AlignToDoubleWordFromAligned) {
   static constexpr size_t kAlignmentMask = kDoubleWord - 1;
   auto* padding_object =
-      MakeGarbageCollected<CustomPadding<kWord>>(GetAllocationHandle());
+      MakeGarbageCollected<CustomPadding<16>>(GetAllocationHandle());
   // First allocation is not aligned.
-  ASSERT_EQ(kWord,
-            reinterpret_cast<uintptr_t>(padding_object) & kAlignmentMask);
+  ASSERT_EQ(0u, reinterpret_cast<uintptr_t>(padding_object) & kAlignmentMask);
   // The end should be properly aligned.
   ASSERT_EQ(0u, (reinterpret_cast<uintptr_t>(padding_object) +
                  sizeof(*padding_object)) &
