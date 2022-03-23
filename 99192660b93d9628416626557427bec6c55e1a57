@@ -33,6 +33,24 @@
       "message": "Maybe we need to add v8:12724 and v8:12701 to commit message footer too.",
       "revId": "99192660b93d9628416626557427bec6c55e1a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f536880a_64794d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-23T09:28:15Z",
+      "side": 1,
+      "message": "Indeed, thanks! There were quite some issues created for this. I\u0027ve merge those issues into the one issue above.",
+      "parentUuid": "c6efa323_92d6a33c",
+      "revId": "99192660b93d9628416626557427bec6c55e1a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
