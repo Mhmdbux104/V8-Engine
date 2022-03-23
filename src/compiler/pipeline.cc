@@ -2134,6 +2134,9 @@ struct ComputeSchedulePhase {
   DECL_PIPELINE_PHASE_CONSTANTS(Scheduling)
 
   void Run(PipelineData* data, Zone* temp_zone) {
+    if (FLAG_turbo_profiling) {
+      PrintF("builtin_name,%s\n", data->info()->GetDebugName().get());
+    }
     Schedule* schedule = Scheduler::ComputeSchedule(
         temp_zone, data->graph(),
         data->info()->splitting() ? Scheduler::kSplitNodes
