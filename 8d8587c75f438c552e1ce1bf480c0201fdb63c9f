@@ -39,6 +39,30 @@
       },
       "revId": "8d8587c75f438c552e1ce1bf480c0201fdb63c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32b8348_efebb023",
+        "filename": "src/heap/cppgc/remembered-set.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-23T21:22:59Z",
+      "side": 1,
+      "message": "I really wish we had a warning (or a static analysis check) for such things...",
+      "parentUuid": "214534e9_d5a26153",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "8d8587c75f438c552e1ce1bf480c0201fdb63c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
