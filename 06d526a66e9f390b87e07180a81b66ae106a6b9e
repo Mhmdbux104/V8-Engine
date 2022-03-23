@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8b965a_dca574ca",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-23T12:26:22Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s keep it as is.",
+      "parentUuid": "6a42712f_c6e14a47",
+      "range": {
+        "startLine": 142,
+        "startChar": 14,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "06d526a66e9f390b87e07180a81b66ae106a6b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9016f419_e2e939c4",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b54a8a_cdc009d8",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-23T12:26:22Z",
+      "side": 1,
+      "message": "I deal with it in another CL (linked, WIP).",
+      "parentUuid": "9016f419_e2e939c4",
+      "range": {
+        "startLine": 230,
+        "startChar": 38,
+        "endLine": 230,
+        "endChar": 72
+      },
+      "revId": "06d526a66e9f390b87e07180a81b66ae106a6b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c7c3b8_e8047d27",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-03-23T09:46:20Z",
       "side": 1,
       "message": "nit: Add explanatory comment.",
+      "range": {
+        "startLine": 343,
+        "startChar": 9,
+        "endLine": 343,
+        "endChar": 29
+      },
+      "revId": "06d526a66e9f390b87e07180a81b66ae106a6b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f43c9418_ae951d7f",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-23T12:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c7c3b8_e8047d27",
       "range": {
         "startLine": 343,
         "startChar": 9,
