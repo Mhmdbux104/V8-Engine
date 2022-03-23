@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d211dcbf_a46336b9",
+        "filename": "src/objects/oddball-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-23T13:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92f29cb5_5af51a2d",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdef7db3_750a8e06",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e8867e_c9fbe7b4",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-23T13:58:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdef7db3_750a8e06",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 70
+      },
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90945cc9_c30a7d22",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-03-23T09:38:33Z",
       "side": 1,
       "message": "Would it make sense to also verify the type of the C++ getter vs the Torque version?",
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f63f782_fd744b33",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4262,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-03-23T13:58:07Z",
+      "side": 1,
+      "message": "We briefly discussed that in the doc already. The problem here is that this would require that the C++ accessors have uniform type so that we can get the field type from there. It seemed that this is something we didn\u0027t want in general. Any ideas to work around that?\n\nOtherwise, what I could do at least, is to provide a static_assert inside the accessor macros at least, so we can check for some fields where we use uniform accessor signatures (e.g. in DEF_PRIMITIVE_ACCESSORS).",
+      "parentUuid": "90945cc9_c30a7d22",
       "revId": "374884a5323d675c33fdda72ee119f746fef1429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
