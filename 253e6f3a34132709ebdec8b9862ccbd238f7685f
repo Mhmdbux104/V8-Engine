@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a994e592_6710c71f",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-23T12:43:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fee05577_ffb4d57a",
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca70c1ab_8d3b1eba",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 3
@@ -55,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27b7a8d4_3663b7bd",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-23T12:43:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "020238e2_26a16be1",
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae7efa04_c8738677",
         "filename": "src/base/platform/platform-win32.cc",
         "patchSetId": 3
@@ -66,6 +102,30 @@
       "writtenOn": "2022-03-21T14:51:08Z",
       "side": 1,
       "message": "File name is expected to be null-terminated. Please make sure the wstring value always includes the terminator and express that in the comment.",
+      "range": {
+        "startLine": 1154,
+        "startChar": 28,
+        "endLine": 1154,
+        "endChar": 46
+      },
+      "revId": "253e6f3a34132709ebdec8b9862ccbd238f7685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4468a169_8fdaff4d",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-23T12:43:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ae7efa04_c8738677",
       "range": {
         "startLine": 1154,
         "startChar": 28,
