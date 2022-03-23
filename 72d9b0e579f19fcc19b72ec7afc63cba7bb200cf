@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7430dcb_d15b20f1",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1190339
+      },
+      "writtenOn": "2022-03-23T16:21:02Z",
+      "side": 1,
+      "message": "__ Trap()",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cb67c4_720bb048",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1190339
+      },
+      "writtenOn": "2022-03-23T16:21:02Z",
+      "side": 1,
+      "message": "I guess this is the optimized_out constant. Is there a nicer way to indicate what this is than (1), perhaps at least locally defined kOptimizedOutIndex \u003d 1 or whatever.",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4f2654_3ecbbd0a",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1190339
+      },
+      "writtenOn": "2022-03-23T16:21:02Z",
+      "side": 1,
+      "message": "Seems like this will fail gcmole.",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236769ef_541ef419",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1190339
+      },
+      "writtenOn": "2022-03-23T16:21:02Z",
+      "side": 1,
+      "message": "__ jmp(\u0026deopt-\u003eentry_label);\n \n?",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
