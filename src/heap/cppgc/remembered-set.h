@@ -33,6 +33,7 @@ class V8_EXPORT_PRIVATE OldToNewRememberedSet final {
 
   void AddSlot(void* slot);
   void AddSourceObject(HeapObjectHeader& source_hoh);
+  void AddSourceObjectInnerPointer(void* inner_ptr);
   void AddWeakCallback(WeakCallbackItem);
 
   void InvalidateRememberedSlotsInRange(void* begin, void* end);
@@ -56,8 +57,13 @@ class V8_EXPORT_PRIVATE OldToNewRememberedSet final {
   } compare_parameter{};
 
   const HeapBase& heap_;
+  // Remembered slots that are known to point to a valid value-pointer.
   std::set<void*> remembered_slots_;
+  // Remembered source objects that contain slots to be visited.
   std::set<HeapObjectHeader*> remembered_source_objects_;
+  // Remembered inner pointers to source objects (not necessarily pointing to
+  // valid slots).
+  std::set<void*> remembered_source_object_inner_ptrs_;
   std::set<WeakCallbackItem, decltype(compare_parameter)>
       remembered_weak_callbacks_;
 };

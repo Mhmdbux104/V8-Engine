@@ -147,12 +147,21 @@ void WriteBarrier::GenerationalBarrierForSourceObjectSlow(
     const CagedHeapLocalData& local_data, const void* inner_pointer) {
   DCHECK(inner_pointer);
 
+  auto& heap = local_data.heap_base;
+  if (V8_UNLIKELY(heap.IsSweeping())) {
+    // Sweeping is rebuilding the object start bitmap, so we can't safely touch
+    // it from here.
+    heap.remembered_set().AddSourceObjectInnerPointer(
+        const_cast<void*>(inner_pointer));
+    return;
+  }
+
   auto& object_header =
       BasePage::FromInnerAddress(&local_data.heap_base, inner_pointer)
           ->ObjectHeaderFromInnerAddress(inner_pointer);
 
   // Record the source object.
-  local_data.heap_base.remembered_set().AddSourceObject(
+  heap.remembered_set().AddSourceObject(
       const_cast<HeapObjectHeader&>(object_header));
 }
 #endif  // CPPGC_YOUNG_GENERATION
