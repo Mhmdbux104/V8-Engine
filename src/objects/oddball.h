@@ -16,16 +16,24 @@ namespace internal {
 #include "torque-generated/src/objects/oddball-tq.inc"
 
 // The Oddball describes objects null, undefined, true, and false.
-class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
+class Oddball : public PrimitiveHeapObject {
  public:
   // [to_number_raw]: Cached raw to_number computed at startup.
+  inline double to_number_raw() const;
+  inline void set_to_number_raw(double value);
   inline void set_to_number_raw_as_bits(uint64_t bits);
+
+  // [to_string]: Cached to_string computed at startup.
+  DECL_ACCESSORS(to_string, String)
+
+  // [to_number]: Cached to_number computed at startup.
+  DECL_ACCESSORS(to_number, Object)
+
+  // [typeof]: Cached type_of computed at startup.
+  DECL_ACCESSORS(type_of, String)
 
   inline byte kind() const;
   inline void set_kind(byte kind);
-
-  // Oddball has a custom verifier.
-  void OddballVerify(Isolate* isolate);
 
   // ES6 section 7.1.3 ToNumber for Boolean, Null, Undefined.
   V8_WARN_UNUSED_RESULT static inline Handle<Object> ToNumber(
@@ -33,10 +41,23 @@ class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
 
   V8_INLINE bool ToBool(Isolate* isolate) const;
 
+  DECL_CAST(Oddball)
+
+  // Dispatched behavior.
+  DECL_VERIFIER(Oddball)
+
   // Initialize the fields.
   static void Initialize(Isolate* isolate, Handle<Oddball> oddball,
                          const char* to_string, Handle<Object> to_number,
                          const char* type_of, byte kind);
+
+  // Layout description.
+  static const int kToNumberRawOffset = HeapObject::kHeaderSize;
+  static const int kToStringOffset = kToNumberRawOffset + kDoubleSize;
+  static const int kToNumberOffset = kToStringOffset + kTaggedSize;
+  static const int kTypeOfOffset = kToNumberOffset + kTaggedSize;
+  static const int kKindOffset = kTypeOfOffset + kTaggedSize;
+  static const int kSize = kKindOffset + kTaggedSize;
 
   static const byte kFalse = 0;
   static const byte kTrue = 1;
@@ -53,7 +74,8 @@ class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
   static const byte kSelfReferenceMarker = 10;
   static const byte kBasicBlockCountersMarker = 11;
 
-  class BodyDescriptor;
+  using BodyDescriptor =
+      FixedBodyDescriptor<kToStringOffset, kTypeOfOffset + kTaggedSize, kSize>;
 
   STATIC_ASSERT(kKindOffset == Internals::kOddballKindOffset);
   STATIC_ASSERT(kNull == Internals::kNullOddballKind);
@@ -61,7 +83,7 @@ class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
 
   DECL_PRINTER(Oddball)
 
-  TQ_OBJECT_CONSTRUCTORS(Oddball)
+  OBJECT_CONSTRUCTORS(Oddball, PrimitiveHeapObject);
 };
 
 }  // namespace internal
