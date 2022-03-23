@@ -33,6 +33,24 @@
       "message": "Thanks; I\u0027m excited to see that somebody other than me is interested in PGO for builtins! However, I have a few comments on the overall approach.\n\n1. I don\u0027t love the idea of mksnapshot printing a bunch of data to stdout which needs to be saved away and provided later. I understand why it\u0027s necessary (get_hints.py requires knowledge of which blocks are connected in order to provide hints), but it makes setting up an automated PGO system more complicated. I think a better solution would be to save away the graph connectivity information in the snapshot and then include it in the log file along with the counts.\n2. You mentioned that \"simply summing together basic block counts from different benchmarks could previously lead to a longer running benchmark overshadowing multiple shorter benchmarks with conflicting hints\", which is a great point. However, a simpler solution for that problem would be to add together basic block counts with weights applied, based on the length or importance of each benchmark. I imagine a single Python script could take as input several .log files created by V8, and weights for each one, and produce a new .log file in the same format (still listing block counts). Have you tried this approach? If it works well enough, then we needn\u0027t bother with all the complexity of describing the CFG to an external tool.\n3. I invented the current threshold values based on very little experimentation and, as you found, they\u0027re not very good. If weighted summing of block counts turns out to be good enough, then we wouldn\u0027t need a separate tool to make these values configurable. This could be accompished by adding new runtime flags (in flag-definitions.h) and new build flags (in BUILD.gn) that set those flags for the run_mksnapshot step. And of course, please do update the constants in the code to a more useful default value.\n4. Someday (when I have time) I hope to make various additional optimizations based on the PGO data as described in comment 5: https://bugs.chromium.org/p/v8/issues/detail?id\u003d10470#c5 . However, those optimizations would rely on having block counts available when building the builtins, not just a list of pre-computed branch hints. I\u0027m a little concerned that distilling the block counts down to a list of branch hints would prevent that future work.",
       "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e9f8dd0_f460710e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-03-23T20:07:15Z",
+      "side": 1,
+      "message": "By the way (and sorry for the separate comment), the weighted-sum approach I describe above is very similar to how Clang profiling works: you provide the .profraw files from each session to `llvm-profdata merge` using the `--weighted-input` argument to specify the weight for each. I like the idea of closely matching Clang\u0027s behavior, even though the file formats and tool names are different, because then it\u0027s easier for people to integrate V8 PGO into their existing systems.",
+      "parentUuid": "2cac6153_471aa80e",
+      "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
