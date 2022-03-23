@@ -63,6 +63,30 @@
       },
       "revId": "b495214ff44d8d9fa37c23990e4785893fb4c8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7029e9d2_2c083f0f",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T09:47:38Z",
+      "side": 1,
+      "message": "e.g. in MockPlatform of heap/test-incremental-marking.cc, the taskrunner_ and worker_tasks_ vector are destructed before we swap out the current platform, so very theoretically someone could try and fail to post a task somewhere between ~MockPlatform and ~TestPlatform",
+      "parentUuid": "8017867d_2036fb50",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 31
+      },
+      "revId": "b495214ff44d8d9fa37c23990e4785893fb4c8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
