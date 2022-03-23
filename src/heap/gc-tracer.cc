@@ -529,6 +529,7 @@ void GCTracer::StopCycle(GarbageCollector collector) {
   GarbageCollectionReason gc_reason = current_.gc_reason;
 
   if (Heap::IsYoungGenerationCollector(collector)) {
+    fprintf(stderr, "Report young cycle");
     ReportYoungCycleToRecorder();
 
     // If a young generation GC interrupted an unfinished full GC cycle, restore
@@ -538,6 +539,7 @@ void GCTracer::StopCycle(GarbageCollector collector) {
       young_gc_while_full_gc_ = false;
     }
   } else {
+    fprintf(stderr, "Report full cycle\n");
     ReportFullCycleToRecorder();
 
     counters->mark_compact_reason()->AddSample(static_cast<int>(gc_reason));
@@ -590,6 +592,10 @@ void GCTracer::NotifySweepingCompleted() {
 }
 
 void GCTracer::NotifyCppGCCompleted() {
+  // Don't stop the cycle for young generation cycles. This is performed later
+  // in CollectGarbage.
+  fprintf(stderr, "Current type: %s\n", current_.TypeName(false));
+  if (Event::IsYoungGenerationEvent(current_.type)) return;
   // Stop a full GC cycle only when both v8 and cppgc (if available) GCs have
   // finished sweeping. This method is invoked by cppgc.
   DCHECK(heap_->cpp_heap());
@@ -1675,7 +1681,46 @@ void GCTracer::ReportYoungCycleToRecorder() {
       heap_->isolate()->metrics_recorder();
   DCHECK_NOT_NULL(recorder);
   if (!recorder->HasEmbedderRecorder()) return;
+
+  auto* cpp_heap = v8::internal::CppHeap::From(heap_->cpp_heap());
+  // Metrics may not be recorded if the young GC interrupted the full GC.
+  const bool cpp_metrics_pending =
+      cpp_heap && cpp_heap->GetMetricRecorder()->MetricsReportPending();
+
   v8::metrics::GarbageCollectionYoungCycle event;
+
+  // Managed C++ heap statistics:
+  if (cpp_metrics_pending) {
+    fprintf(stderr, ": extracting metrics\n");
+    cpp_heap->GetMetricRecorder()->FlushBatchedIncrementalEvents();
+    const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
+        optional_cppgc_event =
+            cpp_heap->GetMetricRecorder()->ExtractLastMinorGcEvent();
+    DCHECK(optional_cppgc_event.has_value());
+    DCHECK(!cpp_heap->GetMetricRecorder()->MetricsReportPending());
+    const cppgc::internal::MetricRecorder::FullCycle& cppgc_event =
+        optional_cppgc_event.value();
+    CopyTimeMetrics(event.total_cpp, cppgc_event.total);
+    CopyTimeMetrics(event.main_thread_cpp, cppgc_event.main_thread);
+    CopyTimeMetrics(event.main_thread_atomic_cpp,
+                    cppgc_event.main_thread_atomic);
+    CopyTimeMetrics(event.main_thread_incremental_cpp,
+                    cppgc_event.main_thread_incremental);
+    CopySizeMetrics(event.objects_cpp, cppgc_event.objects);
+    CopySizeMetrics(event.memory_cpp, cppgc_event.memory);
+    DCHECK_NE(-1, cppgc_event.collection_rate_in_percent);
+    event.collection_rate_cpp_in_percent =
+        cppgc_event.collection_rate_in_percent;
+    DCHECK_NE(-1, cppgc_event.efficiency_in_bytes_per_us);
+    event.efficiency_cpp_in_bytes_per_us =
+        cppgc_event.efficiency_in_bytes_per_us;
+    DCHECK_NE(-1, cppgc_event.main_thread_efficiency_in_bytes_per_us);
+    event.main_thread_efficiency_cpp_in_bytes_per_us =
+        cppgc_event.main_thread_efficiency_in_bytes_per_us;
+  } else {
+    fprintf(stderr, ": nothing to extract\n");
+  }
+
   // Reason:
   event.reason = static_cast<int>(current_.gc_reason);
   // Total:

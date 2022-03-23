@@ -227,6 +227,7 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   bool in_no_gc_scope() const { return no_gc_scope_ > 0; }
 
   bool IsMarking() const { return marker_.get(); }
+  bool IsSweeping() const { return sweeper_.IsSweepingInProgress(); }
 
   // Returns amount of bytes allocated while executing prefinalizers.
   size_t ExecutePreFinalizers();

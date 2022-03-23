@@ -375,6 +375,13 @@ CppHeap::MetricRecorderAdapter::ExtractLastFullGcEvent() {
   return res;
 }
 
+const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
+CppHeap::MetricRecorderAdapter::ExtractLastMinorGcEvent() {
+  // Minor GC does not support nesting in full GCs, so it uses the same events
+  // as for full cycles.
+  return ExtractLastFullGcEvent();
+}
+
 const base::Optional<cppgc::internal::MetricRecorder::MainThreadIncrementalMark>
 CppHeap::MetricRecorderAdapter::ExtractLastIncrementalMarkEvent() {
   auto res = std::move(last_incremental_mark_event_);
@@ -514,6 +521,12 @@ void CppHeap::InitializeTracing(
     GarbageCollectionFlags gc_flags) {
   CHECK(!sweeper_.IsSweepingInProgress());
 
+  if (collection_type ==
+      cppgc::internal::GarbageCollector::Config::CollectionType::kMajor)
+    fprintf(stderr, "InitializeTracing for Major GC\n");
+  else
+    fprintf(stderr, "InitializeTracing for Minor GC\n");
+
   // Check that previous cycle metrics have been reported.
   DCHECK_IMPLIES(GetMetricRecorder(),
                  !GetMetricRecorder()->MetricsReportPending());
@@ -647,11 +660,15 @@ void CppHeap::RunMinorGC() {
 #if defined(CPPGC_YOUNG_GENERATION)
   if (in_no_gc_scope()) return;
   // Minor GC does not support nesting in full GCs.
-  if (IsMarking()) return;
+  //if (IsMarking()) return;
+  if (IsMarking() || IsSweeping()) return;
+  if (GetMetricRecorder()->MetricsReportPending()) return;
   // Finish sweeping in case it is still running.
   sweeper().FinishIfRunning();
 
   SetStackEndOfCurrentGC(v8::base::Stack::GetCurrentStackPosition());
+
+  fprintf(stderr, "Run minor GC\n");
 
   // Perform an atomic GC, with starting incremental/concurrent marking and
   // immediately finalizing the garbage collection.
