@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3750f6f_a87f8241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T10:55:36Z",
+      "side": 1,
+      "message": "I also added a comment to the flag to explain its use and that it is intentionally non-atomic.",
+      "revId": "3b17d35212f9b433cb9261264ad215e3570f8075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
