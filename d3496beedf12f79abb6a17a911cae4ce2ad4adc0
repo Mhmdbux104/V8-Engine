@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b48132_2be37fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2022-03-23T17:08:28Z",
+      "side": 1,
+      "message": "verwaest@ PTAL. I will also tag you in another CL that addresses the failing blink tests.",
+      "revId": "d3496beedf12f79abb6a17a911cae4ce2ad4adc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
