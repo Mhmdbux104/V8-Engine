@@ -68,6 +68,24 @@
       "parentUuid": "7a560aa3_509b91f2",
       "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8695d24_5705ba2f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2022-03-23T17:18:07Z",
+      "side": 1,
+      "message": "No, the error message below is fine. I was only referring to the message the static assert would report. It\u0027s quite unlikely that this will ever happen, but I find it confusing. Therefore it\u0027s just a nit. But I think it should say in case of failure what\u0027s actually wrong and not in what context the assert was added. Maybe \"Wrong numeric representation of tiers\" would also be fine.",
+      "parentUuid": "0756cc2a_fe1e5b55",
+      "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
