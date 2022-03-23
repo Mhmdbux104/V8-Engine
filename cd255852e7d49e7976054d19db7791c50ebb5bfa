@@ -477,6 +477,24 @@
       "parentUuid": "8a1ca6fa_edab994f",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a954fa2f_9a64e116",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-23T23:32:03Z",
+      "side": 1,
+      "message": "Assuming you meant that you\u0027re surprised this path isn\u0027t covered, yeah, I am too... A hole to plug for sure for test262 to test the ability to redefine an existent field in a non-extensible plain object.",
+      "parentUuid": "d0dc3ab8_17a73a04",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
