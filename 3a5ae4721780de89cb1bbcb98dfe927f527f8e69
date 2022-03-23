@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b8b590_a228a47e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T22:50:58Z",
+      "side": 1,
+      "message": "Note that pointer-policies.cc uses the non-atomic version of `FindHeader`, but only when sweeping is not active. Perhaps we can remove this condition now.",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "751e2b97_b27526b9",
@@ -14,6 +37,23 @@
       "writtenOn": "2022-03-23T21:52:20Z",
       "side": 1,
       "message": "As I said offline, I generally like the idea as it simplifies other reasoning. What a coincidence that young gen GC also needs this...\n\nI think we would also need to change the implementation of `TryObjectHeaderFromInnerAddress` though as that relies on finding finding a free list header whereas we could now be finding the preceding object (because the filler is not yet written).",
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5f2472_56795a23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T22:50:58Z",
+      "side": 1,
+      "message": "I believe this CL creates potential races around freelist entries.\nTwo that I\u0027ve noticed so far are:\n1) Sweeping merges consecutive freelist entries and to do that you clear the bit of the first freelist entry and later reset it, which breaks the consistent state",
       "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +76,75 @@
         "startChar": 6,
         "endLine": 57,
         "endChar": 14
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3ccc60_e69b6fc8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T22:50:58Z",
+      "side": 1,
+      "message": "Clearing the bit for the first freelist entry in a sequence of freelist entries breaks the consistent state that this CL aims to achieve. You reset it later, but in the meantime it\u0027s missing.\nYou can avoid this by clearing the bit only if `begin !\u003d start_of_gap` (so that the bit is always set for the beginning of freelist entries).",
+      "range": {
+        "startLine": 306,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 21
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2354aae_44b73551",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T22:50:58Z",
+      "side": 1,
+      "message": "I believe this creates a race. Assume the main thread queries the bitmap and gets `begin` as the header address. Meantime, a concurrent thread overrides the header with 0 (in `SetMemoryInaccessible` for release builds) and clears the bit. The main thread will then try to read the header but it will be gone.\nMost likely this race will be benign because the gc info index will be 0 in both cases and `TryObjectHeaderFromInnerAddress` will check that and return nullptr. Regardless, TSAN should still report a race here.",
+      "range": {
+        "startLine": 306,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 21
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb67b24e_2510bcf7",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T22:50:58Z",
+      "side": 1,
+      "message": "This one can also cause a temporarily inconsistent state, that can also be avoided by checking if `begin !\u003d start_of_gap`.\n(Is this also what Michael was referring to?)",
+      "range": {
+        "startLine": 313,
+        "startChar": 13,
+        "endLine": 313,
+        "endChar": 21
       },
       "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
