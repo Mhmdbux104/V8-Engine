@@ -87,6 +87,30 @@
       },
       "revId": "b495214ff44d8d9fa37c23990e4785893fb4c8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25bfa16e_578ee3a6",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T15:50:33Z",
+      "side": 1,
+      "message": "I added `RemovePlatform()` and invoked that explicitly at the beginning of the dtors to avoid leaking and intermediate tear down state.",
+      "parentUuid": "7029e9d2_2c083f0f",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 31
+      },
+      "revId": "b495214ff44d8d9fa37c23990e4785893fb4c8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
