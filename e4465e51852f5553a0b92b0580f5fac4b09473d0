@@ -33,6 +33,24 @@
       "message": "I see a signed Google Corporate CLA for \"Alibaba Group\", I presume this covers the email domain you\u0027ve just added here.",
       "revId": "e4465e51852f5553a0b92b0580f5fac4b09473d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f5cde6_24873d0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-03-23T09:14:29Z",
+      "side": 1,
+      "message": "Yes, the names are interchangeable in many ways. I\u0027ve also removed the previous individual lines of Alibaba contributors to merge them to the new wildcard line.",
+      "parentUuid": "bcf55da2_fddc0a42",
+      "revId": "e4465e51852f5553a0b92b0580f5fac4b09473d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
