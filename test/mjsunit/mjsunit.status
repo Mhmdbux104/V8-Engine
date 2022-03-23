@@ -1585,6 +1585,7 @@
   'regress/regress-crbug-1151890': [SKIP],
   'regress/regress-crbug-1163184': [SKIP],
   'regress/regress-11519': [SKIP],
+  'regress/regress-12657': [SKIP],
   'regress/regress-4121': [SKIP],
   'packed-elements': [SKIP],
   'const-dict-tracking': [SKIP],
