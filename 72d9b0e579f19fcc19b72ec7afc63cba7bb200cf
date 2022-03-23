@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13585146_de14d9c7",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T16:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7430dcb_d15b20f1",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00cb67c4_720bb048",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-23T16:21:02Z",
       "side": 1,
       "message": "I guess this is the optimized_out constant. Is there a nicer way to indicate what this is than (1), perhaps at least locally defined kOptimizedOutIndex \u003d 1 or whatever.",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cc3585a_10f24efc",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T16:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00cb67c4_720bb048",
       "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8913a6a_cf27f245",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T16:31:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b4f2654_3ecbbd0a",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "236769ef_541ef419",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-23T16:21:02Z",
       "side": 1,
       "message": "__ jmp(\u0026deopt-\u003eentry_label);\n \n?",
+      "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995a1f32_c832e417",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T16:31:12Z",
+      "side": 1,
+      "message": "oops, yes",
+      "parentUuid": "236769ef_541ef419",
       "revId": "72d9b0e579f19fcc19b72ec7afc63cba7bb200cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
