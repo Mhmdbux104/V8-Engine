@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30cda5ca_7915ebbd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Since DefineOwnDataProperty is only ever used in StoreIC::Store, I just moved this block to where it\u0027s called - in the spec private fields belong to a different universe so I think it makes sense to simply separate them out too.",
+      "parentUuid": "9550d0d9_92d5b735",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1a7028d_8d2be694",
@@ -82,6 +100,30 @@
       "writtenOn": "2022-03-19T00:01:43Z",
       "side": 1,
       "message": "Comment could be clearer. Perhaps \"We can skip this for private names since they don\u0027t trigger defineProperty traps\"?",
+      "range": {
+        "startLine": 1888,
+        "startChar": 14,
+        "endLine": 1889,
+        "endChar": 21
+      },
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8fe322_be0fbe8b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "I\u0027ve updated this to `...since they are not bound by configurability or extensibility checks, and errors would\u0027ve been thrown if the private field already exists in the object.`.",
+      "parentUuid": "d1a7028d_8d2be694",
       "range": {
         "startLine": 1888,
         "startChar": 14,
@@ -117,6 +159,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12133b9e_c06b99fc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3152,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Good catch, will get to it later, thanks.",
+      "parentUuid": "ad000e5e_d60c6374",
+      "range": {
+        "startLine": 3152,
+        "startChar": 39,
+        "endLine": 3152,
+        "endChar": 52
+      },
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84ac467d_c2b892ed",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 6
@@ -128,6 +194,24 @@
       "writtenOn": "2022-03-19T00:01:43Z",
       "side": 1,
       "message": "Very suspicious, and I\u0027m fairly sure this is wrong. Seem comments for test below, but please double check my understanding.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6f873d_dfa5221d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "I double checked the spec and I think you are right - I was probably confused by the old test which didn\u0027t re-initialize the property before different test cases so it would\u0027ve always encountered existing fields.",
+      "parentUuid": "84ac467d_c2b892ed",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +235,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e49141a_efb70ea8",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "The relevant test is regress-crbug-1259950.js, which tested adding private fields to the global proxy and dictionary mode objects. I added some tests for the non-extensible objects, not sure what else could be tested - normally it should not be possible for users to define the attributes of the private fields.",
+      "parentUuid": "db3714a8_4d7ae38e",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6968286_e44e80c7",
         "filename": "src/objects/objects.cc",
         "patchSetId": 6
@@ -162,6 +264,24 @@
       "writtenOn": "2022-03-19T00:01:43Z",
       "side": 1,
       "message": "Ultra nit: empty line after this `#endif` please",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22ebde16_d15508fe",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2939,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6968286_e44e80c7",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -183,6 +303,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "840660f3_d0e76b55",
+        "filename": "test/mjsunit/regress/regress-crbug-1302527.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5cefb81_0000f883",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6bc5a33_a793a0d8",
@@ -196,6 +334,24 @@
       "writtenOn": "2022-03-19T00:01:43Z",
       "side": 1,
       "message": "No `ClassWithPrivateFields`?",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccf9133_5cd7ea92",
+        "filename": "test/mjsunit/regress/regress-crbug-1302527.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Added `ClassNonExtensibleWithPrivateField`.",
+      "parentUuid": "e6bc5a33_a793a0d8",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -217,6 +373,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d974318_9d2f0e6b",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Makes sense, I\u0027ve corrected the tests.",
+      "parentUuid": "60a03d76_f1f4cdc9",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2957976b_2aaab984",
@@ -230,6 +404,24 @@
       "writtenOn": "2022-03-19T00:01:43Z",
       "side": 1,
       "message": "These should be asserting `assertFalse(Object.hasOwnProperty(obj, \u0027nonExtensible\u0027))` instead of just that the read value is undefined.",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd1b3d7_ac9493f2",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2957976b_2aaab984",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -265,6 +457,24 @@
       "side": 1,
       "message": "That doesn\u0027t seem right to me. My reading of both Proxies\u0027 [[DefineOwnProperty]] and OrdinaryDefineOwnProperty only check extensibility if there\u0027s no current property descriptor. Different side of the coin for the above comment.",
       "parentUuid": "6f5e42a5_6b129396",
+      "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dc3ab8_17a73a04",
+        "filename": "test/mjsunit/regress/regress-v8-12421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-23T15:42:01Z",
+      "side": 1,
+      "message": "Reverted back to the old behavior - also, I am surprised that this path is covered in the tests even for ordinary non-extensible objects reconfiguring ordinary properties, otherwise the CheckIfCanDefine changes should\u0027ve failed them?",
+      "parentUuid": "8a1ca6fa_edab994f",
       "revId": "cd255852e7d49e7976054d19db7791c50ebb5bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
