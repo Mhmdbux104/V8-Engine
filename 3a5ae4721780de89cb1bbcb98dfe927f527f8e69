@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8333f6a_0dd3cc85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T22:53:14Z",
+      "side": 1,
+      "message": "Sorry, forgot to delete this draft comment. Please ignore this one. I moved it to the relevant part of the code.",
+      "parentUuid": "de5f2472_56795a23",
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361f8dd0_edb25dc8",
