@@ -16,6 +16,52 @@
       "message": "Please take a first look and give some feedback for improvements.",
       "revId": "374884a5323d675c33fdda72ee119f746fef1429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f29cb5_5af51a2d",
+        "filename": "src/objects/oddball-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T09:25:30Z",
+      "side": 1,
+      "message": "nit: this could be DEF_PRIMITIVE_ACCESSORS (or we could add DOUBLE_ACCESSORS to object-macros.h)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdef7db3_750a8e06",
+        "filename": "src/objects/oddball.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T09:25:30Z",
+      "side": 1,
+      "message": "nit: I guess this should rather be kKindOffset?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 70
+      },
+      "revId": "374884a5323d675c33fdda72ee119f746fef1429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
