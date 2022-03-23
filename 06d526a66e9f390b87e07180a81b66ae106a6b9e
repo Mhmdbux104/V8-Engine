@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a42712f_c6e14a47",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T09:46:20Z",
+      "side": 1,
+      "message": "I wonder if we shouldn\u0027t actually call this observer for young gen GCs. The observer is these days only used for cppgc standalone where we reconfigure the limit.\n\nThoughts?",
+      "range": {
+        "startLine": 142,
+        "startChar": 14,
+        "endLine": 142,
+        "endChar": 38
+      },
+      "revId": "06d526a66e9f390b87e07180a81b66ae106a6b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09c7c3b8_e8047d27",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T09:46:20Z",
+      "side": 1,
+      "message": "nit: Add explanatory comment.",
+      "range": {
+        "startLine": 343,
+        "startChar": 9,
+        "endLine": 343,
+        "endChar": 29
+      },
+      "revId": "06d526a66e9f390b87e07180a81b66ae106a6b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
