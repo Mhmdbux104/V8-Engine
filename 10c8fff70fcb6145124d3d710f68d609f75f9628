@@ -86,6 +86,24 @@
       "parentUuid": "0756cc2a_fe1e5b55",
       "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f49d7fff_df3d80cf",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-23T17:50:04Z",
+      "side": 1,
+      "message": "Ah, I understand. The message I added tells what is being asserted here, instead of what the error is. I changed it now to make it more clear.",
+      "parentUuid": "f8695d24_5705ba2f",
+      "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
