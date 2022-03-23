@@ -16,6 +16,24 @@
       "message": "We could technically do non-atomic on the mutator thread, but I\u0027m not sure it\u0027s worth the complexity.",
       "revId": "cdd406eb6c4574daab31513f425d795a311c1911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "328a84fe_dcfb890b",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T21:52:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a06a3b27_7548f2b5",
+      "revId": "cdd406eb6c4574daab31513f425d795a311c1911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751e2b97_b27526b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T21:52:20Z",
+      "side": 1,
+      "message": "As I said offline, I generally like the idea as it simplifies other reasoning. What a coincidence that young gen GC also needs this...\n\nI think we would also need to change the implementation of `TryObjectHeaderFromInnerAddress` though as that relies on finding finding a free list header whereas we could now be finding the preceding object (because the filler is not yet written).",
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361f8dd0_edb25dc8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T21:52:20Z",
+      "side": 1,
+      "message": "nit: Let\u0027s add a comment while you are here that this essentially checks that no other bits are set in the range [prev_, raw_header[.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad54f75b_c46c3e9c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T21:52:20Z",
+      "side": 1,
+      "message": "This needs to be atomic.",
+      "range": {
+        "startLine": 325,
+        "startChar": 13,
+        "endLine": 325,
+        "endChar": 19
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dcb92d_441d87b3",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T21:52:20Z",
+      "side": 1,
+      "message": "Same here: Atomic",
+      "range": {
+        "startLine": 337,
+        "startChar": 11,
+        "endLine": 337,
+        "endChar": 17
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea62fba_c254b540",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T21:52:20Z",
+      "side": 1,
+      "message": "// DEBUG",
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
