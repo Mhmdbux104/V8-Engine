@@ -339,6 +339,30 @@
       },
       "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4743d3fa_65d49ef9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T21:45:51Z",
+      "side": 1,
+      "message": "You\u0027re right, I missed the return. We would still restart the markers when exiting EvacuateYoungGeneration, but we wouldn\u0027t be stopping them again immediately after.",
+      "parentUuid": "4c8dd77a_0bb8f370",
+      "range": {
+        "startLine": 2725,
+        "startChar": 2,
+        "endLine": 2725,
+        "endChar": 19
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
