@@ -120,7 +120,7 @@ void StatsCollector::NotifyMarkingCompleted(size_t marked_bytes) {
   gc_state_ = GarbageCollectionState::kSweeping;
   current_.marked_bytes = marked_bytes;
   current_.object_size_before_sweep_bytes =
-      previous_.marked_bytes + allocated_bytes_since_end_of_marking_ +
+      marked_bytes_so_far_ + allocated_bytes_since_end_of_marking_ +
       allocated_bytes_since_safepoint_ -
       explicitly_freed_bytes_since_safepoint_;
   allocated_bytes_since_safepoint_ = 0;
@@ -134,8 +134,12 @@ void StatsCollector::NotifyMarkingCompleted(size_t marked_bytes) {
   current_.memory_size_before_sweep_bytes = memory_allocated_bytes_;
   memory_freed_bytes_since_end_of_marking_ = 0;
 
-  ForAllAllocationObservers([marked_bytes](AllocationObserver* observer) {
-    observer->ResetAllocatedObjectSize(marked_bytes);
+  if (current_.collection_type == CollectionType::kMajor)
+    marked_bytes_so_far_ = 0;
+  marked_bytes_so_far_ += marked_bytes;
+
+  ForAllAllocationObservers([this](AllocationObserver* observer) {
+    observer->ResetAllocatedObjectSize(marked_bytes_so_far_);
   });
 
   // HeapGrowing would use the below fields to estimate allocation rate during
@@ -233,9 +237,9 @@ void StatsCollector::NotifySweepingCompleted() {
         previous_.concurrent_scope_data[kConcurrentMark],
         previous_.concurrent_scope_data[kConcurrentSweep],
         previous_.object_size_before_sweep_bytes /* objects_before */,
-        previous_.marked_bytes /* objects_after */,
+        marked_bytes_so_far_ /* objects_after */,
         previous_.object_size_before_sweep_bytes -
-            previous_.marked_bytes /* objects_freed */,
+            marked_bytes_so_far_ /* objects_freed */,
         previous_.memory_size_before_sweep_bytes /* memory_before */,
         previous_.memory_size_before_sweep_bytes -
             memory_freed_bytes_since_end_of_marking_ /* memory_after */,
@@ -249,26 +253,12 @@ size_t StatsCollector::allocated_memory_size() const {
 }
 
 size_t StatsCollector::allocated_object_size() const {
-  // During sweeping we refer to the current Event as that already holds the
-  // correct marking information. In all other phases, the previous event holds
-  // the most up-to-date marking information.
-  const Event& event =
-      gc_state_ == GarbageCollectionState::kSweeping ? current_ : previous_;
-  DCHECK_GE(static_cast<int64_t>(event.marked_bytes) +
-                allocated_bytes_since_end_of_marking_,
-            0);
-  return static_cast<size_t>(static_cast<int64_t>(event.marked_bytes) +
-                             allocated_bytes_since_end_of_marking_);
+  return marked_bytes_so_far_ + allocated_bytes_since_end_of_marking_;
 }
 
 size_t StatsCollector::marked_bytes() const {
   DCHECK_NE(GarbageCollectionState::kMarking, gc_state_);
-  // During sweeping we refer to the current Event as that already holds the
-  // correct marking information. In all other phases, the previous event holds
-  // the most up-to-date marking information.
-  const Event& event =
-      gc_state_ == GarbageCollectionState::kSweeping ? current_ : previous_;
-  return event.marked_bytes;
+  return marked_bytes_so_far_;
 }
 
 v8::base::TimeDelta StatsCollector::marking_time() const {

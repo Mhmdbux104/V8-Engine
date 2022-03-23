@@ -340,6 +340,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   size_t tracked_live_bytes_ = 0;
 #endif  // CPPGC_VERIFY_HEAP
 
+  size_t marked_bytes_so_far_ = 0;
   int64_t memory_allocated_bytes_ = 0;
   int64_t memory_freed_bytes_since_end_of_marking_ = 0;
   std::atomic<size_t> discarded_bytes_{0};
