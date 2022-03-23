@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e339a0fb_f717073c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T20:01:06Z",
+      "side": 1,
+      "message": "lgtm as a workaround. As discussed, getting the bitmap consistent would be even better.",
+      "revId": "8d8587c75f438c552e1ce1bf480c0201fdb63c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "214534e9_d5a26153",
+        "filename": "src/heap/cppgc/remembered-set.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T20:01:06Z",
+      "side": 1,
+      "message": "Whoops :)",
+      "range": {
+        "startLine": 20,
+        "startChar": 41,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "8d8587c75f438c552e1ce1bf480c0201fdb63c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
