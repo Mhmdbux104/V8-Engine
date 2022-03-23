@@ -15,6 +15,7 @@ namespace maglev {
 MaglevCompilationUnit::MaglevCompilationUnit(MaglevCompilationInfo* info,
                                              Handle<JSFunction> function)
     : info_(info),
+      shared_function_info_(MakeRef(broker(), function->shared())),
       bytecode_(
           MakeRef(broker(), function->shared().GetBytecodeArray(isolate()))),
       feedback_(MakeRef(broker(), function->feedback_vector())),
