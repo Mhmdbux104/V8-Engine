@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36643d0b_2be63ef2",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T08:28:04Z",
+      "side": 1,
+      "message": "nit: maybe move into line above?",
+      "range": {
+        "startLine": 373,
+        "startChar": 30,
+        "endLine": 373,
+        "endChar": 50
+      },
+      "revId": "cb417902f75c00247e6de6c129123c50c759d815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd66981_c35a4bdc",
+        "filename": "src/heap/cppgc/object-start-bitmap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T08:28:04Z",
+      "side": 1,
+      "message": "spurios include?",
+      "range": {
+        "startLine": 12,
+        "startChar": 10,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "cb417902f75c00247e6de6c129123c50c759d815",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
