@@ -17,7 +17,7 @@ namespace internal {
 namespace {
 
 // Visit remembered set that was recorded in the generational barrier.
-void VisitRememberedSlots(std::set<void*> slots, const HeapBase& heap,
+void VisitRememberedSlots(std::set<void*>& slots, const HeapBase& heap,
                           MutatorMarkingState& mutator_marking_state) {
   for (void* slot : slots) {
     // Slot must always point to a valid, not freed object.
@@ -51,24 +51,39 @@ void VisitRememberedSlots(std::set<void*> slots, const HeapBase& heap,
 // Visits source objects that were recorded in the generational barrier for
 // slots.
 void VisitRememberedSourceObjects(
-    std::set<HeapObjectHeader*> remembered_source_objects, Visitor& visitor) {
-  for (HeapObjectHeader* source_hoh : remembered_source_objects) {
-    DCHECK(source_hoh);
+    std::set<HeapObjectHeader*>& remembered_source_objects,
+    std::set<void*>& remembered_source_object_inner_ptrs, const HeapBase& heap,
+    Visitor& visitor) {
+  const auto visit_source_hoh = [&visitor](const HeapObjectHeader& source_hoh) {
     // The age checking in the generational barrier is imprecise, since a card
     // may have mixed young/old objects. Check here precisely if the object is
     // old.
-    if (source_hoh->IsYoung()) continue;
+    if (source_hoh.IsYoung()) return;
     // The design of young generation requires collections to be executed at the
     // top level (with the guarantee that no objects are currently being in
     // construction). This can be ensured by running young GCs from safe points
     // or by reintroducing nested allocation scopes that avoid finalization.
-    DCHECK(!source_hoh->template IsInConstruction<AccessMode::kNonAtomic>());
+    DCHECK(!source_hoh.template IsInConstruction<AccessMode::kNonAtomic>());
 
     const TraceCallback trace_callback =
-        GlobalGCInfoTable::GCInfoFromIndex(source_hoh->GetGCInfoIndex()).trace;
+        GlobalGCInfoTable::GCInfoFromIndex(source_hoh.GetGCInfoIndex()).trace;
 
     // Process eagerly to avoid reaccounting.
-    trace_callback(&visitor, source_hoh->ObjectStart());
+    trace_callback(&visitor, source_hoh.ObjectStart());
+  };
+
+  // First, visit precise source objects.
+  for (HeapObjectHeader* source_hoh : remembered_source_objects) {
+    DCHECK(source_hoh);
+    visit_source_hoh(*source_hoh);
+  }
+  // Then, visit inner pointers to source objects.
+  for (void* inner_ptr : remembered_source_object_inner_ptrs) {
+    DCHECK(inner_ptr);
+    // Slot must always point to a valid, not freed object.
+    const auto& source_hoh = BasePage::FromInnerAddress(&heap, inner_ptr)
+                                 ->ObjectHeaderFromInnerAddress(inner_ptr);
+    visit_source_hoh(source_hoh);
   }
 }
 
@@ -82,6 +97,10 @@ void OldToNewRememberedSet::AddSourceObject(HeapObjectHeader& hoh) {
   remembered_source_objects_.insert(&hoh);
 }
 
+void OldToNewRememberedSet::AddSourceObjectInnerPointer(void* inner_ptr) {
+  remembered_source_object_inner_ptrs_.insert(inner_ptr);
+}
+
 void OldToNewRememberedSet::AddWeakCallback(WeakCallbackItem item) {
   // TODO(1029379): WeakCallbacks are also executed for weak collections.
   // Consider splitting weak-callbacks in custom weak callbacks and ones for
@@ -92,9 +111,13 @@ void OldToNewRememberedSet::AddWeakCallback(WeakCallbackItem item) {
 void OldToNewRememberedSet::InvalidateRememberedSlotsInRange(void* begin,
                                                              void* end) {
   // TODO(1029379): The 2 binary walks can be optimized with a custom algorithm.
-  auto from = remembered_slots_.lower_bound(begin),
-       to = remembered_slots_.lower_bound(end);
-  remembered_slots_.erase(from, to);
+  const auto invalidate_from_remembered_set = [begin, end](auto& set) {
+    auto from = set.lower_bound(begin), to = set.lower_bound(end);
+    set.erase(from, to);
+  };
+  invalidate_from_remembered_set(remembered_slots_);
+  invalidate_from_remembered_set(remembered_source_object_inner_ptrs_);
+
 #if defined(ENABLE_SLOW_DCHECKS)
   // Check that no remembered slots are referring to the freed area.
   DCHECK(std::none_of(remembered_slots_.begin(), remembered_slots_.end(),
@@ -113,7 +136,9 @@ void OldToNewRememberedSet::InvalidateRememberedSourceObject(
 void OldToNewRememberedSet::Visit(Visitor& visitor,
                                   MutatorMarkingState& marking_state) {
   VisitRememberedSlots(remembered_slots_, heap_, marking_state);
-  VisitRememberedSourceObjects(remembered_source_objects_, visitor);
+  VisitRememberedSourceObjects(remembered_source_objects_,
+                               remembered_source_object_inner_ptrs_, heap_,
+                               visitor);
 }
 
 void OldToNewRememberedSet::ExecuteCustomCallbacks(LivenessBroker broker) {
@@ -129,6 +154,7 @@ void OldToNewRememberedSet::ReleaseCustomCallbacks() {
 void OldToNewRememberedSet::Reset() {
   remembered_slots_.clear();
   remembered_source_objects_.clear();
+  remembered_source_object_inner_ptrs_.clear();
 }
 
 }  // namespace internal
