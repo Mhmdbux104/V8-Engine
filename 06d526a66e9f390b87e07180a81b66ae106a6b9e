@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9016f419_e2e939c4",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T12:11:47Z",
+      "side": 1,
+      "message": "nit: This should not be called for young gen. We should have a branch here based on GC type and report either `MetricRecorder::FullCycle` or something similar to `v8::metrics::GarbageCollectionYoungCycle` (which doesn\u0027t exist yet in cppgc).\nShould we already add a bailout here for young gen?",
+      "range": {
+        "startLine": 230,
+        "startChar": 38,
+        "endLine": 230,
+        "endChar": 72
+      },
+      "revId": "06d526a66e9f390b87e07180a81b66ae106a6b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09c7c3b8_e8047d27",
         "filename": "src/heap/cppgc/stats-collector.h",
         "patchSetId": 1
