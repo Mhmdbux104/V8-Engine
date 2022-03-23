@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "916ec004_2af938a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2022-03-23T16:56:07Z",
+      "side": 1,
+      "message": "LGTM with nit. Thanks!",
+      "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a560aa3_509b91f2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1300,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2022-03-23T16:56:07Z",
+      "side": 1,
+      "message": "This error message is a little confusing. Maybe \"Compilation hint tiers must be 0 \u003d default, 1 \u003d baseline and 2 \u003d top-tier\" or split up the assert and have individual error messages for each tier.",
+      "revId": "10c8fff70fcb6145124d3d710f68d609f75f9628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
