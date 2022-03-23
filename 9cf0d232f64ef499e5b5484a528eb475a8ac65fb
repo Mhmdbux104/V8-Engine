@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6102c585_4dcede6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-23T13:23:08Z",
+      "side": 1,
+      "message": "Added some more tests, not comprehensive (getting combinartorial explosion fatigue), but at least some evil resizes. The possibilities here are less evil than in other cases, since we retrieve the length \"late\" in the spec, as opposed to many TA.p funcs which retrieve it \"early\" and then need to prepare for it changing.\n\nAfaics, the evil resize can only happen for defineProperty, not defineProperties.",
+      "parentUuid": "a50990de_201dfb4e",
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f423a66d_5de10c6f",
         "filename": "src/objects/js-array-buffer.cc",
         "patchSetId": 2
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c369558b_3b4fda59",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3572,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-23T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8835b54_fa885818",
+      "range": {
+        "startLine": 3572,
+        "startChar": 2,
+        "endLine": 3572,
+        "endChar": 5
+      },
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ecea689_cd8034f4",
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4d0a88_3008484c",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-23T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ecea689_cd8034f4",
+      "range": {
+        "startLine": 3576,
+        "startChar": 80,
+        "endLine": 3576,
+        "endChar": 82
+      },
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abc81c38_81c2e050",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-03-21T20:45:29Z",
       "side": 1,
       "message": "nit: 80col, again below",
+      "range": {
+        "startLine": 1491,
+        "startChar": 80,
+        "endLine": 1491,
+        "endChar": 81
+      },
+      "revId": "9cf0d232f64ef499e5b5484a528eb475a8ac65fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd4f7897_41e3cfc4",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-23T13:23:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abc81c38_81c2e050",
       "range": {
         "startLine": 1491,
         "startChar": 80,
