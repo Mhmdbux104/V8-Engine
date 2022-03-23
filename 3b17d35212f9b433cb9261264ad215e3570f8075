@@ -16,6 +16,29 @@
       "message": "I also added a comment to the flag to explain its use and that it is intentionally non-atomic.",
       "revId": "3b17d35212f9b433cb9261264ad215e3570f8075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a923f6ae_ed753325",
+        "filename": "test/unittests/heap/cppgc/allocation-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-23T12:01:14Z",
+      "side": 1,
+      "message": "Since the first object\u0027s alignment depends on the page header, how about we drop the first `ASSERT_EQ` completely. For the test it\u0027s only relevant that the end is not aligned, so that the second allocation triggers the alignment code.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 49
+      },
+      "revId": "3b17d35212f9b433cb9261264ad215e3570f8075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
