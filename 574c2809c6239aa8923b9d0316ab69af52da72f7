@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9243b0_bbf7a913",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-23T23:04:52Z",
+      "side": 1,
+      "message": "Couldn\u0027t you just use `marked_bytes()` when calling `MarkingVerifier::Run` from heap.cc and cpp-heap.cc?\n(I find having 2 getters that return the same thing a bit confusing)",
+      "range": {
+        "startLine": 265,
+        "startChar": 23,
+        "endLine": 265,
+        "endChar": 52
+      },
+      "revId": "574c2809c6239aa8923b9d0316ab69af52da72f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
