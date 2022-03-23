@@ -205,6 +205,30 @@
       },
       "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15712be2_401bfba4",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-23T15:19:53Z",
+      "side": 1,
+      "message": "After a second look, `call_optimization.is_simple_api_call()` guarantees that the accessor is a FunctionTemplateInfo, so I just added a CHECK about it instead of the branch.",
+      "parentUuid": "63f9c24e_90e08a6e",
+      "range": {
+        "startLine": 646,
+        "startChar": 31,
+        "endLine": 646,
+        "endChar": 34
+      },
+      "revId": "4f1e0a6fda11c46a22ff93e51b50388fde1cabc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

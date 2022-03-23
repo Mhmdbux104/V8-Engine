@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03914917_2a1322a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-23T15:19:53Z",
+      "side": 1,
+      "message": "PTAL at the modified test, it currently succeeds without a separate signature check from the compiled code.\n\nAs a side question, how can one simulate a signature mismatch in a realistic scenario, e.g. in Blink? I tried running code in DevTools like:\n\n`\nlet n \u003d new Node();\nlet e \u003d new HTMLElement();\n`\nto later call an accessor from `n` to `e` or vice-versa, but both threw an \"TypeError: Illegal constructor\" exception.",
+      "revId": "62c228cd29c7dae3822f6d84c6630030f2a234b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab7e7bd_aab60a04",
+        "filename": "test/mjsunit/ic-megadom-3.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-23T15:19:53Z",
+      "side": 1,
+      "message": "Is that the error we expect when a signature mismatch is detected, or is it too broad to detect it this way?",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 72
+      },
+      "revId": "62c228cd29c7dae3822f6d84c6630030f2a234b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
