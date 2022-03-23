@@ -12,11 +12,13 @@ ALL_VARIANT_FLAGS = {
   # Alias of exhaustive variants, but triggering new test framework features.
   "infra_staging": [[]],
   "interpreted_regexp": [["--regexp-interpret-all"]],
-  "experimental_regexp":  [["--default-to-experimental-regexp-engine"]],
+  "experimental_regexp": [["--default-to-experimental-regexp-engine"]],
   "jitless": [["--jitless"]],
   "sparkplug": [["--sparkplug"]],
+  # TODO(v8:v8:7700): Support concurrent compilation and remove flag.
+  "maglev": [["--maglev", "--no-concurrent-recompilation"]],
   "concurrent_sparkplug": [["--concurrent-sparkplug", "--sparkplug"]],
-  "always_sparkplug": [[ "--always-sparkplug", "--sparkplug"]],
+  "always_sparkplug": [["--always-sparkplug", "--sparkplug"]],
   "minor_mc": [["--minor-mc"]],
   "no_lfa": [["--no-lazy-feedback-allocation"]],
   # No optimization means disable all optimizations. OptimizeFunctionOnNextCall
@@ -27,19 +29,23 @@ ALL_VARIANT_FLAGS = {
   # independent of JS optimizations, so we can combine those configs.
   "nooptimization": [["--no-opt", "--liftoff", "--no-wasm-tier-up"]],
   "slow_path": [["--force-slow-path"]],
-  "stress": [["--stress-opt", "--no-liftoff", "--stress-lazy-source-positions",
-              "--no-wasm-generic-wrapper"]],
+  "stress": [[
+      "--stress-opt", "--no-liftoff", "--stress-lazy-source-positions",
+      "--no-wasm-generic-wrapper"
+  ]],
   "stress_concurrent_allocation": [["--stress-concurrent-allocation"]],
   "stress_concurrent_inlining": [["--stress-concurrent-inlining"]],
-  "stress_js_bg_compile_wasm_code_gc": [["--stress-background-compile",
-                                         "--stress-wasm-code-gc"]],
+  "stress_js_bg_compile_wasm_code_gc": [[
+      "--stress-background-compile", "--stress-wasm-code-gc"
+  ]],
   "stress_incremental_marking": [["--stress-incremental-marking"]],
   "stress_snapshot": [["--stress-snapshot"]],
   # Trigger stress sampling allocation profiler with sample interval = 2^14
   "stress_sampling": [["--stress-sampling-allocation-profiler=16384"]],
   "no_wasm_traps": [["--no-wasm-trap-handler"]],
   "instruction_scheduling": [["--turbo-instruction-scheduling"]],
-  "stress_instruction_scheduling": [["--turbo-stress-instruction-scheduling"]],
+  "stress_instruction_scheduling": [["--turbo-stress-instruction-scheduling"]
+                                    ],
   "wasm_write_protect_code": [["--wasm-write-protect-code-memory"]],
   # Google3 variants.
   "google3_icu": [[]],
@@ -52,7 +58,7 @@ ALL_VARIANT_FLAGS = {
 INCOMPATIBLE_FLAGS_PER_VARIANT = {
     "jitless": [
         "--opt", "--always-opt", "--liftoff", "--track-field-types",
-        "--validate-asm", "--sparkplug", "--concurrent-sparkplug",
+        "--validate-asm", "--sparkplug", "--concurrent-sparkplug", "--maglev",
         "--always-sparkplug", "--regexp-tier-up", "--no-regexp-interpret-all",
         "--maglev"
     ],
@@ -76,6 +82,11 @@ INCOMPATIBLE_FLAGS_PER_VARIANT = {
     ],
     "sparkplug": ["--jitless"],
     "concurrent_sparkplug": ["--jitless"],
+    # TODO(v8:v8:7700): Support concurrent compilation and remove from incompatible flags.
+    "maglev": [
+        "--jitless", "--concurrent-recompilation",
+        "--stress-concurrent-inlining"
+    ],
     "always_sparkplug": ["--jitless"],
     "code_serializer": [
         "--cache=after-execute", "--cache=full-code-cache", "--cache=none"
