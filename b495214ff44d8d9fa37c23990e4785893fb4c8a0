@@ -16,6 +16,29 @@
       "message": "Removed +1 again, please have a look at the changed usages. ",
       "revId": "b495214ff44d8d9fa37c23990e4785893fb4c8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da71cbc4_7c546ae1",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-23T09:17:32Z",
+      "side": 1,
+      "message": "we may need a corresponding NotifyPlatformDestroying that subclasses call, otherwise this base class destructor is only called after (IIRC) the subclass destructors have already potentially messed up the platform.",
+      "range": {
+        "startLine": 555,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 31
+      },
+      "revId": "b495214ff44d8d9fa37c23990e4785893fb4c8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
