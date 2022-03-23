@@ -85,6 +85,8 @@ ACCESSORS_RELAXED_CHECKED(ErrorStackData, call_site_infos, FixedArray,
                           kCallSiteInfosOrFormattedStackOffset,
                           !HasFormattedStack())
 
+TQ_OBJECT_CONSTRUCTORS_IMPL(PromiseOnStack)
+
 }  // namespace internal
 }  // namespace v8
 

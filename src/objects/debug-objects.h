@@ -251,6 +251,16 @@ class ErrorStackData
   TQ_OBJECT_CONSTRUCTORS(ErrorStackData)
 };
 
+class PromiseOnStack
+    : public TorqueGeneratedPromiseOnStack<PromiseOnStack, Struct> {
+ public:
+  NEVER_READ_ONLY_SPACE
+
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(PromiseOnStack)
+};
+
 }  // namespace internal
 }  // namespace v8
 
