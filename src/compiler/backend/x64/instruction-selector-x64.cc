@@ -3593,11 +3593,44 @@ bool TryMatchShufps(const uint8_t* shuffle32x4) {
          shuffle32x4[3] > 3;
 }
 
+static bool IsV128ZeroConst(Node* node) {
+  if (node->opcode() == IrOpcode::kS128Zero) {
+    return true;
+  }
+  // If the node is a V128 const, check all the elements
+  auto m = V128ConstMatcher(node);
+  if (m.HasResolvedValue()) {
+    auto imms = m.ResolvedValue().immediate();
+    return std::all_of(imms.begin(), imms.end(), [](auto i) { return i == 0; });
+  }
+  return false;
+}
+
+static bool TryMatchOneInputIsZeros(Node* node, uint8_t* shuffle,
+                                    bool* needs_swap) {
+  Node* input0 = node->InputAt(0);
+  Node* input1 = node->InputAt(1);
+
+  bool input0_is_zero = IsV128ZeroConst(input0);
+  bool input1_is_zero = IsV128ZeroConst(input1);
+
+  *needs_swap = false;
+  if (!input0_is_zero && !input1_is_zero) {
+    return false;
+  }
+
+  if (input0_is_zero) {
+    *needs_swap = true;
+  }
+  return true;
+}
+
 }  // namespace
 
 void InstructionSelector::VisitI8x16Shuffle(Node* node) {
   uint8_t shuffle[kSimd128Size];
   bool is_swizzle;
+  bool needs_swap;
   CanonicalizeShuffle(node, shuffle, &is_swizzle);
 
   int imm_count = 0;
@@ -3721,6 +3754,25 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
     no_same_as_first = false;
     src0_needs_reg = true;
     imms[imm_count++] = index;
+  } else if (TryMatchOneInputIsZeros(node, shuffle, &needs_swap)) {
+    is_swizzle = true;
+
+    // Swap zeros to input1
+    if (needs_swap) {
+      SwapShuffleInputs(node);
+      for (int i = 0; i < kSimd128Size; ++i) {
+        shuffle[i] ^= kSimd128Size;
+      }
+    }
+
+    // If the most significant bit (bit 7) of each byte of the shuffle control
+    // mask is set, then constant zero is written in the result byte. Input1 is
+    // zeros now, we can avoid using input1 by setting bit 7 of shuffle[i] to 1.
+    for (int i = 0; i < kSimd128Size; ++i) {
+      if (shuffle[i] >= kSimd128Size) {
+        shuffle[i] = 0x80;
+      }
+    }
   }
   if (opcode == kX64I8x16Shuffle) {
     // Use same-as-first for general swizzle, but not shuffle.
