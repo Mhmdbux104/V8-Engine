@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab34d5bd_011c0216",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-24T12:24:56Z",
+      "side": 1,
+      "message": "Done, I have removed `test_scripts` from the list because it is activated by `script_test` which is already included due to its postfix.",
+      "parentUuid": "6d9e0a45_e6aef14f",
+      "range": {
+        "startLine": 743,
+        "startChar": 43,
+        "endLine": 743,
+        "endChar": 58
+      },
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69c4ae59_2ac6f2fe",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-03-18T13:48:17Z",
       "side": 1,
       "message": "You need a few locations to be skipped. E.g. the ones that are synced. E.g.:\ntools/clang (which is also failing, but we don\u0027t care)",
+      "range": {
+        "startLine": 745,
+        "startChar": 12,
+        "endLine": 745,
+        "endChar": 16
+      },
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47999d6_9a3b5d28",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-24T12:24:56Z",
+      "side": 1,
+      "message": "Done, now the \"tools/clang\" are skipped, please let me know if you want me skip anything else.",
+      "parentUuid": "69c4ae59_2ac6f2fe",
       "range": {
         "startLine": 745,
         "startChar": 12,
@@ -118,6 +166,30 @@
       "side": 1,
       "message": "I don\u0027t like the second. If you find any files called like that, could you just rename them?",
       "parentUuid": "bc449d1d_1643ae00",
+      "range": {
+        "startLine": 747,
+        "startChar": 21,
+        "endLine": 747,
+        "endChar": 47
+      },
+      "revId": "882a96cac96be02087375fd98e4540726b452193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59dab273_46029ca2",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-24T12:24:56Z",
+      "side": 1,
+      "message": "Done, now all test files use the \"_test\" naming convention",
+      "parentUuid": "4acdc1d1_d1ab03cf",
       "range": {
         "startLine": 747,
         "startChar": 21,
