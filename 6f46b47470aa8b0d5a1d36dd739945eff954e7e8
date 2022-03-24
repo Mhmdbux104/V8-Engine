@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa26bb2_b248fc5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-24T15:54:02Z",
+      "side": 1,
+      "message": "Previous CL DCHECKing the length of the ThinString\u0027s actual string was a silly misreading. The original string being looked up could\u0027ve been a slice / cons string and gone through multiple unwrappings, so of course the length can differ.\n\nAdd a mjsunit to exercise that path.",
+      "revId": "6f46b47470aa8b0d5a1d36dd739945eff954e7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
