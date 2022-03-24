@@ -507,6 +507,10 @@ class String : public TorqueGeneratedString<String, Name> {
   // Limit for truncation in short printing.
   static const int kMaxShortPrintLength = 1024;
 
+  // Max string length for inlining entire match sequence for
+  // String.prototype.startsWith in JSCallReducer.
+  static const int kMaxInlineMatchSequence = 3;
+
   // Helper function for flattening strings.
   template <typename sinkchar>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)

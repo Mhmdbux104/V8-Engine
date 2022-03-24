@@ -921,6 +921,7 @@ class StringRef : public NameRef {
   base::Optional<Handle<String>> ObjectIfContentAccessible();
   base::Optional<int> length() const;
   base::Optional<uint16_t> GetFirstChar();
+  base::Optional<uint16_t> GetChar(int index);
   base::Optional<double> ToNumber();
 
   bool IsSeqString() const;
