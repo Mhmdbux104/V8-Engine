@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30da4bd9_bb9b8801",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-24T13:03:24Z",
+      "side": 1,
+      "message": "should we skip the currently failing tests on `v8_full_presubmit`?",
+      "revId": "b06a35bf3d90638c56756c626e407d8257bd14ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
