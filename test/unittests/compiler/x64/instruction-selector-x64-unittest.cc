@@ -2224,6 +2224,46 @@ TEST_P(InstructionSelectorSIMDArchShuffleTest, SIMDArchShuffle) {
 INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
                          InstructionSelectorSIMDArchShuffleTest,
                          ::testing::ValuesIn(kArchShuffles));
+
+struct ShuffleConstantInput {
+  uint8_t shuffle_mask[kSimd128Size];
+  uint8_t shuffle_input[kSimd128Size];
+  ArchOpcode arch_opcode;
+};
+
+static constexpr ShuffleConstantInput kShuffleConstantInput[] = {
+    {
+        {16, 1, 2, 3, 17, 4, 5, 6, 18, 7, 8, 9, 19, 10, 11, 12},
+        {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+        kX64I32X4ShiftZeroExtendI8x16,
+    },
+};
+
+using InstructionSelectorSIMDShuffleConstantInputTest =
+    InstructionSelectorTestWithParam<ShuffleConstantInput>;
+
+TEST_P(InstructionSelectorSIMDShuffleConstantInputTest,
+       SIMDShuffleConstantInputTest) {
+  MachineType type = MachineType::Simd128();
+  {
+    // Tests shuffle to packed zero extend optimization
+    StreamBuilder m(this, type, type);
+    auto param = GetParam();
+    const Operator* op = m.machine()->I8x16Shuffle(param.shuffle_mask);
+    Node* const c = m.S128Const(param.shuffle_input);
+    Node* n = m.AddNode(op, c, m.Parameter(0));
+    m.Return(n);
+    Stream s = m.Build();
+    ASSERT_EQ(1U, s.size());
+    EXPECT_EQ(param.arch_opcode, s[0]->arch_opcode());
+    ASSERT_EQ(2U, s[0]->InputCount());
+    EXPECT_EQ(1U, s[0]->OutputCount());
+  }
+}
+
+INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
+                         InstructionSelectorSIMDShuffleConstantInputTest,
+                         ::testing::ValuesIn(kShuffleConstantInput));
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 struct SwizzleConstants {

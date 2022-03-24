@@ -3614,6 +3614,16 @@ bool TryMatchShufps(const uint8_t* shuffle32x4) {
          shuffle32x4[3] > 3;
 }
 
+bool IsSimdZero(Node* node) {
+  auto m = V128ConstMatcher(node);
+  if (m.HasResolvedValue()) {
+    auto imms = m.ResolvedValue().immediate();
+    return std::all_of(imms.begin(), imms.end(), std::logical_not<uint8_t>());
+  }
+
+  return node->opcode() == IrOpcode::kS128Zero;
+}
+
 }  // namespace
 
 void InstructionSelector::VisitI8x16Shuffle(Node* node) {
@@ -3742,6 +3752,13 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
     no_same_as_first = false;
     src0_needs_reg = true;
     imms[imm_count++] = index;
+  } else if (IsSimdZero((node->InputAt(1))) &&
+             wasm::SimdShuffle::TryMatchByteToDwordZeroExtend(shuffle)) {
+    opcode = kX64I32X4ShiftZeroExtendI8x16;
+    is_swizzle = true;
+    no_same_as_first = true;
+    src0_needs_reg = false;
+    imms[imm_count++] = shuffle[0];
   }
   if (opcode == kX64I8x16Shuffle) {
     // Use same-as-first for general swizzle, but not shuffle.
