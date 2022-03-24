@@ -429,6 +429,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab387fad_b7b7eefc",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-24T10:05:06Z",
+      "side": 1,
+      "message": "This also seems to modify in the code generator, doesn\u0027t it affect the register allocator?",
+      "parentUuid": "309758a3_b25fe84a",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
