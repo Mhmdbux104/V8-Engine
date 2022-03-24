@@ -33,6 +33,23 @@
       "message": "rubber stamper, please do your thing. if i click +1, will you do your thing?",
       "revId": "ef516fdc3227f5a7d68475e91739b390b5926f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c47a70_0ec27bf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-24T12:36:16Z",
+      "side": 1,
+      "message": "removing my self-vote, maybe that makes it likelier that the right thing happens",
+      "revId": "ef516fdc3227f5a7d68475e91739b390b5926f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
