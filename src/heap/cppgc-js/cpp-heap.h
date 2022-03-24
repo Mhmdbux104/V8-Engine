@@ -61,6 +61,8 @@ class V8_EXPORT_PRIVATE CppHeap final
 
     const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
     ExtractLastFullGcEvent();
+    const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
+    ExtractLastMinorGcEvent();
     const base::Optional<
         cppgc::internal::MetricRecorder::MainThreadIncrementalMark>
     ExtractLastIncrementalMarkEvent();
