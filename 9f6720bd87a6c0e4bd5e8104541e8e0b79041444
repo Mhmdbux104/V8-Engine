@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c373d3da_d570c81d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-24T10:16:02Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "9f6720bd87a6c0e4bd5e8104541e8e0b79041444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "515815f4_542da6ef",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-24T10:16:02Z",
+      "side": 1,
+      "message": "You should be able to replace this with `DCHECK(bitmap.CheckBit\u003cAccessMode::kAtomic\u003e(start_of_gap));`. Generally you now only clear bits of coalesced entries, so all other bits should already be in place. If we actually need to set something here, then I think we have a bug.",
+      "range": {
+        "startLine": 349,
+        "startChar": 11,
+        "endLine": 349,
+        "endChar": 17
+      },
+      "revId": "9f6720bd87a6c0e4bd5e8104541e8e0b79041444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

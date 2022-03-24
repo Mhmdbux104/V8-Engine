@@ -307,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7c21af_97567965",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-24T10:16:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2b161c4_d82ed9b6",
+      "range": {
+        "startLine": 306,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 21
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb67b24e_2510bcf7",
