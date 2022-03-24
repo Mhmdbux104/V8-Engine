@@ -9,5 +9,8 @@ USE_PYTHON3 = True
 
 def CheckChangeOnCommit(input_api, output_api):
   tests = input_api.canned_checks.GetUnitTestsInDirectory(
-      input_api, output_api, 'unittests', files_to_check=[r'.+_test\.py$'])
+      input_api,
+      output_api,
+      'unittests',
+      files_to_check=[r'.+_test\.py$', r'.+_unittest\.py$'])
   return input_api.RunTests(tests)
