@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6177bc9e_fc598425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "Nice! Some drive-by comments, all optional.",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dffd754d_c4a696d1",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "\u003d nullptr, and \u003d 0 below? Otherwise these could be uninitialized, no?",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94d75500_c02e41c3",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "Same here? And for all these members, could they be const?",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2f8b12_ac48bb26",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "A const ref? Or is the copy intended?",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803d2844_6387ebc9",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "For my future understanding, please consider putting 1,1,0 in named constants.",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8465ba56_19f286c6",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "nit: initialize to -1 or so and DCHECK_NE(-1) on use",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8ab125_ba632716",
+        "filename": "src/maglev/maglev-compilation-unit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "bytecode_(shared_function_info_.GetBytecodeArray())",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3506305c_796c74a4",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T08:03:33Z",
+      "side": 1,
+      "message": "I wonder if this DCHECK is needed - CodeKindCanDeoptimize above already passed, which implies TF || ML.",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
