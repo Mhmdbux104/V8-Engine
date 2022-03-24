@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67f53a1_5a5cf9c1",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce40308_abde3aa1",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94d75500_c02e41c3",
@@ -207,6 +225,24 @@
       "writtenOn": "2022-03-24T08:03:33Z",
       "side": 1,
       "message": "nit: initialize to -1 or so and DCHECK_NE(-1) on use",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20d8aff_3fe0f6c6",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:42:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8465ba56_19f286c6",
       "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
