@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/memory-chunk.h"
@@ -51,8 +52,8 @@ void MemoryAllocator::TearDown() {
   // DCHECK_EQ(0, size_executable_);
   capacity_ = 0;
 
-  if (last_chunk_.IsReserved()) {
-    last_chunk_.Free();
+  if (chunk_at_virtual_memory_limit_.IsReserved()) {
+    chunk_at_virtual_memory_limit_.Free();
   }
 
   code_page_allocator_ = nullptr;
@@ -243,7 +244,6 @@ Address MemoryAllocator::AllocateAlignedMemory(
   VirtualMemory reservation(page_allocator, reserve_size, hint, alignment);
   if (!reservation.IsReserved()) return kNullAddress;
   Address base = reservation.address();
-  size_ += reservation.size();
 
   if (executable == EXECUTABLE) {
     if (!CommitExecutableMemory(&reservation, base, commit_size,
@@ -263,7 +263,6 @@ Address MemoryAllocator::AllocateAlignedMemory(
     // Failed to commit the body. Free the mapping and any partially committed
     // regions inside it.
     reservation.Free();
-    size_ -= reserve_size;
     return kNullAddress;
   }
 
@@ -271,146 +270,164 @@ Address MemoryAllocator::AllocateAlignedMemory(
   return base;
 }
 
-V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
-    size_t reserve_area_size, size_t commit_area_size, Executability executable,
-    BaseSpace* owner) {
-  DCHECK_LE(commit_area_size, reserve_area_size);
-
+MemoryAllocator::MemoryChunkBoundaries MemoryAllocator::ComputeChunkBoundaries(
+    size_t area_size, Executability executable) {
   size_t chunk_size;
-  Heap* heap = isolate_->heap();
+  size_t commit_size;
+  size_t area_start_offset;
+  size_t area_end_offset;
+
+  if (executable == EXECUTABLE) {
+    //             Executable
+    // +----------------------------+<- base aligned with
+    // MemoryChunk::kAlignment |           Header           |
+    // +----------------------------+<- base + CodePageGuardStartOffset
+    // |           Guard            |
+    // +----------------------------+<- area_start_
+    // |           Area             |
+    // +----------------------------+<- area_end_ (area_start + area_size)
+    // |   Committed but not used   |
+    // +----------------------------+<- aligned at OS page boundary
+    // |           Guard            |
+    // +----------------------------+<- base + chunk_size
+
+    chunk_size =
+        ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInCodePage() + area_size +
+                      MemoryChunkLayout::CodePageGuardSize(),
+                  GetCommitPageSize());
+
+    // Size of header (not executable) plus area (executable).
+    commit_size =
+        ::RoundUp(MemoryChunkLayout::CodePageGuardStartOffset() + area_size,
+                  GetCommitPageSize());
+
+    area_start_offset = MemoryChunkLayout::ObjectStartOffsetInCodePage();
+    area_end_offset = area_start_offset + area_size;
+  } else {
+    //           Non-executable
+    // +----------------------------+<- base aligned with
+    // |          Header            |
+    // +----------------------------+<- area_start_ (base + area_start_)
+    // |           Area             |
+    // +----------------------------+<- area_end_ (area_start + area_size)
+    // |  Committed but not used    |
+    // +----------------------------+<- base + chunk_size
+    //
+    DCHECK_EQ(executable, NOT_EXECUTABLE);
+
+    chunk_size =
+        ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() + area_size,
+                  GetCommitPageSize());
+    commit_size =
+        ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInDataPage() + area_size,
+                  GetCommitPageSize());
+
+    area_start_offset = MemoryChunkLayout::ObjectStartOffsetInDataPage();
+    area_end_offset = area_start_offset + area_size;
+  }
+
+  return MemoryChunkBoundaries{
+      chunk_size,
+      commit_size,
+      area_start_offset,
+      area_end_offset,
+  };
+}
+
+V8_EXPORT_PRIVATE base::Optional<MemoryAllocator::MemoryChunkAllocation>
+MemoryAllocator::AllocateChunkRaw(BaseSpace* owner, size_t area_size,
+                                  Executability executable,
+                                  PageSize page_size) {
   Address base = kNullAddress;
   VirtualMemory reservation;
-  Address area_start = kNullAddress;
-  Address area_end = kNullAddress;
+
 #ifdef V8_COMPRESS_POINTERS
   // When pointer compression is enabled, spaces are expected to be at a
   // predictable address (see mkgrokdump) so we don't supply a hint and rely on
   // the deterministic behaviour of the BoundedPageAllocator.
   void* address_hint = nullptr;
 #else
-  void* address_hint =
-      AlignedAddress(heap->GetRandomMmapAddr(), MemoryChunk::kAlignment);
+  void* address_hint = AlignedAddress(isolate_->heap()->GetRandomMmapAddr(),
+                                      MemoryChunk::kAlignment);
 #endif
 
-  //
-  // MemoryChunk layout:
-  //
-  //             Executable
-  // +----------------------------+<- base aligned with MemoryChunk::kAlignment
-  // |           Header           |
-  // +----------------------------+<- base + CodePageGuardStartOffset
-  // |           Guard            |
-  // +----------------------------+<- area_start_
-  // |           Area             |
-  // +----------------------------+<- area_end_ (area_start + commit_area_size)
-  // |   Committed but not used   |
-  // +----------------------------+<- aligned at OS page boundary
-  // | Reserved but not committed |
-  // +----------------------------+<- aligned at OS page boundary
-  // |           Guard            |
-  // +----------------------------+<- base + chunk_size
-  //
-  //           Non-executable
-  // +----------------------------+<- base aligned with MemoryChunk::kAlignment
-  // |          Header            |
-  // +----------------------------+<- area_start_ (base + area_start_)
-  // |           Area             |
-  // +----------------------------+<- area_end_ (area_start + commit_area_size)
-  // |  Committed but not used    |
-  // +----------------------------+<- aligned at OS page boundary
-  // | Reserved but not committed |
-  // +----------------------------+<- base + chunk_size
-  //
+  MemoryChunkBoundaries boundaries =
+      ComputeChunkBoundaries(area_size, executable);
 
+  while (true) {
+    base = AllocateAlignedMemory(boundaries.chunk_size, boundaries.commit_size,
+                                 MemoryChunk::kAlignment, executable,
+                                 address_hint, &reservation);
+    if (base == kNullAddress) return {};
+
+    // We cannot use the last chunk in the address space because we would
+    // overflow when comparing top and limit if this chunk is used for a
+    // linear allocation area.
+    if ((base + boundaries.chunk_size) == 0u) {
+      CHECK(!chunk_at_virtual_memory_limit_.IsReserved());
+      chunk_at_virtual_memory_limit_ = std::move(reservation);
+      UncommitMemory(&chunk_at_virtual_memory_limit_);
+      CHECK(chunk_at_virtual_memory_limit_.IsReserved());
+    } else {
+      break;
+    }
+  }
+
+  size_ += reservation.size();
+
+  // Update executable memory size.
   if (executable == EXECUTABLE) {
-    chunk_size = ::RoundUp(MemoryChunkLayout::ObjectStartOffsetInCodePage() +
-                               reserve_area_size +
-                               MemoryChunkLayout::CodePageGuardSize(),
-                           GetCommitPageSize());
-
-    // Size of header (not executable) plus area (executable).
-    size_t commit_size = ::RoundUp(
-        MemoryChunkLayout::CodePageGuardStartOffset() + commit_area_size,
-        GetCommitPageSize());
-    base =
-        AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
-                              executable, address_hint, &reservation);
-    if (base == kNullAddress) return nullptr;
-    // Update executable memory size.
     size_executable_ += reservation.size();
+  }
 
-    if (Heap::ShouldZapGarbage()) {
+  if (Heap::ShouldZapGarbage()) {
+    if (executable == EXECUTABLE) {
       ZapBlock(base, MemoryChunkLayout::CodePageGuardStartOffset(), kZapValue);
       ZapBlock(base + MemoryChunkLayout::ObjectStartOffsetInCodePage(),
-               commit_area_size, kZapValue);
+               area_size, kZapValue);
+    } else {
+      DCHECK_EQ(executable, NOT_EXECUTABLE);
+      ZapBlock(base,
+               MemoryChunkLayout::ObjectStartOffsetInDataPage() + area_size,
+               kZapValue);
     }
-
-    area_start = base + MemoryChunkLayout::ObjectStartOffsetInCodePage();
-    area_end = area_start + commit_area_size;
-  } else {
-    chunk_size = ::RoundUp(
-        MemoryChunkLayout::ObjectStartOffsetInDataPage() + reserve_area_size,
-        GetCommitPageSize());
-    size_t commit_size = ::RoundUp(
-        MemoryChunkLayout::ObjectStartOffsetInDataPage() + commit_area_size,
-        GetCommitPageSize());
-    base =
-        AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
-                              executable, address_hint, &reservation);
-
-    if (base == kNullAddress) return nullptr;
-
-    if (Heap::ShouldZapGarbage()) {
-      ZapBlock(
-          base,
-          MemoryChunkLayout::ObjectStartOffsetInDataPage() + commit_area_size,
-          kZapValue);
-    }
-
-    area_start = base + MemoryChunkLayout::ObjectStartOffsetInDataPage();
-    area_end = area_start + commit_area_size;
   }
 
   // Use chunk_size for statistics because we assume that  treat reserved but
   // not-yet committed memory regions of chunks as allocated.
-  LOG(isolate_,
-      NewEvent("MemoryChunk", reinterpret_cast<void*>(base), chunk_size));
+  LOG(isolate_, NewEvent("MemoryChunk", reinterpret_cast<void*>(base),
+                         boundaries.chunk_size));
 
-  // We cannot use the last chunk in the address space because we would
-  // overflow when comparing top and limit if this chunk is used for a
-  // linear allocation area.
-  if ((base + chunk_size) == 0u) {
-    CHECK(!last_chunk_.IsReserved());
-    last_chunk_ = std::move(reservation);
-    UncommitMemory(&last_chunk_);
-    size_ -= chunk_size;
-    if (executable == EXECUTABLE) {
-      size_executable_ -= chunk_size;
-    }
-    CHECK(last_chunk_.IsReserved());
-    return AllocateBasicChunk(reserve_area_size, commit_area_size, executable,
-                              owner);
-  }
+  void* chunk_start = reinterpret_cast<void*>(base);
 
-  BasicMemoryChunk* chunk =
-      BasicMemoryChunk::Initialize(heap, base, chunk_size, area_start, area_end,
-                                   owner, std::move(reservation));
-
-  return chunk;
+  return MemoryChunkAllocation{
+      chunk_start,
+      boundaries.chunk_size,
+      base + boundaries.area_start_offset,
+      base + boundaries.area_end_offset,
+      std::move(reservation),
+  };
 }
 
-MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
-                                            size_t commit_area_size,
+MemoryChunk* MemoryAllocator::AllocateChunkForTesting(BaseSpace* space,
+                                                      size_t area_size,
+                                                      Executability executable,
+                                                      PageSize page_size) {
+  return AllocateChunk(space, area_size, executable, page_size);
+}
+
+MemoryChunk* MemoryAllocator::AllocateChunk(BaseSpace* owner, size_t area_size,
                                             Executability executable,
-                                            PageSize page_size,
-                                            BaseSpace* owner) {
-  BasicMemoryChunk* basic_chunk = AllocateBasicChunk(
-      reserve_area_size, commit_area_size, executable, owner);
+                                            PageSize page_size) {
+  base::Optional<MemoryChunkAllocation> chunk_info =
+      AllocateChunkRaw(owner, area_size, executable, page_size);
 
-  if (basic_chunk == nullptr) return nullptr;
+  if (!chunk_info) return nullptr;
 
-  MemoryChunk* chunk = MemoryChunk::Initialize(basic_chunk, isolate_->heap(),
-                                               executable, page_size);
+  MemoryChunk* chunk = new (chunk_info->start)
+      MemoryChunk(owner->heap(), owner, chunk_info->size,
+                  chunk_info->area_start, chunk_info->area_end,
+                  std::move(chunk_info->reservation), executable, page_size);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(chunk);
@@ -552,29 +569,32 @@ void MemoryAllocator::FreePooledChunk(MemoryChunk* chunk) {
 }
 
 Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
-                                    size_t size, Space* owner,
-                                    Executability executable) {
+                                    Space* space, Executability executable) {
+  size_t size =
+      MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space->identity());
   MemoryChunk* chunk = nullptr;
   if (alloc_mode == kUsePool) {
     DCHECK_EQ(size, static_cast<size_t>(
                         MemoryChunkLayout::AllocatableMemoryInMemoryChunk(
-                            owner->identity())));
+                            space->identity())));
     DCHECK_EQ(executable, NOT_EXECUTABLE);
-    chunk = AllocatePagePooled(owner);
+    chunk = AllocatePagePooled(space);
   }
   if (chunk == nullptr) {
-    chunk = AllocateChunk(size, size, executable, PageSize::kRegular, owner);
+    chunk = AllocateChunk(space, size, executable, PageSize::kRegular);
   }
   if (chunk == nullptr) return nullptr;
-  return owner->InitializePage(chunk);
+  return space->InitializePage(chunk);
 }
 
-ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(size_t size,
-                                                    ReadOnlySpace* owner) {
-  BasicMemoryChunk* chunk =
-      AllocateBasicChunk(size, size, NOT_EXECUTABLE, owner);
-  if (chunk == nullptr) return nullptr;
-  return owner->InitializePage(chunk);
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* owner) {
+  size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
+  base::Optional<MemoryChunkAllocation> chunk_info =
+      AllocateChunkRaw(owner, size, NOT_EXECUTABLE, PageSize::kRegular);
+  if (!chunk_info) return nullptr;
+  return new (chunk_info->start) ReadOnlyPage(
+      isolate_->heap(), owner, chunk_info->size, chunk_info->area_start,
+      chunk_info->area_end, std::move(chunk_info->reservation));
 }
 
 std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping>
@@ -586,8 +606,7 @@ MemoryAllocator::RemapSharedPage(
 LargePage* MemoryAllocator::AllocateLargePage(size_t size,
                                               LargeObjectSpace* owner,
                                               Executability executable) {
-  MemoryChunk* chunk =
-      AllocateChunk(size, size, executable, PageSize::kLarge, owner);
+  MemoryChunk* chunk = AllocateChunk(owner, size, executable, PageSize::kLarge);
   if (chunk == nullptr) return nullptr;
   return LargePage::Initialize(isolate_->heap(), chunk, executable);
 }
@@ -608,11 +627,10 @@ MemoryChunk* MemoryAllocator::AllocatePagePooled(Space* owner) {
   if (Heap::ShouldZapGarbage()) {
     ZapBlock(start, size, kZapValue);
   }
-  BasicMemoryChunk* basic_chunk =
-      BasicMemoryChunk::Initialize(isolate_->heap(), start, size, area_start,
-                                   area_end, owner, std::move(reservation));
-  MemoryChunk::Initialize(basic_chunk, isolate_->heap(), NOT_EXECUTABLE,
-                          PageSize::kRegular);
+
+  new (chunk)
+      MemoryChunk(isolate_->heap(), owner, size, area_start, area_end,
+                  std::move(reservation), NOT_EXECUTABLE, PageSize::kRegular);
   size_ += size;
   return chunk;
 }
