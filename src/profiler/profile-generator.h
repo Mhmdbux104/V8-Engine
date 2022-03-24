@@ -6,6 +6,7 @@
 #define V8_PROFILER_PROFILE_GENERATOR_H_
 
 #include <atomic>
+#include <cstdint>
 #include <deque>
 #include <limits>
 #include <map>
@@ -440,6 +441,7 @@ class CpuProfile {
   base::TimeTicks end_time() const { return end_time_; }
   CpuProfiler* cpu_profiler() const { return profiler_; }
   ContextFilter& context_filter() { return context_filter_; }
+  uint32_t id() { return id_; }
 
   void UpdateTicksScale();
 
@@ -469,13 +471,14 @@ class CpuProfile {
 class CpuProfileMaxSamplesCallbackTask : public v8::Task {
  public:
   CpuProfileMaxSamplesCallbackTask(
-      std::unique_ptr<DiscardedSamplesDelegate> delegate)
-      : delegate_(std::move(delegate)) {}
+      std::unique_ptr<DiscardedSamplesDelegate> delegate, uint32_t profiler_id)
+      : delegate_(std::move(delegate)), profiler_id_(profiler_id) {}
 
-  void Run() override { delegate_->Notify(); }
+  void Run() override { delegate_->Notify(profiler_id_); }
 
  private:
   std::unique_ptr<DiscardedSamplesDelegate> delegate_;
+  uint32_t profiler_id_;
 };
 
 class V8_EXPORT_PRIVATE CodeMap {
@@ -540,16 +543,18 @@ class V8_EXPORT_PRIVATE CpuProfilesCollection {
   CpuProfilesCollection& operator=(const CpuProfilesCollection&) = delete;
 
   void set_cpu_profiler(CpuProfiler* profiler) { profiler_ = profiler; }
-  CpuProfilingStatus StartProfiling(
-      const char* title, CpuProfilingOptions options = {},
+  CpuProfilingResult StartProfiling(
+      const char* title = nullptr, CpuProfilingOptions options = {},
       std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
 
-  CpuProfile* StopProfiling(const char* title);
+  CpuProfile* StopProfiling(uint32_t id);
+  bool IsLastProfile(uint32_t id);
+  CpuProfile* Lookup(const char* title);
+
   std::vector<std::unique_ptr<CpuProfile>>* profiles() {
     return &finished_profiles_;
   }
   const char* GetName(Name name) { return resource_names_.GetName(name); }
-  bool IsLastProfile(const char* title);
   void RemoveProfile(CpuProfile* profile);
 
   // Finds a common sampling interval dividing each CpuProfile's interval,
