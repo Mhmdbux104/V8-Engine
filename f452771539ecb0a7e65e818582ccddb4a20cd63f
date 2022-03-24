@@ -16,6 +16,91 @@
       "message": "Friendly ping to PTAL. Thanks very much!",
       "revId": "f452771539ecb0a7e65e818582ccddb4a20cd63f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7534803_02bba1f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:05:11Z",
+      "side": 1,
+      "message": "LGTM from a quick look, Tobias please re-review again too.",
+      "revId": "f452771539ecb0a7e65e818582ccddb4a20cd63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c61fb2c9_8f92fddd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:05:11Z",
+      "side": 1,
+      "message": "nit: StartsWith (not Startswith), also above",
+      "revId": "f452771539ecb0a7e65e818582ccddb4a20cd63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d8d097_60d10c0a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1201,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:05:11Z",
+      "side": 1,
+      "message": "nit: const StringRef\u0026",
+      "revId": "f452771539ecb0a7e65e818582ccddb4a20cd63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7664f0c6_fcd989e8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 6503,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:05:11Z",
+      "side": 1,
+      "message": "nit: \n\n if (!target_ref.IsString()) return NoChange();\n ... // without the `else if`",
+      "revId": "f452771539ecb0a7e65e818582ccddb4a20cd63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc5ee83_72dbfa45",
+        "filename": "src/objects/string.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:05:11Z",
+      "side": 1,
+      "message": "Let\u0027s just move this to the JSCallReducer where it\u0027s used (keep the named constant though).",
+      "revId": "f452771539ecb0a7e65e818582ccddb4a20cd63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
