@@ -64,8 +64,9 @@ class UseMarkingProcessor {
   void PostProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
 
-  void Process(NodeBase* node, const ProcessingState& state) {
-    if (node->properties().can_deopt()) MarkCheckpointNodes(node, state);
+  template <typename NodeT>
+  void Process(NodeT* node, const ProcessingState& state) {
+    MarkCheckpointNodes(node, state);
     for (Input& input : *node) {
       input.node()->mark_use(node->id(), &input);
     }
@@ -101,9 +102,12 @@ class UseMarkingProcessor {
   }
 
  private:
-  void MarkCheckpointNodes(NodeBase* node, const ProcessingState& state) {
+  template <typename NodeT>
+  void MarkCheckpointNodes(
+      NodeT* node, const ProcessingState& state,
+      std::enable_if_t<NodeT::kProperties.can_deopt(), int> = 0) {
     const CompactInterpreterFrameState* checkpoint_state =
-        state.checkpoint()->frame();
+        node->checkpoint()->state;
     int use_id = node->id();
 
     checkpoint_state->ForEachValue(
@@ -111,6 +115,12 @@ class UseMarkingProcessor {
         [use_id](ValueNode* node, interpreter::Register reg) {
           if (node) node->mark_use(use_id, nullptr);
         });
+  }
+  template <typename NodeT>
+  void MarkCheckpointNodes(
+      NodeT* node, const ProcessingState& state,
+      std::enable_if_t<!NodeT::kProperties.can_deopt(), int> = 0) {
+    // no-op
   }
 };
 
