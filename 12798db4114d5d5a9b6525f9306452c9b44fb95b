@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "12798db4114d5d5a9b6525f9306452c9b44fb95b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6598d49_c3f3e264",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-24T17:19:10Z",
+      "side": 1,
+      "message": "Awesome, still have to look at `memory-allocator.cc` a bit later.",
+      "revId": "12798db4114d5d5a9b6525f9306452c9b44fb95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b709bf_26519a1a",
+        "filename": "src/heap/basic-memory-chunk.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-24T17:19:10Z",
+      "side": 1,
+      "message": "Here and in the other ctors: Can we initialize those (to some extend) in regular initializer lists?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "12798db4114d5d5a9b6525f9306452c9b44fb95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d97af20_577f369e",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-24T17:19:10Z",
+      "side": 1,
+      "message": "Should we maybe inline this directly in the 2 callers? It\u0027s not really helping a lot.",
+      "range": {
+        "startLine": 354,
+        "startChar": 18,
+        "endLine": 354,
+        "endChar": 30
+      },
+      "revId": "12798db4114d5d5a9b6525f9306452c9b44fb95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da94e355_8ea49930",
+        "filename": "src/heap/read-only-spaces.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-24T17:19:10Z",
+      "side": 1,
+      "message": "Same here: Can we use `BasicMemoryChunk::Flag::NEVER_EVACUATE | BasicMemoryChunk::READ_ONLY_HEAP` and set that directly?\n\n(Do we need `BasicMemoryChunk::` prefix?)",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 9
+      },
+      "revId": "12798db4114d5d5a9b6525f9306452c9b44fb95b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
