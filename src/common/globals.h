@@ -906,7 +906,9 @@ enum class CompactionSpaceKind {
 
 enum Executability { NOT_EXECUTABLE, EXECUTABLE };
 
-enum PageSize { kRegular, kLarge };
+enum class PageSize { kRegular, kLarge };
+
+enum class ChunkType { kReadOnly, kRegular };
 
 enum class CodeFlushMode {
   kFlushBytecode,

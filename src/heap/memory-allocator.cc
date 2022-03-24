@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/flags/flags.h"
+#include "src/heap/basic-memory-chunk.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/memory-chunk.h"
@@ -271,9 +272,9 @@ Address MemoryAllocator::AllocateAlignedMemory(
   return base;
 }
 
-V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
-    size_t reserve_area_size, size_t commit_area_size, Executability executable,
-    BaseSpace* owner) {
+V8_EXPORT_PRIVATE void* MemoryAllocator::AllocateChunkRaw(
+    BaseSpace* owner, size_t reserve_area_size, size_t commit_area_size,
+    Executability executable, PageSize page_size, ChunkType chunk_type) {
   DCHECK_LE(commit_area_size, reserve_area_size);
 
   size_t chunk_size;
@@ -388,29 +389,47 @@ V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
       size_executable_ -= chunk_size;
     }
     CHECK(last_chunk_.IsReserved());
-    return AllocateBasicChunk(reserve_area_size, commit_area_size, executable,
-                              owner);
+    return AllocateChunkRaw(owner, reserve_area_size, commit_area_size,
+                            executable, page_size, chunk_type);
   }
 
-  BasicMemoryChunk* chunk =
-      BasicMemoryChunk::Initialize(heap, base, chunk_size, area_start, area_end,
-                                   owner, std::move(reservation));
+  void* chunk_start = reinterpret_cast<void*>(base);
 
-  return chunk;
+  switch (chunk_type) {
+    case ChunkType::kReadOnly:
+      return new (chunk_start)
+          BasicMemoryChunk(heap, owner, chunk_size, area_start, area_end,
+                           std::move(reservation));
+
+    case ChunkType::kRegular:
+      return new (chunk_start)
+          MemoryChunk(heap, owner, chunk_size, area_start, area_end,
+                      std::move(reservation), executable, page_size);
+
+    default:
+      UNREACHABLE();
+  }
 }
 
-MemoryChunk* MemoryAllocator::AllocateChunk(size_t reserve_area_size,
+MemoryChunk* MemoryAllocator::AllocateChunkForTesting(BaseSpace* space,
+                                                      size_t reserve_area_size,
+                                                      size_t commit_area_size,
+                                                      Executability executable,
+                                                      PageSize page_size) {
+  return AllocateChunk(space, reserve_area_size, commit_area_size, executable,
+                       page_size);
+}
+
+MemoryChunk* MemoryAllocator::AllocateChunk(BaseSpace* owner,
+                                            size_t reserve_area_size,
                                             size_t commit_area_size,
                                             Executability executable,
-                                            PageSize page_size,
-                                            BaseSpace* owner) {
-  BasicMemoryChunk* basic_chunk = AllocateBasicChunk(
-      reserve_area_size, commit_area_size, executable, owner);
+                                            PageSize page_size) {
+  MemoryChunk* chunk = static_cast<MemoryChunk*>(
+      AllocateChunkRaw(owner, reserve_area_size, commit_area_size, executable,
+                       page_size, ChunkType::kRegular));
 
-  if (basic_chunk == nullptr) return nullptr;
-
-  MemoryChunk* chunk = MemoryChunk::Initialize(basic_chunk, isolate_->heap(),
-                                               executable, page_size);
+  if (chunk == nullptr) return nullptr;
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(chunk);
@@ -552,27 +571,29 @@ void MemoryAllocator::FreePooledChunk(MemoryChunk* chunk) {
 }
 
 Page* MemoryAllocator::AllocatePage(MemoryAllocator::AllocationMode alloc_mode,
-                                    size_t size, Space* owner,
-                                    Executability executable) {
+                                    Space* space, Executability executable) {
+  size_t size =
+      MemoryChunkLayout::AllocatableMemoryInMemoryChunk(space->identity());
   MemoryChunk* chunk = nullptr;
   if (alloc_mode == kUsePool) {
     DCHECK_EQ(size, static_cast<size_t>(
                         MemoryChunkLayout::AllocatableMemoryInMemoryChunk(
-                            owner->identity())));
+                            space->identity())));
     DCHECK_EQ(executable, NOT_EXECUTABLE);
-    chunk = AllocatePagePooled(owner);
+    chunk = AllocatePagePooled(space);
   }
   if (chunk == nullptr) {
-    chunk = AllocateChunk(size, size, executable, PageSize::kRegular, owner);
+    chunk = AllocateChunk(space, size, size, executable, PageSize::kRegular);
   }
   if (chunk == nullptr) return nullptr;
-  return owner->InitializePage(chunk);
+  return space->InitializePage(chunk);
 }
 
-ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(size_t size,
-                                                    ReadOnlySpace* owner) {
-  BasicMemoryChunk* chunk =
-      AllocateBasicChunk(size, size, NOT_EXECUTABLE, owner);
+ReadOnlyPage* MemoryAllocator::AllocateReadOnlyPage(ReadOnlySpace* owner) {
+  size_t size = MemoryChunkLayout::AllocatableMemoryInMemoryChunk(RO_SPACE);
+  BasicMemoryChunk* chunk = static_cast<BasicMemoryChunk*>(
+      AllocateChunkRaw(owner, size, size, NOT_EXECUTABLE, PageSize::kRegular,
+                       ChunkType::kReadOnly));
   if (chunk == nullptr) return nullptr;
   return owner->InitializePage(chunk);
 }
@@ -587,7 +608,7 @@ LargePage* MemoryAllocator::AllocateLargePage(size_t size,
                                               LargeObjectSpace* owner,
                                               Executability executable) {
   MemoryChunk* chunk =
-      AllocateChunk(size, size, executable, PageSize::kLarge, owner);
+      AllocateChunk(owner, size, size, executable, PageSize::kLarge);
   if (chunk == nullptr) return nullptr;
   return LargePage::Initialize(isolate_->heap(), chunk, executable);
 }
@@ -608,11 +629,10 @@ MemoryChunk* MemoryAllocator::AllocatePagePooled(Space* owner) {
   if (Heap::ShouldZapGarbage()) {
     ZapBlock(start, size, kZapValue);
   }
-  BasicMemoryChunk* basic_chunk =
-      BasicMemoryChunk::Initialize(isolate_->heap(), start, size, area_start,
-                                   area_end, owner, std::move(reservation));
-  MemoryChunk::Initialize(basic_chunk, isolate_->heap(), NOT_EXECUTABLE,
-                          PageSize::kRegular);
+
+  new (chunk)
+      MemoryChunk(isolate_->heap(), owner, size, area_start, area_end,
+                  std::move(reservation), NOT_EXECUTABLE, PageSize::kRegular);
   size_ += size;
   return chunk;
 }

@@ -352,8 +352,8 @@ void PagedSpace::ShrinkImmortalImmovablePages() {
 }
 
 Page* PagedSpace::AllocatePage() {
-  return heap()->memory_allocator()->AllocatePage(
-      MemoryAllocator::kRegular, AreaSize(), this, executable());
+  return heap()->memory_allocator()->AllocatePage(MemoryAllocator::kRegular,
+                                                  this, executable());
 }
 
 Page* PagedSpace::Expand() {
