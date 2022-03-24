@@ -28,6 +28,7 @@ enum StateTag : int;
 
 using NativeObject = void*;
 using SnapshotObjectId = uint32_t;
+using ProfilerId = uint32_t;
 
 struct CpuProfileDeoptFrame {
   int script_id;
@@ -274,14 +275,26 @@ enum class CpuProfilingStatus {
 };
 
 /**
+ * Result from StartProfiling returning the Profiling Status, and
+ * id of the started profiler, or 0 if profiler is not started
+ */
+struct CpuProfilingResult {
+  ProfilerId id;
+  CpuProfilingStatus status;
+};
+
+/**
  * Delegate for when max samples reached and samples are discarded.
  */
 class V8_EXPORT DiscardedSamplesDelegate {
  public:
-  DiscardedSamplesDelegate() {}
+  DiscardedSamplesDelegate() = default;
 
   virtual ~DiscardedSamplesDelegate() = default;
   virtual void Notify() = 0;
+  // TODO(nicodubus@fb.com) once blink is migrated to using uint32_t id,
+  // remove Notify() implementation in favour of below.
+  virtual void Notify(ProfilerId id) { Notify(); }
 };
 
 /**
@@ -381,6 +394,14 @@ class V8_EXPORT CpuProfiler {
       std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
 
   /**
+   * Starts collecting a CPU profile. Several profiles may be collected at once.
+   * Generates an anonymous profiler, without a String identifier.
+   */
+  CpuProfilingResult StartProfiling(
+      CpuProfilingOptions options,
+      std::unique_ptr<DiscardedSamplesDelegate> delegate = nullptr);
+
+  /**
    * Starts profiling with the same semantics as above, except with expanded
    * parameters.
    *
@@ -407,6 +428,11 @@ class V8_EXPORT CpuProfiler {
    * If the title given is empty, finishes the last profile started.
    */
   CpuProfile* StopProfiling(Local<String> title);
+
+  /**
+   * Stops collecting CPU profile with a given id and returns it.
+   */
+  CpuProfile* StopProfiling(ProfilerId id);
 
   /**
    * Generate more detailed source positions to code objects. This results in
