@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5c64eb_593a275f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:24:59Z",
+      "side": 1,
+      "message": "Okay, I\u0027ve removed the static assert to make our MSVC bots happy. They seem to dislike the std::vector member as well. ",
+      "revId": "ee5bcb55464c1d8a72b3f35fd86183398d95bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
