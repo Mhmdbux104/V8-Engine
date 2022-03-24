@@ -47,6 +47,10 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   };
   using Flags = base::Flags<Flag>;
 
+  // Max string length for inlining entire match sequence for
+  // String.prototype.startsWith.
+  static constexpr int kMaxInlineMatchSequence = 10;
+
   JSCallReducer(Editor* editor, JSGraph* jsgraph, JSHeapBroker* broker,
                 Zone* temp_zone, Flags flags)
       : AdvancedReducer(editor),
