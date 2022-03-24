@@ -369,6 +369,13 @@ CppHeap::MetricRecorderAdapter::ExtractLastFullGcEvent() {
   return res;
 }
 
+const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
+CppHeap::MetricRecorderAdapter::ExtractLastMinorGcEvent() {
+  // Minor GC does not support nesting in full GCs, so it uses the same events
+  // as for full cycles.
+  return ExtractLastFullGcEvent();
+}
+
 const base::Optional<cppgc::internal::MetricRecorder::MainThreadIncrementalMark>
 CppHeap::MetricRecorderAdapter::ExtractLastIncrementalMarkEvent() {
   auto res = std::move(last_incremental_mark_event_);
