@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ce40308_abde3aa1",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:17:09Z",
+      "side": 1,
+      "message": "Label: ack. The index: right, could we guard that assumption (init to -1 and DCHECK later)?",
+      "parentUuid": "2be0023f_dc372642",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94d75500_c02e41c3",
         "filename": "src/maglev/maglev-code-gen-state.h",
         "patchSetId": 4
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "As above, these aren\u0027t pointers.",
       "parentUuid": "94d75500_c02e41c3",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57910f1f_9af1e577",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-24T09:17:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "903d93a9_412b63c0",
       "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
