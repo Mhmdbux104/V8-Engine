@@ -16,6 +16,23 @@
       "message": "An update: since finalizable objects need to preserve their headers, the new patchset defers verification till page finalization.",
       "revId": "df74af6b4b0031a12e5ca64aa08e4b7022e46a85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134f8a18_714bf12d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-24T13:52:27Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "df74af6b4b0031a12e5ca64aa08e4b7022e46a85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
