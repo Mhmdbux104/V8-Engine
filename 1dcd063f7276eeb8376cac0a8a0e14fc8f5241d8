@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "376d34fd_27ff7283",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-24T20:57:18Z",
+      "side": 1,
+      "message": "Didnn\u0027t want to take credit, per review that TODO is going to be addressed in that review. \nAdded Nico in Co-Author in the description :)",
+      "parentUuid": "5da9618e_3315e441",
+      "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e62309a5_4b68597a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bac4d4_cc76b112",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-24T20:57:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e62309a5_4b68597a",
+      "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf996447_e2c0ce02",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-03-24T19:55:17Z",
       "side": 1,
       "message": "Would it be worth encapsulating this in an opaque wrapper type, e.g. |v8::ProfilerId|? That way, embedders wouldn\u0027t take any dependency on the underlying type.",
+      "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0ea4fd_40d9ede3",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-24T20:57:18Z",
+      "side": 1,
+      "message": "Sounds good !",
+      "parentUuid": "cf996447_e2c0ce02",
       "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
