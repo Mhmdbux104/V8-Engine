@@ -24,6 +24,36 @@ uint32_t StringTableKey::hash() const {
   return Name::HashBits::decode(raw_hash_field_);
 }
 
+// static
+unsigned int StringForwardingTable::BlockForIndex(
+    int index, unsigned int* index_in_block) {
+  DCHECK_GE(index, 0);
+  // The block is the leftmost set bit of the index, corrected by the size
+  // of the first block.
+  const uint32_t block =
+      kBitsPerInt -
+      base::bits::CountLeadingZeros(
+          static_cast<unsigned int>(index + kInitialBlockSize)) -
+      kInitialBlockSizeHighestBit - 1;
+  *index_in_block = IndexInBlock(index, block);
+  return block;
+}
+
+// static
+unsigned int StringForwardingTable::IndexInBlock(int index,
+                                                 unsigned int block) {
+  DCHECK_GE(index, 0);
+  // Clear out the leftmost set bit (the block) to get the index within the
+  // block.
+  return static_cast<unsigned int>(index + kInitialBlockSize) &
+         ~(1u << (block + kInitialBlockSizeHighestBit));
+}
+
+// static
+unsigned int StringForwardingTable::CapacityForBlock(unsigned int block) {
+  return 1u << (block + kInitialBlockSizeHighestBit);
+}
+
 }  // namespace internal
 }  // namespace v8
 
