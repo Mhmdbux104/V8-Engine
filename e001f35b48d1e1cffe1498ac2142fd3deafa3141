@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2be0023f_dc372642",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:14:32Z",
+      "side": 1,
+      "message": "this isn\u0027t a Label pointer, it\u0027s the Label itself -- and the assumption is that index isn\u0027t used until it\u0027s set by the translation array building.",
+      "parentUuid": "dffd754d_c4a696d1",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94d75500_c02e41c3",
         "filename": "src/maglev/maglev-code-gen-state.h",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-03-24T08:03:33Z",
       "side": 1,
       "message": "Same here? And for all these members, could they be const?",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903d93a9_412b63c0",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:14:32Z",
+      "side": 1,
+      "message": "As above, these aren\u0027t pointers.",
+      "parentUuid": "94d75500_c02e41c3",
       "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e8a423_167ea2e0",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:14:32Z",
+      "side": 1,
+      "message": "definitely not needed, good catch!",
+      "parentUuid": "1f2f8b12_ac48bb26",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "803d2844_6387ebc9",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-03-24T08:03:33Z",
       "side": 1,
       "message": "For my future understanding, please consider putting 1,1,0 in named constants.",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73e22ce9_59dbf769",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803d2844_6387ebc9",
       "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98be016d_67ce3aff",
+        "filename": "src/maglev/maglev-compilation-unit.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce8ab125_ba632716",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3506305c_796c74a4",
@@ -133,6 +223,24 @@
       "writtenOn": "2022-03-24T08:03:33Z",
       "side": 1,
       "message": "I wonder if this DCHECK is needed - CodeKindCanDeoptimize above already passed, which implies TF || ML.",
+      "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4e5635d_136be4e0",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-24T09:14:32Z",
+      "side": 1,
+      "message": "Yeah good point, I\u0027ll remove it.",
+      "parentUuid": "3506305c_796c74a4",
       "revId": "e001f35b48d1e1cffe1498ac2142fd3deafa3141",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
