@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74465497_2f33cc84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1b8b590_a228a47e",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 47
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "751e2b97_b27526b9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -76,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf03fb06_38fc105b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "TryObjectHeaderFromInnerAddress is generally not thread-safe and cannot be called when incremental marking or sweeping is in progress. I\u0027ve added a comment about it.",
+      "parentUuid": "751e2b97_b27526b9",
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "361f8dd0_edb25dc8",
@@ -89,6 +131,30 @@
       "writtenOn": "2022-03-23T21:52:20Z",
       "side": 1,
       "message": "nit: Let\u0027s add a comment while you are here that this essentially checks that no other bits are set in the range [prev_, raw_header[.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf7beab_4a72d511",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "361f8dd0_edb25dc8",
       "range": {
         "startLine": 57,
         "startChar": 6,
@@ -217,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a337c82_ceb7d5d1",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Good idea, done!",
+      "parentUuid": "3f3ccc60_e69b6fc8",
+      "range": {
+        "startLine": 306,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 21
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb67b24e_2510bcf7",
@@ -230,6 +320,30 @@
       "writtenOn": "2022-03-23T22:50:58Z",
       "side": 1,
       "message": "This one can also cause a temporarily inconsistent state, that can also be avoided by checking if `begin !\u003d start_of_gap`.\n(Is this also what Michael was referring to?)",
+      "range": {
+        "startLine": 313,
+        "startChar": 13,
+        "endLine": 313,
+        "endChar": 21
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c65aae1_063d2a01",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb67b24e_2510bcf7",
       "range": {
         "startLine": 313,
         "startChar": 13,
@@ -287,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03470a70_92e20ed0",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "0c1a0826_e8f78e0b",
+      "range": {
+        "startLine": 325,
+        "startChar": 13,
+        "endLine": 325,
+        "endChar": 19
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6dcb92d_441d87b3",
@@ -334,6 +472,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa122a4_c0629df0",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3baff624_af368f4e",
+      "range": {
+        "startLine": 337,
+        "startChar": 11,
+        "endLine": 337,
+        "endChar": 17
+      },
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea62fba_c254b540",
@@ -365,6 +527,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "aea62fba_c254b540",
+      "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b858ba_c4ae59fd",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-24T09:56:34Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2e9d8666_4ba47a9d",
       "revId": "3a5ae4721780de89cb1bbcb98dfe927f527f8e69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
