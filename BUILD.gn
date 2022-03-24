@@ -555,8 +555,10 @@ assert(!cppgc_enable_caged_heap || v8_current_cpu == "x64" ||
            v8_current_cpu == "arm64" || v8_current_cpu == "loong64",
        "CppGC caged heap requires 64bit platforms")
 
-assert(!cppgc_enable_young_generation || cppgc_enable_caged_heap,
-       "Young generation in CppGC requires caged heap")
+if (!cppgc_enable_caged_heap) {
+  # Young generation in CppGC requires caged heap.
+  cppgc_enable_young_generation = false
+}
 
 if (v8_enable_single_generation == true) {
   assert(
