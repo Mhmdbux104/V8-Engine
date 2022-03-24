@@ -69,6 +69,24 @@
       "parentUuid": "3e9f8dd0_f460710e",
       "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7518072d_a533ca13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2022-03-24T14:47:40Z",
+      "side": 1,
+      "message": "All great points, and thanks for the detailed explanations! It sounds like a lot of this discussion comes down to a difference of opinion: you prefer to do more work in external scripts, and I prefer making changes within V8 itself. However, there\u0027s an especially important fact: you\u0027re actually doing stuff, while I\u0027m not 😊. So getting back to the first word of my first comment: thanks for working on this!\n\n(By the way, my opinions are just opinions; I have no vote to approve or block changes since my name isn\u0027t in any of the relevant OWNERS files.)",
+      "parentUuid": "51dbc0a3_b5e0b0c3",
+      "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
