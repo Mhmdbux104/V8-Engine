@@ -51,6 +51,24 @@
       "parentUuid": "2cac6153_471aa80e",
       "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51dbc0a3_b5e0b0c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-03-24T13:14:48Z",
+      "side": 1,
+      "message": "1. I agree and will look into that.\n\n2. I like the idea of weights, but I\u0027d rather apply the weights to the hints themselves, rather than the counts. I think adding weights to each profile\u0027s hints to mark importance would be useful work for the future. I don\u0027t really see what we gain from adding the weights to the counts themselves if we can store the branches in v8.log as you suggest for 1.\nIn general, mixing the counts makes the decision path more unknown and less configurable as conflicts arise for different reasons and decisions for resolution are taken out of our hands.\nThe threshold values currently passed to get_hints.py already act as a kind of weighting for length of run, though it\u0027s not that simple. A benchmark could run for a longer time but just so happens to use a certain branch more frequently than another benchmark, and vice versa, meaning that any weighting will only help for certain branches, while making others worse. Viewing the branch decisions of one profile as equal/weighted to another allows more precise decisions to be made. If we still want to combine the counts that we can simply concatenate the files prior to passing to get_hints.py as the summing of counts is retained there.\n\n3. To me, extracting this logic into external scripts makes it easier to use, as all of the options and reading of multiple files can be done outside of the V8 build process proper, this also makes development and experimentation of it easier. \n\n4. I think a separation of hints and block counts is useful as the block counts are a simple trace that is used to produce the hints. The close tying of the block counts with the hints makes it harder for us to use additional information or control flow data to produce more accurate hints or configure their selection in a way that suits us best at that moment. Separating the hints from the counts gives us a way to feed V8 these hints, without necessarily relying on the block counts at all. Producing the hints before building V8 also much reduces the size of the file being fed to V8. If we need to feed in the block counts to V8, then we can do so as we did before, there is nothing stopping the counts and hints being stored in and read from the same file.\nRegarding your suggestions for future development:\n- Using the greatest to-be-deferred block count: Looking at the source code (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/schedule.cc;l\u003d423?q\u003dschedule.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F), it appears that a deferred mark will only propagate if all predecessors (excluding loop back edges) are also deferred, in which case we have already made a decision that that path will be deferred, and so it appears that these hint decisions are safe to be made locally.\n- Avoiding loop exits: This is internal logic not reliant on the counts.\n- Comparing to the manual hints: This decision simply relies on giving the hint a weighting/importance value that we can easily attach to each hint produced by get_hints.py and combine_hints.py.\n- Visiting blocks in order of count: This looks like a possibly useful idea, though it is separate from the hints and so the counts can be read in again if useful.\n- Merge block tie breaker: This is a re-use of the hints, not the counts.\n\n\n5. Assuming that matching the behaviour would help because of the existing weights that people hold for different benchmarks, and thus profiles, we can use those weights in combine_hints.py in the way I mentioned in 2. I do not really see how else the user gains from closely matching Clang\u0027s behaviour in this way. I understand that it may be wise to follow their decision in summing the counts, but we should look at the pros and cons for us first.",
+      "parentUuid": "3e9f8dd0_f460710e",
+      "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
