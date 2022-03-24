@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da9618e_3315e441",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-03-24T19:55:17Z",
+      "side": 1,
+      "message": "Might want to update that TODO :)",
+      "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e62309a5_4b68597a",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-03-24T19:55:17Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this? Can we not associate the |DiscardedSamplesDelegate| with the profiler internally?",
+      "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf996447_e2c0ce02",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2022-03-24T19:55:17Z",
+      "side": 1,
+      "message": "Would it be worth encapsulating this in an opaque wrapper type, e.g. |v8::ProfilerId|? That way, embedders wouldn\u0027t take any dependency on the underlying type.",
+      "revId": "1dcd063f7276eeb8376cac0a8a0e14fc8f5241d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
