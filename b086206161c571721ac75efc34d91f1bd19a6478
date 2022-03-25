@@ -16,6 +16,24 @@
       "message": "Hi Michael,\nI just wanted to confirm that py2 is no longer supported by V8 tools and py3 must be used going forward?",
       "revId": "b086206161c571721ac75efc34d91f1bd19a6478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe83ffc_c1ee47cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-25T14:05:32Z",
+      "side": 1,
+      "message": "Correct. Current beta/stable still support it, but from now on on main branch we won\u0027t support it any longer, and python2 executables might vanish from bots any time now.",
+      "parentUuid": "3d1c4527_422218fb",
+      "revId": "b086206161c571721ac75efc34d91f1bd19a6478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
