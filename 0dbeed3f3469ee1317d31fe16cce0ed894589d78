@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e45eb82_688d96cb",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T16:21:57Z",
+      "side": 1,
+      "message": "Ugh, thanks for highlighting this.\n\nI have mixed experience with the filter as it really only helps when location is super contended. Even in the case of HoH I think it\u0027s probably worse than without it. We can try this in a micro benchmark.",
+      "parentUuid": "b40d9586_cd7b50ea",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 4
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "618a18af_ce1a24dc",
@@ -365,6 +389,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4c3828_b94fbadc",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T16:21:57Z",
+      "side": 1,
+      "message": "There\u0027s negative implications on concurrent/parallel marking for it here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/flags/flag-definitions.h;l\u003d1322?q\u003dtrack_retaining_path\u0026ss\u003dchromium.\n\nReworked this into a local flag with DCHECKs close-by in the ctor.",
+      "parentUuid": "4282a843_d49e0056",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2bdef4_b2cb9eb9",
@@ -483,6 +531,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c848c50_88a04168",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T16:21:57Z",
+      "side": 1,
+      "message": "Felt similarly about the value we\u0027d get which is why I think it\u0027s okay this way.",
+      "parentUuid": "5afdfc24_a73fe4cc",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a6bcf3_e5dcff02",
@@ -544,6 +616,30 @@
       "side": 1,
       "message": "Ack. My concern wasn\u0027t the compiler (which already was clearly fine with it) but that it would be confusing. What if we renamed this field to `concurrent_unified_heap_marking_state_`?",
       "parentUuid": "8e1a7728_f8b67bd7",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b1de86_af294ff6",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T16:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab12391c_b8e6fc55",
       "range": {
         "startLine": 113,
         "startChar": 26,

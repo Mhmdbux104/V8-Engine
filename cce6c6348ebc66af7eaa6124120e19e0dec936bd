@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa4a1da_fd6ed5c6",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T16:21:57Z",
+      "side": 1,
+      "message": "We generally add these things when needed.",
+      "parentUuid": "2133e5a2_ae9edfa3",
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75aebc3_7a57e24a",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-03-25T14:38:05Z",
       "side": 1,
       "message": "DCHECK_NOT_NULL before using?\n(We shouldn\u0027t get here for detached heaps, but it wouldn\u0027t hurt to verify)",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf64258_e950e276",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T16:21:57Z",
+      "side": 1,
+      "message": "Not super excited about `DCHECK_NOT_NULL()` in hot paths. I\u0027d like to avoid them if possible as we anyways get a useful crash for debugging and it avoids slowing down DCHECK builds unnecessarily.\n\nHow about adding a comment for all of the supposedly non-null fields in here and just remove the `DCHECK_NOT_NULL()` macros?",
+      "parentUuid": "f75aebc3_7a57e24a",
       "range": {
         "startLine": 47,
         "startChar": 6,
