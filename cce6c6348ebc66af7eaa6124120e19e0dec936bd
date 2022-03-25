@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2133e5a2_ae9edfa3",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-03-25T15:46:52Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this operation also support an atomic mode, for completeness? I understand it\u0027s not needed now as we only clear the markbit non-atomically.",
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f75aebc3_7a57e24a",
         "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
         "patchSetId": 16
