@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b4b57c_c76b1da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-25T14:38:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75aebc3_7a57e24a",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-25T14:38:05Z",
+      "side": 1,
+      "message": "DCHECK_NOT_NULL before using?\n(We shouldn\u0027t get here for detached heaps, but it wouldn\u0027t hurt to verify)",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40d9586_cd7b50ea",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-25T14:38:05Z",
+      "side": 1,
+      "message": "That\u0027s actually exactly what we do in Oilpan:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/heap-object-header.h;drc\u003d84381094582674b84f45dbe231df5d599e43b668;l\u003d286",
+      "parentUuid": "c53c4388_56113b76",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 4
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "618a18af_ce1a24dc",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Setting the bit on destruction (clearing a node) is non-atomic and should probably stay like that to cover potential races.",
       "parentUuid": "618a18af_ce1a24dc",
+      "range": {
+        "startLine": 686,
+        "startChar": 7,
+        "endLine": 686,
+        "endChar": 18
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacdd550_dee12aa3",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-25T14:38:05Z",
+      "side": 1,
+      "message": "Ack. didn\u0027t see the call from `ClearImplFields` on code search last time I checked.",
+      "parentUuid": "703b8061_97b8f47e",
       "range": {
         "startLine": 686,
         "startChar": 7,
@@ -411,6 +459,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afdfc24_a73fe4cc",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-25T14:38:05Z",
+      "side": 1,
+      "message": "Ack.\n\nYes, I was thinking of having a virtual `Publish()` somewhere. However, in Oilpan the marking state is not owned by the visitor. If we assume that the visitor is users\u0027 way of adding worklists, we could add a `PublishAdditionalWorklists()` call to the visitor, but that feels very backwards and undesirable.",
+      "parentUuid": "72269bf0_634210d5",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54a6bcf3_e5dcff02",
@@ -448,6 +520,30 @@
       "side": 1,
       "message": "UnifiedHeapMarkingVisitorBase only keeps the reference which is provided by the actual implementation. Compilers seem to be fine with the naming/scoping.",
       "parentUuid": "54a6bcf3_e5dcff02",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab12391c_b8e6fc55",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-25T14:38:05Z",
+      "side": 1,
+      "message": "Ack. My concern wasn\u0027t the compiler (which already was clearly fine with it) but that it would be confusing. What if we renamed this field to `concurrent_unified_heap_marking_state_`?",
+      "parentUuid": "8e1a7728_f8b67bd7",
       "range": {
         "startLine": 113,
         "startChar": 26,
