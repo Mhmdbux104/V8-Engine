@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d40b9134_1b49ce08",
+        "filename": "src/codegen/mips64/register-mips64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-25T16:58:06Z",
+      "side": 1,
+      "message": "IIUC the whole point of ClobberDoubleRegisters() is to ensure that TurboFan saves live float registers across runtime calls. Given that V8 uses ALLOCATABLE_DOUBLE_REGISTERS macro to define a list of allocatable registers, I\u0027m not sure we need yet another macro.\nIt\u0027s very confusing why f28 and f30 are included into one list but not into the other.",
+      "parentUuid": "2d056dc3_ac8ed7db",
+      "revId": "3734a57726503b9af642ffad1b01dc2359689191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ded49bf_ca9591b4",
         "filename": "src/execution/clobber-registers.cc",
         "patchSetId": 4
