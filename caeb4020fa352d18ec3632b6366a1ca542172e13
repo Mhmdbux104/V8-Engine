@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53003dcb_8cd68806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-25T20:21:13Z",
+      "side": 1,
+      "message": "Hi Camillo, Toon !\n\nCould you please help review this CL that enables manipulating CpuProfile with their primitive Ids instead of a v8::String that is problematic during Disposal of the profiler. \n\nThis will API will be used with https://chromium-review.googlesource.com/c/chromium/src/+/3546760",
+      "revId": "caeb4020fa352d18ec3632b6366a1ca542172e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ea9ccb_6c4fffcb",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 955,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-25T20:21:13Z",
+      "side": 1,
+      "message": "Does this assumption hold true if the Profiler is collected from GC ?",
+      "revId": "caeb4020fa352d18ec3632b6366a1ca542172e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbee4d22_509d7b2f",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-25T20:21:13Z",
+      "side": 1,
+      "message": "Does this assumption hold true if the Profiler is collected from GC ?",
+      "revId": "caeb4020fa352d18ec3632b6366a1ca542172e13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
