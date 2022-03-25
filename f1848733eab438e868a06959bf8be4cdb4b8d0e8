@@ -16,6 +16,29 @@
       "message": "Here is the benchmark result from the reported issue.\nBenchmark code:\n```\nconst str \u003d \"notusingthefirstletteroftheenglishlexicon\";\n\nlet start \u003d performance.now();\nfor (let i \u003d 0; i \u003c 1e8; i++) {\n  str.includes(\"a\");\n}\nlet end \u003d performance.now();\nprint(\"Includes: \", end - start);\n\nstart \u003d performance.now();\nfor (let i \u003d 0; i \u003c 1e8; i++) {\n  str.indexOf(\"a\");\n}\nend \u003d performance.now();\nprint(\"IndexOf: \", end - start);\n\n```\nBenchmark result:\nBefore:\n```\nIncludes:  14131.57\nIndexOf:  46.31\n```\nAfter:\n```\nIncludes:  55.61\nIndexOf:  46.315\n```\nString#includes is much faster than before and is nearly as fast as String#indexOf\nnow.",
       "revId": "f1848733eab438e868a06959bf8be4cdb4b8d0e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61bf2de_5913b95e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5216,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-25T12:19:58Z",
+      "side": 1,
+      "message": "How about using `simplified()-\u003eBooleanNot()` instead of select? It\u0027s simpler and likely more efficient.",
+      "range": {
+        "startLine": 5216,
+        "startChar": 11,
+        "endLine": 5216,
+        "endChar": 59
+      },
+      "revId": "f1848733eab438e868a06959bf8be4cdb4b8d0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
