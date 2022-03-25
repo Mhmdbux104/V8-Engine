@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a51d740_8e0662d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502478
+      },
+      "writtenOn": "2022-03-25T12:02:34Z",
+      "side": 1,
+      "message": "Moin Stephen,\n\nwe discussed the issue with the V8 team here at Arm (I am more involved with Chromium). We have this one on PAC and BTI in V8, see https://docs.google.com/document/d/1U13TcWthAXR0BDkI4TmgGlQmuKrX4Ptp0C7ob-PlO8A/edit#heading\u003dh.s6qmr4ktilv7 \n\nFurthermore, we have some general documentation on PAC, BTI and the type of attacks they prevent, see https://developer.arm.com/documentation/102433/latest/ .\n\nIs that what you are looking for?\n\nBest Regards,\nAndré",
+      "revId": "7b27dbc2433029cbb2d6e52612fdf6125e3b54b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63b8657e_3304d5d1",
@@ -65,6 +82,30 @@
       "writtenOn": "2022-03-25T10:00:59Z",
       "side": 1,
       "message": "isn\u0027t build_with_chromium always true if v8_control_flow_integrity is true?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 12,
+        "endLine": 1049,
+        "endChar": 31
+      },
+      "revId": "7b27dbc2433029cbb2d6e52612fdf6125e3b54b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068fd7b0_bad8ca33",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1502478
+      },
+      "writtenOn": "2022-03-25T12:02:34Z",
+      "side": 1,
+      "message": "v8_control_flow_integrity is an configuration-parameter of V8 and can be enabled by the user even if not compiling with Chromium, see https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/BUILD.gn#283",
+      "parentUuid": "63b8657e_3304d5d1",
       "range": {
         "startLine": 1049,
         "startChar": 12,
