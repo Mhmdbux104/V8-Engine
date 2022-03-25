@@ -305,8 +305,7 @@ void StraightForwardRegisterAllocator::AllocateRegisters(Graph* graph) {
   }
 }
 
-void StraightForwardRegisterAllocator::UpdateInputUse(uint32_t use,
-                                                      const Input& input) {
+void StraightForwardRegisterAllocator::UpdateUse(const Input& input) {
   ValueNode* node = input.node();
 
   // The value was already cleared through a previous input.
@@ -328,10 +327,23 @@ void StraightForwardRegisterAllocator::UpdateInputUse(uint32_t use,
   }
 }
 
+void StraightForwardRegisterAllocator::UpdateUse(
+    const CheckpointUse& checkpoint_use) {
+  const CompactInterpreterFrameState* checkpoint_state =
+      checkpoint_use.checkpoint->state;
+  int index = 0;
+  checkpoint_state->ForEachValue(
+      *compilation_unit_,
+      [checkpoint_use, &index](ValueNode* node, interpreter::Register reg) {
+        if (node) node->set_next_use(checkpoint_use.next_use_ids[index++]);
+      });
+}
+
 void StraightForwardRegisterAllocator::AllocateNode(Node* node) {
   for (Input& input : *node) AssignInput(input);
   AssignTemporaries(node);
-  for (Input& input : *node) UpdateInputUse(node->id(), input);
+  for (Input& input : *node) UpdateUse(input);
+  if (node->properties().can_deopt()) UpdateUse(*node->checkpoint_use());
 
   if (node->properties().is_call()) SpillAndClearRegisters();
   // TODO(verwaest): This isn't a good idea :)
@@ -474,7 +486,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
                                                            BasicBlock* block) {
   for (Input& input : *node) AssignInput(input);
   AssignTemporaries(node);
-  for (Input& input : *node) UpdateInputUse(node->id(), input);
+  for (Input& input : *node) UpdateUse(input);
 
   if (node->properties().is_call()) SpillAndClearRegisters();
 
@@ -487,9 +499,7 @@ void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
         Input& input = phi->input(block->predecessor_id());
         input.InjectAllocated(input.node()->allocation());
       }
-      for (Phi* phi : *phis) {
-        UpdateInputUse(phi->id(), phi->input(block->predecessor_id()));
-      }
+      for (Phi* phi : *phis) UpdateUse(phi->input(block->predecessor_id()));
     }
   }
 
