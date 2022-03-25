@@ -122,6 +122,54 @@
       },
       "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bea72f5b_829916b0",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T17:44:24Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s instead add a DCHECK_IMPLIES in the ctor that if the heap is not null then so does the marking state. wdyt? Since these are const fields are think it would be good enough.\n\u003e \nDone\n\n\u003e As for the other DCHECKs, how hot do you think this path will be?  I assume the traffic here will be much lower compared to the marking paths for regular objects, and even those have DCHECKs in them in Oilpan (see MarkingStateBase::MarkAndPush for example).\n\nIndeed. \n\nIMHO, I think that DCHECKs slowing down fast paths is generally unavoidable. I\u0027d like to avoid it where possible which is the cases for `DCHECK_NOT_NULL()` with an immediate deref afterwards. There\u0027s no real information gained here as we would either crash in a `DCHECK` or in the deref afterwards. The `DCHECK` doesn\u0027t provide documentation as clearly the deref also expects a non-null value.\n\nSlightly different is a `DCHECK_NOT_NULL()` where the value is stored for later use. I don\u0027t favor them but I can at least see how crashing earlier is beneficial.",
+      "parentUuid": "e0dc36db_8be1e94d",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702ff9f3_c5d193fa",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T17:44:24Z",
+      "side": 1,
+      "message": "\u003e Let\u0027s instead add a DCHECK_IMPLIES in the ctor that if the heap is not null then so does the marking state. wdyt? Since these are const fields are think it would be good enough.\n\u003e \n\u003e As for the other DCHECKs, how hot do you think this path will be?  I assume the traffic here will be much lower compared to the marking paths for regular objects, and even those have DCHECKs in them in Oilpan (see MarkingStateBase::MarkAndPush for example).",
+      "parentUuid": "e0dc36db_8be1e94d",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
