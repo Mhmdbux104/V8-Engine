@@ -525,6 +525,7 @@ void ValueSerializer::WriteString(Handle<String> string) {
 
 Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
   // If the object has already been serialized, just write its ID.
+
   auto find_result = id_map_.FindOrInsert(receiver);
   if (find_result.already_exists) {
     WriteTag(SerializationTag::kObjectReference);
