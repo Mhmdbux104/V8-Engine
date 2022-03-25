@@ -33,6 +33,46 @@
       "message": "sroettger@ is more familiar with this area and we\u0027ll take over the review. Thank you Stephen.",
       "revId": "7b27dbc2433029cbb2d6e52612fdf6125e3b54b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eadcd0b7_087db2f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-03-25T10:00:59Z",
+      "side": 1,
+      "message": "Hi Andre! I\u0027m Stephen from the newly formed v8 security team, so we\u0027re very interested in these changesets :). The old reviewers are not working on v8 anymore, so I think we\u0027re going to take over the reviews moving forward.\n\nI read through the tracking bug and looked a bit at the previous CLs. One thing I would be interested in is if there are some previous discussions with the v8 team? I.e. is there maybe a design doc or similar that discusses the threat model? (we can probably move this discussion to the bug)",
+      "revId": "7b27dbc2433029cbb2d6e52612fdf6125e3b54b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b8657e_3304d5d1",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-03-25T10:00:59Z",
+      "side": 1,
+      "message": "isn\u0027t build_with_chromium always true if v8_control_flow_integrity is true?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 12,
+        "endLine": 1049,
+        "endChar": 31
+      },
+      "revId": "7b27dbc2433029cbb2d6e52612fdf6125e3b54b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
