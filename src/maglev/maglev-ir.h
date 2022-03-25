@@ -16,6 +16,7 @@
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/heap-refs.h"
 #include "src/interpreter/bytecode-register.h"
+#include "src/maglev/maglev-compilation-unit.h"
 #include "src/objects/smi.h"
 #include "src/roots/roots.h"
 #include "src/zone/zone.h"
@@ -27,6 +28,7 @@ namespace maglev {
 class BasicBlock;
 class ProcessingState;
 class MaglevCodeGenState;
+class MaglevCompilationUnit;
 class MaglevGraphLabeller;
 class MaglevVregAllocationState;
 class CompactInterpreterFrameState;
@@ -297,6 +299,15 @@ class Checkpoint {
   int deopt_index = -1;
 };
 
+class CheckpointUse {
+ public:
+  CheckpointUse(Zone* zone, const MaglevCompilationUnit& compilation_unit_,
+                Checkpoint* checkpoint);
+
+  Checkpoint* const checkpoint;
+  NodeIdT* const next_use_ids;
+};
+
 // Dummy type for the initial raw allocation.
 struct NodeWithInlineInputs {};
 
@@ -335,6 +346,14 @@ class NodeBase : public ZoneObject {
       node->set_input(i++, input);
     }
 
+    return node;
+  }
+
+  template <class Derived, typename... Args>
+  static Derived* New(Zone* zone, CheckpointUse* checkpoint_use,
+                      Args&&... args) {
+    Derived* node = New<Derived>(zone, std::forward<Args>(args)...);
+    node->set_checkpoint_use(checkpoint_use);
     return node;
   }
 
@@ -426,6 +445,15 @@ class NodeBase : public ZoneObject {
 
   void Print(std::ostream& os, MaglevGraphLabeller*) const;
 
+  CheckpointUse* checkpoint_use() const {
+    DCHECK(properties().can_deopt());
+    return *(reinterpret_cast<CheckpointUse* const*>(
+                 input_address(input_count() - 1)) -
+             1);
+  }
+
+  Checkpoint* checkpoint() const { return checkpoint_use()->checkpoint; }
+
  protected:
   NodeBase(Opcode opcode, size_t input_count)
       : bit_field_(OpcodeField::encode(opcode) |
@@ -435,6 +463,7 @@ class NodeBase : public ZoneObject {
     DCHECK_LT(index, input_count());
     return reinterpret_cast<Input*>(this) - (index + 1);
   }
+
   const Input* input_address(int index) const {
     DCHECK_LT(index, input_count());
     return reinterpret_cast<const Input*>(this) - (index + 1);
@@ -444,14 +473,22 @@ class NodeBase : public ZoneObject {
     new (input_address(index)) Input(input);
   }
 
+  void set_checkpoint_use(CheckpointUse* checkpoint_use) {
+    DCHECK(properties().can_deopt());
+    *(reinterpret_cast<CheckpointUse**>(input_address(input_count() - 1)) - 1) =
+        checkpoint_use;
+  }
+
  private:
   template <class Derived, typename... Args>
   static Derived* Allocate(Zone* zone, size_t input_count, Args&&... args) {
-    const size_t size = sizeof(Derived) + input_count * sizeof(Input);
+    const size_t butterfly =
+        input_count * sizeof(Input) +
+        (Derived::kProperties.can_deopt() ? sizeof(CheckpointUse*) : 0);
+    const size_t size = butterfly + sizeof(Derived);
     intptr_t raw_buffer =
         reinterpret_cast<intptr_t>(zone->Allocate<NodeWithInlineInputs>(size));
-    void* node_buffer =
-        reinterpret_cast<void*>(raw_buffer + input_count * sizeof(Input));
+    void* node_buffer = reinterpret_cast<void*>(raw_buffer + butterfly);
     Derived* node =
         new (node_buffer) Derived(input_count, std::forward<Args>(args)...);
     return node;
@@ -578,16 +615,14 @@ class ValueNode : public Node {
     return compiler::AllocatedOperand::cast(spill_or_hint_);
   }
 
-  void mark_use(NodeIdT id, Input* use) {
+  void mark_use(NodeIdT id, NodeIdT* next_use_id_address) {
     DCHECK_EQ(state_, kLastUse);
     DCHECK_NE(id, kInvalidNodeId);
     DCHECK_LT(start_id(), id);
     DCHECK_IMPLIES(has_valid_live_range(), id >= end_id_);
     end_id_ = id;
     *last_uses_next_use_id_ = id;
-    if (use) {
-      last_uses_next_use_id_ = use->get_next_use_id_address();
-    }
+    last_uses_next_use_id_ = next_use_id_address;
   }
 
   struct LiveRange {
@@ -884,28 +919,21 @@ class SoftDeopt : public FixedInputNodeT<0, SoftDeopt> {
   using Base = FixedInputNodeT<0, SoftDeopt>;
 
  public:
-  explicit SoftDeopt(size_t input_count, Checkpoint* checkpoint)
-      : Base(input_count), checkpoint_(checkpoint) {}
+  explicit SoftDeopt(size_t input_count) : Base(input_count) {}
 
   static constexpr OpProperties kProperties = OpProperties::Deopt();
 
   void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
-
-  Checkpoint* checkpoint() { return checkpoint_; }
-
- private:
-  Checkpoint* const checkpoint_;
 };
 
 class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
   using Base = FixedInputNodeT<1, CheckMaps>;
 
  public:
-  explicit CheckMaps(size_t input_count, const compiler::MapRef& map,
-                     Checkpoint* checkpoint)
-      : Base(input_count), map_(map), checkpoint_(checkpoint) {}
+  explicit CheckMaps(size_t input_count, const compiler::MapRef& map)
+      : Base(input_count), map_(map) {}
 
   // TODO(verwaest): This just calls in deferred code, so probably we'll need to
   // mark that to generate stack maps. Mark as call so we at least clear the
@@ -922,11 +950,8 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
   void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
 
-  Checkpoint* checkpoint() { return checkpoint_; }
-
  private:
   const compiler::MapRef map_;
-  Checkpoint* checkpoint_;
 };
 
 class LoadField : public FixedInputValueNodeT<1, LoadField> {

@@ -151,8 +151,8 @@ class MaglevGraphBuilder {
   template <typename NodeT, typename... Args>
   NodeT* CreateNewNode(Args&&... args) {
     if constexpr (NodeT::kProperties.can_deopt()) {
-      return Node::New<NodeT>(zone(), std::forward<Args>(args)...,
-                              GetCheckpoint());
+      return Node::New<NodeT>(zone(), GetCheckpointUse(),
+                              std::forward<Args>(args)...);
     } else {
       return Node::New<NodeT>(zone(), std::forward<Args>(args)...);
     }
@@ -207,9 +207,10 @@ class MaglevGraphBuilder {
     if (!latest_checkpoint_) AddCheckpoint();
   }
 
-  Checkpoint* GetCheckpoint() {
+  CheckpointUse* GetCheckpointUse() {
     EnsureCheckpoint();
-    return latest_checkpoint_;
+    return zone()->New<CheckpointUse>(zone(), *compilation_unit_,
+                                      latest_checkpoint_);
   }
 
   void MarkPossibleSideEffect() {
