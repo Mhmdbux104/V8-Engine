@@ -36,9 +36,12 @@ namespace internal {
 //       use. Because a Variable holding a handle with the same location exists
 //       this is ensured.
 
-static_assert(sizeof(VariableMap) == (sizeof(void*) + 2 * sizeof(uint32_t) +
-                                      sizeof(ZoneAllocationPolicy)),
-              "Empty base optimization didn't kick in for VariableMap");
+#ifdef V8_HAS_CPP_ATTRIBUTE_NO_UNIQUE_ADDRESS
+static_assert(
+    sizeof(VariableMap) ==
+        (sizeof(void*) + 2 * sizeof(uint32_t) + sizeof(ZoneAllocationPolicy)),
+    "[[no_unique_address]] optimization didn't kick in for VariableMap");
+#endif
 
 VariableMap::VariableMap(Zone* zone)
     : ZoneHashMap(8, ZoneAllocationPolicy(zone)) {}
