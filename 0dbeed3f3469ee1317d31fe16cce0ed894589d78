@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53c4388_56113b76",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "I don\u0027t think we generally filter before the atomic op. I have mixed experience with it and would personally not recommend it unless the call site is super hot.",
+      "parentUuid": "54a8e91a_b4748be3",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 4
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "618a18af_ce1a24dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-21T15:31:50Z",
       "side": 1,
       "message": "This is only ever called atomically. We can clean it up a bit by removing the non atomic version.",
+      "range": {
+        "startLine": 686,
+        "startChar": 7,
+        "endLine": 686,
+        "endChar": 18
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703b8061_97b8f47e",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "Setting the bit on destruction (clearing a node) is non-atomic and should probably stay like that to cover potential races.",
+      "parentUuid": "618a18af_ce1a24dc",
       "range": {
         "startLine": 686,
         "startChar": 7,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aeeae64_d705dea4",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "\u003e So I guess we rely on the invariant that all accesses to those fields are in a GC pause, no?\n\n\u003e From looking at the code that could hold. If so, I think we should document this here.\n\nThat sentence was supposed to be the documentation. Clearly not enough :) Add a few more sentences to make this explicit.",
+      "parentUuid": "8c2765c1_81feee19",
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec6ca09b_5e912ac1",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e078dfe1_d59c6d34",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec6ca09b_5e912ac1",
+      "range": {
+        "startLine": 759,
+        "startChar": 34,
+        "endLine": 759,
+        "endChar": 36
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa87d6f1_d24473e2",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-03-21T15:31:50Z",
       "side": 1,
       "message": "This could be nullptr for detached (for testing) heaps. This wasn\u0027t a problem before because we never dereferenced it for detached heaps. With your CL you will try to get `mark_compact_collector()` for obtaining the marking state.",
+      "range": {
+        "startLine": 279,
+        "startChar": 43,
+        "endLine": 279,
+        "endChar": 50
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8ac906_a9069efe",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "Done (this was an oversight)",
+      "parentUuid": "fa87d6f1_d24473e2",
       "range": {
         "startLine": 279,
         "startChar": 43,
@@ -156,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c511d7_223a2e08",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce233a13_4e770ce9",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 8
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4282a843_d49e0056",
@@ -202,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60117175_4e0f1540",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6f2bdef4_b2cb9eb9",
+      "range": {
+        "startLine": 90,
+        "startChar": 33,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43eea77e_9397240b",
@@ -215,6 +377,30 @@
       "writtenOn": "2022-03-21T15:31:50Z",
       "side": 1,
       "message": "In Oilpan we explicitly publish the worklists at the end of the marking. We avoided implicit flushing to avoid \"hiding\" bugs. Can we do the same here?",
+      "range": {
+        "startLine": 96,
+        "startChar": 29,
+        "endLine": 96,
+        "endChar": 36
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72269bf0_634210d5",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "Not easily without reworking some other things. This is the calling code which is inside Oilpan\u0027s core which doesn\u0027t know about unified heap marking state: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/concurrent-marker.cc;l\u003d84?q\u003dconcurrent-marker.cc\u0026ss\u003dchromium\n\nWe would need to wrap the `Visitor` again to allow for some abstract `Publish()` method somewhere. I\u0027d rather leave this as is now.",
+      "parentUuid": "43eea77e_9397240b",
       "range": {
         "startLine": 96,
         "startChar": 29,
@@ -248,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e1a7728_f8b67bd7",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-visitor.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "UnifiedHeapMarkingVisitorBase only keeps the reference which is provided by the actual implementation. Compilers seem to be fine with the naming/scoping.",
+      "parentUuid": "54a6bcf3_e5dcff02",
+      "range": {
+        "startLine": 113,
+        "startChar": 26,
+        "endLine": 113,
+        "endChar": 53
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60ff763a_b8e94daf",
@@ -271,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f419927_48772b35",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2601,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "I don\u0027t think so.",
+      "parentUuid": "60ff763a_b8e94daf",
+      "range": {
+        "startLine": 2601,
+        "startChar": 5,
+        "endLine": 2601,
+        "endChar": 40
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33b46a01_05583402",
@@ -284,6 +518,30 @@
       "writtenOn": "2022-03-21T15:31:50Z",
       "side": 1,
       "message": "Would it make sense to move the CppHeap scope inside ConcurrentMarking::PauseScope? That way both V8 and Oilpan are always stopped together.",
+      "range": {
+        "startLine": 2607,
+        "startChar": 11,
+        "endLine": 2607,
+        "endChar": 38
+      },
+      "revId": "0dbeed3f3469ee1317d31fe16cce0ed894589d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e359a13b_bc3bb2bd",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 2607,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T13:44:32Z",
+      "side": 1,
+      "message": "This is what I had initially but it felt more readable making this explicit.",
+      "parentUuid": "33b46a01_05583402",
       "range": {
         "startLine": 2607,
         "startChar": 11,
