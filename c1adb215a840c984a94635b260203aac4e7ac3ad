@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3173c273_00deba11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-25T15:43:48Z",
+      "side": 1,
+      "message": "Looking at the windows failures, it looks like clang-cl (the msvc-compatible clang driver) doesn\u0027t allow no_unique_address (https://github.com/llvm/llvm-project/issues/49358), so I guess we can\u0027t do this after all :(",
+      "revId": "c1adb215a840c984a94635b260203aac4e7ac3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b4d9a9d_280f3188",
