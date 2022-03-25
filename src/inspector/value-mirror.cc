@@ -951,6 +951,39 @@ class ObjectMirror final : public ValueMirror {
                     .setDescription(m_description)
                     .build();
       if (m_hasSubtype) (*result)->setSubtype(m_subtype);
+
+      if (mode == WrapMode::kAddwebDriverValue) {
+        std::unique_ptr<protocol::Runtime::WebDriverValue> webDriverValue;
+
+        std::unique_ptr<v8_inspector::BiDiSerializedValue> bidiSerializeResult =
+            clientFor(context)->bidiSerialize(m_value);
+
+        if (bidiSerializeResult) {
+          if (bidiSerializeResult->value.IsEmpty()) {
+            webDriverValue = protocol::Runtime::WebDriverValue::create()
+                                 .setType(toString16(bidiSerializeResult->type))
+                                 .build();
+
+          } else {
+            std::unique_ptr<protocol::Value> protocolValue;
+            Response response = toProtocolValue(
+                context, bidiSerializeResult->value.ToLocalChecked(),
+                &protocolValue);
+            if (!response.IsSuccess()) return response;
+
+            webDriverValue = protocol::Runtime::WebDriverValue::create()
+                                 .setType(toString16(bidiSerializeResult->type))
+                                 .setValue(std::move(protocolValue))
+                                 .build();
+          }
+        } else {
+          webDriverValue = protocol::Runtime::WebDriverValue::create()
+                               .setType("object")
+                               .build();
+        }
+
+        (*result)->setWebDriverValue(std::move(webDriverValue));
+      }
       if (mode == WrapMode::kWithPreview) {
         std::unique_ptr<ObjectPreview> previewValue;
         int nameLimit = 5;
