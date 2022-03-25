@@ -50,6 +50,24 @@
       "message": "Maybe just \n  *this \u003d std::move(other);\nto avoid code duplication.",
       "revId": "c1adb215a840c984a94635b260203aac4e7ac3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d819491c_28198c8c",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-25T12:38:39Z",
+      "side": 1,
+      "message": "I was thinking this at first, but was wondering if this would still work for a matcher/allocator that didn\u0027t specify a default constructor.",
+      "parentUuid": "5b4d9a9d_280f3188",
+      "revId": "c1adb215a840c984a94635b260203aac4e7ac3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
