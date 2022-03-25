@@ -61,11 +61,10 @@ void ContextDeserializer::SetupOffHeapArrayBufferBackingStores() {
   for (Handle<JSArrayBuffer> buffer : new_off_heap_array_buffers()) {
     uint32_t store_index = buffer->GetBackingStoreRefForDeserialization();
     auto bs = backing_store(store_index);
-    // TODO(v8:11111): Support RAB / GSAB.
-    CHECK(!buffer->is_resizable());
+    DCHECK_EQ(buffer->is_resizable(), bs->is_resizable());
     SharedFlag shared =
         bs && bs->is_shared() ? SharedFlag::kShared : SharedFlag::kNotShared;
-    buffer->Setup(shared, ResizableFlag::kNotResizable, bs);
+    buffer->Setup(shared, ResizableFlag::kResizable, bs);
   }
 }
 
