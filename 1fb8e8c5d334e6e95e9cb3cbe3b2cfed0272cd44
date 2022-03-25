@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ccf4505_f92c1350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "lgtm, all just nits. I guess we could massage the code still a bit in follow ups but this is definitely already an improvement",
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a84168f6_3c0d8690",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "This looked scary on first sight. Is there a specific reason you didn\u0027t just re-allocate at L258?",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 13
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6256bff_d80dc8d8",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 10
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59cb7642_da6b4475",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 10
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498729fe_87575565",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "nit: `else` not necessary",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 10
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce985c46_886f3636",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "(somewhat unrelated)\n\nI\u0027ve been thinking about how to reduce the A::B:C::kSomething clutter that is more and more happening for good reasons.\n\nWhat we could also do for enums nested in classes is just have something like\n\n`enum AllocationMode { kRegularAllocation , kPooledAllocation}`\n\nwdyt?",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99b1573_7d853486",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "super-nit: I often see *Result as naming for such return values, e.g. `MemoryChunkAllocationResult`.",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 30
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4945e8fb_9d900cd7",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-03-25T10:47:44Z",
+      "side": 1,
+      "message": "V8_WARN_UNUSED_RESULT?",
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
