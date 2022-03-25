@@ -3723,6 +3723,13 @@ WASM_SIMD_TEST(S128Const) {
   // Set the top bit of lane 3 (top bit of first int32), the rest can be 0.
   expected[3] = 0x80;
   RunSimdConstTest(execution_tier, expected);
+
+  // Set the first 8 lanes, keep the remaining lanes 0.
+  expected = {0};
+  for (int i = 0; i < 8; i++) {
+    expected[i] = i;
+  }
+  RunSimdConstTest(execution_tier, expected);
 }
 
 WASM_SIMD_TEST(S128ConstAllZero) {

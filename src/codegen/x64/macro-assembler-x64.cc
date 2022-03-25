@@ -1556,7 +1556,8 @@ void TurboAssembler::Move(XMMRegister dst, uint32_t src) {
   }
 }
 
-void TurboAssembler::Move(XMMRegister dst, uint64_t src) {
+void TurboAssembler::Move(XMMRegister dst, uint64_t src,
+                          bool* zeroed_top_half) {
   if (src == 0) {
     Xorpd(dst, dst);
   } else {
@@ -1568,6 +1569,7 @@ void TurboAssembler::Move(XMMRegister dst, uint64_t src) {
       Pcmpeqd(dst, dst);
       if (ntz) Psllq(dst, static_cast<byte>(ntz + nlz));
       if (nlz) Psrlq(dst, static_cast<byte>(nlz));
+      if (zeroed_top_half != nullptr) *zeroed_top_half = false;
     } else {
       uint32_t lower = static_cast<uint32_t>(src);
       uint32_t upper = static_cast<uint32_t>(src >> 32);
@@ -1588,7 +1590,11 @@ void TurboAssembler::Move(XMMRegister dst, uint64_t high, uint64_t low) {
     return;
   }
 
-  Move(dst, low);
+  bool zeroed_top_half = true;
+  Move(dst, low, &zeroed_top_half);
+
+  if (high == 0 && zeroed_top_half) return;
+
   movq(kScratchRegister, high);
   Pinsrq(dst, dst, kScratchRegister, uint8_t{1});
 }

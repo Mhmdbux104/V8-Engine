@@ -310,7 +310,7 @@ class V8_EXPORT_PRIVATE TurboAssembler
   void Move(Register dst, ExternalReference ext);
 
   void Move(XMMRegister dst, uint32_t src);
-  void Move(XMMRegister dst, uint64_t src);
+  void Move(XMMRegister dst, uint64_t src, bool* zeroed_top_half = nullptr);
   void Move(XMMRegister dst, float src) { Move(dst, bit_cast<uint32_t>(src)); }
   void Move(XMMRegister dst, double src) { Move(dst, bit_cast<uint64_t>(src)); }
   void Move(XMMRegister dst, uint64_t high, uint64_t low);
