@@ -16,6 +16,40 @@
       "message": "Igor, PTAL",
       "revId": "c1adb215a840c984a94635b260203aac4e7ac3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56498257_90bc9530",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-25T11:39:53Z",
+      "side": 1,
+      "message": "lgtm with a nit modulo windows redness",
+      "revId": "c1adb215a840c984a94635b260203aac4e7ac3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4d9a9d_280f3188",
+        "filename": "src/base/hashmap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-03-25T11:39:53Z",
+      "side": 1,
+      "message": "Maybe just \n  *this \u003d std::move(other);\nto avoid code duplication.",
+      "revId": "c1adb215a840c984a94635b260203aac4e7ac3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
