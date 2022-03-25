@@ -590,6 +590,9 @@ void GCTracer::NotifySweepingCompleted() {
 }
 
 void GCTracer::NotifyCppGCCompleted() {
+  // Don't stop the cycle for young generation cycles. This is performed later
+  // in CollectGarbage.
+  if (Event::IsYoungGenerationEvent(current_.type)) return;
   // Stop a full GC cycle only when both v8 and cppgc (if available) GCs have
   // finished sweeping. This method is invoked by cppgc.
   DCHECK(heap_->cpp_heap());
@@ -1506,6 +1509,40 @@ void FlushBatchedEvents(
   batched_events = {};
 }
 
+template <typename EventType>
+void ExtractAndCopyCppGCMetricsIfNeeded(const v8::internal::Heap* heap,
+                                        EventType& v8_event) {
+  auto* cpp_heap = v8::internal::CppHeap::From(heap->cpp_heap());
+  if (!cpp_heap) return;
+
+  DCHECK(cpp_heap->GetMetricRecorder()->MetricsReportPending());
+  cpp_heap->GetMetricRecorder()->FlushBatchedIncrementalEvents();
+  const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
+      optional_cppgc_event =
+          cpp_heap->GetMetricRecorder()->ExtractLastFullGcEvent();
+  DCHECK(optional_cppgc_event.has_value());
+  DCHECK(!cpp_heap->GetMetricRecorder()->MetricsReportPending());
+  const cppgc::internal::MetricRecorder::FullCycle& cppgc_event =
+      optional_cppgc_event.value();
+  CopyTimeMetrics(v8_event.total_cpp, cppgc_event.total);
+  CopyTimeMetrics(v8_event.main_thread_cpp, cppgc_event.main_thread);
+  CopyTimeMetrics(v8_event.main_thread_atomic_cpp,
+                  cppgc_event.main_thread_atomic);
+  CopyTimeMetrics(v8_event.main_thread_incremental_cpp,
+                  cppgc_event.main_thread_incremental);
+  CopySizeMetrics(v8_event.objects_cpp, cppgc_event.objects);
+  CopySizeMetrics(v8_event.memory_cpp, cppgc_event.memory);
+  DCHECK_NE(-1, cppgc_event.collection_rate_in_percent);
+  v8_event.collection_rate_cpp_in_percent =
+      cppgc_event.collection_rate_in_percent;
+  DCHECK_NE(-1, cppgc_event.efficiency_in_bytes_per_us);
+  v8_event.efficiency_cpp_in_bytes_per_us =
+      cppgc_event.efficiency_in_bytes_per_us;
+  DCHECK_NE(-1, cppgc_event.main_thread_efficiency_in_bytes_per_us);
+  v8_event.main_thread_efficiency_cpp_in_bytes_per_us =
+      cppgc_event.main_thread_efficiency_in_bytes_per_us;
+}
+
 }  // namespace
 
 void GCTracer::ReportFullCycleToRecorder() {
@@ -1536,33 +1573,7 @@ void GCTracer::ReportFullCycleToRecorder() {
   event.reason = static_cast<int>(current_.gc_reason);
 
   // Managed C++ heap statistics:
-  if (cpp_heap) {
-    cpp_heap->GetMetricRecorder()->FlushBatchedIncrementalEvents();
-    const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
-        optional_cppgc_event =
-            cpp_heap->GetMetricRecorder()->ExtractLastFullGcEvent();
-    DCHECK(optional_cppgc_event.has_value());
-    DCHECK(!cpp_heap->GetMetricRecorder()->MetricsReportPending());
-    const cppgc::internal::MetricRecorder::FullCycle& cppgc_event =
-        optional_cppgc_event.value();
-    CopyTimeMetrics(event.total_cpp, cppgc_event.total);
-    CopyTimeMetrics(event.main_thread_cpp, cppgc_event.main_thread);
-    CopyTimeMetrics(event.main_thread_atomic_cpp,
-                    cppgc_event.main_thread_atomic);
-    CopyTimeMetrics(event.main_thread_incremental_cpp,
-                    cppgc_event.main_thread_incremental);
-    CopySizeMetrics(event.objects_cpp, cppgc_event.objects);
-    CopySizeMetrics(event.memory_cpp, cppgc_event.memory);
-    DCHECK_NE(-1, cppgc_event.collection_rate_in_percent);
-    event.collection_rate_cpp_in_percent =
-        cppgc_event.collection_rate_in_percent;
-    DCHECK_NE(-1, cppgc_event.efficiency_in_bytes_per_us);
-    event.efficiency_cpp_in_bytes_per_us =
-        cppgc_event.efficiency_in_bytes_per_us;
-    DCHECK_NE(-1, cppgc_event.main_thread_efficiency_in_bytes_per_us);
-    event.main_thread_efficiency_cpp_in_bytes_per_us =
-        cppgc_event.main_thread_efficiency_in_bytes_per_us;
-  }
+  ExtractAndCopyCppGCMetricsIfNeeded(heap_, event);
 
   // Unified heap statistics:
   const double atomic_pause_duration = current_.scopes[Scope::MARK_COMPACTOR];
@@ -1699,9 +1710,15 @@ void GCTracer::ReportYoungCycleToRecorder() {
       heap_->isolate()->metrics_recorder();
   DCHECK_NOT_NULL(recorder);
   if (!recorder->HasEmbedderRecorder()) return;
+
   v8::metrics::GarbageCollectionYoungCycle event;
   // Reason:
   event.reason = static_cast<int>(current_.gc_reason);
+#if defined(CPPGC_YOUNG_GENERATION)
+  // Managed C++ heap statistics:
+  ExtractAndCopyCppGCMetricsIfNeeded(heap_, event);
+#endif  // defined(CPPGC_YOUNG_GENERATION)
+
   // Total:
   const double total_wall_clock_duration_in_us =
       (current_.scopes[Scope::SCAVENGER] +

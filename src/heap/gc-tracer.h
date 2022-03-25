@@ -139,13 +139,11 @@ class V8_EXPORT_PRIVATE GCTracer {
       START = 4
     };
 
-#ifdef DEBUG
     // Returns true if the event corresponds to a young generation GC.
     static constexpr bool IsYoungGenerationEvent(Type type) {
       DCHECK_NE(START, type);
       return type == SCAVENGER || type == MINOR_MARK_COMPACTOR;
     }
-#endif
 
     // The state diagram for a GC cycle:
     //   (NOT_RUNNING) -----(StartCycle)----->
