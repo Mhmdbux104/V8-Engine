@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5944ee75_de87b18e",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-25T11:58:20Z",
+      "side": 1,
+      "message": "optional nit: I\u0027d reduce indentation by pulling this out, i.e. insert this before line 57:\n\n  if (!type.has_index()) return type;\n\nFine either way though.",
+      "range": {
+        "startLine": 64,
+        "startChar": 13,
+        "endLine": 64,
+        "endChar": 20
+      },
+      "revId": "7d3230a7bd7b2eaa342d3b4dab483c7c1d011b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16567db_bafdd90b",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-25T11:58:20Z",
+      "side": 1,
+      "message": "nit: non-trivial functions/methods use UpperCamelCase. Again several times below. (Rule of thumb: if it\u0027s implemented in the .cc file, it counts as \"non-trivial\".)",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "7d3230a7bd7b2eaa342d3b4dab483c7c1d011b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
