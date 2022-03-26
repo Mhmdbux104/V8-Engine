@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ef2cb6_bd082810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-26T12:26:21Z",
+      "side": 1,
+      "message": "I have fixed the failed test. Could you please try the CQ again? Thanks very much!",
+      "revId": "5a19c2b5a2dacb76d6c79ca3bb2c8d604e417f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
