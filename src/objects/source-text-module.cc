@@ -93,7 +93,11 @@ SharedFunctionInfo SourceTextModule::GetSharedFunctionInfo() const {
     case kPreLinking:
       return SharedFunctionInfo::cast(code());
     case kLinking:
-      return JSFunction::cast(code()).shared();
+      if (code().IsJSFunction()) {
+        return JSFunction::cast(code()).shared();
+      } else {
+        return JSGeneratorObject::cast(code()).function().shared();
+      }
     case kLinked:
     case kEvaluating:
     case kEvaluatingAsync:
@@ -437,10 +441,7 @@ bool SourceTextModule::MaybeTransitionComponent(
       stack->pop_front();
       DCHECK_EQ(ancestor->status(),
                 new_status == kLinked ? kLinking : kEvaluating);
-      if (new_status == kLinked) {
-        if (!SourceTextModule::RunInitializationCode(isolate, ancestor))
-          return false;
-      } else if (new_status == kEvaluated) {
+      if (new_status == kEvaluated) {
         DCHECK(ancestor->cycle_root().IsTheHole(isolate));
         ancestor->set_cycle_root(*cycle_root);
       }
@@ -532,6 +533,12 @@ bool SourceTextModule::FinishInstantiate(
     }
   }
 
+  // According to https://tc39.es/ecma262/#sec-InnerModuleLinking
+  // step 10 and
+  // https://tc39.es/ecma262/#sec-source-text-module-record-initialize-environment
+  // step 8-25, module should run initialization code before
+  // MaybeTransitionComponent to declare variables.
+  if (!SourceTextModule::RunInitializationCode(isolate, module)) return false;
   return MaybeTransitionComponent(isolate, module, stack, kLinked);
 }
 

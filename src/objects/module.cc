@@ -376,8 +376,10 @@ MaybeHandle<Object> JSModuleNamespace::GetExport(Isolate* isolate,
 
   Handle<Object> value(Cell::cast(*object).value(), isolate);
   if (value->IsTheHole(isolate)) {
-    THROW_NEW_ERROR(
-        isolate, NewReferenceError(MessageTemplate::kNotDefined, name), Object);
+    THROW_NEW_ERROR(isolate,
+                    NewReferenceError(
+                        MessageTemplate::kAccessedUninitializedVariable, name),
+                    Object);
   }
 
   return value;
