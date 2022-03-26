@@ -1611,6 +1611,18 @@ Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate,
       ShowOverflow::kConstrain);
 }
 
+// #sec-temporal-totemporaldisambiguation
+Maybe<Disambiguation> ToTemporalDisambiguation(Isolate* isolate,
+                                               Handle<JSReceiver> options,
+                                               const char* method_name) {
+  return GetStringOption<Disambiguation>(
+      isolate, options, "disambiguation", method_name,
+      {"compatible", "earlier", "later", "reject"},
+      {Disambiguation::kCompatible, Disambiguation::kEarlier,
+       Disambiguation::kLater, Disambiguation::kReject},
+      Disambiguation::kCompatible);
+}
+
 // #sec-temporal-builtintimezonegetinstantfor
 MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantFor(
     Isolate* isolate, Handle<JSReceiver> time_zone,
@@ -5065,6 +5077,47 @@ MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
       date_time->iso_day(), date_time->iso_hour(), date_time->iso_minute(),
       date_time->iso_second(), date_time->iso_millisecond(),
       date_time->iso_microsecond(), date_time->iso_nanosecond(), calendar);
+}
+
+// #sec-temporal.plaindatetime.prototype.tozoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> date_time,
+    Handle<Object> temporal_time_zone_like, Handle<Object> options_obj) {
+  const char* method_name = "Temporal.PlainDateTime.prototype.toZonedDateTime";
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
+  Handle<JSReceiver> time_zone;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone,
+                             temporal::ToTemporalTimeZone(
+                                 isolate, temporal_time_zone_like, method_name),
+                             JSTemporalZonedDateTime);
+  // 4. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, options, GetOptionsObject(isolate, options_obj, method_name),
+      JSTemporalZonedDateTime);
+  // 5. Let disambiguation be ? ToTemporalDisambiguation(options).
+  Maybe<Disambiguation> maybe_disambiguation =
+      ToTemporalDisambiguation(isolate, options, method_name);
+  MAYBE_RETURN(maybe_disambiguation, Handle<JSTemporalZonedDateTime>());
+  Disambiguation disambiguation = maybe_disambiguation.FromJust();
+
+  // 6. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone, dateTime,
+  // disambiguation).
+  Handle<JSTemporalInstant> instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, instant,
+      BuiltinTimeZoneGetInstantFor(isolate, time_zone, date_time,
+                                   disambiguation, method_name),
+      JSTemporalZonedDateTime);
+
+  // 7. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
+  // dateTime.[[Calendar]]).
+  return CreateTemporalZonedDateTime(
+      isolate, Handle<BigInt>(instant->nanoseconds(), isolate), time_zone,
+      Handle<JSReceiver>(date_time->calendar(), isolate));
 }
 
 // #sec-temporal.now.plaindatetime
