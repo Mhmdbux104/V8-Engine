@@ -5313,6 +5313,93 @@ MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
                             millisecond, microsecond, nanosecond);
 }
 
+// #sec-temporal.plaintime.prototype.tozoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainTime> temporal_time,
+    Handle<Object> item_obj) {
+  const char* method_name = "Temporal.PlainTime.prototype.toZonedDateTime";
+  Factory* factory = isolate->factory();
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. If Type(item) is not Object, then
+  if (!item_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalZonedDateTime);
+  }
+  Handle<JSReceiver> item = Handle<JSReceiver>::cast(item_obj);
+  // 4. Let temporalDateLike be ? Get(item, "plainDate").
+  Handle<Object> temporal_date_like;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date_like,
+      Object::GetPropertyOrElement(isolate, item, factory->plainDate_string()),
+      JSTemporalZonedDateTime);
+  // 5. If temporalDateLike is undefined, then
+  if (temporal_date_like->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalZonedDateTime);
+  }
+  // 6. Let temporalDate be ? ToTemporalDate(temporalDateLike).
+  Handle<JSTemporalPlainDate> temporal_date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date,
+      ToTemporalDate(isolate, temporal_date_like,
+                     isolate->factory()->NewJSObjectWithNullProto(),
+                     method_name),
+      JSTemporalZonedDateTime);
+  // 7. Let temporalTimeZoneLike be ? Get(item, "timeZone").
+  Handle<Object> temporal_time_zone_like;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_time_zone_like,
+      Object::GetPropertyOrElement(isolate, item, factory->timeZone_string()),
+      JSTemporalZonedDateTime);
+  // 8. If temporalTimeZoneLike is undefined, then
+  if (temporal_time_zone_like->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalZonedDateTime);
+  }
+  // 9. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
+  Handle<JSReceiver> time_zone;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, time_zone,
+                             temporal::ToTemporalTimeZone(
+                                 isolate, temporal_time_zone_like, method_name),
+                             JSTemporalZonedDateTime);
+  // 10. Let temporalDateTime be ?
+  // CreateTemporalDateTime(temporalDate.[[ISOYear]], temporalDate.[[ISOMonth]],
+  // temporalDate.[[ISODay]], temporalTime.[[ISOHour]],
+  // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
+  // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
+  // temporalTime.[[ISONanosecond]], temporalDate.[[Calendar]]).
+  Handle<JSReceiver> calendar =
+      Handle<JSReceiver>(temporal_date->calendar(), isolate);
+  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date_time,
+      temporal::CreateTemporalDateTime(
+          isolate, temporal_date->iso_year(), temporal_date->iso_month(),
+          temporal_date->iso_day(), temporal_time->iso_hour(),
+          temporal_time->iso_minute(), temporal_time->iso_second(),
+          temporal_time->iso_millisecond(), temporal_time->iso_microsecond(),
+          temporal_time->iso_nanosecond(), calendar),
+      JSTemporalZonedDateTime);
+  // 11. Let instant be ? BuiltinTimeZoneGetInstantFor(timeZone,
+  // temporalDateTime, "compatible").
+  Handle<JSTemporalInstant> instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, instant,
+      BuiltinTimeZoneGetInstantFor(isolate, time_zone, temporal_date_time,
+                                   Disambiguation::kCompatible, method_name),
+      JSTemporalZonedDateTime);
+  // 12. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
+  // temporalDate.[[Calendar]]).
+  return CreateTemporalZonedDateTime(
+      isolate, Handle<BigInt>(instant->nanoseconds(), isolate), time_zone,
+      calendar);
+}
+
 // #sec-temporal.now.plaintimeiso
 MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
     Isolate* isolate, Handle<Object> temporal_time_zone_like) {
