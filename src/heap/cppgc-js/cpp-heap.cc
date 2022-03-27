@@ -294,9 +294,15 @@ void UnifiedHeapMarker::AddObject(void* object) {
 }
 
 void CppHeap::MetricRecorderAdapter::AddMainThreadEvent(
-    const FullCycle& cppgc_event) {
+    const GCCycle& cppgc_event) {
   DCHECK(!last_full_gc_event_.has_value());
-  last_full_gc_event_ = cppgc_event;
+  DCHECK(!last_young_gc_event.has_value());
+  if (cppgc_event.type == MetricRecorder::GCCycle::Type::kMinor) {
+    DCHECK(IncrementalEventsAreEmpty());
+    last_young_gc_event = cppgc_event;
+  } else {
+    last_full_gc_event_ = cppgc_event;
+  }
   GetIsolate()->heap()->tracer()->NotifyCppGCCompleted();
 }
 
@@ -359,13 +365,24 @@ void CppHeap::MetricRecorderAdapter::FlushBatchedIncrementalEvents() {
 }
 
 bool CppHeap::MetricRecorderAdapter::MetricsReportPending() const {
-  return last_full_gc_event_.has_value();
+  return last_full_gc_event_.has_value() || last_young_gc_event.has_value();
 }
 
-const base::Optional<cppgc::internal::MetricRecorder::FullCycle>
+const base::Optional<cppgc::internal::MetricRecorder::GCCycle>
 CppHeap::MetricRecorderAdapter::ExtractLastFullGcEvent() {
+  CHECK_IMPLIES(last_full_gc_event_, !last_young_gc_event);
   auto res = std::move(last_full_gc_event_);
   last_full_gc_event_.reset();
+  return res;
+}
+
+const base::Optional<cppgc::internal::MetricRecorder::GCCycle>
+CppHeap::MetricRecorderAdapter::ExtractLastYoungGcEvent() {
+  CHECK_IMPLIES(last_young_gc_event, !last_full_gc_event_);
+  // Currently CppHeap executes minor GCs atomically.
+  CHECK(IncrementalEventsAreEmpty());
+  auto res = std::move(last_young_gc_event);
+  last_young_gc_event.reset();
   return res;
 }
 
@@ -381,6 +398,7 @@ void CppHeap::MetricRecorderAdapter::ClearCachedEvents() {
   incremental_sweep_batched_events_.events.clear();
   last_incremental_mark_event_.reset();
   last_full_gc_event_.reset();
+  last_young_gc_event.reset();
 }
 
 Isolate* CppHeap::MetricRecorderAdapter::GetIsolate() const {
@@ -396,6 +414,12 @@ v8::metrics::Recorder::ContextId CppHeap::MetricRecorderAdapter::GetContextId()
   HandleScope scope(GetIsolate());
   return GetIsolate()->GetOrRegisterRecorderContextId(
       GetIsolate()->native_context());
+}
+
+bool CppHeap::MetricRecorderAdapter::IncrementalEventsAreEmpty() const {
+  return incremental_mark_batched_events_.events.empty() &&
+         incremental_sweep_batched_events_.events.empty() &&
+         !last_incremental_mark_event_.has_value();
 }
 
 CppHeap::CppHeap(
