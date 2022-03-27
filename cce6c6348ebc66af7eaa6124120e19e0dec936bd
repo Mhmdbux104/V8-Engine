@@ -170,6 +170,30 @@
       },
       "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d4e5ee_2d61e4e0",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-03-27T20:56:57Z",
+      "side": 1,
+      "message": "I personally see a benefit to `DCHECK_NOT_NULL()` for debugging crashes as it makes things more obvious, but I also recognize that this is at most a limited value. I leave it up to you whether we keep these DCHECKs or not.",
+      "parentUuid": "bea72f5b_829916b0",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 20
+      },
+      "revId": "cce6c6348ebc66af7eaa6124120e19e0dec936bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
