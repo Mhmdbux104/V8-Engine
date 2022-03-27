@@ -1819,7 +1819,7 @@ bool Heap::CollectGarbage(AllocationSpace space,
         ->global_handles()
         ->CleanupOnStackReferencesBelowCurrentStackPosition();
 
-    if (collector == GarbageCollector::MARK_COMPACTOR && cpp_heap()) {
+    if (/*collector == GarbageCollector::MARK_COMPACTOR && */ cpp_heap()) {
       // CppHeap needs a stack marker at the top of all entry points to allow
       // deterministic passes over the stack. E.g., a verifier that should only
       // find a subset of references of the marker.
