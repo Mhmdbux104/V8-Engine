@@ -285,6 +285,9 @@ class MaglevGraphBuilder {
     return block;
   }
 
+  void BuildCall(ConvertReceiverMode receiver_mode);
+  void BuildCall(int argc_count, ConvertReceiverMode receiver_mode);
+
   template <Operation kOperation>
   void BuildGenericUnaryOperationNode();
   template <Operation kOperation>
