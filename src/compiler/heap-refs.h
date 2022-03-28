@@ -1003,6 +1003,7 @@ class CodeRef : public HeapObjectRef {
   Handle<Code> object() const;
 
   unsigned GetInlinedBytecodeSize() const;
+  float GetMaxInlinedFrequency() const;
 };
 
 // CodeDataContainerRef doesn't appear to be used directly, but it is used via

@@ -694,6 +694,17 @@ void Code::set_inlined_bytecode_size(unsigned size) {
   RELAXED_WRITE_UINT_FIELD(*this, kInlinedBytecodeSizeOffset, size);
 }
 
+float Code::max_inlined_frequency() const {
+  float frequency = RELAXED_READ_UINT_FIELD(*this, kMaxInlinedFrequencyOffset);
+  DCHECK(CodeKindIsOptimizedJSFunction(kind()) || frequency == 0);
+  return frequency;
+}
+
+void Code::set_max_inlined_frequency(float frequency) {
+  DCHECK(CodeKindIsOptimizedJSFunction(kind()) || frequency == 0);
+  RELAXED_WRITE_UINT_FIELD(*this, kMaxInlinedFrequencyOffset, frequency);
+}
+
 bool Code::uses_safepoint_table() const {
   return is_turbofanned() || is_maglevved() || is_wasm_code();
 }

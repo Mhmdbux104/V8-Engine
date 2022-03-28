@@ -190,6 +190,12 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
     inlined_bytecode_size_ = size;
   }
 
+  float max_inlined_frequency() const { return max_inlined_frequency_; }
+
+  void set_max_inlined_frequency(float frequency) {
+    max_inlined_frequency_ = frequency;
+  }
+
   struct InlinedFunctionHolder {
     Handle<SharedFunctionInfo> shared_info;
     Handle<BytecodeArray> bytecode_array;  // Explicit to prevent flushing.
@@ -290,6 +296,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   static constexpr int kNoOptimizationId = -1;
   const int optimization_id_;
   unsigned inlined_bytecode_size_ = 0;
+  float max_inlined_frequency_ = 0;
 
   base::Vector<const char> debug_name_;
   std::unique_ptr<char[]> trace_turbo_filename_;

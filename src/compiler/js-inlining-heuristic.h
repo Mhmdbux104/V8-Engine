@@ -44,6 +44,8 @@ class JSInliningHeuristic final : public AdvancedReducer {
     return total_inlined_bytecode_size_;
   }
 
+  CallFrequency max_inlined_frequency() const { return max_inlined_frequency_; }
+
  private:
   // This limit currently matches what the old compiler did. We may want to
   // re-evaluate and come up with a proper limit for TurboFan.
@@ -65,6 +67,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
     int num_functions;
     Node* node = nullptr;     // The call site at which to inline.
     CallFrequency frequency;  // Relative frequency of this call site.
+    CallFrequency max_inlined_frequency;
     int total_size = 0;
   };
 
@@ -108,6 +111,7 @@ class JSInliningHeuristic final : public AdvancedReducer {
   JSGraph* const jsgraph_;
   JSHeapBroker* const broker_;
   int total_inlined_bytecode_size_ = 0;
+  CallFrequency max_inlined_frequency_ = CallFrequency(0);
   const Mode mode_;
   const int max_inlined_bytecode_size_cumulative_;
   const int max_inlined_bytecode_size_absolute_;

@@ -230,6 +230,8 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
         JSFunctionRef function = candidate.functions[i].value();
         inlined_bytecode_size = function.code().GetInlinedBytecodeSize();
         candidate.total_size += inlined_bytecode_size;
+        candidate.max_inlined_frequency =
+            CallFrequency(function.code().GetMaxInlinedFrequency());
       }
       candidate_is_small = candidate_is_small &&
                            IsSmall(bytecode.length() + inlined_bytecode_size);
@@ -252,6 +254,10 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   if (candidate.frequency.IsKnown() &&
       candidate.frequency.value() < FLAG_min_inlining_frequency) {
     return NoChange();
+  }
+
+  if (max_inlined_frequency_.value() < candidate.frequency.value()) {
+    max_inlined_frequency_ = candidate.frequency;
   }
 
   // Found a candidate. Insert it into the set of seen nodes s.t. we don't
@@ -798,9 +804,23 @@ bool JSInliningHeuristic::CandidateCompare::operator()(
     return true;
   } else if (left.frequency.IsUnknown()) {
     return false;
-  } else if (left.frequency.value() > right.frequency.value()) {
+  } else if (left.frequency.value() *
+                 (left.max_inlined_frequency.value() == 0
+                      ? 1
+                      : left.max_inlined_frequency.value()) >
+             right.frequency.value() *
+                 (right.max_inlined_frequency.value() == 0
+                      ? 1
+                      : right.max_inlined_frequency.value())) {
     return true;
-  } else if (left.frequency.value() < right.frequency.value()) {
+  } else if (left.frequency.value() *
+                 (left.max_inlined_frequency.value() == 0
+                      ? 1
+                      : left.max_inlined_frequency.value()) <
+             right.frequency.value() *
+                 (right.max_inlined_frequency.value() == 0
+                      ? 1
+                      : right.max_inlined_frequency.value())) {
     return false;
   } else {
     return left.node->id() > right.node->id();
@@ -813,7 +833,8 @@ void JSInliningHeuristic::PrintCandidates() {
   for (const Candidate& candidate : candidates_) {
     os << "- candidate: " << candidate.node->op()->mnemonic() << " node #"
        << candidate.node->id() << " with frequency " << candidate.frequency
-       << ", " << candidate.num_functions << " target(s):" << std::endl;
+       << ", max inlined frequency " << candidate.max_inlined_frequency << ", "
+       << candidate.num_functions << " target(s):" << std::endl;
     for (int i = 0; i < candidate.num_functions; ++i) {
       SharedFunctionInfoRef shared = candidate.functions[i].has_value()
                                          ? candidate.functions[i]->shared()

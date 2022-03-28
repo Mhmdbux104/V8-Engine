@@ -485,6 +485,7 @@ MaybeHandle<Code> CodeGenerator::FinalizeCode() {
       Factory::CodeBuilder(isolate(), desc, info()->code_kind())
           .set_builtin(info()->builtin())
           .set_inlined_bytecode_size(info()->inlined_bytecode_size())
+          .set_max_inlined_frequency(info()->max_inlined_frequency())
           .set_source_position_table(source_positions)
           .set_deoptimization_data(deopt_data)
           .set_is_turbofanned()
