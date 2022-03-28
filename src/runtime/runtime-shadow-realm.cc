@@ -18,5 +18,23 @@ RUNTIME_FUNCTION(Runtime_ShadowRealmWrappedFunctionCreate) {
       isolate, JSWrappedFunction::Create(isolate, native_context, value));
 }
 
+// https://tc39.es/proposal-shadowrealm/#sec-shadowrealm.prototype.importvalue
+RUNTIME_FUNCTION(Runtime_ShadowRealmImportValue) {
+  DCHECK_EQ(1, args.length());
+  HandleScope scope(isolate);
+  Handle<String> specifier = args.at<String>(0);
+
+  Handle<JSPromise> inner_capability;
+
+  MaybeHandle<Object> import_assertions;
+  MaybeHandle<Script> referrer;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, inner_capability,
+      isolate->RunHostImportModuleDynamicallyCallback(referrer, specifier,
+                                                      import_assertions));
+
+  return *inner_capability;
+}
+
 }  // namespace internal
 }  // namespace v8
