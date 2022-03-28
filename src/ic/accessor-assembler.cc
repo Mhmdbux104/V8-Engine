@@ -752,6 +752,9 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   BIND(&api_getter);
   {
     GotoIf(IsSideEffectFreeDebuggingActive(), &slow);
+    // Force super ICs using API getters into the slow path, so that we get the
+    // correct receiver checks.
+    GotoIf(TaggedNotEqual(p->receiver(), p->lookup_start_object()), &slow);
     HandleLoadAccessor(p, CAST(holder), handler_word, CAST(handler),
                        handler_kind, exit_point);
   }
