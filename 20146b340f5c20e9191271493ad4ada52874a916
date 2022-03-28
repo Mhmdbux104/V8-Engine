@@ -45,6 +45,30 @@
       },
       "revId": "20146b340f5c20e9191271493ad4ada52874a916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39050f1d_98902e58",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-28T06:14:57Z",
+      "side": 1,
+      "message": "Currently we have \u0027lookup the opcode from the bitfield, then constexpr behavior\u0027. And what you suggest is \u0027look up can_deopt from the bitfield\u0027. I\u0027d assume there\u0027s no big difference, and if so imo it\u0027s cleaner to keep properties in properties.",
+      "parentUuid": "11285bd0_c0d883de",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 24
+      },
+      "revId": "20146b340f5c20e9191271493ad4ada52874a916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
