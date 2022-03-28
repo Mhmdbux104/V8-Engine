@@ -1934,7 +1934,7 @@ void BaselineCompiler::VisitJumpLoop() {
     __ LoadRegister(osr_urgency, interpreter::Register::bytecode_array());
     __ LoadByteField(osr_urgency, osr_urgency,
                      BytecodeArray::kOsrUrgencyOffset);
-    int loop_depth = iterator().GetImmediateOperand(1);
+    int loop_depth = iterator().GetJumpLoopNestingLevel();
     __ JumpIfByte(Condition::kUnsignedLessThanEqual, osr_urgency, loop_depth,
                   &osr_not_armed);
     CallBuiltin<Builtin::kBaselineOnStackReplacement>();
