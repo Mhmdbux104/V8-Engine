@@ -16,6 +16,24 @@
       "message": "Sorry about messing with GCC. Would you mind taking a look? Thank you! Also, is there any try-bot I can add to CLs so we can prevent such errors in the future?",
       "revId": "407c4a14fb794e9122c5473e0202e02102ab2ba5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb31db9_65580466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2022-03-28T12:08:19Z",
+      "side": 1,
+      "message": "Thank you for your help, The gcc try-bot could be added even though such warnings usually get caught by both clang and gcc.\n\nHi Shu-yu, would you please help review this CL, thank you.",
+      "parentUuid": "495aa580_94b8e717",
+      "revId": "407c4a14fb794e9122c5473e0202e02102ab2ba5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
