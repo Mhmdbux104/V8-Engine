@@ -33,6 +33,24 @@
       "message": "Looks like both pool_test and sequence_test are broken. You could just add them to exclusion as well. I think I was repairing them in my Python3 cleanup CL which got reverted. Let\u0027s try to repair them in a follow up.",
       "revId": "b06a35bf3d90638c56756c626e407d8257bd14ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b6d491_ef8c246c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-28T14:09:03Z",
+      "side": 1,
+      "message": "done, the broken tests are now skipped",
+      "parentUuid": "2ff4bdd6_eb738fdc",
+      "revId": "b06a35bf3d90638c56756c626e407d8257bd14ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
