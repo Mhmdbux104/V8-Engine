@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae728bb_666397ca",
+        "filename": "src/d8/d8.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-03-28T11:53:53Z",
+      "side": 1,
+      "message": "AFAICT v8.cmx is a completely generic catch-all CMX that includes a load of things not actually required for use of v8.  It seems that we should have a \"shard\" defining the stuff that v8 always needs, and then separate cmx/cml files for each actual target - i.e. move some stuff into here, if necessary.",
+      "range": {
+        "startLine": 3,
+        "startChar": 5,
+        "endLine": 3,
+        "endChar": 15
+      },
+      "revId": "902063e5cef9815caf7397faaaf282559d1b3f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239f94c2_cc0ed11f",
+        "filename": "src/d8/d8.cmx",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001385
+      },
+      "writtenOn": "2022-03-28T11:53:53Z",
+      "side": 1,
+      "message": "And \"minimal capabilities\"?",
+      "range": {
+        "startLine": 3,
+        "startChar": 4,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "902063e5cef9815caf7397faaaf282559d1b3f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
