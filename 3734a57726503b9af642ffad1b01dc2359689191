@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99e2385b_bba711e3",
+        "filename": "src/codegen/mips64/register-mips64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-03-28T03:11:00Z",
+      "side": 1,
+      "message": "F28 and f30 are used as kDoubleRegZero and kScratchDoubleReg in JIT;\nDOUBLE_USE_REGISTERS is the part of DOUBLE_REGISTERS that removes unwanted odd registers and is more comprehensive than ALLOCATABLE_DOUBLE_REGISTERS.",
+      "parentUuid": "d40b9134_1b49ce08",
+      "revId": "3734a57726503b9af642ffad1b01dc2359689191",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ded49bf_ca9591b4",
         "filename": "src/execution/clobber-registers.cc",
         "patchSetId": 4
