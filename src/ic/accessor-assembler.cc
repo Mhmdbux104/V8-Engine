@@ -101,6 +101,44 @@ TNode<MaybeObject> AccessorAssembler::TryMonomorphicCase(
   return feedback;
 }
 
+// Swaps IC entries in |feedback| at indices |index_a| and |index_b|.
+void AccessorAssembler::SwapICEntries(TNode<WeakFixedArray> feedback,
+                                      TNode<IntPtrT> index_a,
+                                      TNode<IntPtrT> index_b) {
+  TNode<MaybeObject> map_a = LoadWeakFixedArrayElement(feedback, index_a);
+  TNode<MaybeObject> obj_a =
+      LoadWeakFixedArrayElement(feedback, index_a, kTaggedSize);
+  TNode<MaybeObject> map_b = LoadWeakFixedArrayElement(feedback, index_b);
+  TNode<MaybeObject> obj_b =
+      LoadWeakFixedArrayElement(feedback, index_b, kTaggedSize);
+
+  int header_size = WeakFixedArray::kHeaderSize - kHeapObjectTag;
+
+  Label after_swap(this);
+
+  // The write-barrier doesn't support writing cleared weak references. So, we
+  // skip the swap if any of the values is cleared.
+  GotoIf(IsCleared(map_a), &after_swap);
+  GotoIf(IsCleared(map_b), &after_swap);
+
+  Store(feedback, ElementOffsetFromIndex(index_a, HOLEY_ELEMENTS, header_size),
+        UncheckedCast<Object>(map_b));
+  Store(feedback,
+        ElementOffsetFromIndex(index_a, HOLEY_ELEMENTS,
+                               header_size + kTaggedSize),
+        UncheckedCast<Object>(obj_b));
+
+  Store(feedback, ElementOffsetFromIndex(index_b, HOLEY_ELEMENTS, header_size),
+        UncheckedCast<Object>(map_a));
+  Store(feedback,
+        ElementOffsetFromIndex(index_b, HOLEY_ELEMENTS,
+                               header_size + kTaggedSize),
+        UncheckedCast<Object>(obj_a));
+
+  Goto(&after_swap);
+  Bind(&after_swap);
+}
+
 void AccessorAssembler::HandlePolymorphicCase(
     TNode<Map> lookup_start_object_map, TNode<WeakFixedArray> feedback,
     Label* if_handler, TVariable<MaybeObject>* var_handler, Label* if_miss) {
@@ -117,8 +155,9 @@ void AccessorAssembler::HandlePolymorphicCase(
   // This is a hand-crafted loop that iterates backwards and only compares
   // against zero at the end, since we already know that we will have at least a
   // single entry in the {feedback} array anyways.
-  TVARIABLE(IntPtrT, var_index, IntPtrSub(length, IntPtrConstant(kEntrySize)));
-  Label loop(this, &var_index), loop_next(this);
+  TVARIABLE(IntPtrT, last_index, IntPtrSub(length, IntPtrConstant(kEntrySize)));
+  TVARIABLE(IntPtrT, var_index, last_index.value());
+  Label loop(this, &var_index), loop_next(this), noswap(this);
   Goto(&loop);
   BIND(&loop);
   {
@@ -128,9 +167,15 @@ void AccessorAssembler::HandlePolymorphicCase(
     GotoIfNot(IsWeakReferenceTo(maybe_cached_map, lookup_start_object_map),
               &loop_next);
 
-    // Found, now call handler.
+    // Found, swap current and previous entries in IC
     TNode<MaybeObject> handler =
         LoadWeakFixedArrayElement(feedback, var_index.value(), kTaggedSize);
+    GotoIf(IntPtrEqual(var_index.value(), last_index.value()), &noswap);
+    SwapICEntries(feedback, var_index.value(),
+                  IntPtrAdd(var_index.value(), IntPtrConstant(kEntrySize)));
+    // Now call handler.
+    Goto(&noswap);
+    BIND(&noswap);
     *var_handler = handler;
     Goto(if_handler);
 

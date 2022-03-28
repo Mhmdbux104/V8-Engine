@@ -1082,8 +1082,9 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   // Either infer maps from the graph or use the feedback.
   ZoneVector<MapRef> inferred_maps(zone());
   if (!InferMaps(lookup_start_object, effect, &inferred_maps)) {
-    for (const MapRef& map : feedback.maps()) {
-      inferred_maps.push_back(map);
+    for (auto map_it = feedback.maps().rbegin();
+         map_it != feedback.maps().rend(); ++map_it) {
+      inferred_maps.push_back(*map_it);
     }
   }
   RemoveImpossibleMaps(lookup_start_object, &inferred_maps);
