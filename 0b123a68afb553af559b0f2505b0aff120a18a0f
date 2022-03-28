@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74063b30_468572bf",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-28T14:00:33Z",
+      "side": 1,
+      "message": "I think we can actually get rid of this TODO too, the args array is already presized.",
+      "range": {
+        "startLine": 376,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 29
+      },
+      "revId": "0b123a68afb553af559b0f2505b0aff120a18a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "837db13c_e5767aec",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-28T14:00:33Z",
+      "side": 1,
+      "message": "should this not be \"kNullOrUndefined\"? I\u0027m also wondering if we should consider instead passing Undefined as a RootConstant input into the Call node, so that it has a chance of living in a register and having a cheaper Push",
+      "range": {
+        "startLine": 745,
+        "startChar": 0,
+        "endLine": 747,
+        "endChar": 3
+      },
+      "revId": "0b123a68afb553af559b0f2505b0aff120a18a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90cc368_195ec22e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1083,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-28T14:00:33Z",
+      "side": 1,
+      "message": "add a comment that this is function + context",
+      "range": {
+        "startLine": 1083,
+        "startChar": 19,
+        "endLine": 1083,
+        "endChar": 35
+      },
+      "revId": "0b123a68afb553af559b0f2505b0aff120a18a0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
