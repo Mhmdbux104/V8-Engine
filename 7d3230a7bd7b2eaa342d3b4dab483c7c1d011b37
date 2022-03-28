@@ -45,6 +45,30 @@
       },
       "revId": "7d3230a7bd7b2eaa342d3b4dab483c7c1d011b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cf6d27_796bde25",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-03-28T10:53:26Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "b16567db_bafdd90b",
+      "range": {
+        "startLine": 45,
+        "startChar": 25,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "7d3230a7bd7b2eaa342d3b4dab483c7c1d011b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
