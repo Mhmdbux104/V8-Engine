@@ -39,6 +39,23 @@
       "message": "LGTM in general, thanks for the help with this!\nFollowing the CL in case any testing/approval from my side could be helpful.",
       "revId": "5ea3e507c14eb7504de5c7c1b9a7ec9a1ca9a3da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648f4e88_f835b7a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-28T07:36:51Z",
+      "side": 1,
+      "message": "Hi Eric, the rename was done as part of https://chromium-review.googlesource.com/c/v8/v8/+/3480095. Please let me know if any further renames are needed in gcmole to make its code more inclusive!",
+      "revId": "5ea3e507c14eb7504de5c7c1b9a7ec9a1ca9a3da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
