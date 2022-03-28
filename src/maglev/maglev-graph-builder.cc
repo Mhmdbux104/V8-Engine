@@ -361,55 +361,82 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(TypeOf)
 MAGLEV_UNIMPLEMENTED_BYTECODE(DeletePropertyStrict)
 MAGLEV_UNIMPLEMENTED_BYTECODE(DeletePropertySloppy)
 MAGLEV_UNIMPLEMENTED_BYTECODE(GetSuperConstructor)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallAnyReceiver)
 
 // TODO(leszeks): For all of these:
 //   a) Read feedback and implement inlining
 //   b) Wrap in a helper.
-void MaglevGraphBuilder::VisitCallProperty() {
+void MaglevGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode) {
   ValueNode* function = LoadRegister(0);
 
   interpreter::RegisterList args = iterator_.GetRegisterListOperand(1);
   ValueNode* context = GetContext();
 
-  static constexpr int kTheContextAndTheFunction = 2;
-  CallProperty* call_property = AddNewNode<CallProperty>(
-      args.register_count() + kTheContextAndTheFunction, function, context);
-  // TODO(leszeks): Move this for loop into the CallProperty constructor,
-  // pre-size the args array.
-  for (int i = 0; i < args.register_count(); ++i) {
-    call_property->set_arg(i, current_interpreter_frame_.get(args[i]));
+  size_t input_count = args.register_count() + Call::kFixedInputCount;
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) input_count++;
+
+  Call* call = AddNewNode<Call>(input_count, receiver_mode, function, context);
+  int arg_index = 0;
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    call->set_arg(arg_index++,
+                  AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue));
   }
-  SetAccumulator(call_property);
+  for (int i = 0; i < args.register_count(); ++i) {
+    call->set_arg(arg_index++, current_interpreter_frame_.get(args[i]));
+  }
+
+  SetAccumulator(call);
+}
+
+void MaglevGraphBuilder::BuildCall(int argc_count,
+                                   ConvertReceiverMode receiver_mode) {
+  DCHECK_LE(argc_count, 2);
+  ValueNode* function = LoadRegister(0);
+  ValueNode* context = GetContext();
+
+  size_t input_count = argc_count + Call::kFixedInputCount;
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) input_count++;
+
+  Call* call = AddNewNode<Call>(input_count, receiver_mode, function, context);
+  int arg_index = 0;
+  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+    call->set_arg(arg_index++,
+                  AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue));
+  }
+  for (int i = 1; i <= argc_count; i++) {
+    call->set_arg(arg_index++, LoadRegister(i));
+  }
+
+  SetAccumulator(call);
+}
+
+void MaglevGraphBuilder::VisitCallAnyReceiver() {
+  BuildCall(ConvertReceiverMode::kAny);
+}
+void MaglevGraphBuilder::VisitCallProperty() {
+  BuildCall(ConvertReceiverMode::kNotNullOrUndefined);
 }
 void MaglevGraphBuilder::VisitCallProperty0() {
-  ValueNode* function = LoadRegister(0);
-  ValueNode* context = GetContext();
-
-  CallProperty* call_property =
-      AddNewNode<CallProperty>({function, context, LoadRegister(1)});
-  SetAccumulator(call_property);
+  BuildCall(0, ConvertReceiverMode::kNotNullOrUndefined);
 }
 void MaglevGraphBuilder::VisitCallProperty1() {
-  ValueNode* function = LoadRegister(0);
-  ValueNode* context = GetContext();
-
-  CallProperty* call_property = AddNewNode<CallProperty>(
-      {function, context, LoadRegister(1), LoadRegister(2)});
-  SetAccumulator(call_property);
+  BuildCall(1, ConvertReceiverMode::kNotNullOrUndefined);
 }
 void MaglevGraphBuilder::VisitCallProperty2() {
-  ValueNode* function = LoadRegister(0);
-  ValueNode* context = GetContext();
-
-  CallProperty* call_property = AddNewNode<CallProperty>(
-      {function, context, LoadRegister(1), LoadRegister(2), LoadRegister(3)});
-  SetAccumulator(call_property);
+  BuildCall(2, ConvertReceiverMode::kNotNullOrUndefined);
 }
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver0)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver1)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver2)
+void MaglevGraphBuilder::VisitCallUndefinedReceiver() {
+  BuildCall(ConvertReceiverMode::kNullOrUndefined);
+}
+void MaglevGraphBuilder::VisitCallUndefinedReceiver0() {
+  BuildCall(0, ConvertReceiverMode::kNullOrUndefined);
+}
+void MaglevGraphBuilder::VisitCallUndefinedReceiver1() {
+  BuildCall(1, ConvertReceiverMode::kNullOrUndefined);
+}
+void MaglevGraphBuilder::VisitCallUndefinedReceiver2() {
+  BuildCall(2, ConvertReceiverMode::kNullOrUndefined);
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(CallWithSpread)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CallRuntime)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CallRuntimeForPair)
