@@ -16,6 +16,80 @@
       "message": "Jakob, PTAL -- also feel free to take over this CL if you want to be the one to land it :)",
       "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85eb0ec0_4d6beb01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-28T06:31:42Z",
+      "side": 1,
+      "message": "Thanks! lgtm",
+      "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a70c4494_f0e6ef91",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-28T06:31:42Z",
+      "side": 1,
+      "message": "We could remove the deopt_exit_index arg since it\u0027s always the marker.",
+      "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c04c24f_11028fbc",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-28T06:31:42Z",
+      "side": 1,
+      "message": "The 2nd part is no longer needed",
+      "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91af9ba6_ab8da5a3",
+        "filename": "src/deoptimizer/deoptimizer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-28T06:31:42Z",
+      "side": 1,
+      "message": "We can remove this, too (also the \u0027then\u0027 in the next sentence).",
+      "range": {
+        "startLine": 120,
+        "startChar": 68,
+        "endLine": 121,
+        "endChar": 42
+      },
+      "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
