@@ -361,55 +361,79 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(TypeOf)
 MAGLEV_UNIMPLEMENTED_BYTECODE(DeletePropertyStrict)
 MAGLEV_UNIMPLEMENTED_BYTECODE(DeletePropertySloppy)
 MAGLEV_UNIMPLEMENTED_BYTECODE(GetSuperConstructor)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallAnyReceiver)
 
 // TODO(leszeks): For all of these:
 //   a) Read feedback and implement inlining
 //   b) Wrap in a helper.
-void MaglevGraphBuilder::VisitCallProperty() {
+void MaglevGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode) {
   ValueNode* function = LoadRegister(0);
 
   interpreter::RegisterList args = iterator_.GetRegisterListOperand(1);
   ValueNode* context = GetContext();
 
-  static constexpr int kTheContextAndTheFunction = 2;
-  CallProperty* call_property = AddNewNode<CallProperty>(
-      args.register_count() + kTheContextAndTheFunction, function, context);
+  Call* call = AddNewNode<Call>(args.register_count() + Call::kFixedInputCount,
+                                receiver_mode, function, context);
   // TODO(leszeks): Move this for loop into the CallProperty constructor,
   // pre-size the args array.
   for (int i = 0; i < args.register_count(); ++i) {
-    call_property->set_arg(i, current_interpreter_frame_.get(args[i]));
+    call->set_arg(i, current_interpreter_frame_.get(args[i]));
   }
-  SetAccumulator(call_property);
+  SetAccumulator(call);
+}
+
+void MaglevGraphBuilder::BuildCall(size_t argc_count,
+                                   ConvertReceiverMode receiver_mode) {
+  ValueNode* function = LoadRegister(0);
+  ValueNode* context = GetContext();
+  Call* call;
+  switch (argc_count) {
+    case 0:
+      call =
+          AddNewNode<Call>({function, context, LoadRegister(1)}, receiver_mode);
+      break;
+    case 1:
+      call = AddNewNode<Call>(
+          {function, context, LoadRegister(1), LoadRegister(2)}, receiver_mode);
+      break;
+    case 2:
+      call = AddNewNode<Call>({function, context, LoadRegister(1),
+                               LoadRegister(2), LoadRegister(3)},
+                              receiver_mode);
+      break;
+    default:
+      UNREACHABLE();
+  }
+  SetAccumulator(call);
+}
+
+void MaglevGraphBuilder::VisitCallAnyReceiver() {
+  BuildCall(ConvertReceiverMode::kAny);
+}
+void MaglevGraphBuilder::VisitCallProperty() {
+  BuildCall(ConvertReceiverMode::kNotNullOrUndefined);
 }
 void MaglevGraphBuilder::VisitCallProperty0() {
-  ValueNode* function = LoadRegister(0);
-  ValueNode* context = GetContext();
-
-  CallProperty* call_property =
-      AddNewNode<CallProperty>({function, context, LoadRegister(1)});
-  SetAccumulator(call_property);
+  BuildCall(0, ConvertReceiverMode::kNotNullOrUndefined);
 }
 void MaglevGraphBuilder::VisitCallProperty1() {
-  ValueNode* function = LoadRegister(0);
-  ValueNode* context = GetContext();
-
-  CallProperty* call_property = AddNewNode<CallProperty>(
-      {function, context, LoadRegister(1), LoadRegister(2)});
-  SetAccumulator(call_property);
+  BuildCall(1, ConvertReceiverMode::kNotNullOrUndefined);
 }
 void MaglevGraphBuilder::VisitCallProperty2() {
-  ValueNode* function = LoadRegister(0);
-  ValueNode* context = GetContext();
-
-  CallProperty* call_property = AddNewNode<CallProperty>(
-      {function, context, LoadRegister(1), LoadRegister(2), LoadRegister(3)});
-  SetAccumulator(call_property);
+  BuildCall(2, ConvertReceiverMode::kNotNullOrUndefined);
 }
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver0)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver1)
-MAGLEV_UNIMPLEMENTED_BYTECODE(CallUndefinedReceiver2)
+void MaglevGraphBuilder::VisitCallUndefinedReceiver() {
+  BuildCall(ConvertReceiverMode::kNullOrUndefined);
+}
+void MaglevGraphBuilder::VisitCallUndefinedReceiver0() {
+  BuildCall(0, ConvertReceiverMode::kNullOrUndefined);
+}
+void MaglevGraphBuilder::VisitCallUndefinedReceiver1() {
+  BuildCall(1, ConvertReceiverMode::kNullOrUndefined);
+}
+void MaglevGraphBuilder::VisitCallUndefinedReceiver2() {
+  BuildCall(2, ConvertReceiverMode::kNullOrUndefined);
+}
+
 MAGLEV_UNIMPLEMENTED_BYTECODE(CallWithSpread)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CallRuntime)
 MAGLEV_UNIMPLEMENTED_BYTECODE(CallRuntimeForPair)
