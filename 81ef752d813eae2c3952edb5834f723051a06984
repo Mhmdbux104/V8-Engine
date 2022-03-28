@@ -16,6 +16,23 @@
       "message": "marja@ for main review\n\nleszeks@ for src/snapshot/ OWNER",
       "revId": "81ef752d813eae2c3952edb5834f723051a06984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996cad6b_abca8038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-28T05:55:53Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "81ef752d813eae2c3952edb5834f723051a06984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
