@@ -33,6 +33,24 @@
       "message": "If we\u0027re updating these messages to be more friendly, perhaps we should go a little further?\n\nI like the idea of giving a little more context than the single character, we should be able to do that anywhere in the json string though, even if it\u0027s long, we can just provide context and use \"...\" where cropped.\n\nIt would perhaps also be useful to indicate what we expected (typically a number, \", [ or {), which can especially be useful for something like JSON.parse(\"{a:1}\")\n\n",
       "revId": "d3496beedf12f79abb6a17a911cae4ce2ad4adc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9449abc2_42eb7086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2022-03-28T17:11:19Z",
+      "side": 1,
+      "message": "Great suggestions, I\u0027m going to look into these changes!",
+      "parentUuid": "8300fd6b_0fea766a",
+      "revId": "d3496beedf12f79abb6a17a911cae4ce2ad4adc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
