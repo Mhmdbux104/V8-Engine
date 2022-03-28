@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c058e7_ed68430e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-03-28T16:40:08Z",
+      "side": 1,
+      "message": "Another solution, I assume, could be avoiding storing SMIs in global-handles, but I guess it could change semantics in a non-trivial way. For the record, I ran into this SMI construction site when debugging:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/js_event_handler.cc;l\u003d118?q\u003djs_event_handler.cc:107\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "1898efcde0aa727b0c8abae8ba3ba81f498a9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
