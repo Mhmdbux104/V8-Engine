@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62d0053_145f78c4",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84168f6_3c0d8690",
+      "range": {
+        "startLine": 248,
+        "startChar": 9,
+        "endLine": 248,
+        "endChar": 13
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6256bff_d80dc8d8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-25T10:47:44Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 267,
+        "startChar": 4,
+        "endLine": 267,
+        "endChar": 10
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0a3c1f_c30b2f2c",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6256bff_d80dc8d8",
       "range": {
         "startLine": 267,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "849f8b4a_76c69bb2",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59cb7642_da6b4475",
+      "range": {
+        "startLine": 275,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 10
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498729fe_87575565",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-25T10:47:44Z",
       "side": 1,
       "message": "nit: `else` not necessary",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 10
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4c63661_6a3d9a48",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498729fe_87575565",
       "range": {
         "startLine": 320,
         "startChar": 4,
@@ -135,6 +231,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c1648fc_cd34bef3",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "I like that enum class is so clear about its type and scope. I guess we could shorten the path (if this becomes a problem) also by moving the enum class out of the class definition. No idea why C++ doesn\u0027t support \"using A::B::C\" for that.",
+      "parentUuid": "ce985c46_886f3636",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b99b1573_7d853486",
         "filename": "src/heap/memory-allocator.h",
         "patchSetId": 18
@@ -146,6 +266,30 @@
       "writtenOn": "2022-03-25T10:47:44Z",
       "side": 1,
       "message": "super-nit: I often see *Result as naming for such return values, e.g. `MemoryChunkAllocationResult`.",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 30
+      },
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7e327b_09aae41d",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b99b1573_7d853486",
       "range": {
         "startLine": 264,
         "startChar": 9,
@@ -169,6 +313,24 @@
       "writtenOn": "2022-03-25T10:47:44Z",
       "side": 1,
       "message": "V8_WARN_UNUSED_RESULT?",
+      "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49822fa3_98cf5703",
+        "filename": "src/heap/memory-allocator.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-28T07:24:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4945e8fb_9d900cd7",
       "revId": "1fb8e8c5d334e6e95e9cb3cbe3b2cfed0272cd44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
