@@ -567,6 +567,11 @@ PropertyAccessInfo AccessorAccessInfoHelper(
             *broker->target_native_context().object(), *map.object())) {
       return PropertyAccessInfo::Invalid(zone);
     }
+    if (*map.object() != *receiver_map.object()) {
+      // Disable optimizations for super ICs using API getters, so that we get
+      // the correct receiver checks.
+      return PropertyAccessInfo::Invalid(zone);
+    }
 
     CallOptimization::HolderLookup lookup;
     Handle<JSObject> holder_handle = broker->CanonicalPersistentHandle(
