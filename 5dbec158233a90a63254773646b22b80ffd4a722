@@ -56,6 +56,30 @@
       },
       "revId": "5dbec158233a90a63254773646b22b80ffd4a722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179efa80_1d2830b1",
+        "filename": "src/d8/d8.cmx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1524529
+      },
+      "writtenOn": "2022-03-29T15:37:35Z",
+      "side": 1,
+      "message": "They define a unit of execution in fuchsia. \nhttps://fuchsia.dev/fuchsia-src/concepts/components/v1/component_manifests\n\nThere can\u0027t be a comment in the file because it\u0027s not json, but this will be migrated to a json5 version soon so we might consider adding a comment then.",
+      "parentUuid": "48c82bcf_aca8a610",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5dbec158233a90a63254773646b22b80ffd4a722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
