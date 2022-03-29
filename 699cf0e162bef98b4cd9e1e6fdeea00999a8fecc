@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1154894e_e9dc5ebc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-29T09:58:38Z",
+      "side": 1,
+      "message": "Fixed the comment. I think kScratchRegister is only allowed when not calling capital letter MacroAssembler functions (which may use it themselves).",
+      "parentUuid": "67c76de0_b83d1446",
+      "revId": "699cf0e162bef98b4cd9e1e6fdeea00999a8fecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af6cf178_d1c7e21d",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "+1 to that. Maybe add a TODO?",
       "parentUuid": "af6cf178_d1c7e21d",
+      "revId": "699cf0e162bef98b4cd9e1e6fdeea00999a8fecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb88559_63304f99",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-29T09:58:38Z",
+      "side": 1,
+      "message": "TODO added.",
+      "parentUuid": "16536021_15a7dc88",
       "revId": "699cf0e162bef98b4cd9e1e6fdeea00999a8fecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
