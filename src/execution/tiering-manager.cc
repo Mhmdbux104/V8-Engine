@@ -276,7 +276,7 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
                                         CodeKind code_kind) {
   const OptimizationMarker opt_marker =
       function.feedback_vector().optimization_marker();
-  if (V8_UNLIKELY(opt_marker == OptimizationMarker::kInOptimizationQueue)) {
+  if (V8_UNLIKELY(opt_marker == OptimizationMarker::kQueued)) {
     // Note: This effectively disables OSR for the function while it is being
     // compiled.
     TraceInOptimizationQueue(function);
@@ -307,7 +307,7 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
   }
 
   const bool is_marked_for_any_optimization =
-      (static_cast<uint32_t>(opt_marker) & kNoneOrInOptimizationQueueMask) != 0;
+      (static_cast<uint32_t>(opt_marker) & kNoneOrQueuedMask) != 0;
   if (is_marked_for_any_optimization || function.HasAvailableOptimizedCode()) {
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in the unoptimized frame (this implies a long-running loop).

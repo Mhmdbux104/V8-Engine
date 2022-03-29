@@ -84,7 +84,6 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   DCHECK(sfi->HasBaselineCode());
   IsCompiledScope is_compiled_scope(*sfi, isolate);
   DCHECK(!function->HasAvailableOptimizedCode());
-  DCHECK(!function->HasOptimizationMarker());
   DCHECK(!function->has_feedback_vector());
   JSFunction::CreateAndAttachFeedbackVector(isolate, function,
                                             &is_compiled_scope);
@@ -348,7 +347,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
   }
 
   if (function->feedback_vector().invocation_count() <= 1 &&
-      function->HasOptimizationMarker()) {
+      function->optimization_marker() != OptimizationMarker::kNone) {
     // With lazy feedback allocation we may not have feedback for the
     // initial part of the function that was executed before we allocated a
     // feedback vector. Reset any optimization markers for such functions.
@@ -358,8 +357,8 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
     // feedback. We cannot do this currently since we OSR only after we mark
     // a function for optimization. We should instead change it to be based
     // based on number of ticks.
-    DCHECK(!function->IsInOptimizationQueue());
-    function->ClearOptimizationMarker();
+    DCHECK_NE(function->optimization_marker(), OptimizationMarker::kQueued);
+    function->reset_optimization_marker();
   }
 
   // TODO(mythria): Once we have OSR code cache we may not need to mark
@@ -377,7 +376,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
       function->PrintName(scope.file());
       PrintF(scope.file(), " for non-concurrent optimization]\n");
     }
-    function->SetOptimizationMarker(
+    function->set_optimization_marker(
         OptimizationMarker::kCompileTurbofan_NotConcurrent);
   }
 

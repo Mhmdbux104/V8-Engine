@@ -193,7 +193,7 @@ void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
          !shared().optimization_disabled());
 
   if (mode == ConcurrencyMode::kConcurrent) {
-    if (IsInOptimizationQueue()) {
+    if (optimization_marker() == OptimizationMarker::kQueued) {
       if (FLAG_trace_concurrent_recompilation) {
         PrintF("  ** Not marking ");
         ShortPrint();
@@ -209,7 +209,7 @@ void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
     }
   }
 
-  SetOptimizationMarker(OptimizationMarkerFor(target_kind, mode));
+  set_optimization_marker(OptimizationMarkerFor(target_kind, mode));
 }
 
 void JSFunction::SetInterruptBudget(Isolate* isolate) {

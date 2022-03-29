@@ -29,8 +29,8 @@ void DisposeCompilationJob(TurbofanCompilationJob* job,
   if (restore_function_code) {
     Handle<JSFunction> function = job->compilation_info()->closure();
     function->set_code(function->shared().GetCode(), kReleaseStore);
-    if (function->IsInOptimizationQueue()) {
-      function->ClearOptimizationMarker();
+    if (function->optimization_marker() == OptimizationMarker::kQueued) {
+      function->reset_optimization_marker();
     }
   }
   delete job;

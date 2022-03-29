@@ -1618,29 +1618,35 @@ using FileAndLine = std::pair<const char*, int>;
 enum class OptimizationMarker : int32_t {
   // These values are set so that it is easy to check if there is a marker where
   // some processing needs to be done.
+  //
+  // kNone: Compilation is neither requested nor queued.
   kNone = 0b000,
-  kInOptimizationQueue = 0b001,
+  // kQueued: A concurrent task is currently in progress.
+  kQueued = 0b001,
+  // kCompile*: Optimization is requested for the given target tier and
+  // concurrency mode.
   kCompileMaglev_NotConcurrent = 0b010,
   kCompileMaglev_Concurrent = 0b011,
   kCompileTurbofan_NotConcurrent = 0b100,
   kCompileTurbofan_Concurrent = 0b101,
   kLastOptimizationMarker = kCompileTurbofan_Concurrent,
 };
-// For kNone or kInOptimizationQueue we don't need any special processing.
+// For kNone or kQueued we don't need any special processing.
 // To check both cases using a single mask, we expect the kNone to be 0 and
-// kInOptimizationQueue to be 1 so that we can mask off the lsb for checking.
+// kQueued to be 1 so that we can mask off the lsb for checking.
 STATIC_ASSERT(static_cast<int>(OptimizationMarker::kNone) == 0b00 &&
-              static_cast<int>(OptimizationMarker::kInOptimizationQueue) ==
-                  0b01);
+              static_cast<int>(OptimizationMarker::kQueued) == 0b01);
 STATIC_ASSERT(static_cast<int>(OptimizationMarker::kLastOptimizationMarker) <=
               0b111);
-static constexpr uint32_t kNoneOrInOptimizationQueueMask = 0b110;
+static constexpr uint32_t kNoneOrQueuedMask = 0b110;
 
 inline std::ostream& operator<<(std::ostream& os,
                                 const OptimizationMarker& marker) {
   switch (marker) {
     case OptimizationMarker::kNone:
       return os << "OptimizationMarker::kNone";
+    case OptimizationMarker::kQueued:
+      return os << "OptimizationMarker::kQueued";
     case OptimizationMarker::kCompileMaglev_NotConcurrent:
       return os << "OptimizationMarker::kCompileMaglev_NotConcurrent";
     case OptimizationMarker::kCompileMaglev_Concurrent:
@@ -1649,8 +1655,6 @@ inline std::ostream& operator<<(std::ostream& os,
       return os << "OptimizationMarker::kCompileTurbofan_NotConcurrent";
     case OptimizationMarker::kCompileTurbofan_Concurrent:
       return os << "OptimizationMarker::kCompileTurbofan_Concurrent";
-    case OptimizationMarker::kInOptimizationQueue:
-      return os << "OptimizationMarker::kInOptimizationQueue";
   }
 }
 

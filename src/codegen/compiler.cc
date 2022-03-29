@@ -879,7 +879,7 @@ void ClearOptimizedCodeCache(OptimizedCompilationInfo* compilation_info) {
   if (compilation_info->osr_offset().IsNone()) {
     Handle<FeedbackVector> vector =
         handle(function->feedback_vector(), function->GetIsolate());
-    vector->ClearOptimizationMarker();
+    vector->reset_optimization_marker();
   }
 }
 
@@ -1004,7 +1004,7 @@ bool GetOptimizedCodeLater(std::unique_ptr<TurbofanCompilationJob> job,
   }
 
   if (CodeKindIsStoredInOptimizedCodeCache(code_kind)) {
-    function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
+    function->set_optimization_marker(OptimizationMarker::kQueued);
   }
 
   // Note: Usually the active tier is expected to be Ignition at this point (in
@@ -1109,7 +1109,7 @@ MaybeHandle<CodeT> CompileMaglev(
   PostponeInterruptsScope postpone(isolate);
 
   if (mode == ConcurrencyMode::kNotConcurrent) {
-    function->ClearOptimizationMarker();
+    function->reset_optimization_marker();
     return Maglev::Compile(isolate, function);
   }
 
@@ -1130,7 +1130,7 @@ MaybeHandle<CodeT> CompileMaglev(
   isolate->maglev_concurrent_dispatcher()->EnqueueJob(std::move(job));
 
   // Remember that the function is currently being processed.
-  function->SetOptimizationMarker(OptimizationMarker::kInOptimizationQueue);
+  function->set_optimization_marker(OptimizationMarker::kQueued);
 
   // The code that triggered optimization continues execution here.
   return ContinuationForConcurrentOptimization(isolate, function);
@@ -1151,7 +1151,7 @@ MaybeHandle<CodeT> GetOptimizedCode(
 
   // Make sure we clear the optimization marker on the function so that we
   // don't try to re-optimize.
-  if (function->HasOptimizationMarker()) function->ClearOptimizationMarker();
+  if (function->has_feedback_vector()) function->reset_optimization_marker();
 
   // TODO(v8:7700): Distinguish between Maglev and Turbofan.
   if (shared->optimization_disabled() &&
@@ -1998,8 +1998,8 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   // We should never reach here if the function is already compiled or
   // optimized.
   DCHECK(!function->is_compiled());
-  DCHECK(!function->HasOptimizationMarker());
   DCHECK(!function->HasAvailableOptimizedCode());
+  DCHECK_EQ(function->optimization_marker(), OptimizationMarker::kNone);
 
   // Reset the JSFunction if we are recompiling due to the bytecode having been
   // flushed.
@@ -2216,16 +2216,19 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
 
   function->set_code(*code, kReleaseStore);
 
+#ifdef DEBUG
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
   DCHECK(function->shared().is_compiled());
   DCHECK(function->is_compiled());
-  DCHECK_IMPLIES(function->HasOptimizationMarker(),
-                 function->IsInOptimizationQueue());
-  DCHECK_IMPLIES(function->HasOptimizationMarker(),
+  const OptimizationMarker opt_marker = function->optimization_marker();
+  DCHECK(opt_marker == OptimizationMarker::kNone ||
+         opt_marker == OptimizationMarker::kQueued);
+  DCHECK_IMPLIES(opt_marker != OptimizationMarker::kNone,
                  function->ChecksOptimizationMarker());
-  DCHECK_IMPLIES(function->IsInOptimizationQueue(),
+  DCHECK_IMPLIES(opt_marker == OptimizationMarker::kQueued,
                  mode == ConcurrencyMode::kConcurrent);
+#endif  // DEBUG
 }
 
 // static
@@ -3376,9 +3379,9 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
   CompilerTracer::TraceAbortedJob(isolate, compilation_info);
   if (V8_LIKELY(use_result)) {
     compilation_info->closure()->set_code(shared->GetCode(), kReleaseStore);
-    // Clear the InOptimizationQueue marker, if it exists.
-    if (compilation_info->closure()->IsInOptimizationQueue()) {
-      compilation_info->closure()->ClearOptimizationMarker();
+    if (compilation_info->closure()->optimization_marker() ==
+        OptimizationMarker::kQueued) {
+      compilation_info->closure()->reset_optimization_marker();
     }
   }
   return CompilationJob::FAILED;
