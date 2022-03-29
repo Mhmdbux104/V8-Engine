@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f021fb_17d46af5",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2022-03-29T14:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0668fb9_617980bb",
+      "range": {
+        "startLine": 2617,
+        "startChar": 35,
+        "endLine": 2617,
+        "endChar": 41
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e18175be_a40ae924",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4150e91_1d1f454f",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3625,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2022-03-29T14:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3514e1c9_b76badfe",
+      "range": {
+        "startLine": 3625,
+        "startChar": 59,
+        "endLine": 3625,
+        "endChar": 69
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd72e524_8591ac77",
@@ -84,6 +132,30 @@
       "writtenOn": "2021-09-14T17:46:58Z",
       "side": 1,
       "message": "IIUC, since these are all defined in an unnamed namespace [0], they have internal linkage, so \"static\" isn\u0027t necessary (or we don\u0027t need the unnamed namespace). Is my understanding correct?\n\n[0] https://en.cppreference.com/w/cpp/language/namespace#Unnamed_namespaces",
+      "range": {
+        "startLine": 3638,
+        "startChar": 0,
+        "endLine": 3638,
+        "endChar": 6
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f21381_fe5ac7ea",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2022-03-29T14:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd72e524_8591ac77",
       "range": {
         "startLine": 3638,
         "startChar": 0,
@@ -117,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed53fb8_9591bc31",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2022-03-29T14:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cb18ec_fd0fe087",
+      "range": {
+        "startLine": 3698,
+        "startChar": 0,
+        "endLine": 3708,
+        "endChar": 3
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc8b31d_8d88b10b",
@@ -130,6 +226,30 @@
       "writtenOn": "2021-09-14T17:46:58Z",
       "side": 1,
       "message": "Should we check for s[0]-\u003eInputAt(1) too? (the imm)?",
+      "range": {
+        "startLine": 5675,
+        "startChar": 6,
+        "endLine": 5675,
+        "endChar": 65
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4d1078_feb8c545",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5675,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2022-03-29T14:18:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dc8b31d_8d88b10b",
       "range": {
         "startLine": 5675,
         "startChar": 6,
