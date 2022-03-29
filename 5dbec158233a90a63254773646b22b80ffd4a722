@@ -33,6 +33,29 @@
       "message": "Adding Camillo as src/d8 owner! 😊 ",
       "revId": "5dbec158233a90a63254773646b22b80ffd4a722",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c82bcf_aca8a610",
+        "filename": "src/d8/d8.cmx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-29T10:02:57Z",
+      "side": 1,
+      "message": "could you add an explanation/link/comment what a .cmx file is?\nAt first sight, this seems a bit unexpected to have to spread them in the src directory 😊",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5dbec158233a90a63254773646b22b80ffd4a722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
