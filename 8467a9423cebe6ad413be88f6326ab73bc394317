@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e5d1ec_674c70f8",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-29T12:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a70c4494_f0e6ef91",
+      "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c04c24f_11028fbc",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-03-28T06:31:42Z",
       "side": 1,
       "message": "The 2nd part is no longer needed",
+      "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b9176b_116a1b0a",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-29T12:52:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c04c24f_11028fbc",
       "revId": "8467a9423cebe6ad413be88f6326ab73bc394317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
