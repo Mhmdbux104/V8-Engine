@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a047f6c_f4b6ee71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-29T08:38:20Z",
+      "side": 1,
+      "message": "I have added the --no-always-opt flag to avoid running the test in the stress variant which is incompatible. Could you please try the CQ again? Thanks!",
+      "revId": "e7f5a12ab1e00c1870c8e6da5bb0cb298841d6da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
