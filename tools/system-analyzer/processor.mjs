@@ -340,7 +340,7 @@ export class Processor extends LogReader {
   }
 
   processFeedbackVector(
-      timestamp, fbv_address, fbv_length, instructionStart, optimization_marker,
+      timestamp, fbv_address, fbv_length, instructionStart, tiering_state,
       optimization_tier, invocation_count, profiler_ticks, fbv_string) {
     const codeEntry = this._profile.findEntry(instructionStart);
     if (!codeEntry) {
@@ -348,9 +348,8 @@ export class Processor extends LogReader {
       return;
     }
     const fbv = new FeedbackVectorEntry(
-        timestamp, codeEntry.logEntry, fbv_address, fbv_length,
-        optimization_marker, optimization_tier, invocation_count,
-        profiler_ticks, fbv_string);
+        timestamp, codeEntry.logEntry, fbv_address, fbv_length, tiering_state,
+        optimization_tier, invocation_count, profiler_ticks, fbv_string);
     codeEntry.logEntry.setFeedbackVector(fbv);
   }
 
