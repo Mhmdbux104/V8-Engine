@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d2d343_74caac81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-29T14:07:23Z",
+      "side": 1,
+      "message": "According to https://bugs.chromium.org/p/v8/issues/detail?id\u003d12703#c4\n\u003e The \"failing\" layout test is actually unexpectedly passing now (see e.g.  https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Blink%20Linux/16379/overview):\n\n\u003e -FAIL Serializing a WebAssembly.Memory-backed ArrayBuffer works Failed to execute \u003e \u0027postMessage\u0027 on \u0027Window\u0027: ArrayBuffer is not detachable and could not be cloned.\n\u003e +PASS Serializing a WebAssembly.Memory-backed ArrayBuffer works\n\n\u003e So we just need to temporarily skip that test, and rebaseline after the roll.\nSo I create a reland for it. Thanks!",
+      "revId": "6f23a336bfbdb6df48105fdf00f72d2e21c103b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
