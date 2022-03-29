@@ -22,6 +22,30 @@
       },
       "revId": "95a85701fda8e5af2148ef08317a4861c5aa863e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730832bc_b9139f6c",
+        "filename": "tools/v8_presubmit.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2022-03-29T13:36:25Z",
+      "side": 1,
+      "message": "`sequence_test` and `pool_test` now pass but `v8_presubmit_test` is still failing as seen here https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8818357053633708785/+/u/Presubmit/stdout.\nHere is the CL for re-enabling the migrated tests: https://crrev.com/c/3557250",
+      "parentUuid": "7b763188_eafcef91",
+      "range": {
+        "startLine": 734,
+        "startChar": 20,
+        "endLine": 737,
+        "endChar": 51
+      },
+      "revId": "95a85701fda8e5af2148ef08317a4861c5aa863e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
