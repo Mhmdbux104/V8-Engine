@@ -30,7 +30,7 @@ void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
 }
 
 void LazyBuiltinsAssembler::TailCallRuntimeIfMarkerEquals(
-    TNode<Uint32T> marker, OptimizationMarker expected_marker,
+    TNode<Uint32T> marker, TieringState expected_marker,
     Runtime::FunctionId function_id, TNode<JSFunction> function) {
   Label no_match(this);
   GotoIfNot(Word32Equal(marker,
@@ -57,21 +57,20 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
                         FeedbackVector::kHasCompileOptimizedMarker),
             &may_have_optimized_code);
 
-  // TODO(ishell): introduce Runtime::kHandleOptimizationMarker and check
+  // TODO(ishell): introduce Runtime::kHandleTieringState and check
   // all these marker values there.
   TNode<Uint32T> marker =
-      DecodeWord32<FeedbackVector::OptimizationMarkerBits>(optimization_state);
+      DecodeWord32<FeedbackVector::TieringStateBits>(optimization_state);
   TailCallRuntimeIfMarkerEquals(
-      marker, OptimizationMarker::kCompileTurbofan_NotConcurrent,
-      Runtime::kCompileTurbofan_NotConcurrent, function);
+      marker, TieringState::kRequestTurbofan_Synchronous,
+      Runtime::kCompileTurbofan_Synchronous, function);
   TailCallRuntimeIfMarkerEquals(marker,
-                                OptimizationMarker::kCompileTurbofan_Concurrent,
+                                TieringState::kRequestTurbofan_Concurrent,
                                 Runtime::kCompileTurbofan_Concurrent, function);
-  TailCallRuntimeIfMarkerEquals(
-      marker, OptimizationMarker::kCompileMaglev_NotConcurrent,
-      Runtime::kCompileMaglev_NotConcurrent, function);
   TailCallRuntimeIfMarkerEquals(marker,
-                                OptimizationMarker::kCompileMaglev_Concurrent,
+                                TieringState::kRequestMaglev_Synchronous,
+                                Runtime::kCompileMaglev_Synchronous, function);
+  TailCallRuntimeIfMarkerEquals(marker, TieringState::kRequestMaglev_Concurrent,
                                 Runtime::kCompileMaglev_Concurrent, function);
 
   Unreachable();
@@ -108,8 +107,8 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function);
   }
 
-  // Fall-through if the optimized code cell is clear and there is no
-  // optimization marker.
+  // Fall-through if the optimized code cell is clear and the tiering state is
+  // kNone.
   BIND(&fallthrough);
 }
 
@@ -139,7 +138,7 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   // If it isn't undefined or fixed array it must be a feedback vector.
   CSA_DCHECK(this, IsFeedbackVector(feedback_cell_value));
 
-  // Is there an optimization marker or optimized code in the feedback vector?
+  // Is there a tiering state or optimized code in the feedback vector?
   MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_cell_value));
   Goto(&maybe_use_sfi_code);
 
