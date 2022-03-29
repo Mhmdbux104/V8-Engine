@@ -30,7 +30,7 @@ void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
 }
 
 void LazyBuiltinsAssembler::TailCallRuntimeIfMarkerEquals(
-    TNode<Uint32T> marker, OptimizationMarker expected_marker,
+    TNode<Uint32T> marker, TieringState expected_marker,
     Runtime::FunctionId function_id, TNode<JSFunction> function) {
   Label no_match(this);
   GotoIfNot(Word32Equal(marker,
@@ -57,21 +57,20 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
                         FeedbackVector::kHasCompileOptimizedMarker),
             &may_have_optimized_code);
 
-  // TODO(ishell): introduce Runtime::kHandleOptimizationMarker and check
+  // TODO(ishell): introduce Runtime::kHandleTieringState and check
   // all these marker values there.
   TNode<Uint32T> marker =
-      DecodeWord32<FeedbackVector::OptimizationMarkerBits>(optimization_state);
+      DecodeWord32<FeedbackVector::TieringStateBits>(optimization_state);
   TailCallRuntimeIfMarkerEquals(
-      marker, OptimizationMarker::kCompileTurbofan_NotConcurrent,
-      Runtime::kCompileTurbofan_NotConcurrent, function);
+      marker, TieringState::kRequestTurbofan_Synchronous,
+      Runtime::kCompileTurbofan_Synchronous, function);
   TailCallRuntimeIfMarkerEquals(marker,
-                                OptimizationMarker::kCompileTurbofan_Concurrent,
+                                TieringState::kRequestTurbofan_Concurrent,
                                 Runtime::kCompileTurbofan_Concurrent, function);
-  TailCallRuntimeIfMarkerEquals(
-      marker, OptimizationMarker::kCompileMaglev_NotConcurrent,
-      Runtime::kCompileMaglev_NotConcurrent, function);
   TailCallRuntimeIfMarkerEquals(marker,
-                                OptimizationMarker::kCompileMaglev_Concurrent,
+                                TieringState::kRequestMaglev_Synchronous,
+                                Runtime::kCompileMaglev_Synchronous, function);
+  TailCallRuntimeIfMarkerEquals(marker, TieringState::kRequestMaglev_Concurrent,
                                 Runtime::kCompileMaglev_Concurrent, function);
 
   Unreachable();
