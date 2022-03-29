@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9c781f_bd17310a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-29T10:43:52Z",
+      "side": 1,
+      "message": "ptal, extracted from the other CL. Still not 100% happy:\n\n- \u0027OptimizationMarker\u0027 is super long and cumbersome to read/write. TieringState?\n- The \u0027_NotConcurrent\u0027 suffix is awkward .. perhaps settle on \u0027_Synchronous\u0027 or so for V8 terminology?\n- \u0027kQueued\u0027: I also considered \u0027kPending\u0027 as an alternative.\n\nBut if you agree, we can go ahead and land this as a small step.",
+      "revId": "7dc6d4b01649dc48923bd7d83598dfb328a63396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
