@@ -104,6 +104,30 @@
       },
       "revId": "81ef752d813eae2c3952edb5834f723051a06984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb02fc0e_0dfe2e0d",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-29T09:04:04Z",
+      "side": 1,
+      "message": "Maybe this? https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8818375033994383649/+/u/Mjsunit_-_stress_snapshot/regress-crbug-1307310",
+      "parentUuid": "33775b9e_ec96693b",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "81ef752d813eae2c3952edb5834f723051a06984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
