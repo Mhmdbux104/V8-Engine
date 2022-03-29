@@ -711,8 +711,8 @@ TEST(ObjectTemplateSetNativePropertyHasNoSideEffect) {
   templ->SetNativeDataProperty(v8_str("foo"), Getter);
   templ->SetNativeDataProperty(
       v8_str("foo2"), Getter, nullptr, v8::Local<v8::Value>(),
-      v8::PropertyAttribute::None, v8::Local<v8::AccessorSignature>(),
-      v8::AccessControl::DEFAULT, v8::SideEffectType::kHasNoSideEffect);
+      v8::PropertyAttribute::None, v8::AccessControl::DEFAULT,
+      v8::SideEffectType::kHasNoSideEffect);
   v8::Local<v8::Object> obj = templ->NewInstance(env.local()).ToLocalChecked();
   CHECK(env->Global()->Set(env.local(), v8_str("obj"), obj).FromJust());
 
