@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a514b2d_f6b48096",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-29T08:34:57Z",
+      "side": 1,
+      "message": "This can also be written as:\n  for (const MapRef\u0026 map : base::Reversed(feedback.maps())) {",
+      "range": {
+        "startLine": 1085,
+        "startChar": 4,
+        "endLine": 1086,
+        "endChar": 54
+      },
+      "revId": "bfd1ac339bbff69d5c50b54bae53a12330efd00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b5e1dd_ead92731",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-29T08:34:57Z",
+      "side": 1,
+      "message": "You could use StoreToObject here, it\u0027s generally preferred since it supports load elimination (It doesn\u0027t matter here though since there is nothing to optimize).",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 126,
+        "endChar": 7
+      },
+      "revId": "bfd1ac339bbff69d5c50b54bae53a12330efd00e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
