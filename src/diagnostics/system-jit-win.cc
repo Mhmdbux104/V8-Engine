@@ -62,7 +62,9 @@ void Unregister() {
 }
 
 void EventHandler(const JitCodeEvent* event) {
-  if (event->code_type != v8::JitCodeEvent::CodeType::JIT_CODE) return;
+  if (event->code_type != v8::JitCodeEvent::CodeType::JIT_CODE &&
+      event->code_type != v8::JitCodeEvent::CodeType::WASM_CODE)
+    return;
   if (event->type != v8::JitCodeEvent::EventType::CODE_ADDED) return;
 
   int name_len = static_cast<int>(event->name.len);
@@ -74,10 +76,16 @@ void EventHandler(const JitCodeEvent* event) {
       const_cast<LPWSTR>(method_name.data()),
       static_cast<int>(method_name.size()));
 
+  // if (event->code_type == v8::JitCodeEvent::CodeType::WASM_CODE) {
+  //  wprintf(L"[V8][ETW][WASM] method_name=%s\n", method_name.c_str());
+  // }
+
   v8::Isolate* script_context = event->isolate;
+
   v8::Local<v8::UnboundScript> script = event->script;
   int script_id = 0;
   if (!script.IsEmpty()) {
+    DCHECK_NE(event->code_type, v8::JitCodeEvent::CodeType::WASM_CODE);
     // if the first time seeing this source file, log the SourceLoad event
     script_id = script->GetId();
     if (script_map.Pointer()->find(script_id) == script_map.Pointer()->end()) {
@@ -118,6 +126,20 @@ void EventHandler(const JitCodeEvent* event) {
       Field("MethodAddressRangeID", TlgInUINT16),
       Field("SourceID", TlgInUINT64), Field("Line", TlgInUINT32),
       Field("Column", TlgInUINT32), Field("MethodName", TlgInUNICODESTRING));
+
+  if (event->code_type == v8::JitCodeEvent::CodeType::WASM_CODE) {
+    LogEventData(g_v8Provider, &method_load_event_meta,
+                 &method_load_event_fields, script_context, event->code_start,
+                 (uint64_t)event->code_len,
+                 (uint32_t)0,           // MethodId
+                 (uint16_t)0,           // MethodFlags
+                 (uint16_t)0,           // MethodAddressRangeId
+                 (uint64_t)0xDEADBEEF,  // script id (TBD)
+                 (uint32_t)0xFEED,      // line number (TBD)
+                 (uint32_t)0,           // Line & Column
+                 method_name);
+    return;
+  }
 
   LogEventData(g_v8Provider, &method_load_event_meta, &method_load_event_fields,
                script_context, event->code_start, (uint64_t)event->code_len,
