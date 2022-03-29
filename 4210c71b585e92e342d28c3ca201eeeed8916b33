@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac47029_48639501",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-29T07:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "967978b6_91a7defc",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 25
+      },
+      "revId": "4210c71b585e92e342d28c3ca201eeeed8916b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d29af8df_3a166927",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-28T15:24:47Z",
       "side": 1,
       "message": "nit: BuildCallFromRegisterList",
+      "range": {
+        "startLine": 368,
+        "startChar": 25,
+        "endLine": 368,
+        "endChar": 34
+      },
+      "revId": "4210c71b585e92e342d28c3ca201eeeed8916b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47338f6b_8b48689e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-29T07:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d29af8df_3a166927",
       "range": {
         "startLine": 368,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0abb2c2_1ec1175d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-29T07:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65cfe9e3_38fad01a",
+      "range": {
+        "startLine": 390,
+        "startChar": 25,
+        "endLine": 390,
+        "endChar": 34
+      },
+      "revId": "4210c71b585e92e342d28c3ca201eeeed8916b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f8c2928_3de8e6d2",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-28T15:24:47Z",
       "side": 1,
       "message": "maybe for consistency with the other BuildCall, loop over `0..argc_count` and do `LoadRegister(i+1)`",
+      "range": {
+        "startLine": 405,
+        "startChar": 2,
+        "endLine": 405,
+        "endChar": 41
+      },
+      "revId": "4210c71b585e92e342d28c3ca201eeeed8916b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d37cc9b_ea1cb05e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-03-29T07:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8c2928_3de8e6d2",
       "range": {
         "startLine": 405,
         "startChar": 2,
