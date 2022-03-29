@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb492f1_8380c140",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-03-29T16:47:46Z",
+      "side": 1,
+      "message": "Thanks. Not uploading any changes yet since I have two essential questions.",
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b90e61f_cc6a6a82",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-29T12:18:48Z",
       "side": 1,
       "message": "nit: missing braces",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a814767a_b9a7187b",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-03-29T16:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b90e61f_cc6a6a82",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -66,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35ec3271_a93cc009",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-03-29T16:47:46Z",
+      "side": 1,
+      "message": "It is not clear to me how I can \"communicate back\" from the callback and access this level of information. See also comment below about that event.wasm_source_info is always NULL for me.",
+      "parentUuid": "300ec52c_0fe9c005",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 58
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d62a1110_1b8d27e9",
         "filename": "src/diagnostics/system-jit-win.cc",
         "patchSetId": 2
@@ -89,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e488c5dc_faeef596",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-03-29T16:47:46Z",
+      "side": 1,
+      "message": "Might need your help here. When I checked [1] I never enter the inner scope, hence  event.wasm_source_info is always NULL.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/logging/log.cc;l\u003d757;drc\u003d42e75824670baadf21ece40f71b946500af1cbce",
+      "parentUuid": "d62a1110_1b8d27e9",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 60
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b77d04bc_02da1a93",
         "filename": "src/diagnostics/system-jit-win.cc",
         "patchSetId": 2
@@ -100,6 +189,30 @@
       "writtenOn": "2022-03-29T12:18:48Z",
       "side": 1,
       "message": "nit: } else {",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f91cb4_6ee9dcd6",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-03-29T16:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b77d04bc_02da1a93",
       "range": {
         "startLine": 142,
         "startChar": 2,
