@@ -57,6 +57,30 @@
       },
       "revId": "645bc181c20c7fc7ab5ec9dc3c7c14be5632f1d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a910ff64_9df8ed47",
+        "filename": "test/mjsunit/optimized-string-includes.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-29T07:59:51Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "5ac9552f_d6207f7a",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 30
+      },
+      "revId": "645bc181c20c7fc7ab5ec9dc3c7c14be5632f1d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
