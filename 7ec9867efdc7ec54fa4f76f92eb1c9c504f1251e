@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "980b2beb_538a6199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-29T12:18:48Z",
+      "side": 1,
+      "message": "some random comments for now 😊",
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b90e61f_cc6a6a82",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-29T12:18:48Z",
+      "side": 1,
+      "message": "nit: missing braces",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300ec52c_0fe9c005",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-29T12:18:48Z",
+      "side": 1,
+      "message": "Seems like wasm would has a filename_index that we could maybe use as a script_id replacement [1]\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-module-sourcemap.cc;l\u003d105;drc\u003d42e75824670baadf21ece40f71b946500af1cbce",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 58
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62a1110_1b8d27e9",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-29T12:18:48Z",
+      "side": 1,
+      "message": "source line seems to available (even in a more detailed way that what we handle right now) in jit_event.wasm_source_info [1]\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/logging/log.cc;l\u003d766;drc\u003d42e75824670baadf21ece40f71b946500af1cbce;bpv\u003d1;bpt\u003d1",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 60
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77d04bc_02da1a93",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-29T12:18:48Z",
+      "side": 1,
+      "message": "nit: } else {",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 3
+      },
+      "revId": "7ec9867efdc7ec54fa4f76f92eb1c9c504f1251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
