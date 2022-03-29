@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "699cf0e162bef98b4cd9e1e6fdeea00999a8fecc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b599049_b076495e",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-29T05:51:22Z",
+      "side": 1,
+      "message": ".. on the register allocator? :)",
+      "revId": "699cf0e162bef98b4cd9e1e6fdeea00999a8fecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6cf178_d1c7e21d",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-29T05:51:22Z",
+      "side": 1,
+      "message": "dbc: should we switch to our own marker soon?",
+      "revId": "699cf0e162bef98b4cd9e1e6fdeea00999a8fecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
