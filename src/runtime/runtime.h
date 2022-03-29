@@ -303,7 +303,6 @@ namespace internal {
   I(CreateIterResultObject, 2, 1)                                      \
   F(CreatePrivateAccessors, 2, 1)                                      \
   F(DefineAccessorPropertyUnchecked, 5, 1)                             \
-  F(DefineKeyedOwnPropertyInLiteral, 6, 1)                             \
   F(DefineGetterPropertyUnchecked, 4, 1)                               \
   F(DefineSetterPropertyUnchecked, 4, 1)                               \
   F(DeleteProperty, 3, 1)                                              \
@@ -342,6 +341,7 @@ namespace internal {
   F(SetNamedProperty, 3, 1)                                            \
   F(SetOwnPropertyIgnoreAttributes, 4, 1)                              \
   F(DefineKeyedOwnPropertyInLiteral_Simple, 3, 1)                      \
+  F(DefineKeyedOwnPropertyInLiteral_Function, 3, 1)                    \
   F(ShrinkNameDictionary, 1, 1)                                        \
   F(ShrinkSwissNameDictionary, 1, 1)                                   \
   F(ToFastProperties, 1, 1)                                            \
@@ -647,6 +647,7 @@ namespace internal {
   F(KeyedLoadIC_Miss, 4, 1)                  \
   F(KeyedStoreIC_Miss, 5, 1)                 \
   F(DefineKeyedOwnIC_Miss, 5, 1)             \
+  F(DefineKeyedOwnInLiteralIC_Miss, 5, 1)    \
   F(StoreInArrayLiteralIC_Miss, 5, 1)        \
   F(DefineNamedOwnIC_Slow, 3, 1)             \
   F(KeyedStoreIC_Slow, 3, 1)                 \
