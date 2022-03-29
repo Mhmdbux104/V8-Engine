@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5b62b3a_cb0ff722",
+        "filename": "tools/system-analyzer/view/code-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-29T10:36:51Z",
+      "side": 1,
+      "message": "Sorry my suggestion here was not super precise.\nYou can\u0027t use `kAnyAddressRegexp` directly here, as it includes the `/` at the start and the end (and as it is a string, these will be escaped and embedded into the regexp).",
+      "parentUuid": "549633f7_45a5790f",
+      "range": {
+        "startLine": 136,
+        "startChar": 58,
+        "endLine": 136,
+        "endChar": 76
+      },
+      "revId": "03d1d65b15de84c5e573720f1d46a8270c0484da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3fc8f31_aaa299d7",
         "filename": "tools/system-analyzer/view/code-panel.mjs",
         "patchSetId": 2
@@ -183,6 +207,24 @@
       "side": 1,
       "message": "done",
       "parentUuid": "4580dfe4_2d9e7849",
+      "revId": "03d1d65b15de84c5e573720f1d46a8270c0484da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c01d6ce_a8b23242",
+        "filename": "tools/system-analyzer/view/code-panel.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-03-29T10:36:51Z",
+      "side": 1,
+      "message": "This is still wrong IMO, as `jmpMatch[0]` matches the whole line (not just the register).",
+      "parentUuid": "40f77fa3_9487edfc",
       "revId": "03d1d65b15de84c5e573720f1d46a8270c0484da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
