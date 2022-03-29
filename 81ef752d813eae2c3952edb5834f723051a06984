@@ -80,6 +80,30 @@
       },
       "revId": "81ef752d813eae2c3952edb5834f723051a06984",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33775b9e_ec96693b",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-29T08:58:54Z",
+      "side": 1,
+      "message": "optional: Is there an easy way to add a test that would have caught this?",
+      "parentUuid": "6dce1456_c82e575f",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "81ef752d813eae2c3952edb5834f723051a06984",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
