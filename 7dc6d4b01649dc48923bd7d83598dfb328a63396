@@ -16,6 +16,24 @@
       "message": "ptal, extracted from the other CL. Still not 100% happy:\n\n- \u0027OptimizationMarker\u0027 is super long and cumbersome to read/write. TieringState?\n- The \u0027_NotConcurrent\u0027 suffix is awkward .. perhaps settle on \u0027_Synchronous\u0027 or so for V8 terminology?\n- \u0027kQueued\u0027: I also considered \u0027kPending\u0027 as an alternative.\n\nBut if you agree, we can go ahead and land this as a small step.",
       "revId": "7dc6d4b01649dc48923bd7d83598dfb328a63396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46007db_d4d62507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-29T11:44:45Z",
+      "side": 1,
+      "message": "* I could live with TieringState -- though it\u0027s not really always the current state, but more the pending (lol) state for the next call.\n  * _Sync and _Async could work to save some typing\n  * kQueued is I think better, or kInProgress -- kPending sounds to me a bit like we\u0027re not yet sure what the tiering state should be and are waiting to decide.",
+      "parentUuid": "ea9c781f_bd17310a",
+      "revId": "7dc6d4b01649dc48923bd7d83598dfb328a63396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
