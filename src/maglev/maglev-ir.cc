@@ -379,7 +379,8 @@ void Constant::AllocateVreg(MaglevVregAllocationState* vreg_state,
 }
 void Constant::GenerateCode(MaglevCodeGenState* code_gen_state,
                             const ProcessingState& state) {
-  UNREACHABLE();
+  // TODO(leszeks): Better handling of roots?
+  __ Move(ToRegister(result()), object_.object());
 }
 void Constant::PrintParams(std::ostream& os,
                            MaglevGraphLabeller* graph_labeller) const {
@@ -750,6 +751,16 @@ void CallProperty::GenerateCode(MaglevCodeGenState* code_gen_state,
   // TODO(leszeks): This doesn't collect feedback yet, either pass in the
   // feedback vector by Handle.
   __ CallBuiltin(Builtin::kCall_ReceiverIsNotNullOrUndefined);
+
+  lazy_deopt()->deopting_call_return_pc = __ pc_offset_for_safepoint();
+  code_gen_state->PushLazyDeopt(lazy_deopt());
+
+  SafepointTableBuilder::Safepoint safepoint =
+      code_gen_state->safepoint_table_builder()->DefineSafepoint(
+          code_gen_state->masm());
+  for (int i = 0; i < code_gen_state->vreg_slots(); i++) {
+    safepoint.DefineTaggedStackSlot(GetSafepointIndexForStackSlot(i));
+  }
 }
 
 void CallUndefinedReceiver::AllocateVreg(MaglevVregAllocationState* vreg_state,
@@ -773,7 +784,7 @@ void Return::GenerateCode(MaglevCodeGenState* code_gen_state,
   DCHECK_EQ(ToRegister(value_input()), kReturnRegister0);
 
   // We're not going to continue execution, so we can use an arbitrary register
-  // here instead of relying on temporaries from the register allocator.
+  // here instead of relying on
   Register actual_params_size = r8;
 
   // Compute the size of the actual parameters + receiver (in bytes).
@@ -783,7 +794,6 @@ void Return::GenerateCode(MaglevCodeGenState* code_gen_state,
           MemOperand(rbp, StandardFrameConstants::kArgCOffset));
 
   // Leave the frame.
-  // TODO(leszeks): Add a new frame maker for Maglev.
   __ LeaveFrame(StackFrame::BASELINE);
 
   // If actual is bigger than formal, then we should use it to free up the stack

@@ -113,35 +113,21 @@ class CompactInterpreterFrameState {
 
   template <typename Function>
   void ForEachLocal(const MaglevCompilationUnit& info, Function&& f) const {
+    int live_reg = 0;
     for (int register_index : *liveness_) {
       interpreter::Register reg = interpreter::Register(register_index);
-      f(live_registers_and_accumulator_[info.parameter_count() +
-                                        register_index],
+      f(live_registers_and_accumulator_[info.parameter_count() + live_reg++],
         reg);
     }
   }
 
   template <typename Function>
   void ForEachLocal(const MaglevCompilationUnit& info, Function&& f) {
+    int live_reg = 0;
     for (int register_index : *liveness_) {
       interpreter::Register reg = interpreter::Register(register_index);
-      f(live_registers_and_accumulator_[info.parameter_count() +
-                                        register_index],
+      f(live_registers_and_accumulator_[info.parameter_count() + live_reg++],
         reg);
-    }
-  }
-
-  template <typename Function>
-  void ForAccumulator(const MaglevCompilationUnit& info, Function&& f) {
-    if (liveness_->AccumulatorIsLive()) {
-      f(live_registers_and_accumulator_[0]);
-    }
-  }
-
-  template <typename Function>
-  void ForAccumulator(const MaglevCompilationUnit& info, Function&& f) const {
-    if (liveness_->AccumulatorIsLive()) {
-      f(live_registers_and_accumulator_[SizeFor(info, liveness_) - 1]);
     }
   }
 
@@ -160,20 +146,27 @@ class CompactInterpreterFrameState {
   template <typename Function>
   void ForEachValue(const MaglevCompilationUnit& info, Function&& f) {
     ForEachRegister(info, f);
-    ForAccumulator(info, [&](ValueNode* value) {
-      f(value, interpreter::Register::virtual_accumulator());
-    });
+    if (liveness_->AccumulatorIsLive()) {
+      f(accumulator(info), interpreter::Register::virtual_accumulator());
+    }
   }
 
   template <typename Function>
   void ForEachValue(const MaglevCompilationUnit& info, Function&& f) const {
     ForEachRegister(info, f);
-    ForAccumulator(info, [&](ValueNode*& value) {
-      f(value, interpreter::Register::virtual_accumulator());
-    });
+    if (liveness_->AccumulatorIsLive()) {
+      f(accumulator(info), interpreter::Register::virtual_accumulator());
+    }
   }
 
   const compiler::BytecodeLivenessState* liveness() const { return liveness_; }
+
+  ValueNode*& accumulator(const MaglevCompilationUnit& info) {
+    return live_registers_and_accumulator_[SizeFor(info, liveness_) - 1];
+  }
+  ValueNode* accumulator(const MaglevCompilationUnit& info) const {
+    return live_registers_and_accumulator_[SizeFor(info, liveness_) - 1];
+  }
 
  private:
   static int SizeFor(const MaglevCompilationUnit& info,

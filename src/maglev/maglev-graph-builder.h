@@ -7,10 +7,12 @@
 
 #include <type_traits>
 
+#include "src/base/logging.h"
 #include "src/compiler/bytecode-analysis.h"
 #include "src/compiler/bytecode-liveness-map.h"
 #include "src/compiler/heap-refs.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/interpreter/bytecode-register.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-graph-labeller.h"
 #include "src/maglev/maglev-graph.h"
@@ -133,10 +135,6 @@ class MaglevGraphBuilder {
     return node;
   }
 
-  template <Operation kOperation, typename... Args>
-  ValueNode* AddNewOperationNode(std::initializer_list<ValueNode*> inputs,
-                                 Args&&... args);
-
   template <typename NodeT, typename... Args>
   NodeT* AddNewNode(size_t input_count, Args&&... args) {
     return AddNode(
@@ -175,8 +173,29 @@ class MaglevGraphBuilder {
                        operand_index, isolate())));
   }
 
-  void SetAccumulator(ValueNode* node) {
+  // For cases where we're setting the accumulator to a previously created node
+  // (e.g. moving an interpreter register to the accumulator).
+  // TODO(leszeks): Somehow DCHECK that this isn't a new node.
+  void SetAccumulatorToExistingNode(ValueNode* node) {
     current_interpreter_frame_.set_accumulator(node);
+  }
+
+  template <typename NodeT>
+  void SetAccumulatorToNewNode(NodeT* node) {
+    DCHECK_EQ(NodeT::kProperties.can_lazy_deopt(),
+              node->properties().can_lazy_deopt());
+    if constexpr (NodeT::kProperties.can_lazy_deopt()) {
+      node->AttachLazyDeopt(
+          GetLazyDeopt(interpreter::Register::virtual_accumulator()));
+    }
+    SetAccumulatorToExistingNode(node);
+  }
+
+  template <typename NodeT, typename... Args>
+  void SetAccumulatorToNewNode(std::initializer_list<ValueNode*> inputs,
+                               Args&&... args) {
+    NodeT* node = AddNewNode<NodeT>(inputs, args...);
+    SetAccumulatorToNewNode(node);
   }
 
   ValueNode* GetAccumulator() const {
@@ -210,6 +229,14 @@ class MaglevGraphBuilder {
   Checkpoint* GetCheckpoint() {
     EnsureCheckpoint();
     return latest_checkpoint_;
+  }
+
+  LazyDeoptSafepoint* GetLazyDeopt(interpreter::Register result_location) {
+    return zone()->New<LazyDeoptSafepoint>(
+        BytecodeOffset(iterator_.current_offset()),
+        zone()->New<CompactInterpreterFrameState>(
+            *compilation_unit_, GetOutLiveness(), current_interpreter_frame_),
+        result_location);
   }
 
   void MarkPossibleSideEffect() {
