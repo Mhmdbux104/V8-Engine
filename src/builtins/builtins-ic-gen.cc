@@ -151,6 +151,18 @@ void Builtins::Generate_DefineKeyedOwnICBaseline(
   AccessorAssembler assembler(state);
   assembler.GenerateDefineKeyedOwnICBaseline();
 }
+void Builtins::Generate_DefineKeyedOwnInLiteralIC(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateDefineKeyedOwnInLiteralIC();
+}
+
+void Builtins::Generate_DefineKeyedOwnInLiteralICBaseline(
+    compiler::CodeAssemblerState* state) {
+  AccessorAssembler assembler(state);
+  assembler.GenerateDefineKeyedOwnInLiteralICBaseline();
+}
+
 void Builtins::Generate_StoreInArrayLiteralIC(
     compiler::CodeAssemblerState* state) {
   AccessorAssembler assembler(state);

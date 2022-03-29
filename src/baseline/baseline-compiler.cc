@@ -976,13 +976,20 @@ void BaselineCompiler::VisitDefineKeyedOwnPropertyInLiteral() {
   // DefineKeyedOwnPropertyInLiteral doesn't write the accumulator, but
   // Runtime::kDefineKeyedOwnPropertyInLiteral returns the value that we got
   // from the accumulator so this still works.
-  CallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral,
-              RegisterOperand(0),               // object
-              RegisterOperand(1),               // name
-              kInterpreterAccumulatorRegister,  // value
-              FlagAsSmi(2),                     // flags
-              FeedbackVector(),                 // feedback vector
-              IndexAsTagged(3));                // slot
+  DefineKeyedOwnPropertyInLiteralFlags flags(Flag(2));
+  if (flags & DefineKeyedOwnPropertyInLiteralFlag::kSetFunctionName) {
+    CallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral_Function,
+                RegisterOperand(0),                // object
+                RegisterOperand(1),                // name
+                kInterpreterAccumulatorRegister);  // value
+  } else {
+    DCHECK(flags == DefineKeyedOwnPropertyInLiteralFlag::kNoFlags);
+    CallBuiltin<Builtin::kDefineKeyedOwnInLiteralICBaseline>(
+        RegisterOperand(0),               // object
+        RegisterOperand(1),               // key
+        kInterpreterAccumulatorRegister,  // value
+        IndexAsTagged(3));                // slot
+  }
 }
 
 void BaselineCompiler::VisitCollectTypeProfile() {
