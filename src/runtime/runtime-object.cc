@@ -1126,53 +1126,25 @@ RUNTIME_FUNCTION(Runtime_DefineAccessorPropertyUnchecked) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral) {
+RUNTIME_FUNCTION(Runtime_DefineKeyedOwnPropertyInLiteral_Function) {
   HandleScope scope(isolate);
-  DCHECK_EQ(6, args.length());
+  DCHECK_EQ(3, args.length());
   Handle<JSObject> object = args.at<JSObject>(0);
   Handle<Name> name = args.at<Name>(1);
   Handle<Object> value = args.at(2);
-  int flag = args.smi_value_at(3);
-  Handle<HeapObject> maybe_vector = args.at<HeapObject>(4);
-  int index = args.tagged_index_value_at(5);
+  PropertyAttributes attrs = PropertyAttributes::NONE;
 
-  if (!maybe_vector->IsUndefined()) {
-    DCHECK(maybe_vector->IsFeedbackVector());
-    Handle<FeedbackVector> vector = Handle<FeedbackVector>::cast(maybe_vector);
-    FeedbackNexus nexus(vector, FeedbackVector::ToSlot(index));
-    if (nexus.ic_state() == InlineCacheState::UNINITIALIZED) {
-      if (name->IsUniqueName()) {
-        nexus.ConfigureMonomorphic(name, handle(object->map(), isolate),
-                                   MaybeObjectHandle());
-      } else {
-        nexus.ConfigureMegamorphic(IcCheckType::kProperty);
-      }
-    } else if (nexus.ic_state() == InlineCacheState::MONOMORPHIC) {
-      if (nexus.GetFirstMap() != object->map() || nexus.GetName() != *name) {
-        nexus.ConfigureMegamorphic(IcCheckType::kProperty);
-      }
-    }
+  DCHECK(value->IsJSFunction());
+  Handle<JSFunction> function = Handle<JSFunction>::cast(value);
+  DCHECK(!function->shared().HasSharedName());
+  Handle<Map> function_map(function->map(), isolate);
+  if (!JSFunction::SetName(function, name,
+                           isolate->factory()->empty_string())) {
+    return ReadOnlyRoots(isolate).exception();
   }
-
-  DefineKeyedOwnPropertyInLiteralFlags flags(flag);
-  PropertyAttributes attrs =
-      (flags & DefineKeyedOwnPropertyInLiteralFlag::kDontEnum)
-          ? PropertyAttributes::DONT_ENUM
-          : PropertyAttributes::NONE;
-
-  if (flags & DefineKeyedOwnPropertyInLiteralFlag::kSetFunctionName) {
-    DCHECK(value->IsJSFunction());
-    Handle<JSFunction> function = Handle<JSFunction>::cast(value);
-    DCHECK(!function->shared().HasSharedName());
-    Handle<Map> function_map(function->map(), isolate);
-    if (!JSFunction::SetName(function, name,
-                             isolate->factory()->empty_string())) {
-      return ReadOnlyRoots(isolate).exception();
-    }
-    // Class constructors do not reserve in-object space for name field.
-    CHECK_IMPLIES(!IsClassConstructor(function->shared().kind()),
-                  *function_map == function->map());
-  }
+  // Class constructors do not reserve in-object space for name field.
+  CHECK_IMPLIES(!IsClassConstructor(function->shared().kind()),
+                *function_map == function->map());
 
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, object, LookupIterator::OWN);

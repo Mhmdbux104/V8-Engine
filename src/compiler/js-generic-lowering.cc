@@ -518,9 +518,24 @@ void JSGenericLowering::LowerJSDefineKeyedOwnPropertyInLiteral(Node* node) {
   FeedbackParameter const& p = n.Parameters();
   STATIC_ASSERT(n.FeedbackVectorIndex() == 4);
   RelaxControls(node);
-  node->InsertInput(zone(), 5,
-                    jsgraph()->TaggedIndexConstant(p.feedback().index()));
-  ReplaceWithRuntimeCall(node, Runtime::kDefineKeyedOwnPropertyInLiteral);
+  // Flags will be lowed to smi in SimplifiedLowering.
+  // And we need to use IntPtrMatcher here to match smi.
+  IntPtrMatcher mflags(n.flags());
+  CHECK(mflags.HasResolvedValue());
+  DefineKeyedOwnPropertyInLiteralFlags cflags(
+      Smi::ToInt(static_cast<Smi>(mflags.ResolvedValue())));
+  if (cflags & DefineKeyedOwnPropertyInLiteralFlag::kSetFunctionName) {
+    node->RemoveInput(3);
+    node->RemoveInput(3);
+    ReplaceWithRuntimeCall(node,
+                           Runtime::kDefineKeyedOwnPropertyInLiteral_Function);
+  } else {
+    DCHECK(cflags == DefineKeyedOwnPropertyInLiteralFlag::kNoFlags);
+    node->InsertInput(zone(), 4,
+                      jsgraph()->TaggedIndexConstant(p.feedback().index()));
+    node->RemoveInput(3);
+    ReplaceWithBuiltinCall(node, Builtin::kDefineKeyedOwnInLiteralIC);
+  }
 }
 
 void JSGenericLowering::LowerJSStoreInArrayLiteral(Node* node) {
