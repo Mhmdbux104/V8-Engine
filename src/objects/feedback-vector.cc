@@ -727,7 +727,8 @@ InlineCacheState FeedbackNexus::ic_state() const {
         }
         if (heap_object.IsName()) {
           DCHECK(IsKeyedLoadICKind(kind()) || IsKeyedStoreICKind(kind()) ||
-                 IsKeyedHasICKind(kind()) || IsDefineKeyedOwnICKind(kind()));
+                 IsKeyedHasICKind(kind()) || IsDefineKeyedOwnICKind(kind()) ||
+                 IsDefineKeyedOwnPropertyInLiteralKind(kind()));
           Object extra_object = extra->GetHeapObjectAssumeStrong();
           WeakFixedArray extra_array = WeakFixedArray::cast(extra_object);
           return extra_array.length() > 2 ? InlineCacheState::POLYMORPHIC
@@ -1001,19 +1002,14 @@ void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
                                          Handle<Map> receiver_map,
                                          const MaybeObjectHandle& handler) {
   DCHECK(handler.is_null() || IC::IsHandler(*handler));
-  if (kind() == FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral) {
+  if (name.is_null()) {
     SetFeedback(HeapObjectReference::Weak(*receiver_map), UPDATE_WRITE_BARRIER,
-                *name);
+                *handler);
   } else {
-    if (name.is_null()) {
-      SetFeedback(HeapObjectReference::Weak(*receiver_map),
-                  UPDATE_WRITE_BARRIER, *handler);
-    } else {
-      Handle<WeakFixedArray> array = CreateArrayOfSize(2);
-      array->Set(0, HeapObjectReference::Weak(*receiver_map));
-      array->Set(1, *handler);
-      SetFeedback(*name, UPDATE_WRITE_BARRIER, *array);
-    }
+    Handle<WeakFixedArray> array = CreateArrayOfSize(2);
+    array->Set(0, HeapObjectReference::Weak(*receiver_map));
+    array->Set(1, *handler);
+    SetFeedback(*name, UPDATE_WRITE_BARRIER, *array);
   }
 }
 
@@ -1059,8 +1055,7 @@ int FeedbackNexus::ExtractMapsAndFeedback(
     Handle<Map> map = config()->NewHandle(it.map());
     MaybeObject maybe_handler = it.handler();
     if (!maybe_handler->IsCleared()) {
-      DCHECK(IC::IsHandler(maybe_handler) ||
-             IsDefineKeyedOwnPropertyInLiteralKind(kind()));
+      DCHECK(IC::IsHandler(maybe_handler));
       MaybeObjectHandle handler = config()->NewHandle(maybe_handler);
       maps_and_feedback->push_back(MapAndHandler(map, handler));
       found++;
@@ -1073,7 +1068,6 @@ int FeedbackNexus::ExtractMapsAndFeedback(
 int FeedbackNexus::ExtractMapsAndHandlers(
     std::vector<MapAndHandler>* maps_and_handlers,
     TryUpdateHandler map_handler) const {
-  DCHECK(!IsDefineKeyedOwnPropertyInLiteralKind(kind()));
   DisallowGarbageCollection no_gc;
   int found = 0;
 
@@ -1107,16 +1101,11 @@ MaybeObjectHandle FeedbackNexus::FindHandlerForMap(Handle<Map> map) const {
 
 Name FeedbackNexus::GetName() const {
   if (IsKeyedStoreICKind(kind()) || IsKeyedLoadICKind(kind()) ||
-      IsKeyedHasICKind(kind()) || IsDefineKeyedOwnICKind(kind())) {
+      IsKeyedHasICKind(kind()) || IsDefineKeyedOwnICKind(kind()) ||
+      IsDefineKeyedOwnPropertyInLiteralKind(kind())) {
     MaybeObject feedback = GetFeedback();
     if (IsPropertyNameFeedback(feedback)) {
       return Name::cast(feedback->GetHeapObjectAssumeStrong());
-    }
-  }
-  if (IsDefineKeyedOwnPropertyInLiteralKind(kind())) {
-    MaybeObject extra = GetFeedbackExtra();
-    if (IsPropertyNameFeedback(extra)) {
-      return Name::cast(extra->GetHeapObjectAssumeStrong());
     }
   }
   return Name();
@@ -1226,7 +1215,8 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
       mode = StoreHandler::GetKeyedAccessStoreMode(*maybe_code_handler);
       if (mode != STANDARD_STORE) return mode;
       continue;
-    } else if (IsDefineKeyedOwnICKind(kind())) {
+    } else if (IsDefineKeyedOwnICKind(kind()) ||
+               IsDefineKeyedOwnPropertyInLiteralKind(kind())) {
       mode = StoreHandler::GetKeyedAccessStoreMode(*maybe_code_handler);
       if (mode != STANDARD_STORE) return mode;
       continue;
@@ -1263,10 +1253,7 @@ IcCheckType FeedbackNexus::GetKeyType() const {
     return static_cast<IcCheckType>(
         Smi::ToInt(pair.second->template cast<Object>()));
   }
-  MaybeObject maybe_name = IsDefineKeyedOwnPropertyInLiteralKind(kind()) ||
-                                   IsDefineKeyedOwnICKind(kind())
-                               ? pair.second
-                               : feedback;
+  MaybeObject maybe_name = feedback;
   return IsPropertyNameFeedback(maybe_name) ? IcCheckType::kProperty
                                             : IcCheckType::kElement;
 }
@@ -1415,13 +1402,15 @@ void FeedbackNexus::ResetTypeProfile() {
 
 FeedbackIterator::FeedbackIterator(const FeedbackNexus* nexus)
     : done_(false), index_(-1), state_(kOther) {
-  DCHECK(
-      IsLoadICKind(nexus->kind()) || IsStoreICKind(nexus->kind()) ||
-      IsKeyedLoadICKind(nexus->kind()) || IsKeyedStoreICKind(nexus->kind()) ||
-      IsDefineNamedOwnICKind(nexus->kind()) ||
-      IsDefineKeyedOwnPropertyInLiteralKind(nexus->kind()) ||
-      IsStoreInArrayLiteralICKind(nexus->kind()) ||
-      IsKeyedHasICKind(nexus->kind()) || IsDefineKeyedOwnICKind(nexus->kind()));
+  DCHECK(IsLoadICKind(nexus->kind()) || IsStoreICKind(nexus->kind()) ||
+         IsKeyedLoadICKind(nexus->kind()) ||
+         IsKeyedStoreICKind(nexus->kind()) ||
+         IsDefineNamedOwnICKind(nexus->kind()) ||
+         IsDefineKeyedOwnPropertyInLiteralKind(nexus->kind()) ||
+         IsStoreInArrayLiteralICKind(nexus->kind()) ||
+         IsKeyedHasICKind(nexus->kind()) ||
+         IsDefineKeyedOwnICKind(nexus->kind()) ||
+         IsDefineKeyedOwnPropertyInLiteralKind(nexus->kind()));
 
   DisallowGarbageCollection no_gc;
   auto pair = nexus->GetFeedbackPair();

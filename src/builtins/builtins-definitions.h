@@ -641,6 +641,8 @@ namespace internal {
   TFH(DefineKeyedOwnIC, StoreWithVector)                                       \
   TFH(DefineKeyedOwnICTrampoline, Store)                                       \
   TFH(DefineKeyedOwnICBaseline, StoreBaseline)                                 \
+  TFH(DefineKeyedOwnInLiteralIC, StoreWithVector)                              \
+  TFH(DefineKeyedOwnInLiteralICBaseline, StoreBaseline)                        \
   TFH(StoreInArrayLiteralIC, StoreWithVector)                                  \
   TFH(StoreInArrayLiteralICBaseline, StoreBaseline)                            \
   TFH(LookupContextBaseline, LookupBaseline)                                   \

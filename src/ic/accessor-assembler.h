@@ -69,6 +69,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateDefineKeyedOwnIC();
   void GenerateDefineKeyedOwnICTrampoline();
   void GenerateDefineKeyedOwnICBaseline();
+  void GenerateDefineKeyedOwnInLiteralIC();
+  void GenerateDefineKeyedOwnInLiteralICBaseline();
 
   void GenerateStoreInArrayLiteralIC();
   void GenerateStoreInArrayLiteralICBaseline();
@@ -331,6 +333,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                                       ExitPoint* exit_point, Label* miss);
   void KeyedStoreIC(const StoreICParameters* p);
   void DefineKeyedOwnIC(const StoreICParameters* p);
+  void DefineKeyedOwnInLiteralIC(const StoreICParameters* p);
   void StoreInArrayLiteralIC(const StoreICParameters* p);
 
   // IC dispatcher behavior.
