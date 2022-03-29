@@ -39,6 +39,30 @@
       },
       "revId": "62c228cd29c7dae3822f6d84c6630030f2a234b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed4d789_18fb3b84",
+        "filename": "test/mjsunit/ic-megadom-3.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-29T16:07:00Z",
+      "side": 1,
+      "message": "Reworked the test, assertThrows called in this way is changing the context in which the function is executed and doesn\u0027t check for the error as I expected.",
+      "parentUuid": "bab7e7bd_aab60a04",
+      "range": {
+        "startLine": 42,
+        "startChar": 52,
+        "endLine": 42,
+        "endChar": 72
+      },
+      "revId": "62c228cd29c7dae3822f6d84c6630030f2a234b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
