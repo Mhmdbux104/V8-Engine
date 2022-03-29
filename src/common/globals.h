@@ -434,6 +434,10 @@ F FUNCTION_CAST(Address addr) {
 #define USES_FUNCTION_DESCRIPTORS 0
 #endif
 
+constexpr bool StaticStringsEqual(const char* s1, const char* s2) {
+  return *s1 == *s2 && (*s1 == '\0' || StaticStringsEqual(s1 + 1, s2 + 1));
+}
+
 // -----------------------------------------------------------------------------
 // Declarations for use in both the preparser and the rest of V8.
 
