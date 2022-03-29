@@ -4032,6 +4032,81 @@ void AccessorAssembler::DefineKeyedOwnIC(const StoreICParameters* p) {
   }
 }
 
+void AccessorAssembler::DefineKeyedOwnInLiteralIC(const StoreICParameters* p) {
+  Label miss(this, Label::kDeferred);
+  {
+    TVARIABLE(MaybeObject, var_handler);
+
+    Label if_handler(this, &var_handler),
+        try_polymorphic(this, Label::kDeferred),
+        try_megamorphic(this, Label::kDeferred),
+        no_feedback(this, Label::kDeferred),
+        try_polymorphic_name(this, Label::kDeferred);
+
+    TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
+    GotoIf(IsDeprecatedMap(receiver_map), &miss);
+
+    GotoIf(IsUndefined(p->vector()), &no_feedback);
+
+    // Check monomorphic case.
+    TNode<MaybeObject> feedback =
+        TryMonomorphicCase(p->slot(), CAST(p->vector()), receiver_map,
+                           &if_handler, &var_handler, &try_polymorphic);
+    BIND(&if_handler);
+    {
+      Comment("DefineKeyedOwnInLiteralIC_if_handler");
+      HandleStoreICHandlerCase(p, var_handler.value(), &miss,
+                               ICMode::kNonGlobalIC, kSupportElements);
+    }
+
+    BIND(&try_polymorphic);
+    TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
+    {
+      // CheckPolymorphic case.
+      Comment("DefineKeyedOwnInLiteralIC_try_polymorphic");
+      GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
+                &try_megamorphic);
+      HandlePolymorphicCase(receiver_map, CAST(strong_feedback), &if_handler,
+                            &var_handler, &miss);
+    }
+
+    BIND(&try_megamorphic);
+    {
+      // Check megamorphic case.
+      Comment("DefineKeyedOwnInLiteralIC_try_megamorphic");
+      Branch(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()),
+             &no_feedback, &try_polymorphic_name);
+    }
+
+    BIND(&no_feedback);
+    {
+      TailCallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral_Simple,
+                      p->context(), p->receiver(), p->name(), p->value());
+    }
+
+    BIND(&try_polymorphic_name);
+    {
+      // We might have a name in feedback, and a fixed array in the next slot.
+      Comment("DefineKeyedOwnInLiteral_try_polymorphic_name");
+      GotoIfNot(TaggedEqual(strong_feedback, p->name()), &miss);
+      // If the name comparison succeeded, we know we have a feedback vector
+      // with at least one map/handler pair.
+      TNode<MaybeObject> feedback_element =
+          LoadFeedbackVectorSlot(CAST(p->vector()), p->slot(), kTaggedSize);
+      TNode<WeakFixedArray> array = CAST(feedback_element);
+      HandlePolymorphicCase(receiver_map, array, &if_handler, &var_handler,
+                            &miss);
+    }
+  }
+  BIND(&miss);
+  {
+    Comment("DefineKeyedOwnInLiteral_miss");
+    TailCallRuntime(Runtime::kDefineKeyedOwnInLiteralIC_Miss, p->context(),
+                    p->value(), p->slot(), p->vector(), p->receiver(),
+                    p->name());
+  }
+}
+
 void AccessorAssembler::StoreInArrayLiteralIC(const StoreICParameters* p) {
   Label miss(this, Label::kDeferred), no_feedback(this, Label::kDeferred);
   {
@@ -4704,6 +4779,35 @@ void AccessorAssembler::GenerateDefineKeyedOwnICBaseline() {
 
   TailCallBuiltin(Builtin::kDefineKeyedOwnIC, context, receiver, name, value,
                   slot, vector);
+}
+
+void AccessorAssembler::GenerateDefineKeyedOwnInLiteralIC() {
+  using Descriptor = StoreWithVectorDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  auto vector = Parameter<HeapObject>(Descriptor::kVector);
+  auto context = Parameter<Context>(Descriptor::kContext);
+
+  StoreICParameters p(context, receiver, name, value, slot, vector,
+                      StoreICMode::kDefault);
+  DefineKeyedOwnInLiteralIC(&p);
+}
+
+void AccessorAssembler::GenerateDefineKeyedOwnInLiteralICBaseline() {
+  using Descriptor = StoreBaselineDescriptor;
+
+  auto receiver = Parameter<Object>(Descriptor::kReceiver);
+  auto name = Parameter<Object>(Descriptor::kName);
+  auto value = Parameter<Object>(Descriptor::kValue);
+  auto slot = Parameter<TaggedIndex>(Descriptor::kSlot);
+  TNode<FeedbackVector> vector = LoadFeedbackVectorFromBaseline();
+  TNode<Context> context = LoadContextFromBaseline();
+
+  TailCallBuiltin(Builtin::kDefineKeyedOwnInLiteralIC, context, receiver, name,
+                  value, slot, vector);
 }
 
 void AccessorAssembler::GenerateStoreInArrayLiteralIC() {

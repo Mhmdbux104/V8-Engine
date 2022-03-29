@@ -128,7 +128,7 @@ void IC::TraceIC(const char* type, Handle<Object> name, State old_state,
     KeyedAccessLoadMode mode = nexus()->GetKeyedAccessLoadMode();
     modifier = GetModifier(mode);
   } else if (IsKeyedStoreIC() || IsStoreInArrayLiteralIC() ||
-             IsDefineKeyedOwnIC()) {
+             IsDefineKeyedOwnIC() || IsDefineKeyedOwnInLiteralIC()) {
     KeyedAccessStoreMode mode = nexus()->GetKeyedAccessStoreMode();
     modifier = GetModifier(mode);
   }
@@ -2682,6 +2682,83 @@ MaybeHandle<Object> StoreInArrayLiteralIC::Store(Handle<JSArray> array,
   return value;
 }
 
+MaybeHandle<Object> DefineKeyedOwnInLiteralIC::Store(Handle<JSObject> object,
+                                                     Handle<Object> name,
+                                                     Handle<Object> value) {
+  DCHECK(!object->map().IsMapInArrayPrototypeChain(isolate()));
+
+  bool use_ic = (state() != NO_FEEDBACK) && FLAG_use_ic;
+  if (!use_ic || MigrateDeprecated(isolate(), object)) {
+    PropertyKey key(isolate(), name);
+    LookupIterator it(isolate(), object, key, object, LookupIterator::OWN);
+    // Cannot fail since this should only be called when
+    // creating an object literal.
+    CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(
+              &it, value, PropertyAttributes::NONE, Just(kDontThrow))
+              .IsJust());
+    TraceIC("DefineKeyedOwnInLiteralIC", name);
+    return value;
+  }
+
+  intptr_t maybe_index;
+  Handle<Name> maybe_name;
+
+  KeyType key_type = TryConvertKey(name, isolate(), &maybe_index, &maybe_name);
+
+  if (key_type == kName) {
+    JSObject::MakePrototypesFast(object, kStartAtPrototype, isolate());
+    PropertyKey key(isolate(), maybe_name);
+    LookupIterator it(isolate(), object, key, object, LookupIterator::OWN);
+    LookupIterator::State original_state = it.state();
+
+    UpdateCaches(&it, value, StoreOrigin::kMaybeKeyed);
+    if (it.state() == LookupIterator::TRANSITION) {
+      DCHECK(original_state == LookupIterator::NOT_FOUND);
+      CHECK(Object::AddDataProperty(&it, value, NONE, Nothing<ShouldThrow>(),
+                                    StoreOrigin::kMaybeKeyed,
+                                    EnforceDefineSemantics::kDefine)
+                .IsJust());
+    } else {
+      CHECK(JSObject::DefineOwnPropertyIgnoreAttributes(
+                &it, value, PropertyAttributes::NONE, Just(kDontThrow))
+                .IsJust());
+    }
+    if (vector_needs_update()) {
+      if (ConfigureVectorState(MEGAMORPHIC, name)) {
+        set_slow_stub_reason("unhandled internalized string key");
+        TraceIC("StoreIC", name);
+      }
+    }
+    return value;
+  }
+
+  Handle<Map> old_object_map = handle(object->map(), isolate());
+  KeyedAccessStoreMode store_mode = STANDARD_STORE;
+  size_t index;
+
+  PropertyKey key(isolate(), name);
+  LookupIterator it(isolate(), object, key, object, LookupIterator::OWN);
+  // Cannot fail since this should only be called when
+  // creating an object literal.
+  DCHECK(JSObject::DefineOwnPropertyIgnoreAttributes(
+             &it, value, PropertyAttributes::NONE, Just(kDontThrow))
+             .IsJust());
+
+  DCHECK(!old_object_map->is_abandoned_prototype_map());
+
+  if (key_type == kIntPtr && IntPtrKeyToSize(maybe_index, object, &index)) {
+    store_mode = GetStoreMode(object, index);
+    UpdateStoreElement(old_object_map, store_mode,
+                       handle(object->map(), isolate()));
+  }
+
+  if (vector_needs_update()) {
+    ConfigureVectorState(MEGAMORPHIC, name);
+  }
+  TraceIC("StoreIC", name);
+  return value;
+}
+
 // ----------------------------------------------------------------------------
 // Static IC stub generators.
 //
@@ -3034,6 +3111,11 @@ RUNTIME_FUNCTION(Runtime_KeyedStoreIC_Miss) {
     KeyedStoreIC ic(isolate, vector, vector_slot, kind);
     ic.UpdateState(receiver, key);
     RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+  } else if (IsDefineKeyedOwnPropertyInLiteralKind(kind)) {
+    DefineKeyedOwnInLiteralIC ic(isolate, vector, vector_slot);
+    ic.UpdateState(receiver, key);
+    RETURN_RESULT_OR_FAILURE(
+        isolate, ic.Store(Handle<JSObject>::cast(receiver), key, value));
   } else {
     DCHECK(IsStoreInArrayLiteralICKind(kind));
     DCHECK(receiver->IsJSArray());
@@ -3068,6 +3150,31 @@ RUNTIME_FUNCTION(Runtime_DefineKeyedOwnIC_Miss) {
   // TODO(v8:12548): refactor DefineKeyedOwnIC as a subclass of KeyedStoreIC,
   // which can be called here.
   KeyedStoreIC ic(isolate, vector, vector_slot, kind);
+  ic.UpdateState(receiver, key);
+  RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
+}
+
+RUNTIME_FUNCTION(Runtime_DefineKeyedOwnInLiteralIC_Miss) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+  // Runtime functions don't follow the IC's calling convention.
+  Handle<Object> value = args.at(0);
+  Handle<TaggedIndex> slot = args.at<TaggedIndex>(1);
+  Handle<HeapObject> maybe_vector = args.at<HeapObject>(2);
+  Handle<JSObject> receiver = args.at<JSObject>(3);
+  Handle<Object> key = args.at(4);
+  FeedbackSlot vector_slot = FeedbackVector::ToSlot(slot->value());
+
+  FeedbackSlotKind kind = FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral;
+  Handle<FeedbackVector> vector = Handle<FeedbackVector>();
+  if (!maybe_vector->IsUndefined()) {
+    DCHECK(maybe_vector->IsFeedbackVector());
+    vector = Handle<FeedbackVector>::cast(maybe_vector);
+    kind = vector->GetKind(vector_slot);
+    DCHECK(IsDefineKeyedOwnPropertyInLiteralKind(kind));
+  }
+
+  DefineKeyedOwnInLiteralIC ic(isolate, vector, vector_slot);
   ic.UpdateState(receiver, key);
   RETURN_RESULT_OR_FAILURE(isolate, ic.Store(receiver, key, value));
 }
@@ -3152,7 +3259,8 @@ RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
     return *value;
   } else {
     DCHECK(IsKeyedStoreICKind(kind) || IsStoreICKind(kind) ||
-           IsDefineKeyedOwnICKind(kind));
+           IsDefineKeyedOwnICKind(kind) ||
+           IsDefineKeyedOwnPropertyInLiteralKind(kind));
     RETURN_RESULT_OR_FAILURE(
         isolate,
         IsDefineKeyedOwnICKind(kind)

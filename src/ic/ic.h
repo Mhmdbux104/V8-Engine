@@ -55,10 +55,11 @@ class IC {
   bool IsAnyStore() const {
     return IsStoreIC() || IsDefineNamedOwnIC() || IsStoreGlobalIC() ||
            IsKeyedStoreIC() || IsStoreInArrayLiteralICKind(kind()) ||
-           IsDefineKeyedOwnIC();
+           IsDefineKeyedOwnIC() || IsDefineKeyedOwnInLiteralIC();
   }
   bool IsAnyDefineOwn() const {
-    return IsDefineNamedOwnIC() || IsDefineKeyedOwnIC();
+    return IsDefineNamedOwnIC() || IsDefineKeyedOwnIC() ||
+           IsDefineKeyedOwnInLiteralIC();
   }
 
   static inline bool IsHandler(MaybeObject object);
@@ -129,9 +130,13 @@ class IC {
   bool IsKeyedStoreIC() const { return IsKeyedStoreICKind(kind_); }
   bool IsKeyedHasIC() const { return IsKeyedHasICKind(kind_); }
   bool IsDefineKeyedOwnIC() const { return IsDefineKeyedOwnICKind(kind_); }
+  bool IsDefineKeyedOwnInLiteralIC() const {
+    return IsDefineKeyedOwnPropertyInLiteralKind(kind_);
+  }
   bool is_keyed() const {
     return IsKeyedLoadIC() || IsKeyedStoreIC() || IsStoreInArrayLiteralIC() ||
-           IsKeyedHasIC() || IsDefineKeyedOwnIC();
+           IsKeyedHasIC() || IsDefineKeyedOwnIC() ||
+           IsDefineKeyedOwnInLiteralIC();
   }
   bool ShouldRecomputeHandler(Handle<String> name);
 
@@ -346,6 +351,19 @@ class StoreInArrayLiteralIC : public KeyedStoreIC {
   }
 
   MaybeHandle<Object> Store(Handle<JSArray> array, Handle<Object> index,
+                            Handle<Object> value);
+};
+
+class DefineKeyedOwnInLiteralIC : public KeyedStoreIC {
+ public:
+  DefineKeyedOwnInLiteralIC(Isolate* isolate, Handle<FeedbackVector> vector,
+                            FeedbackSlot slot)
+      : KeyedStoreIC(isolate, vector, slot,
+                     FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral) {
+    DCHECK(IsDefineKeyedOwnPropertyInLiteralKind(kind()));
+  }
+
+  MaybeHandle<Object> Store(Handle<JSObject> array, Handle<Object> name,
                             Handle<Object> value);
 };
 

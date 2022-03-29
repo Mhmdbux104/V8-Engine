@@ -154,9 +154,9 @@ namespace interpreter {
     OperandType::kReg, OperandType::kReg, OperandType::kIdx)                   \
   V(StaInArrayLiteral, ImplicitRegisterUse::kReadWriteAccumulator,             \
     OperandType::kReg, OperandType::kReg, OperandType::kIdx)                   \
-  V(DefineKeyedOwnPropertyInLiteral, ImplicitRegisterUse::kReadAccumulator,    \
-    OperandType::kReg, OperandType::kReg, OperandType::kFlag8,                 \
-    OperandType::kIdx)                                                         \
+  V(DefineKeyedOwnPropertyInLiteral,                                           \
+    ImplicitRegisterUse::kReadWriteAccumulator, OperandType::kReg,             \
+    OperandType::kReg, OperandType::kFlag8, OperandType::kIdx)                 \
   V(CollectTypeProfile, ImplicitRegisterUse::kReadAccumulator,                 \
     OperandType::kImm)                                                         \
                                                                                \
