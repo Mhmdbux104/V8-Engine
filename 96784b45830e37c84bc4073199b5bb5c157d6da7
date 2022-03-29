@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7b2648_cdb711b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-29T11:46:07Z",
+      "side": 1,
+      "message": "FYI, I once tried adding a regression test for this (without / before fixing the problem), in the form of a message test with unicode characters in the file name: https://crrev.com/c/3468352\n\nThis fails on Windows, but I never had the time to figure out if this is a bug in the python scripts, or a git / Windows FS problem.\nAny idea how we can test the new code?",
+      "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
