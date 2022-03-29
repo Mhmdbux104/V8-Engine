@@ -33,6 +33,46 @@
       "message": "src/compiler LGTM\n@Maya: Can you please also take a look, I\u0027m not too familiar with this code.",
       "revId": "ea328bd148caa40917788087b38b3319dd141bc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b567d82_5a794b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-29T12:49:35Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "ea328bd148caa40917788087b38b3319dd141bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b8feab_9d6e4b7f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-29T12:49:35Z",
+      "side": 1,
+      "message": "Just for my information - omitting the receiver checks won\u0027t be possible at all for super IC, right?\n\nI wish this code had more comments like the one you\u0027re adding, thanks for it!",
+      "range": {
+        "startLine": 571,
+        "startChar": 9,
+        "endLine": 571,
+        "endChar": 30
+      },
+      "revId": "ea328bd148caa40917788087b38b3319dd141bc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
