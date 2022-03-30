@@ -33,6 +33,24 @@
       "message": "cc maya who might be interested in the \"require some complicated check in the IC code, which we want to remove\" part as she\u0027s looking at optimising signature checks (in MegaDOM) ",
       "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2000c42c_297800d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-30T14:35:03Z",
+      "side": 1,
+      "message": "Thanks, Sathya!\n\n@Stephen are we also looking into changing the v8::Signature that can optionally be passed when constructing a FunctionTemplate? It is used to check the receiver of DOM accessors such as https://source.chromium.org/chromium/chromium/src/+/main:out/win-Debug/gen/third_party/blink/renderer/bindings/core/v8/v8_node.cc;l\u003d1172;drc\u003dcba00174ca338153b9c4f0c31ddbabaac7dd38c7, so just double-checking with my previous knowledge.",
+      "parentUuid": "1fac5672_5e287a01",
+      "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
