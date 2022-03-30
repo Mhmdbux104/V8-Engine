@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fbddd8_a27f20c3",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4911,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-30T21:26:40Z",
+      "side": 1,
+      "message": "There\u0027s a Factory helper for this, the above three lines can just be:\n\nreturn isolate-\u003efactory()-\u003eToBoolean(IsISOLeapYear(isolate, year));",
+      "revId": "edaf104d0fd766b56d6850978c7f69e730d0e3e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
