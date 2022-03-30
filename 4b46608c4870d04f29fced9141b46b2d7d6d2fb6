@@ -16,6 +16,23 @@
       "message": "Here is the benchmark result in the baseline case from the issue.\nBenchmark code\n```\nfunction f() {\n  var x \u003d { [\"foo\"]: 1 }\n}\n\nconst start \u003d performance.now();\nfor (let i \u003d 0; i \u003c 1e7; i++){\n  f();\n}\nconst end \u003d performance.now();\nprint(end - start)\n\n```\nBenchmark command\n```\n./out/x64.release/d8 test.js --no-opt\n```\nBenchmark result\n```\nBefore After\n2018   418\n1914   415\n1926   417\n1959   417\n```\nThere is ~4.7x improvement in the baseline case.\n\nAnd here is the benchmark result in the turbofan case from the issue.\nBenchmark code\nThe difference is the iteration num.\n```\nfunction f() {\n  var x \u003d { [\"foo\"]: 1 }\n}\n\nconst start \u003d performance.now();\nfor (let i \u003d 0; i \u003c 1e9; i++){\n  f();\n}\nconst end \u003d performance.now();\nprint(end - start)\n\n```\nBenchmark command\n```\n./out/x64.release/d8 test.js\n```\nBenchmark result\n```\nBefore After\n356    354\n372    355\n367    367\n372    369\n```\nIn the turbofan case, the benchmark results are nearly the same.\n",
       "revId": "4b46608c4870d04f29fced9141b46b2d7d6d2fb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1c64cce_a56d7270",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T08:39:01Z",
+      "side": 1,
+      "message": "Thanks for the CL, the benchmark results look pretty impressive! Just so you know, this is a non-trivial change so it might be some time before we get around to reviewing it",
+      "revId": "4b46608c4870d04f29fced9141b46b2d7d6d2fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
