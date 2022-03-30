@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c32141a_9181bb15",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6aed4d_38ec4f36",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 28
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c315a4a_5d42d7a4",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-29T10:52:39Z",
       "side": 1,
       "message": "It\u0027s a bit confusing to have overloaded functions that have different return types.\n\nHow about we provide a path forward to migrate all the existing APIs to also return CpuProfilingResult?\n\nWe technically don\u0027t have to repeat the class name in the function name, hence we could do:\n\n  StartProfiling(...) \u003d\u003e Start(...)\n  StartProfiling(...) \u003d\u003e Stop(...)\n  \nAnd allow for a normal two-step deprecation of the old methods.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 36
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f089f63_40bfa210",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "I agree the inconsistency is confusing, renamed new API into Start/Stop and added migration APIs for existing StartProfiling.\nDidn\u0027t provide the same for Stop since return value is a consistent CpuProfile* in both cases.\n\nI kept the internal methods as is (StartProfiling, StopProfiling) as they do not have the overloading inconsistency.",
+      "parentUuid": "7c315a4a_5d42d7a4",
       "range": {
         "startLine": 406,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "540c4705_b515eaac",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370697e3_3e3ddee4",
+      "range": {
+        "startLine": 661,
+        "startChar": 0,
+        "endLine": 664,
+        "endChar": 17
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe12e357_2d040434",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-29T10:52:39Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 957,
+        "startChar": 0,
+        "endLine": 957,
+        "endChar": 32
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977ae1c1_c7c313f9",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 957,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe12e357_2d040434",
       "range": {
         "startLine": 957,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9523d7c_73113153",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b37d7339_9580eb28",
+      "range": {
+        "startLine": 977,
+        "startChar": 28,
+        "endLine": 977,
+        "endChar": 41
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f368db98_a66179fe",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-29T10:52:39Z",
       "side": 1,
       "message": "Let\u0027s replace the comment with a DCHECK here as well.",
+      "range": {
+        "startLine": 985,
+        "startChar": 0,
+        "endLine": 985,
+        "endChar": 51
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185b6657_482a0a78",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f368db98_a66179fe",
       "range": {
         "startLine": 985,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f2f8c8_e07a6aed",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51935756_70349c0e",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 33
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e92047aa_473131e4",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-03-29T10:52:39Z",
       "side": 1,
       "message": "nit: this can be const",
+      "range": {
+        "startLine": 464,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 17
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b3ef46_60e80f1d",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e92047aa_473131e4",
       "range": {
         "startLine": 464,
         "startChar": 0,

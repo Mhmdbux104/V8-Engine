@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "772ad6b1_b7287cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1520052
+      },
+      "writtenOn": "2022-03-30T07:45:23Z",
+      "side": 1,
+      "message": "Thanks for the review Camillo !\nUploaded new revision with changes and triggered a dry run to test those new DCHECKs",
+      "revId": "1e8e5e21ad5347d4224364a99c2dda32face3b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
