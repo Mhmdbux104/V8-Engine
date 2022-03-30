@@ -56,6 +56,9 @@ enum CpuFeature {
   FPU,
 
 #elif V8_TARGET_ARCH_PPC || V8_TARGET_ARCH_PPC64
+  /* CPU features */
+  PREFIXED,
+  /* CPU types */
   PPC_6_PLUS,
   PPC_7_PLUS,
   PPC_8_PLUS,
