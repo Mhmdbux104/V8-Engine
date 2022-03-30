@@ -1306,20 +1306,29 @@ void AccessorAssembler::HandleStoreICHandlerCase(
       Label data(this), accessor(this), shared_struct_field(this),
           native_data_property(this);
       GotoIf(Word32Equal(handler_kind, STORE_KIND(kAccessor)), &accessor);
-      GotoIf(Word32Equal(handler_kind, STORE_KIND(kNativeDataProperty)),
-             &native_data_property);
-      Branch(Word32Equal(handler_kind, STORE_KIND(kSharedStructField)),
-             &shared_struct_field, &data);
 
+      if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
+        GotoIf(Word32Equal(handler_kind, STORE_KIND(kNativeDataProperty)),
+               &native_data_property);
+        Branch(Word32Equal(handler_kind, STORE_KIND(kSharedStructField)),
+               &shared_struct_field, &data);
+      } else {
+        CSA_DCHECK(
+            this, Word32NotEqual(handler_kind, STORE_KIND(kSharedStructField)));
+        Branch(Word32Equal(handler_kind, STORE_KIND(kNativeDataProperty)),
+               &native_data_property, &data);
+      }
       BIND(&accessor);
       HandleStoreAccessor(p, CAST(holder), handler_word);
 
       BIND(&native_data_property);
       HandleStoreICNativeDataProperty(p, CAST(holder), handler_word);
 
-      BIND(&shared_struct_field);
-      HandleStoreICSmiHandlerJSSharedStructFieldCase(p->context(), handler_word,
-                                                     CAST(holder), p->value());
+      if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
+        BIND(&shared_struct_field);
+        HandleStoreICSmiHandlerJSSharedStructFieldCase(
+            p->context(), handler_word, CAST(holder), p->value());
+      }
 
       BIND(&data);
       // Handle non-transitioning field stores.

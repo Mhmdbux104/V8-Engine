@@ -277,7 +277,12 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
 
   Label shared_struct(this);
-  GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
+    GotoIf(IsJSSharedStruct(maybe_array_or_shared_struct), &shared_struct);
+  } else {
+    CSA_DCHECK(this,
+               Word32BinaryNot(IsJSSharedStruct(maybe_array_or_shared_struct)));
+  }
 
   // 1. Let buffer be ? ValidateIntegerTypedArray(typedArray).
   Label detached(this);
@@ -375,11 +380,13 @@ TF_BUILTIN(AtomicsStore, SharedArrayBufferBuiltinsAssembler) {
                    "Atomics.store");
   }
 
-  BIND(&shared_struct);
-  {
-    Return(CallRuntime(Runtime::kAtomicsStoreSharedStructField, context,
-                       maybe_array_or_shared_struct, index_or_field_name,
-                       value));
+  if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
+    BIND(&shared_struct);
+    {
+      Return(CallRuntime(Runtime::kAtomicsStoreSharedStructField, context,
+                         maybe_array_or_shared_struct, index_or_field_name,
+                         value));
+    }
   }
 }
 

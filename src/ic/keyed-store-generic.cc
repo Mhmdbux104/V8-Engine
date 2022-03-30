@@ -852,20 +852,26 @@ void KeyedStoreGenericAssembler::EmitGenericPropertyStore(
         BIND(&data_property);
         {
           Label shared(this);
-          GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
-
+          if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
+            GotoIf(IsJSSharedStructInstanceType(instance_type), &shared);
+          } else {
+            CSA_DCHECK(this, Word32BinaryNot(
+                                 IsJSSharedStructInstanceType(instance_type)));
+          }
           CheckForAssociatedProtector(name, slow);
           OverwriteExistingFastDataProperty(receiver, receiver_map, descriptors,
                                             name_index, details, p->value(),
                                             slow, false);
           exit_point->Return(p->value());
 
-          BIND(&shared);
-          {
-            StoreJSSharedStructField(p->context(), receiver, receiver_map,
-                                     descriptors, name_index, details,
-                                     p->value());
-            exit_point->Return(p->value());
+          if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
+            BIND(&shared);
+            {
+              StoreJSSharedStructField(p->context(), receiver, receiver_map,
+                                       descriptors, name_index, details,
+                                       p->value());
+              exit_point->Return(p->value());
+            }
           }
         }
       }
