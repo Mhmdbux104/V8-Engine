@@ -1,0 +1,163 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5841bbd7_5bddfe03",
+        "filename": "src/interpreter/bytecode-register.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "nit: \u003caccumulator\u003e",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379974c4_210dc065",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "What about the \u0027InterpreterState\u0027 you mentioned offline yesterday? (Is InterpreterState a superset of InterpreterFrameState or related in some way?)",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c4f23b3_3a0879f8",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "Are these intended to return a copy?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6e2677_601db1e1",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "Please also in FinalizeJobImpl",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f513841_2f628060",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "Is this needed in the header?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8807d440_0fd97b40",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "Better handling how? `Move(Reg, Handle)` already uses the root reg.",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8fb7eb_ddc7194b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "nit: Deopt is a bit confusing in combination with LazyDeopt because it\u0027s unclear whether the former includes the latter. Perhaps \u0027NonLazyDeopt\u0027 or \u0027EagerOrSoftDeopt\u0027?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07087335_0a72b197",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "Safepoint vs. Checkpoint? Doing the discussed name fixups later sgtm, but is this mismatch useful for this CL?\n\nEdit: is it because of pc_offset_for_safepoint()?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7afd0c2_33c16b52",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T10:44:45Z",
+      "side": 1,
+      "message": "optional: Did you consider a DEFINE_LAZY_DEOPT_MEMBERS macro or so?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
