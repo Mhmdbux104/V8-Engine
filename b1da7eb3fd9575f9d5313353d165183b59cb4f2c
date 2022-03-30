@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc30db9b_53a964dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2022-03-30T14:06:06Z",
+      "side": 1,
+      "message": "Hey Michael,\nhere\u0027s the CL I was telling you about in our last 1:1. I.e. I\u0027m trying to move the write barrier elision to a late optimization phase to avoid the implicit assumptions that field representations can\u0027t change.\n\nThis is the naive approach that tries to replicate the logic from simplified-lowering into memory-lowering. I\u0027m not entirely sure on the details of the machine representation types, maybe you can help me with this?\n* do the write barriers I chose for the representation types look reasonable to you?\n* why does simplified lowering not handle the Compressed* representations?",
+      "revId": "b1da7eb3fd9575f9d5313353d165183b59cb4f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
