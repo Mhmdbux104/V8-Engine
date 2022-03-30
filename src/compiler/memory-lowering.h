@@ -107,7 +107,8 @@ class MemoryLowering final : public Reducer {
   WriteBarrierKind ComputeWriteBarrierKind(Node* node, Node* object,
                                            Node* value,
                                            AllocationState const* state,
-                                           WriteBarrierKind);
+                                           WriteBarrierKind,
+                                           MachineRepresentation);
   Node* DecodeExternalPointer(Node* encoded_pointer, ExternalPointerTag tag);
   Reduction ReduceLoadMap(Node* encoded_pointer);
   Node* ComputeIndex(ElementAccess const& access, Node* node);

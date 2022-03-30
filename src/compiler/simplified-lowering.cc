@@ -1437,70 +1437,6 @@ class RepresentationSelector {
     return changer_->Float64OperatorFor(node->opcode());
   }
 
-  WriteBarrierKind WriteBarrierKindFor(
-      BaseTaggedness base_taggedness,
-      MachineRepresentation field_representation, Type field_type,
-      MachineRepresentation value_representation, Node* value) {
-    if (base_taggedness == kTaggedBase &&
-        CanBeTaggedPointer(field_representation)) {
-      Type value_type = NodeProperties::GetType(value);
-      if (value_representation == MachineRepresentation::kTaggedSigned) {
-        // Write barriers are only for stores of heap objects.
-        return kNoWriteBarrier;
-      }
-      if (field_type.Is(Type::BooleanOrNullOrUndefined()) ||
-          value_type.Is(Type::BooleanOrNullOrUndefined())) {
-        // Write barriers are not necessary when storing true, false, null or
-        // undefined, because these special oddballs are always in the root set.
-        return kNoWriteBarrier;
-      }
-      if (value_type.IsHeapConstant()) {
-        RootIndex root_index;
-        const RootsTable& roots_table = jsgraph_->isolate()->roots_table();
-        if (roots_table.IsRootHandle(value_type.AsHeapConstant()->Value(),
-                                     &root_index)) {
-          if (RootsTable::IsImmortalImmovable(root_index)) {
-            // Write barriers are unnecessary for immortal immovable roots.
-            return kNoWriteBarrier;
-          }
-        }
-      }
-      if (field_representation == MachineRepresentation::kTaggedPointer ||
-          value_representation == MachineRepresentation::kTaggedPointer) {
-        // Write barriers for heap objects are cheaper.
-        return kPointerWriteBarrier;
-      }
-      NumberMatcher m(value);
-      if (m.HasResolvedValue()) {
-        if (IsSmiDouble(m.ResolvedValue())) {
-          // Storing a smi doesn't need a write barrier.
-          return kNoWriteBarrier;
-        }
-        // The NumberConstant will be represented as HeapNumber.
-        return kPointerWriteBarrier;
-      }
-      return kFullWriteBarrier;
-    }
-    return kNoWriteBarrier;
-  }
-
-  WriteBarrierKind WriteBarrierKindFor(
-      BaseTaggedness base_taggedness,
-      MachineRepresentation field_representation, int field_offset,
-      Type field_type, MachineRepresentation value_representation,
-      Node* value) {
-    WriteBarrierKind write_barrier_kind =
-        WriteBarrierKindFor(base_taggedness, field_representation, field_type,
-                            value_representation, value);
-    if (write_barrier_kind != kNoWriteBarrier) {
-      if (base_taggedness == kTaggedBase &&
-          field_offset == HeapObject::kMapOffset) {
-        write_barrier_kind = kMapWriteBarrier;
-      }
-    }
-    return write_barrier_kind;
-  }
-
   Graph* graph() const { return jsgraph_->graph(); }
   CommonOperatorBuilder* common() const { return jsgraph_->common(); }
   SimplifiedOperatorBuilder* simplified() const {
@@ -3375,7 +3311,6 @@ class RepresentationSelector {
       case IrOpcode::kStoreField: {
         FieldAccess access = FieldAccessOf(node->op());
         Node* value_node = node->InputAt(1);
-        NodeInfo* input_info = GetInfo(value_node);
         MachineRepresentation field_representation =
             access.machine_type.representation();
 
@@ -3384,21 +3319,12 @@ class RepresentationSelector {
             TypeOf(value_node).Is(Type::SignedSmall())) {
           field_representation = MachineRepresentation::kTaggedSigned;
         }
-        WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
-            access.base_is_tagged, field_representation, access.offset,
-            access.type, input_info->representation(), value_node);
 
         ProcessInput<T>(node, 0, UseInfoForBasePointer(access));
         ProcessInput<T>(
             node, 1, TruncatingUseInfoFromRepresentation(field_representation));
         ProcessRemainingInputs<T>(node, 2);
         SetOutput<T>(node, MachineRepresentation::kNone);
-        if (lower<T>()) {
-          if (write_barrier_kind < access.write_barrier_kind) {
-            access.write_barrier_kind = write_barrier_kind;
-            ChangeOp(node, jsgraph_->simplified()->StoreField(access));
-          }
-        }
         return;
       }
       case IrOpcode::kLoadElement: {
@@ -3416,7 +3342,6 @@ class RepresentationSelector {
       case IrOpcode::kStoreElement: {
         ElementAccess access = ElementAccessOf(node->op());
         Node* value_node = node->InputAt(2);
-        NodeInfo* input_info = GetInfo(value_node);
         MachineRepresentation element_representation =
             access.machine_type.representation();
 
@@ -3425,9 +3350,6 @@ class RepresentationSelector {
             TypeOf(value_node).Is(Type::SignedSmall())) {
           element_representation = MachineRepresentation::kTaggedSigned;
         }
-        WriteBarrierKind write_barrier_kind = WriteBarrierKindFor(
-            access.base_is_tagged, element_representation, access.type,
-            input_info->representation(), value_node);
         ProcessInput<T>(node, 0, UseInfoForBasePointer(access));  // base
         ProcessInput<T>(node, 1, UseInfo::Word());                // index
         ProcessInput<T>(node, 2,
@@ -3435,12 +3357,6 @@ class RepresentationSelector {
                             element_representation));  // value
         ProcessRemainingInputs<T>(node, 3);
         SetOutput<T>(node, MachineRepresentation::kNone);
-        if (lower<T>()) {
-          if (write_barrier_kind < access.write_barrier_kind) {
-            access.write_barrier_kind = write_barrier_kind;
-            ChangeOp(node, jsgraph_->simplified()->StoreElement(access));
-          }
-        }
         return;
       }
       case IrOpcode::kNumberIsFloat64Hole: {
