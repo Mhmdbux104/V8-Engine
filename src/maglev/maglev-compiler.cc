@@ -67,10 +67,10 @@ class UseMarkingProcessor {
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
     if constexpr (NodeT::kProperties.can_deopt()) {
-      MarkCheckpointNodes(node, node->checkpoint(), state);
+      MarkCheckpointNodes(node, node->eager_deopt_info(), state);
     }
     for (Input& input : *node) {
-      input.node()->mark_use(node->id(), &input);
+      input.node()->mark_use(node->id(), input.get_next_use_id_address());
     }
   }
 
@@ -89,7 +89,7 @@ class UseMarkingProcessor {
     uint32_t use = node->id();
     for (Phi* phi : *target->phis()) {
       ValueNode* input = phi->input(i).node();
-      input->mark_use(use, &phi->input(i));
+      input->mark_use(use, phi->input(i).get_next_use_id_address());
     }
   }
   void Process(Jump* node, const ProcessingState& state) {
@@ -99,20 +99,25 @@ class UseMarkingProcessor {
     uint32_t use = node->id();
     for (Phi* phi : *target->phis()) {
       ValueNode* input = phi->input(i).node();
-      input->mark_use(use, &phi->input(i));
+      input->mark_use(use, phi->input(i).get_next_use_id_address());
     }
   }
 
  private:
-  void MarkCheckpointNodes(NodeBase* node, Checkpoint* checkpoint,
+  void MarkCheckpointNodes(NodeBase* node,
+                           const EagerDeoptInfo* eager_deopt_info,
                            const ProcessingState& state) {
-    const CompactInterpreterFrameState* checkpoint_state = checkpoint->state;
+    const CompactInterpreterFrameState* checkpoint_state =
+        eager_deopt_info->checkpoint->state;
     int use_id = node->id();
+    int index = 0;
 
     checkpoint_state->ForEachValue(
         *state.compilation_unit(),
-        [use_id](ValueNode* node, interpreter::Register reg) {
-          if (node) node->mark_use(use_id, nullptr);
+        [use_id, eager_deopt_info, &index](ValueNode* node,
+                                           interpreter::Register reg) {
+          if (node)
+            node->mark_use(use_id, &eager_deopt_info->next_use_ids[index++]);
         });
   }
 };
