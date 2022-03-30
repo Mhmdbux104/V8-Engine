@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c02377_ea8fb6f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-30T21:33:04Z",
+      "side": 1,
+      "message": "lgtm, but in a followup soon I\u0027d like to see some reduction in code duplication.",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81379eb7_fec9a6bc",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-30T21:33:04Z",
+      "side": 1,
+      "message": "I\u0027d really like to see this incantation moved out into a shared helper method (not in this CL), both to make each individual method more readable and to reduce code duplication.\n\nWill there be a point soon when we\u0027ve landed all the uses of this set of checks/calls to ToTemporalDate?",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
