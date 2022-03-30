@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1330fe17_fc3b1472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-30T13:07:14Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "2d57600f00c877db81514830ebc431ee9eafdcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a76a392_73428fea",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-03-30T11:59:11Z",
       "side": 1,
       "message": "I wonder why that\u0027s the only case we return an empty optional.",
+      "range": {
+        "startLine": 2326,
+        "startChar": 9,
+        "endLine": 2326,
+        "endChar": 23
+      },
+      "revId": "2d57600f00c877db81514830ebc431ee9eafdcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02e5425_a96ac49a",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-03-30T13:07:14Z",
+      "side": 1,
+      "message": "Afaics the rest of the cases are checked when we gather the AccessInfos. Here we have them already, so we assume we can generate the code.",
+      "parentUuid": "9a76a392_73428fea",
       "range": {
         "startLine": 2326,
         "startChar": 9,
