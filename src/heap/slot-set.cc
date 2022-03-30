@@ -58,8 +58,9 @@ TypedSlots::Chunk* TypedSlots::NewChunk(Chunk* next, size_t capacity) {
   return chunk;
 }
 
-void TypedSlotSet::ClearInvalidSlots(
+int TypedSlotSet::ClearInvalidSlots(
     const std::map<uint32_t, uint32_t>& invalid_ranges) {
+  int cleared = 0;
   Chunk* chunk = LoadHead();
   while (chunk != nullptr) {
     for (TypedSlot& slot : chunk->buffer) {
@@ -75,10 +76,13 @@ void TypedSlotSet::ClearInvalidSlots(
       DCHECK_LE(upper_bound->first, offset);
       if (upper_bound->second > offset) {
         slot = ClearedTypedSlot();
+        cleared++;
       }
     }
     chunk = LoadNext(chunk);
   }
+
+  return cleared;
 }
 
 }  // namespace internal
