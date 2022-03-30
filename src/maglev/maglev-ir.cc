@@ -65,10 +65,7 @@ void DefineAsFixed(MaglevVregAllocationState* vreg_state, Node* node,
                                 vreg_state->AllocateVirtualRegister());
 }
 
-// TODO(victorgomes): Use this for smi binary operation and remove attribute
-// [[maybe_unused]].
-[[maybe_unused]] void DefineSameAsFirst(MaglevVregAllocationState* vreg_state,
-                                        Node* node) {
+void DefineSameAsFirst(MaglevVregAllocationState* vreg_state, Node* node) {
   node->result().SetUnallocated(vreg_state->AllocateVirtualRegister(), 0);
 }
 
@@ -704,6 +701,55 @@ void BinaryWithFeedbackNode<Derived, kOperation>::GenerateCode(
   }
 GENERIC_OPERATIONS_NODE_LIST(DEF_OPERATION)
 #undef DEF_OPERATION
+
+void SmiCheckAndUntag::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                                    const ProcessingState& state) {
+  UseRegister(input());
+  DefineSameAsFirst(vreg_state, this);
+}
+
+void SmiCheckAndUntag::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                    const ProcessingState& state) {
+  __ sarl(ToRegister(input()), Immediate(1));
+  EmitEagerDeoptIf(carry, code_gen_state, this);
+}
+
+void SmiTag::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                          const ProcessingState& state) {
+  UseRegister(input());
+  DefineSameAsFirst(vreg_state, this);
+}
+
+void SmiTag::GenerateCode(MaglevCodeGenState* code_gen_state,
+                          const ProcessingState& state) {
+  __ shll(ToRegister(input()), Immediate(1));
+}
+
+void Int31WithOverflow::AllocateVreg(MaglevVregAllocationState* vreg_state,
+                                     const ProcessingState& state) {
+  UseRegister(left_input());
+  UseRegister(right_input());
+  set_temporaries_needed(1);
+  DefineSameAsFirst(vreg_state, this);
+}
+
+void Int31WithOverflow::GenerateCode(MaglevCodeGenState* code_gen_state,
+                                     const ProcessingState& state) {
+  Register left = ToRegister(left_input());
+  Register right = ToRegister(right_input());
+  RegList temps = temporaries();
+  Register temp = temps.PopFirst();
+
+  __ addl(left, right);
+
+  // Deopt if overflow, that can only happen if both are negatives.
+  EmitEagerDeoptIf(overflow, code_gen_state, this);
+
+  // Check if overflow when both numbers are positives.
+  __ movl(temp, left);
+  __ addl(temp, temp);
+  EmitEagerDeoptIf(overflow, code_gen_state, this);
+}
 
 void Phi::AllocateVreg(MaglevVregAllocationState* vreg_state,
                        const ProcessingState& state) {
