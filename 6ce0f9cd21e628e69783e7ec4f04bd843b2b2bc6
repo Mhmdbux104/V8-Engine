@@ -33,6 +33,24 @@
       "message": "LGTM, thanks!\nRegarding the timeouts on the arm bots, probably not related to your CL. Most of their recent builds are red, probably we\u0027re out of capacity (pinging the infra team).",
       "revId": "6ce0f9cd21e628e69783e7ec4f04bd843b2b2bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6b9c0a_01aeab7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-03-30T14:55:31Z",
+      "side": 1,
+      "message": "I guess this place has the advantage that it always triggers. I think it should be behind FLAG_debug_code though.",
+      "parentUuid": "456017fb_a228c906",
+      "revId": "6ce0f9cd21e628e69783e7ec4f04bd843b2b2bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
