@@ -34,6 +34,24 @@
       "parentUuid": "2f7b2648_cdb711b3",
       "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be5dab2_8f91c6f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-30T08:06:51Z",
+      "side": 1,
+      "message": "I thought we don\u0027t need to support python2.7 any more? All our bots should be switched over to python3 now. But maybe that has the same problem?\nAnyway, feel free to apply fixes as needed, and our infra folks can review them.",
+      "parentUuid": "e81223fc_3a8d68dd",
+      "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
