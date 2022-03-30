@@ -16,6 +16,24 @@
       "message": "nit: {}",
       "revId": "89e38e9217b7dde100c86a7455ded1213b3754a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588b83b9_b9570510",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-30T08:25:12Z",
+      "side": 1,
+      "message": "removed the unnecessary branch",
+      "parentUuid": "73b4c982_6c248063",
+      "revId": "89e38e9217b7dde100c86a7455ded1213b3754a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
