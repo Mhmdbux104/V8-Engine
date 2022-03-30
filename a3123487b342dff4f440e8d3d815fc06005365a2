@@ -1186,6 +1186,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1675ed_6f529037",
+        "filename": "src/objects/feedback-vector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-30T07:41:41Z",
+      "side": 1,
+      "message": "Actually it turns out that there aren\u0027t currently any disallowed transitions - the way we transition is somewhat chaotic.",
+      "parentUuid": "3c076f8b_f57927af",
+      "range": {
+        "startLine": 422,
+        "startChar": 21,
+        "endLine": 422,
+        "endChar": 38
+      },
+      "revId": "a3123487b342dff4f440e8d3d815fc06005365a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac2c1b9b_d0774d22",
