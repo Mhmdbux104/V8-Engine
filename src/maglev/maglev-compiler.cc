@@ -191,6 +191,9 @@ MaybeHandle<CodeT> MaglevCompiler::GenerateCode(
     code->Print();
   }
 
+  toplevel_compilation_unit->isolate()->native_context()->AddOptimizedCode(
+      ToCodeT(*code));
+
   Isolate* const isolate = toplevel_compilation_unit->isolate();
   return ToCodeT(code, isolate);
 }
