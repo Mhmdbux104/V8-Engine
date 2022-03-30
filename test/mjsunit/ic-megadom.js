@@ -4,6 +4,9 @@
 //
 // Flags: --enable-mega-dom-ic --allow-natives-syntax
 
+// This tests checks that load property access using megadom IC returns
+// correct results on API.
+
 function load(obj) {
   return obj.nodeType;
 }
