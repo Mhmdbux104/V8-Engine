@@ -112,6 +112,7 @@ CompilationJob::Status MaglevCompilationJob::FinalizeJobImpl(Isolate* isolate) {
     return CompilationJob::FAILED;
   }
   info()->function()->set_code(*codet);
+  isolate->native_context()->AddOptimizedCode(*codet);
   return CompilationJob::SUCCEEDED;
 }
 

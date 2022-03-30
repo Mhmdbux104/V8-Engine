@@ -66,7 +66,7 @@ class UseMarkingProcessor {
 
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
-    if constexpr (NodeT::kProperties.can_deopt()) {
+    if constexpr (NodeT::kProperties.can_eager_deopt()) {
       MarkCheckpointNodes(node, node->checkpoint(), state);
     }
     for (Input& input : *node) {
