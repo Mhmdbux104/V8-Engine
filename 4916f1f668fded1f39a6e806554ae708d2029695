@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bb834a_53960bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-30T17:32:36Z",
+      "side": 1,
+      "message": "No problem. Thanks very much for the review!",
+      "parentUuid": "a65db438_70a8ae19",
+      "revId": "4916f1f668fded1f39a6e806554ae708d2029695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e4acfd0_b9596224",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f356cf_113396af",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5824,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-30T17:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e4acfd0_b9596224",
+      "range": {
+        "startLine": 5824,
+        "startChar": 14,
+        "endLine": 5824,
+        "endChar": 19
+      },
+      "revId": "4916f1f668fded1f39a6e806554ae708d2029695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afcad9d4_384c6ee3",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-30T15:55:43Z",
       "side": 1,
       "message": "Can you move the declarations of `control2` and `effect2` next to each other, and initialize `effect2` to `etrue1` like it used to?",
+      "range": {
+        "startLine": 5850,
+        "startChar": 10,
+        "endLine": 5850,
+        "endChar": 24
+      },
+      "revId": "4916f1f668fded1f39a6e806554ae708d2029695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b064510_830cf3fd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 5850,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-30T17:32:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcad9d4_384c6ee3",
       "range": {
         "startLine": 5850,
         "startChar": 10,
