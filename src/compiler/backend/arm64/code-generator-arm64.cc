@@ -963,6 +963,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         offset = Operand(i.InputRegister(1));
       }
       Register value = i.InputRegister(2);
+
+#ifdef DEBUG
+      // Checking that |value| is not a cleared weakref: our write barrier does
+      // not support that for now.
+      __ cmp(value, Operand(kClearedWeakHeapObjectLower32));
+      __ Check(ne, AbortReason::kOperandIsCleared);
+#endif  // DEBUG
+
       auto ool = zone()->New<OutOfLineRecordWrite>(
           this, object, offset, value, mode, DetermineStubCallMode(),
           &unwinding_info_writer_);
