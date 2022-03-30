@@ -734,15 +734,35 @@ IGNITION_HANDLER(DefineKeyedOwnPropertyInLiteral, InterpreterAssembler) {
   TNode<Object> object = LoadRegisterAtOperandIndex(0);
   TNode<Object> name = LoadRegisterAtOperandIndex(1);
   TNode<Object> value = GetAccumulator();
-  TNode<Smi> flags =
-      SmiFromInt32(UncheckedCast<Int32T>(BytecodeOperandFlag(2)));
+  TNode<Int32T> flags = UncheckedCast<Int32T>(BytecodeOperandFlag(2));
   TNode<TaggedIndex> slot = BytecodeOperandIdxTaggedIndex(3);
 
   TNode<HeapObject> feedback_vector = LoadFeedbackVector();
   TNode<Context> context = GetContext();
 
-  CallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral, context, object, name,
-              value, flags, feedback_vector, slot);
+  Label if_set_function_name(this);
+  Label end(this);
+
+  GotoIf(Word32And(flags,
+                   Int32Constant(static_cast<int32_t>(
+                       DefineKeyedOwnPropertyInLiteralFlag::kSetFunctionName))),
+         &if_set_function_name);
+  TNode<Object> result =
+      CallBuiltin(Builtin::kDefineKeyedOwnInLiteralIC, context, object, name,
+                  value, slot, feedback_vector);
+  // To avoid special logic in the deoptimizer to re-materialize the value in
+  // the accumulator, we overwrite the accumulator after the IC call. It
+  // doesn't really matter what we write to the accumulator here, since we
+  // restore to the correct value on the outside. Storing the result means we
+  // don't need to keep unnecessary state alive across the callstub.
+  SetAccumulator(result);
+  Goto(&end);
+  Bind(&if_set_function_name);
+
+  CallRuntime(Runtime::kDefineKeyedOwnPropertyInLiteral_Function, context,
+              object, name, value);
+  Goto(&end);
+  Bind(&end);
   Dispatch();
 }
 
