@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fb420c_7c160353",
+        "filename": "src/builtins/loong64/builtins-loong64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3407,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2022-03-30T06:45:22Z",
+      "side": 1,
+      "message": "Please update this comment too, thanks.",
+      "revId": "326b123df5ff5175a9ad3d2804b808d15d7b7458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b1cc73_94d065f5",
+        "filename": "src/builtins/mips64/builtins-mips64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3433,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2022-03-30T06:45:22Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "326b123df5ff5175a9ad3d2804b808d15d7b7458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
