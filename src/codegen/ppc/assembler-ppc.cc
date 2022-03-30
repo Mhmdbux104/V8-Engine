@@ -97,6 +97,13 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   if (supported_ & (1u << PPC_8_PLUS)) supported_ |= (1u << PPC_7_PLUS);
   if (supported_ & (1u << PPC_7_PLUS)) supported_ |= (1u << PPC_6_PLUS);
 
+// IBMi does not yet support prefixed instructions introduced on Power10.
+#if !defined(__PASE__)
+  if (supported_ & (1u << PPC_10_PLUS)) {
+    supported_ |= (1u << PREFIXED);
+  }
+#endif
+
   // Set a static value on whether Simd is supported.
   // This variable is only used for certain archs to query SupportWasmSimd128()
   // at runtime in builtins using an extern ref. Other callers should use
@@ -1268,7 +1275,7 @@ void Assembler::mov(Register dst, const Operand& src) {
   if (canOptimize) {
     if (is_int16(value)) {
       li(dst, Operand(value));
-    } else if (CpuFeatures::IsSupported(PPC_10_PLUS) && is_int34(value)) {
+    } else if (CpuFeatures::IsSupported(PREFIXED) && is_int34(value)) {
       pli(dst, Operand(value));
     } else {
       uint16_t u16;
