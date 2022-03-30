@@ -51,6 +51,24 @@
       "parentUuid": "81379eb7_fec9a6bc",
       "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "155c53bc_ca21534a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-30T23:20:10Z",
+      "side": 1,
+      "message": "Even if it\u0027s not universal it still seems like you could go from 6 -\u003e 1 implementations in the first case and 4 -\u003e 1 in the last which seems like a win.",
+      "parentUuid": "777cab9e_04002c6d",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
