@@ -47,7 +47,11 @@ transitioning javascript builtin ArrayBufferPrototypeGetMaxByteLength(
   // 6. Else,
   //   a. Let length be O.[[ArrayBufferByteLength]].
   // 7. Return F(length);
-  dcheck(IsResizableArrayBuffer(o) || o.max_byte_length == o.byte_length);
+
+  // TODO(v8:11111, v8:12746): Enable this once WASM integration of RAB / GSAB
+  // is done.
+  // dcheck(IsResizableArrayBuffer(o) || o.max_byte_length == o.byte_length);
+
   return Convert<Number>(o.max_byte_length);
 }
 
