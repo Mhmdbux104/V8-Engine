@@ -75,10 +75,14 @@ class CompactInterpreterFrameState;
   V(RegisterInput)         \
   V(RootConstant)          \
   V(SmiConstant)           \
+  V(SmiTag)                \
+  V(SmiCheckAndUntag)      \
+  V(Int31WithOverflow)     \
   GENERIC_OPERATIONS_NODE_LIST(V)
 
 #define NODE_LIST(V) \
   V(CheckMaps)       \
+  V(CheckSmi)        \
   V(GapMove)         \
   V(SoftDeopt)       \
   V(StoreField)      \
@@ -845,6 +849,51 @@ COMPARISON_OPERATION_LIST(DEF_BINARY_WITH_FEEDBACK_NODE)
 #undef DEF_UNARY_WITH_FEEDBACK_NODE
 #undef DEF_BINARY_WITH_FEEDBACK_NODE
 
+class SmiTag : public FixedInputValueNodeT<1, SmiTag> {
+  using Base = FixedInputValueNodeT<1, SmiTag>;
+
+ public:
+  explicit SmiTag(uint32_t bitfield) : Base(bitfield) {}
+
+  Input& input() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class SmiCheckAndUntag : public FixedInputValueNodeT<1, SmiCheckAndUntag> {
+  using Base = FixedInputValueNodeT<1, SmiCheckAndUntag>;
+
+ public:
+  explicit SmiCheckAndUntag(uint32_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Deopt();
+  Input& input() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class Int31WithOverflow : public FixedInputValueNodeT<2, Int31WithOverflow> {
+  using Base = FixedInputValueNodeT<2, Int31WithOverflow>;
+
+ public:
+  explicit Int31WithOverflow(uint32_t bitfield) : Base(bitfield) {}
+
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& left_input() { return Node::input(kLeftIndex); }
+  Input& right_input() { return Node::input(kRightIndex); }
+
+  static constexpr OpProperties kProperties = OpProperties::Deopt();
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
 class InitialValue : public FixedInputValueNodeT<0, InitialValue> {
   using Base = FixedInputValueNodeT<0, InitialValue>;
 
@@ -965,6 +1014,22 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
 
  private:
   const compiler::MapRef map_;
+};
+
+class CheckSmi : public FixedInputNodeT<1, CheckSmi> {
+  using Base = FixedInputNodeT<1, CheckSmi>;
+
+ public:
+  explicit CheckSmi(uint32_t bitfield, Checkpoint* checkpoint)
+      : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Deopt();
+
+  Input& input() { return Node::input(0); }
+
+  void AllocateVreg(MaglevVregAllocationState*, const ProcessingState&);
+  void GenerateCode(MaglevCodeGenState*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class LoadField : public FixedInputValueNodeT<1, LoadField> {
