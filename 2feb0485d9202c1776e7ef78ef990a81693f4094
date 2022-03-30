@@ -33,6 +33,24 @@
       "message": "I\u0027d really like to see this incantation moved out into a shared helper method (not in this CL), both to make each individual method more readable and to reduce code duplication.\n\nWill there be a point soon when we\u0027ve landed all the uses of this set of checks/calls to ToTemporalDate?",
       "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777cab9e_04002c6d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-30T21:49:20Z",
+      "side": 1,
+      "message": "My early attempts tried that. but it seems it does not make the code cleaner. \n\nThe problem is while many of them looks very similar, they are not all the same . \n\nThe following check\n\n[[InitializedTemporalDate]], [[InitializedTemporalDateTime]] or [[InitializedTemporalYearMonth]] \n\n12.4.9 Temporal.Calendar.prototype.year ( temporalDateLike )\n12.4.10 Temporal.Calendar.prototype.month ( temporalDateLike )\n12.4.17 Temporal.Calendar.prototype.daysInMonth ( temporalDateLike )\n12.4.18 Temporal.Calendar.prototype.daysInYear ( temporalDateLike )\n12.4.19 Temporal.Calendar.prototype.monthsInYear ( temporalDateLike )\n12.4.20 Temporal.Calendar.prototype.inLeapYear ( temporalDateLike )\n\n\nThe following check \n [[InitializedTemporalDate]], [[InitializedTemporalDateTime]], [[InitializedTemporalMonthDay]], or [[InitializedTemporalYearMonth]] \n \n12.4.11 Temporal.Calendar.prototype.monthCode ( temporalDateLike )\n\n\nThe following check\n [[InitializedTemporalDate]], [[InitializedTemporalDateTime]] or [[InitializedTemporalMonthDay]] \n \n 12.4.12 Temporal.Calendar.prototype.day ( temporalDateLike )\n\nand the following do not check at all\n12.4.13 Temporal.Calendar.prototype.dayOfWeek ( temporalDateLike )\n12.4.14 Temporal.Calendar.prototype.dayOfYear ( temporalDateLike )\n12.4.15 Temporal.Calendar.prototype.weekOfYear ( temporalDateLike )\n12.4.16 Temporal.Calendar.prototype.daysInWeek ( temporalDateLike )\n\nThis is by design in the spec ( I double check with the champion)",
+      "parentUuid": "81379eb7_fec9a6bc",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
