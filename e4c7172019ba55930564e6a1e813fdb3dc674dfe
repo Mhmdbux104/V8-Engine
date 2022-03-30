@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67e89a2_c16cc875",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-30T21:12:35Z",
+      "side": 1,
+      "message": "This code has lots of magic numbers in it; is there a good reference on the web somewhere for ISO week of year you could link to in a comment to make it clear where this algorithm comes from?",
+      "revId": "e4c7172019ba55930564e6a1e813fdb3dc674dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
