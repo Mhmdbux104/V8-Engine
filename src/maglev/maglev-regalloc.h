@@ -46,7 +46,9 @@ class StraightForwardRegisterAllocator {
 
   void PrintLiveRegs() const;
 
-  void UpdateInputUse(uint32_t use, const Input& input);
+  void UpdateUse(ValueNode* node, NodeIdT next_use);
+  void UpdateUse(const EagerDeoptInfo& eager_deopt_info);
+  void UpdateUse(const Input& input);
 
   void AllocateControlNode(ControlNode* node, BasicBlock* block);
   void AllocateNode(Node* node);
