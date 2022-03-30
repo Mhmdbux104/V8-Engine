@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d0589d_7c4d076c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-30T14:39:59Z",
+      "side": 1,
+      "message": "Hi Tobias, PTAL at the src/compiler part - we\u0027re adding a fast path to JSNativeContextSpecialization for API getters that are in the MegaDOM state. This CL doesn\u0027t contain the necessary signature check for their receiver, I\u0027m wanted to add it as a follow-up, but also happy to include it here.",
+      "revId": "16fae8de4bb36c7ec6b70e352ccde9e137315eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
