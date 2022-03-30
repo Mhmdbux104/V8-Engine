@@ -52,6 +52,24 @@
       "parentUuid": "e81223fc_3a8d68dd",
       "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fb1713_28881711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-30T08:11:08Z",
+      "side": 1,
+      "message": "IIUC, the failed test log shows that the bot is using python2.7, https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8821968356911741329/+/u/Check/stdout\n\n\u003e Running with:\n\u003e 2.7.18 (v2.7.18:8d21aa21f2, Apr 20 2020, 13:25:05) [MSC v.1500 64 bit (AMD64)]",
+      "parentUuid": "3be5dab2_8f91c6f1",
+      "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
