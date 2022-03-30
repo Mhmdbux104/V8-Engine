@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290dea4b_52ed5adf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-30T11:59:11Z",
+      "side": 1,
+      "message": "Still LGTM, just a question I was curious about.",
+      "revId": "2d57600f00c877db81514830ebc431ee9eafdcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a76a392_73428fea",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2326,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-30T11:59:11Z",
+      "side": 1,
+      "message": "I wonder why that\u0027s the only case we return an empty optional.",
+      "range": {
+        "startLine": 2326,
+        "startChar": 9,
+        "endLine": 2326,
+        "endChar": 23
+      },
+      "revId": "2d57600f00c877db81514830ebc431ee9eafdcc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
