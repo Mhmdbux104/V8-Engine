@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "027da1d2_8dc2d19d",
+        "filename": "src/interpreter/bytecode-register.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5841bbd7_5bddfe03",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "379974c4_210dc065",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-03-30T10:44:45Z",
       "side": 1,
       "message": "What about the \u0027InterpreterState\u0027 you mentioned offline yesterday? (Is InterpreterState a superset of InterpreterFrameState or related in some way?)",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28a9abc_b7db0d9b",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "That would probably move to being a field on this safepoint yeah. InterpreterState would contain an InterpreterFrameState (we -- may have to do some name juggling there too, which is why I didn\u0027t do it in this CL.",
+      "parentUuid": "379974c4_210dc065",
       "range": {
         "startLine": 49,
         "startChar": 21,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "486e44ed_5debabf0",
+        "filename": "src/maglev/maglev-code-gen-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "they are not!",
+      "parentUuid": "3c4f23b3_3a0879f8",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b6e2677_601db1e1",
@@ -71,6 +131,24 @@
       "writtenOn": "2022-03-30T10:44:45Z",
       "side": 1,
       "message": "Please also in FinalizeJobImpl",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d347480f_3ed90501",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6e2677_601db1e1",
       "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8bd4ba_b72ea0cc",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Apparently not :)",
+      "parentUuid": "9f513841_2f628060",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8807d440_0fd97b40",
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbf5c22_7ba25241",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Fair point",
+      "parentUuid": "8807d440_0fd97b40",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e8fb7eb_ddc7194b",
@@ -122,6 +236,24 @@
       "writtenOn": "2022-03-30T10:44:45Z",
       "side": 1,
       "message": "nit: Deopt is a bit confusing in combination with LazyDeopt because it\u0027s unclear whether the former includes the latter. Perhaps \u0027NonLazyDeopt\u0027 or \u0027EagerOrSoftDeopt\u0027?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b17762_8fdf906c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "changed to EagerDeopt in line with plans to remove Soft deopt.",
+      "parentUuid": "6e8fb7eb_ddc7194b",
       "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +288,24 @@
       "writtenOn": "2022-03-30T10:44:45Z",
       "side": 1,
       "message": "optional: Did you consider a DEFINE_LAZY_DEOPT_MEMBERS macro or so?",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e250f501_88dc02b5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1159,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "yeah, mildly awkward with the private lazy_deopt_ field -- maybe multiple inheritance/mixins would help here?",
+      "parentUuid": "d7afd0c2_33c16b52",
       "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

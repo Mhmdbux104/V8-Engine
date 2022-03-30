@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6968dcd_74328164",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "00056447_f3f303be",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951ab876_c3ebd91e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "931bf72a_8676c1b6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951ab876_c3ebd91e",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cafa6d4a_c406f137",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-03-30T11:43:51Z",
       "side": 1,
       "message": "I\u0027d suggest inverting these conditions with an early return too\n\n if (!IsPropertyAccessCell) {\n  ValueNode* context \u003d GetContext();\n  SetAccumulatorToNewNode\u003cLoadGlobal\u003e({context}, name);\n  return;\n }\n \nor something similar to reduce nesting.",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f10c9fa_cd1bcf7e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "I\u0027m actually not going to do that, because there\u0027s another possible case with script context slots. Added a TODO for that. Reduced the nesting by extracting to a function instead.",
+      "parentUuid": "cafa6d4a_c406f137",
       "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f37e9c1_fee91a0c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done (in extracted func)",
+      "parentUuid": "54ceb203_8b4ade02",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "862a70f8_d551f736",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 4
@@ -99,6 +171,24 @@
       "writtenOn": "2022-03-30T11:43:51Z",
       "side": 1,
       "message": "Same here (early return). Otherwise it\u0027s hard to tell that each branch ends in a `return`.",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8dbfdc_17b88a28",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862a70f8_d551f736",
       "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "412b7458_0eab6f95",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "070c24de_2ce9fc40",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fcd98da_7038b98d",
@@ -133,6 +241,24 @@
       "writtenOn": "2022-03-30T11:43:51Z",
       "side": 1,
       "message": "A new assertActiveTierIsMaglev(f) would be useful",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d09bc8f_60e932ef",
+        "filename": "test/mjsunit/maglev/lazy-deopt-with-onstack-activation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fcd98da_7038b98d",
       "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +280,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "736116de_f0396cd0",
+        "filename": "test/mjsunit/maglev/lazy-deopt-with-onstack-activation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea352821_cac38c9b",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16b048d2_ce11efda",
@@ -167,6 +311,24 @@
       "writtenOn": "2022-03-30T11:43:51Z",
       "side": 1,
       "message": "Same comments here",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee753838_11a38372",
+        "filename": "test/mjsunit/maglev/lazy-deopt-without-onstack-activation.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-30T14:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b048d2_ce11efda",
       "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
