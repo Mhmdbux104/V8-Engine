@@ -16,6 +16,23 @@
       "message": "lgtm, you still need somebody from include/OWNERS",
       "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fac5672_5e287a01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2022-03-30T13:49:34Z",
+      "side": 1,
+      "message": "cc maya who might be interested in the \"require some complicated check in the IC code, which we want to remove\" part as she\u0027s looking at optimising signature checks (in MegaDOM) ",
+      "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
