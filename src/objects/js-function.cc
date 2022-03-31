@@ -1111,7 +1111,8 @@ int JSFunction::ComputeInstanceSizeWithMinSlack(Isolate* isolate) {
 }
 
 void JSFunction::PrintName(FILE* out) {
-  PrintF(out, "%s", shared().DebugNameCStr().get());
+  std::unique_ptr<char[]> name = shared().DebugNameCStr();
+  PrintF(out, "%s", name.get());
 }
 
 namespace {
