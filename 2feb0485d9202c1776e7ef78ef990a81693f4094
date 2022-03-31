@@ -87,6 +87,24 @@
       "parentUuid": "155c53bc_ca21534a",
       "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e06db71_8b9872e2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-31T20:58:01Z",
+      "side": 1,
+      "message": "Thanks for adding a helper. I do wish the name were a bit shorter, but that\u0027s easy enough to change if I think of something way better (nothing comes immediately to mind, maybe it will after I get more used to this code).\n\nOne other note is that I was actually thinking of a slightly more-powerful helper that would take care of both the check and the conversion, if needed, with a name like \"ToTemporalDateIfNeeded\". Did you look into that previously and find a reason why it wouldn\u0027t work? The only downside I see is that it might incur an extra function call in the common case, but my understanding is that this code is unlikely to be super performance-sensitive.",
+      "parentUuid": "084236aa_f857efec",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
