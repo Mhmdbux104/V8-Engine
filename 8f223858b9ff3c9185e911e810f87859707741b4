@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4f2b1f_91ea169e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-31T23:45:50Z",
+      "side": 1,
+      "message": "This can\u0027t land until test262 updates [0] land upstream and is rolled. Turns out there\u0027re a bunch of tests that test this terrible corner case!\n\n[0] https://github.com/tc39/test262/pull/3460",
+      "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
