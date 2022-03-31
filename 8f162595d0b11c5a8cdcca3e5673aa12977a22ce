@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35774a4d_5bb0697f",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-31T14:03:33Z",
+      "side": 1,
+      "message": "I\u0027m doubtful that an increase from 7 to 8 has enough impact if 7 was really too little. How about 12?",
+      "range": {
+        "startLine": 286,
+        "startChar": 38,
+        "endLine": 286,
+        "endChar": 39
+      },
+      "revId": "8f162595d0b11c5a8cdcca3e5673aa12977a22ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
