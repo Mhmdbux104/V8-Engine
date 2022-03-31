@@ -12,6 +12,7 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/mark-compact-inl.h"
+#include "src/heap/memory-chunk-layout.h"
 #include "src/heap/remembered-set.h"
 #include "src/objects/objects-inl.h"
 
@@ -259,13 +260,14 @@ V8_INLINE void Sweeper::CleanupRememberedSetEntriesForFreedMemory(
   if (sweeping_compaction_space == SweepingCompactionSpace::kYes) {
     RememberedSet<OLD_TO_NEW>::RemoveRange(page, free_start, free_end,
                                            SlotSet::KEEP_EMPTY_BUCKETS);
+    RememberedSet<OLD_TO_OLD>::RemoveRange(page, free_start, free_end,
+                                           SlotSet::KEEP_EMPTY_BUCKETS);
   } else {
 #if DEBUG
     RememberedSet<OLD_TO_NEW>::CheckNoneInRange(page, free_start, free_end);
+    DCHECK_NULL(page->slot_set<OLD_TO_OLD>());
 #endif
   }
-  RememberedSet<OLD_TO_OLD>::RemoveRange(page, free_start, free_end,
-                                         SlotSet::KEEP_EMPTY_BUCKETS);
   if (non_empty_typed_slots) {
     free_ranges_map->insert(std::pair<uint32_t, uint32_t>(
         static_cast<uint32_t>(free_start - page->address()),
