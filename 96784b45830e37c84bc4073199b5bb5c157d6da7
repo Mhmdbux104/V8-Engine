@@ -106,6 +106,24 @@
       "parentUuid": "4fbbe6c8_cb7fb984",
       "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfcb1c42_4e2d6af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-03-31T15:29:14Z",
+      "side": 1,
+      "message": "AFAIK, the unicode filenames should work in python3. And I see there is utf-8 decode error in the bots.\n```\nUnicodeDecodeError: \u0027utf-8\u0027 codec can\u0027t decode byte 0xb8 in position 1579: invalid start byte\n```\nI guess that maybe some tests are not utf-8 encoded. And maybe we don\u0027t need to\nchange the encoding arg in `open(file, encoding\u003d\u0027ISO-8859-1\u0027)` If we want to test\nthe unicode filename first? The content in the test file with unicode filename doesn\u0027t need to be unicode.",
+      "parentUuid": "3cd074a0_4781d2fd",
+      "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
