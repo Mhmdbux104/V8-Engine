@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebae3d0d_38dd111e",
+        "filename": "src/maglev/maglev-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-31T11:03:42Z",
+      "side": 1,
+      "message": "Ah, I thought you wanted me to _move_ it into FinalizeJobImpl. In that case I\u0027d rather keep it just here, since it bottlenecks the async and sync paths.",
+      "parentUuid": "da25307e_7653ef51",
+      "revId": "525b2d3bd2f1c7c2cc55499b05df6543984a23dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "951ab876_c3ebd91e",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 4

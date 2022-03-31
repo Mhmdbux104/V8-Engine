@@ -301,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d2a79bc4_c252b51b",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-31T11:03:42Z",
+      "side": 1,
+      "message": "Yeah, we\u0027re pretty loose with terminology here, we may want to split this up into Checkpoint (or InterpreterState) and LazyDeoptInfo. Followup?",
+      "parentUuid": "07087335_0a72b197",
+      "revId": "fcb4937098322f3feb4d1297f6b96c0263276b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7afd0c2_33c16b52",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 3
