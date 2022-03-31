@@ -46,6 +46,30 @@
       },
       "revId": "b73fed08052e556b53169165412c050f380a3053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9151c1d4_ff96fa32",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-31T11:23:06Z",
+      "side": 1,
+      "message": "I see, and for the `osr_offset\u003d\u003d` case, CompileOptimizedOSR will check CodeKindIsStoredInOptimizedCodeCache and pick up the optimized code whether we passed synchronous or non-synchronous?\n\nI was wondering if it would make more sense then to instead mutate `mode` on a OSROptimizedCodeCache::TryGet failure in Compiler::CompileOptimizedOSR, by e.g. making TryGet return something like  `kNotFound, kFound, kOnlyFoundWithWrongOffset`, but maybe that requires too much plumbing. Your call.",
+      "parentUuid": "584641d8_431d3ace",
+      "range": {
+        "startLine": 259,
+        "startChar": 50,
+        "endLine": 259,
+        "endChar": 67
+      },
+      "revId": "b73fed08052e556b53169165412c050f380a3053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
