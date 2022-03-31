@@ -70,6 +70,24 @@
       "parentUuid": "3be5dab2_8f91c6f1",
       "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbbe6c8_cb7fb984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-03-31T08:53:36Z",
+      "side": 1,
+      "message": "I triggered a new dry run, and now the win64 bot reports:\n\n\u003e Running with:\n\u003e 3.8.10 (tags/v3.8.10:3d8993a, May  3 2021, 11:48:03) [MSC v.1928 64 bit (AMD64)]\n\nSo seems like we switched to python3 in the meantime. Does that make it easier to support unicode filenames in the test scripts?",
+      "parentUuid": "47fb1713_28881711",
+      "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
