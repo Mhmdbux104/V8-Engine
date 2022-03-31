@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6571e3de_e6ce38f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2022-03-31T15:50:21Z",
+      "side": 1,
+      "message": "USE seemed more common, so going with that.",
+      "parentUuid": "ac8d9d0d_2839921f",
+      "revId": "06731b63b9c57d024bd7cc55296761a949196813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "297d8e43_384575ee",
@@ -82,6 +100,24 @@
       "writtenOn": "2022-03-31T14:58:42Z",
       "side": 1,
       "message": "Nit: V8 has the USE macro for this purpose.",
+      "revId": "06731b63b9c57d024bd7cc55296761a949196813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473d67ad_efd28e97",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4807,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2022-03-31T15:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297d8e43_384575ee",
       "revId": "06731b63b9c57d024bd7cc55296761a949196813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
