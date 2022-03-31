@@ -70,6 +70,30 @@
       },
       "revId": "b73fed08052e556b53169165412c050f380a3053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd14a32f_33c810f2",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-31T11:42:32Z",
+      "side": 1,
+      "message": "Yeah I thought about that, and I agree it\u0027s not ideal that we query the OSR cache twice (here and inside compiler). I do think it\u0027s slightly better though to keep the sync/concurrent decision here and the cache query inside the Compiler method, since it feels wrong for Compiler to not obey the passed ConcurrencyMode.\n\nThere is an additional complication - initially I wanted to return a {SFI,Code,BytecodeOffset} tuple from the osr code cache methods. But there\u0027s a pretty hairy include-ball around osr-optimized-code-cache.h that isn\u0027t easy to untangle, and before we do that the use of Object subtypes is very restricted in the header.",
+      "parentUuid": "9151c1d4_ff96fa32",
+      "range": {
+        "startLine": 259,
+        "startChar": 50,
+        "endLine": 259,
+        "endChar": 67
+      },
+      "revId": "b73fed08052e556b53169165412c050f380a3053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
