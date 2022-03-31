@@ -150,6 +150,7 @@ extern class UncompiledDataWithPreparseDataAndJob extends
 class OnHeapBasicBlockProfilerData extends HeapObject {
   block_ids: ByteArray;  // Stored as 4-byte ints
   counts: ByteArray;     // Stored as 4-byte unsigned ints
+  branches: ByteArray;   // Stores as pairs of 4-byte ints
   name: String;
   schedule: String;
   code: String;

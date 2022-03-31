@@ -45,6 +45,11 @@ void BasicBlockProfilerData::ResetCounts() {
   }
 }
 
+void BasicBlockProfilerData::AddBranch(int32_t true_block_id,
+                                       int32_t false_block_id) {
+  branches_.emplace_back(true_block_id, false_block_id);
+}
+
 BasicBlockProfilerData* BasicBlockProfiler::NewData(size_t n_blocks) {
   base::MutexGuard lock(&data_list_mutex_);
   auto data = std::make_unique<BasicBlockProfilerData>(n_blocks);
@@ -61,6 +66,7 @@ Handle<String> CopyStringToJSHeap(const std::string& source, Isolate* isolate) {
 
 constexpr int kBlockIdSlotSize = kInt32Size;
 constexpr int kBlockCountSlotSize = kInt32Size;
+constexpr int kBranchPairSlotSize = 2 * kInt32Size;
 }  // namespace
 
 BasicBlockProfilerData::BasicBlockProfilerData(
@@ -86,6 +92,11 @@ void BasicBlockProfilerData::CopyFromJSHeap(
   ByteArray block_ids(js_heap_data.block_ids());
   for (int i = 0; i < block_ids.length() / kBlockIdSlotSize; ++i) {
     block_ids_.push_back(block_ids.get_int(i));
+  }
+  ByteArray branches(js_heap_data.branches());
+  for (int i = 0; i < branches.length() / kBranchPairSlotSize; ++i) {
+    branches_.emplace_back(branches.get_int(2 * i),
+                           branches.get_int((2 * i) + 1));
   }
   CHECK_EQ(block_ids_.size(), counts_.size());
   hash_ = js_heap_data.hash();
@@ -113,12 +124,26 @@ Handle<OnHeapBasicBlockProfilerData> BasicBlockProfilerData::CopyToJSHeap(
   for (int i = 0; i < static_cast<int>(n_blocks()); ++i) {
     counts->set_uint32(i, counts_[i]);
   }
+
+  int branches_array_size_in_bytes =
+      static_cast<int>(branches_.size() * kBranchPairSlotSize);
+  CHECK(branches_array_size_in_bytes >= 0 &&
+        static_cast<size_t>(branches_array_size_in_bytes) /
+                kBranchPairSlotSize ==
+            branches_.size());  // Overflow
+  Handle<ByteArray> branches = isolate->factory()->NewByteArray(
+      branches_array_size_in_bytes, AllocationType::kOld);
+  for (int i = 0; i < static_cast<int>(branches_.size()); ++i) {
+    branches->set_int(2 * i, branches_[i].first);
+    branches->set_int((2 * i) + 1, branches_[i].second);
+  }
   Handle<String> name = CopyStringToJSHeap(function_name_, isolate);
   Handle<String> schedule = CopyStringToJSHeap(schedule_, isolate);
   Handle<String> code = CopyStringToJSHeap(code_, isolate);
 
   return isolate->factory()->NewOnHeapBasicBlockProfilerData(
-      block_ids, counts, name, schedule, code, hash_, AllocationType::kOld);
+      block_ids, counts, branches, name, schedule, code, hash_,
+      AllocationType::kOld);
 }
 
 void BasicBlockProfiler::ResetCounts(Isolate* isolate) {
@@ -191,6 +216,10 @@ void BasicBlockProfilerData::Log(Isolate* isolate) {
     }
   }
   if (any_nonzero_counter) {
+    for (size_t i = 0; i < branches_.size(); ++i) {
+      isolate->logger()->BasicBlockBranchEvent(
+          function_name_.c_str(), branches_[i].first, branches_[i].second);
+    }
     isolate->logger()->BuiltinHashEvent(function_name_.c_str(), hash_);
   }
 }

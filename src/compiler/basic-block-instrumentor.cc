@@ -143,6 +143,16 @@ BasicBlockProfilerData* BasicBlockInstrumentor::Instrument(
     for (int i = insertion_start; i < kArraySize; ++i) {
       schedule->SetBlockForNode(block, to_insert[i]);
     }
+    if (block->control() == BasicBlock::kBranch) {
+      auto true_block_id = block->successors()[0]->id();
+      auto false_block_id = block->successors()[1]->id();
+      // The exit block is not instrumented and so we must ignore that block
+      // count.
+      if (true_block_id.ToSize() != schedule->RpoBlockCount() &&
+          false_block_id.ToSize() != schedule->RpoBlockCount()) {
+        data->AddBranch(true_block_id.ToInt(), false_block_id.ToInt());
+      }
+    }
   }
   return data;
 }
