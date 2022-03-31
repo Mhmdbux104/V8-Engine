@@ -69,6 +69,24 @@
       "parentUuid": "2000c42c_297800d3",
       "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2baa694_b9d7c483",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-03-31T09:01:20Z",
+      "side": 1,
+      "message": "Thanks! I now realized AccessorInfo can specify a AccessorSignature for its receiver check, which is different than Signature, although both look like the same struct.\n\nSo the idea would be to remove AccessorSignature and only use v8::Signature for receiver checks? (trying to understand the \"Do signature check in accessor\" part)",
+      "parentUuid": "964b43b0_51f2ebed",
+      "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
