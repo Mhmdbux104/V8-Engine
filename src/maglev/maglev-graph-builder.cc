@@ -149,6 +149,25 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
 
 template <Operation kOperation>
 void MaglevGraphBuilder::VisitBinaryOperation() {
+  FeedbackNexus nexus = feedback_nexus(1);
+
+  if (nexus.ic_state() == InlineCacheState::MONOMORPHIC) {
+    if (nexus.kind() == FeedbackSlotKind::kBinaryOp) {
+      BinaryOperationHint hint = nexus.GetBinaryOperationFeedback();
+
+      if (hint == BinaryOperationHint::kSignedSmall) {
+        ValueNode* left = AddNewNode<SmiUntag>({LoadRegister(0)});
+        ValueNode* right = AddNewNode<SmiUntag>({GetAccumulator()});
+
+        if (kOperation == Operation::kAdd) {
+          ValueNode* result = AddNewNode<Int32AddWithOverflow>({left, right});
+          SetAccumulator(AddNewNode<SmiTag>({result}));
+          return;
+        }
+      }
+    }
+  }
+
   // TODO(victorgomes): Use feedback info and create optimized versions.
   BuildGenericBinaryOperationNode<kOperation>();
 }
