@@ -75,9 +75,13 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
   supported_ |= (1u << PPC_10_PLUS);
 #else
   base::CPU cpu;
+// IBMi does not yet support prefixed instructions introduced on Power10.
+#if !defined(__PASE__)
   if (cpu.part() == base::CPU::kPPCPower10) {
     supported_ |= (1u << PPC_10_PLUS);
-  } else if (cpu.part() == base::CPU::kPPCPower9) {
+  } else
+#endif
+      if (cpu.part() == base::CPU::kPPCPower9) {
     supported_ |= (1u << PPC_9_PLUS);
   } else if (cpu.part() == base::CPU::kPPCPower8) {
     supported_ |= (1u << PPC_8_PLUS);
