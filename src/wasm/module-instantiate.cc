@@ -1637,6 +1637,7 @@ int InstanceBuilder::ProcessImports(Handle<WasmInstanceObject> instance) {
           return -1;
         }
         num_imported_tables++;
+        (void)num_imported_tables;  // Avoid unused variable warning.
         break;
       }
       case kExternalMemory: {

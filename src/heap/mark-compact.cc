@@ -4804,6 +4804,7 @@ size_t MarkCompactCollector::PostProcessEvacuationCandidates() {
     }
   }
   DCHECK_EQ(aborted_pages_verified, aborted_pages);
+  (void)aborted_pages_verified;  // Avoid unused variable warning.
   return aborted_pages;
 }
 
