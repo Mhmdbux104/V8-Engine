@@ -16,6 +16,24 @@
       "message": "Drive-by: Unless I\u0027m missing something, the prev version is invalid since the unique ptr goes out of scope and frees the cstr before the call to PrintF(?)",
       "revId": "ec301cb2e3a62aecd9213bcd34af622b655a70e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ef3eab_a6acfab3",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-31T10:58:18Z",
+      "side": 1,
+      "message": "Conveniently as of C++17 this isn\u0027t a UAF anymore, accessing a member function on the DebugNameCStr() temporary extends its lifetime to the end of the statement.",
+      "parentUuid": "c6537ea2_c505b4a7",
+      "revId": "ec301cb2e3a62aecd9213bcd34af622b655a70e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
