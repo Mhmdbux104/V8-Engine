@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff26556c_86d62661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-03-31T03:10:35Z",
+      "side": 1,
+      "message": "Hi Jakob, Leszek, Tobias,\n\nI think the regression is in general reasonable, could you please help to review below analysis?\nI don’t have hardware android-pixel2-perf android-pixel4-perf for testing\n  system_health.common_mobile totalBlockingTime test\n  v8.browsing_mobile Optimize.\n\nI investigated regression\n  jetstream2 hash-map\n\nIt’s regression of jetsteam2 hash-map.Average. In the case of jetstream2 hash-map, this CL influences only the js function “run” which has 3 top level loops.\n\nThe below two modifications improved performance of OSR cache, e.g. gain of JetStream2 hash-map.Worst changed from ~5% to ~15%.\n  1.Change condition of early-OSR from conditional before setting optimization marker to unconditional in the CL [osr] Refactor TieringManager::MaybeOptimizeFrame https://chromium-review.googlesource.com/c/v8/v8/+/3529448\n  2.Change condition of removing OSR code cache condition from deopt_exit_bytecode_offset is less than outermost_jump_loop_offset to deopt_exit_bytecode_offset is in the range of { outermost_jump_target_offset, outermost_jump_loop_offset } in this CL.\n\nBut the regression of JetStream2 hash-map.Average looks still exist.\n\nThe root cause of the JetStream2 hash-map.Average regression is function inline of the final normal TF compilation changes. The impacted function run of JetStream2 hash-map is like below (I simplified the function body for easy understanding)\n function run() {\n  for () {\n   put();\n  }\n  for () {\n   for () {\n    get();\n   }\n  }\n  for () {\n   next();\n  }\n } \n\nIn the first round, ignore the impact of lazy feedback allocation, call frequency information collection is relatively precise, call count of put(), get() and next() are accumulated before executing every loop’s OSR compiled code.\n\nBefore this patch\n In the second round, call count of put() is accumulated before re-OSR, but call count of get() and next() won’t be accumulated as the re-OSR compiled code includes all loops.\n Before the third round, the final normal TF compilation inline more call count accumulated put() and its call tree.\n\nAfter this patch\n In the second round, call count of put(), get() and next() are all accumulated before hit every OSR cache. It’s more precise.\n Before the third round, the final normal TF compilation inline get(), next() and their call trees, doesn’t inline put() and its call tree because of total inline size threshold. \n\nFor verifying the upper analysis, I submitted patch set 10 to hack inlining of JetStream2 hash-map function run temporarily, with this hack patch, the inlining of the final normal TF compilation is same as before this patch, then the big regression of hash-map.Average was almost disappeared, please have a look at the pinpoint test result after submitting patch set 10.\n\nSummary: I think this patch changes call frequency information collection to be more precise, the modification is in general reasonable, but in some special cases, the performance degrades.",
+      "revId": "2d08b9e654033e5ce640bb303ba6ace68681be91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
