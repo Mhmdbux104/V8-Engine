@@ -16,6 +16,23 @@
       "message": "PTAL, I don\u0027t know how to trigger a build with v8_enable_shared_ro_heap set to false here, though this patch works in Node.js\u0027s CI: https://ci.nodejs.org/job/node-test-pull-request/43235/\n\nFor background, this is a short-term solution for Node.js\u0027s V8 upgrade (though from my reading I think that this also unbreaks v8_enable_third_party_heap) - Node.js has been inheriting the default of v8_enable_shared_ro_heap from V8, and it being turned to true by default recently seems to come with the implication that isolates in the same process have to be created from the same snapshot, otherwise the RO heap checksum fails for the first isolate that does not use the same snapshot as the one used by previous isolates. My understanding is that this is a bug instead of a requirement - otherwise the snapshot blob should\u0027ve been a global parameter instead of an Isolate::CreateParams parameter. I groked Node.js\u0027s own snapshot a bit and it looks like it has the same RO space content as the one in the default snapshot, the only difference lies in the ordering of the string table which [this comment](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/read-only-spaces.cc;l\u003d59?q\u003dReadOnlyArtifacts::VerifyChecksum\u0026ss\u003dchromium) mentioned about, even though Node.js\u0027s snapshot is generated at build time and the original isolate is long-gone. AFAIU it should be possible for V8 to deal with different snapshots with the same RO space content but different orderings (it\u0027s not yet clear to me how this could happen from use of the embedder API, though).\n\nFor now the easiest solution for Node.js seems to be to simply turn v8_enable_shared_ro_heap back to false with this patch, we could turn it back on once creating isolates with different snapshots are supported with shared RO space in V8.",
       "revId": "d0f34d8db73c45904b3207bc43df171c1a86e596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0045e947_737fc5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-03-31T06:04:35Z",
+      "side": 1,
+      "message": "oops, forgot to add the reviewers properly, please see previous comments for the background of this patch.",
+      "revId": "d0f34d8db73c45904b3207bc43df171c1a86e596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
