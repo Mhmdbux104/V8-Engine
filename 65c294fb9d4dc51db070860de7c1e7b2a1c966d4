@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a738fc1f_cfef2b94",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4805,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-31T01:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370b2e83_15755a14",
+      "revId": "65c294fb9d4dc51db070860de7c1e7b2a1c966d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ed65f3_7cf89f1d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-03-30T21:23:52Z",
       "side": 1,
       "message": "Analogous question here, is this just a mismatch between the DateCache API and what ISO-8601 expects?",
+      "revId": "65c294fb9d4dc51db070860de7c1e7b2a1c966d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d9d54b_172a76ce",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4806,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-31T01:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ed65f3_7cf89f1d",
       "revId": "65c294fb9d4dc51db070860de7c1e7b2a1c966d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
