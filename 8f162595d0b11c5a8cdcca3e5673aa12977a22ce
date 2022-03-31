@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80d34e9f_b8df5d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-03-31T14:12:23Z",
+      "side": 1,
+      "message": "Maybe both my comments are not that relevant, since the bots are opt-in and only very rarely used... I looked at some old data.",
+      "revId": "8f162595d0b11c5a8cdcca3e5673aa12977a22ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35774a4d_5bb0697f",
