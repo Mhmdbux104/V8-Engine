@@ -33,6 +33,23 @@
       "message": "oops, forgot to add the reviewers properly, please see previous comments for the background of this patch.",
       "revId": "d0f34d8db73c45904b3207bc43df171c1a86e596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79162b8b_b0edfed4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-31T23:53:29Z",
+      "side": 1,
+      "message": "Hm, this seems like more branches than necessary. If I understand the bug correctly, is it possible to have a more local fix inside `SharedValueBarrer` that emits `Unreachable()` if RO space is not shared?",
+      "revId": "d0f34d8db73c45904b3207bc43df171c1a86e596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
