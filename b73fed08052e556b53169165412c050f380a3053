@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d20405_1dd18eb3",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-03-31T11:02:35Z",
+      "side": 1,
+      "message": "wouldn\u0027t you rather want to do a contains check for the given osr_offset?",
+      "range": {
+        "startLine": 259,
+        "startChar": 50,
+        "endLine": 259,
+        "endChar": 67
+      },
+      "revId": "b73fed08052e556b53169165412c050f380a3053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
