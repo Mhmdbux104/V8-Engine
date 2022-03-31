@@ -34,6 +34,24 @@
       "parentUuid": "c6537ea2_c505b4a7",
       "revId": "ec301cb2e3a62aecd9213bcd34af622b655a70e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de5ec78_4ab44d4d",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-31T11:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7ef3eab_a6acfab3",
+      "revId": "ec301cb2e3a62aecd9213bcd34af622b655a70e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
