@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c7ec3d_d96ed485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-31T09:38:56Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "644f24203567f98d9567017b1c97811f1ac94054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfbf962_327abde2",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-03-31T09:38:56Z",
+      "side": 1,
+      "message": "This name is a bit overly generic for the global namespace. Please do either of:\n- make it a static private class field of `TypeCanonicalizer` (see src/ic/ic-stats.h for an example)\n- move it into an anonymous namespace (see src/objects/backing-store.cc for an example), and rename it, e.g. to \"g_type_canonicalizer\" (names prefixed with g_ are often used for global variables) or \"type_canonicalizer_instance_\".\n- make it a (non-`LazyInstance`) field on the `WasmEngine`, of which we have exactly one per process",
+      "range": {
+        "startLine": 11,
+        "startChar": 51,
+        "endLine": 11,
+        "endChar": 60
+      },
+      "revId": "644f24203567f98d9567017b1c97811f1ac94054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
