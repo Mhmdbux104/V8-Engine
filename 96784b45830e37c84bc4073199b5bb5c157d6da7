@@ -88,6 +88,24 @@
       "parentUuid": "47fb1713_28881711",
       "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd074a0_4781d2fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-03-31T09:04:20Z",
+      "side": 1,
+      "message": "I\u0027ve been burnt by this, we run python 3 \"sometimes\", but we have to stay backwards compatible with 2.7 for a while apparently.",
+      "parentUuid": "4fbbe6c8_cb7fb984",
+      "revId": "96784b45830e37c84bc4073199b5bb5c157d6da7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
