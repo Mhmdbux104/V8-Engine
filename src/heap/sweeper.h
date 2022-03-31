@@ -119,7 +119,6 @@ class Sweeper {
   void AddPageForIterability(Page* page);
   void StartIterabilityTasks();
   void EnsureIterabilityCompleted();
-  void MergeOldToNewRememberedSetsForSweptPages();
 
  private:
   class IncrementalSweeperTask;
@@ -152,6 +151,7 @@ class Sweeper {
   void CleanupRememberedSetEntriesForFreedMemory(
       Address free_start, Address free_end, Page* page,
       bool non_empty_typed_slots, FreeRangesMap* free_ranges_map,
+      FreeSpaceMayContainInvalidatedSlots invalidated_slots_in_free_space,
       InvalidatedSlotsCleanup* old_to_new_cleanup);
 
   // Helper function for RawSweep. Clears invalid typed slots in the given free
