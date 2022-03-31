@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6537ea2_c505b4a7",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-03-31T09:55:10Z",
+      "side": 1,
+      "message": "Drive-by: Unless I\u0027m missing something, the prev version is invalid since the unique ptr goes out of scope and frees the cstr before the call to PrintF(?)",
+      "revId": "ec301cb2e3a62aecd9213bcd34af622b655a70e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
