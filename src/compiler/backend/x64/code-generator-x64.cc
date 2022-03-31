@@ -2018,64 +2018,68 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
       break;
     }
-    case kSSEFloat32ToInt64:
-      if (instr->InputAt(0)->IsFPRegister()) {
-        __ Cvttss2siq(i.OutputRegister(), i.InputDoubleRegister(0));
-      } else {
-        __ Cvttss2siq(i.OutputRegister(), i.InputOperand(0));
-      }
-      if (instr->OutputCount() > 1) {
-        __ Move(i.OutputRegister(1), 1);
-        Label done;
-        Label fail;
-        __ Move(kScratchDoubleReg, static_cast<float>(INT64_MIN));
+    case kSSEFloat32ToInt64: {
+      Register output_reg = i.OutputRegister(0);
+      if (instr->OutputCount() == 1) {
         if (instr->InputAt(0)->IsFPRegister()) {
-          __ Ucomiss(kScratchDoubleReg, i.InputDoubleRegister(0));
+          __ Cvttss2siq(output_reg, i.InputDoubleRegister(0));
         } else {
-          __ Ucomiss(kScratchDoubleReg, i.InputOperand(0));
+          __ Cvttss2siq(output_reg, i.InputOperand(0));
         }
-        // If the input is NaN, then the conversion fails.
-        __ j(parity_even, &fail, Label::kNear);
-        // If the input is INT64_MIN, then the conversion succeeds.
-        __ j(equal, &done, Label::kNear);
-        __ cmpq(i.OutputRegister(0), Immediate(1));
-        // If the conversion results in INT64_MIN, but the input was not
-        // INT64_MIN, then the conversion fails.
-        __ j(no_overflow, &done, Label::kNear);
-        __ bind(&fail);
-        __ Move(i.OutputRegister(1), 0);
-        __ bind(&done);
+        break;
       }
-      break;
-    case kSSEFloat64ToInt64:
+      DCHECK_EQ(2, instr->OutputCount());
+      Register success_reg = i.OutputRegister(1);
+      DoubleRegister rounded = kScratchDoubleReg;
       if (instr->InputAt(0)->IsFPRegister()) {
-        __ Cvttsd2siq(i.OutputRegister(0), i.InputDoubleRegister(0));
+        __ Roundss(rounded, i.InputDoubleRegister(0), kRoundToZero);
       } else {
-        __ Cvttsd2siq(i.OutputRegister(0), i.InputOperand(0));
+        __ Roundss(rounded, i.InputOperand(0), kRoundToZero);
       }
-      if (instr->OutputCount() > 1) {
-        __ Move(i.OutputRegister(1), 1);
-        Label done;
-        Label fail;
-        __ Move(kScratchDoubleReg, static_cast<double>(INT64_MIN));
-        if (instr->InputAt(0)->IsFPRegister()) {
-          __ Ucomisd(kScratchDoubleReg, i.InputDoubleRegister(0));
-        } else {
-          __ Ucomisd(kScratchDoubleReg, i.InputOperand(0));
-        }
-        // If the input is NaN, then the conversion fails.
-        __ j(parity_even, &fail, Label::kNear);
-        // If the input is INT64_MIN, then the conversion succeeds.
-        __ j(equal, &done, Label::kNear);
-        __ cmpq(i.OutputRegister(0), Immediate(1));
-        // If the conversion results in INT64_MIN, but the input was not
-        // INT64_MIN, then the conversion fails.
-        __ j(no_overflow, &done, Label::kNear);
-        __ bind(&fail);
-        __ Move(i.OutputRegister(1), 0);
-        __ bind(&done);
-      }
+      __ Cvttss2siq(output_reg, rounded);
+      DoubleRegister converted_back = i.TempSimd128Register(0);
+      __ Cvtqsi2ss(converted_back, output_reg);
+      // Set success_reg and scratch to 0.
+      // Then set scratch to 1 if PF=0 (no NaN input) and overwrite success by
+      // scratch if ZF=0 (converted_back == rounded).
+      __ Move(success_reg, 0);
+      __ Move(kScratchRegister, 0);
+      __ Ucomiss(converted_back, rounded);
+      __ setcc(parity_odd, kScratchRegister);
+      __ cmovl(equal, success_reg, kScratchRegister);
       break;
+    }
+    case kSSEFloat64ToInt64: {
+      Register output_reg = i.OutputRegister(0);
+      if (instr->OutputCount() == 1) {
+        if (instr->InputAt(0)->IsFPRegister()) {
+          __ Cvttsd2siq(output_reg, i.InputDoubleRegister(0));
+        } else {
+          __ Cvttsd2siq(output_reg, i.InputOperand(0));
+        }
+        break;
+      }
+      DCHECK_EQ(2, instr->OutputCount());
+      Register success_reg = i.OutputRegister(1);
+      DoubleRegister rounded = kScratchDoubleReg;
+      if (instr->InputAt(0)->IsFPRegister()) {
+        __ Roundsd(rounded, i.InputDoubleRegister(0), kRoundToZero);
+      } else {
+        __ Roundsd(rounded, i.InputOperand(0), kRoundToZero);
+      }
+      __ Cvttsd2siq(output_reg, rounded);
+      DoubleRegister converted_back = i.TempSimd128Register(0);
+      __ Cvtqsi2sd(converted_back, output_reg);
+      // Set success_reg and scratch to 0.
+      // Then set scratch to 1 if PF=0 (no NaN input) and overwrite success by
+      // scratch if ZF=0 (converted_back == rounded).
+      __ Move(success_reg, 0);
+      __ Move(kScratchRegister, 0);
+      __ Ucomisd(converted_back, rounded);
+      __ setcc(parity_odd, kScratchRegister);
+      __ cmovl(equal, success_reg, kScratchRegister);
+      break;
+    }
     case kSSEFloat32ToUint64: {
       Label fail;
       if (instr->OutputCount() > 1) __ Move(i.OutputRegister(1), 0);
