@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dbc6b6b_0c6f7969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-03-31T16:22:37Z",
+      "side": 1,
+      "message": "Feels weird to take a mutex in an `#ifdef DEBUG`. Do I understand correctly that nothing ever takes the lock on `shared_isolate-\u003elocal_heap_mutex_`, and so taking it in a `DEBUG` is fine since the only valid reason is for assertions?\n\nIf so, are there `DCHECK`s we could add to guard against regular code taking that lock?",
+      "revId": "318b01050d1683d97f83d4c8194eb23b0a1a77b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
