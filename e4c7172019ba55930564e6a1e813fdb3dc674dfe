@@ -16,6 +16,24 @@
       "message": "This code has lots of magic numbers in it; is there a good reference on the web somewhere for ISO week of year you could link to in a comment to make it clear where this algorithm comes from?",
       "revId": "e4c7172019ba55930564e6a1e813fdb3dc674dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f604ba89_91d03eb2",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-03-31T06:23:01Z",
+      "side": 1,
+      "message": "I totally agree w/ you. the problem is the spec text is very very vague as\n\"Return date\u0027s week number according to ISO-8601.\" but then, as any ISO specification, they are not public available online. (You need to purchase from ISO.) so I cannot add a public URL here.\nI filed https://github.com/tc39/proposal-temporal/issues/1641 to request the champion to clearly specify how that number is calculated but without much response. The other place I can find some reference is https://en.wikipedia.org/wiki/ISO_week_date#Dates_with_fixed_week_number . I believe the real solution is for the champion to add a clear algorithm in spec.",
+      "parentUuid": "e67e89a2_c16cc875",
+      "revId": "e4c7172019ba55930564e6a1e813fdb3dc674dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
