@@ -16,6 +16,23 @@
       "message": "Dominik, please take another look.",
       "revId": "597a32767e5a055bb17dfdaba6f0c31966e8e2fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7439b19b_c0c6f78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-03-31T16:04:30Z",
+      "side": 1,
+      "message": "src/heap still LGTM",
+      "revId": "597a32767e5a055bb17dfdaba6f0c31966e8e2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
