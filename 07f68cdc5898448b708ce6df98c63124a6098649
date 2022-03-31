@@ -87,6 +87,24 @@
       "parentUuid": "964b43b0_51f2ebed",
       "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc465bc_4ac3eec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-03-31T10:51:54Z",
+      "side": 1,
+      "message": "There\u0027s a difference between AccessorInfo which look like data properties in JS, and function-template based accessors that look like actual accessors. \n\nV8::Signature is to implement part of the accessor (from JS-pov) in the engine: those accessors check that the `this` passed to the accessor implements a certain interface through the signature check.\n\nWhen we access a data property from an object, it doesn\u0027t matter how we got there. Should not be no notion of \"receiver\" at that point. V8::AccessorSignature predates V8::Signature and api (dom) accessors actually being implemented as ES5+ JS accessors. This should now be unused so we\u0027re dismantling it.",
+      "parentUuid": "a2baa694_b9d7c483",
+      "revId": "07f68cdc5898448b708ce6df98c63124a6098649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
