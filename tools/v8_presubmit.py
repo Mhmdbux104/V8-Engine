@@ -733,18 +733,6 @@ def CheckDeps(workspace):
 
 def FindTests(workspace):
   scripts = []
-  # TODO(almuthanna): unskip valid tests when they are properly migrated
-  exclude = [
-      'tools/clang',
-      'tools/unittests/v8_presubmit_test.py',
-      'tools/testrunner/local/pool_test.py',
-      'tools/testrunner/testproc/sequence_test.py',
-      'tools/mb/mb_test.py',
-      'tools/cppgc/gen_cmake_test.py',
-      'tools/ignition/linux_perf_report_test.py',
-      'tools/ignition/bytecode_dispatches_report_test.py',
-      'tools/ignition/linux_perf_bytecode_annotate_test.py',
-  ]
   scripts_without_excluded = []
   for root, dirs, files in os.walk(join(workspace, 'tools')):
     for f in files:
@@ -752,8 +740,7 @@ def FindTests(workspace):
         fullpath = os.path.join(root, f)
         scripts.append(fullpath)
   for script in scripts:
-    if not any(exc_dir in script for exc_dir in exclude):
-      scripts_without_excluded.append(script)
+    scripts_without_excluded.append(script)
   return scripts_without_excluded
 
 
