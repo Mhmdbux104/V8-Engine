@@ -34,6 +34,24 @@
       "parentUuid": "e67e89a2_c16cc875",
       "revId": "e4c7172019ba55930564e6a1e813fdb3dc674dfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fa5be1e_06c5f934",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4812,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-03-31T20:52:31Z",
+      "side": 1,
+      "message": "Thanks for the spec pointer. What do you think about leaving this out until that issue is resolved to our satisfaction? It feels very weird to have this much logic dropped into the middle of V8 without being able to reference where it came from.",
+      "parentUuid": "f604ba89_91d03eb2",
+      "revId": "e4c7172019ba55930564e6a1e813fdb3dc674dfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
