@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a409eac_cd7b2af8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4841,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-01T21:05:02Z",
+      "side": 1,
+      "message": "Looks like this function doesn\u0027t need to take `year` as a pointer since it\u0027s never overridden by this function.",
+      "range": {
+        "startLine": 4841,
+        "startChar": 55,
+        "endLine": 4841,
+        "endChar": 59
+      },
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9cb3d2_ac28184f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4897,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-01T21:05:02Z",
+      "side": 1,
+      "message": "Same question here as below, I\u0027m not understanding how we know this is a number and where the conversion to int is specified.",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61f658c_ebd4c620",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4962,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-01T21:05:02Z",
+      "side": 1,
+      "message": "You can avoid creating handles and then immediately dereferencing them by using accessors on Heap here:\n\nfield_names-\u003eset(0, isolate-\u003eheap()-\u003eday_string());\netc",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec230ba_78614508",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4968,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-01T21:05:02Z",
+      "side": 1,
+      "message": "It looks to me like PrepareTemporalFields() is always called with a FixedArray containing some number of known strings. Rather than passing these around in a FixedArray (which incurs a heap allocation and isn\u0027t C++ type-safe), would it be possible to make the strings an implementation detail of PrepareTemporalFields, and instead pass in a bitfield or vector of enums?\n\nI haven\u0027t thoroughly looked at how PrepareTemporalFields is used in the spec, but the use of a FixedArray + all the string comparisons against a small set of known strings seems odd to me.",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebda38be_4d4f85d1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4983,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-01T21:05:02Z",
+      "side": 1,
+      "message": "Where does this conversion come from? The spec just does a Get on the object and doesn\u0027t seem to do any conversion from a JS value. Also it\u0027s not clear to me why it\u0027s guaranteed that year_obj is even a Number, perhaps I\u0027m missing something?",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "284dcb98_42dbf345",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-01T21:05:02Z",
+      "side": 1,
+      "message": "Same note here as above.",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
