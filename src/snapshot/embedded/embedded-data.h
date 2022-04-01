@@ -136,6 +136,21 @@ class EmbeddedData final {
   Address MetadataStartOfBuiltin(Builtin builtin) const;
   uint32_t MetadataSizeOfBuiltin(Builtin builtin) const;
 
+  Address SafepointTableStartOfBuiltin(Builtin builtin) const;
+  uint32_t SafepointTableSizeOfBuiltin(Builtin builtin) const;
+
+  Address HandlerTableStartOfBuiltin(Builtin builtin) const;
+  uint32_t HandlerTableSizeOfBuiltin(Builtin builtin) const;
+
+  Address ConstantPoolStartOfBuiltin(Builtin builtin) const;
+  uint32_t ConstantPoolSizeOfBuiltin(Builtin builtin) const;
+
+  Address CodeCommentsStartOfBuiltin(Builtin builtin) const;
+  uint32_t CodeCommentsSizeOfBuiltin(Builtin builtin) const;
+
+  Address UnwindingInfoStartOfBuiltin(Builtin builtin) const;
+  uint32_t UnwindingInfoSizeOfBuiltin(Builtin builtin) const;
+
   uint32_t AddressForHashing(Address addr) {
     DCHECK(IsInCodeRange(addr));
     Address start = reinterpret_cast<Address>(code_);
@@ -173,9 +188,17 @@ class EmbeddedData final {
     uint32_t instruction_offset;
     uint32_t instruction_length;
     // The offset and (unpadded) length of this builtin's metadata area
-    // from the start of the embedded code section.
+    // from the start of the embedded data section.
     uint32_t metadata_offset;
     uint32_t metadata_length;
+
+    // The offsets describing inline metadata tables, relative to the start
+    // of the embedded data section.
+    uint32_t handler_table_offset;
+    // TODO(ishell): #ifdef V8_EMBEDDED_CONSTANT_POOL
+    uint32_t constant_pool_offset;
+    uint32_t code_comments_offset_offset;
+    uint32_t unwinding_info_offset_offset;
   };
   STATIC_ASSERT(offsetof(LayoutDescription, instruction_offset) ==
                 0 * kUInt32Size);
@@ -185,7 +208,15 @@ class EmbeddedData final {
                 2 * kUInt32Size);
   STATIC_ASSERT(offsetof(LayoutDescription, metadata_length) ==
                 3 * kUInt32Size);
-  STATIC_ASSERT(sizeof(LayoutDescription) == 4 * kUInt32Size);
+  STATIC_ASSERT(offsetof(LayoutDescription, handler_table_offset) ==
+                4 * kUInt32Size);
+  STATIC_ASSERT(offsetof(LayoutDescription, constant_pool_offset) ==
+                5 * kUInt32Size);
+  STATIC_ASSERT(offsetof(LayoutDescription, code_comments_offset_offset) ==
+                6 * kUInt32Size);
+  STATIC_ASSERT(offsetof(LayoutDescription, unwinding_info_offset_offset) ==
+                7 * kUInt32Size);
+  STATIC_ASSERT(sizeof(LayoutDescription) == 8 * kUInt32Size);
 
   // The layout of the blob is as follows:
   //
@@ -240,9 +271,11 @@ class EmbeddedData final {
 
   const uint8_t* RawCode() const { return code_ + RawCodeOffset(); }
 
-  const LayoutDescription* LayoutDescription() const {
-    return reinterpret_cast<const struct LayoutDescription*>(
-        data_ + LayoutDescriptionTableOffset());
+  const LayoutDescription& LayoutDescription(Builtin builtin) const {
+    const struct LayoutDescription* descs =
+        reinterpret_cast<const struct LayoutDescription*>(
+            data_ + LayoutDescriptionTableOffset());
+    return descs[static_cast<int>(builtin)];
   }
   const uint8_t* RawMetadata() const { return data_ + RawMetadataOffset(); }
 
