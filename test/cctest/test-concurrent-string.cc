@@ -241,6 +241,8 @@ TEST(InspectTwoByteExternalizing) {
 TEST(InspectOneByteExternalizing_ThinString) {
   // We will not create a thin string if single_generation is turned on.
   if (FLAG_single_generation) return;
+  // We don't create ThinStrings immediately when using the forwarding table.
+  if (FLAG_always_use_string_forwarding_table) return;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
 
@@ -304,6 +306,8 @@ TEST(InspectOneByteExternalizing_ThinString) {
 TEST(InspectOneIntoTwoByteExternalizing_ThinString) {
   // We will not create a thin string if single_generation is turned on.
   if (FLAG_single_generation) return;
+  // We don't create ThinStrings immediately when using the forwarding table.
+  if (FLAG_always_use_string_forwarding_table) return;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
 
@@ -367,6 +371,8 @@ TEST(InspectOneIntoTwoByteExternalizing_ThinString) {
 TEST(InspectTwoByteExternalizing_ThinString) {
   // We will not create a thin string if single_generation is turned on.
   if (FLAG_single_generation) return;
+  // We don't create ThinStrings immediately when using the forwarding table.
+  if (FLAG_always_use_string_forwarding_table) return;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
 
