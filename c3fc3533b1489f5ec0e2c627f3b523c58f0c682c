@@ -16,6 +16,24 @@
       "message": "I believe this path is only necessary for non-masking interceptors? Can you add a comment to that effect if so? I\u0027m ok with always using it since there\u0027s no difference for the masking case. (The restart itself was interesting :s)",
       "revId": "c3fc3533b1489f5ec0e2c627f3b523c58f0c682c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d2ab4e1_09e79663",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-01T09:51:44Z",
+      "side": 1,
+      "message": "Actually if we remove the \"it-\u003eRestart()\" then we can get here for both masking and non-masking interceptors.",
+      "parentUuid": "b22237b3_bd948e82",
+      "revId": "c3fc3533b1489f5ec0e2c627f3b523c58f0c682c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
