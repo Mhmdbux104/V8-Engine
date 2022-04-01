@@ -16,6 +16,23 @@
       "message": "Hey folks,\n\nHere\u0027s a fix to leave method names untouched if they contain a dot or equal the inferred type name (for the special case of calling a constructor with an instance of itself).\n\nPlease take a look and let me know what you think.\n\nthanks,\nBenedikt",
       "revId": "c93f17faddac04fb4ab25e8914c7c69477a88240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f3f40a_1b089aa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T17:21:01Z",
+      "side": 1,
+      "message": "Code lgtm, but some of those node bot failures are interesting. Namely there\u0027s one that shows the inferred name changed from `Object.Module._extensions..js` to `Module._extensions..js`, which suggests the new scheme might lose context in some situations. Does the dot heuristic need to be expanded to cover this case?\n",
+      "revId": "c93f17faddac04fb4ab25e8914c7c69477a88240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
