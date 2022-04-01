@@ -50,6 +50,24 @@
       "message": "Hm, this seems like more branches than necessary. If I understand the bug correctly, is it possible to have a more local fix inside `SharedValueBarrer` that emits `Unreachable()` if RO space is not shared?",
       "revId": "d0f34d8db73c45904b3207bc43df171c1a86e596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b9b581_7ed95300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-04-01T14:23:48Z",
+      "side": 1,
+      "message": "Ah, makes sense, I switched the DCHECK to a CSA_DCHECK and that works too, PTAL, thanks.",
+      "parentUuid": "79162b8b_b0edfed4",
+      "revId": "d0f34d8db73c45904b3207bc43df171c1a86e596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
