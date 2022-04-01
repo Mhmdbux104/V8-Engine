@@ -453,6 +453,30 @@
       },
       "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35eeec1_d86623ee",
+        "filename": "src/compiler/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-01T13:51:28Z",
+      "side": 1,
+      "message": "You\u0027re right, the InstructionOperandConverter idea could be implemented in a way that it doesn\u0027t interfere with register allocation if we\u0027re careful to use the conversion after registers are allocated and before the call. But it won\u0027t work for mapping params after the call has been executed.",
+      "parentUuid": "ab387fad_b7b7eefc",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 62
+      },
+      "revId": "f384dd9835fcd8a957732c88ddd2ebb84ee69ea0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
