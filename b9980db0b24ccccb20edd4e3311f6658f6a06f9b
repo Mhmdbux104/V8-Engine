@@ -16,6 +16,23 @@
       "message": "Clemens, PTAL @ wasm",
       "revId": "b9980db0b24ccccb20edd4e3311f6658f6a06f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca08c7e3_c4b8c4d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-01T17:06:32Z",
+      "side": 1,
+      "message": "wasm LGTM",
+      "revId": "b9980db0b24ccccb20edd4e3311f6658f6a06f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
