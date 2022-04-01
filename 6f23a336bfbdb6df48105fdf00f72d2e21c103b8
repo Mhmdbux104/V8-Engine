@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f878979_e1da1492",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-01T13:47:16Z",
+      "side": 1,
+      "message": "Please fix the title to fit in 70 columns (ideally \u003c\u003d50, see https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#uploading-a-change-for-review).",
+      "revId": "6f23a336bfbdb6df48105fdf00f72d2e21c103b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33311ab_5738d7f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-01T13:47:16Z",
+      "side": 1,
+      "message": "Please add a sentence saying that the test is skipped via https://crrev.com/c/3561199.",
+      "revId": "6f23a336bfbdb6df48105fdf00f72d2e21c103b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e0d2d343_74caac81",
