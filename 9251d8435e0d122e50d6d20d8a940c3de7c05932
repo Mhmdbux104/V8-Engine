@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b907050_a82ee237",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3412,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-01T16:07:32Z",
+      "side": 1,
+      "message": "It looks like rax is used later to load the current param, which would override this value. I guess this is why you use \"r9\" instead when possible, but that\u0027s still a problem when stack-switching is enabled.",
+      "revId": "9251d8435e0d122e50d6d20d8a940c3de7c05932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c11d69_50ae2eb1",
+        "filename": "test/mjsunit/wasm/generic-wrapper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-01T16:07:32Z",
+      "side": 1,
+      "message": "nit: the error message will be slightly better if you reverse the order of the arguments, the expected value comes first.",
+      "range": {
+        "startLine": 809,
+        "startChar": 2,
+        "endLine": 809,
+        "endChar": 14
+      },
+      "revId": "9251d8435e0d122e50d6d20d8a940c3de7c05932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
