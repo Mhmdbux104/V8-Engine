@@ -127,29 +127,29 @@ class EmbeddedData final {
     data_ = nullptr;
   }
 
-  Address InstructionStartOfBuiltin(Builtin builtin) const;
-  uint32_t InstructionSizeOfBuiltin(Builtin builtin) const;
+  inline Address InstructionStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t InstructionSizeOfBuiltin(Builtin builtin) const;
 
-  Address InstructionStartOfBytecodeHandlers() const;
-  Address InstructionEndOfBytecodeHandlers() const;
+  inline Address InstructionStartOfBytecodeHandlers() const;
+  inline Address InstructionEndOfBytecodeHandlers() const;
 
-  Address MetadataStartOfBuiltin(Builtin builtin) const;
-  uint32_t MetadataSizeOfBuiltin(Builtin builtin) const;
+  inline Address MetadataStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t MetadataSizeOfBuiltin(Builtin builtin) const;
 
-  Address SafepointTableStartOfBuiltin(Builtin builtin) const;
-  uint32_t SafepointTableSizeOfBuiltin(Builtin builtin) const;
+  inline Address SafepointTableStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t SafepointTableSizeOfBuiltin(Builtin builtin) const;
 
-  Address HandlerTableStartOfBuiltin(Builtin builtin) const;
-  uint32_t HandlerTableSizeOfBuiltin(Builtin builtin) const;
+  inline Address HandlerTableStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t HandlerTableSizeOfBuiltin(Builtin builtin) const;
 
-  Address ConstantPoolStartOfBuiltin(Builtin builtin) const;
-  uint32_t ConstantPoolSizeOfBuiltin(Builtin builtin) const;
+  inline Address ConstantPoolStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t ConstantPoolSizeOfBuiltin(Builtin builtin) const;
 
-  Address CodeCommentsStartOfBuiltin(Builtin builtin) const;
-  uint32_t CodeCommentsSizeOfBuiltin(Builtin builtin) const;
+  inline Address CodeCommentsStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t CodeCommentsSizeOfBuiltin(Builtin builtin) const;
 
-  Address UnwindingInfoStartOfBuiltin(Builtin builtin) const;
-  uint32_t UnwindingInfoSizeOfBuiltin(Builtin builtin) const;
+  inline Address UnwindingInfoStartOfBuiltin(Builtin builtin) const;
+  inline uint32_t UnwindingInfoSizeOfBuiltin(Builtin builtin) const;
 
   uint32_t AddressForHashing(Address addr) {
     DCHECK(IsInCodeRange(addr));
@@ -159,11 +159,7 @@ class EmbeddedData final {
 
   // Padded with kCodeAlignment.
   // TODO(v8:11045): Consider removing code alignment.
-  uint32_t PaddedInstructionSizeOfBuiltin(Builtin builtin) const {
-    uint32_t size = InstructionSizeOfBuiltin(builtin);
-    CHECK_NE(size, 0);
-    return PadAndAlignCode(size);
-  }
+  inline uint32_t PaddedInstructionSizeOfBuiltin(Builtin builtin) const;
 
   size_t CreateEmbeddedBlobDataHash() const;
   size_t CreateEmbeddedBlobCodeHash() const;
