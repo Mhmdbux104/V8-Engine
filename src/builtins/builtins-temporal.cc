@@ -148,8 +148,6 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeDayOfWeek)
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeDayOfYear)
 /* Temporal #sec-get-temporal.zoneddatetime.prototype.weekofyear */
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeWeekOfYear)
-/* Temporal #sec-get-temporal.zoneddatetime.prototype.hoursinday */
-TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeHoursInDay)
 /* Temporal #sec-get-temporal.zoneddatetime.prototype.daysinweek */
 TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeDaysInWeek)
 /* Temporal #sec-get-temporal.zoneddatetime.prototype.daysinmonth */
@@ -735,6 +733,7 @@ TEMPORAL_ZONED_DATE_TIME_GET_INT_BY_FORWARD_TIME_ZONE(Microsecond,
                                                       iso_microsecond)
 TEMPORAL_ZONED_DATE_TIME_GET_INT_BY_FORWARD_TIME_ZONE(Nanosecond,
                                                       iso_nanosecond)
+TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, HoursInDay, hoursInDay)
 TEMPORAL_PROTOTYPE_METHOD1(ZonedDateTime, WithCalendar, withCalendar)
 TEMPORAL_PROTOTYPE_METHOD1(ZonedDateTime, WithTimeZone, withTimeZone)
 TEMPORAL_PROTOTYPE_METHOD0(ZonedDateTime, GetISOFields, getISOFields)

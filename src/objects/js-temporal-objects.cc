@@ -5756,6 +5756,177 @@ MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::Constructor(
                                      epoch_nanoseconds, time_zone, calendar);
 }
 
+namespace {
+
+// #sec-temporal-regulateisodate
+Maybe<bool> RegulateISODate(Isolate* isolate, int32_t* year, int32_t* month,
+                            int32_t* day, ShowOverflow overflow) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year, month, and day are integers.
+  // 2. Assert: overflow is either "constrain" or "reject".
+  switch (overflow) {
+    // 3. If overflow is "reject", then
+    case ShowOverflow::kReject:
+      // a. If ! IsValidISODate(year, month, day) is false, throw a RangeError
+      // exception.
+      if (!IsValidISODate(isolate, *year, *month, *day)) {
+        THROW_NEW_ERROR_RETURN_VALUE(
+            isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(), Nothing<bool>());
+      }
+      // b. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day
+      // }.
+      return Just(true);
+    // 4. If overflow is "constrain", then
+    case ShowOverflow::kConstrain:
+      // a. Set month to ! ConstrainToRange(month, 1, 12).
+      *month = std::max(std::min(*month, 12), 1);
+      // b. Set day to ! ConstrainToRange(day, 1, ! ISODaysInMonth(year,
+      // month)).
+      *day =
+          std::max(std::min(*day, ISODaysInMonth(isolate, *year, *month)), 1);
+      // c. Return the Record { [[Year]]: year, [[Month]]: month, [[Day]]: day
+      // }.
+      return Just(true);
+  }
+}
+
+// #sec-temporal-addisodate
+Maybe<bool> AddISODate(Isolate* isolate, int32_t year, int32_t month,
+                       int32_t day, int64_t years, int64_t months,
+                       int64_t weeks, int64_t days, ShowOverflow overflow,
+                       int32_t* out_year, int32_t* out_month,
+                       int32_t* out_day) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Assert: year, month, day, years, months, weeks, and days are integers.
+  // 2. Assert: overflow is either "constrain" or "reject".
+  CHECK(overflow == ShowOverflow::kConstrain ||
+        overflow == ShowOverflow::kReject);
+  // 3. Let intermediate be ! BalanceISOYearMonth(year + years, month + months).
+  *out_year = year + static_cast<int32_t>(years);
+  *out_month = month + static_cast<int32_t>(months);
+  BalanceISOYearMonth(isolate, out_year, out_month);
+  // 4. Let intermediate be ? RegulateISODate(intermediate.[[Year]],
+  // intermediate.[[Month]], day, overflow).
+  *out_day = static_cast<int32_t>(day);
+  Maybe<bool> maybe_intermediate =
+      RegulateISODate(isolate, out_year, out_month, out_day, overflow);
+  MAYBE_RETURN(maybe_intermediate, Nothing<bool>());
+  CHECK(maybe_intermediate.FromJust());
+  // 5. Set days to days + 7 × weeks.
+  days += 7 * weeks;
+  // 6. Let d be intermediate.[[Day]] + days.
+  *out_day += days;
+  // 7. Let intermediate be ! BalanceISODate(intermediate.[[Year]],
+  // intermediate.[[Month]], d).
+  BalanceISODate(isolate, out_year, out_month, out_day);
+  // 8. Return ? RegulateISODate(intermediate.[[Year]], intermediate.[[Month]],
+  // intermediate.[[Day]], overflow).
+  Maybe<bool> ret =
+      RegulateISODate(isolate, out_year, out_month, out_day, overflow);
+  return ret;
+}
+
+}  // namespace
+
+// #sec-get-temporal.zoneddatetime.prototype.hoursinday
+MaybeHandle<Smi> JSTemporalZonedDateTime::HoursInDay(
+    Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method_name = "Temporal.ZonedDateTime.prototype.hoursInDay";
+  // 1. Let zonedDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(zonedDateTime,
+  // [[InitializedTemporalZonedDateTime]]).
+  // 3. Let timeZone be zonedDateTime.[[TimeZone]].
+  Handle<JSReceiver> time_zone = handle(zoned_date_time->time_zone(), isolate);
+  // 4. Let instant be ! CreateTemporalInstant(zonedDateTime.[[Nanoseconds]]).
+  Handle<JSTemporalInstant> instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, instant,
+      temporal::CreateTemporalInstant(
+          isolate, Handle<BigInt>(zoned_date_time->nanoseconds(), isolate)),
+      Smi);
+  // 5. Let isoCalendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> iso_calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, iso_calendar,
+                             temporal::GetISO8601Calendar(isolate), Smi);
+  // 6. Let temporalDateTime be ?
+  // temporal::BuiltinTimeZoneGetPlainDateTimeFor(timeZone, instant,
+  // isoCalendar).
+  Handle<JSTemporalPlainDateTime> temporal_date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, temporal_date_time,
+      temporal::BuiltinTimeZoneGetPlainDateTimeFor(isolate, time_zone, instant,
+                                                   iso_calendar, method_name),
+      Smi);
+  // 7. Let year be temporalDateTime.[[ISOYear]].
+  // 8. Let month be temporalDateTime.[[ISOMonth]].
+  // 9. Let day be temporalDateTime.[[ISODay]].
+  // 10. Let today be ? CreateTemporalDateTime(year, month, day, 0, 0, 0, 0, 0,
+  // 0, isoCalendar).
+  Handle<JSTemporalPlainDateTime> today;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, today,
+      temporal::CreateTemporalDateTime(isolate, temporal_date_time->iso_year(),
+                                       temporal_date_time->iso_month(),
+                                       temporal_date_time->iso_day(), 0, 0, 0,
+                                       0, 0, 0, iso_calendar),
+      Smi);
+  // 11. Let tomorrowFields be ? AddISODate(year, month, day, 0, 0, 0, 1,
+  // "reject").
+  int32_t tomorrow_year, tomorrow_month, tomorrow_day;
+  Maybe<bool> maybe_tomorrow_fields = AddISODate(
+      isolate, temporal_date_time->iso_year(), temporal_date_time->iso_month(),
+      temporal_date_time->iso_day(), 0, 0, 0, 1, ShowOverflow::kReject,
+      &tomorrow_year, &tomorrow_month, &tomorrow_day);
+  MAYBE_RETURN(maybe_tomorrow_fields, Handle<Smi>());
+  CHECK(maybe_tomorrow_fields.FromJust());
+
+  // 12. Let tomorrow be ? CreateTemporalDateTime(tomorrowFields.[[Year]],
+  // tomorrowFields.[[Month]], tomorrowFields.[[Day]], 0, 0, 0, 0, 0, 0,
+  // isoCalendar).
+  Handle<JSTemporalPlainDateTime> tomorrow;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, tomorrow,
+                             temporal::CreateTemporalDateTime(
+                                 isolate, tomorrow_year, tomorrow_month,
+                                 tomorrow_day, 0, 0, 0, 0, 0, 0, iso_calendar),
+                             Smi);
+  // 13. Let todayInstant be ? BuiltinTimeZoneGetInstantFor(timeZone, today,
+  // "compatible").
+  Handle<JSTemporalInstant> today_instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, today_instant,
+      BuiltinTimeZoneGetInstantFor(isolate, time_zone, today,
+                                   Disambiguation::kCompatible, method_name),
+      Smi);
+  // 14. Let tomorrowInstant be ? BuiltinTimeZoneGetInstantFor(timeZone,
+  // tomorrow, "compatible").
+  Handle<JSTemporalInstant> tomorrow_instant;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, tomorrow_instant,
+      BuiltinTimeZoneGetInstantFor(isolate, time_zone, tomorrow,
+                                   Disambiguation::kCompatible, method_name),
+      Smi);
+  // 15. Let diffNs be tomorrowInstant.[[Nanoseconds]] −
+  // todayInstant.[[Nanoseconds]].
+  Handle<BigInt> diff_ns;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, diff_ns,
+      BigInt::Subtract(isolate,
+                       Handle<BigInt>(tomorrow_instant->nanoseconds(), isolate),
+                       Handle<BigInt>(today_instant->nanoseconds(), isolate)),
+      Smi);
+  // 16. Return 𝔽(diffNs / (3.6 × 10^12)).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, diff_ns,
+      BigInt::Subtract(isolate, diff_ns,
+                       BigInt::FromInt64(isolate, 3600000000000)),
+      Smi);
+  int32_t res = static_cast<int32_t>(diff_ns->AsInt64());
+  return handle(Smi::FromInt(res), isolate);
+}
+
 // #sec-temporal.zoneddatetime.prototype.withcalendar
 MaybeHandle<JSTemporalZonedDateTime> JSTemporalZonedDateTime::WithCalendar(
     Isolate* isolate, Handle<JSTemporalZonedDateTime> zoned_date_time,
