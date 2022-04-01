@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b22237b3_bd948e82",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3519,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-01T08:42:24Z",
+      "side": 1,
+      "message": "I believe this path is only necessary for non-masking interceptors? Can you add a comment to that effect if so? I\u0027m ok with always using it since there\u0027s no difference for the masking case. (The restart itself was interesting :s)",
+      "revId": "c3fc3533b1489f5ec0e2c627f3b523c58f0c682c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
