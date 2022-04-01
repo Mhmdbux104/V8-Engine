@@ -16,8 +16,8 @@ function __f_15(__v_3) {
   }
 }
 function __f_13(a) {
-  a[100000 - 2] = 1;
-  for (var __v_3= 0; __v_3 < 70000; ++__v_3 ) {
+  a[10000 - 2] = 1;
+  for (var __v_3= 0; __v_3 < 7000; ++__v_3 ) {
     a[__v_3] = __f_15(__v_3);
   }
 }
@@ -28,10 +28,10 @@ var tmp;
 function __f_18(allocator) {
   current++;
   if (current == depth) return;
-  var __v_7 = new allocator(100000);
+  var __v_7 = new allocator(10000);
   __f_13(__v_7);
   var __v_4 = 6;
-  for (var __v_3= 0; __v_3 < 70000; __v_3 += 501 ) {
+  for (var __v_3= 0; __v_3 < 7000; __v_3 += 51 ) {
     tmp += __v_3;
   }
   __f_18(Array);

@@ -25,11 +25,9 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-// Flags: --expose-gc
-
 function boom() {
   var args = [];
-  for (var i = 0; i < 110000; i++)
+  for (var i = 0; i < 11000; i++)
     args.push(i);
   return Array.apply(Array, args);
 }
