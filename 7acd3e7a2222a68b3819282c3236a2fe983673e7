@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77176c12_643bf9cb",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2022-04-01T02:16:51Z",
+      "side": 1,
+      "message": "I added this check since otherwise we might accidentally do something silly in the build.",
+      "revId": "7acd3e7a2222a68b3819282c3236a2fe983673e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
