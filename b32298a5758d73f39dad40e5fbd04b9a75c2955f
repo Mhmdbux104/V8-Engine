@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b32298a5758d73f39dad40e5fbd04b9a75c2955f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eec6b9e_88cb40ea",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-01T11:15:53Z",
+      "side": 1,
+      "message": "Do we need both checks on release builds? It\u0027s a slow path but we have Release+DCHECK running by default now on almost all infra.",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 7
+      },
+      "revId": "b32298a5758d73f39dad40e5fbd04b9a75c2955f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
