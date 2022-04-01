@@ -22,6 +22,30 @@
       },
       "revId": "1898efcde0aa727b0c8abae8ba3ba81f498a9c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf3cbe6_8f34fc4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-01T11:21:15Z",
+      "side": 1,
+      "message": "Callsites don\u0027t really know about SMIs, so we would need to have branches before using global handles. Filtering them here is the right approach for now. \n\nLong-term, we don\u0027t want global handles but rather direct pointers (which would still need a filter somewhwere though).",
+      "parentUuid": "76c058e7_ed68430e",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 27
+      },
+      "revId": "1898efcde0aa727b0c8abae8ba3ba81f498a9c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
