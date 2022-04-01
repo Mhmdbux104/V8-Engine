@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad5353c_12aea245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-01T00:10:25Z",
+      "side": 1,
+      "message": "lgtm with nits\nThanks for fixing this!",
+      "revId": "66f3d595d5e674b4a692244ee8878230636535a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80906a4_f89d07a1",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-01T00:10:25Z",
+      "side": 1,
+      "message": "Given that SSE2 support is mandatory for V8 on ia32 (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/ia32/assembler-ia32.cc;l\u003d135?q\u003dfile:assembler-ia32.cc\u0026ss\u003dchromium) you can use the same approach as for x64.\n\nSo, \n// ia32 without SSE2 are not supported by V8.\n#define V8_SWISS_TABLE_HAVE_SSE2_TARGET 1",
+      "revId": "66f3d595d5e674b4a692244ee8878230636535a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fa2aca_1e3a6de0",
+        "filename": "src/objects/swiss-hash-table-helpers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-01T00:10:25Z",
+      "side": 1,
+      "message": "Please write it this way for better readability:\n  static_cast\u003cctrl_t\u003e(ctrl_[i]) \u003c kSentinel",
+      "range": {
+        "startLine": 351,
+        "startChar": 10,
+        "endLine": 351,
+        "endChar": 51
+      },
+      "revId": "66f3d595d5e674b4a692244ee8878230636535a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
