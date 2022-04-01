@@ -16,6 +16,114 @@
       "message": "Hi, Shu, Toon, would you mind taking a look at this? Thank you!",
       "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298beec2_fe12be95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T22:20:11Z",
+      "side": 1,
+      "message": "Mostly looks good. The main thing is that ImportValue and friends look like they can be in C++ and don\u0027t need to be in CSA. There\u0027s no performance requirements for `ShadowRealm.importValue` as far as I know, so C++ would be more readable and maintainable here.\n\nSorry we haven\u0027t been very clear on when to prefer C++ or CSA or Torque. We\u0027ll try to write up a document for external contributors soon.",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9406627f_b0730570",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T22:20:11Z",
+      "side": 1,
+      "message": "What is this call doing? Why is `target` and `UndefinedConstant()` and `JSParameterCount(1)` passed to `CallBuiltin`?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8d879f_38def8d9",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T22:20:11Z",
+      "side": 1,
+      "message": "Implementing the spec as-is here with calls to HawOwnProperty and GetProperty is unnecessary. Since we know `exports` is a `JSModuleNamespace`, you should be able to use `JSModuleNamespace::GetExport` directly.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91224800_cb59d179",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T22:20:11Z",
+      "side": 1,
+      "message": "Is this the only addition from the hunk below?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e1a754_870e278b",
+        "filename": "src/runtime/runtime-shadow-realm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T22:20:11Z",
+      "side": 1,
+      "message": "My reading of the spec draft is that the import happens in the ShadowRealm\u0027s context. Shouldn\u0027t we be switching `isolate`\u0027s context here?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76fce4fb_731dc082",
+        "filename": "test/mjsunit/harmony/shadowrealm-importvalue.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-01T22:20:11Z",
+      "side": 1,
+      "message": "Please add a test with a non-primitive return value.\n\nI\u0027d also like to see a test for the imported module being evaluated in the ShadowRealm, though not sure how to best do that. Ideas?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
