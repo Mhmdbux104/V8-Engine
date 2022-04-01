@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4705aea6_9bd8bd8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-01T13:27:24Z",
+      "side": 1,
+      "message": "Good point, I used that issue because I was looking into the shared write barrier. I created a separate issue for that.",
+      "parentUuid": "bf37615c_6642ab7c",
+      "range": {
+        "startLine": 31,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "0f807bd713f66f3ee2cf44fcb1767101b19eaddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c29f1f21_75b7eaaf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-01T11:36:07Z",
       "side": 1,
       "message": "I\u0027d rename this to `SweepingMode { kConcurrentWithMutator , kForGCWithoutMutator }` or similar.\n\nSweeper shouldn\u0027t care about `CompactionSpace` but really just about whether we have exclusive access or not.",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 36
+      },
+      "revId": "0f807bd713f66f3ee2cf44fcb1767101b19eaddc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca9ccc70_d71c9de9",
+        "filename": "src/heap/sweeper.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-01T13:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e2d4344_cf8dae28",
       "range": {
         "startLine": 76,
         "startChar": 13,
