@@ -219,6 +219,22 @@ V8_WARN_UNUSED_RESULT Maybe<bool> NanosecondsToDays(
 // #sec-temporal-interpretisodatetimeoffset
 enum class OffsetBehaviour { kOption, kExact, kWall };
 
+// sec-temporal-totemporalroundingmode
+enum class RoundingMode { kCeil, kFloor, kTrunc, kHalfExpand };
+
+// sec-temporal-totemporalroundingmode
+Maybe<RoundingMode> ToTemporalRoundingMode(Isolate* isolate,
+                                           Handle<JSReceiver> options,
+                                           RoundingMode fallback,
+                                           const char* method_name) {
+  return GetStringOption<RoundingMode>(
+      isolate, options, "roundingMode", method_name,
+      {"ceil", "floor", "trunc", "halfExpand"},
+      {RoundingMode::kCeil, RoundingMode::kFloor, RoundingMode::kTrunc,
+       RoundingMode::kHalfExpand},
+      fallback);
+}
+
 V8_WARN_UNUSED_RESULT
 MaybeHandle<BigInt> GetEpochFromISOParts(Isolate* isolate, int32_t year,
                                          int32_t month, int32_t day,
@@ -3263,6 +3279,52 @@ Maybe<TimeRecord> ToTemporalTimeRecord(Isolate* isolate,
   return Just(result);
 }
 
+// #sec-temporal-tolargesttemporalunit
+Maybe<Unit> ToSmallestTemporalUnit(Isolate* isolate,
+                                   Handle<JSReceiver> normalized_options,
+                                   std::set<Unit> disallowed_units,
+                                   Unit fallback, const char* method) {
+  // 1. Assert: disallowedUnits does not contain fallback.
+  CHECK_EQ(disallowed_units.find(fallback), disallowed_units.end());
+  // 2. Let smallestUnit be ? GetOption(normalizedOptions, "smallestUnit", «
+  // String », « "year", "years", "month", "months", "week", "weeks", "day",
+  // "days", "hour", "hours", "minute", "minutes", "second", "seconds",
+  // "millisecond", "milliseconds", "microsecond", "microseconds", "nanosecond",
+  // "nanoseconds" », fallback).
+  Maybe<Unit> maybe_smallest_unit = GetStringOption<Unit>(
+      isolate, normalized_options, "smallestUnit", method,
+      {"auto",         "year",        "years",        "month",
+       "months",       "week",        "weeks",        "day",
+       "days",         "hour",        "hours",        "minute",
+       "minutes",      "second",      "seconds",      "millisecond",
+       "milliseconds", "microsecond", "microseconds", "nanosecond",
+       "nanoseconds"},
+      {Unit::kAuto,        Unit::kYear,        Unit::kYear,
+       Unit::kMonth,       Unit::kMonth,       Unit::kWeek,
+       Unit::kWeek,        Unit::kDay,         Unit::kDay,
+       Unit::kHour,        Unit::kHour,        Unit::kMinute,
+       Unit::kMinute,      Unit::kSecond,      Unit::kSecond,
+       Unit::kMillisecond, Unit::kMillisecond, Unit::kMicrosecond,
+       Unit::kMicrosecond, Unit::kNanosecond,  Unit::kNanosecond},
+      fallback);
+  MAYBE_RETURN(maybe_smallest_unit, Nothing<Unit>());
+  // 3. If smallestUnit is in the Plural column of Table 12, then
+  // a. Set smallestUnit to the corresponding Singular value of the same row.
+  // 4. If disallowedUnits contains smallestUnit, then
+  if (disallowed_units.find(maybe_smallest_unit.FromJust()) !=
+      disallowed_units.end()) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kInvalidUnit,
+                      isolate->factory()->NewStringFromAsciiChecked(method),
+                      isolate->factory()->smallestUnit_string()),
+        Nothing<Unit>());
+  }
+  // 5. Return smallestUnit.
+  return maybe_smallest_unit;
+}
+
 // #sec-temporal-mergelargestunitoption
 MaybeHandle<JSObject> MergeLargestUnitOption(Isolate* isolate,
                                              Handle<JSReceiver> options,
@@ -6186,6 +6248,293 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochNanoseconds(
     Isolate* isolate, Handle<Object> epoch_nanoseconds) {
   TEMPORAL_ENTER_FUNC();
   return ScaleToNanosecondsVerifyAndMake(isolate, epoch_nanoseconds, 1);
+}
+
+namespace {
+
+// #sec-temporal-totemporalroundingincrement
+Maybe<int> ToTemporalRoundingIncrement(Isolate* isolate,
+                                       Handle<JSReceiver> normalized_options,
+                                       int dividend, bool dividend_is_defined,
+                                       bool inclusive) {
+  int maximum;
+  // 1. If dividend is undefined, then
+  if (!dividend_is_defined) {
+    // a. Let maximum be +∞.
+    maximum = INT_MAX;
+    // 2. Else if inclusive is true, then
+  } else if (inclusive) {
+    // a. Let maximum be dividend.
+    maximum = dividend;
+    // 3. Else if dividend is more than 1, then
+  } else if (dividend > 1) {
+    // a. Let maximum be dividend − 1.
+    maximum = dividend - 1;
+    // 4. Else,
+  } else {
+    // a. Let maximum be 1.
+    maximum = 1;
+  }
+  // 5. Let increment be ? GetOption(normalizedOptions, "roundingIncrement", «
+  // Number », empty, 1).
+  // 6. If increment < 1 or increment > maximum, throw a RangeError exception.
+  Maybe<int> maybe_increment = GetNumberOption(
+      isolate, normalized_options,
+      isolate->factory()->roundingIncrement_string(), 1, maximum, 1);
+  MAYBE_RETURN(maybe_increment, Nothing<int>());
+  // 7. Set increment to floor(ℝ(increment)).
+  int increment = maybe_increment.FromJust();
+
+  // 8. If dividend is not undefined and dividend modulo increment is not zero,
+  // then
+  if ((dividend_is_defined) && ((dividend % increment) != 0)) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<int>());
+  }
+  // 9. Return increment.
+  return Just(increment);
+}
+
+// #sec-temporal-roundhalfawayfromzero
+MaybeHandle<BigInt> RoundHalfAwayFromZero(Isolate* isolate, Handle<BigInt> x,
+                                          Handle<BigInt> increment) {
+  CHECK(!increment->IsNegative());
+  bool negative = x->IsNegative();
+  if (negative) {
+    x = BigInt::UnaryMinus(isolate, x);
+  }
+  Handle<BigInt> rounded;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, rounded,
+                             BigInt::Divide(isolate, x, increment), BigInt);
+  Handle<BigInt> remainder;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, remainder,
+                             BigInt::Remainder(isolate, x, increment), BigInt);
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, remainder,
+      BigInt::Multiply(isolate, remainder, BigInt::FromInt64(isolate, 2)),
+      BigInt);
+  switch (BigInt::CompareToBigInt(remainder, increment)) {
+    case ComparisonResult::kLessThan:
+      break;
+    case ComparisonResult::kEqual:
+    case ComparisonResult::kGreaterThan:
+    default:
+      ASSIGN_RETURN_ON_EXCEPTION(isolate, rounded,
+                                 BigInt::Increment(isolate, rounded), BigInt);
+      break;
+  }
+  if (negative) {
+    rounded = BigInt::UnaryMinus(isolate, rounded);
+  }
+  return rounded;
+}
+
+// #sec-temporal-roundnumbertoincrement
+MaybeHandle<BigInt> RoundNumberToIncrement(Isolate* isolate, Handle<BigInt> x,
+                                           int64_t increment,
+                                           RoundingMode rounding_mode) {
+  TEMPORAL_ENTER_FUNC();
+  CHECK_GE(increment, 0);
+  Handle<BigInt> increment_n = BigInt::FromInt64(isolate, increment);
+  Handle<BigInt> rounded;
+  // 3. Let quotient be x / increment.
+  switch (rounding_mode) {
+    // 4. If roundingMode is "ceil", then
+    case RoundingMode::kCeil:
+      // a. Let rounded be −floor(−quotient).
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, rounded,
+          BigInt::Divide(isolate, BigInt::UnaryMinus(isolate, x), increment_n),
+          BigInt);
+      rounded = BigInt::UnaryMinus(isolate, rounded);
+      break;
+    // 5. Else if roundingMode is "floor", then
+    case RoundingMode::kFloor:
+      // a. Let rounded be floor(quotient).
+      ASSIGN_RETURN_ON_EXCEPTION(
+          isolate, rounded, BigInt::Divide(isolate, x, increment_n), BigInt);
+      break;
+    // 6. Else if roundingMode is "trunc", then
+    case RoundingMode::kTrunc:
+      // a. Let rounded be the integral part of quotient, removing any
+      // fractional digits.
+      if (x->IsNegative()) {
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, rounded,
+            BigInt::Divide(isolate, BigInt::UnaryMinus(isolate, x),
+                           increment_n),
+            BigInt);
+        rounded = BigInt::UnaryMinus(isolate, rounded);
+      } else {
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, rounded, BigInt::Divide(isolate, x, increment_n), BigInt);
+      }
+      break;
+      // 7. Else,
+    default:
+      // a. Let rounded be ! RoundHalfAwayFromZero(quotient).
+      ASSIGN_RETURN_ON_EXCEPTION(isolate, rounded,
+                                 RoundHalfAwayFromZero(isolate, x, increment_n),
+                                 BigInt);
+      break;
+  }
+  // 8. Return rounded × increment.
+  return BigInt::Multiply(isolate, rounded, increment_n);
+}
+
+// #sec-temporal-roundtemporalinstant
+MaybeHandle<BigInt> RoundTemporalInstant(Isolate* isolate, Handle<BigInt> ns,
+                                         double increment, Unit unit,
+                                         RoundingMode rounding_mode) {
+  TEMPORAL_ENTER_FUNC();
+  // 1. Assert: Type(ns) is BigInt.
+  double factor = increment;
+  switch (unit) {
+    // 2. If unit is "hour", then
+    case Unit::kHour:
+      // a. Let incrementNs be increment × 3.6 × 10^12.
+      factor *= 3.6e12;
+      break;
+    // 3. Else if unit is "minute", then
+    case Unit::kMinute:
+      // a. Let incrementNs be increment × 6 × 10^10.
+      factor *= 6e10;
+      break;
+    // 4. Else if unit is "second", then
+    case Unit::kSecond:
+      // a. Let incrementNs be increment × 10^9.
+      factor *= 1e9;
+      break;
+    // 5. Else if unit is "millisecond", then
+    case Unit::kMillisecond:
+      // a. Let incrementNs be increment × 10^6.
+      factor *= 1e6;
+      break;
+    // 6. Else if unit is "microsecond", then
+    case Unit::kMicrosecond:
+      // a. Let incrementNs be increment × 10^3.
+      factor *= 1e3;
+      break;
+    // 7. Else,
+    // a. Assert: unit is "nanosecond".
+    case Unit::kNanosecond:
+      // b. Let incrementNs be increment.
+      break;
+    default:
+      UNREACHABLE();
+  }
+  // 8. Return ! RoundNumberToIncrement(ℝ(ns), incrementNs, roundingMode).
+  return RoundNumberToIncrement(isolate, ns, factor, rounding_mode);
+}
+
+}  // namespace
+
+// #sec-temporal.instant.prototype.round
+MaybeHandle<JSTemporalInstant> JSTemporalInstant::Round(
+    Isolate* isolate, Handle<JSTemporalInstant> handle,
+    Handle<Object> round_to_obj) {
+  TEMPORAL_ENTER_FUNC();
+  const char* method_name = "Temporal.Instant.prototype.round";
+  Factory* factory = isolate->factory();
+  // 1. Let instant be the this value.
+  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
+  // 3. If roundTo is undefined, then
+  if (round_to_obj->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                    JSTemporalInstant);
+  }
+  Handle<JSReceiver> round_to;
+  // 4. If Type(roundTo) is String, then
+  if (round_to_obj->IsString()) {
+    // a. Let paramString be roundTo.
+    Handle<String> param_string = Handle<String>::cast(round_to_obj);
+    // b. Set roundTo to ! OrdinaryObjectCreate(null).
+    round_to = factory->NewJSObjectWithNullProto();
+    // c. Perform ! CreateDataPropertyOrThrow(roundTo, "_smallestUnit_",
+    // paramString).
+    CHECK(JSReceiver::CreateDataProperty(isolate, round_to,
+                                         factory->smallestUnit_string(),
+                                         param_string, Just(kThrowOnError))
+              .FromJust());
+  } else {
+    // a. Set roundTo to ? GetOptionsObject(roundTo).
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, round_to, GetOptionsObject(isolate, round_to_obj, method_name),
+        JSTemporalInstant);
+  }
+
+  // 5. Let smallestUnit be ? ToSmallestTemporalUnit(roundTo, « "year", "month",
+  // "week", "day" », undefined).
+  Maybe<Unit> maybe_smallest_unit = ToSmallestTemporalUnit(
+      isolate, round_to,
+      std::set<Unit>({Unit::kYear, Unit::kMonth, Unit::kWeek, Unit::kDay}),
+      Unit::kNotPresent, method_name);
+  MAYBE_RETURN(maybe_smallest_unit, Handle<JSTemporalInstant>());
+  Unit smallest_unit = maybe_smallest_unit.FromJust();
+  // 6. If smallestUnit is undefined, throw a RangeError exception.
+  if (smallest_unit == Unit::kNotPresent) {
+    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                    JSTemporalInstant);
+  }
+  // 7. Let roundingMode be ? ToTemporalRoundingMode(roundTo, "halfExpand").
+  Maybe<RoundingMode> maybe_rounding_mode = ToTemporalRoundingMode(
+      isolate, round_to, RoundingMode::kHalfExpand, method_name);
+  MAYBE_RETURN(maybe_rounding_mode, Handle<JSTemporalInstant>());
+  RoundingMode rounding_mode = maybe_rounding_mode.FromJust();
+  double maximum;
+  switch (smallest_unit) {
+    // 8. If smallestUnit is "hour", then
+    case Unit::kHour:
+      // a. Let maximum be 24.
+      maximum = 24;
+      break;
+    // 9. Else if smallestUnit is "minute", then
+    case Unit::kMinute:
+      // a. Let maximum be 1440.
+      maximum = 1440;
+      break;
+    // 10. Else if smallestUnit is "second", then
+    case Unit::kSecond:
+      // a. Let maximum be 86400.
+      maximum = 86400;
+      break;
+    // 11. Else if smallestUnit is "millisecond", then
+    case Unit::kMillisecond:
+      // a. Let maximum be 8.64 × 10^7.
+      maximum = 86400000;
+      break;
+    // 12. Else if smallestUnit is "microsecond", then
+    case Unit::kMicrosecond:
+      // a. Let maximum be 8.64 × 10^10.
+      maximum = 86400000000;
+      break;
+    // 13. Else,
+    default:
+      // a. Assert: smallestUnit is "nanosecond".
+      CHECK_EQ(smallest_unit, Unit::kNanosecond);
+      // b. Let maximum be 8.64 × 10^13.
+      maximum = 86400000000000;
+      break;
+  }
+  // 14. Let roundingIncrement be ? ToTemporalRoundingIncrement(roundTo,
+  // maximum, true).
+  Maybe<int> maybe_rounding_increment =
+      ToTemporalRoundingIncrement(isolate, round_to, maximum, true, true);
+  MAYBE_RETURN(maybe_rounding_increment, Handle<JSTemporalInstant>());
+  int rounding_increment = maybe_rounding_increment.FromJust();
+  // 15. Let roundedNs be ? RoundTemporalInstant(instant.[[Nanoseconds]],
+  // roundingIncrement, smallestUnit, roundingMode).
+  Handle<BigInt> rounded_ns;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, rounded_ns,
+      RoundTemporalInstant(isolate,
+                           Handle<BigInt>(handle->nanoseconds(), isolate),
+                           rounding_increment, smallest_unit, rounding_mode),
+      JSTemporalInstant);
+  // 16. Return ! CreateTemporalInstant(roundedNs).
+  return temporal::CreateTemporalInstant(isolate, rounded_ns);
 }
 
 // #sec-temporal.instant.from
