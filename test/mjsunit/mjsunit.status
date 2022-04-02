@@ -50,7 +50,6 @@
   'temporal/calendar-day': [FAIL],
   'temporal/calendar-fields': [FAIL],
   'temporal/calendar-merge-fields': [FAIL],
-  'temporal/calendar-month': [FAIL],
   'temporal/calendar-month-code': [FAIL],
   'temporal/calendar-month-day-from-fields': [FAIL],
   'temporal/calendar-week-of-year': [FAIL],
