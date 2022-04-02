@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c305922_7af60708",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4841,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-02T01:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a409eac_cd7b2af8",
+      "range": {
+        "startLine": 4841,
+        "startChar": 55,
+        "endLine": 4841,
+        "endChar": 59
+      },
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9cb3d2_ac28184f",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-04-01T21:05:02Z",
       "side": 1,
       "message": "Same question here as below, I\u0027m not understanding how we know this is a number and where the conversion to int is specified.",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3349ccfc_07c42791",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4897,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-02T01:01:20Z",
+      "side": 1,
+      "message": "see newly added comments.",
+      "parentUuid": "9b9cb3d2_ac28184f",
       "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "419b9447_a41ffcb8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4962,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-02T01:01:20Z",
+      "side": 1,
+      "message": "I got\n../../src/objects/js-temporal-objects.cc:1852:42: error: no member named \u0027day_string\u0027 in \u0027v8::internal::Heap\u0027\n    field_names-\u003eset(0, isolate-\u003eheap()-\u003eday_string());\n\nwhen I change to that",
+      "parentUuid": "e61f658c_ebd4c620",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cec230ba_78614508",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 11
@@ -71,6 +131,24 @@
       "writtenOn": "2022-04-01T21:05:02Z",
       "side": 1,
       "message": "It looks to me like PrepareTemporalFields() is always called with a FixedArray containing some number of known strings. Rather than passing these around in a FixedArray (which incurs a heap allocation and isn\u0027t C++ type-safe), would it be possible to make the strings an implementation detail of PrepareTemporalFields, and instead pass in a bitfield or vector of enums?\n\nI haven\u0027t thoroughly looked at how PrepareTemporalFields is used in the spec, but the use of a FixedArray + all the string comparisons against a small set of known strings seems odd to me.",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b06f46_139e3cc0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4968,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-02T01:01:20Z",
+      "side": 1,
+      "message": "If you read how the PrepareTemporalFields is called in the temporal spec, the supermajority of cases it is passing the result of CalendarFields() as the field_names. This is only few exception (if not the only one) which the field_names is not returned by CalendarFields()\nFor example in\nhttps://tc39.es/proposal-temporal/#sec-temporal-torelativetemporalobject\nhttps://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.toplainyearmonth\nhttps://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.toplainmonthday\nhttps://tc39.es/proposal-temporal/#sec-temporal.plaindate.prototype.with\nhttps://tc39.es/proposal-temporal/#sec-temporal-totemporaldate\nand many more\n\nCalendarFields() call an observable calendar function fields and convert the return iterable to FixedArray\nhttps://tc39.es/proposal-temporal/#sec-temporal-calendarfields\n\nSo we have no choice but to support a version that take FixedArray as input. We could add another version for optimization but I don\u0027t think it is worthy because only very few call site is not passing field_names from the return of CalendarFields()",
+      "parentUuid": "cec230ba_78614508",
       "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c7e275f_70a11e5d",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4983,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-02T01:01:20Z",
+      "side": 1,
+      "message": "see my newly added comments",
+      "parentUuid": "ebda38be_4d4f85d1",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "284dcb98_42dbf345",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 11
@@ -105,6 +201,24 @@
       "writtenOn": "2022-04-01T21:05:02Z",
       "side": 1,
       "message": "Same note here as above.",
+      "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a953a4c_bc8d49fd",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5001,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-02T01:01:20Z",
+      "side": 1,
+      "message": "see my newly added comments",
+      "parentUuid": "284dcb98_42dbf345",
       "revId": "3ff0a0b2e025d2195ce01075094a95dcb5bcbecb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
