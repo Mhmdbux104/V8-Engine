@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef3fbd4_ea69336f",
+        "filename": "src/codegen/signature.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-04-02T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d6abc2_18652773",
+      "revId": "a2fcb29eabb44ee8b8d86561ee939be0fdaa2c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc5e4f1b_a0ae7248",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f48614a_2d2c4442",
+        "filename": "src/compiler/backend/instruction-selector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-04-02T06:02:23Z",
+      "side": 1,
+      "message": "Yes, it looks like AssembleMove is used to insert gaps, and AssembleMove does not support movement between GPR and FPR;",
+      "parentUuid": "fc5e4f1b_a0ae7248",
+      "range": {
+        "startLine": 662,
+        "startChar": 5,
+        "endLine": 662,
+        "endChar": 8
+      },
+      "revId": "a2fcb29eabb44ee8b8d86561ee939be0fdaa2c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8288d16f_67bce148",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-04-01T13:51:28Z",
       "side": 1,
       "message": "Another request for a comment: please explain briefly what the \"temp\" is denoting and that it\u0027s introduced for Loongarch in particular.",
+      "range": {
+        "startLine": 335,
+        "startChar": 6,
+        "endLine": 335,
+        "endChar": 15
+      },
+      "revId": "a2fcb29eabb44ee8b8d86561ee939be0fdaa2c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d341a58_e37dbf82",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2022-04-02T06:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8288d16f_67bce148",
       "range": {
         "startLine": 335,
         "startChar": 6,
