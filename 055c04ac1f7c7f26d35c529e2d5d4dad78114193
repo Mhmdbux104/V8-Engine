@@ -39,6 +39,30 @@
       },
       "revId": "055c04ac1f7c7f26d35c529e2d5d4dad78114193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002ec05d_b85918df",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2022-04-04T15:27:25Z",
+      "side": 1,
+      "message": "it looks like that we have to test start_int_section to exclude those tagged params which are already be placed into registers. Some tagged params may occupy a register and a stack slot at the same time, otherwise.",
+      "parentUuid": "f52968aa_1e1654e3",
+      "range": {
+        "startLine": 3550,
+        "startChar": 0,
+        "endLine": 3552,
+        "endChar": 0
+      },
+      "revId": "055c04ac1f7c7f26d35c529e2d5d4dad78114193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
