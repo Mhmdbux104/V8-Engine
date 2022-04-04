@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d60361_e5574ba8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-04T15:36:26Z",
+      "side": 1,
+      "message": "Not changing this for two reasons:\n1. This code is still in flux, it is probably going to change in the future. Specially when we add new operations, which at this point we can use template specialisation or something else..\n2. The current conditionals make easier to understand what are the assumptions if we want to extend this code to other operations or use other optimisations (numbers), etc...",
+      "parentUuid": "c8a478ed_23372686",
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fcc100e_60cf1138",
@@ -65,6 +83,30 @@
       "writtenOn": "2022-04-04T08:58:19Z",
       "side": 1,
       "message": "maybe CheckedSmiTag/Untag to underline that they also do the overflow check?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70050dd6_bef773ee",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-04T15:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fcc100e_60cf1138",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cbe2212_dafadfae",
+        "filename": "test/mjsunit/maglev/add-smi.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-04T15:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a5b958_4ad10e09",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c648ee_566cae42",
@@ -111,6 +177,30 @@
       "writtenOn": "2022-04-04T08:58:19Z",
       "side": 1,
       "message": "this checks the tagging deopt, can you add a test checking the untagging deopt?",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f182e560_eda57fe7",
+        "filename": "test/mjsunit/maglev/add-smi.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-04T15:36:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03c648ee_566cae42",
       "range": {
         "startLine": 20,
         "startChar": 32,
