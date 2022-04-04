@@ -24,6 +24,8 @@ namespace internal {
 namespace debug_helper_internal {
 """
 
+assert sys.version.startswith('3')
+
 def iterate_objects(target_space, camel_space_name):
   global out
   result = []
