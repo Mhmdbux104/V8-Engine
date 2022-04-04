@@ -3977,27 +3977,17 @@ void BytecodeGraphBuilder::BuildJumpIfNotEqual(Node* comperand) {
 }
 
 void BytecodeGraphBuilder::BuildJumpIfFalse() {
-  NewBranch(environment()->LookupAccumulator(), BranchHint::kNone);
-  {
-    SubEnvironment sub_environment(this);
-    NewIfFalse();
-    environment()->BindAccumulator(jsgraph()->FalseConstant());
-    MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
-  }
-  NewIfTrue();
-  environment()->BindAccumulator(jsgraph()->TrueConstant());
+  Node* accumulator = environment()->LookupAccumulator();
+  Node* condition = NewNode(simplified()->ReferenceEqual(), accumulator,
+                            jsgraph()->FalseConstant());
+  BuildJumpIf(condition);
 }
 
 void BytecodeGraphBuilder::BuildJumpIfTrue() {
-  NewBranch(environment()->LookupAccumulator(), BranchHint::kNone);
-  {
-    SubEnvironment sub_environment(this);
-    NewIfTrue();
-    environment()->BindAccumulator(jsgraph()->TrueConstant());
-    MergeIntoSuccessorEnvironment(bytecode_iterator().GetJumpTargetOffset());
-  }
-  NewIfFalse();
-  environment()->BindAccumulator(jsgraph()->FalseConstant());
+  Node* accumulator = environment()->LookupAccumulator();
+  Node* condition = NewNode(simplified()->ReferenceEqual(), accumulator,
+                            jsgraph()->TrueConstant());
+  BuildJumpIf(condition);
 }
 
 void BytecodeGraphBuilder::BuildJumpIfToBooleanTrue() {
