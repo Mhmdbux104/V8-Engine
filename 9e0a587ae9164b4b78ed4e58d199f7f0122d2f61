@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a0216e_c990eea4",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 18
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-04T13:11:20Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "7375b7f6_0a616066",
+      "range": {
+        "startLine": 1408,
+        "startChar": 41,
+        "endLine": 1408,
+        "endChar": 42
+      },
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1530052f_b684ce11",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1356a40_6156597a",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-04T13:11:20Z",
+      "side": 1,
+      "message": "The `type` is a required field. Do you think we should add a check on the v8 side, verifying the serialization is correct?",
+      "parentUuid": "1530052f_b684ce11",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "769b09f7_0ac3a3c5",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 18
@@ -54,6 +96,24 @@
       "writtenOn": "2022-04-04T10:26:44Z",
       "side": 1,
       "message": "Looks like you don\u0027t check the `max_depth` anywhere?",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa141cb3_1aad95f1",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-04T13:11:20Z",
+      "side": 1,
+      "message": "I check it in the `buildWebDriverView` and call `buildWebDriverObjectValue` only if it\u0027s greater than `0`.\n* object: https://chromium.googlesource.com/v8/v8/+/refs/changes/77/3472077/18/src/inspector/value-mirror.cc#1233\n* array: https://chromium.googlesource.com/v8/v8/+/refs/changes/77/3472077/18/src/inspector/value-mirror.cc#1131",
+      "parentUuid": "769b09f7_0ac3a3c5",
       "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
