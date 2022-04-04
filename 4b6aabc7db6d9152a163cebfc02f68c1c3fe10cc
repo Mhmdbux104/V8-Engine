@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7ecdab_10856ff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-04T07:56:32Z",
+      "side": 1,
+      "message": "Dominik pointed out offline that since the markbit doesn\u0027t change back we may as well use `fetch_or`.\n\nI changed to using `fetch_or` (since we don\u0027t have nice base equivalents), and also removed the atomic accessor for `markbit()` since that one was not needed.\n\nWe can bring back the more elaborate mechanisms if we need it later.",
+      "revId": "4b6aabc7db6d9152a163cebfc02f68c1c3fe10cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
