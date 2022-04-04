@@ -11,6 +11,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/macros.h"
+#include "src/base/vector.h"
 
 namespace v8 {
 namespace base {
@@ -43,8 +44,15 @@ class SmallVector {
       : allocator_(allocator) {
     *this = std::move(other);
   }
-  SmallVector(std::initializer_list<T> init,
-              const Allocator& allocator = Allocator())
+  V8_INLINE SmallVector(std::initializer_list<T> init,
+                        const Allocator& allocator = Allocator())
+      : allocator_(allocator) {
+    resize_no_init(init.size());
+    memcpy(begin_, init.begin(), sizeof(T) * init.size());
+  }
+  SmallVector(
+      base::Vector<const T> init,
+      const Allocator& allocator = Allocator())  // NOLINT(runtime/explicit)
       : allocator_(allocator) {
     resize_no_init(init.size());
     memcpy(begin_, init.begin(), sizeof(T) * init.size());
@@ -126,6 +134,8 @@ class SmallVector {
     new (end) T(std::forward<Args>(args)...);
     end_ = end + 1;
   }
+
+  void push_back(T x) { emplace_back(std::move(x)); }
 
   void pop_back(size_t count = 1) {
     DCHECK_GE(size(), count);
