@@ -63,6 +63,30 @@
       },
       "revId": "055c04ac1f7c7f26d35c529e2d5d4dad78114193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb3faee_e8480118",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1540328
+      },
+      "writtenOn": "2022-04-04T15:50:57Z",
+      "side": 1,
+      "message": "Sorry, i have made little mistake, \"Some tagged params may occupy a register and a stack slot at the same time\" can never happen. However, when ref_param_count is larger than 0, start_int_section can still be less or equal to current_int_param_slot. In this case, some tagged params are placed in registers and the next \u0027push\u0027 instruction should not be executed.",
+      "parentUuid": "002ec05d_b85918df",
+      "range": {
+        "startLine": 3550,
+        "startChar": 0,
+        "endLine": 3552,
+        "endChar": 0
+      },
+      "revId": "055c04ac1f7c7f26d35c529e2d5d4dad78114193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
