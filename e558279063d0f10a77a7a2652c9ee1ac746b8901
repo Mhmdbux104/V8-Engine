@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b773a5_b97e86e1",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-04T10:34:44Z",
+      "side": 1,
+      "message": "Ah, thanks. Now I use it.",
+      "parentUuid": "40b7c1c4_3954f6ba",
+      "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6263f640_f619a55f",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7de480bd_67104069",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-04T10:34:44Z",
+      "side": 1,
+      "message": "The former SGTM. I renamed new methods but let\u0027s rename the old methods in a follow-up CL to minimise the churn.",
+      "parentUuid": "6263f640_f619a55f",
+      "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5925dc_52f9f567",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-04-04T06:23:19Z",
       "side": 1,
       "message": "Let\u0027s address this TODO now or remove it?",
+      "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b37365_cb4953bd",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-04T10:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a5925dc_52f9f567",
       "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
