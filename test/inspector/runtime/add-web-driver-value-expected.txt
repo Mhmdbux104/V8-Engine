@@ -1,0 +1,159 @@
+RemoteObject.CustomPreview
+Dump webDriverValues...
+(undefined):
+{
+    type : undefined
+}
+(null):
+{
+    type : null
+}
+('foo'):
+{
+    type : string
+    value : foo
+}
+[true, false]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+[123, 0.56, -0, +Infinity, -Infinity, NaN]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+[123n, 1234567890n]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123n
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890n
+        }
+    ]
+}
+Symbol('foo'):
+{
+    type : symbol
+}
+[function qwe(){}, ()=>{}]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : function
+        }
+        [1] : {
+            type : function
+        }
+    ]
+}
+[[42,101], new Array()]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : array
+        }
+        [1] : {
+            type : array
+        }
+    ]
+}
+({null: null,string: 'foo',bool: true,number: 123,bigint: 123n,symbol: Symbol('foo'),function: () => {},array:[1]}):
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : null
+            [1] : {
+                type : null
+            }
+        ]
+        [1] : [
+            [0] : string
+            [1] : {
+                type : string
+                value : foo
+            }
+        ]
+        [2] : [
+            [0] : bool
+            [1] : {
+                type : boolean
+                value : true
+            }
+        ]
+        [3] : [
+            [0] : number
+            [1] : {
+                type : number
+                value : 123
+            }
+        ]
+        [4] : [
+            [0] : bigint
+            [1] : {
+                type : bigint
+                value : 123n
+            }
+        ]
+        [5] : [
+            [0] : symbol
+            [1] : {
+                type : symbol
+            }
+        ]
+        [6] : [
+            [0] : function
+            [1] : {
+                type : function
+            }
+        ]
+        [7] : [
+            [0] : array
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
