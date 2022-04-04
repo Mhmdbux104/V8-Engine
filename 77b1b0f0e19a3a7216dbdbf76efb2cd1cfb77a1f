@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdc98f0_66218307",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-04-04T14:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30405e6e_1bbd0559",
+      "revId": "77b1b0f0e19a3a7216dbdbf76efb2cd1cfb77a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94c52b2a_170e059d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-01T07:44:27Z",
       "side": 1,
       "message": "Stale printf",
+      "range": {
+        "startLine": 6713,
+        "startChar": 8,
+        "endLine": 6713,
+        "endChar": 9
+      },
+      "revId": "77b1b0f0e19a3a7216dbdbf76efb2cd1cfb77a1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f377b927_ee73e2e4",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6713,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-04-04T14:32:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94c52b2a_170e059d",
       "range": {
         "startLine": 6713,
         "startChar": 8,
