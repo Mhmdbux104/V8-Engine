@@ -735,6 +735,9 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   bool IsMegamorphic() const {
     return ic_state() == InlineCacheState::MEGAMORPHIC;
   }
+  bool IsPolymorphic() const {
+    return ic_state() == InlineCacheState::POLYMORPHIC;
+  }
   bool IsGeneric() const { return ic_state() == InlineCacheState::GENERIC; }
 
   void Print(std::ostream& os);

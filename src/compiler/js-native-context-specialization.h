@@ -106,7 +106,9 @@ class V8_EXPORT_PRIVATE JSNativeContextSpecialization final
                                  AccessMode access_mode);
   Reduction ReduceNamedAccess(Node* node, Node* value,
                               NamedAccessFeedback const& feedback,
-                              AccessMode access_mode, Node* key = nullptr);
+                              AccessMode access_mode, Node* key,
+                              FeedbackSource const& source,
+                              bool is_polymorphic);
   Reduction ReduceGlobalAccess(Node* node, Node* lookup_start_object,
                                Node* receiver, Node* value, NameRef const& name,
                                AccessMode access_mode, Node* key,
