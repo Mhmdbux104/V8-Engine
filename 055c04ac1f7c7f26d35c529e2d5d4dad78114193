@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393ccd91_b4098677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-04T11:43:36Z",
+      "side": 1,
+      "message": "Thanks! Just one more comment, otherwise LGTM.",
+      "revId": "055c04ac1f7c7f26d35c529e2d5d4dad78114193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52968aa_1e1654e3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3552,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-04T11:43:36Z",
+      "side": 1,
+      "message": "I think this can be removed. We already know that there is at least 1 tagged param left from the test above.",
+      "range": {
+        "startLine": 3550,
+        "startChar": 0,
+        "endLine": 3552,
+        "endChar": 0
+      },
+      "revId": "055c04ac1f7c7f26d35c529e2d5d4dad78114193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
