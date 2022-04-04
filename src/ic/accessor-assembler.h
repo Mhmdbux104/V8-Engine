@@ -342,10 +342,12 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                                         Label* if_handler,
                                         TVariable<MaybeObject>* var_handler,
                                         Label* if_miss);
-  void HandlePolymorphicCase(TNode<Map> lookup_start_object_map,
+  void HandlePolymorphicCase(TNode<TaggedIndex> slot,
+                             TNode<FeedbackVector> vector,
+                             TNode<Map> lookup_start_object_map,
                              TNode<WeakFixedArray> feedback, Label* if_handler,
                              TVariable<MaybeObject>* var_handler,
-                             Label* if_miss);
+                             Label* if_miss, bool extra_is_used = false);
 
   void TryMegaDOMCase(TNode<Object> lookup_start_object,
                       TNode<Map> lookup_start_object_map,
