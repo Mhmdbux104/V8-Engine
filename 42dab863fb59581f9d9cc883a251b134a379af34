@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4942fdc8_ef87f44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-04T16:19:12Z",
+      "side": 1,
+      "message": "The Win64 bot complains:\nUnicodeEncodeError: \u0027charmap\u0027 codec can\u0027t encode characters in position 25-26: character maps to \u003cundefined\u003e\n\nIt is running python 3.8.10, so something still seems to break even on python3.",
+      "revId": "42dab863fb59581f9d9cc883a251b134a379af34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
