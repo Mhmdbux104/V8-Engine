@@ -29495,7 +29495,9 @@ TEST(CodeLikeFunction) {
 }
 
 UNINITIALIZED_TEST(SingleThreadedDefaultPlatform) {
-  v8::V8::SetFlagsFromString("--single-threaded");
+  // Only using this since we're changing a flag dynamically.
+  const char* kSingleThreaded = "--single-threaded";
+  i::V8::ChangeFlagsFromString(kSingleThreaded, strlen(kSingleThreaded));
   auto old_platform = i::V8::GetCurrentPlatform();
   std::unique_ptr<v8::Platform> new_platform(
       v8::platform::NewSingleThreadedDefaultPlatform());

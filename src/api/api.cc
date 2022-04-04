@@ -696,11 +696,14 @@ void V8::SetFlagsFromString(const char* str) {
 }
 
 void V8::SetFlagsFromString(const char* str, size_t length) {
-  i::FlagList::SetFlagsFromString(str, length);
-  i::FlagList::EnforceFlagImplications();
+  Utils::ApiCheck(!i::V8::IsInitialized(), "V8::SetFlagsFromString",
+                  "Flag changes after fully initializing V8 are not allowed.");
+  i::V8::SetFlagsFromString(str, length);
 }
 
 void V8::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags) {
+  Utils::ApiCheck(!i::V8::IsInitialized(), "V8::SetFlagsFromCommandLine",
+                  "Flag changes after fully initializing V8 are not allowed.");
   using HelpOptions = i::FlagList::HelpOptions;
   i::FlagList::SetFlagsFromCommandLine(argc, argv, remove_flags,
                                        HelpOptions(HelpOptions::kDontExit));

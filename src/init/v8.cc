@@ -54,7 +54,6 @@ enum class V8StartupState {
 };
 
 std::atomic<V8StartupState> v8_startup_state_(V8StartupState::kIdle);
-
 void AdvanceStartupState(V8StartupState expected_next_state) {
   V8StartupState current_state = v8_startup_state_;
   CHECK_NE(current_state, V8StartupState::kPlatformDisposed);
@@ -86,6 +85,12 @@ void AdvanceStartupState(V8StartupState expected_next_state) {
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
 V8_DECLARE_ONCE(init_snapshot_once);
 #endif
+
+// static
+bool V8::IsInitialized() {
+  return static_cast<int>(v8_startup_state_.load()) >
+         static_cast<int>(V8StartupState::kV8Initialized);
+}
 
 void V8::InitializePlatform(v8::Platform* platform) {
   AdvanceStartupState(V8StartupState::kPlatformInitializing);
@@ -251,7 +256,6 @@ void V8::Initialize() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   ExternalReferenceTable::InitializeOncePerProcess();
-
   AdvanceStartupState(V8StartupState::kV8Initialized);
 }
 
@@ -314,6 +318,20 @@ void V8::SetSnapshotBlob(StartupData* snapshot_blob) {
   UNREACHABLE();
 #endif
 }
+
+// static
+void V8::SetFlagsFromString(const char* str, size_t length) {
+  CHECK(!V8::IsInitialized());
+  FlagList::SetFlagsFromString(str, length);
+}
+
+// static
+void V8::ChangeFlagsFromString(const char* str, size_t length) {
+  CHECK(IsInitialized());
+  FlagList::SetFlagsFromString(str, length);
+  FlagList::EnforceFlagImplications();
+}
+
 }  // namespace internal
 
 // static

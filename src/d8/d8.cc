@@ -5118,7 +5118,8 @@ class D8Testing {
         "--noalways-opt";
 
     if (run == 0) {
-      V8::SetFlagsFromString(kLazyOptimizations);
+      i::V8::ChangeFlagsFromString(kLazyOptimizations,
+                                   strlen(kLazyOptimizations));
     } else if (run == GetStressRuns() - 1) {
       i::FLAG_always_opt = true;
     }

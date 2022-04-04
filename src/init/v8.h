@@ -18,6 +18,8 @@ class Isolate;
 
 class V8 : public AllStatic {
  public:
+  static bool IsInitialized();
+
   // Global actions.
   static void Initialize();
   static void Dispose();
@@ -42,6 +44,14 @@ class V8 : public AllStatic {
   V8_EXPORT_PRIVATE static void SetPlatformForTesting(v8::Platform* platform);
 
   static void SetSnapshotBlob(StartupData* snapshot_blob);
+
+  // Set flags on an uninitalized V8 instance.
+  V8_EXPORT_PRIVATE static void SetFlagsFromString(const char* sr,
+                                                   size_t length);
+  // Change flags on an initialized V8 instance. Use with care, as many flags
+  // cannot be changed at runtime.
+  V8_EXPORT_PRIVATE static void ChangeFlagsFromString(const char* str,
+                                                      size_t length);
 
  private:
   static v8::Platform* platform_;
