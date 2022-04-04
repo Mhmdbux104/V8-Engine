@@ -33,6 +33,24 @@
       "message": "Code lgtm, but some of those node bot failures are interesting. Namely there\u0027s one that shows the inferred name changed from `Object.Module._extensions..js` to `Module._extensions..js`, which suggests the new scheme might lose context in some situations. Does the dot heuristic need to be expanded to cover this case?\n",
       "revId": "c93f17faddac04fb4ab25e8914c7c69477a88240",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4199e1ed_5aea889a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-04T07:30:33Z",
+      "side": 1,
+      "message": "That\u0027s exactly an example of what we want to fix. It shouldn\u0027t prepend `Object`. The class name is `Module`.",
+      "parentUuid": "c8f3f40a_1b089aa8",
+      "revId": "c93f17faddac04fb4ab25e8914c7c69477a88240",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
