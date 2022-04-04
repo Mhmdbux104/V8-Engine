@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7375b7f6_0a616066",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 18
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-04T10:26:44Z",
+      "side": 1,
+      "message": "Let\u0027s call this `generateWebDriverValue` to be (somewhat) consistent.",
+      "range": {
+        "startLine": 1408,
+        "startChar": 41,
+        "endLine": 1408,
+        "endChar": 42
+      },
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1530052f_b684ce11",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-04T10:26:44Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s just have a single constructor with a default value for the `value` parameter.",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769b09f7_0ac3a3c5",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-04T10:26:44Z",
+      "side": 1,
+      "message": "Looks like you don\u0027t check the `max_depth` anywhere?",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
