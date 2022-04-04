@@ -33,6 +33,23 @@
       "message": "Gentle ping. Thanks!",
       "revId": "78e8aa7a1bf9205a4fac71a3c934dad947e63f3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0129b80f_2fc207cd",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-04T13:11:33Z",
+      "side": 1,
+      "message": "Here and below: please revert these changes.\nThey will not work because the builtins are generated at mksnapshot time (when the flag is off) and if the --harmony-struct flag will be set for d8 then kSharedStructField handlers will be created but the builtins will not be able to handle them.",
+      "revId": "78e8aa7a1bf9205a4fac71a3c934dad947e63f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
