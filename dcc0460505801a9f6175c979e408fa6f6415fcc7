@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "dcc0460505801a9f6175c979e408fa6f6415fcc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f9f7bc_86e7def8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7082,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-04T21:00:13Z",
+      "side": 1,
+      "message": "This should use `BuildCallToRuntimeWithContext`, then you don\u0027t need any manual `isolate-\u003eset_context(...)` call at all, as the context will \"magically\" be there (put there by the CEntryStub).",
+      "range": {
+        "startLine": 7082,
+        "startChar": 8,
+        "endLine": 7082,
+        "endChar": 26
+      },
+      "revId": "dcc0460505801a9f6175c979e408fa6f6415fcc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
