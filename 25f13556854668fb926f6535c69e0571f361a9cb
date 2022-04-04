@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7dd4f2_d4c94ed6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-04T22:48:41Z",
+      "side": 1,
+      "message": "Test262 will fail until https://github.com/tc39/test262/pull/3465 is merged and rolled into V8.",
+      "revId": "25f13556854668fb926f6535c69e0571f361a9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
