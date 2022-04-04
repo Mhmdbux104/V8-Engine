@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88708e9d_e76ac499",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T13:56:24Z",
+      "side": 1,
+      "message": "You could pass in `const DisallowGarbageCollection\u0026`",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 34
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637836eb_a73e5c69",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T13:56:24Z",
+      "side": 1,
+      "message": "you can use no_gc.Release()",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad43db6_8ce6de8b",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T13:56:24Z",
+      "side": 1,
+      "message": "this is inside a no_gc scope, which means the entire recursive serialization will be no_gc. Is this intentional? If yes then the whole CodeSerializer could equally well be dehandlified.\n\nNote that this is intentionally Handlified at the moment because it\u0027s realistic that we would want, at some point, be able to serialize off-thread (though, to be fair, the current code is pretty far away from being able to do that anyway).",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
