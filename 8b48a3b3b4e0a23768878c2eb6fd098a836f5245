@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466b0ad9_f9e7066c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-04T17:24:26Z",
+      "side": 1,
+      "message": "There are two things I\u0027m not sure about:\n\n1. Is a call to `Heap::MakeHeapIterable` required or something lighter can also fix this?\n2. Is this also required in the case of `FullEvacuationVerifier::Run`?",
+      "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
