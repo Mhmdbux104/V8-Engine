@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # Copyright 2016 the V8 project authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -16,9 +16,6 @@ Commands:
 
 For each command, you can try ./runtime-call-stats.py help command.
 '''
-
-# for py2/py3 compatibility
-from __future__ import print_function
 
 import argparse
 import json
