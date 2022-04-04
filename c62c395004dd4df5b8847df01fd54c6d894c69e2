@@ -16,6 +16,29 @@
       "message": "Here is the benchmark result from the newly added Boolean-StrictEquals.\nBefore\n```\n\"results\": [\n  115,\n  111,\n  114\n]\n```\nAfter\n```\n\"results\": [\n  505,\n  517,\n  527\n]\n```\nThere is ~5x improvement.\n",
       "revId": "c62c395004dd4df5b8847df01fd54c6d894c69e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99273786_a4d86f1a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6165,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T15:48:23Z",
+      "side": 1,
+      "message": "as demonstrated in the old CL for this (https://chromium-review.googlesource.com/c/v8/v8/+/509570/), we can do even better here -- for cases where `execution_result()-\u003eIsTest()`, we can directly emit JumpIfTrue/JumpIfFalse",
+      "range": {
+        "startLine": 6163,
+        "startChar": 0,
+        "endLine": 6165,
+        "endChar": 38
+      },
+      "revId": "c62c395004dd4df5b8847df01fd54c6d894c69e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
