@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a60ca8d_cfbbbeb4",
+        "filename": "tools/debug_helper/gen-heap-constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2022-04-04T10:55:54Z",
+      "side": 1,
+      "message": "This changes the order between py2 and py3, but the resulting .cc file seems to do the same as before (py2: http://go/paste/6279232570261504 and py3: http://go/paste/6205276219768832)",
+      "range": {
+        "startLine": 30,
+        "startChar": 71,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "707e71bd255907770515df0160141c4fd1fe92f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
