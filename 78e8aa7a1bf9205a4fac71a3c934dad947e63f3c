@@ -16,6 +16,23 @@
       "message": "Friendly ping to PTAL. Thanks!",
       "revId": "78e8aa7a1bf9205a4fac71a3c934dad947e63f3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56a32454_f9b168ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T12:08:08Z",
+      "side": 1,
+      "message": "Gentle ping. Thanks!",
+      "revId": "78e8aa7a1bf9205a4fac71a3c934dad947e63f3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
