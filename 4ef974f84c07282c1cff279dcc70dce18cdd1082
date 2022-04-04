@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2c64ff_7463ca31",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-04T14:19:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88708e9d_e76ac499",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 34
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "637836eb_a73e5c69",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-04-04T13:56:24Z",
       "side": 1,
       "message": "this is inside a no_gc scope, which means the entire recursive serialization will be no_gc. Is this intentional? If yes then the whole CodeSerializer could equally well be dehandlified.\n\nNote that this is intentionally Handlified at the moment because it\u0027s realistic that we would want, at some point, be able to serialize off-thread (though, to be fair, the current code is pretty far away from being able to do that anyway).",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2781d6e9_616a385e",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-04T14:19:37Z",
+      "side": 1,
+      "message": "Ah right, I remember that part being suspicous.\nI just made the existing behaviour explicit (We had a raw FixedArray before).\n\nI thought I leave this for now (Maybe I can fully handlify this part again to keep the door open for the future?)",
+      "parentUuid": "1ad43db6_8ce6de8b",
       "range": {
         "startLine": 170,
         "startChar": 4,
