@@ -69,23 +69,40 @@ class JSHeapBroker;
 }  // namespace v8
 
 #ifndef TEST
-#define TEST(Name)                                                      \
-  static void Test##Name();                                             \
-  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, true); \
+#define TEST(Name)                                                     \
+  static void Test##Name();                                            \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, true, \
+                              nullptr);                                \
   static void Test##Name()
 #endif
 
 #ifndef UNINITIALIZED_TEST
-#define UNINITIALIZED_TEST(Name)                                         \
-  static void Test##Name();                                              \
-  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, false); \
+#define UNINITIALIZED_TEST(Name)                                        \
+  static void Test##Name();                                             \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name, true, false, \
+                              nullptr);                                 \
   static void Test##Name()
 #endif
 
+#ifndef TEST_WITH_PLATFORM
+#define TEST_WITH_PLATFORM(Name, PlatformClass)                            \
+  static void Test##Name(PlatformClass& platform);                         \
+  static void TestWithoutPlatform##Name() {                                \
+    Test##Name(*static_cast<PlatformClass*>(i::V8::GetCurrentPlatform())); \
+  }                                                                        \
+  CcTest register_test_##Name(                                             \
+      TestWithoutPlatform##Name, __FILE__, #Name, true, true,              \
+      [](v8::Platform* old_platform) -> std::unique_ptr<v8::Platform> {    \
+        return std::make_unique<PlatformClass>(old_platform);              \
+      });                                                                  \
+  static void Test##Name(PlatformClass& platform)
+#endif
+
 #ifndef DISABLED_TEST
-#define DISABLED_TEST(Name)                                              \
-  static void Test##Name();                                              \
-  CcTest register_test_##Name(Test##Name, __FILE__, #Name, false, true); \
+#define DISABLED_TEST(Name)                                             \
+  static void Test##Name();                                             \
+  CcTest register_test_##Name(Test##Name, __FILE__, #Name, false, true, \
+                              nullptr);                                 \
   static void Test##Name()
 #endif
 
@@ -97,9 +114,9 @@ class JSHeapBroker;
 //      to correctly associate the tests with the test suite using them.
 //   2. To actually execute the tests, create an instance of the class
 //      containing the MEMBER_TESTs.
-#define MEMBER_TEST(Name)                                   \
-  CcTest register_test_##Name =                             \
-      CcTest(Test##Name, kTestFileName, #Name, true, true); \
+#define MEMBER_TEST(Name)                                            \
+  CcTest register_test_##Name =                                      \
+      CcTest(Test##Name, kTestFileName, #Name, true, true, nullptr); \
   static void Test##Name()
 
 #define EXTENSION_LIST(V)                                                      \
@@ -122,10 +139,12 @@ static constexpr const char* kExtensionName[kMaxExtensions] = {
 class CcTest {
  public:
   using TestFunction = void();
+  using PlatformFactory = std::unique_ptr<v8::Platform>(v8::Platform*);
   CcTest(TestFunction* callback, const char* file, const char* name,
-         bool enabled, bool initialize);
+         bool enabled, bool initialize,
+         PlatformFactory* platform_factory = nullptr);
   ~CcTest() { i::DeleteArray(file_); }
-  void Run();
+  void Run(const char* argv0);
   static CcTest* last() { return last_; }
   CcTest* prev() { return prev_; }
   const char* file() { return file_; }
@@ -149,6 +168,8 @@ class CcTest {
 
   static i::Heap* heap();
   static i::ReadOnlyHeap* read_only_heap();
+
+  static v8::Platform* underlying_platform() { return underlying_platform_; }
 
   static void AddGlobalFunction(v8::Local<v8::Context> env, const char* name,
                                 v8::FunctionCallback callback);
@@ -178,9 +199,6 @@ class CcTest {
   // This must be called first in a test.
   static void InitializeVM();
 
-  // Only for UNINITIALIZED_TESTs
-  static void DisableAutomaticDispose();
-
   // Helper function to configure a context.
   // Must be in a HandleScope.
   static v8::Local<v8::Context> NewContext(
@@ -196,12 +214,11 @@ class CcTest {
     return NewContext(CcTestExtensionFlags{extensions}, isolate);
   }
 
-  static void TearDown();
-
  private:
   static CcTest* last_;
   static v8::ArrayBuffer::Allocator* allocator_;
   static v8::Isolate* isolate_;
+  static v8::Platform* underlying_platform_;
   static bool initialize_called_;
   static v8::base::Atomic32 isolate_used_;
 
@@ -210,6 +227,7 @@ class CcTest {
   const char* name_;
   bool enabled_;
   bool initialize_;
+  PlatformFactory* platform_factory_;
   CcTest* prev_;
 
   friend int main(int argc, char** argv);
@@ -632,8 +650,8 @@ static inline void DisableDebugger(v8::Isolate* isolate) {
 
 
 static inline void EmptyMessageQueues(v8::Isolate* isolate) {
-  while (v8::platform::PumpMessageLoop(v8::internal::V8::GetCurrentPlatform(),
-                                       isolate)) {
+  while (
+      v8::platform::PumpMessageLoop(CcTest::underlying_platform(), isolate)) {
   }
 }
 
@@ -735,6 +753,7 @@ class TestPlatform : public v8::Platform {
 
  protected:
   TestPlatform();
+  TestPlatform(v8::Platform* old_platform);
   ~TestPlatform() override;
 
   v8::Platform* old_platform() const { return old_platform_; }
