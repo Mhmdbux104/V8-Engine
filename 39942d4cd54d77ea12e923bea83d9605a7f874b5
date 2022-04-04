@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527f62dd_9d25faf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T06:05:26Z",
+      "side": 1,
+      "message": "+tebbi for src/compiler\n\nJust to check before I do a full review, is this a fixed version of https://chromium-review.googlesource.com/c/v8/v8/+/1792905 ?",
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598acf55_09d0d362",
+        "filename": "test/mjsunit/es6/iterator-eager-deopt.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T06:05:26Z",
+      "side": 1,
+      "message": "can you fix the spelling while you\u0027re here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7a86bd_647bdd73",
+        "filename": "test/mjsunit/es6/iterator-get-lazy-deopt.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T06:05:26Z",
+      "side": 1,
+      "message": "also here",
+      "range": {
+        "startLine": 21,
+        "startChar": 32,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7079cf8_c44c09c0",
+        "filename": "test/mjsunit/es6/iterator-invalid-receiver-opt.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T06:05:26Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 19,
+        "startChar": 32,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
