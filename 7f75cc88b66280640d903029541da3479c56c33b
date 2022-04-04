@@ -33,6 +33,24 @@
       "message": "src/d8 changes LGTM. I\u0027d still like to see a regression test for this, but this can be a follow-up CL, especially if it requires fixes in python.",
       "revId": "7f75cc88b66280640d903029541da3479c56c33b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a152d5c5_71e995ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T11:56:22Z",
+      "side": 1,
+      "message": "ACK. Thanks! I\u0027ll submit another CL after this CL landed",
+      "parentUuid": "5e9387c7_24e82310",
+      "revId": "7f75cc88b66280640d903029541da3479c56c33b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
