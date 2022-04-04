@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657fbc64_486cce2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T17:27:00Z",
+      "side": 1,
+      "message": "Here is the benchmark result for the newest `Boolean-StrictEqual` benchmark.\nBefore\n```\n\"results\": [\n  85.1,\n  82.1,\n  80.3\n],\n```\nAfter\n```\n\"results\": [\n  187.0,\n  193.0,\n  185.0\n],\n```\nThere is ~2x improvement.\n",
+      "revId": "5832aafe40e93a5afc1edb765423e2fe9d4e7fa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
