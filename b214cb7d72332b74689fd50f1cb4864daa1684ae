@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "242db3fe_72ea8cbd",
+        "filename": "test/mjsunit/stack-traces-class-fields.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-04T08:41:14Z",
+      "side": 0,
+      "message": "This worked by chance currently (and sometimes didn\u0027t)... a follow up CL will put proper logic into the name inference to get this right.",
+      "revId": "b214cb7d72332b74689fd50f1cb4864daa1684ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
