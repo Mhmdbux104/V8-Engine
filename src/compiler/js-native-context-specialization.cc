@@ -1039,7 +1039,7 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
 
 Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     Node* node, Node* value, NamedAccessFeedback const& feedback,
-    AccessMode access_mode, Node* key) {
+    AccessMode access_mode, Node* key, FeedbackSource const& source) {
   DCHECK(node->opcode() == IrOpcode::kJSLoadNamed ||
          node->opcode() == IrOpcode::kJSSetNamedProperty ||
          node->opcode() == IrOpcode::kJSLoadProperty ||
@@ -1078,12 +1078,29 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   } else {
     lookup_start_object = receiver;
   }
-
   // Either infer maps from the graph or use the feedback.
   ZoneVector<MapRef> inferred_maps(zone());
   if (!InferMaps(lookup_start_object, effect, &inferred_maps)) {
     for (const MapRef& map : feedback.maps()) {
       inferred_maps.push_back(map);
+    }
+    // Checking if the |extra| field contains a map. If so, this map is the last
+    // one that was accessed in the IC, and should go first in the generated
+    // code (and thus, first in |inferred_maps|).
+    MaybeObject extra = source.vector->Get(source.slot.WithOffset(1));
+    if (extra.IsHeapObject() && extra.GetHeapObject().IsMap()) {
+      Map map_to_put_first = Map::cast(extra.GetHeapObject());
+      int map_index = -1;
+      for (unsigned long i = 0; i < inferred_maps.size(); i++) {
+        if (map_to_put_first.ptr() == inferred_maps[i].object()->ptr()) {
+          map_index = static_cast<int>(i);
+          break;
+        }
+      }
+      DCHECK_NE(map_index, -1);
+      if (map_index != 0) {
+        std::swap(inferred_maps[0], inferred_maps[map_index]);
+      }
     }
   }
   RemoveImpossibleMaps(lookup_start_object, &inferred_maps);
@@ -1963,7 +1980,7 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
           DeoptimizeReason::kInsufficientTypeFeedbackForGenericNamedAccess);
     case ProcessedFeedback::kNamedAccess:
       return ReduceNamedAccess(node, value, feedback.AsNamedAccess(),
-                               access_mode, key);
+                               access_mode, key, source);
     case ProcessedFeedback::kElementAccess:
       DCHECK_EQ(feedback.AsElementAccess().keyed_mode().access_mode(),
                 access_mode);
