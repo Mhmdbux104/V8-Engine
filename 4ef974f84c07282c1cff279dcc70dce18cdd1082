@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e629fc2_1ac3d0f8",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-04T14:39:32Z",
+      "side": 1,
+      "message": "I prefer AllowGarbageCollection over Release, since Release deactivates the check alltogether. If you accidentally put this in the wrong place and don\u0027t always return in the inner block you\u0027ve essentially disabled it in the outer scope.",
+      "parentUuid": "637836eb_a73e5c69",
+      "range": {
+        "startLine": 149,
+        "startChar": 6,
+        "endLine": 149,
+        "endChar": 38
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ad43db6_8ce6de8b",
@@ -108,6 +132,30 @@
       "side": 1,
       "message": "Ah right, I remember that part being suspicous.\nI just made the existing behaviour explicit (We had a raw FixedArray before).\n\nI thought I leave this for now (Maybe I can fully handlify this part again to keep the door open for the future?)",
       "parentUuid": "1ad43db6_8ce6de8b",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 26
+      },
+      "revId": "4ef974f84c07282c1cff279dcc70dce18cdd1082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e621083f_ecf7d553",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-04T14:39:32Z",
+      "side": 1,
+      "message": "handlified this again, to make it clear.",
+      "parentUuid": "2781d6e9_616a385e",
       "range": {
         "startLine": 170,
         "startChar": 4,
