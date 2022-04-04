@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd6d192_e7f3decb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T06:38:46Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "527f62dd_9d25faf6",
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "598acf55_09d0d362",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-04-04T06:05:26Z",
       "side": 1,
       "message": "can you fix the spelling while you\u0027re here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f303ac2c_dea57835",
+        "filename": "test/mjsunit/es6/iterator-eager-deopt.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598acf55_09d0d362",
       "range": {
         "startLine": 20,
         "startChar": 32,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7212ba95_9e3c4a14",
+        "filename": "test/mjsunit/es6/iterator-get-lazy-deopt.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T06:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7a86bd_647bdd73",
+      "range": {
+        "startLine": 21,
+        "startChar": 32,
+        "endLine": 21,
+        "endChar": 41
+      },
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7079cf8_c44c09c0",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-04-04T06:05:26Z",
       "side": 1,
       "message": "and here",
+      "range": {
+        "startLine": 19,
+        "startChar": 32,
+        "endLine": 19,
+        "endChar": 41
+      },
+      "revId": "39942d4cd54d77ea12e923bea83d9605a7f874b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d28fc0_71516c25",
+        "filename": "test/mjsunit/es6/iterator-invalid-receiver-opt.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-04T06:38:46Z",
+      "side": 1,
+      "message": "Done. Thanks!",
+      "parentUuid": "c7079cf8_c44c09c0",
       "range": {
         "startLine": 19,
         "startChar": 32,
