@@ -16,6 +16,92 @@
       "message": "PTAL!",
       "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5ec581_c36c8b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T08:58:19Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcc100e_60cf1138",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T08:58:19Z",
+      "side": 1,
+      "message": "maybe CheckedSmiTag/Untag to underline that they also do the overflow check?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a5b958_4ad10e09",
+        "filename": "test/mjsunit/maglev/add-smi.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T08:58:19Z",
+      "side": 1,
+      "message": "nit: there\u0027s a helper for this, assertTrue(isMaglevved(add))",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 30
+      },
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c648ee_566cae42",
+        "filename": "test/mjsunit/maglev/add-smi.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-04T08:58:19Z",
+      "side": 1,
+      "message": "this checks the tagging deopt, can you add a test checking the untagging deopt?",
+      "range": {
+        "startLine": 20,
+        "startChar": 32,
+        "endLine": 20,
+        "endChar": 42
+      },
+      "revId": "2d9242ef97a1219bdfb851c1edf0ab6aa9ca660d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
