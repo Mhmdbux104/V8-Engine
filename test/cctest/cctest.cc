@@ -70,13 +70,15 @@ bool CcTest::initialize_called_ = false;
 v8::base::Atomic32 CcTest::isolate_used_ = 0;
 v8::ArrayBuffer::Allocator* CcTest::allocator_ = nullptr;
 v8::Isolate* CcTest::isolate_ = nullptr;
+v8::Platform* CcTest::underlying_platform_ = nullptr;
 
 CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
-               bool enabled, bool initialize)
+               bool enabled, bool initialize, PlatformFactory* platform_factory)
     : callback_(callback),
       name_(name),
       enabled_(enabled),
       initialize_(initialize),
+      platform_factory_(platform_factory),
       prev_(last_) {
   // Find the base name of this test (const_cast required on Windows).
   char *basename = strrchr(const_cast<char *>(file), '/');
@@ -97,20 +99,48 @@ CcTest::CcTest(TestFunction* callback, const char* file, const char* name,
   last_ = this;
 }
 
+void CcTest::Run(const char* argv0) {
+  v8::V8::InitializeICUDefaultLocation(argv0);
+  std::unique_ptr<v8::Platform> underlying_platform(
+      v8::platform::NewDefaultPlatform());
+  underlying_platform_ = underlying_platform.get();
+  std::unique_ptr<v8::Platform> platform;
+  if (platform_factory_) {
+    platform = platform_factory_(underlying_platform.get());
+  } else {
+    platform = std::move(underlying_platform);
+  }
+  v8::V8::InitializePlatform(platform.get());
+#ifdef V8_SANDBOX
+  CHECK(v8::V8::InitializeSandbox());
+#endif
+  cppgc::InitializeProcess(platform->GetPageAllocator());
+  v8::V8::Initialize();
+  v8::V8::InitializeExternalStartupData(argv0);
 
-void CcTest::Run() {
+#if V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
+  constexpr bool kUseDefaultTrapHandler = true;
+  CHECK(v8::V8::EnableWebAssemblyTrapHandler(kUseDefaultTrapHandler));
+#endif  // V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
+
+  CcTest::set_array_buffer_allocator(
+      v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+
+  v8::RegisterExtension(std::make_unique<i::PrintExtension>());
+  v8::RegisterExtension(std::make_unique<i::ProfilerExtension>());
+  v8::RegisterExtension(std::make_unique<i::TraceExtension>());
+
   if (!initialize_) {
     CHECK_NE(initialization_state_, kInitialized);
     initialization_state_ = kUninitialized;
-    CHECK_NULL(CcTest::isolate_);
+    CHECK_NULL(isolate_);
   } else {
     CHECK_NE(initialization_state_, kUninitialized);
     initialization_state_ = kInitialized;
-    if (isolate_ == nullptr) {
-      v8::Isolate::CreateParams create_params;
-      create_params.array_buffer_allocator = allocator_;
-      isolate_ = v8::Isolate::New(create_params);
-    }
+    CHECK_NULL(isolate_);
+    v8::Isolate::CreateParams create_params;
+    create_params.array_buffer_allocator = allocator_;
+    isolate_ = v8::Isolate::New(create_params);
     isolate_->Enter();
   }
 #ifdef DEBUG
@@ -132,7 +162,15 @@ void CcTest::Run() {
       EmptyMessageQueues(isolate_);
     }
     isolate_->Exit();
+    isolate_->Dispose();
+    isolate_ = nullptr;
+  } else {
+    CHECK_NULL(isolate_);
   }
+
+  v8::V8::Dispose();
+  cppgc::ShutdownProcess();
+  v8::V8::DisposePlatform();
 }
 
 i::Heap* CcTest::heap() { return i_isolate()->heap(); }
@@ -198,10 +236,6 @@ void CcTest::InitializeVM() {
   initialize_called_ = true;
   v8::HandleScope handle_scope(CcTest::isolate());
   v8::Context::New(CcTest::isolate())->Enter();
-}
-
-void CcTest::TearDown() {
-  if (isolate_ != nullptr) isolate_->Dispose();
 }
 
 v8::Local<v8::Context> CcTest::NewContext(CcTestExtensionFlags extension_flags,
@@ -336,30 +370,9 @@ int main(int argc, char* argv[]) {
   perfetto::Tracing::Initialize(init_args);
 #endif  // V8_USE_PERFETTO
 
-  v8::V8::InitializeICUDefaultLocation(argv[0]);
-  std::unique_ptr<v8::Platform> platform(v8::platform::NewDefaultPlatform());
-  v8::V8::InitializePlatform(platform.get());
-#ifdef V8_SANDBOX
-  CHECK(v8::V8::InitializeSandbox());
-#endif
-  cppgc::InitializeProcess(platform->GetPageAllocator());
   using HelpOptions = v8::internal::FlagList::HelpOptions;
   v8::internal::FlagList::SetFlagsFromCommandLine(
       &argc, argv, true, HelpOptions(HelpOptions::kExit, usage.c_str()));
-  v8::V8::Initialize();
-  v8::V8::InitializeExternalStartupData(argv[0]);
-
-#if V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
-  constexpr bool kUseDefaultTrapHandler = true;
-  CHECK(v8::V8::EnableWebAssemblyTrapHandler(kUseDefaultTrapHandler));
-#endif  // V8_ENABLE_WEBASSEMBLY && V8_TRAP_HANDLER_SUPPORTED
-
-  CcTest::set_array_buffer_allocator(
-      v8::ArrayBuffer::Allocator::NewDefaultAllocator());
-
-  v8::RegisterExtension(std::make_unique<i::PrintExtension>());
-  v8::RegisterExtension(std::make_unique<i::ProfilerExtension>());
-  v8::RegisterExtension(std::make_unique<i::TraceExtension>());
 
   int tests_run = 0;
   bool print_run_count = true;
@@ -384,7 +397,7 @@ int main(int argc, char* argv[]) {
               && strcmp(test->file(), file) == 0
               && strcmp(test->name(), name) == 0) {
             SuggestTestHarness(tests_run++);
-            test->Run();
+            test->Run(argv[0]);
           }
           test = test->prev();
         }
@@ -398,7 +411,7 @@ int main(int argc, char* argv[]) {
               && (strcmp(test->file(), file_or_name) == 0
                   || strcmp(test->name(), file_or_name) == 0)) {
             SuggestTestHarness(tests_run++);
-            test->Run();
+            test->Run(argv[0]);
           }
           test = test->prev();
         }
@@ -409,9 +422,6 @@ int main(int argc, char* argv[]) {
   if (print_run_count && tests_run != 1) {
     printf("Ran %i tests.\n", tests_run);
   }
-  CcTest::TearDown();
-  v8::V8::Dispose();
-  v8::V8::DisposePlatform();
   return 0;
 }
 
@@ -463,6 +473,9 @@ ManualGCScope::~ManualGCScope() {
 }
 
 TestPlatform::TestPlatform() : old_platform_(i::V8::GetCurrentPlatform()) {}
+
+TestPlatform::TestPlatform(v8::Platform* old_platform)
+    : old_platform_(old_platform) {}
 
 void TestPlatform::NotifyPlatformReady() {
   i::V8::SetPlatformForTesting(this);

@@ -303,7 +303,7 @@ v8::Platform* V8::GetCurrentPlatform() {
 }
 
 void V8::SetPlatformForTesting(v8::Platform* platform) {
-  base::Relaxed_Store(reinterpret_cast<base::AtomicWord*>(&platform_),
+  base::Release_Store(reinterpret_cast<base::AtomicWord*>(&platform_),
                       reinterpret_cast<base::AtomicWord>(platform));
 }
 
