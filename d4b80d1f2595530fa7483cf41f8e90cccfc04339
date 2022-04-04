@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9d0ed4_6e756c0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-04T22:45:28Z",
+      "side": 1,
+      "message": "Thanks for the added comments, as I review more here I\u0027m getting a better feel for how these pieces fit together.\n\nI\u0027m still not clear on why the design looks quite like this, though; do you know if there\u0027s a good overview somewhere explaining why so much communication between parts of the spec is handled by passing around JS objects? It seems quite expensive \u0026 brittle to me.",
+      "revId": "d4b80d1f2595530fa7483cf41f8e90cccfc04339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a8b77c_09a52923",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4861,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-04T22:45:28Z",
+      "side": 1,
+      "message": "One more nit on this signature: per the style guide, input parameters should precede output parameters so |overflow| should come before month/day. Most reasonable order would be:\n\nisolate, overflow, year, month, day",
+      "revId": "d4b80d1f2595530fa7483cf41f8e90cccfc04339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f816a4_90429b9f",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4976,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-04T22:45:28Z",
+      "side": 1,
+      "message": "Nit: method_name should go before output params year, month, day.",
+      "revId": "d4b80d1f2595530fa7483cf41f8e90cccfc04339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
