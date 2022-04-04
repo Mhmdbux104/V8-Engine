@@ -15,6 +15,31 @@ namespace cppgc {
 class Visitor;
 
 /**
+ * Top-most base class for managed objects. Check `GarbageCollected` for
+ * concrete usage.
+ */
+class GarbageCollectedBase {
+ public:
+  // Must use MakeGarbageCollected.
+  void* operator new(size_t) = delete;
+  void* operator new[](size_t) = delete;
+  // The garbage collector is taking care of reclaiming the object. Also,
+  // virtual destructor requires an unambiguous, accessible 'operator delete'.
+  void operator delete(void*) {
+#ifdef V8_ENABLE_CHECKS
+    internal::Fatal(
+        "Manually deleting a garbage collected object is not allowed");
+#endif  // V8_ENABLE_CHECKS
+  }
+  void operator delete[](void*) = delete;
+
+ private:
+  GarbageCollectedBase() = default;
+  template <typename T>
+  friend class GarbageCollected;
+};
+
+/**
  * Base class for managed objects. Only descendent types of `GarbageCollected`
  * can be constructed using `MakeGarbageCollected()`. Must be inherited from as
  * left-most base class.
@@ -50,23 +75,10 @@ class Visitor;
  * \endcode
  */
 template <typename T>
-class GarbageCollected {
+class GarbageCollected : public GarbageCollectedBase {
  public:
   using IsGarbageCollectedTypeMarker = void;
   using ParentMostGarbageCollectedType = T;
-
-  // Must use MakeGarbageCollected.
-  void* operator new(size_t) = delete;
-  void* operator new[](size_t) = delete;
-  // The garbage collector is taking care of reclaiming the object. Also,
-  // virtual destructor requires an unambiguous, accessible 'operator delete'.
-  void operator delete(void*) {
-#ifdef V8_ENABLE_CHECKS
-    internal::Fatal(
-        "Manually deleting a garbage collected object is not allowed");
-#endif  // V8_ENABLE_CHECKS
-  }
-  void operator delete[](void*) = delete;
 
  protected:
   GarbageCollected() = default;
