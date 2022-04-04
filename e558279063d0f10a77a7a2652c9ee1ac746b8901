@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b7c1c4_3954f6ba",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-04T06:23:19Z",
+      "side": 1,
+      "message": "Why keep this unused fn?",
+      "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6263f640_f619a55f",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-04T06:23:19Z",
+      "side": 1,
+      "message": "optional: By now I think `SafepointTableStartOf(builtin)` or just `SafepointTableStart(builtin)` would be a better naming convention, wdyt?",
+      "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5925dc_52f9f567",
+        "filename": "src/snapshot/embedded/embedded-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-04T06:23:19Z",
+      "side": 1,
+      "message": "Let\u0027s address this TODO now or remove it?",
+      "revId": "e558279063d0f10a77a7a2652c9ee1ac746b8901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
