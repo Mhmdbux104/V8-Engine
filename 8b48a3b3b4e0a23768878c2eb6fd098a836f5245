@@ -33,6 +33,24 @@
       "message": "I think the behavior changed because Heap::Verify is now invoked outside of the GC\u0027s safepoint. So Heap::MakeHeapIterable() is doing its work (needs to initiate its own safepoint as well) but there might be more background allocations happening until the GC safepoint is initiated.\n\nI think it would generally be easier and safer if we would go back to invoke Heap::Verify twice, once in the beginning and once at the end of the GC pause/safepoint. With the current setup we do not really verify the state of the heap at the beginning of the GC because there could be arbitrary many background allocations between verification and the GC safepoint afterwards.\n\nWe could e.g. DCHECK that sweeping isn\u0027t in progress in that verification method to ensure that Heap::Verify was run and to make that dependency more explicit.",
       "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b833a2_5b1dbb54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-05T09:22:06Z",
+      "side": 1,
+      "message": "You are right.\n\nThe reason why this `Heap::Verify` was moved to this point is that it potentially triggers sweeping finalization and we want to count this as part of the previous full GC cycle, not as part of the cycle that is just starting.\n\nGiven that this only happens in debug versions with heap verification enabled, I guess we could live with reporting sweeping finalization to the wrong cycle. If we want to do it correctly, we could move `Heap::Verify` to where it was and trigger sweeping finalization in `Heap::CompleteSweepingYoung`, in case we\u0027ll be doing heap verification later.\n\nWDYT?",
+      "parentUuid": "7e9f3867_a34b109a",
+      "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
