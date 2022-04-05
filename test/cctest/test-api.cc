@@ -733,7 +733,6 @@ TEST(MakingExternalOneByteStringConditions) {
            tiny_local_string->CanMakeExternal());
 }
 
-
 TEST(MakingExternalUnalignedOneByteString) {
   i::FLAG_stress_concurrent_allocation = false;  // For SimulateFullSpace.
   LocalContext env;

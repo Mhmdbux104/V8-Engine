@@ -179,6 +179,8 @@ enum ContextLookupFlags {
     js_array_packed_double_elements_map)                                       \
   V(JS_ARRAY_HOLEY_DOUBLE_ELEMENTS_MAP_INDEX, Map,                             \
     js_array_holey_double_elements_map)                                        \
+  V(JS_ARRAY_TEMPLATE_LITERAL_OBJECT_MAP, Map,                                 \
+    js_array_template_literal_object_map)                                      \
   V(JS_MAP_FUN_INDEX, JSFunction, js_map_fun)                                  \
   V(JS_MAP_MAP_INDEX, Map, js_map_map)                                         \
   V(JS_MODULE_NAMESPACE_MAP, Map, js_module_namespace_map)                     \
@@ -742,6 +744,8 @@ class NativeContext : public Context {
   JSGlobalObject global_object(AcquireLoadTag) {
     return Context::global_object();
   }
+
+  bool HasTemplateLiteralObject(JSArray array);
 
   // Dispatched behavior.
   DECL_PRINTER(NativeContext)
