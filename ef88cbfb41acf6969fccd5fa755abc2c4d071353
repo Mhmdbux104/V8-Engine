@@ -38,6 +38,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26486ae4_5826eb08",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1181561
+      },
+      "writtenOn": "2022-04-05T01:19:38Z",
+      "side": 1,
+      "message": "The PR looks correct, but it seems like this method is reachable through several code paths, both in V2 and V3. I would expect this method to only be called once.",
+      "range": {
+        "startLine": 825,
+        "startChar": 40,
+        "endLine": 825,
+        "endChar": 68
+      },
+      "revId": "ef88cbfb41acf6969fccd5fa755abc2c4d071353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9205b8a_344483c5",
         "filename": "src/objects/js-number-format.cc",
         "patchSetId": 2
