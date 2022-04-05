@@ -120,6 +120,10 @@ class BaseCommand(object):
     )
 
   def _start_process(self):
+    if utils.IsWindows():
+      print(' '.join(self._get_popen_args()).encode('cp1252', errors='ignore'))
+    else:
+      print(' '.join(self._get_popen_args()))
     try:
       return subprocess.Popen(
         args=self._get_popen_args(),
