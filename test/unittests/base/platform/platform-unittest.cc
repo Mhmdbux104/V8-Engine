@@ -15,6 +15,10 @@
 namespace v8 {
 namespace base {
 
+constexpr size_t kMaxPageSize = 16384;
+alignas(kMaxPageSize) const uint64_t kArray[kMaxPageSize] = {0xdead, 0xbeef,
+                                                             0xcafe, 0xabba};
+
 TEST(OS, GetCurrentProcessId) {
 #if V8_OS_POSIX
   EXPECT_EQ(static_cast<int>(getpid()), OS::GetCurrentProcessId());
@@ -28,12 +32,9 @@ TEST(OS, GetCurrentProcessId) {
 
 TEST(OS, RemapPages) {
   if constexpr (OS::IsRemapPageSupported()) {
-    size_t size = base::OS::AllocatePageSize();
-    // Data to be remapped, filled with data.
-    void* data = OS::Allocate(nullptr, size, base::OS::AllocatePageSize(),
-                              OS::MemoryPermission::kReadWrite);
-    ASSERT_TRUE(data);
-    memset(data, 0xab, size);
+    const size_t size = base::OS::AllocatePageSize();
+    ASSERT_TRUE(size <= kMaxPageSize);
+    const void* data = static_cast<const void*>(kArray);
 
     // Target mapping.
     void* remapped_data =
@@ -45,7 +46,6 @@ TEST(OS, RemapPages) {
                                OS::MemoryPermission::kReadExecute));
     EXPECT_EQ(0, memcmp(remapped_data, data, size));
 
-    OS::Free(data, size);
     OS::Free(remapped_data, size);
   }
 }
@@ -104,7 +104,6 @@ class ThreadLocalStorageTest : public Thread, public ::testing::Test {
 };
 
 }  // namespace
-
 
 TEST_F(ThreadLocalStorageTest, DoTest) {
   Run();

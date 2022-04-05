@@ -77,7 +77,7 @@ void PlatformEmbeddedFileWriterGeneric::AlignToCodeAlignment() {
 #if V8_TARGET_ARCH_X64
   // On x64 use 64-bytes code alignment to allow 64-bytes loop header alignment.
   STATIC_ASSERT(64 >= kCodeAlignment);
-  fprintf(fp_, ".balign 64\n");
+  fprintf(fp_, ".balign 4096\n");
 #elif V8_TARGET_ARCH_PPC64
   // 64 byte alignment is needed on ppc64 to make sure p10 prefixed instructions
   // don't cross 64-byte boundaries.
