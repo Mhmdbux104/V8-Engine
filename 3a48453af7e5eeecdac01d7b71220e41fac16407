@@ -56,6 +56,30 @@
       },
       "revId": "3a48453af7e5eeecdac01d7b71220e41fac16407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fcf24d_580c4152",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-05T13:03:43Z",
+      "side": 1,
+      "message": "Done. Also renamed to DECL_FIELD_OFFSET_TQ to not have a macro redefinition on msvc (where FIELD_OFFSET already seems to exist) and to have _TQ indicate that this is also defining a type for torque, such that we could have a DECL_FIELD_OFFSET for objects that don\u0027t need a torque type.",
+      "parentUuid": "4d11323b_d2edafc2",
+      "range": {
+        "startLine": 111,
+        "startChar": 21,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "3a48453af7e5eeecdac01d7b71220e41fac16407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
