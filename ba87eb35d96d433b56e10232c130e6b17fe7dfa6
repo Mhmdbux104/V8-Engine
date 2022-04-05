@@ -16,6 +16,69 @@
       "message": "You like reviewing test runner stuff, right?",
       "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccc9183_6e8b71e9",
+        "filename": "test/unittests/heap/cppgc/tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-05T15:41:50Z",
+      "side": 1,
+      "message": "This one should stay as `::testing::Test` as it just tests `cppgc` which sets up its own platform and doesn\u0027t directly depend on V8 there.",
+      "range": {
+        "startLine": 51,
+        "startChar": 36,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39d720b2_16b96816",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-05T15:41:50Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this require changing some runner somewhere? I couldn\u0027t see where this init code is removed.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba6b513_773e88d6",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-05T15:41:50Z",
+      "side": 1,
+      "message": "// V8_SANDBOX",
+      "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
