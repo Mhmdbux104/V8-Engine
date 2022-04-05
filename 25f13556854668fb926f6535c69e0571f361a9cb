@@ -56,6 +56,24 @@
       "message": "lgtm, thanks!",
       "revId": "25f13556854668fb926f6535c69e0571f361a9cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2340267a_8ba36f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-05T07:47:55Z",
+      "side": 1,
+      "message": "You can add the FAIL lines to this CL, with a comment. Those \"unexpected passes\" would be trivial to sort out when rolling test262, no?",
+      "parentUuid": "5f7dd4f2_d4c94ed6",
+      "revId": "25f13556854668fb926f6535c69e0571f361a9cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
