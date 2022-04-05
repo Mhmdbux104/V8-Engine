@@ -33,6 +33,24 @@
       "message": "On newer kernel (5.7 and later), the mremap() syscalls supports a MREMAP_DONTUNMAP flag which allows one to move a mapping. I did a quick tests and it seems to work great for what we need here, however it is quite a recent addition sadly :-(.\n\nSee https://man7.org/linux/man-pages/man2/mremap.2.html, you\u0027d need the following flags:\n\n```\n  void* result \u003d mremap(\n      old_address, size, size,\n      MREMAP_FIXED | MREMAP_MAYMOVE | 4 /* MREMAP_DONTUNMAP */, new_address);\n  if (result \u003d\u003d MAP_FAILED) return false;\n```\n\nMaybe this could be done as a first try, and then resort to remapping the binary. I hadn\u0027t realized remapping the binary was an option within the chrome sandbox.",
       "revId": "d22fba8e2aace99ddd57b97bca9825f78025e264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509fc465_01d661ae",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-05T14:11:43Z",
+      "side": 1,
+      "message": "Yeah, I tried to use MREMAP_DONTUNMAP (which would not be a general solution though, since it requires a very recent kernel), but it is not applicable here. From the man page:\n\n              The MREMAP_DONTUNMAP flag can be used only with private\n              anonymous mappings (see the description of MAP_PRIVATE and\n              MAP_ANONYMOUS in mmap(2)).\n              \nAnd the mapping is not anonymous here.\n\nRegarding the sandbox, I wanted to check whether it would work. I think it may, at least on Android :)",
+      "parentUuid": "b7290967_a52b3dc1",
+      "revId": "d22fba8e2aace99ddd57b97bca9825f78025e264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
