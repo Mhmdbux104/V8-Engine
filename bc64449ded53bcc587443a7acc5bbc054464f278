@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e11230_244335ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T14:59:28Z",
+      "side": 1,
+      "message": "Nice, LGTM with comments.",
+      "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8e49e5_6164214c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T14:59:28Z",
+      "side": 1,
+      "message": "This should also be \u0027value_kind_size_log2\u0027 then, right?",
+      "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9570e025_6e0cb7c6",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T14:59:28Z",
+      "side": 1,
+      "message": "nit: put this after value_kind_size() to have the same order as above.",
+      "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
