@@ -16,6 +16,74 @@
       "message": "The CQ passed now :). Could you please take a look at src/d8/d8.cc and tools/testrunner? Thanks!",
       "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39184ad6_93921411",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T16:30:52Z",
+      "side": 1,
+      "message": "+Michael for the testrunner changes",
+      "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93f83e6b_a0b781ad",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4340,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T16:30:52Z",
+      "side": 1,
+      "message": "Does this need this complex logic, or can we just use V8_TARGET_OS_WIN (and remove ENABLE_UNICODE_FILENAME_ON_WINDOWS)?",
+      "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "878b2525_4712c8b8",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T16:30:52Z",
+      "side": 1,
+      "message": "Do we really want to have this additional printing, or did you add it for debugging  purposes?",
+      "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30429d9c_31680c20",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T16:30:52Z",
+      "side": 1,
+      "message": "I wonder if we should unconditionally (on all platforms) encode the output according to `sys.stdout.encoding`?",
+      "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
