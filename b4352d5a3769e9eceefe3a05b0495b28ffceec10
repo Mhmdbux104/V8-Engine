@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36908cd7_caeda433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-05T12:05:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b4352d5a3769e9eceefe3a05b0495b28ffceec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15074d5a_7107562a",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-05T12:05:12Z",
+      "side": 1,
+      "message": "I think it should be enough doing this once outside the loop.\n\nFinalizers may only create new objects and persistents but not trigger GC in other ways, so there really shouldn\u0027t be any markbits set.\n\nYou could refactor this into\n1. Clearing outside of the loop\n2. Verifying all markbits are empty inside in DEBUG builds.",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "b4352d5a3769e9eceefe3a05b0495b28ffceec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
