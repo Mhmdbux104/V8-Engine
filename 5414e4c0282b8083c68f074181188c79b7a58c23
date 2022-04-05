@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24a6941c_e808406d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2438,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-05T11:22:35Z",
+      "side": 1,
+      "message": "Not sure whether we should do this here. When reading code in PerformGarbageCollection() I wouldn\u0027t expect CompleteSweepingYoung() to finish all of sweeping. Could we add a new method for this e.g. CompleteSweepingForVerification() and invoke this after CompleteSweepingYoung() in PerformGarbageCollection()?",
+      "revId": "5414e4c0282b8083c68f074181188c79b7a58c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f62d256a_2619f7fe",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
