@@ -2234,24 +2234,24 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     case kX64Float32Abs: {
       __ Absps(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
-               kScratchRegister);
+               i.TempRegister(0));
       break;
     }
     case kX64Float32Neg: {
       __ Negps(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
-               kScratchRegister);
+               i.TempRegister(0));
       break;
     }
     case kX64F64x2Abs:
     case kX64Float64Abs: {
       __ Abspd(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
-               kScratchRegister);
+               i.TempRegister(0));
       break;
     }
     case kX64F64x2Neg:
     case kX64Float64Neg: {
       __ Negpd(i.OutputDoubleRegister(), i.InputDoubleRegister(0),
-               kScratchRegister);
+               i.TempRegister(0));
       break;
     }
     case kSSEFloat64SilenceNaN:
@@ -4136,13 +4136,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kX64I32x4TruncF64x2UZero: {
       __ I32x4TruncF64x2UZero(i.OutputSimd128Register(),
-                              i.InputSimd128Register(0), kScratchRegister,
+                              i.InputSimd128Register(0), i.TempRegister(0),
                               kScratchDoubleReg);
       break;
     }
     case kX64I32x4TruncF32x4U: {
       __ I32x4TruncF32x4U(i.OutputSimd128Register(), i.InputSimd128Register(0),
-                          kScratchRegister, kScratchDoubleReg);
+                          i.TempRegister(0), kScratchDoubleReg);
       break;
     }
     case kX64Cvttps2dq: {

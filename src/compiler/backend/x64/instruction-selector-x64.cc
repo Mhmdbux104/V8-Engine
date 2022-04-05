@@ -1712,12 +1712,21 @@ void VisitFloatBinop(InstructionSelector* selector, Node* node,
 }
 
 void VisitFloatUnop(InstructionSelector* selector, Node* node, Node* input,
-                    ArchOpcode opcode) {
+                    ArchOpcode opcode, bool needs_temp) {
   X64OperandGenerator g(selector);
+  InstructionOperand temps_array[] = {g.TempRegister()};
+  size_t temp_count = 0;
+  InstructionOperand* temps = nullptr;
+  if (needs_temp) {
+    temp_count = 1;
+    temps = temps_array;
+  }
   if (selector->IsSupported(AVX)) {
-    selector->Emit(opcode, g.DefineAsRegister(node), g.UseRegister(input));
+    selector->Emit(opcode, g.DefineAsRegister(node), g.UseRegister(input),
+                   temp_count, temps);
   } else {
-    selector->Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(input));
+    selector->Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(input),
+                   temp_count, temps);
   }
 }
 
@@ -1857,7 +1866,8 @@ void InstructionSelector::VisitFloat32Div(Node* node) {
 }
 
 void InstructionSelector::VisitFloat32Abs(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64Float32Abs);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64Float32Abs,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitFloat32Max(Node* node) {
@@ -1901,7 +1911,8 @@ void InstructionSelector::VisitFloat64Min(Node* node) {
 }
 
 void InstructionSelector::VisitFloat64Abs(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64Float64Abs);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64Float64Abs,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitFloat64RoundTiesAway(Node* node) {
@@ -1909,11 +1920,13 @@ void InstructionSelector::VisitFloat64RoundTiesAway(Node* node) {
 }
 
 void InstructionSelector::VisitFloat32Neg(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64Float32Neg);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64Float32Neg,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitFloat64Neg(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64Float64Neg);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64Float64Neg,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitFloat64Ieee754Binop(Node* node,
@@ -3388,11 +3401,13 @@ void InstructionSelector::VisitS128AndNot(Node* node) {
 }
 
 void InstructionSelector::VisitF64x2Abs(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64F64x2Abs);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64F64x2Abs,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitF64x2Neg(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64F64x2Neg);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64F64x2Neg,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitF32x4UConvertI32x4(Node* node) {
@@ -3969,19 +3984,23 @@ void InstructionSelector::VisitI32x4TruncSatF64x2UZero(Node* node) {
 }
 
 void InstructionSelector::VisitI32x4RelaxedTruncF64x2SZero(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64Cvttpd2dq);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64Cvttpd2dq,
+                 /*needs_temp*/ false);
 }
 
 void InstructionSelector::VisitI32x4RelaxedTruncF64x2UZero(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64I32x4TruncF64x2UZero);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64I32x4TruncF64x2UZero,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitI32x4RelaxedTruncF32x4S(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64Cvttps2dq);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64Cvttps2dq,
+                 /*needs_temp*/ false);
 }
 
 void InstructionSelector::VisitI32x4RelaxedTruncF32x4U(Node* node) {
-  VisitFloatUnop(this, node, node->InputAt(0), kX64I32x4TruncF32x4U);
+  VisitFloatUnop(this, node, node->InputAt(0), kX64I32x4TruncF32x4U,
+                 /*needs_temp*/ true);
 }
 
 void InstructionSelector::VisitI64x2GtS(Node* node) {
