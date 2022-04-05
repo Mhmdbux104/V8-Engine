@@ -31,6 +31,7 @@ class MaglevPrintingVisitor {
   void PreProcessGraph(MaglevCompilationUnit*, Graph* graph);
   void PostProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block);
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
   void Process(Phi* phi, const ProcessingState& state);
   void Process(Node* node, const ProcessingState& state);
   void Process(ControlNode* node, const ProcessingState& state);

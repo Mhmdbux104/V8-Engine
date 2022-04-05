@@ -331,6 +331,8 @@ class MaglevGraphBuilder {
   template <Operation kOperation>
   void BuildGenericBinaryOperationNode();
 
+  ValueNode* GetInt32ReprFromSmi(ValueNode* smi);
+
   template <Operation kOperation>
   void VisitUnaryOperation();
   template <Operation kOperation>
@@ -412,6 +414,8 @@ class MaglevGraphBuilder {
 
   Graph* const graph_;
   InterpreterFrameState current_interpreter_frame_;
+
+  std::unordered_map<ValueNode*, ValueNode*> smi_to_int32_repr_;
 
   // Allow marking some bytecodes as unsupported during graph building, so that
   // we can test maglev incrementally.

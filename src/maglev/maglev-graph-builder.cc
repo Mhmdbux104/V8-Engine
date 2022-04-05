@@ -153,6 +153,14 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
   BuildGenericUnaryOperationNode<kOperation>();
 }
 
+ValueNode* MaglevGraphBuilder::GetInt32ReprFromSmi(ValueNode* smi_value) {
+  auto it = smi_to_int32_repr_.find(smi_value);
+  if (it != smi_to_int32_repr_.end()) return it->second;
+  ValueNode* untagged_value = AddNewNode<CheckedSmiUntag>({smi_value});
+  smi_to_int32_repr_[smi_value] = untagged_value;
+  return untagged_value;
+}
+
 template <Operation kOperation>
 void MaglevGraphBuilder::VisitBinaryOperation() {
   FeedbackNexus nexus = feedback_nexus(1);
@@ -162,8 +170,8 @@ void MaglevGraphBuilder::VisitBinaryOperation() {
       BinaryOperationHint hint = nexus.GetBinaryOperationFeedback();
 
       if (hint == BinaryOperationHint::kSignedSmall) {
-        ValueNode* left = AddNewNode<CheckedSmiUntag>({LoadRegister(0)});
-        ValueNode* right = AddNewNode<CheckedSmiUntag>({GetAccumulator()});
+        ValueNode* left = GetInt32ReprFromSmi(LoadRegister(0));
+        ValueNode* right = GetInt32ReprFromSmi(GetAccumulator());
 
         if (kOperation == Operation::kAdd) {
           ValueNode* result = AddNewNode<Int32AddWithOverflow>({left, right});

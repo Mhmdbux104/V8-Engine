@@ -535,6 +535,10 @@ class NodeBase : public ZoneObject {
             1);
   }
 
+  void set_input(int index, ValueNode* input) {
+    new (input_address(index)) Input(input);
+  }
+
  protected:
   explicit NodeBase(uint32_t bitfield) : bit_field_(bitfield) {}
 
@@ -546,10 +550,6 @@ class NodeBase : public ZoneObject {
   const Input* input_address(int index) const {
     DCHECK_LT(index, input_count());
     return reinterpret_cast<const Input*>(this) - (index + 1);
-  }
-
-  void set_input(int index, ValueNode* input) {
-    new (input_address(index)) Input(input);
   }
 
   void set_temporaries_needed(int value) {

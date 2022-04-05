@@ -99,6 +99,8 @@ class MaglevCodeGeneratingNodeProcessor {
     __ bind(block->label());
   }
 
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
+
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
     if (FLAG_code_comments) {
