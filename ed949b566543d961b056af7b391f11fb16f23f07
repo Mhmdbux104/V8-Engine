@@ -63,6 +63,30 @@
       },
       "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f6ec3a_1c0e28e7",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-05T15:48:54Z",
+      "side": 1,
+      "message": "I don\u0027t think this is a new problem. Finalizers are also allowed to allocate, so you could have unswept objects left over at the of sweeping. That\u0027s why we have several iterations of GC during heap termination.",
+      "parentUuid": "23ddb319_9d9be878",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
