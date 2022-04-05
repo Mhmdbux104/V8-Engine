@@ -69,6 +69,24 @@
       "parentUuid": "509fc465_01d661ae",
       "revId": "d22fba8e2aace99ddd57b97bca9825f78025e264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902f71ff_2b1195a9",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-04-05T14:48:20Z",
+      "side": 1,
+      "message": "Doing a bit more digging on the kernel side, I was quite confused why it even works, it seems the requirements were relaxed very recently https://lore.kernel.org/all/20210323182520.2712101-1-bgeffon@google.com/T/#u (commit a4609387859f0281951f5e476d9f76d7fb9ab321)\n\nDoing a `git tag --contains a4609387859f0281951f5e476d9f76d7fb9ab321` tells me it was introduced with 5.13, which won\u0027t be the Android LTS kernel :-(. Oh well, maybe we can revisit in a few years",
+      "parentUuid": "f855a5c2_f2629c78",
+      "revId": "d22fba8e2aace99ddd57b97bca9825f78025e264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
