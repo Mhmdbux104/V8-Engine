@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1087c358_7b3d9c33",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4861,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-05T16:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9a8b77c_09a52923",
+      "revId": "d4b80d1f2595530fa7483cf41f8e90cccfc04339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8f816a4_90429b9f",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-04T22:45:28Z",
       "side": 1,
       "message": "Nit: method_name should go before output params year, month, day.",
+      "revId": "d4b80d1f2595530fa7483cf41f8e90cccfc04339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d62ab1_85e1f986",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 4976,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-05T16:54:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f816a4_90429b9f",
       "revId": "d4b80d1f2595530fa7483cf41f8e90cccfc04339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
