@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef743a4_7d7e5651",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-05T15:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e8e49e5_6164214c",
+      "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9570e025_6e0cb7c6",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-05T14:59:28Z",
       "side": 1,
       "message": "nit: put this after value_kind_size() to have the same order as above.",
+      "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a33f5dcf_e5755fbd",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-05T15:12:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9570e025_6e0cb7c6",
       "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
