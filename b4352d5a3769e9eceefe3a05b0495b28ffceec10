@@ -87,6 +87,30 @@
       },
       "revId": "b4352d5a3769e9eceefe3a05b0495b28ffceec10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3a2831_b06998b0",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2022-04-05T12:52:38Z",
+      "side": 1,
+      "message": "Done (returned unmarking to the loop). As discussed offline, prefinalizers may black allocate under a compile time option. We would need to force finalization here to make sure that all destructors run.",
+      "parentUuid": "b617626f_da3e04da",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 22
+      },
+      "revId": "b4352d5a3769e9eceefe3a05b0495b28ffceec10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
