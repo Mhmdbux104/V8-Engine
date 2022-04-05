@@ -21,6 +21,7 @@
 #include <VersionHelpers.h>
 #include <dbghelp.h>   // For SymLoadModule64 and al.
 #include <mmsystem.h>  // For timeGetTime().
+#include <shellapi.h>
 #include <tlhelp32.h>  // For Module32First and al.
 
 #include <limits>
