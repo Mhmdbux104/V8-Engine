@@ -123,6 +123,24 @@
       "parentUuid": "5a005b81_9f701ac0",
       "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e95dc47_c5ef3a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-05T12:53:38Z",
+      "side": 1,
+      "message": "These two have been resolved in patchset 4.",
+      "parentUuid": "466b0ad9_f9e7066c",
+      "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
