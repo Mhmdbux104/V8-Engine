@@ -11,6 +11,7 @@
 #include "src/heap/cppgc/heap.h"
 #include "src/heap/cppgc/trace-event.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
+#include "test/unittests/test-utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace cppgc {
@@ -47,7 +48,7 @@ class DelegatingTracingController : public TracingController {
       std::make_unique<TracingController>();
 };
 
-class TestWithPlatform : public ::testing::Test {
+class TestWithPlatform : public v8::TestWithPlatform {
  public:
   static void SetUpTestSuite();
   static void TearDownTestSuite();
