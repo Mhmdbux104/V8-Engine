@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f43ced_5222ad82",
+        "filename": "src/compiler/c-linkage.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-05T15:41:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand this indirection from the param to the temp index, and then from the temp index to the register code.\nIs there a reason not to encode the register code directly in the param (using the same \"-2-value\" encoding scheme)? Then you don\u0027t need the \"Temp\" section at all in the signature. Just check if the value encoded in the param is \u003c -1, and if so decode it and bitcast to/from that register as needed.",
+      "revId": "e7dd2032dcd4a603bb00a7ad4f924e63e888453e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
