@@ -22,6 +22,30 @@
       },
       "revId": "8537bf03d59a259cf26bdaa40813d6059d58f863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3507f7_e0ef8fce",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-05T16:17:28Z",
+      "side": 0,
+      "message": "Oh, I see. The whole file can be removed, it seems. There is also another cppgc::make_void and cppgc::void_t in include/cppgc/type-traits.h. So definitely more to clean up.\nI\u0027ll do that in separate CLs because that will need more owners approvals.",
+      "parentUuid": "106cacd0_9633f077",
+      "range": {
+        "startLine": 75,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 18
+      },
+      "revId": "8537bf03d59a259cf26bdaa40813d6059d58f863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
