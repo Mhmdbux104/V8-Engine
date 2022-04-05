@@ -16,6 +16,23 @@
       "message": "There are two things I\u0027m not sure about:\n\n1. Is a call to `Heap::MakeHeapIterable` required or something lighter can also fix this?\n2. Is this also required in the case of `FullEvacuationVerifier::Run`?",
       "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9f3867_a34b109a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-05T08:55:29Z",
+      "side": 1,
+      "message": "I think the behavior changed because Heap::Verify is now invoked outside of the GC\u0027s safepoint. So Heap::MakeHeapIterable() is doing its work (needs to initiate its own safepoint as well) but there might be more background allocations happening until the GC safepoint is initiated.\n\nI think it would generally be easier and safer if we would go back to invoke Heap::Verify twice, once in the beginning and once at the end of the GC pause/safepoint. With the current setup we do not really verify the state of the heap at the beginning of the GC because there could be arbitrary many background allocations between verification and the GC safepoint afterwards.\n\nWe could e.g. DCHECK that sweeping isn\u0027t in progress in that verification method to ensure that Heap::Verify was run and to make that dependency more explicit.",
+      "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
