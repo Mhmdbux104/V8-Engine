@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "063de338_bc2fe081",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-05T22:14:59Z",
+      "side": 1,
+      "message": "Believe me, I read over this twice and didn\u0027t see it :D",
+      "parentUuid": "13f0f37c_21fea2d6",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "1339ecf8fd544e73a1f30cdb6611b09722ac0c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c02590b0_be099e78",
@@ -117,6 +141,24 @@
       "writtenOn": "2022-04-05T21:04:39Z",
       "side": 1,
       "message": "Why is this call needed if we unconditionally re-initialize the Array maps below after creating %ArrayPrototype%?",
+      "revId": "1339ecf8fd544e73a1f30cdb6611b09722ac0c11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6264a531_285e94f8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1747,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-05T22:14:59Z",
+      "side": 1,
+      "message": "Technically we only need the initial map for TERMINAL_FAST_ELEMENTS_KIND to create the Array.prototype.\n\nOnce setting the Array,prototype we create the initial map for Array instnaces (which have __proto__ pointing to the newly created Array,prototype)\n\nThe second call to InitializeJSArrayMaps is the most important once, since we fully initialize the elements-transitions with the correct __proto__ set.",
+      "parentUuid": "0e678f58_b36f436c",
       "revId": "1339ecf8fd544e73a1f30cdb6611b09722ac0c11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
