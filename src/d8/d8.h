@@ -40,6 +40,7 @@ class CancelableTaskManager;
 }  // namespace internal
 
 struct DynamicImportData;
+struct ShadowRealmData;
 
 // A single counter in a counter collection.
 class Counter {
@@ -324,6 +325,7 @@ class PerIsolateData {
  private:
   friend class Shell;
   friend class RealmScope;
+  friend struct ShadowRealmData;
   Isolate* isolate_;
   int realm_count_;
   int realm_current_;
@@ -335,6 +337,7 @@ class PerIsolateData {
   bool ignore_unhandled_promises_;
   std::vector<std::tuple<Global<Promise>, Global<Message>, Global<Value>>>
       unhandled_promises_;
+  std::vector<ShadowRealmData*> shadow_realms_;
   AsyncHooks* async_hooks_wrapper_;
 #if defined(LEAK_SANITIZER)
   std::unordered_set<DynamicImportData*> import_data_;
