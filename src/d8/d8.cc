@@ -3974,6 +3974,12 @@ bool SourceGroup::Execute(Isolate* isolate) {
       printf("Error reading '%s'\n", arg);
       base::OS::ExitProcess(1);
     }
+#ifdef ENABLE_UNICODE_FILENAME_ON_WINDOWS
+    // We need to free it, because we set it to utf8 encoded arg in
+    // PreProcessUnicodeFilenameArg.
+    delete argv_[i];
+    argv_[i] = nullptr;
+#endif
     Shell::set_script_executed();
     Shell::update_script_size(source->Length());
     if (!Shell::ExecuteString(isolate, source, file_name, Shell::kNoPrintResult,
@@ -4331,6 +4337,47 @@ void Worker::PostMessageOut(const v8::FunctionCallbackInfo<v8::Value>& args) {
   }
 }
 
+#if defined(_MSC_VER) && (defined(_WIN32) || defined(_WIN64))
+// Enable support for unicode filename path on windows.
+// We first convert ansi encoded argv[i] to utf16 encoded, and then
+// convert utf16 encoded to utf8 encoded with setting the argv[i]
+// to the utf8 encoded arg. We allocate memory for the utf8 encoded
+// arg, and we will free it and reset it to nullptr after using
+// the filename path arg.
+#define ENABLE_UNICODE_FILENAME_ON_WINDOWS
+#endif
+
+#ifdef ENABLE_UNICODE_FILENAME_ON_WINDOWS
+#include <shellapi.h>
+// Convert utf-16 encoded string to utf-8 encoded.
+std::string ConvertUtf16StringToUtf8(const wchar_t* str) {
+  // On Windows wchar_t must be a 16-bit value.
+  static_assert(sizeof(wchar_t) == 2, "wrong wchar_t size");
+  std::string utf8_str;
+  int len =
+      WideCharToMultiByte(CP_UTF8, 0, str, -1, nullptr, 0, nullptr, FALSE);
+  if (len > 0) {
+    utf8_str.resize(len);
+    WideCharToMultiByte(CP_UTF8, 0, str, -1, &utf8_str[0], len, nullptr, FALSE);
+  }
+  return utf8_str;
+}
+
+// Convert ansi encoded argv[i] to utf8 encoded.
+void PreProcessUnicodeFilenameArg(char* argv[], int i) {
+  int argc;
+  wchar_t** wargv = CommandLineToArgvW(GetCommandLineW(), &argc);
+  std::string utf8_arg = ConvertUtf16StringToUtf8(wargv[i]);
+  const std::string::size_type size = utf8_arg.size();
+  // We will free the buffer after using the argv[i];
+  char* buffer = new char[size + 1];
+  memcpy(buffer, utf8_arg.c_str(), size + 1);
+  argv[i] = buffer;
+  LocalFree(wargv);
+}
+
+#endif
+
 bool Shell::SetOptions(int argc, char* argv[]) {
   bool logfile_per_isolate = false;
   bool no_always_opt = false;
@@ -4557,6 +4604,10 @@ bool Shell::SetOptions(int argc, char* argv[]) {
     } else if (strcmp(argv[i], "--expose-fast-api") == 0) {
       options.expose_fast_api = true;
       argv[i] = nullptr;
+    } else {
+#ifdef ENABLE_UNICODE_FILENAME_ON_WINDOWS
+      PreProcessUnicodeFilenameArg(argv, i);
+#endif
     }
   }
 
