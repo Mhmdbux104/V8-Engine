@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22685ac7_0c4c05e0",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-05T14:37:32Z",
+      "side": 1,
+      "message": "Why do we need this one separately?\nI expected we would still use `GarbageCollectionPhases` for `main_thread_incremental` below.",
+      "range": {
+        "startLine": 33,
+        "startChar": 10,
+        "endLine": 33,
+        "endChar": 46
+      },
+      "revId": "6da3fa30979e11497406a5c7b9ed11f2c5e5086c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92611167_fc421801",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1640,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-05T14:37:32Z",
+      "side": 1,
+      "message": "wrong field?",
+      "range": {
+        "startLine": 1640,
+        "startChar": 32,
+        "endLine": 1640,
+        "endChar": 62
+      },
+      "revId": "6da3fa30979e11497406a5c7b9ed11f2c5e5086c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
