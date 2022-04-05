@@ -16,6 +16,29 @@
       "message": "PTAL.\n\nThe call to `Heap::MakeHeapIterable` that I introduced in `YoungGenerationEvacuationVerifier::Run` is not required anymore, as the bug has been fixed indirectly again. But I think we should leave it there. If you agree, there\u0027s also one unresolved comment regarding that call. Please tell me what you think.",
       "revId": "5414e4c0282b8083c68f074181188c79b7a58c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62d256a_2619f7fe",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4932,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-05T10:57:55Z",
+      "side": 1,
+      "message": "Can we instead DCHECK that sweeping is done (which I think would mean the heap is iterable)?",
+      "range": {
+        "startLine": 4932,
+        "startChar": 0,
+        "endLine": 4932,
+        "endChar": 30
+      },
+      "revId": "5414e4c0282b8083c68f074181188c79b7a58c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
