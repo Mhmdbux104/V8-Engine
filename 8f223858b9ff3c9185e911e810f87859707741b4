@@ -16,6 +16,29 @@
       "message": "This can\u0027t land until test262 updates [0] land upstream and is rolled. Turns out there\u0027re a bunch of tests that test this terrible corner case!\n\n[0] https://github.com/tc39/test262/pull/3460",
       "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f6de33_1fcba71e",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-05T07:38:28Z",
+      "side": 1,
+      "message": "Could you add a test for this CL? Also it\u0027s a bit unexpected that none of the existing tests failed! But that we can\u0027t fix after the fact :)",
+      "range": {
+        "startLine": 80,
+        "startChar": 54,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
