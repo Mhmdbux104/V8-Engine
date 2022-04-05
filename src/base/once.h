@@ -92,8 +92,8 @@ inline void CallOnce(OnceType* once, std::function<void()> init_func) {
   }
 }
 
-template <typename... Args, typename = std::enable_if_t<
-                                conjunction<std::is_scalar<Args>...>::value>>
+template <typename... Args, typename = std::enable_if_t<std::conjunction<
+                                std::is_scalar<Args>...>::value>>
 inline void CallOnce(OnceType* once,
                      typename FunctionWithArgs<Args...>::type init_func,
                      Args... args) {
