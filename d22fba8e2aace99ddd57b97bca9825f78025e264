@@ -51,6 +51,24 @@
       "parentUuid": "b7290967_a52b3dc1",
       "revId": "d22fba8e2aace99ddd57b97bca9825f78025e264",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f855a5c2_f2629c78",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-04-05T14:33:20Z",
+      "side": 1,
+      "message": "I see, did you try it to check what happens in practice? I tested it with arm64.optdebug build, which would be in the simulator, but I\u0027ll check with a native build, I might have made a mistake :-). \n\nI do wonder if the man page is restrictive on purpose, or if it\u0027s a documentation bug. For example, the kernel has tests for MREMAP_DONTUNMAP with MAP_SHARED using memfd https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/tools/testing/selftests/vm/mremap_dontunmap.c?h\u003de3c85076d7a6f986445b9008be7e7f83d1b0780a#n131 \n\nThat being said, I agree we shouldn\u0027t rely on what happens to work with today\u0027s kernel, in case it changes. Plus, restricting to new kernels isn\u0027t great. I just thought I\u0027d mention this possibility in case you weren\u0027t aware :-).\n\nThanks for looking into this! Enabling short builtin calls for all Android devices should have a nice performance benefit on Arm64, thanks to using direct branches which are limited to a 128MB range.",
+      "parentUuid": "509fc465_01d661ae",
+      "revId": "d22fba8e2aace99ddd57b97bca9825f78025e264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
