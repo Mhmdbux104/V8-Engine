@@ -70,15 +70,6 @@ struct is_same<T> : public std::true_type {};
 template <typename T, typename... Ts>
 struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
 
-template <class... Ts>
-struct make_void {
-  using type = void;
-};
-// Corresponds to C++17's std::void_t.
-// Used for SFINAE based on type errors.
-template <class... Ts>
-using void_t = typename make_void<Ts...>::type;
-
 // Corresponds to C++17's std::conjunction
 template <class...>
 struct conjunction : std::true_type {};
