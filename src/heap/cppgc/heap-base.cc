@@ -19,6 +19,7 @@
 #include "src/heap/cppgc/platform.h"
 #include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/stats-collector.h"
+#include "src/heap/cppgc/unmarker.h"
 
 namespace cppgc {
 namespace internal {
@@ -163,6 +164,11 @@ void HeapBase::Terminate() {
       strong_cross_thread_persistent_region_.ClearAllUsedNodes();
       weak_cross_thread_persistent_region_.ClearAllUsedNodes();
     }
+
+#if defined(CPPGC_YOUNG_GENERATION)
+    // Unmark the heap so that the sweeper destructs all objects.
+    SequentialUnmarker unmarker(raw_heap());
+#endif  // defined(CPPGC_YOUNG_GENERATION)
 
     in_atomic_pause_ = true;
     stats_collector()->NotifyMarkingStarted(
