@@ -39,6 +39,30 @@
       },
       "revId": "a3a649e0d5d785fe15a5f622a3bf7b2b24a888af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e176727_aa821653",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3990,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-05T16:32:54Z",
+      "side": 1,
+      "message": "But the accumulator may not be \"TrueConstant\" afte we directly emit JumpIfTrue/JumpIfFalse for cases where execution_result()-\u003eIsTest().\nE.g.\n```\nif (a \u003d\u003d\u003d true) {\n\n}\n```\nwill generate bytecode like this\n```\nLdaGlobal\nJumpIfTrue\nJump\n...\n```\nIn the \"ifTrue\" environment, the accumulator value is a and is not `TrueConstant`.",
+      "parentUuid": "eda294b1_b2033ac6",
+      "range": {
+        "startLine": 3980,
+        "startChar": 0,
+        "endLine": 3990,
+        "endChar": 25
+      },
+      "revId": "a3a649e0d5d785fe15a5f622a3bf7b2b24a888af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
