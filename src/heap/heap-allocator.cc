@@ -23,7 +23,9 @@ void HeapAllocator::Setup() {
     spaces_[i] = heap_->space(i);
   }
   shared_old_allocator_ = heap_->shared_old_allocator_.get();
-  shared_map_allocator_ = heap_->shared_map_allocator_.get();
+  shared_map_allocator_ = heap_->shared_map_allocator_
+                              ? heap_->shared_map_allocator_.get()
+                              : shared_old_allocator_;
 }
 
 void HeapAllocator::SetReadOnlySpace(ReadOnlySpace* read_only_space) {
