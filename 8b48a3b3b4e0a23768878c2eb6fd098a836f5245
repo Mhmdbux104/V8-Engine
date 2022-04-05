@@ -87,6 +87,24 @@
       "parentUuid": "50b833a2_5b1dbb54",
       "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a005b81_9f701ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-05T09:42:30Z",
+      "side": 1,
+      "message": "For builds with heap verification enabled, CompleteSweepingYoung() could finalize old space sweeping as well.",
+      "parentUuid": "b19dbabd_f0da84fa",
+      "revId": "8b48a3b3b4e0a23768878c2eb6fd098a836f5245",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
