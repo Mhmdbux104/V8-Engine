@@ -284,7 +284,7 @@ void Sweeper::CleanupInvalidTypedSlotsOfFreeRanges(
     }
     TypedSlotSet* old_to_old = page->typed_slot_set<OLD_TO_OLD>();
     if (old_to_old != nullptr) {
-      old_to_old->ClearInvalidSlots(free_ranges_map);
+      old_to_old->AssertNoInvalidSlots(free_ranges_map);
     }
   }
 }
