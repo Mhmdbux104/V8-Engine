@@ -730,14 +730,8 @@ def CheckDeps(workspace):
 
 def FindTests(workspace):
   scripts = []
-  # TODO(almuthanna): unskip valid tests when they are properly migrated
   exclude = [
       'tools/clang',
-      'tools/mb/mb_test.py',
-      'tools/cppgc/gen_cmake_test.py',
-      'tools/ignition/linux_perf_report_test.py',
-      'tools/ignition/bytecode_dispatches_report_test.py',
-      'tools/ignition/linux_perf_bytecode_annotate_test.py',
   ]
   scripts_without_excluded = []
   for root, dirs, files in os.walk(join(workspace, 'tools')):
