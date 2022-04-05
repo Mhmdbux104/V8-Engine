@@ -2235,15 +2235,6 @@ size_t Heap::PerformGarbageCollection(
     const char* collector_reason, const v8::GCCallbackFlags gc_callback_flags) {
   DisallowJavascriptExecution no_js(isolate());
 
-#ifdef VERIFY_HEAP
-  if (FLAG_verify_heap) {
-    // We don't really perform a GC here but need this scope for the nested
-    // SafepointScope inside Verify().
-    AllowGarbageCollection allow_gc;
-    Verify();
-  }
-#endif  // VERIFY_HEAP
-
   if (IsYoungGenerationCollector(collector)) {
     CompleteSweepingYoung(collector);
     tracer()->StartCycle(collector, gc_reason, collector_reason,
@@ -2277,6 +2268,15 @@ size_t Heap::PerformGarbageCollection(
   }
 
   collection_barrier_->StopTimeToCollectionTimer();
+
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    // We don't really perform a GC here but need this scope for the nested
+    // SafepointScope inside Verify().
+    AllowGarbageCollection allow_gc;
+    Verify();
+  }
+#endif  // VERIFY_HEAP
 
   tracer()->StartInSafepoint();
 
@@ -2434,6 +2434,26 @@ void Heap::CompleteSweepingYoung(GarbageCollector collector) {
     TRACE_GC_EPOCH(tracer(), scope_id, ThreadKind::kMain);
     array_buffer_sweeper()->EnsureFinished();
   }
+
+#ifdef VERIFY_HEAP
+  if (FLAG_verify_heap) {
+    // If heap verification is enabled, we want to ensure that sweeping is
+    // completed here, as it will be triggered from Heap::Verify anyway.
+    // In this way, sweeping finalization is accounted to the corresponding
+    // full GC cycle.
+    mark_compact_collector()->EnsureSweepingCompleted(
+        MarkCompactCollector::SweepingForcedFinalizationMode::kUnifiedHeap);
+
+    DCHECK(!mark_compact_collector()->sweeping_in_progress());
+    DCHECK_IMPLIES(
+        cpp_heap(),
+        !CppHeap::From(cpp_heap())->sweeper().IsSweepingInProgress());
+    DCHECK(!tracer()->IsSweepingInProgress());
+    // As sweeping is completed, there's no need to proceed with the rest of
+    // this method.
+    return;
+  }
+#endif  // VERIFY_HEAP
 
   // If sweeping is in progress and there are no sweeper tasks running, finish
   // the sweeping here, to avoid having to pause and resume during the young
