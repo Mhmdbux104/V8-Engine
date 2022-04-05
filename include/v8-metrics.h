@@ -28,6 +28,12 @@ struct GarbageCollectionPhases {
   int64_t weak_wall_clock_duration_in_us = -1;
 };
 
+struct GarbageCollectionIncrementalPhases {
+  int64_t mark_wall_clock_duration_in_us = -1;
+  int64_t mark_start_wall_clock_duration_in_us = -1;
+  int64_t sweep_wall_clock_duration_in_us = -1;
+};
+
 struct GarbageCollectionSizes {
   int64_t bytes_before = -1;
   int64_t bytes_after = -1;
@@ -42,7 +48,7 @@ struct GarbageCollectionFullCycle {
   GarbageCollectionPhases main_thread_cpp;
   GarbageCollectionPhases main_thread_atomic;
   GarbageCollectionPhases main_thread_atomic_cpp;
-  GarbageCollectionPhases main_thread_incremental;
+  GarbageCollectionIncrementalPhases main_thread_incremental;
   GarbageCollectionPhases main_thread_incremental_cpp;
   GarbageCollectionSizes objects;
   GarbageCollectionSizes objects_cpp;
