@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2a695d_2d7f08f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-05T13:34:44Z",
+      "side": 1,
+      "message": "I was first implementing the ImportValue built-in in C++. However, I didn\u0027t find a proper way to call the torque built-in PerformPromiseThen from C++ (unless we expose the built-in as a javascript built-in). So I stepped back and moved the implementation to CSA.\n\n\u003e Sorry we haven\u0027t been very clear on when to prefer C++ or CSA or Torque. We\u0027ll try to write up a document for external contributors soon.\n\nIt would be very helpful if there are manuals to pick the preferable course on implementing built-ins! I\u0027m looking forward to it :)",
+      "parentUuid": "298beec2_fe12be95",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9406627f_b0730570",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-01T22:20:11Z",
       "side": 1,
       "message": "What is this call doing? Why is `target` and `UndefinedConstant()` and `JSParameterCount(1)` passed to `CallBuiltin`?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67359bf_d05624b6",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-05T13:34:44Z",
+      "side": 1,
+      "message": "Sorry about the churn. I\u0027ve replaced this with a runtime call to `JSModuleNamespace::GetExport` as suggested below.",
+      "parentUuid": "9406627f_b0730570",
       "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cfbd80_b9338a55",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-05T13:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b8d879f_38def8d9",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 0
+      },
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91224800_cb59d179",
@@ -88,6 +148,24 @@
       "writtenOn": "2022-04-01T22:20:11Z",
       "side": 1,
       "message": "Is this the only addition from the hunk below?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3b0309_4caf7c60",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-05T13:34:44Z",
+      "side": 1,
+      "message": "For ModuleEmbedderData yes. I\u0027ve uploaded a patch to fix the wrong `context` in module evaluation.",
+      "parentUuid": "91224800_cb59d179",
       "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41626219_f13b9e36",
+        "filename": "src/runtime/runtime-shadow-realm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-05T13:34:44Z",
+      "side": 1,
+      "message": "I was under the wrong impression that the argument `context` of CallRuntime should switch the context. Uploaded a patch to fix this.",
+      "parentUuid": "b9e1a754_870e278b",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76fce4fb_731dc082",
@@ -122,6 +218,24 @@
       "writtenOn": "2022-04-01T22:20:11Z",
       "side": 1,
       "message": "Please add a test with a non-primitive return value.\n\nI\u0027d also like to see a test for the imported module being evaluated in the ShadowRealm, though not sure how to best do that. Ideas?",
+      "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b1bcac_a48cbe89",
+        "filename": "test/mjsunit/harmony/shadowrealm-importvalue.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-05T13:34:44Z",
+      "side": 1,
+      "message": "Done. Added globalThis mutation to the imported module, so that we can check that the module is evaluated in the ShadowRealm and not mutating the outer globalThis.",
+      "parentUuid": "76fce4fb_731dc082",
       "revId": "44b25b4e27dd90c734fb541c00cd863018071fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
