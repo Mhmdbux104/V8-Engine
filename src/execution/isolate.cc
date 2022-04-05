@@ -3745,7 +3745,7 @@ void Isolate::MaybeRemapEmbeddedBuiltinsIntoCodeRange() {
     return;
   }
   if (V8_ENABLE_NEAR_CODE_RANGE_BOOL &&
-      GetShortBuiltinsCallRegion().contains(heap_.code_region())) {
+      GetShortBuiltinsCallRegion().contains(heap_.code_region()) && false) {
     // The embedded builtins are within the pc-relative reach from the code
     // range, so there's no need to remap embedded builtins.
     return;
