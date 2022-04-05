@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f77444_046a3ea9",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "No need for this, the std::isfinite check below will already return false for NaN.",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7165c8_af122c0c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1909,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "No need for the explicit IsMinusZero check, the comparison with 0 already captures the -0 case.",
+      "range": {
+        "startLine": 1909,
+        "startChar": 25,
+        "endLine": 1909,
+        "endChar": 47
+      },
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de24bfa_02c4a2d8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2178,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "In the spec I\u0027m looking at, step 7 is a call to IsValidDuration.",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf2657c_ee68cdd0",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "Please observe C++ ordering convention here (f_minutes before out_minutes).",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda7a9de_fe6242a4",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "std::floor (here and below). Actually surprised this compiles, do you know why?",
+      "range": {
+        "startLine": 2714,
+        "startChar": 19,
+        "endLine": 2714,
+        "endChar": 24
+      },
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec26107a_210cef30",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "Did you double check this (are there tests?)?\n\nI\u0027m also not sure off the top of my head what happens when you combine a double and an int64 in an expression like this.",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c226d9_606173c8",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "Why 6?",
+      "range": {
+        "startLine": 2777,
+        "startChar": 53,
+        "endLine": 2777,
+        "endChar": 54
+      },
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612a10f5_a602157c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2787,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "Remove this, it\u0027s redundant with the above if-statement.",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72b24fd_7eabab86",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2818,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "Can we remove this now that this PR is merged?",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6aca11_3dbcfd33",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "I don\u0027t feel like these comments are helping me, since the operation that\u0027s being done is totally different than what the spec describes.\n\nThis is true wherever in this function there\u0027s a comment that refers to the string, since all the string-handling is inside the TemporalParser. Can you slim down the spec comments here?",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd6589fc_52bfef78",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2022-04-05T00:22:02Z",
+      "side": 1,
+      "message": "Please remove parentheses here to be consistent.",
+      "range": {
+        "startLine": 2871,
+        "startChar": 24,
+        "endLine": 2871,
+        "endChar": 41
+      },
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
