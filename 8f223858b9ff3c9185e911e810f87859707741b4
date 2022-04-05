@@ -39,6 +39,30 @@
       },
       "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08181afc_c6e82f25",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-05T22:34:05Z",
+      "side": 1,
+      "message": "The test is the main reason for waiting for the test262 roll. I added https://github.com/tc39/test262/pull/3460/files#diff-d89a87e8bb64041dec14dbe944237ded208053fe67dcc92803325e778c789153 to test262 and didn\u0027t want the exact same test duplicated (not that it\u0027s a big deal if it is...)",
+      "parentUuid": "c7f6de33_1fcba71e",
+      "range": {
+        "startLine": 80,
+        "startChar": 54,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
