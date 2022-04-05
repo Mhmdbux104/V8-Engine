@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc4a048_c237ecd9",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-05T16:41:08Z",
+      "side": 1,
+      "message": "Maybe for a next CL, you can add the V8_DEPRECATE_SOON macro.",
+      "parentUuid": "8f089f63_40bfa210",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 36
+      },
+      "revId": "561609cc26b6d1daa78c8114c8a8dcbcc313dcb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370697e3_3e3ddee4",
