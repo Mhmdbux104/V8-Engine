@@ -16,6 +16,23 @@
       "message": "Thanks for reviewing. Updated!",
       "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e67acf9d_57eb337f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-06T00:02:49Z",
+      "side": 1,
+      "message": "I\u0027m not very familiar with d8\u0027s implementation of the module map stuff. IIUC this struct exists to hold the ModuleEmbedderData, is that it?\n\ncbruni@ do you think you have time to take a look at the module map stuff here?",
+      "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
