@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81783679_208a10ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T16:39:36Z",
+      "side": 1,
+      "message": "Had to disable the barrier at the end of marking as resetting the bits for the barrier raced with the concurrent (parallel) marker checking for evacuation candidates.",
+      "revId": "e0a8fbdfd46bfb8befbe6f9a7bd802191f522830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
