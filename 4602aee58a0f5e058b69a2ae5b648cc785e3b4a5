@@ -22,6 +22,30 @@
       },
       "revId": "4602aee58a0f5e058b69a2ae5b648cc785e3b4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d02667_cc0d7202",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-06T08:21:20Z",
+      "side": 0,
+      "message": "Right. Full GC does 1) Evacuate and 2) UpdatePointers. We will sweep in 1) but only update pointers later in 2). So we need to keep OLD_TO_OLD around. We could just ignore OLD_TO_OLD here as well but the DCHECK here makes sense imho.",
+      "parentUuid": "cafc8ae8_09f3aab1",
+      "range": {
+        "startLine": 290,
+        "startChar": 18,
+        "endLine": 290,
+        "endChar": 28
+      },
+      "revId": "4602aee58a0f5e058b69a2ae5b648cc785e3b4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

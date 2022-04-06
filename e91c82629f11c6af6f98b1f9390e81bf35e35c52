@@ -56,6 +56,30 @@
       },
       "revId": "e91c82629f11c6af6f98b1f9390e81bf35e35c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90469f82_d89689f0",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-06T08:21:20Z",
+      "side": 1,
+      "message": "We remove slots in the update points phase of the full GC: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d4401 (this was untyped slots). For typed slots it happens here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d4456?q\u003dUpdateTypedPointers\u0026ss\u003dchromium%2Fchromium%2Fsrc. The Iterate method will drop the typed OLD_TO_OLD data structure when there are no slots left.",
+      "parentUuid": "4d982855_0ec741a3",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "e91c82629f11c6af6f98b1f9390e81bf35e35c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
