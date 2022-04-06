@@ -33,6 +33,24 @@
       "message": "len \u003d\u003d 0 indicated an error, so should check for this. (Otherwise, len contains the terminating null-byte, so it\u0027s always \u003e 0.)\n\nAlso, returning an std::string seems unnecessary because in the next step we copy it to a char array anyway. Why not returning a freshly allocated char array directly?\n\nSomething like:\nconst char* ConvertUtf16StringToUtf8(const wchar_t* str) {\n  // On Windows wchar_t must be a 16-bit value.\n  static_assert(sizeof(wchar_t) \u003d\u003d 2, \"wrong wchar_t size\");\n  int len \u003d\n      WideCharToMultiByte(CP_UTF8, 0, str, -1, nullptr, 0, nullptr, FALSE);\n  DCHECK_LT(0, len);\n  char* utf8_str \u003d new char[len+1];\n  WideCharToMultiByte(CP_UTF8, 0, str, -1, utf8_str, len, nullptr, FALSE);\n  return utf8_str;\n}",
       "revId": "aa787a393c51aac9b21555dc6c2aaf121c5ec03e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2c7fe0_ddd9588f",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4355,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-06T11:42:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4016c8f_25b354ac",
+      "revId": "aa787a393c51aac9b21555dc6c2aaf121c5ec03e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
