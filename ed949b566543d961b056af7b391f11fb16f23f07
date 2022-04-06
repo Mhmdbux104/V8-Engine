@@ -135,6 +135,30 @@
       },
       "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf9eab1_e90acb1e",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T07:57:13Z",
+      "side": 1,
+      "message": "We only perform the loop if new persistents for this heap are created. We do not perform the loop if new persistents to other heaps are created.\n\nIf a pre-finalizer creates a new object it is marked, so it does not get finalized.\n\nWhat I only see now though is that it shouldn\u0027t be possible to create a CTP to a different thread in this case because CTP always need to be created on the owning thread (as there\u0027s no real synchronization going on in the ctor).\n\nI was under the impression that the prefinalizer could allocate a new object with a CTP pointing somewhere else. This would be a bug.",
+      "parentUuid": "5e0da78c_f1a098eb",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
