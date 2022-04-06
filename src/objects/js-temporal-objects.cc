@@ -136,6 +136,9 @@ V8_WARN_UNUSED_RESULT Maybe<DateRecord> ParseTemporalDateString(
 // #sec-temporal-parsetemporaltimestring
 Maybe<TimeRecord> ParseTemporalTimeString(Isolate* isolate,
                                           Handle<String> iso_string);
+// #sec-temporal-parsetemporaldurationstring
+V8_WARN_UNUSED_RESULT Maybe<DurationRecord> ParseTemporalDurationString(
+    Isolate* isolate, Handle<String> iso_string);
 
 // #sec-temporal-parsetemporaltimezone
 V8_WARN_UNUSED_RESULT MaybeHandle<String> ParseTemporalTimeZone(
@@ -1900,6 +1903,39 @@ MaybeHandle<JSTemporalPlainDate> ToTemporalDate(Isolate* isolate,
                             calendar);
 }
 
+// #sec-isintegralnumber
+bool IsIntegralNumber(Isolate* isolate, Handle<Object> argument) {
+  // 1. If Type(argument) is not Number, return false.
+  if (!argument->IsNumber()) return false;
+  // 2. If argument is NaN, +∞𝔽, or -∞𝔽, return false.
+  double number = argument->Number();
+  if (!std::isfinite(number)) return false;
+  // 3. If floor(abs(ℝ(argument))) ≠ abs(ℝ(argument)), return false.
+  if (std::floor(std::abs(number)) != std::abs(number)) return false;
+  // 4. Return true.
+  return true;
+}
+
+// #sec-temporal-tointegerwithoutrounding
+Maybe<int64_t> ToIntegerWithoutRounding(Isolate* isolate,
+                                        Handle<Object> argument) {
+  // 1. Let number be ? ToNumber(argument).
+  Handle<Object> number;
+  ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+      isolate, number, Object::ToNumber(isolate, argument), Nothing<int64_t>());
+  // 2. If number is NaN, +0𝔽, or −0𝔽 return 0.
+  if (number->IsNaN() || number->Number() == 0) {
+    return Just(static_cast<int64_t>(0));
+  }
+  // 3. If IsIntegralNumber(number) is false, throw a RangeError exception.
+  if (!IsIntegralNumber(isolate, number)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<int64_t>());
+  }
+  // 4. Return ℝ(number).
+  return Just(NumberToInt64(*number));
+}
+
 }  // namespace
 
 namespace temporal {
@@ -2063,6 +2099,143 @@ MaybeHandle<JSTemporalPlainTime> ToTemporalTime(Isolate* isolate,
   return CreateTemporalTime(isolate, result.hour, result.minute, result.second,
                             result.millisecond, result.microsecond,
                             result.nanosecond);
+}
+
+// #sec-temporal-totemporaldurationrecord
+Maybe<DurationRecord> ToTemporalDurationRecord(
+    Isolate* isolate, Handle<Object> temporal_duration_like,
+    const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. If Type(temporalDurationLike) is not Object, then
+  if (!temporal_duration_like->IsJSReceiver()) {
+    // a. Let string be ? ToString(temporalDurationLike).
+    Handle<String> string;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, string, Object::ToString(isolate, temporal_duration_like),
+        Nothing<DurationRecord>());
+    // b. Let result be ? ParseTemporalDurationString(string).
+    return ParseTemporalDurationString(isolate, string);
+  }
+  // 2. If temporalDurationLike has an [[InitializedTemporalDuration]] internal
+  // slot, then
+  if (temporal_duration_like->IsJSTemporalDuration()) {
+    // a. Return the Record { [[Years]]: temporalDurationLike.[[Years]],
+    // [[Months]]: temporalDurationLike.[[Months]], [[Weeks]]:
+    // temporalDurationLike.[[Weeks]], [[Days]]: temporalDurationLike.[[Days]],
+    // [[Hours]]: temporalDurationLike.[[Hours]], [[Minutes]]:
+    // temporalDurationLike.[[Minutes]], [[Seconds]]:
+    // temporalDurationLike.[[Seconds]], [[Milliseconds]]:
+    // temporalDurationLike.[[Milliseconds]], [[Microseconds]]:
+    // temporalDurationLike.[[Microseconds]], [[Nanoseconds]]:
+    // temporalDurationLike.[[Nanoseconds]] }.
+    Handle<JSTemporalDuration> duration =
+        Handle<JSTemporalDuration>::cast(temporal_duration_like);
+    return Just(DurationRecord(
+        {NumberToInt64(duration->years()), NumberToInt64(duration->months()),
+         NumberToInt64(duration->weeks()), NumberToInt64(duration->days()),
+         NumberToInt64(duration->hours()), NumberToInt64(duration->minutes()),
+         NumberToInt64(duration->seconds()),
+         NumberToInt64(duration->milliseconds()),
+         NumberToInt64(duration->microseconds()),
+         NumberToInt64(duration->nanoseconds())}));
+  }
+  // 3. Let result be a new Record with all the internal slots given in the
+  // Internal Slot column in Table 7.
+  // 4. Let any be false.
+  bool any = false;
+
+  // 5. For each row of Table 7, except the header row, in table order, do
+  DurationRecord record;
+  Factory* factory = isolate->factory();
+  std::array<std::pair<Handle<String>, int64_t*>, 10> table7 = {
+      {{factory->days_string(), &record.days},
+       {factory->hours_string(), &record.hours},
+       {factory->microseconds_string(), &record.microseconds},
+       {factory->milliseconds_string(), &record.milliseconds},
+       {factory->minutes_string(), &record.minutes},
+       {factory->months_string(), &record.months},
+       {factory->nanoseconds_string(), &record.nanoseconds},
+       {factory->seconds_string(), &record.seconds},
+       {factory->weeks_string(), &record.weeks},
+       {factory->years_string(), &record.years}}};
+
+  for (const auto& row : table7) {
+    Handle<Object> val;
+    // a. Let prop be the Property value of the current row.
+    // b. Let val be ? Get(temporalDurationLike, prop).
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, val,
+        Object::GetPropertyOrElement(isolate, temporal_duration_like,
+                                     row.first),
+        Nothing<DurationRecord>());
+    // c. If val is undefined, then
+    if (val->IsUndefined()) {
+      // i. Set result's internal slot whose name is the Internal Slot
+      // value of the current row to 0.
+      *(row.second) = 0;
+      // d. Else,
+    } else {
+      // i. Set any to true.
+      any = true;
+      // ii. Let val be 𝔽(? ToIntegerWithoutRounding(val)).
+      Maybe<int64_t> maybe_integer = ToIntegerWithoutRounding(isolate, val);
+      MAYBE_RETURN(maybe_integer, Nothing<DurationRecord>());
+      // iii. Set result's field whose name is the Field Name value of the
+      // current row to val.
+      *(row.second) = maybe_integer.FromJust();
+    }
+  }
+
+  // 6. If any is false, then
+  if (!any) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_TYPE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  // 7. If ! IsValidDuration(result.[[Years]], result.[[Months]],
+  // result.[[Weeks]] result.[[Days]], result.[[Hours]], result.[[Minutes]],
+  // result.[[Seconds]], result.[[Milliseconds]], result.[[Microseconds]],
+  // result.[[Nanoseconds]]) is false, then
+  if (!IsValidDuration(isolate, {record.years, record.months, record.weeks,
+                                 record.days, record.hours, record.minutes,
+                                 record.seconds, record.milliseconds,
+                                 record.microseconds, record.nanoseconds})) {
+    // a. Throw a RangeError exception.
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  // 8. Return result.
+  return Just(record);
+}
+
+// #sec-temporal-totemporalduration
+MaybeHandle<JSTemporalDuration> ToTemporalDuration(Isolate* isolate,
+                                                   Handle<Object> item,
+                                                   const char* method_name) {
+  TEMPORAL_ENTER_FUNC();
+
+  DurationRecord result;
+  // 1. If Type(item) is Object and item has an [[InitializedTemporalDuration]]
+  // internal slot, then
+  if (item->IsJSTemporalDuration()) {
+    // a. Return item.
+    return Handle<JSTemporalDuration>::cast(item);
+  }
+  // 2. Let result be ? ToTemporalDurationRecord(item).
+  Maybe<DurationRecord> maybe_result =
+      ToTemporalDurationRecord(isolate, item, method_name);
+  MAYBE_RETURN(maybe_result, Handle<JSTemporalDuration>());
+  result = maybe_result.FromJust();
+
+  // 3. Return ? CreateTemporalDuration(result.[[Years]], result.[[Months]],
+  // result.[[Weeks]], result.[[Days]], result.[[Hours]], result.[[Minutes]],
+  // result.[[Seconds]], result.[[Milliseconds]], result.[[Microseconds]],
+  // result.[[Nanoseconds]]).
+  return CreateTemporalDuration(
+      isolate, result.years, result.months, result.weeks, result.days,
+      result.hours, result.minutes, result.seconds, result.milliseconds,
+      result.microseconds, result.nanoseconds);
 }
 
 // #sec-temporal-totemporaltimezone
@@ -2546,6 +2719,152 @@ MaybeHandle<BigInt> ParseTemporalInstant(Isolate* isolate,
                           BigInt::FromInt64(isolate, offset_nanoseconds));
 }
 
+// #sec-temporal-createdurationrecord
+Maybe<DurationRecord> CreateDurationRecord(Isolate* isolate,
+                                           const DurationRecord& duration) {
+  //   1. If ! IsValidDuration(years, months, weeks, days, hours, minutes,
+  //   seconds, milliseconds, microseconds, nanoseconds) is false, throw a
+  //   RangeError exception.
+  if (!IsValidDuration(isolate, duration)) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  // 2. Return the Record { [[Years]]: ℝ(𝔽(years)), [[Months]]: ℝ(𝔽(months)),
+  // [[Weeks]]: ℝ(𝔽(weeks)), [[Days]]: ℝ(𝔽(days)), [[Hours]]: ℝ(𝔽(hours)),
+  // [[Minutes]]: ℝ(𝔽(minutes)), [[Seconds]]: ℝ(𝔽(seconds)), [[Milliseconds]]:
+  // ℝ(𝔽(milliseconds)), [[Microseconds]]: ℝ(𝔽(microseconds)), [[Nanoseconds]]:
+  // ℝ(𝔽(nanoseconds)) }.
+  return Just(duration);
+}
+
+// Helper function to treat special value -1 that indicate empty string result
+// to 0.
+inline int64_t IfEmptyReturnZero(int64_t value) {
+  return value == -1 ? 0 : value;
+}
+
+// #sec-temporal-parsetemporaldurationstring
+Maybe<DurationRecord> ParseTemporalDurationString(Isolate* isolate,
+                                                  Handle<String> iso_string) {
+  TEMPORAL_ENTER_FUNC();
+
+  // 1. Let duration be ParseText(StringToCodePoints(isoString),
+  // TemporalDurationString).
+  // 2. If duration is a List of errors, throw a RangeError exception.
+  // 3. Let each of sign, years, months, weeks, days, hours, fHours, minutes,
+  // fMinutes, seconds, and fSeconds be the source text matched by the
+  // respective Sign, DurationYears, DurationMonths, DurationWeeks,
+  // DurationDays, DurationWholeHours, DurationHoursFraction,
+  // DurationWholeMinutes, DurationMinutesFraction, DurationWholeSeconds, and
+  // DurationSecondsFraction Parse Node enclosed by duration, or an empty
+  // sequence of code points if not present.
+  Maybe<ParsedISO8601Duration> maybe_parsed =
+      TemporalParser::ParseTemporalDurationString(isolate, iso_string);
+  if (maybe_parsed.IsNothing()) {
+    THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                 Nothing<DurationRecord>());
+  }
+  ParsedISO8601Duration parsed = maybe_parsed.FromJust();
+  // 4. Let yearsMV be ! ToIntegerOrInfinity(CodePointsToString(years)).
+  double years_mv = IfEmptyReturnZero(parsed.years);
+  // 5. Let monthsMV be ! ToIntegerOrInfinity(CodePointsToString(months)).
+  double months_mv = IfEmptyReturnZero(parsed.months);
+  // 6. Let weeksMV be ! ToIntegerOrInfinity(CodePointsToString(weeks)).
+  double weeks_mv = IfEmptyReturnZero(parsed.weeks);
+  // 7. Let daysMV be ! ToIntegerOrInfinity(CodePointsToString(days)).
+  double days_mv = IfEmptyReturnZero(parsed.days);
+  // 8. Let hoursMV be ! ToIntegerOrInfinity(CodePointsToString(hours)).
+  double hours_mv = IfEmptyReturnZero(parsed.whole_hours);
+  // 9. If fHours is not empty, then
+  double minutes_mv;
+  if (parsed.hours_fraction != -1) {
+    // a. If any of minutes, fMinutes, seconds, fSeconds is not empty, throw a
+    // RangeError exception.
+    if (parsed.whole_minutes != -1 || parsed.minutes_fraction != -1 ||
+        parsed.whole_seconds != -1 || parsed.seconds_fraction != -1) {
+      THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                   NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                   Nothing<DurationRecord>());
+    }
+    // b. Let fHoursDigits be the substring of CodePointsToString(fHours)
+    // from 1. c. Let fHoursScale be the length of fHoursDigits. d. Let
+    // minutesMV be ! ToIntegerOrInfinity(fHoursDigits) / 10^fHoursScale × 60.
+    minutes_mv = IfEmptyReturnZero(parsed.hours_fraction) * 60.0 / 1e9;
+    // 10. Else,
+  } else {
+    // a. Let minutesMV be ! ToIntegerOrInfinity(CodePointsToString(minutes)).
+    minutes_mv = IfEmptyReturnZero(parsed.whole_minutes);
+  }
+  double seconds_mv;
+  // 11. If fMinutes is not empty, then
+  if (parsed.minutes_fraction != -1) {
+    // a. If any of seconds, fSeconds is not empty, throw a RangeError
+    // exception.
+    if (parsed.whole_seconds != -1 || parsed.seconds_fraction != -1) {
+      THROW_NEW_ERROR_RETURN_VALUE(isolate,
+                                   NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
+                                   Nothing<DurationRecord>());
+    }
+    // b. Let fMinutesDigits be the substring of CodePointsToString(fMinutes)
+    // from 1. c. Let fMinutesScale be the length of fMinutesDigits. d. Let
+    // secondsMV be ! ToIntegerOrInfinity(fMinutesDigits) / 10^fMinutesScale
+    // × 60.
+    seconds_mv = IfEmptyReturnZero(parsed.minutes_fraction) * 60.0 / 1e9;
+    // 12. Else if seconds is not empty, then
+  } else if (parsed.whole_seconds != -1) {
+    // a. Let secondsMV be ! ToIntegerOrInfinity(CodePointsToString(seconds)).
+    seconds_mv = parsed.whole_seconds;
+    // 13. Else,
+  } else {
+    // a. Let secondsMV be remainder(minutesMV, 1) × 60.
+    seconds_mv = (minutes_mv - std::floor(minutes_mv)) * 60.0;
+  }
+  double milliseconds_mv;
+  // 14. If fSeconds is not empty, then
+  if (parsed.seconds_fraction != -1) {
+    // a. Let fSecondsDigits be the substring of CodePointsToString(fSeconds)
+    // from 1. b. Let fSecondsScale be the length of fSecondsDigits. c. Let
+    // millisecondsMV be ! ToIntegerOrInfinity(fSecondsDigits) /
+    // 10^fSecondsScale × 1000.
+    milliseconds_mv = IfEmptyReturnZero(parsed.seconds_fraction) * 1000.0 / 1e9;
+    // 15. Else,
+  } else {
+    // a. Let millisecondsMV be remainder(secondsMV, 1) × 1000.
+    milliseconds_mv = (seconds_mv - std::floor(seconds_mv)) * 1000.0;
+  }
+  // 16. Let microsecondsMV be remainder(millisecondsMV, 1) × 1000.
+  double microseconds_mv =
+      (milliseconds_mv - std::floor(milliseconds_mv)) * 1000.0;
+  // 17. Let nanosecondsMV be remainder(microsecondsMV, 1) × 1000.
+  double nanoseconds_mv =
+      (microseconds_mv - std::floor(microseconds_mv)) * 1000.0;
+  // 18. If sign contains the code point 0x002D (HYPHEN-MINUS) or 0x2212 (MINUS
+  // SIGN), then a. Let factor be −1.
+  // 19. Else,
+  // a. Let factor be 1.
+  int64_t factor = parsed.sign;
+
+  // 20. Return ? CreateDurationRecord(yearsMV × factor, monthsMV × factor,
+  // weeksMV × factor, daysMV × factor, hoursMV × factor, floor(minutesMV) ×
+  // factor, floor(secondsMV) × factor, floor(millisecondsMV) × factor,
+  // floor(microsecondsMV) × factor, floor(nanosecondsMV) × factor).
+
+  // Note, we use round instead of floor for nanoseconds, which is differ from
+  // spec, to avoid precision lost.
+  // See https://github.com/tc39/proposal-temporal/issues/2127
+  return CreateDurationRecord(
+      isolate, {static_cast<int64_t>(years_mv * factor),
+                static_cast<int64_t>(months_mv * factor),
+                static_cast<int64_t>(weeks_mv * factor),
+                static_cast<int64_t>(days_mv * factor),
+                static_cast<int64_t>(hours_mv * factor),
+                static_cast<int64_t>(std::floor(minutes_mv) * factor),
+                static_cast<int64_t>(std::floor(seconds_mv) * factor),
+                static_cast<int64_t>(std::floor(milliseconds_mv) * factor),
+                static_cast<int64_t>(std::floor(microseconds_mv) * factor),
+                static_cast<int64_t>(std::round(nanoseconds_mv) * factor)});
+}
+
 // #sec-temporal-parsetemporaltimezonestring
 Maybe<TimeZoneRecord> ParseTemporalTimeZoneString(Isolate* isolate,
                                                   Handle<String> iso_string) {
@@ -2937,11 +3256,11 @@ Maybe<int64_t> GetOffsetNanosecondsFor(Isolate* isolate,
 
   // 5. If ! IsIntegralNumber(offsetNanoseconds) is false, throw a RangeError
   // exception.
-  double offset_nanoseconds = offset_nanoseconds_obj->Number();
-  if ((offset_nanoseconds - std::floor(offset_nanoseconds) != 0)) {
+  if (!IsIntegralNumber(isolate, offset_nanoseconds_obj)) {
     THROW_NEW_ERROR_RETURN_VALUE(isolate, NEW_TEMPORAL_INVALD_ARG_RANGE_ERROR(),
                                  Nothing<int64_t>());
   }
+  double offset_nanoseconds = offset_nanoseconds_obj->Number();
 
   // 6. Set offsetNanoseconds to ℝ(offsetNanoseconds).
   int64_t offset_nanoseconds_int = static_cast<int64_t>(offset_nanoseconds);
@@ -4596,80 +4915,85 @@ MaybeHandle<JSTemporalDuration> JSTemporalDuration::Constructor(
                                      method_name)),
                     JSTemporalDuration);
   }
-  // 2. Let y be ? ToIntegerThrowOnInfinity(years).
-  Handle<Object> number_years;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_years,
-                             ToIntegerThrowOnInfinity(isolate, years),
-                             JSTemporalDuration);
-  int64_t y = NumberToInt64(*number_years);
+  // 2. Let y be ? ToIntegerWithoutRounding(years).
+  Maybe<int64_t> maybe_y = ToIntegerWithoutRounding(isolate, years);
+  MAYBE_RETURN(maybe_y, Handle<JSTemporalDuration>());
+  int64_t y = maybe_y.FromJust();
 
-  // 3. Let mo be ? ToIntegerThrowOnInfinity(months).
-  Handle<Object> number_months;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_months,
-                             ToIntegerThrowOnInfinity(isolate, months),
-                             JSTemporalDuration);
-  int64_t mo = NumberToInt64(*number_months);
+  // 3. Let mo be ? ToIntegerWithoutRounding(months).
+  Maybe<int64_t> maybe_mo = ToIntegerWithoutRounding(isolate, months);
+  MAYBE_RETURN(maybe_mo, Handle<JSTemporalDuration>());
+  int64_t mo = maybe_mo.FromJust();
 
-  // 4. Let w be ? ToIntegerThrowOnInfinity(weeks).
-  Handle<Object> number_weeks;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_weeks,
-                             ToIntegerThrowOnInfinity(isolate, weeks),
-                             JSTemporalDuration);
-  int64_t w = NumberToInt64(*number_weeks);
+  // 4. Let w be ? ToIntegerWithoutRounding(weeks).
+  Maybe<int64_t> maybe_w = ToIntegerWithoutRounding(isolate, weeks);
+  MAYBE_RETURN(maybe_w, Handle<JSTemporalDuration>());
+  int64_t w = maybe_w.FromJust();
 
-  // 5. Let d be ? ToIntegerThrowOnInfinity(days).
-  Handle<Object> number_days;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_days,
-                             ToIntegerThrowOnInfinity(isolate, days),
-                             JSTemporalDuration);
-  int64_t d = NumberToInt64(*number_days);
+  // 5. Let d be ? ToIntegerWithoutRounding(days).
+  Maybe<int64_t> maybe_d = ToIntegerWithoutRounding(isolate, days);
+  MAYBE_RETURN(maybe_d, Handle<JSTemporalDuration>());
+  int64_t d = maybe_d.FromJust();
 
-  // 6. Let h be ? ToIntegerThrowOnInfinity(hours).
-  Handle<Object> number_hours;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_hours,
-                             ToIntegerThrowOnInfinity(isolate, hours),
-                             JSTemporalDuration);
-  int64_t h = NumberToInt64(*number_hours);
+  // 6. Let h be ? ToIntegerWithoutRounding(hours).
+  Maybe<int64_t> maybe_h = ToIntegerWithoutRounding(isolate, hours);
+  MAYBE_RETURN(maybe_h, Handle<JSTemporalDuration>());
+  int64_t h = maybe_h.FromJust();
 
-  // 7. Let m be ? ToIntegerThrowOnInfinity(minutes).
-  Handle<Object> number_minutes;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_minutes,
-                             ToIntegerThrowOnInfinity(isolate, minutes),
-                             JSTemporalDuration);
-  int64_t m = NumberToInt64(*number_minutes);
+  // 7. Let m be ? ToIntegerWithoutRounding(minutes).
+  Maybe<int64_t> maybe_m = ToIntegerWithoutRounding(isolate, minutes);
+  MAYBE_RETURN(maybe_m, Handle<JSTemporalDuration>());
+  int64_t m = maybe_m.FromJust();
 
-  // 8. Let s be ? ToIntegerThrowOnInfinity(seconds).
-  Handle<Object> number_seconds;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_seconds,
-                             ToIntegerThrowOnInfinity(isolate, seconds),
-                             JSTemporalDuration);
-  int64_t s = NumberToInt64(*number_seconds);
+  // 8. Let s be ? ToIntegerWithoutRounding(seconds).
+  Maybe<int64_t> maybe_s = ToIntegerWithoutRounding(isolate, seconds);
+  MAYBE_RETURN(maybe_s, Handle<JSTemporalDuration>());
+  int64_t s = maybe_s.FromJust();
 
-  // 9. Let ms be ? ToIntegerThrowOnInfinity(milliseconds).
-  Handle<Object> number_milliseconds;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_milliseconds,
-                             ToIntegerThrowOnInfinity(isolate, milliseconds),
-                             JSTemporalDuration);
-  int64_t ms = NumberToInt64(*number_milliseconds);
+  // 9. Let ms be ? ToIntegerWithoutRounding(milliseconds).
+  Maybe<int64_t> maybe_ms = ToIntegerWithoutRounding(isolate, milliseconds);
+  MAYBE_RETURN(maybe_ms, Handle<JSTemporalDuration>());
+  int64_t ms = maybe_ms.FromJust();
 
-  // 10. Let mis be ? ToIntegerThrowOnInfinity(microseconds).
-  Handle<Object> number_microseconds;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_microseconds,
-                             ToIntegerThrowOnInfinity(isolate, microseconds),
-                             JSTemporalDuration);
-  int64_t mis = NumberToInt64(*number_microseconds);
+  // 10. Let ns be ? ToIntegerWithoutRounding(microseconds).
+  Maybe<int64_t> maybe_mis = ToIntegerWithoutRounding(isolate, microseconds);
+  MAYBE_RETURN(maybe_mis, Handle<JSTemporalDuration>());
+  int64_t mis = maybe_mis.FromJust();
 
-  // 11. Let ns be ? ToIntegerThrowOnInfinity(nanoseconds).
-  Handle<Object> number_nanoseconds;
-  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_nanoseconds,
-                             ToIntegerThrowOnInfinity(isolate, nanoseconds),
-                             JSTemporalDuration);
-  int64_t ns = NumberToInt64(*number_nanoseconds);
+  // 11. Let ns be ? ToIntegerWithoutRounding(nanoseconds).
+  Maybe<int64_t> maybe_ns = ToIntegerWithoutRounding(isolate, nanoseconds);
+  MAYBE_RETURN(maybe_ns, Handle<JSTemporalDuration>());
+  int64_t ns = maybe_ns.FromJust();
 
   // 12. Return ? CreateTemporalDuration(y, mo, w, d, h, m, s, ms, mis, ns,
   // NewTarget).
   return CreateTemporalDuration(isolate, target, new_target, y, mo, w, d, h, m,
                                 s, ms, mis, ns);
+}
+
+// #sec-temporal.duration.from
+MaybeHandle<JSTemporalDuration> JSTemporalDuration::From(Isolate* isolate,
+                                                         Handle<Object> item) {
+  //  1. If Type(item) is Object and item has an [[InitializedTemporalDuration]]
+  //  internal slot, then
+  if (item->IsJSTemporalDuration()) {
+    // a. Return ? CreateTemporalDuration(item.[[Years]], item.[[Months]],
+    // item.[[Weeks]], item.[[Days]], item.[[Hours]], item.[[Minutes]],
+    // item.[[Seconds]], item.[[Milliseconds]], item.[[Microseconds]],
+    // item.[[Nanoseconds]]).
+    Handle<JSTemporalDuration> duration =
+        Handle<JSTemporalDuration>::cast(item);
+    return CreateTemporalDuration(
+        isolate, NumberToInt64(duration->years()),
+        NumberToInt64(duration->months()), NumberToInt64(duration->weeks()),
+        NumberToInt64(duration->days()), NumberToInt64(duration->hours()),
+        NumberToInt64(duration->minutes()), NumberToInt64(duration->seconds()),
+        NumberToInt64(duration->milliseconds()),
+        NumberToInt64(duration->microseconds()),
+        NumberToInt64(duration->nanoseconds()));
+  }
+  // 2. Return ? ToTemporalDuration(item).
+  return temporal::ToTemporalDuration(isolate, item, "Temporal.Duration.from");
 }
 
 // #sec-get-temporal.duration.prototype.sign
