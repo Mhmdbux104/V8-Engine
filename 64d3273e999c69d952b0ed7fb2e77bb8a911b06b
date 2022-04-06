@@ -87,6 +87,30 @@
       },
       "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e40afd_3c2f395a",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T10:44:44Z",
+      "side": 1,
+      "message": "So this made me dive down a bit of a rabbit hole. I ended up having to change this to share the same TestPlatform between all runs to make both cppgc_unittests and v8\u0027s unittests happy.\n\nUnfortunately, this kind of shows that this whole CL is a bit of a fiction; the newly added WithDefaultPlatformMixin means that the V8 unittests runner doesn\u0027t actually allow multiple tests to run (same as the old cctest issue). I\u0027m a bit concerned about this footgun, and it makes me question this whole CL.",
+      "parentUuid": "ff56e118_b3e4ecae",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
