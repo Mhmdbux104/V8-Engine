@@ -111,6 +111,30 @@
       },
       "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e0da78c_f1a098eb",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-06T07:40:47Z",
+      "side": 1,
+      "message": "Yes, but why is that not resolved by the unmarking you added above?\nAny black allocations would be unmarked and then it\u0027s equivalent to any other allocation in a finalzier.",
+      "parentUuid": "bbe265e3_68d65baf",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
