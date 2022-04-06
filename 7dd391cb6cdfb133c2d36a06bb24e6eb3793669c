@@ -16,6 +16,24 @@
       "message": "Is there a reason these comments were removed? They seem useful to me.",
       "revId": "7dd391cb6cdfb133c2d36a06bb24e6eb3793669c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2a3f0e_d8d52fcc",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-06T10:20:20Z",
+      "side": 0,
+      "message": "I think they don\u0027t add much since they\u0027re spelled out sentences for variable names and the variables are initialized in-place (aka you have the type right there)\n\nAdded:  // Variables for tracking of \u0027current-time\u0027 log entries:",
+      "parentUuid": "ce23a79a_78fbbcf5",
+      "revId": "7dd391cb6cdfb133c2d36a06bb24e6eb3793669c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
