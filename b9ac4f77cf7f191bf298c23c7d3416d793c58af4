@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ac7ba7_c9cd6ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-06T07:38:54Z",
+      "side": 1,
+      "message": "Sorry for the slow review. LGTM",
+      "revId": "b9ac4f77cf7f191bf298c23c7d3416d793c58af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a30ab08_da66618a",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-06T07:38:54Z",
+      "side": 1,
+      "message": "Should this use the AVX_CMP_P macro below to instantiate the cmp byte for more uniformity?",
+      "range": {
+        "startLine": 1644,
+        "startChar": 4,
+        "endLine": 1644,
+        "endChar": 27
+      },
+      "revId": "b9ac4f77cf7f191bf298c23c7d3416d793c58af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
