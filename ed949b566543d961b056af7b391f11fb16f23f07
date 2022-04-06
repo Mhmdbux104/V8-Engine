@@ -207,6 +207,30 @@
       },
       "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4491415_0a835ae0",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-06T09:53:34Z",
+      "side": 1,
+      "message": "As discussed offline, I now understand the issue you\u0027re referring to but I believe it\u0027s not a young gen or a prefinalizer issue. We can already have that now if we allocate in a finalizer. We should probably just keep doing iterations as long as we\u0027ve allocated anything after marking.",
+      "parentUuid": "cff9a271_5975455e",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
