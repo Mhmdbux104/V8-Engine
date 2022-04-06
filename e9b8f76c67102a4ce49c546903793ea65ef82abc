@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f918714e_1daec408",
+        "filename": "src/execution/loong64/simulator-loong64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2117,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-06T09:30:44Z",
+      "side": 1,
+      "message": "Please avoid magic values like `+ 4`. Can we abstract that a little better, either with STATIC_ASSERTED local static named constant; or even better, a helper function that does the right thing (and checks)?",
+      "revId": "e9b8f76c67102a4ce49c546903793ea65ef82abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8137df21_77264acd",
+        "filename": "src/execution/mips64/simulator-mips64.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2308,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-06T09:30:44Z",
+      "side": 1,
+      "message": "same for this `+ 12`",
+      "revId": "e9b8f76c67102a4ce49c546903793ea65ef82abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
