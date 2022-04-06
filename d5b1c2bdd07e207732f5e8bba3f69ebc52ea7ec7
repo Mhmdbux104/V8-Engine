@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0615aae8_6aa03fa8",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-06T17:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f5e9cab_f622f079",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "875a4899_072c53ef",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aacdb3_34f91bc7",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-06T17:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "875a4899_072c53ef",
+      "range": {
+        "startLine": 278,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 73
+      },
+      "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a38427_b42dd76f",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-04-06T08:46:36Z",
       "side": 1,
       "message": "nit: let\u0027s make this one return the new ModuleEmbedderData directly, this should simplify the call-site",
+      "range": {
+        "startLine": 727,
+        "startChar": 5,
+        "endLine": 727,
+        "endChar": 33
+      },
+      "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c33af70_c44eb1ce",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-06T17:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a38427_b42dd76f",
       "range": {
         "startLine": 727,
         "startChar": 5,
@@ -135,6 +207,24 @@
       "side": 1,
       "message": "What\u0027s the final purpose of ShadowRealmData?\n\nI presume you currently only use this to manage the lifetime of ShadowRealmData objects. Though none of the fields are accessed?",
       "parentUuid": "e67acf9d_57eb337f",
+      "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de13580_002ad0c2",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-06T17:39:49Z",
+      "side": 1,
+      "message": "Yes, it\u0027s used to manage the lifetime of ModuleEmbedderData of the shadow realm\u0027s context.\n\nThe context of shadow realm\u0027s is not managed by d8, so we have to release the ModuleEmbedderData when the shadow realm is going to be gc-ed in WeakCallback.",
+      "parentUuid": "1d520735_17ad3450",
       "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
