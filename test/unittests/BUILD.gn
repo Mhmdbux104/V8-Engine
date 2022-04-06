@@ -361,6 +361,7 @@ v8_source_set("unittests_sources") {
     "libplatform/default-platform-unittest.cc",
     "libplatform/default-worker-threads-task-runner-unittest.cc",
     "libplatform/task-queue-unittest.cc",
+    "libplatform/tracing-unittest.cc",
     "libplatform/worker-thread-unittest.cc",
     "logging/counters-unittest.cc",
     "numbers/bigint-unittest.cc",
