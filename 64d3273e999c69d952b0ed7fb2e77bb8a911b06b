@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ced698d_2385bf10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T08:39:00Z",
+      "side": 1,
+      "message": "Thanks, one more question which we can also resolve offline",
+      "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d5a308_e2a5d4a7",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T08:39:00Z",
+      "side": 1,
+      "message": "Sorry for being picky here but `*/cppgc/*` was designed to be able to run without V8\u0027s platform.\n\nWhy do we need to initialize V8 here and not just reuse `TestWithPlatform::platform_`?",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
