@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94cad850_5c9265cb",
+        "filename": "src/objects/js-array-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-06T13:08:30Z",
+      "side": 0,
+      "message": "JSArray should never have typed array elements, so this func doesn\u0027t look like it\u0027s very useful any more...",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 41
+      },
+      "revId": "519267b325286829682211ebce99b9a09a473963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
