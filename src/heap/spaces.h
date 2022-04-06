@@ -311,6 +311,24 @@ class Page : public MemoryChunk {
 
   ActiveSystemPages* active_system_pages() { return &active_system_pages_; }
 
+  template <RememberedSetType remembered_set>
+  void ClearInvalidTypedSlots(const std::map<uint32_t, uint32_t>& ranges) {
+    TypedSlotSet* typed_slot_set = this->typed_slot_set<remembered_set>();
+    if (typed_slot_set != nullptr) {
+      typed_slot_set->ClearInvalidSlots(ranges);
+    }
+  }
+
+  template <RememberedSetType remembered_set>
+  void AssertNoInvalidTypedSlots(const std::map<uint32_t, uint32_t>& ranges) {
+#if DEBUG
+    TypedSlotSet* typed_slot_set = this->typed_slot_set<OLD_TO_OLD>();
+    if (typed_slot_set != nullptr) {
+      typed_slot_set->AssertNoInvalidSlots(ranges);
+    }
+#endif  // DEBUG
+  }
+
  private:
   friend class MemoryAllocator;
 };
