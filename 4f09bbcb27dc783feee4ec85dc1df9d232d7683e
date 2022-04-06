@@ -16,6 +16,23 @@
       "message": "Oops, looks like I forgot to update the local test expectations. PTAL again Marja, thank you.",
       "revId": "4f09bbcb27dc783feee4ec85dc1df9d232d7683e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1815749d_e54a06e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-06T06:31:30Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "4f09bbcb27dc783feee4ec85dc1df9d232d7683e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -63,6 +63,30 @@
       },
       "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce3089e_999f47d8",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-06T06:31:30Z",
+      "side": 1,
+      "message": "Seeing now that some V8 tests indeed failed... I\u0027m much less concerned now 😊",
+      "parentUuid": "08181afc_c6e82f25",
+      "range": {
+        "startLine": 80,
+        "startChar": 54,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "8f223858b9ff3c9185e911e810f87859707741b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
