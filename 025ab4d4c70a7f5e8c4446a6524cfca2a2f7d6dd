@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f24d57b_69619088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2022-04-06T17:32:28Z",
+      "side": 1,
+      "message": "(Hrm, not sure why CQ+2 didn\u0027t work. Trying that again...)",
+      "revId": "025ab4d4c70a7f5e8c4446a6524cfca2a2f7d6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
