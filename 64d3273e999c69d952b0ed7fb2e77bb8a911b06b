@@ -39,6 +39,30 @@
       },
       "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78612f0a_db07e36f",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T08:42:49Z",
+      "side": 1,
+      "message": "Because of this: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/tracing/trace-event.cc;l\u003d20;drc\u003de101c057af71c88e79256c31eab10b88466809e9\n\nwhich is called via this: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/stats-collector.h;l\u003d433;drc\u003d7fb345a0da63049b102e1c0bcdc8d7831110e324",
+      "parentUuid": "13d5a308_e2a5d4a7",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
