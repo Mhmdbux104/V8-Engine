@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c001c529_bd9d29f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T15:58:08Z",
+      "side": 1,
+      "message": "I\u0027m on a mission to remove SetPlatformForTesting 😊",
+      "revId": "a5eaa147c06a68acd6b84d7a11dbfb924a7162f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
