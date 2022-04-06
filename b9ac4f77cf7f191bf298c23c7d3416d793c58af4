@@ -39,6 +39,30 @@
       },
       "revId": "b9ac4f77cf7f191bf298c23c7d3416d793c58af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d734fd_c135fb09",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1644,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-06T08:45:55Z",
+      "side": 1,
+      "message": "That macro generates a vcmpps instruction, whereas we need a vcmpss. Once we need more variants of the vcmpss (not only for eq), we can introduce another macro for that.",
+      "parentUuid": "6a30ab08_da66618a",
+      "range": {
+        "startLine": 1644,
+        "startChar": 4,
+        "endLine": 1644,
+        "endChar": 27
+      },
+      "revId": "b9ac4f77cf7f191bf298c23c7d3416d793c58af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
