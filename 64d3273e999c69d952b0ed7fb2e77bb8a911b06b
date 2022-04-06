@@ -63,6 +63,30 @@
       },
       "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff56e118_b3e4ecae",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T08:47:54Z",
+      "side": 1,
+      "message": "Ah... trace-event is wonderful because it relies on having an `Isolate` around. It\u0027s branched on for stand-alone cppgc.\n\nI think this would do the trick:\n```\n#if !CPPGC_IS_STANDALONE\nv8::*\n#endif  // !CPPGC_IS_STANDALONE\n```\n\nThat should allow building `cppgc_unittests` (gn arg: `cppgc_is_standalone \u003d true`) but also allow running as part of the V8 `unittests` when building through V8.",
+      "parentUuid": "78612f0a_db07e36f",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
