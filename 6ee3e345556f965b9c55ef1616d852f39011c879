@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c321f82b_20b17571",
+        "filename": "tools/testrunner/local/command.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-06T10:03:50Z",
+      "side": 1,
+      "message": "What I meant is: There was no printing before this CL. Why did you add it in the first place?",
+      "parentUuid": "7a9c9082_c8ecbad8",
+      "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30429d9c_31680c20",
         "filename": "tools/testrunner/testproc/progress.py",
         "patchSetId": 9
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "The output may have some characters which the current `sys.stdout.encoding` cannot encode. E.g., although the `sys.stdout.encoding` should be utf8 in python3 on windows, it will use the ANSI code page to encode the output when the standard IO is redirected or piped. In that situation, `sys.stdout.encoding` will be the default ANSI code page encoding, which may not encode the output. So I add the check to manually encode the text to cp1251 with ignoring the encoding errors here too.",
       "parentUuid": "30429d9c_31680c20",
+      "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a115da_e72a3a99",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-06T10:03:50Z",
+      "side": 1,
+      "message": "Yes, ignoring errors is fine, what worries me is\n1) the hard-coded \u0027cp1252\u0027, and\n2) the Windows-specific code.\n\nIt sounds like both can be fixed by always encoding according to sys.stdout.encoding (and ignoring errors).",
+      "parentUuid": "011617b9_aba21cd1",
       "revId": "6ee3e345556f965b9c55ef1616d852f39011c879",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
