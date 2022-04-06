@@ -16,6 +16,23 @@
       "message": "LGTM (I don\u0027t have permission to vote though)",
       "revId": "5fd6fee3781bc2d29c374aa65909c938a073492d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b8ed00_9db94c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-06T15:26:19Z",
+      "side": 1,
+      "message": "Friendly ping @Tobias, @Leszek: Is there anything else you would like me to address before landing this?",
+      "revId": "5fd6fee3781bc2d29c374aa65909c938a073492d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
