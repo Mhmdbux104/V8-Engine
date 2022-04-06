@@ -39,6 +39,30 @@
       },
       "revId": "f3722b09a3077eceebc237d929ed36d10d3cf2f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a34f2af_afb982a4",
+        "filename": "src/runtime/runtime-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-06T08:12:44Z",
+      "side": 1,
+      "message": "Yup - I initially had a slightly different impl that disables concurrency when the flag was set, the motivation for this change was more obvious then.",
+      "parentUuid": "816810d0_235bde27",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "f3722b09a3077eceebc237d929ed36d10d3cf2f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
