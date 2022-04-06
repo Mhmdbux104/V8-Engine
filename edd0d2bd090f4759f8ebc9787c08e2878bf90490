@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a734542_166057b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-06T12:25:46Z",
+      "side": 1,
+      "message": "That said: I support someone fully owning it and adding it. But our team might not commit to keeping this working and maintaining it.",
+      "parentUuid": "38ae5fb3_39eb18ab",
+      "revId": "edd0d2bd090f4759f8ebc9787c08e2878bf90490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf25c948_26c6c1ae",
