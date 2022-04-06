@@ -2940,10 +2940,22 @@ IGNITION_HANDLER(GetIterator, InterpreterAssembler) {
   TNode<TaggedIndex> load_slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<TaggedIndex> call_slot = BytecodeOperandIdxTaggedIndex(2);
 
-  TNode<Object> iterator =
-      CallBuiltin(Builtin::kGetIteratorWithFeedback, context, receiver,
-                  load_slot, call_slot, feedback_vector);
+  Label if_not_array(this);
+  Label end(this);
+  GotoIf(TaggedIsSmi(receiver), &if_not_array);
+  GotoIfNot(IsJSArray(TNode<HeapObject>::UncheckedCast(receiver)),
+            &if_not_array);
+  GotoIf(IsArrayIteratorProtectorCellInvalid(), &if_not_array);
+  TNode<Object> iterator = CreateArrayIterator(
+      LoadNativeContext(context), TNode<JSArray>::UncheckedCast(receiver),
+      IterationKind::kValues);
   SetAccumulator(iterator);
+  Goto(&end);
+  Bind(&if_not_array);
+  iterator = CallBuiltin(Builtin::kGetIteratorWithFeedback, context, receiver,
+                         load_slot, call_slot, feedback_vector);
+  SetAccumulator(iterator);
+  Bind(&end);
   Dispatch();
 }
 
