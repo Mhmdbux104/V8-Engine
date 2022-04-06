@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "include/v8-initialization.h"
 #include "src/heap/cppgc/object-allocator.h"
 #include "test/unittests/heap/cppgc/test-platform.h"
 
@@ -20,10 +21,16 @@ std::shared_ptr<TestPlatform> TestWithPlatform::platform_;
 void TestWithPlatform::SetUpTestSuite() {
   platform_ = std::make_unique<TestPlatform>(
       std::make_unique<DelegatingTracingController>());
+  v8::V8::InitializePlatform(platform_->GetV8Platform());
+  cppgc::InitializeProcess(platform_->GetPageAllocator());
+  v8::V8::Initialize();
 }
 
 // static
 void TestWithPlatform::TearDownTestSuite() {
+  v8::V8::Dispose();
+  cppgc::ShutdownProcess();
+  v8::V8::DisposePlatform();
   platform_.reset();
 }
 
