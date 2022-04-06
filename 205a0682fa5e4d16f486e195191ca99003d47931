@@ -33,6 +33,24 @@
       "message": "What was the issue and why do we need to finish Oilpan concurrent marking explicitly?",
       "revId": "205a0682fa5e4d16f486e195191ca99003d47931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163389c3_9684e399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T07:59:09Z",
+      "side": 1,
+      "message": "\u003e What was the issue and why do we need to finish Oilpan concurrent marking explicitly?\n\nAdded to the commit message:\n\nWithout the fix, Oilpan markers would continue running\nconcurrently, possibly discovering new V8 objects. This violates the\nassumption that the final transitive closure runs on a single thread.\n\nThe final pieces run single-threaded because we eventually need to find consensus on emptiness.",
+      "parentUuid": "7311521c_eb28b94e",
+      "revId": "205a0682fa5e4d16f486e195191ca99003d47931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
