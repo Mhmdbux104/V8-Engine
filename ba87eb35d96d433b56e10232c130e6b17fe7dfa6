@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ba09aa_dcfcfbaa",
+        "filename": "test/unittests/heap/cppgc/tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T08:32:16Z",
+      "side": 1,
+      "message": "I see -- I had to add cppgc::InitializeProcess to the cppgc TestWithPlatform to make this work, presumably the old approach was using the cppgc::InitializeProcess from the old unittest setup and was still picking up the V8 platform. I also had to add V8::InitializePlatform to the same place, because the tracing macros get the V8 platform, not the cppgc one; and then I had to add V8::Initialize to keep the dispose state machine DCHECKs happy.",
+      "parentUuid": "bccc9183_6e8b71e9",
+      "range": {
+        "startLine": 51,
+        "startChar": 36,
+        "endLine": 51,
+        "endChar": 52
+      },
+      "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39d720b2_16b96816",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb122e0_83e7b417",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T08:32:16Z",
+      "side": 1,
+      "message": "it\u0027s removed from run-all-unittests.cc: https://chromium-review.googlesource.com/c/v8/v8/+/3571886/1/test/unittests/run-all-unittests.cc",
+      "parentUuid": "39d720b2_16b96816",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba6b513_773e88d6",
@@ -77,6 +125,24 @@
       "writtenOn": "2022-04-05T15:41:50Z",
       "side": 1,
       "message": "// V8_SANDBOX",
+      "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090552fe_ca67dc30",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T08:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ba6b513_773e88d6",
       "revId": "ba87eb35d96d433b56e10232c130e6b17fe7dfa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
