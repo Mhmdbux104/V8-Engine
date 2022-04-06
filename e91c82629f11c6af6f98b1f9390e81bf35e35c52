@@ -80,6 +80,30 @@
       },
       "revId": "e91c82629f11c6af6f98b1f9390e81bf35e35c52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ddd4d59_d466f591",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-06T08:23:20Z",
+      "side": 1,
+      "message": "There are some DCHECKs here too for this (unfortunately only for old space though):\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/mark-compact.cc;l\u003d3512-3521",
+      "parentUuid": "90469f82_d89689f0",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 16
+      },
+      "revId": "e91c82629f11c6af6f98b1f9390e81bf35e35c52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
