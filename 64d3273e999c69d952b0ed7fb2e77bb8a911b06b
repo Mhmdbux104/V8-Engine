@@ -111,6 +111,30 @@
       },
       "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff576275_f7a798a0",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-06T11:11:38Z",
+      "side": 1,
+      "message": "Right, after our chat offline I went even deeper down the rabbit hole and now cppgc process initialization is separate from the platform in both cppgc and V8.",
+      "parentUuid": "66e40afd_3c2f395a",
+      "range": {
+        "startLine": 24,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "64d3273e999c69d952b0ed7fb2e77bb8a911b06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
