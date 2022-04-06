@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce23a79a_78fbbcf5",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-06T09:51:55Z",
+      "side": 0,
+      "message": "Is there a reason these comments were removed? They seem useful to me.",
+      "revId": "7dd391cb6cdfb133c2d36a06bb24e6eb3793669c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,74 @@
       "message": "PTAL",
       "revId": "6878294d16fb1fc29593363a1e3a7e16594b0305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e06526_a44860a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-06T09:51:55Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "6878294d16fb1fc29593363a1e3a7e16594b0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109418fb_59e26c94",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-06T09:51:55Z",
+      "side": 1,
+      "message": "omg.. surprised that there is no better way in JS to do that..",
+      "revId": "6878294d16fb1fc29593363a1e3a7e16594b0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c24979_d9c1d512",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-06T09:51:55Z",
+      "side": 1,
+      "message": "nit: `next` and `line` are not used outside of the loop, declaring them at this scope is a little bit confusing.",
+      "revId": "6878294d16fb1fc29593363a1e3a7e16594b0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97749ea4_b1e78c47",
+        "filename": "tools/logreader.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2022-04-06T09:51:55Z",
+      "side": 1,
+      "message": "nit: lineNumber is unused?",
+      "revId": "6878294d16fb1fc29593363a1e3a7e16594b0305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
