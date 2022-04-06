@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafc8ae8_09f3aab1",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T08:12:19Z",
+      "side": 0,
+      "message": "Do you have an idea why we were not just throwing it away here?\n\nIt was always an invariant that `OLD_TO_OLD` is temporary for one GC cycle.",
+      "range": {
+        "startLine": 290,
+        "startChar": 18,
+        "endLine": 290,
+        "endChar": 28
+      },
+      "revId": "4602aee58a0f5e058b69a2ae5b648cc785e3b4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
