@@ -183,6 +183,30 @@
       },
       "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff9a271_5975455e",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T08:42:53Z",
+      "side": 1,
+      "message": "\u003e Michi, missing CTP destruction is only a particular case we\u0027ve seen with young-gen. IMO the problem is more general and applies to any finalizer the other thread may rely on.\n\nmakes sense, thanks!",
+      "parentUuid": "485091fd_270deb57",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 183,
+        "endChar": 11
+      },
+      "revId": "ed949b566543d961b056af7b391f11fb16f23f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
