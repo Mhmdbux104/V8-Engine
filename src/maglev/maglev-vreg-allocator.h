@@ -36,6 +36,7 @@ class MaglevVregAllocator {
     }
   }
   void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
 
 #define DEF_PROCESS_NODE(NAME)                             \
   void Process(NAME* node, const ProcessingState& state) { \

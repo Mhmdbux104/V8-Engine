@@ -49,6 +49,7 @@ class NumberingProcessor {
   void PreProcessGraph(MaglevCompilationUnit*, Graph* graph) { node_id_ = 1; }
   void PostProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
 
   void Process(NodeBase* node, const ProcessingState& state) {
     node->set_id(node_id_++);
@@ -63,6 +64,7 @@ class UseMarkingProcessor {
   void PreProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PostProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
 
   template <typename NodeT>
   void Process(NodeT* node, const ProcessingState& state) {
@@ -137,6 +139,37 @@ class UseMarkingProcessor {
   }
 };
 
+class SmiTagEllision {
+ public:
+  void PreProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
+  void PostProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
+  void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {
+    for (ValueNode* node : to_remove_) {
+      block->nodes().Remove(node);
+    }
+    to_remove_.clear();
+  }
+
+  void Process(NodeBase* node, const ProcessingState& state) {
+    if (node->Is<Int32AddWithOverflow>()) {
+      for (int i = 0; i < 2; i++) {
+        ValueNode* smi_untag = node->input(i).node();
+        if (!smi_untag->Is<CheckedSmiUntag>()) continue;
+        ValueNode* smi_tag = smi_untag->input(0).node();
+        if (!smi_tag->Is<CheckedSmiTag>()) continue;
+        ValueNode* smi_tag_input = smi_tag->input(0).node();
+        node->set_input(i, smi_tag_input);
+        to_remove_.insert(smi_tag);
+        to_remove_.insert(smi_untag);
+      }
+    }
+  }
+
+ private:
+  std::unordered_set<ValueNode*> to_remove_;
+};
+
 // static
 void MaglevCompiler::Compile(MaglevCompilationUnit* toplevel_compilation_unit) {
   MaglevCompiler compiler(toplevel_compilation_unit);
@@ -165,6 +198,11 @@ void MaglevCompiler::Compile() {
   if (FLAG_print_maglev_graph) {
     std::cout << "After graph buiding" << std::endl;
     PrintGraph(std::cout, toplevel_compilation_unit_, graph_builder.graph());
+  }
+
+  {
+    GraphProcessor<SmiTagEllision> processor(toplevel_compilation_unit_);
+    processor.ProcessGraph(graph_builder.graph());
   }
 
   {

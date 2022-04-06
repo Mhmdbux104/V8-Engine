@@ -331,6 +331,8 @@ class MaglevGraphBuilder {
   template <Operation kOperation>
   void BuildGenericBinaryOperationNode();
 
+  ValueNode* GetInt32ReprFromSmi(ValueNode* smi);
+
   template <Operation kOperation>
   void VisitUnaryOperation();
   template <Operation kOperation>

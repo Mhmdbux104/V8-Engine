@@ -30,13 +30,14 @@ class InterpreterFrameState {
 
   InterpreterFrameState(const MaglevCompilationUnit& info,
                         const InterpreterFrameState& state)
-      : frame_(info) {
+      : frame_(info), optional_repr_(state.optional_repr_) {
     frame_.CopyFrom(info, state.frame_, nullptr);
   }
 
   void CopyFrom(const MaglevCompilationUnit& info,
                 const InterpreterFrameState& state) {
     frame_.CopyFrom(info, state.frame_, nullptr);
+    optional_repr_ = state.optional_repr_;
   }
 
   inline void CopyFrom(const MaglevCompilationUnit& info,
@@ -68,8 +69,23 @@ class InterpreterFrameState {
 
   const RegisterFrameArray<ValueNode*>& frame() const { return frame_; }
 
+  void AddOptionalRepr(ValueNode* real, ValueNode* opt) {
+    optional_repr_[real] = opt;
+  }
+
+  ValueNode* GetOptionalRepr(ValueNode* real) {
+    auto it = optional_repr_.find(real);
+    if (it == optional_repr_.end()) return nullptr;
+    return it->second;
+  }
+
+  const std::unordered_map<ValueNode*, ValueNode*>& optional_repr() const {
+    return optional_repr_;
+  }
+
  private:
   RegisterFrameArray<ValueNode*> frame_;
+  std::unordered_map<ValueNode*, ValueNode*> optional_repr_;
 };
 
 class CompactInterpreterFrameState {
@@ -87,6 +103,7 @@ class CompactInterpreterFrameState {
     ForEachValue(info, [&](ValueNode*& entry, interpreter::Register reg) {
       entry = state.get(reg);
     });
+    optional_repr_ = state.optional_repr();
   }
 
   CompactInterpreterFrameState(const CompactInterpreterFrameState&) = delete;
@@ -173,6 +190,24 @@ class CompactInterpreterFrameState {
     return SizeFor(info, liveness_);
   }
 
+  const std::unordered_map<ValueNode*, ValueNode*>& optional_repr() const {
+    return optional_repr_;
+  }
+
+  void MergeOptionalRepr(
+      const std::unordered_map<ValueNode*, ValueNode*>& unmerged) {
+    // Removes any element we cannot find in unmerged.
+    auto it = optional_repr_.begin();
+    while (it != optional_repr_.end()) {
+      auto other = unmerged.find(it->first);
+      if (other == unmerged.end() || it->second != other->second) {
+        it = optional_repr_.erase(it);
+      } else {
+        it++;
+      }
+    }
+  }
+
  private:
   static size_t SizeFor(const MaglevCompilationUnit& info,
                         const compiler::BytecodeLivenessState* liveness) {
@@ -181,6 +216,7 @@ class CompactInterpreterFrameState {
 
   ValueNode** const live_registers_and_accumulator_;
   const compiler::BytecodeLivenessState* const liveness_;
+  std::unordered_map<ValueNode*, ValueNode*> optional_repr_;
 };
 
 class MergePointRegisterState {
@@ -299,6 +335,7 @@ class MergePointInterpreterFrameState {
           value = MergeValue(compilation_unit.zone(), reg, value,
                              unmerged.get(reg), merge_offset);
         });
+    frame_state_.MergeOptionalRepr(unmerged.optional_repr());
     predecessors_so_far_++;
     DCHECK_LE(predecessors_so_far_, predecessor_count_);
   }
@@ -431,6 +468,7 @@ void InterpreterFrameState::CopyFrom(
       info, [&](ValueNode* value, interpreter::Register reg) {
         frame_[reg] = value;
       });
+  optional_repr_ = state.frame_state().optional_repr();
 }
 
 }  // namespace maglev

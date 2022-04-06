@@ -102,6 +102,8 @@ class GraphProcessor {
       }
 
       ProcessNodeBase(block->control_node(), GetCurrentState());
+
+      node_processor_.PostProcessBasicBlock(compilation_unit_, block);
     }
 
     node_processor_.PostProcessGraph(compilation_unit_, graph);
@@ -152,6 +154,7 @@ class NodeMultiProcessor<> {
   void PreProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PostProcessGraph(MaglevCompilationUnit*, Graph* graph) {}
   void PreProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
+  void PostProcessBasicBlock(MaglevCompilationUnit*, BasicBlock* block) {}
   void Process(NodeBase* node, const ProcessingState& state) {}
 };
 
@@ -178,6 +181,10 @@ class NodeMultiProcessor<Processor, Processors...>
   void PreProcessBasicBlock(MaglevCompilationUnit* unit, BasicBlock* block) {
     processor_.PreProcessBasicBlock(unit, block);
     Base::PreProcessBasicBlock(unit, block);
+  }
+  void PostProcessBasicBlock(MaglevCompilationUnit* unit, BasicBlock* block) {
+    processor_.PostProcessBasicBlock(unit, block);
+    Base::PostProcessBasicBlock(unit, block);
   }
 
  private:
