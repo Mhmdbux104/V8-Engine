@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebadb848_92d13b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T11:21:39Z",
+      "side": 1,
+      "message": "Thanks for digging",
+      "revId": "1a712b8ea2f490b9e998f5f733079af5fabd05c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40df5006_12e9f104",
+        "filename": "src/heap/cppgc/gc-info-table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T11:21:39Z",
+      "side": 1,
+      "message": "Stale change",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "1a712b8ea2f490b9e998f5f733079af5fabd05c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db19eca_b057410f",
+        "filename": "test/unittests/heap/cppgc/tests.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-06T11:21:39Z",
+      "side": 1,
+      "message": "Missing\n```\nv8::V8::DisposePlatform();\nv8::V8::Dispose();\n```\n?",
+      "range": {
+        "startLine": 37,
+        "startChar": 45,
+        "endLine": 37,
+        "endChar": 54
+      },
+      "revId": "1a712b8ea2f490b9e998f5f733079af5fabd05c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
