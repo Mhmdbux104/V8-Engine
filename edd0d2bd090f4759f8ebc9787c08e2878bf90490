@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ae5fb3_39eb18ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-06T12:24:31Z",
+      "side": 1,
+      "message": "I\u0027m not particularly eager to support this in the infrastructure. It has potential to silently not work as expected. Could we also just ignore unicode characters in test paths in the test framework? E.g. when printing or if status-file entries should be matched?",
+      "revId": "edd0d2bd090f4759f8ebc9787c08e2878bf90490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf25c948_26c6c1ae",
+        "filename": "tools/testrunner/testproc/progress.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-06T12:24:31Z",
+      "side": 1,
+      "message": "Looks like this can be None. At least in tests.",
+      "range": {
+        "startLine": 151,
+        "startChar": 33,
+        "endLine": 151,
+        "endChar": 41
+      },
+      "revId": "edd0d2bd090f4759f8ebc9787c08e2878bf90490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
