@@ -73,16 +73,6 @@ constexpr auto fold(Func func, T1&& first, T2&& second, Ts&&... more) {
               std::forward<Ts>(more)...);
 }
 
-// {is_same<Ts...>::value} is true if all Ts are the same, false otherwise.
-template <typename... Ts>
-struct is_same : public std::false_type {};
-template <>
-struct is_same<> : public std::true_type {};
-template <typename T>
-struct is_same<T> : public std::true_type {};
-template <typename T, typename... Ts>
-struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
-
 // Returns true, iff all values (implicitly converted to bool) are trueish.
 template <typename... Args>
 constexpr bool all(Args... rest) {
