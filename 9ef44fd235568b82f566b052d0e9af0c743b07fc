@@ -33,6 +33,46 @@
       "message": "src/compiler LGTM",
       "revId": "9ef44fd235568b82f566b052d0e9af0c743b07fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbddfe74_09da7c40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-04-07T12:13:55Z",
+      "side": 1,
+      "message": "Nice! LGTM with a nit.",
+      "revId": "9ef44fd235568b82f566b052d0e9af0c743b07fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350493dc_cbc11dd7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1369,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-04-07T12:13:55Z",
+      "side": 1,
+      "message": "nit: Maybe this function should now be private to TransitiveTypeFeedbackProcessor.",
+      "range": {
+        "startLine": 1369,
+        "startChar": 8,
+        "endLine": 1369,
+        "endChar": 27
+      },
+      "revId": "9ef44fd235568b82f566b052d0e9af0c743b07fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
