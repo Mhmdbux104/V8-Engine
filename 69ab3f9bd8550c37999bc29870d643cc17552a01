@@ -69,6 +69,24 @@
       "parentUuid": "975935df_37281a8c",
       "revId": "69ab3f9bd8550c37999bc29870d643cc17552a01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30c2c50_b65bb6f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2022-04-07T15:48:01Z",
+      "side": 1,
+      "message": "We do not want to compile with Turbofan if --liftoff-only is active, no matter what the result of liftoff compilation was. In fact, decoding errors make us hit the DCHECK you introduced in the CL you linked.",
+      "parentUuid": "72644516_e0881903",
+      "revId": "69ab3f9bd8550c37999bc29870d643cc17552a01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
