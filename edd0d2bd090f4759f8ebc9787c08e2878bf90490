@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3fbcc28_5f17d4b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-07T06:29:46Z",
+      "side": 1,
+      "message": "I change it to `print(text.encode(sys.stdout.encoding or \u0027utf-8\u0027, errors\u003d\u0027ignore\u0027))`, WDYT? And could I take this and maintain it? Thanks!",
+      "parentUuid": "9a734542_166057b0",
+      "revId": "edd0d2bd090f4759f8ebc9787c08e2878bf90490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf25c948_26c6c1ae",
