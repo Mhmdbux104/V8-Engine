@@ -61,6 +61,11 @@ export class Processor extends LogReader {
   _lastCodeLogEntry;
   _lastTickLogEntry;
   _chunkRemainder = '';
+
+  _totalInputBytes = 0;
+  _processedInputBytes = 0;
+  _progressCallback;
+
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
   constructor() {
@@ -205,7 +210,20 @@ export class Processor extends LogReader {
     this._chunkConsumer.push(chunk)
   }
 
+  setProgressCallback(totalSize, callback) {
+    this._totalInputBytes = totalSize;
+    this._progressCallback = callback;
+  }
+
+  async _updateProgress() {
+    if (!this._progressCallback) return;
+    this._progressCallback(
+        this._processedInputBytes / this._totalInputBytes,
+        this._processedInputBytes);
+  }
+
   async _processChunk(chunk) {
+    const initialSize = this._processedInputBytes;
     let end = chunk.length;
     let current = 0;
     let next = 0;
@@ -226,7 +244,9 @@ export class Processor extends LogReader {
         current = next + 1;
         lineNumber++;
         await this.processLogLine(line);
+        this._processedInputBytes = initialSize + current;
       }
+      this._updateProgress();
     } catch (e) {
       console.error(
           `Could not parse log line ${lineNumber}, trying to continue: ${e}`);
