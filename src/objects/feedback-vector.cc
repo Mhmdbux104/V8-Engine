@@ -793,6 +793,15 @@ InlineCacheState FeedbackNexus::ic_state() const {
       }
       return InlineCacheState::MONOMORPHIC;
     }
+    case FeedbackSlotKind::kGetIterator: {
+      GetIteratorHint hint = GetGetIteratorFeedback();
+      if (hint == GetIteratorHint::kNone) {
+        return InlineCacheState::UNINITIALIZED;
+      } else if (hint == GetIteratorHint::kAny) {
+        return InlineCacheState::GENERIC;
+      }
+      return InlineCacheState::MONOMORPHIC;
+    }
     case FeedbackSlotKind::kInstanceOf: {
       if (feedback == UninitializedSentinel()) {
         return InlineCacheState::UNINITIALIZED;
@@ -1295,6 +1304,12 @@ ForInHint FeedbackNexus::GetForInFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
   int feedback = GetFeedback().ToSmi().value();
   return ForInHintFromFeedback(static_cast<ForInFeedback>(feedback));
+}
+
+GetIteratorHint FeedbackNexus::GetGetIteratorFeedback() const {
+  DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
+  int feedback = GetFeedback().ToSmi().value();
+  return static_cast<GetIteratorHint>(feedback);
 }
 
 MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
