@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa0f1a3_c29fb0b4",
+        "filename": "src/logging/log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-07T11:43:52Z",
+      "side": 1,
+      "message": "The function name is self-descriptive enough IMO, fine with dropping the comment",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 33
+      },
+      "revId": "2e4b74ae15ff21063ee0982150b40203906e23ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
