@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "253147fc_800a38ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-07T08:22:17Z",
+      "side": 1,
+      "message": "Looking at the bots output, I just realize that this changes all output from e.g.\n  mjsunit/numops-fuzz-part4 jitless: PASS\nto\n  b\u0027mjsunit/numops-fuzz-part4 jitless: PASS\u0027\n\nThat\u0027s not nice. I think we can fix this by decoding again (for the same encoding) after encoding. Please try that.\n\n  encoding \u003d sys.stdout.encoding or \u0027utf-8\u0027\n  print(output.encode(encoding, errors\u003d\u0027replace\u0027).decode(encoding))\n\n\nRegarding Michael\u0027s concern:\nI see the option of unicode files failing on certain (old?) operating systems or file systems that cannot handle it. If that happens, we should just revert this CL. Other than that, the changes in the testrunner are just for printing to the console, so in the worst case we miss some non-encodable characters. Maybe we should switch from `errors\u003d\u0027ignore\u0027` to `errors\u003d\u0027replace\u0027`, to still print *something* at least.\n\nMichael, would you be fine with landing this CL and seeing what happens? We can also extend the commit message to mention that this CL should be reverted if the new files cause problems anywhere.",
+      "parentUuid": "f3fbcc28_5f17d4b9",
+      "revId": "edd0d2bd090f4759f8ebc9787c08e2878bf90490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf25c948_26c6c1ae",
         "filename": "tools/testrunner/testproc/progress.py",
         "patchSetId": 12
