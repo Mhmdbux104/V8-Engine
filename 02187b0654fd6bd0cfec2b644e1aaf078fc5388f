@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "02187b0654fd6bd0cfec2b644e1aaf078fc5388f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92e90d3_83e56c66",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-07T10:08:25Z",
+      "side": 1,
+      "message": "Sorry for being picky: Did you check whether the generated code also avoids the branches in the iteration, essentially assuming eliminating the code for the removal?\n\nI think it would be nice if that\u0027s the case.",
+      "range": {
+        "startLine": 4396,
+        "startChar": 33,
+        "endLine": 4396,
+        "endChar": 40
+      },
+      "revId": "02187b0654fd6bd0cfec2b644e1aaf078fc5388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb2150e1_5ceab3c1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4465,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-07T10:08:25Z",
+      "side": 1,
+      "message": "This one also removes the slot. I guess we should keep it as well?",
+      "range": {
+        "startLine": 4465,
+        "startChar": 21,
+        "endLine": 4465,
+        "endChar": 37
+      },
+      "revId": "02187b0654fd6bd0cfec2b644e1aaf078fc5388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
