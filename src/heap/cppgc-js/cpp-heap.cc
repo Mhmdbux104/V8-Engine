@@ -297,17 +297,16 @@ void UnifiedHeapMarker::AddObject(void* object) {
 
 void CppHeap::MetricRecorderAdapter::AddMainThreadEvent(
     const GCCycle& cppgc_event) {
+  auto* tracer = GetIsolate()->heap()->tracer();
   if (cppgc_event.type == MetricRecorder::GCCycle::Type::kMinor) {
     DCHECK(!last_young_gc_event_);
     last_young_gc_event_ = cppgc_event;
+    tracer->NotifyYoungCppGCCompleted();
   } else {
     DCHECK(!last_full_gc_event_);
     last_full_gc_event_ = cppgc_event;
+    tracer->NotifyFullCppGCCompleted();
   }
-  GetIsolate()->heap()->tracer()->NotifyCppGCCompleted(
-      cppgc_event.type == MetricRecorder::GCCycle::Type::kMinor
-          ? GCTracer::CppType::kMinor
-          : GCTracer::CppType::kMajor);
 }
 
 void CppHeap::MetricRecorderAdapter::AddMainThreadEvent(
@@ -520,6 +519,9 @@ CppHeap::MarkingType CppHeap::SelectMarkingType() const {
 }
 
 CppHeap::SweepingType CppHeap::SelectSweepingType() const {
+  if (*collection_type_ ==
+      cppgc::internal::GarbageCollector::Config::CollectionType::kMinor)
+    return sweeping_support();
   if (IsForceGC(current_gc_flags_)) return SweepingType::kAtomic;
 
   return sweeping_support();
@@ -665,13 +667,12 @@ void CppHeap::TraceEpilogue() {
   sweeper().NotifyDoneIfNeeded();
 }
 
-void CppHeap::RunMinorGC() {
-#if defined(CPPGC_YOUNG_GENERATION)
-  if (in_no_gc_scope()) return;
+bool CppHeap::TryRunMinorGC() {
+  DCHECK(!sweeper_.IsSweepingInProgress());
+
+  if (in_no_gc_scope()) return false;
   // Minor GC does not support nesting in full GCs.
-  if (IsMarking()) return;
-  // Finish sweeping in case it is still running.
-  sweeper().FinishIfRunning();
+  if (IsMarking()) return false;
 
   SetStackEndOfCurrentGC(v8::base::Stack::GetCurrentStackPosition());
 
@@ -679,12 +680,13 @@ void CppHeap::RunMinorGC() {
   // immediately finalizing the garbage collection.
   InitializeTracing(
       cppgc::internal::GarbageCollector::Config::CollectionType::kMinor,
-      GarbageCollectionFlagValues::kForced);
+      GarbageCollectionFlagValues::kReduceMemory);
   StartTracing();
   EnterFinalPause(cppgc::EmbedderStackState::kMayContainHeapPointers);
   AdvanceTracing(std::numeric_limits<double>::infinity());
   TraceEpilogue();
-#endif  // defined(CPPGC_YOUNG_GENERATION)
+
+  return true;
 }
 
 void CppHeap::AllocatedObjectSizeIncreased(size_t bytes) {
