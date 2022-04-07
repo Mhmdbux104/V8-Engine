@@ -269,6 +269,9 @@
   # Needs deterministic test helpers for concurrent maglev tiering.
   # TODO(jgruber,v8:7700): Implement ASAP.
   'maglev/18': [SKIP],
+
+  # TurboShaft is too incomplete for variants, and the TypeScript test is really slow.
+  'turboshaft/typescript': [PASS, SLOW, NO_VARIANTS],
 }],  # ALWAYS
 
 ##############################################################################
