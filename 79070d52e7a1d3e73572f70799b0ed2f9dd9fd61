@@ -22,6 +22,30 @@
       },
       "revId": "79070d52e7a1d3e73572f70799b0ed2f9dd9fd61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc4f55f_431e5849",
+        "filename": "src/api/api-macros.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-07T12:48:51Z",
+      "side": 1,
+      "message": "changed to API_RCS_SCOPE",
+      "parentUuid": "65eca51f_8a6bfd3f",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "79070d52e7a1d3e73572f70799b0ed2f9dd9fd61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
