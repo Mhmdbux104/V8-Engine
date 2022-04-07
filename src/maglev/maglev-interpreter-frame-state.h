@@ -348,6 +348,10 @@ class MergePointInterpreterFrameState {
       const MaglevCompilationUnit& info,
       const MergePointInterpreterFrameState& state);
 
+  static bool IsUntagged(ValueNode* node) {
+    return node->Is<CheckedSmiUntag>() || node->Is<Int32AddWithOverflow>();
+  }
+
   ValueNode* MergeValue(Zone* zone, interpreter::Register owner,
                         ValueNode* merged, ValueNode* unmerged,
                         int merge_offset) {
@@ -369,6 +373,17 @@ class MergePointInterpreterFrameState {
     }
 
     if (merged == unmerged) return merged;
+
+    if (IsUntagged(merged) != IsUntagged(unmerged)) {
+      if (merged->Is<CheckedSmiUntag>()) {
+        merged = merged->input(0).node();
+      } else if (unmerged->Is<CheckedSmiUntag>()) {
+        unmerged = unmerged->input(0).node();
+      } else {
+        // TODO(victorgomes): We need to emit SmiUntag or SmiTag here.
+        assert(0);
+      }
+    }
 
     // Up to this point all predecessors had the same value for this interpreter
     // frame slot. Now that we find a distinct value, insert a copy of the first
