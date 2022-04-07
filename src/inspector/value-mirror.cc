@@ -228,21 +228,27 @@ String16 descriptionForPrimitiveType(v8::Local<v8::Context> context,
   UNREACHABLE();
 }
 
+String16 descriptionForRegExpFlags(v8::Local<v8::RegExp> value) {
+  String16Builder result_string_builder;
+  v8::RegExp::Flags flags = value->GetFlags();
+  if (flags & v8::RegExp::Flags::kHasIndices) result_string_builder.append('d');
+  if (flags & v8::RegExp::Flags::kGlobal) result_string_builder.append('g');
+  if (flags & v8::RegExp::Flags::kIgnoreCase) result_string_builder.append('i');
+  if (flags & v8::RegExp::Flags::kLinear) result_string_builder.append('l');
+  if (flags & v8::RegExp::Flags::kMultiline) result_string_builder.append('m');
+  if (flags & v8::RegExp::Flags::kDotAll) result_string_builder.append('s');
+  if (flags & v8::RegExp::Flags::kUnicode) result_string_builder.append('u');
+  if (flags & v8::RegExp::Flags::kSticky) result_string_builder.append('y');
+  return result_string_builder.toString();
+}
+
 String16 descriptionForRegExp(v8::Isolate* isolate,
                               v8::Local<v8::RegExp> value) {
   String16Builder description;
   description.append('/');
   description.append(toProtocolString(isolate, value->GetSource()));
   description.append('/');
-  v8::RegExp::Flags flags = value->GetFlags();
-  if (flags & v8::RegExp::Flags::kHasIndices) description.append('d');
-  if (flags & v8::RegExp::Flags::kGlobal) description.append('g');
-  if (flags & v8::RegExp::Flags::kIgnoreCase) description.append('i');
-  if (flags & v8::RegExp::Flags::kLinear) description.append('l');
-  if (flags & v8::RegExp::Flags::kMultiline) description.append('m');
-  if (flags & v8::RegExp::Flags::kDotAll) description.append('s');
-  if (flags & v8::RegExp::Flags::kUnicode) description.append('u');
-  if (flags & v8::RegExp::Flags::kSticky) description.append('y');
+  description.append(descriptionForRegExpFlags(value));
   return description.toString();
 }
 
@@ -443,6 +449,42 @@ class PrimitiveValueMirror final : public ValueMirror {
       (*preview)->setSubtype(RemoteObject::SubtypeEnum::Null);
   }
 
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
+
+    if (m_value->IsUndefined()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("undefined")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsNull()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("null").build();
+      return Response::Success();
+    }
+    if (m_value->IsString()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("string")
+                    .setValue(protocol::StringValue::create(toProtocolString(
+                        context->GetIsolate(), m_value.As<v8::String>())))
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsBoolean()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("boolean")
+                    .setValue(protocol::FundamentalValue::create(
+                        m_value.As<v8::Boolean>()->Value()))
+                    .build();
+      return Response::Success();
+    }
+    return Response::ServerError("unexpected primitive type");
+  }
+
  private:
   v8::Local<v8::Value> m_value;
   String16 m_type;
@@ -491,6 +533,24 @@ class NumberMirror final : public ValueMirror {
             .setOverflow(false)
             .setProperties(std::make_unique<protocol::Array<PropertyPreview>>())
             .build();
+  }
+
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
+    *result =
+        protocol::Runtime::WebDriverValue::create().setType("number").build();
+
+    bool unserializable = false;
+    String16 descriptionValue = description(&unserializable);
+    if (unserializable) {
+      (*result)->setValue(protocol::StringValue::create(descriptionValue));
+    } else {
+      (*result)->setValue(toProtocolValue(m_value.As<v8::Number>()->Value()));
+    }
+    return Response::Success();
   }
 
  private:
@@ -552,6 +612,20 @@ class BigIntMirror final : public ValueMirror {
 
   v8::Local<v8::Value> v8Value() const override { return m_value; }
 
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-primitiveProtocolValue-serialization
+
+    *result = protocol::Runtime::WebDriverValue::create()
+                  .setType("bigint")
+                  .setValue(protocol::StringValue::create(
+                      descriptionForBigInt(context, m_value)))
+                  .build();
+    return Response::Success();
+  }
+
  private:
   v8::Local<v8::BigInt> m_value;
 };
@@ -587,6 +661,16 @@ class SymbolMirror final : public ValueMirror {
   }
 
   v8::Local<v8::Value> v8Value() const override { return m_symbol; }
+
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
+    *result =
+        protocol::Runtime::WebDriverValue::create().setType("symbol").build();
+    return Response::Success();
+  }
 
  private:
   v8::Local<v8::Symbol> m_symbol;
@@ -631,6 +715,17 @@ class LocationMirror final : public ValueMirror {
     return Response::Success();
   }
   v8::Local<v8::Value> v8Value() const override { return m_value; }
+
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
+    *result = protocol::Runtime::WebDriverValue::create()
+                  .setType("internallocation")
+                  .build();
+    return Response::Success();
+  }
 
  private:
   static std::unique_ptr<LocationMirror> create(v8::Local<v8::Value> value,
@@ -707,6 +802,16 @@ class FunctionMirror final : public ValueMirror {
             .setOverflow(false)
             .setProperties(std::make_unique<protocol::Array<PropertyPreview>>())
             .build();
+  }
+
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
+    *result =
+        protocol::Runtime::WebDriverValue::create().setType("function").build();
+    return Response::Success();
   }
 
  private:
@@ -994,7 +1099,341 @@ class ObjectMirror final : public ValueMirror {
     if (m_hasSubtype) (*result)->setSubtype(m_subtype);
   }
 
+  protocol::Response buildWebDriverView(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Runtime::WebDriverValue>* result)
+      const override {
+    // https://w3c.github.io/webdriver-bidi/#data-types-protocolValue-RemoteValue-serialization
+
+    // Check if embedder implemented custom serialization.
+    std::unique_ptr<v8_inspector::BiDiSerializedValue>
+        embedder_serialized_result =
+            clientFor(context)->bidiSerialize(m_value, max_depth);
+
+    if (embedder_serialized_result) {
+      // Embedder-implemented serialization.
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType(toString16(embedder_serialized_result->type))
+                    .build();
+
+      if (!embedder_serialized_result->value.IsEmpty()) {
+        // Embedder-implemented serialization has value.
+        std::unique_ptr<protocol::Value> protocol_value;
+        Response response = toProtocolValue(
+            context, embedder_serialized_result->value.ToLocalChecked(),
+            &protocol_value);
+        if (!response.IsSuccess()) return response;
+
+        (*result)->setValue(std::move(protocol_value));
+      }
+      return Response::Success();
+    }
+
+    // No embedder-implemented serialization. Serialize as V8 Object.
+    if (m_value->IsArray()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("array").build();
+
+      if (max_depth > 0) {
+        std::unique_ptr<protocol::Value> array_value;
+        Response response =
+            serializeArrayToProtocolValue(context, max_depth, &array_value);
+        if (response.IsError()) return response;
+        (*result)->setValue(std::move(array_value));
+      }
+
+      return Response::Success();
+    }
+    if (m_value->IsRegExp()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("regexp").build();
+      std::unique_ptr<protocol::Value> webdriver_protocol_value;
+      Response response =
+          serializeRegexpToProtocolValue(context, &webdriver_protocol_value);
+      if (response.IsError()) return response;
+      (*result)->setValue(std::move(webdriver_protocol_value));
+
+      return Response::Success();
+    }
+    if (m_value->IsDate()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("date").build();
+      (*result)->setValue(protocol::StringValue::create(
+          descriptionForDate(context, m_value.As<v8::Date>())));
+      return Response::Success();
+    }
+    if (m_value->IsMap()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("map").build();
+      if (max_depth > 0) {
+        std::unique_ptr<protocol::Value> object_value;
+        Response response =
+            serializeMapToProtocolValue(context, max_depth, &object_value);
+        if (response.IsError()) return response;
+
+        (*result)->setValue(std::move(object_value));
+      }
+      return Response::Success();
+    }
+    if (m_value->IsSet()) {
+      // TODO(sadym): add value.
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("set").build();
+      return Response::Success();
+    }
+    if (m_value->IsWeakMap()) {
+      // TODO(sadym): add value.
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("weakmap")
+                    .build();
+    }
+    if (m_value->IsWeakSet()) {
+      // TODO(sadym): add value.
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("weakset")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsMapIterator() || m_value->IsSetIterator()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("iterator")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsGeneratorFunction() || m_value->IsGeneratorObject()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("generator")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsNativeError()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("error").build();
+      return Response::Success();
+    }
+    if (m_value->IsProxy()) {
+      *result =
+          protocol::Runtime::WebDriverValue::create().setType("proxy").build();
+      return Response::Success();
+    }
+    if (m_value->IsPromise()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("promise")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsTypedArray()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("typedarray")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsArrayBuffer()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("arraybuffer")
+                    .build();
+      return Response::Success();
+    }
+    if (m_value->IsFunction()) {
+      *result = protocol::Runtime::WebDriverValue::create()
+                    .setType("function")
+                    .build();
+      return Response::Success();
+    }
+
+    // Serialize as an Object.
+    *result =
+        protocol::Runtime::WebDriverValue::create().setType("object").build();
+
+    // Don't add `value` in case of max_depth reached.
+    if (max_depth > 0) {
+      std::unique_ptr<protocol::Value> object_value;
+      Response response =
+          serializeObjectToProtocolValue(context, max_depth, &object_value);
+      if (response.IsError()) return response;
+
+      (*result)->setValue(std::move(object_value));
+    }
+    return Response::Success();
+  }
+
  private:
+  protocol::Response serializeV8ValueToProtocolValueRecursively(
+      v8::Local<v8::Value> value, v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Value>* result) const {
+    std::unique_ptr<ValueMirror> mirror = ValueMirror::create(context, value);
+    std::unique_ptr<protocol::Runtime::WebDriverValue> webDriver_value;
+    Response response =
+        mirror->buildWebDriverView(context, max_depth, &webDriver_value);
+    if (!response.IsSuccess()) return response;
+    if (!webDriver_value) return Response::InternalError();
+
+    std::unique_ptr<protocol::DictionaryValue> result_dict =
+        protocol::DictionaryValue::create();
+
+    result_dict->setValue(
+        protocol::String("type"),
+        protocol::StringValue::create(webDriver_value->getType()));
+    if (webDriver_value->hasValue())
+      result_dict->setValue(protocol::String("value"),
+                            webDriver_value->getValue(nullptr)->clone());
+
+    (*result) = std::move(result_dict);
+    return Response::Success();
+  }
+
+  protocol::Response serializeRegexpToProtocolValue(
+      v8::Local<v8::Context> context,
+      std::unique_ptr<protocol::Value>* result) const {
+    std::unique_ptr<protocol::DictionaryValue> _result =
+        protocol::DictionaryValue::create();
+
+    v8::Local<v8::RegExp> regex_value = m_value.As<v8::RegExp>();
+
+    _result->setValue(protocol::String("pattern"),
+                      protocol::StringValue::create(toProtocolString(
+                          context->GetIsolate(), regex_value->GetSource())));
+
+    String16 flags = descriptionForRegExpFlags(regex_value);
+    if (!flags.isEmpty())
+      _result->setValue(protocol::String("flags"),
+                        protocol::StringValue::create(flags));
+
+    *result = std::move(_result);
+    return Response::Success();
+  }
+
+  protocol::Response serializeObjectToProtocolValue(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Value>* result) const {
+    std::unique_ptr<protocol::ListValue> result_list =
+        protocol::ListValue::create();
+
+    // Iterate through object's properties.
+    v8::Local<v8::Array> property_names;
+    if (!m_value->GetOwnPropertyNames(context).ToLocal(&property_names))
+      return Response::InternalError();
+    uint32_t length = property_names->Length();
+    for (uint32_t i = 0; i < length; i++) {
+      v8::Local<v8::Value> key_value, property_value;
+      std::unique_ptr<protocol::Value> key_protocol_value,
+          property_protocol_value;
+
+      if (!property_names->Get(context, i).ToLocal(&key_value))
+        return Response::InternalError();
+
+      if (key_value->IsString()) {
+        v8::Maybe<bool> hasRealNamedProperty =
+            m_value->HasRealNamedProperty(context, key_value.As<v8::String>());
+        // Don't access properties with interceptors.
+        if (hasRealNamedProperty.IsNothing() ||
+            !hasRealNamedProperty.FromJust())
+          continue;
+        key_protocol_value = protocol::StringValue::create(toProtocolString(
+            context->GetIsolate(), key_value.As<v8::String>()));
+      } else {
+        Response response = serializeV8ValueToProtocolValueRecursively(
+            key_value, context, max_depth - 1, &key_protocol_value);
+        if (!response.IsSuccess()) return response;
+      }
+
+      if (!m_value->Get(context, key_value).ToLocal(&property_value))
+        return Response::InternalError();
+      if (property_value->IsUndefined()) continue;
+
+      Response response = serializeV8ValueToProtocolValueRecursively(
+          property_value, context, max_depth - 1, &property_protocol_value);
+      if (!response.IsSuccess()) return response;
+
+      std::unique_ptr<protocol::ListValue> value_list =
+          protocol::ListValue::create();
+
+      value_list->pushValue(std::move(key_protocol_value));
+      value_list->pushValue(std::move(property_protocol_value));
+
+      result_list->pushValue(std::move(value_list));
+    }
+
+    *result = std::move(result_list);
+    return Response::Success();
+  }
+
+  protocol::Response serializeMapToProtocolValue(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Value>* result) const {
+    v8::Local<v8::Map> map = m_value.As<v8::Map>();
+
+    std::unique_ptr<protocol::ListValue> result_list =
+        protocol::ListValue::create();
+
+    v8::Local<v8::Array> properties_and_values = map->AsArray();
+
+    uint32_t length = properties_and_values->Length();
+    for (uint32_t i = 0; i < length; i += 2) {
+      v8::Local<v8::Value> key_value, property_value;
+      std::unique_ptr<protocol::Value> key_protocol_value,
+          property_protocol_value;
+
+      if (!properties_and_values->Get(context, i).ToLocal(&key_value))
+        return Response::InternalError();
+      if (!properties_and_values->Get(context, i + 1).ToLocal(&property_value))
+        return Response::InternalError();
+      if (property_value->IsUndefined()) continue;
+
+      if (key_value->IsString()) {
+        key_protocol_value = protocol::StringValue::create(toProtocolString(
+            context->GetIsolate(), key_value.As<v8::String>()));
+      } else {
+        Response response = serializeV8ValueToProtocolValueRecursively(
+            key_value, context, max_depth - 1, &key_protocol_value);
+        if (!response.IsSuccess()) return response;
+      }
+
+      Response response = serializeV8ValueToProtocolValueRecursively(
+          property_value, context, max_depth - 1, &property_protocol_value);
+      if (!response.IsSuccess()) return response;
+
+      std::unique_ptr<protocol::ListValue> value_list =
+          protocol::ListValue::create();
+
+      // command->pushValue(protocol::StringValue::create(method));
+      value_list->pushValue(std::move(key_protocol_value));
+      value_list->pushValue(std::move(property_protocol_value));
+
+      result_list->pushValue(std::move(value_list));
+    }
+
+    *result = std::move(result_list);
+    return Response::Success();
+  }
+
+  protocol::Response serializeArrayToProtocolValue(
+      v8::Local<v8::Context> context, int max_depth,
+      std::unique_ptr<protocol::Value>* result) const {
+    std::unique_ptr<protocol::ListValue> result_list =
+        protocol::ListValue::create();
+
+    auto array = m_value.As<v8::Array>();
+
+    std::unique_ptr<protocol::ListValue> inspector_array =
+        protocol::ListValue::create();
+    uint32_t length = array->Length();
+    for (uint32_t i = 0; i < length; i++) {
+      v8::Local<v8::Value> element_value;
+      std::unique_ptr<protocol::Value> element_protocol_value;
+      if (!array->Get(context, i).ToLocal(&element_value))
+        return Response::InternalError();
+
+      Response response = serializeV8ValueToProtocolValueRecursively(
+          element_value, context, max_depth - 1, &element_protocol_value);
+      if (!response.IsSuccess()) return response;
+
+      inspector_array->pushValue(std::move(element_protocol_value));
+    }
+    *result = std::move(inspector_array);
+    return Response::Success();
+  }
+
   void buildObjectPreviewInternal(
       v8::Local<v8::Context> context, bool forEntry,
       bool generatePreviewForTable, int* nameLimit, int* indexLimit,
