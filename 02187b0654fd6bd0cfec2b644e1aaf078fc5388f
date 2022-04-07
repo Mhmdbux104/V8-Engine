@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd35262_741d0f6c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-07T15:40:12Z",
+      "side": 1,
+      "message": "It should be gone now.",
+      "parentUuid": "a69f8dda_78933deb",
+      "range": {
+        "startLine": 4396,
+        "startChar": 33,
+        "endLine": 4396,
+        "endChar": 40
+      },
+      "revId": "02187b0654fd6bd0cfec2b644e1aaf078fc5388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb2150e1_5ceab3c1",

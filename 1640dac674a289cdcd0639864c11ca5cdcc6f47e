@@ -33,6 +33,24 @@
       "message": "lgtm, curious if this helps our pointers updating phase a bit. after all, the iteration should be way faster now",
       "revId": "1640dac674a289cdcd0639864c11ca5cdcc6f47e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb4d9d9_daba83a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-07T15:40:12Z",
+      "side": 1,
+      "message": "It wasn\u0027t gone but with the latest change the compiler can remove it now. (I was still returning REMOVE_SLOT for invalid slots).",
+      "parentUuid": "f53de618_174ce74b",
+      "revId": "1640dac674a289cdcd0639864c11ca5cdcc6f47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
