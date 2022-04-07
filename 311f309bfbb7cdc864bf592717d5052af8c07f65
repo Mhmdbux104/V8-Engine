@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbfd228b_e8d65ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-07T13:52:55Z",
+      "side": 1,
+      "message": "jgruber@ PTAL isolate.cc and debug-interface.cc",
+      "revId": "311f309bfbb7cdc864bf592717d5052af8c07f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
