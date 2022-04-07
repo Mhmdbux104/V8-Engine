@@ -250,6 +250,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   enum class LoadAccessMode { kLoad, kHas };
   enum class ICMode { kNonGlobalIC, kGlobalIC };
+  enum class FeedbackMode { kNotGuranteedFeedback, kGuranteedFeedback };
   enum ElementSupport { kOnlyProperties, kSupportElements };
   void HandleStoreICHandlerCase(
       const StoreICParameters* p, TNode<MaybeObject> handler, Label* miss,
@@ -298,7 +299,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
 
   // LoadIC contains the full LoadIC logic, while LoadIC_Noninlined contains
   // logic not inlined into Ignition bytecode handlers.
-  void LoadIC(const LoadICParameters* p);
+  void LoadIC(const LoadICParameters* p, FeedbackMode feedback_mode);
 
   // Can be used in the receiver != lookup_start_object case.
   void LoadIC_Noninlined(const LoadICParameters* p,
@@ -307,7 +308,7 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                          TVariable<MaybeObject>* var_handler, Label* if_handler,
                          Label* miss, ExitPoint* exit_point);
 
-  void LoadSuperIC(const LoadICParameters* p);
+  void LoadSuperIC(const LoadICParameters* p, FeedbackMode feedback_mode);
 
   TNode<Object> LoadDescriptorValue(TNode<Map> map,
                                     TNode<IntPtrT> descriptor_entry);
@@ -319,17 +320,18 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void LoadGlobalIC_NoFeedback(TNode<Context> context, TNode<Object> name,
                                TNode<Smi> smi_typeof_mode);
 
-  void KeyedLoadIC(const LoadICParameters* p, LoadAccessMode access_mode);
+  void KeyedLoadIC(const LoadICParameters* p, LoadAccessMode access_mode,
+                   FeedbackMode feedback_mode);
   void KeyedLoadICGeneric(const LoadICParameters* p);
   void KeyedLoadICPolymorphicName(const LoadICParameters* p,
                                   LoadAccessMode access_mode);
 
-  void StoreIC(const StoreICParameters* p);
+  void StoreIC(const StoreICParameters* p, FeedbackMode feedback_mode);
   void StoreGlobalIC(const StoreICParameters* p);
   void StoreGlobalIC_PropertyCellCase(TNode<PropertyCell> property_cell,
                                       TNode<Object> value,
                                       ExitPoint* exit_point, Label* miss);
-  void KeyedStoreIC(const StoreICParameters* p);
+  void KeyedStoreIC(const StoreICParameters* p, FeedbackMode feedback_mode);
   void DefineKeyedOwnIC(const StoreICParameters* p);
   void StoreInArrayLiteralIC(const StoreICParameters* p);
 
