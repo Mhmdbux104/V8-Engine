@@ -33,6 +33,24 @@
       "message": "Please refrain from reviewing the TF part thoroughly for now. In a discussion with Tobias yesterday we came up with the idea to assign IDs to the FunctionTemplates that represent the embedder hierarchy and do range checks in TF. Then I found Sathya had already implemented such IDs and corresponding runtime checks here: https://chromium-review.googlesource.com/c/v8/v8/+/2883623\n\nMy plan is to implement similar checks in the generated code as part of this CL. The other option would be calling to the builtin, but I don\u0027t want to reuse the manual Call node manipulation done for generic calls in JSCallReducer to prepare it for the builtin call.\n\nSathya mentioned that Blink creates the FunctionTemplates lazily, thus resorting to specifying the IDs through the API. Still, with Tobias we discussed the possibility to assign IDs on the first TF compilation by traversing the tree(s) we care about. Another option would be to provide a single API method \u0027BootstrappingFinished\u0027, by which the embedder can signal V8 to generate the IDs explicitly, so that those will be usable as soon as code starts being interpreted. Once we\u0027re finished with implementing the current approach, I\u0027ll investigate further which parts of Blink\u0027s hierarchy are interesting and if we need to care about e.g. mixins (basically answering this question: https://docs.google.com/document/d/1P_WuH2tNMDuwh-euF6knAPYZ8oku1rW-KqL-h5DvdH4/edit?disco\u003dAAAAH4iZqtY).",
       "revId": "16fae8de4bb36c7ec6b70e352ccde9e137315eb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28460471_9cc91dc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-07T15:05:36Z",
+      "side": 1,
+      "message": "One more try, fast signature checks in Turbofan, woohoo!",
+      "parentUuid": "dbbd6315_ccee92c9",
+      "revId": "16fae8de4bb36c7ec6b70e352ccde9e137315eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
