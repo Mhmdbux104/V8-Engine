@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d148f87a_54ed9746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-07T10:29:41Z",
+      "side": 1,
+      "message": "High-level comments:\n\n(1) The thought to get rid of a reserved scratch register has crossed our minds repeatedly before. So far, we have decided against it every time. One simple experiment one can run to estimate impact is to do the opposite: reserve an additional register (without using it for anything), and checking for slowdowns. If taking away a register doesn\u0027t cause significant regressions, then it stands to reason that making an extra register available also won\u0027t cause significant improvements. Have you done such an experiment?\n\n(2) We have indeed used xchg for register moves in the past, and have intentionally moved away from it (specifically because it causes nasty slowdowns on some hardware). Please don\u0027t introduce it again. We have found that even a push(A)-move(A,B)-pop(B) sequence is faster than xchg. Notably the slowdowns, when investigated with instruction-level profiling, tend to not be attributed to the xchg itself, but to other instructions (elsewhere in the loop in question, possibly quite a distance away), pointing at pipeline-related issues.\n\n(3) Once you have built some confidence (grounded in data) that this idea may be worth pursuing, it might make sense to do the whole work in a single patch, to assess actual impact. With a piecemeal approach, there\u0027s a risk of introducing complexities in the code that will be hard to undo if it turns out in the end that flipping the final switch is not actually feasible/worthwhile. If the patch ends up being overly large, we may still want to split it up for landing, but having the whole thing assembled would allow us to both measure its performance impact, and see its code complexity cost for the harder-to-handle cases.",
+      "revId": "ad2fc15ea147e595661adec4063f623cd35b43f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
