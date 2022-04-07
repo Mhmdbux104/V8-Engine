@@ -269,9 +269,13 @@ class BytecodeGraphBuilder {
                                                             FeedbackSlot slot);
   JSTypeHintLowering::LoweringResult TryBuildSimplifiedConstruct(
       const Operator* op, Node* const* args, int arg_count, FeedbackSlot slot);
-  JSTypeHintLowering::LoweringResult TryBuildSimplifiedGetIterator(
-      const Operator* op, Node* receiver, FeedbackSlot load_slot,
-      FeedbackSlot call_slot);
+  JSTypeHintLowering::LoweringResult
+  TryBuildSimplifiedGetIteratorWithGetIteratorFeedback(FeedbackSlot slot);
+  JSTypeHintLowering::LoweringResult
+  TryBuildSimplifiedGetIteratorWithLoadAndCallFeedback(const Operator* op,
+                                                       Node* receiver,
+                                                       FeedbackSlot load_slot,
+                                                       FeedbackSlot call_slot);
   JSTypeHintLowering::LoweringResult TryBuildSimplifiedLoadNamed(
       const Operator* op, FeedbackSlot slot);
   JSTypeHintLowering::LoweringResult TryBuildSimplifiedLoadKeyed(
@@ -3637,13 +3641,21 @@ void BytecodeGraphBuilder::VisitGetIterator() {
   PrepareEagerCheckpoint();
   Node* receiver =
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  FeedbackSlot slot = bytecode_iterator().GetSlotOperand(3);
+  JSTypeHintLowering::LoweringResult lowering =
+      TryBuildSimplifiedGetIteratorWithGetIteratorFeedback(slot);
+  if (lowering.IsExit()) return;
+  DCHECK(!lowering.Changed());
+
+  // broker().GetFeedbackFor
+
   FeedbackSource load_feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
   FeedbackSource call_feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
   const Operator* op = javascript()->GetIterator(load_feedback, call_feedback);
 
-  JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedGetIterator(
+  lowering = TryBuildSimplifiedGetIteratorWithLoadAndCallFeedback(
       op, receiver, load_feedback.slot, call_feedback.slot);
   if (lowering.IsExit()) return;
 
@@ -4115,15 +4127,26 @@ BytecodeGraphBuilder::TryBuildSimplifiedConstruct(const Operator* op,
 }
 
 JSTypeHintLowering::LoweringResult
-BytecodeGraphBuilder::TryBuildSimplifiedGetIterator(const Operator* op,
-                                                    Node* receiver,
-                                                    FeedbackSlot load_slot,
-                                                    FeedbackSlot call_slot) {
+BytecodeGraphBuilder::TryBuildSimplifiedGetIteratorWithLoadAndCallFeedback(
+    const Operator* op, Node* receiver, FeedbackSlot load_slot,
+    FeedbackSlot call_slot) {
   Node* effect = environment()->GetEffectDependency();
   Node* control = environment()->GetControlDependency();
   JSTypeHintLowering::LoweringResult early_reduction =
-      type_hint_lowering().ReduceGetIteratorOperation(
+      type_hint_lowering().ReduceGetIteratorOperationWithLoadAndCallFeedback(
           op, receiver, effect, control, load_slot, call_slot);
+  ApplyEarlyReduction(early_reduction);
+  return early_reduction;
+}
+
+JSTypeHintLowering::LoweringResult
+BytecodeGraphBuilder::TryBuildSimplifiedGetIteratorWithGetIteratorFeedback(
+    FeedbackSlot slot) {
+  Node* effect = environment()->GetEffectDependency();
+  Node* control = environment()->GetControlDependency();
+  JSTypeHintLowering::LoweringResult early_reduction =
+      type_hint_lowering().ReduceGetIteratorOperationWithGetIteratorFeedback(
+          effect, control, slot);
   ApplyEarlyReduction(early_reduction);
   return early_reduction;
 }
