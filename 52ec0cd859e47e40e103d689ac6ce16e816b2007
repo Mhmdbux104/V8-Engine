@@ -16,6 +16,29 @@
       "message": "Hi ishell@,\n\nThis is the Android version. Checked locally that it works (on Pixel 6), since the sandbox is quite permissive. On Linux it will fail in most processes early, because of the sandbox, in which case the fallback path is taken. Still left it for Linux, as this way it gets exercised in more tests.\n\nAlso, I didn\u0027t modify the existing /proc/self/maps parsing, and rather made another one, inspired heavily by the one in Chromium\u0027s base. Once this lands, I plan to convert the other parsers in the same file to the new one, to avoid code duplication, and have unit tested code.\n\nPTAL, thanks!\n",
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d608671_6be47d92",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2022-04-07T17:34:52Z",
+      "side": 1,
+      "message": "Officially, the AArch64 architecture supports 4k, 16k and 64k page sizes, so if we\u0027re pendantic this should be 64k. However, AFAIK, Android kernels always use 4k pages and there are no plans to change this anytime soon, so I think this is fine actually.\n\nHowever when/if general linux support is enabled in the future, we\u0027ll probably have to do the right thing. Hopefully a 64k alignment doesn\u0027t increase the binary size too much.",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
