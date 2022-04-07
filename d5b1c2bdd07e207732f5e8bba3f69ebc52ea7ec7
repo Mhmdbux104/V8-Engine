@@ -250,6 +250,30 @@
       },
       "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81296955_7c3c3180",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-07T15:43:11Z",
+      "side": 1,
+      "message": "Thank you for the suggestion. I\u0027ve replaced the ShadowRealmData with a i::Managed to manage the lifetime of ModuleEmbedderData.",
+      "parentUuid": "00bb3b8b_ac807b99",
+      "range": {
+        "startLine": 1210,
+        "startChar": 2,
+        "endLine": 1210,
+        "endChar": 43
+      },
+      "revId": "d5b1c2bdd07e207732f5e8bba3f69ebc52ea7ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
