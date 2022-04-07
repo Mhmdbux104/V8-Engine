@@ -60,6 +60,9 @@ struct has_output_operator<
     T, TStream, decltype(void(std::declval<TStream&>() << std::declval<T>()))>
     : std::true_type {};
 
+template <bool add_const, class T>
+using add_const_if = std::conditional_t<add_const, const T, T>;
+
 }  // namespace base
 }  // namespace v8
 
