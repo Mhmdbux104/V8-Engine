@@ -948,6 +948,29 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return value.value();
   }
 
+  template <typename T>
+  TNode<T> SelectFalse(TNode<BoolT> condition,
+                       const NodeGenerator<T>& true_body,
+                       const NodeGenerator<T>& false_body) {
+    TVARIABLE(T, value);
+    Label vtrue(this, Label::kDeferred), vfalse(this), end(this);
+    Branch(condition, &vtrue, &vfalse);
+
+    BIND(&vtrue);
+    {
+      value = true_body();
+      Goto(&end);
+    }
+    BIND(&vfalse);
+    {
+      value = false_body();
+      Goto(&end);
+    }
+
+    BIND(&end);
+    return value.value();
+  }
+
   template <class A>
   TNode<A> SelectConstant(TNode<BoolT> condition, TNode<A> true_value,
                           TNode<A> false_value) {
