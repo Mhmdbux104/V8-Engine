@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3b6beb_7f1d05ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "Functionality looking good. Regarding consistency of naming, I think it\u0027d be great to improve that. And also wondering about making the possible types explicit.",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e1cee0_6512a1fe",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "The set of possible values for `type` is probably spec\u0027d somewhere? Could we make this an appropriate enum type? Like we do for RemoteObject type / subtype below?",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c2321f_10b944c2",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "I think it\u0027d be nice to have consistent naming, so let\u0027s also use `WebDriverSerializedValue` here (since the protocol uses WebDriver rather than BiDi).",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd8ff53_adfeb5ca",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "nit: `generateWebDriverValue`",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750aef56_ac65f0fd",
+        "filename": "src/inspector/v8-runtime-agent-impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "nit: `generateWebDriverValue`",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be75ee8_cba15010",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "nit: `buildWebDriverValue`",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

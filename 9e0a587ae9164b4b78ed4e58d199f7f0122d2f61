@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9417359_b9038d74",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-07T18:43:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand your question?\n\nMy nit was about having a single constructor:\n\n```\nexplicit BiDiSerializedValue(StringView type, v8::MaybeLocal\u003cv8::Value\u003e value \u003d {}) : type(type), value(value) {}\n```",
+      "parentUuid": "b1356a40_6156597a",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "769b09f7_0ac3a3c5",
         "filename": "src/inspector/value-mirror.cc",
         "patchSetId": 18
