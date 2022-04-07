@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f10edf2_6da880cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-07T16:38:07Z",
+      "side": 1,
+      "message": "Hi ishell@,\n\nThis is the Android version. Checked locally that it works (on Pixel 6), since the sandbox is quite permissive. On Linux it will fail in most processes early, because of the sandbox, in which case the fallback path is taken. Still left it for Linux, as this way it gets exercised in more tests.\n\nAlso, I didn\u0027t modify the existing /proc/self/maps parsing, and rather made another one, inspired heavily by the one in Chromium\u0027s base. Once this lands, I plan to convert the other parsers in the same file to the new one, to avoid code duplication, and have unit tested code.\n\nPTAL, thanks!\n",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
