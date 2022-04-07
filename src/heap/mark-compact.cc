@@ -43,6 +43,7 @@
 #include "src/heap/read-only-heap.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/safepoint.h"
+#include "src/heap/slot-set.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/sweeper.h"
 #include "src/heap/weak-object-worklists.h"
@@ -3222,8 +3223,9 @@ static inline SlotCallbackResult UpdateSlot(PtrComprCageBase cage_base,
   } else {
     DCHECK(MarkCompactCollector::IsMapOrForwardedMap(map_word.ToMap()));
   }
-  // OLD_TO_OLD slots are always removed after updating.
-  return REMOVE_SLOT;
+  // OLD_TO_OLD slots are always removed after updating. We keep them however to
+  // drop them at once after iteration for performance.
+  return KEEP_SLOT;
 }
 
 template <AccessMode access_mode, typename TSlot>
@@ -4397,7 +4399,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
             if (!filter.IsValid(slot.address())) return REMOVE_SLOT;
             return UpdateSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
           },
-          SlotSet::FREE_EMPTY_BUCKETS);
+          SlotSet::KEEP_EMPTY_BUCKETS);
       chunk_->ReleaseSlotSet<OLD_TO_OLD>();
     }
     if ((updating_mode_ == RememberedSetUpdatingMode::ALL) &&
@@ -4463,6 +4465,7 @@ class RememberedSetUpdatingItem : public UpdatingItem {
               return UpdateStrongSlot<AccessMode::NON_ATOMIC>(cage_base, slot);
             });
       });
+      chunk_->ReleaseTypedSlotSet<OLD_TO_OLD>();
     }
   }
 
