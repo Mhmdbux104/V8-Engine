@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "765db173_d03e0a4e",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-07T11:45:05Z",
+      "side": 1,
+      "message": "The purpose of this function (and its overload below) is to have a single `PrintF` call for each line we want to print, so that output of multithreaded compilation is decipherable (concurrent tasks will mix their output, but at least individual lines won\u0027t tear).",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 23
+      },
+      "revId": "0767d053d546d0ef690491c9d86d1496c309d2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8388072c_fcc8ea2b",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-07T11:45:05Z",
+      "side": 1,
+      "message": "Next CL!",
+      "range": {
+        "startLine": 216,
+        "startChar": 11,
+        "endLine": 216,
+        "endChar": 26
+      },
+      "revId": "0767d053d546d0ef690491c9d86d1496c309d2e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
