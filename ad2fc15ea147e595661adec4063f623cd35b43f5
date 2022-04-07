@@ -16,6 +16,24 @@
       "message": "High-level comments:\n\n(1) The thought to get rid of a reserved scratch register has crossed our minds repeatedly before. So far, we have decided against it every time. One simple experiment one can run to estimate impact is to do the opposite: reserve an additional register (without using it for anything), and checking for slowdowns. If taking away a register doesn\u0027t cause significant regressions, then it stands to reason that making an extra register available also won\u0027t cause significant improvements. Have you done such an experiment?\n\n(2) We have indeed used xchg for register moves in the past, and have intentionally moved away from it (specifically because it causes nasty slowdowns on some hardware). Please don\u0027t introduce it again. We have found that even a push(A)-move(A,B)-pop(B) sequence is faster than xchg. Notably the slowdowns, when investigated with instruction-level profiling, tend to not be attributed to the xchg itself, but to other instructions (elsewhere in the loop in question, possibly quite a distance away), pointing at pipeline-related issues.\n\n(3) Once you have built some confidence (grounded in data) that this idea may be worth pursuing, it might make sense to do the whole work in a single patch, to assess actual impact. With a piecemeal approach, there\u0027s a risk of introducing complexities in the code that will be hard to undo if it turns out in the end that flipping the final switch is not actually feasible/worthwhile. If the patch ends up being overly large, we may still want to split it up for landing, but having the whole thing assembled would allow us to both measure its performance impact, and see its code complexity cost for the harder-to-handle cases.",
       "revId": "ad2fc15ea147e595661adec4063f623cd35b43f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eec9021_b452ed61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315032
+      },
+      "writtenOn": "2022-04-07T20:12:26Z",
+      "side": 1,
+      "message": "Thanks for your comments\n\n(1)\n\n\u003e One simple experiment one can run to estimate impact is to do the opposite: reserve an additional register\n\nI did run this experiment, and the results supports the hypothesis. Both the kraken and the octane benchmark show 1-3% worsening on several tests. The sunspider benchmark is inconclusive since several tests significantly _improve_ with less registers, which does not make sense and is probably due to second order effect in code alignment and the like.\n\nhttps://gist.github.com/alexp-sssup/8c180be99c7def82190e3f1527004d71\n\nBy removing 2 registers instead kraken and octane show 1-5% worsening on several tests, with sunspider being still improved on several different tests, which also suggests secondary effects.\n\nhttps://gist.github.com/alexp-sssup/e67b3ab7c315ec37687d09d5deecf056\n\nMethod: I have prevented the register allocator from using registers by decrementing RegisterAllocato::num_allocatable_registers_. It seems to be reasonable, but let me know if I am missing something.\n\nhttps://gist.github.com/alexp-sssup/04c2a4a08a75fe934fe0a90d5d360897\n\n(2)\n\nThe xchg behavior you described is consistent with what I read elsewhere, we have no intention of reintroducing its use. Reflecting on the matter I think that it might be possible to modify the allocator to attempt allocating an extra reg with a live-range of just the single gap. If the allocation is not possible the scratch reg can then be used. With this hack it should be possible to find out how often the scratch reg is actually required to resolve gaps.\n\n(3) In full honesty, it would be easier to justify this effort on our side if the small incremental patches could be merged, but I understand your concerns.",
+      "parentUuid": "d148f87a_54ed9746",
+      "revId": "ad2fc15ea147e595661adec4063f623cd35b43f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
