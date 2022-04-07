@@ -70,6 +70,9 @@ struct is_same<T> : public std::true_type {};
 template <typename T, typename... Ts>
 struct is_same<T, T, Ts...> : public is_same<T, Ts...> {};
 
+template <bool add_const, class T>
+using add_const_if = std::conditional_t<add_const, const T, T>;
+
 }  // namespace base
 }  // namespace v8
 
