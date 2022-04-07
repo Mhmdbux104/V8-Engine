@@ -17,6 +17,7 @@ class CallFeedback;
 class CompareOperationFeedback;
 class ElementAccessFeedback;
 class ForInFeedback;
+class GetIteratorFeedback;
 class GlobalAccessFeedback;
 class InstanceOfFeedback;
 class LiteralFeedback;
@@ -33,6 +34,7 @@ class ProcessedFeedback : public ZoneObject {
     kCompareOperation,
     kElementAccess,
     kForIn,
+    kGetIterator,
     kGlobalAccess,
     kInstanceOf,
     kLiteral,
@@ -50,6 +52,7 @@ class ProcessedFeedback : public ZoneObject {
   CompareOperationFeedback const& AsCompareOperation() const;
   ElementAccessFeedback const& AsElementAccess() const;
   ForInFeedback const& AsForIn() const;
+  GetIteratorFeedback const& AsGetIterator() const;
   GlobalAccessFeedback const& AsGlobalAccess() const;
   InstanceOfFeedback const& AsInstanceOf() const;
   NamedAccessFeedback const& AsNamedAccess() const;
@@ -250,6 +253,12 @@ class CompareOperationFeedback
 
 class ForInFeedback
     : public SingleValueFeedback<ForInHint, ProcessedFeedback::kForIn> {
+  using SingleValueFeedback::SingleValueFeedback;
+};
+
+class GetIteratorFeedback
+    : public SingleValueFeedback<GetIteratorHint,
+                                 ProcessedFeedback::kGetIterator> {
   using SingleValueFeedback::SingleValueFeedback;
 };
 

@@ -1033,8 +1033,9 @@ const Operator* JSOperatorBuilder::LoadProperty(
 }
 
 const Operator* JSOperatorBuilder::GetIterator(
-    FeedbackSource const& load_feedback, FeedbackSource const& call_feedback) {
-  GetIteratorParameters access(load_feedback, call_feedback);
+    GetIteratorHint const& hint, FeedbackSource const& load_feedback,
+    FeedbackSource const& call_feedback) {
+  GetIteratorParameters access(hint, load_feedback, call_feedback);
   return zone()->New<Operator1<GetIteratorParameters>>(   // --
       IrOpcode::kJSGetIterator, Operator::kNoProperties,  // opcode
       "JSGetIterator",                                    // name

@@ -37,8 +37,9 @@ extern class JSArrayIterator extends JSObject {
 
 // Perform CreateArrayIterator (ES #sec-createarrayiterator).
 @export
-macro CreateArrayIterator(implicit context: NativeContext)(
-    array: JSReceiver, kind: constexpr IterationKind): JSArrayIterator {
+macro CreateArrayIterator(
+    context: NativeContext, array: JSReceiver, kind: constexpr IterationKind):
+    JSArrayIterator {
   return new JSArrayIterator{
     map: *NativeContextSlot(ContextSlot::INITIAL_ARRAY_ITERATOR_MAP_INDEX),
     properties_or_hash: kEmptyFixedArray,

@@ -76,17 +76,38 @@ transitioning builtin GetIteratorWithFeedback(
 
 extern macro LoadContextFromBaseline(): Context;
 extern macro LoadFeedbackVectorFromBaseline(): FeedbackVector;
+extern enum GetIteratorFeedback extends uint31 { kNone, kArray, kAny }
+extern macro UpdateFeedback(
+    SmiTagged<GetIteratorFeedback>, Undefined | FeedbackVector, uintptr,
+    constexpr UpdateFeedbackMode): void;
 
 transitioning builtin GetIteratorBaseline(
-    receiver: JSAny, loadSlot: TaggedIndex, callSlot: TaggedIndex): JSAny {
-  const context: Context = LoadContextFromBaseline();
+    receiver: JSAny, loadSlot: TaggedIndex, callSlot: TaggedIndex,
+    slot: TaggedIndex): JSAny {
   const feedback: FeedbackVector = LoadFeedbackVectorFromBaseline();
-  const iteratorMethod: JSAny =
-      LoadIC(context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
-  // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
-  const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
-  return CallIteratorWithFeedback(
-      context, receiver, iteratorMethod, callSlotSmi, feedback);
+  const context: Context = LoadContextFromBaseline();
+  const slotUintptr = Unsigned(TaggedIndexToIntPtr(slot));
+  try {
+    const array = Cast<JSArray>(receiver) otherwise NotArray;
+    if (IsArrayIteratorProtectorCellInvalid()) goto NotArray;
+    const nativeContext = LoadNativeContext(context);
+    const iterator =
+        CreateArrayIterator(nativeContext, array, IterationKind::kValues);
+    UpdateFeedback(
+        SmiTag<GetIteratorFeedback>(GetIteratorFeedback::kArray), feedback,
+        slotUintptr, UpdateFeedbackMode::kGuaranteedFeedback);
+    return iterator;
+  } label NotArray {
+    const iteratorMethod: JSAny =
+        LoadIC(context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
+    // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
+    const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
+    UpdateFeedback(
+        SmiTag<GetIteratorFeedback>(GetIteratorFeedback::kAny), feedback,
+        slotUintptr, UpdateFeedbackMode::kGuaranteedFeedback);
+    return CallIteratorWithFeedback(
+        context, receiver, iteratorMethod, callSlotSmi, feedback);
+  }
 }
 
 extern macro CreateAsyncFromSyncIterator(Context, JSAny): JSAny;

@@ -59,6 +59,7 @@ enum class FeedbackSlotKind : uint8_t {
   kTypeProfile,
   kLiteral,
   kForIn,
+  kGetIterator,
   kInstanceOf,
   kCloneObject,
 
@@ -453,6 +454,9 @@ class V8_EXPORT_PRIVATE FeedbackVectorSpec {
   }
 
   FeedbackSlot AddForInSlot() { return AddSlot(FeedbackSlotKind::kForIn); }
+  FeedbackSlot AddGetIteratorSlot() {
+    return AddSlot(FeedbackSlotKind::kGetIterator);
+  }
 
   FeedbackSlot AddInstanceOfSlot() {
     return AddSlot(FeedbackSlotKind::kInstanceOf);
@@ -788,6 +792,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   BinaryOperationHint GetBinaryOperationFeedback() const;
   CompareOperationHint GetCompareOperationFeedback() const;
   ForInHint GetForInFeedback() const;
+  GetIteratorHint GetGetIteratorFeedback() const;
 
   // For KeyedLoad ICs.
   KeyedAccessLoadMode GetKeyedAccessLoadMode() const;

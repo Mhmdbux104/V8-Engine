@@ -23,6 +23,8 @@ namespace internal {
   V(InsufficientTypeFeedbackForConstruct,                                      \
     "Insufficient type feedback for construct")                                \
   V(InsufficientTypeFeedbackForForIn, "Insufficient type feedback for for-in") \
+  V(InsufficientTypeFeedbackForGetIterator,                                    \
+    "Insufficient type feedback for get iterator")                             \
   V(InsufficientTypeFeedbackForBinaryOperation,                                \
     "Insufficient type feedback for binary operation")                         \
   V(InsufficientTypeFeedbackForCompareOperation,                               \
@@ -47,6 +49,7 @@ namespace internal {
   V(NotANumberOrBoolean, "not a Number or Boolean")                            \
   V(NotANumberOrOddball, "not a Number or Oddball")                            \
   V(NotAnArrayIndex, "not an array index")                                     \
+  V(NotAnArray, "not an array")                                                \
   V(NotASmi, "not a Smi")                                                      \
   V(NotAString, "not a String")                                                \
   V(NotASymbol, "not a Symbol")                                                \
