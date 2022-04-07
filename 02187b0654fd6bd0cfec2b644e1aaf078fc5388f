@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0963eb44_e9e10ba7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4396,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-07T11:02:43Z",
+      "side": 1,
+      "message": "I didn\u0027t check that. Looking at the callback we were still returning REMOVE_SLOT e.g. for Smis. I guess it\u0027s better to just ignore the return value of UpdateSlot/UpdateStrongSlot and always return KEEP_SLOT instead. Now it should be easier for the compiler to optimize this.",
+      "parentUuid": "c92e90d3_83e56c66",
+      "range": {
+        "startLine": 4396,
+        "startChar": 33,
+        "endLine": 4396,
+        "endChar": 40
+      },
+      "revId": "02187b0654fd6bd0cfec2b644e1aaf078fc5388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb2150e1_5ceab3c1",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-07T10:08:25Z",
       "side": 1,
       "message": "This one also removes the slot. I guess we should keep it as well?",
+      "range": {
+        "startLine": 4465,
+        "startChar": 21,
+        "endLine": 4465,
+        "endChar": 37
+      },
+      "revId": "02187b0654fd6bd0cfec2b644e1aaf078fc5388f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49485c31_89873fd8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4465,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-07T11:02:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb2150e1_5ceab3c1",
       "range": {
         "startLine": 4465,
         "startChar": 21,
