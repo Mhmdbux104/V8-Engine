@@ -39,6 +39,30 @@
       },
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8322b022_0b87c42e",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-08T08:33:56Z",
+      "side": 1,
+      "message": "This is true, but Chromium doesn\u0027t support anything else than 4k, as in \"it crashes immediately if the page size is not 4k\".\n\nIn addition, the code would behave the right way at runtime, since it checks that the alignment is correct. So this is not introducing a new crash in 16k systems, just not taking the optimized path.",
+      "parentUuid": "1d608671_6be47d92",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
