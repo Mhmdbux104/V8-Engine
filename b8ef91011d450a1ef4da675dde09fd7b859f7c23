@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f85aef3_11a4b465",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-08T11:18:20Z",
+      "side": 1,
+      "message": "Does it need to be NewNode? Can we not use SetAccumulatorToExistingNode ?",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 35
+      },
+      "revId": "b8ef91011d450a1ef4da675dde09fd7b859f7c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
