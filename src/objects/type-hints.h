@@ -61,6 +61,13 @@ enum class ForInHint : uint8_t {
 
 std::ostream& operator<<(std::ostream&, ForInHint);
 
+enum class GetIteratorHint : uint8_t { kNone, kArray, kAny };
+std::ostream& operator<<(std::ostream&, GetIteratorHint);
+
+inline size_t hash_value(GetIteratorHint hint) {
+  return static_cast<unsigned>(hint);
+}
+
 enum StringAddFlags {
   // Omit both parameter checks.
   STRING_ADD_CHECK_NONE,

@@ -1527,6 +1527,22 @@ STATIC_ASSERT((static_cast<int>(ForInFeedback::kEnumCacheKeys) |
                static_cast<int>(ForInFeedback::kAny)) ==
               static_cast<int>(ForInFeedback::kAny));
 
+// Like ForInFeedback, type feedback moves to a more generic type when we
+// combine feed.
+// kNone -> kArray -> kAny
+enum class GetIteratorFeedback : uint8_t {
+  kNone = 0x0,
+  kArray = 0x1,
+  kAny = 0x3
+};
+
+STATIC_ASSERT((static_cast<int>(GetIteratorFeedback::kNone) |
+               static_cast<int>(GetIteratorFeedback::kArray)) ==
+              static_cast<int>(GetIteratorFeedback::kArray));
+STATIC_ASSERT((static_cast<int>(GetIteratorFeedback::kArray) |
+               static_cast<int>(GetIteratorFeedback::kAny)) ==
+              static_cast<int>(GetIteratorFeedback::kAny));
+
 enum class UnicodeEncoding : uint8_t {
   // Different unicode encodings in a |word32|:
   UTF16,  // hi 16bits -> trailing surrogate or 0, low 16bits -> lead surrogate

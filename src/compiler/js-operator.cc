@@ -630,13 +630,13 @@ const CloneObjectParameters& CloneObjectParametersOf(const Operator* op) {
 }
 
 std::ostream& operator<<(std::ostream& os, GetIteratorParameters const& p) {
-  return os << p.loadFeedback() << ", " << p.callFeedback();
+  return os << p.loadFeedback() << ", " << p.callFeedback() << ", " << p.hint();
 }
 
 bool operator==(GetIteratorParameters const& lhs,
                 GetIteratorParameters const& rhs) {
   return lhs.loadFeedback() == rhs.loadFeedback() &&
-         lhs.callFeedback() == rhs.callFeedback();
+         lhs.callFeedback() == rhs.callFeedback() && lhs.hint() == rhs.hint();
 }
 
 bool operator!=(GetIteratorParameters const& lhs,
@@ -651,7 +651,7 @@ GetIteratorParameters const& GetIteratorParametersOf(const Operator* op) {
 
 size_t hash_value(GetIteratorParameters const& p) {
   return base::hash_combine(FeedbackSource::Hash()(p.loadFeedback()),
-                            FeedbackSource::Hash()(p.callFeedback()));
+                            FeedbackSource::Hash()(p.callFeedback()), p.hint());
 }
 
 size_t hash_value(ForInMode const& mode) { return static_cast<uint8_t>(mode); }
@@ -1033,8 +1033,9 @@ const Operator* JSOperatorBuilder::LoadProperty(
 }
 
 const Operator* JSOperatorBuilder::GetIterator(
-    FeedbackSource const& load_feedback, FeedbackSource const& call_feedback) {
-  GetIteratorParameters access(load_feedback, call_feedback);
+    GetIteratorHint const& hint, FeedbackSource const& load_feedback,
+    FeedbackSource const& call_feedback) {
+  GetIteratorParameters access(hint, load_feedback, call_feedback);
   return zone()->New<Operator1<GetIteratorParameters>>(   // --
       IrOpcode::kJSGetIterator, Operator::kNoProperties,  // opcode
       "JSGetIterator",                                    // name

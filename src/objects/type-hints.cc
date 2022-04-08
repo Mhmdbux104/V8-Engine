@@ -73,6 +73,18 @@ std::ostream& operator<<(std::ostream& os, ForInHint hint) {
   UNREACHABLE();
 }
 
+std::ostream& operator<<(std::ostream& os, GetIteratorHint hint) {
+  switch (hint) {
+    case GetIteratorHint::kNone:
+      return os << "None";
+    case GetIteratorHint::kArray:
+      return os << "Array";
+    case GetIteratorHint::kAny:
+      return os << "Any";
+  }
+  UNREACHABLE();
+}
+
 std::ostream& operator<<(std::ostream& os, const StringAddFlags& flags) {
   switch (flags) {
     case STRING_ADD_CHECK_NONE:

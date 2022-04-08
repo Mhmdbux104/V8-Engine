@@ -1271,6 +1271,10 @@ void FeedbackNexus::Print(std::ostream& os) {
       os << "ForIn:" << GetForInFeedback();
       break;
     }
+    case FeedbackSlotKind::kGetIterator: {
+      os << "GetIterator:" << GetGetIteratorFeedback();
+      break;
+    }
     case FeedbackSlotKind::kLiteral:
     case FeedbackSlotKind::kTypeProfile:
       break;

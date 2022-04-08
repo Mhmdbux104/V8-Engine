@@ -188,6 +188,8 @@ const char* FeedbackMetadata::Kind2String(FeedbackSlotKind kind) {
       return "TypeProfile";
     case FeedbackSlotKind::kForIn:
       return "ForIn";
+    case FeedbackSlotKind::kGetIterator:
+      return "GetIterator";
     case FeedbackSlotKind::kInstanceOf:
       return "InstanceOf";
     case FeedbackSlotKind::kCloneObject:
@@ -286,6 +288,7 @@ Handle<FeedbackVector> FeedbackVector::New(
                     SKIP_WRITE_BARRIER);
         break;
       case FeedbackSlotKind::kForIn:
+      case FeedbackSlotKind::kGetIterator:
       case FeedbackSlotKind::kCompareOp:
       case FeedbackSlotKind::kBinaryOp:
         vector->Set(slot, Smi::zero(), SKIP_WRITE_BARRIER);
@@ -588,6 +591,7 @@ bool FeedbackNexus::Clear() {
 
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kForIn:
+    case FeedbackSlotKind::kGetIterator:
     case FeedbackSlotKind::kBinaryOp:
       // We don't clear these, either.
       break;
@@ -781,6 +785,15 @@ InlineCacheState FeedbackNexus::ic_state() const {
       if (hint == ForInHint::kNone) {
         return InlineCacheState::UNINITIALIZED;
       } else if (hint == ForInHint::kAny) {
+        return InlineCacheState::GENERIC;
+      }
+      return InlineCacheState::MONOMORPHIC;
+    }
+    case FeedbackSlotKind::kGetIterator: {
+      GetIteratorHint hint = GetGetIteratorFeedback();
+      if (hint == GetIteratorHint::kNone) {
+        return InlineCacheState::UNINITIALIZED;
+      } else if (hint == GetIteratorHint::kAny) {
         return InlineCacheState::GENERIC;
       }
       return InlineCacheState::MONOMORPHIC;
@@ -1287,6 +1300,13 @@ ForInHint FeedbackNexus::GetForInFeedback() const {
   DCHECK_EQ(kind(), FeedbackSlotKind::kForIn);
   int feedback = GetFeedback().ToSmi().value();
   return ForInHintFromFeedback(static_cast<ForInFeedback>(feedback));
+}
+
+GetIteratorHint FeedbackNexus::GetGetIteratorFeedback() const {
+  DCHECK_EQ(kind(), FeedbackSlotKind::kGetIterator);
+  int feedback = GetFeedback().ToSmi().value();
+  return GetIteratorHintFromFeedback(
+      static_cast<GetIteratorFeedback>(feedback));
 }
 
 MaybeHandle<JSObject> FeedbackNexus::GetConstructorFeedback() const {
