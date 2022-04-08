@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "65fc61b1d2868e65b1689edbb7c31021f58522b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d574fb66_0e834c63",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-08T14:46:58Z",
+      "side": 1,
+      "message": "Couldn\u0027t this be private?",
+      "revId": "65fc61b1d2868e65b1689edbb7c31021f58522b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
