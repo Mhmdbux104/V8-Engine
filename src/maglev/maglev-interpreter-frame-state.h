@@ -348,6 +348,10 @@ class MergePointInterpreterFrameState {
       const MaglevCompilationUnit& info,
       const MergePointInterpreterFrameState& state);
 
+  static bool IsUntagged(ValueNode* node) {
+    return node->Is<CheckedSmiUntag>() || node->Is<Int32AddWithOverflow>();
+  }
+
   ValueNode* MergeValue(Zone* zone, interpreter::Register owner,
                         ValueNode* merged, ValueNode* unmerged,
                         int merge_offset) {
