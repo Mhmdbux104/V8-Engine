@@ -33,6 +33,24 @@
       "message": "Couldn\u0027t this be private?",
       "revId": "65fc61b1d2868e65b1689edbb7c31021f58522b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5df15f0_2aa57a8b",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T14:54:56Z",
+      "side": 1,
+      "message": "Unfortunately, no. It\u0027s a friend in HeapBase and clang didn\u0027t like the private friend.",
+      "parentUuid": "d574fb66_0e834c63",
+      "revId": "65fc61b1d2868e65b1689edbb7c31021f58522b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
