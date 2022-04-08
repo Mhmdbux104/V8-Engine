@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a3dbb1_1ced410e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-08T13:03:19Z",
+      "side": 1,
+      "message": "LGTM modulo some comments.\n\nIt took me some time to understand why `notified_young_cppgc_running_` is needed. Maybe a comment could help. The difference is that in full cycles there\u0027s always a triggered cppgc full cycle, whereas (AFAIU) with young cycles this trigger is optional.",
+      "revId": "4bfe572355b3634df65a163432d69683bede192c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ac55b0_3828d858",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2362,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-08T13:03:19Z",
+      "side": 1,
+      "message": "Would it be better to have `TryRunMinorGC` call `tracer()-\u003eNotifyYoungCppGCRunning` if needed, instead of returning true/false? This is already how it works with the other `tracer()-\u003eNotify...` methods.",
+      "revId": "4bfe572355b3634df65a163432d69683bede192c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

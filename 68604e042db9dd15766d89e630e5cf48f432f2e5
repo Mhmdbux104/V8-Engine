@@ -16,6 +16,57 @@
       "message": "Thanks!",
       "revId": "68604e042db9dd15766d89e630e5cf48f432f2e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b0dae1_60044327",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-08T13:03:19Z",
+      "side": 1,
+      "message": "Also `notified_young_cppgc_running_ \u003d false`",
+      "revId": "68604e042db9dd15766d89e630e5cf48f432f2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cb7950_78ffca28",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-08T13:03:19Z",
+      "side": 1,
+      "message": "The parameter is only used for consistency checks, some of which have already been performed here. I think this will need some cleanup, after this CL.",
+      "revId": "68604e042db9dd15766d89e630e5cf48f432f2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322b6d91_05af0fcd",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-08T13:03:19Z",
+      "side": 1,
+      "message": "nit: `notified_young_cppgc_running_`, for symmetry?",
+      "revId": "68604e042db9dd15766d89e630e5cf48f432f2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
