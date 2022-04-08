@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492b99dc_e2f6ea14",
+        "filename": "test/unittests/heap/embedder-tracing-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-08T11:50:08Z",
+      "side": 1,
+      "message": "What\u0027s the policy for EXPECT vs ASSERT in general?",
+      "revId": "a8b6ee21841eeecb6f0a85cefdee5eca22b923d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
