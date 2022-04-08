@@ -16,6 +16,23 @@
       "message": "What are the changes since the last revert?",
       "revId": "41618a18f66bdd29d8ebbfe7a9947f115065152c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0bfacc_e2566818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177474
+      },
+      "writtenOn": "2022-04-08T14:08:07Z",
+      "side": 1,
+      "message": "We\u0027ve fixed a corner-case with the arm_control_flow_integrity flag on ChromeOS MSAN builds (basically they use the arm64 simulator to find memory safety issues), see https://bugs.chromium.org/p/chromium/issues/detail?id\u003d919548 for some more details on that.",
+      "revId": "41618a18f66bdd29d8ebbfe7a9947f115065152c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
