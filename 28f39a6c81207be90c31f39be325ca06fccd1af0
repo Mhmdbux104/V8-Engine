@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f23d320_109086f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:28:00Z",
+      "side": 1,
+      "message": "Thank you for your contribution!",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047f6f9d_b0257f3b",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7713bad7_43d3a581",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:28:00Z",
+      "side": 1,
+      "message": "These are not intended to run arbitrary JS.\n\nI think we should have only the `AllowGarbageCollection` scope.\n\nThe other scopes are for re-entrancy and allowing general JS execution.\n\n\u003e I have a question regarding the scope of this - should these be done in InvokeNearHeapLimitCallback() to make sure that other call sites also follow the callback calling conventions, or is it enough to just do it in Heap::CollectGarbage()? I haven\u0027t seen DisallowGarbageCollection or DisallowJavascriptExecution being triggered in other call sites, though I assume we may want the GCCallbacksScope, tracer and VMState part in other places too.\n\nSince we have multiple call sites, it\u0027s probably indeed better to move the scopes to `InvokeNearHeapLimitCallback()`.",
+      "parentUuid": "047f6f9d_b0257f3b",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ca55542_ccc422c5",
         "filename": "test/cctest/heap/test-heap.cc",
         "patchSetId": 1
@@ -48,6 +83,24 @@
       "writtenOn": "2022-04-07T06:15:40Z",
       "side": 1,
       "message": "I noticed that when the memory allocation pattern is tweaked a little, the overhead caused by Heap::CollectAllGarbage() may hit the heap limit before this callback returns a bigger limit back to V8. Previously the callback can handle this by raising the limit again when it\u0027s being called the second time from within the GC it triggers, but if we put a GCCallbacksScope to ensure that the callback can\u0027t be nested, they don\u0027t have the opportunity to raise the limit so the isolate would crash due to OOM (therefore node-ci currently fails in this CL).\n\nFrom what I can tell from Node.js\u0027s use cases, it can just defer any operation that may result in a bigger overhead to a RequestInterrupt callback and return a bigger limit first to avoid the crash (I have a patch in Node.js to do this https://github.com/nodejs/node/pull/42636). I think it\u0027s useful to allow GC in this callback so that the user still has some room to work with, but it might be better to suggest in the docs that the user can use RequestInterrupt to stay on the safe side and avoid the crashes. Another option is to continue allowing the callback to be nested (i.e. not put a GCCallbacksScope around it), and let the user track and handle the callback depths themselves, not sure about other embedders but I think it\u0027s simpler for Node.js if the depth is tracked by V8.",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956019c6_c88d36db",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:28:00Z",
+      "side": 1,
+      "message": "Is this resolved with not using a `GCCallbackScope` as suggested above?",
+      "parentUuid": "8ca55542_ccc422c5",
       "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
