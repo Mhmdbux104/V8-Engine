@@ -606,6 +606,15 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForForIn(
   return *zone()->New<ForInFeedback>(hint, nexus.kind());
 }
 
+ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGetIterator(
+    FeedbackSource const& source) const {
+  FeedbackNexus nexus(source.vector, source.slot, feedback_nexus_config());
+  if (nexus.IsUninitialized()) return NewInsufficientFeedback(nexus.kind());
+  GetIteratorHint feedback = nexus.GetGetIteratorFeedback();
+  DCHECK_NE(feedback, GetIteratorHint::kNone);  // Not uninitialized.
+  return *zone()->New<GetIteratorFeedback>(feedback, nexus.kind());
+}
+
 ProcessedFeedback const& JSHeapBroker::ReadFeedbackForInstanceOf(
     FeedbackSource const& source) {
   FeedbackNexus nexus(source.vector, source.slot, feedback_nexus_config());
@@ -708,6 +717,13 @@ ForInHint JSHeapBroker::GetFeedbackForForIn(FeedbackSource const& source) {
                                    : feedback.AsForIn().value();
 }
 
+GetIteratorHint JSHeapBroker::GetFeedbackForGetIterator(
+    const FeedbackSource& source) {
+  ProcessedFeedback const& feedback = ProcessFeedbackForGetIterator(source);
+  return feedback.IsInsufficient() ? GetIteratorHint::kNone
+                                   : feedback.AsGetIterator().value();
+}
+
 ProcessedFeedback const& JSHeapBroker::GetFeedbackForArrayOrObjectLiteral(
     FeedbackSource const& source) {
   if (HasFeedback(source)) return GetFeedback(source);
@@ -753,6 +769,14 @@ ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForForIn(
     FeedbackSource const& source) {
   if (HasFeedback(source)) return GetFeedback(source);
   ProcessedFeedback const& feedback = ReadFeedbackForForIn(source);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForGetIterator(
+    FeedbackSource const& source) {
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback = ReadFeedbackForGetIterator(source);
   SetFeedback(source, &feedback);
   return feedback;
 }
@@ -919,6 +943,11 @@ ElementAccessFeedback const& ProcessedFeedback::AsElementAccess() const {
 ForInFeedback const& ProcessedFeedback::AsForIn() const {
   CHECK_EQ(kForIn, kind());
   return *static_cast<ForInFeedback const*>(this);
+}
+
+GetIteratorFeedback const& ProcessedFeedback::AsGetIterator() const {
+  CHECK_EQ(kGetIterator, kind());
+  return *static_cast<GetIteratorFeedback const*>(this);
 }
 
 GlobalAccessFeedback const& ProcessedFeedback::AsGlobalAccess() const {

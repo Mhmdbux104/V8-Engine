@@ -50,7 +50,7 @@ extern builtin IterableToFixedArrayWithSymbolLookupSlow(
 
 transitioning builtin GetIteratorWithFeedback(
     context: Context, receiver: JSAny, loadSlot: TaggedIndex,
-    callSlot: TaggedIndex,
+    callSlot: TaggedIndex, getIteratorSlot: TaggedIndex,
     maybeFeedbackVector: Undefined|FeedbackVector): JSAny {
   // TODO(v8:9891): Remove this dcheck once all callers are ported to Torque.
   // This dcheck ensures correctness of maybeFeedbackVector's type which can
@@ -58,35 +58,83 @@ transitioning builtin GetIteratorWithFeedback(
   dcheck(
       IsUndefined(maybeFeedbackVector) ||
       Is<FeedbackVector>(maybeFeedbackVector));
-  let iteratorMethod: JSAny;
-  typeswitch (maybeFeedbackVector) {
-    case (Undefined): {
-      iteratorMethod = GetProperty(receiver, IteratorSymbolConstant());
+
+  try {
+    const array = Cast<JSArray>(receiver) otherwise NotArray;
+    if (IsArrayIteratorProtectorCellInvalid()) goto NotArray;
+    const nativeContext = LoadNativeContext(context);
+    const iterator =
+        CreateArrayIterator(nativeContext, array, IterationKind::kValues);
+    UpdateFeedback(
+        SmiTag<GetIteratorFeedback>(GetIteratorFeedback::kArray),
+        maybeFeedbackVector, Unsigned(TaggedIndexToIntPtr(getIteratorSlot)),
+        UpdateFeedbackMode::kOptionalFeedback);
+    // Also load ic here to collect map feedbacks for turbofan to optimize.
+    if (maybeFeedbackVector != Undefined) {
+      const feedback =
+          Cast<FeedbackVector>(maybeFeedbackVector) otherwise unreachable;
+      LoadIC(context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
     }
-    case (feedback: FeedbackVector): {
-      iteratorMethod = LoadIC(
-          context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
+
+    return iterator;
+  } label NotArray {
+    let iteratorMethod: JSAny;
+    typeswitch (maybeFeedbackVector) {
+      case (Undefined): {
+        iteratorMethod = GetProperty(receiver, IteratorSymbolConstant());
+      }
+      case (feedback: FeedbackVector): {
+        iteratorMethod = LoadIC(
+            context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
+      }
     }
+    UpdateFeedback(
+        SmiTag<GetIteratorFeedback>(GetIteratorFeedback::kAny),
+        maybeFeedbackVector, Unsigned(TaggedIndexToIntPtr(getIteratorSlot)),
+        UpdateFeedbackMode::kOptionalFeedback);
+    // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
+    const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
+    return CallIteratorWithFeedback(
+        context, receiver, iteratorMethod, callSlotSmi, maybeFeedbackVector);
   }
-  // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
-  const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
-  return CallIteratorWithFeedback(
-      context, receiver, iteratorMethod, callSlotSmi, maybeFeedbackVector);
 }
 
 extern macro LoadContextFromBaseline(): Context;
 extern macro LoadFeedbackVectorFromBaseline(): FeedbackVector;
+extern enum GetIteratorFeedback extends uint31 { kNone, kArray, kAny }
+extern macro UpdateFeedback(
+    SmiTagged<GetIteratorFeedback>, Undefined | FeedbackVector, uintptr,
+    constexpr UpdateFeedbackMode): void;
 
 transitioning builtin GetIteratorBaseline(
-    receiver: JSAny, loadSlot: TaggedIndex, callSlot: TaggedIndex): JSAny {
-  const context: Context = LoadContextFromBaseline();
+    receiver: JSAny, loadSlot: TaggedIndex, callSlot: TaggedIndex,
+    slot: TaggedIndex): JSAny {
   const feedback: FeedbackVector = LoadFeedbackVectorFromBaseline();
-  const iteratorMethod: JSAny =
-      LoadIC(context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
-  // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
-  const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
-  return CallIteratorWithFeedback(
-      context, receiver, iteratorMethod, callSlotSmi, feedback);
+  const context: Context = LoadContextFromBaseline();
+  const slotUintptr = Unsigned(TaggedIndexToIntPtr(slot));
+  try {
+    const array = Cast<JSArray>(receiver) otherwise NotArray;
+    if (IsArrayIteratorProtectorCellInvalid()) goto NotArray;
+    const nativeContext = LoadNativeContext(context);
+    const iterator =
+        CreateArrayIterator(nativeContext, array, IterationKind::kValues);
+    UpdateFeedback(
+        SmiTag<GetIteratorFeedback>(GetIteratorFeedback::kArray), feedback,
+        slotUintptr, UpdateFeedbackMode::kGuaranteedFeedback);
+    // Also load ic here to collect map feedbacks for turbofan to optimize.
+    LoadIC(context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
+    return iterator;
+  } label NotArray {
+    const iteratorMethod: JSAny =
+        LoadIC(context, receiver, IteratorSymbolConstant(), loadSlot, feedback);
+    // TODO(v8:10047): Use TaggedIndex here once TurboFan supports it.
+    const callSlotSmi: Smi = TaggedIndexToSmi(callSlot);
+    UpdateFeedback(
+        SmiTag<GetIteratorFeedback>(GetIteratorFeedback::kAny), feedback,
+        slotUintptr, UpdateFeedbackMode::kGuaranteedFeedback);
+    return CallIteratorWithFeedback(
+        context, receiver, iteratorMethod, callSlotSmi, feedback);
+  }
 }
 
 extern macro CreateAsyncFromSyncIterator(Context, JSAny): JSAny;

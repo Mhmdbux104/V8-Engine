@@ -23,6 +23,8 @@ namespace internal {
   V(InsufficientTypeFeedbackForConstruct,                                      \
     "Insufficient type feedback for construct")                                \
   V(InsufficientTypeFeedbackForForIn, "Insufficient type feedback for for-in") \
+  V(InsufficientTypeFeedbackForGetIterator,                                    \
+    "Insufficient type feedback for get iterator")                             \
   V(InsufficientTypeFeedbackForBinaryOperation,                                \
     "Insufficient type feedback for binary operation")                         \
   V(InsufficientTypeFeedbackForCompareOperation,                               \

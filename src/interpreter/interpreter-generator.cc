@@ -2936,13 +2936,14 @@ IGNITION_HANDLER(ForInStep, InterpreterAssembler) {
 IGNITION_HANDLER(GetIterator, InterpreterAssembler) {
   TNode<Object> receiver = LoadRegisterAtOperandIndex(0);
   TNode<Context> context = GetContext();
-  TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  TNode<HeapObject> maybe_feedback_vector = LoadFeedbackVector();
   TNode<TaggedIndex> load_slot = BytecodeOperandIdxTaggedIndex(1);
   TNode<TaggedIndex> call_slot = BytecodeOperandIdxTaggedIndex(2);
+  TNode<TaggedIndex> get_iterator_slot = BytecodeOperandIdxTaggedIndex(3);
 
-  TNode<Object> iterator =
-      CallBuiltin(Builtin::kGetIteratorWithFeedback, context, receiver,
-                  load_slot, call_slot, feedback_vector);
+  TNode<Object> iterator = CallBuiltin(
+      Builtin::kGetIteratorWithFeedback, context, receiver, load_slot,
+      call_slot, get_iterator_slot, maybe_feedback_vector);
   SetAccumulator(iterator);
   Dispatch();
 }

@@ -1454,78 +1454,122 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
   Effect effect = n.effect();
   Control control = n.control();
 
-  // Load iterator property operator
-  NameRef iterator_symbol = MakeRef(broker(), factory()->iterator_symbol());
-  const Operator* load_op =
-      javascript()->LoadNamed(iterator_symbol, p.loadFeedback());
+  GetIteratorHint hint = p.hint();
+  if (hint == GetIteratorHint::kArray) {
+    if (!dependencies()->DependOnArrayIteratorProtector()) {
+      return NoChange();
+    }
+    FeedbackSource source = p.loadFeedback();
+    MapHandles map_handles;
+    FeedbackNexus nexus(source.vector, source.slot,
+                        broker()->feedback_nexus_config());
+    nexus.ExtractMaps(&map_handles);
+    ZoneHandleSet<Map> maps;
+    for (const auto& map : map_handles) {
+      MapRef map_ref = MakeRefAssumeMemoryFence(broker(), *map);
+      // May change concurrently at any time - must be guarded by a dependency
+      // if non-deprecation is important.
+      if (map_ref.is_deprecated()) {
+        // TODO(ishell): support fast map updating if we enable it.
+        CHECK(!FLAG_fast_map_update);
+        base::Optional<Map> maybe_map = MapUpdater::TryUpdateNoLock(
+            isolate(), *map_ref.object(), ConcurrencyMode::kConcurrent);
+        if (maybe_map.has_value()) {
+          map_ref = MakeRefAssumeMemoryFence(broker(), maybe_map.value());
+        } else {
+          continue;  // Couldn't update the deprecated map.
+        }
+      }
+      if (map_ref.is_abandoned_prototype_map()) continue;
+      maps.insert(map_ref.object(), graph()->zone());
+    }
+    if (maps.is_empty()) {
+      // We will lowering it in generic lowering.
+      return NoChange();
+    }
+    effect =
+        graph()->NewNode(simplified()->CheckMaps(CheckMapsFlag::kNone, maps),
+                         receiver, effect, control);
+    Node* iterator = graph()->NewNode(
+        javascript()->CreateArrayIterator(IterationKind::kValues), receiver,
+        context, effect, control);
+    RelaxControls(node);
+    return Replace(iterator);
+  } else {
+    // Load iterator property operator
+    NameRef iterator_symbol = MakeRef(broker(), factory()->iterator_symbol());
+    const Operator* load_op =
+        javascript()->LoadNamed(iterator_symbol, p.loadFeedback());
 
-  // Lazy deopt of the load iterator property
-  // TODO(v8:10047): Use TaggedIndexConstant here once deoptimizer supports it.
-  Node* call_slot = jsgraph()->SmiConstant(p.callFeedback().slot.ToInt());
-  Node* call_feedback = jsgraph()->HeapConstant(p.callFeedback().vector);
-  Node* lazy_deopt_parameters[] = {receiver, call_slot, call_feedback};
-  Node* lazy_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
-      jsgraph(), Builtin::kGetIteratorWithFeedbackLazyDeoptContinuation,
-      context, lazy_deopt_parameters, arraysize(lazy_deopt_parameters),
-      frame_state, ContinuationFrameStateMode::LAZY);
-  Node* load_property =
-      graph()->NewNode(load_op, receiver, n.feedback_vector(), context,
-                       lazy_deopt_frame_state, effect, control);
-  effect = load_property;
-  control = load_property;
+    // Lazy deopt of the load iterator property
+    // TODO(v8:10047): Use TaggedIndexConstant here once deoptimizer supports
+    // it.
+    Node* call_slot = jsgraph()->SmiConstant(p.callFeedback().slot.ToInt());
+    Node* call_feedback = jsgraph()->HeapConstant(p.callFeedback().vector);
+    Node* lazy_deopt_parameters[] = {receiver, call_slot, call_feedback};
+    Node* lazy_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
+        jsgraph(), Builtin::kGetIteratorWithFeedbackLazyDeoptContinuation,
+        context, lazy_deopt_parameters, arraysize(lazy_deopt_parameters),
+        frame_state, ContinuationFrameStateMode::LAZY);
+    Node* load_property =
+        graph()->NewNode(load_op, receiver, n.feedback_vector(), context,
+                         lazy_deopt_frame_state, effect, control);
+    effect = load_property;
+    control = load_property;
 
-  // Handle exception path for the load named property
-  Node* iterator_exception_node = nullptr;
-  if (NodeProperties::IsExceptionalCall(node, &iterator_exception_node)) {
-    // If there exists an exception node for the given iterator_node, create a
-    // pair of IfException/IfSuccess nodes on the current control path. The uses
-    // of new exception node are merged with the original exception node. The
-    // IfSuccess node is returned as a control path for further reduction.
-    Node* exception_node =
-        graph()->NewNode(common()->IfException(), effect, control);
-    Node* if_success = graph()->NewNode(common()->IfSuccess(), control);
+    // Handle exception path for the load named property
+    Node* iterator_exception_node = nullptr;
+    if (NodeProperties::IsExceptionalCall(node, &iterator_exception_node)) {
+      // If there exists an exception node for the given iterator_node, create a
+      // pair of IfException/IfSuccess nodes on the current control path. The
+      // uses of new exception node are merged with the original exception node.
+      // The IfSuccess node is returned as a control path for further reduction.
+      Node* exception_node =
+          graph()->NewNode(common()->IfException(), effect, control);
+      Node* if_success = graph()->NewNode(common()->IfSuccess(), control);
 
-    // Use dead_node as a placeholder for the original exception node until
-    // its uses are rewired to the nodes merging the exceptions
-    Node* dead_node = jsgraph()->Dead();
-    Node* merge_node =
-        graph()->NewNode(common()->Merge(2), dead_node, exception_node);
-    Node* effect_phi = graph()->NewNode(common()->EffectPhi(2), dead_node,
-                                        exception_node, merge_node);
-    Node* phi =
-        graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                         dead_node, exception_node, merge_node);
-    ReplaceWithValue(iterator_exception_node, phi, effect_phi, merge_node);
-    phi->ReplaceInput(0, iterator_exception_node);
-    effect_phi->ReplaceInput(0, iterator_exception_node);
-    merge_node->ReplaceInput(0, iterator_exception_node);
-    control = if_success;
+      // Use dead_node as a placeholder for the original exception node until
+      // its uses are rewired to the nodes merging the exceptions
+      Node* dead_node = jsgraph()->Dead();
+      Node* merge_node =
+          graph()->NewNode(common()->Merge(2), dead_node, exception_node);
+      Node* effect_phi = graph()->NewNode(common()->EffectPhi(2), dead_node,
+                                          exception_node, merge_node);
+      Node* phi =
+          graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                           dead_node, exception_node, merge_node);
+      ReplaceWithValue(iterator_exception_node, phi, effect_phi, merge_node);
+      phi->ReplaceInput(0, iterator_exception_node);
+      effect_phi->ReplaceInput(0, iterator_exception_node);
+      merge_node->ReplaceInput(0, iterator_exception_node);
+      control = if_success;
+    }
+
+    // Eager deopt of call iterator property
+    Node* parameters[] = {receiver, load_property, call_slot, call_feedback};
+    Node* eager_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
+        jsgraph(), Builtin::kCallIteratorWithFeedback, context, parameters,
+        arraysize(parameters), frame_state, ContinuationFrameStateMode::EAGER);
+    Node* deopt_checkpoint = graph()->NewNode(
+        common()->Checkpoint(), eager_deopt_frame_state, effect, control);
+    effect = deopt_checkpoint;
+
+    // Call iterator property operator
+    ProcessedFeedback const& feedback =
+        broker()->GetFeedbackForCall(p.callFeedback());
+    SpeculationMode mode = feedback.IsInsufficient()
+                               ? SpeculationMode::kDisallowSpeculation
+                               : feedback.AsCall().speculation_mode();
+    const Operator* call_op = javascript()->Call(
+        JSCallNode::ArityForArgc(0), CallFrequency(), p.callFeedback(),
+        ConvertReceiverMode::kNotNullOrUndefined, mode,
+        CallFeedbackRelation::kTarget);
+    Node* call_property =
+        graph()->NewNode(call_op, load_property, receiver, n.feedback_vector(),
+                         context, frame_state, effect, control);
+
+    return Replace(call_property);
   }
-
-  // Eager deopt of call iterator property
-  Node* parameters[] = {receiver, load_property, call_slot, call_feedback};
-  Node* eager_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
-      jsgraph(), Builtin::kCallIteratorWithFeedback, context, parameters,
-      arraysize(parameters), frame_state, ContinuationFrameStateMode::EAGER);
-  Node* deopt_checkpoint = graph()->NewNode(
-      common()->Checkpoint(), eager_deopt_frame_state, effect, control);
-  effect = deopt_checkpoint;
-
-  // Call iterator property operator
-  ProcessedFeedback const& feedback =
-      broker()->GetFeedbackForCall(p.callFeedback());
-  SpeculationMode mode = feedback.IsInsufficient()
-                             ? SpeculationMode::kDisallowSpeculation
-                             : feedback.AsCall().speculation_mode();
-  const Operator* call_op = javascript()->Call(
-      JSCallNode::ArityForArgc(0), CallFrequency(), p.callFeedback(),
-      ConvertReceiverMode::kNotNullOrUndefined, mode,
-      CallFeedbackRelation::kTarget);
-  Node* call_property =
-      graph()->NewNode(call_op, load_property, receiver, n.feedback_vector(),
-                       context, frame_state, effect, control);
-
-  return Replace(call_property);
 }
 
 Reduction JSNativeContextSpecialization::ReduceJSSetNamedProperty(Node* node) {

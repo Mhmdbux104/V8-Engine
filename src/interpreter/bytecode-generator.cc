@@ -6335,11 +6335,12 @@ void BytecodeGenerator::BuildGetIterator(IteratorType hint) {
           feedback_index(feedback_spec()->AddLoadICSlot());
       int call_feedback_index =
           feedback_index(feedback_spec()->AddCallICSlot());
+      int slot = feedback_index(feedback_spec()->AddGetIteratorSlot());
 
       // Let method be GetMethod(obj, @@iterator) and
       // iterator be Call(method, obj).
       builder()->StoreAccumulatorInRegister(obj).GetIterator(
-          obj, load_feedback_index, call_feedback_index);
+          obj, load_feedback_index, call_feedback_index, slot);
     }
 
     // If Type(iterator) is not Object, throw a TypeError exception.

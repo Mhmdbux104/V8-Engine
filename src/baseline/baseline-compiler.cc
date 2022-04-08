@@ -2265,9 +2265,11 @@ void BaselineCompiler::VisitResumeGenerator() {
 }
 
 void BaselineCompiler::VisitGetIterator() {
-  CallBuiltin<Builtin::kGetIteratorBaseline>(RegisterOperand(0),  // receiver
-                                             IndexAsTagged(1),    // load_slot
-                                             IndexAsTagged(2));   // call_slot
+  CallBuiltin<Builtin::kGetIteratorBaseline>(
+      RegisterOperand(0),  // receiver
+      IndexAsTagged(1),    // load_slot
+      IndexAsTagged(2),    // call_slot
+      IndexAsTagged(3));   // get iterator slot
 }
 
 void BaselineCompiler::VisitDebugger() {

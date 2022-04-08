@@ -802,21 +802,25 @@ const CloneObjectParameters& CloneObjectParametersOf(const Operator* op);
 // called. This is used as a parameter by JSGetIterator operator.
 class GetIteratorParameters final {
  public:
-  GetIteratorParameters(const FeedbackSource& load_feedback,
+  GetIteratorParameters(const GetIteratorHint& hint,
+                        const FeedbackSource& load_feedback,
                         const FeedbackSource& call_feedback)
-      : load_feedback_(load_feedback), call_feedback_(call_feedback) {}
+      : hint_(hint),
+        load_feedback_(load_feedback),
+        call_feedback_(call_feedback) {}
 
   FeedbackSource const& loadFeedback() const { return load_feedback_; }
   FeedbackSource const& callFeedback() const { return call_feedback_; }
+  GetIteratorHint hint() const { return hint_; }
 
  private:
+  const GetIteratorHint hint_;
   FeedbackSource const load_feedback_;
   FeedbackSource const call_feedback_;
 };
 
 bool operator==(GetIteratorParameters const&, GetIteratorParameters const&);
 bool operator!=(GetIteratorParameters const&, GetIteratorParameters const&);
-
 size_t hash_value(GetIteratorParameters const&);
 
 std::ostream& operator<<(std::ostream&, GetIteratorParameters const&);
@@ -1104,7 +1108,8 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
   const Operator* ParseInt();
   const Operator* RegExpTest();
 
-  const Operator* GetIterator(FeedbackSource const& load_feedback,
+  const Operator* GetIterator(GetIteratorHint const& hint,
+                              FeedbackSource const& load_feedback,
                               FeedbackSource const& call_feedback);
 
  private:
