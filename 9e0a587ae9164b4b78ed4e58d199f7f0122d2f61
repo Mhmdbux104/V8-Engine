@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3a91f9_d9817fd0",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "got it. Done, thanks!",
+      "parentUuid": "d9417359_b9038d74",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "769b09f7_0ac3a3c5",
@@ -132,6 +150,24 @@
       "side": 1,
       "message": "I check it in the `buildWebDriverView` and call `buildWebDriverObjectValue` only if it\u0027s greater than `0`.\n* object: https://chromium.googlesource.com/v8/v8/+/refs/changes/77/3472077/18/src/inspector/value-mirror.cc#1233\n* array: https://chromium.googlesource.com/v8/v8/+/refs/changes/77/3472077/18/src/inspector/value-mirror.cc#1131",
       "parentUuid": "769b09f7_0ac3a3c5",
+      "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bde13f_cae1154d",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa141cb3_1aad95f1",
       "revId": "9e0a587ae9164b4b78ed4e58d199f7f0122d2f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

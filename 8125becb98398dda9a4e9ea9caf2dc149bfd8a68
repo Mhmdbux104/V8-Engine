@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86dd7f1_bc05b3da",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 24
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "Done. As discussed offline, specified type in the protocol, but kept a `StringView` in the external hook `WebDriverSerializedValue(...)`:\nhttps://chromium.googlesource.com/v8/v8/+/refs/changes/77/3472077/26/include/v8-inspector.h#210",
+      "parentUuid": "98e1cee0_6512a1fe",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c2321f_10b944c2",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-07T18:43:54Z",
       "side": 1,
       "message": "I think it\u0027d be nice to have consistent naming, so let\u0027s also use `WebDriverSerializedValue` here (since the protocol uses WebDriver rather than BiDi).",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0d0601_fff0c819",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c2321f_10b944c2",
       "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634a8b45_d0350c34",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd8ff53_adfeb5ca",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750aef56_ac65f0fd",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eacf8c7_58a07936",
+        "filename": "src/inspector/v8-runtime-agent-impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750aef56_ac65f0fd",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0be75ee8_cba15010",
@@ -99,6 +171,24 @@
       "writtenOn": "2022-04-07T18:43:54Z",
       "side": 1,
       "message": "nit: `buildWebDriverValue`",
+      "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440258b3_36f9e820",
+        "filename": "src/inspector/value-mirror.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-08T09:47:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0be75ee8_cba15010",
       "revId": "8125becb98398dda9a4e9ea9caf2dc149bfd8a68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
