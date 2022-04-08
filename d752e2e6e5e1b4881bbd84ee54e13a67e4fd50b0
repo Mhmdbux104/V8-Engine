@@ -16,6 +16,23 @@
       "message": "Sorry I just realize there is a sizable spec change in ParseTemporalDurationString after I implement and request review of the CL. Update the implementation of ParseTemporalDurationString to the spec now.\nPTAL",
       "revId": "d752e2e6e5e1b4881bbd84ee54e13a67e4fd50b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c402cdab_e41d48ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-08T18:50:41Z",
+      "side": 1,
+      "message": "So, there are a lot of changes in Duration in the spec (many of them are editorial changes) . How about we first address that in https://chromium-review.googlesource.com/c/v8/v8/+/3575464 and after that landed I will come back to update this CL to sync with that change)",
+      "revId": "d752e2e6e5e1b4881bbd84ee54e13a67e4fd50b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
