@@ -3682,3 +3682,55 @@ function TestIterationAndGrow(ta, expected, gsab, grow_after,
     Object.freeze(lengthTrackingWithOffset);
   }
 })();
+
+(function AtomicsWait() {
+  const gsab = CreateGrowableSharedArrayBuffer(16, 32);
+  const i32a = new Int32Array(gsab);
+
+  const workerScript = function() {
+      onmessage = function(msg) {
+        const i32a = new Int32Array(msg.gsab, msg.offset);
+        const result = Atomics.wait(i32a, 0, 0, 5000);
+        postMessage(result);
+      };
+  }
+
+  const worker = new Worker(workerScript, {type: 'function'});
+  worker.postMessage({gsab: gsab, offset: 0});
+
+  // Spin until the worker is waiting on the futex.
+  while (%AtomicsNumWaitersForTesting(i32a, 0) != 1) {}
+
+  Atomics.notify(i32a, 0, 1);
+  assertEquals("ok", worker.getMessage());
+  worker.terminate();
+})();
+
+(function AtomicsWaitAsync() {
+  for (let ctor of [Int32Array, BigInt64Array, MyBigInt64Array]) {
+    const gsab = CreateGrowableSharedArrayBuffer(4 * ctor.BYTES_PER_ELEMENT,
+                                                 8 * ctor.BYTES_PER_ELEMENT);
+    const lengthTracking = new ctor(gsab, 0);
+
+    const initialValue = false;  // Can be converted to both Number and BigInt.
+    const result = Atomics.waitAsync(lengthTracking, 0, initialValue);
+
+    let wokeUp = false;
+    result.value.then(
+     (value) => { assertEquals("ok", value); wokeUp = true; },
+     () => { assertUnreachable(); });
+
+    assertEquals(true, result.async);
+
+    gsab.grow(6 * ctor.BYTES_PER_ELEMENT);
+
+    const notifyReturnValue = Atomics.notify(lengthTracking, 0, 1);
+    assertEquals(1, notifyReturnValue);
+
+    function continuation() {
+      assertTrue(wokeUp);
+    }
+
+    setTimeout(continuation, 0);
+  }
+})();
