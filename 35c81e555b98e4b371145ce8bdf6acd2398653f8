@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c2fa3a_9b22f4c3",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-08T09:36:54Z",
+      "side": 1,
+      "message": "This is not the size log2 anymore but just the size. I\u0027m not sure it\u0027s worth introducing yet another helper function so I just changed the values in the switch.",
+      "revId": "35c81e555b98e4b371145ce8bdf6acd2398653f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f617c48_7572cad3",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-08T09:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88679a30_5984b9d4",
+      "range": {
+        "startLine": 212,
+        "startChar": 1,
+        "endLine": 216,
+        "endChar": 4
+      },
+      "revId": "bc64449ded53bcc587443a7acc5bbc054464f278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9570e025_6e0cb7c6",
