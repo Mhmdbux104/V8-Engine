@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67789ac_16448d57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:43:07Z",
+      "side": 1,
+      "message": "lgtm from my side",
+      "revId": "169cea3cc6044cf8714832aae59856a6863229e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f1e64c_e14bffbb",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:43:07Z",
+      "side": 1,
+      "message": "That\u0027s subtle, can you add the reason to the comment above?",
+      "range": {
+        "startLine": 685,
+        "startChar": 35,
+        "endLine": 685,
+        "endChar": 48
+      },
+      "revId": "169cea3cc6044cf8714832aae59856a6863229e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d9eb47_17db46a9",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:43:07Z",
+      "side": 1,
+      "message": "Let\u0027s remove that and just have a bailout when minor GC with stack is requested for now.",
+      "range": {
+        "startLine": 687,
+        "startChar": 5,
+        "endLine": 687,
+        "endChar": 9
+      },
+      "revId": "169cea3cc6044cf8714832aae59856a6863229e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e486a820_cc8709d0",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-08T08:43:07Z",
+      "side": 1,
+      "message": "Let\u0027s give this a StackState parameter and let the callsite pass in that information (and add a bailout). I think this would be slightly more readable than implicitly assuming no stack here.",
+      "revId": "169cea3cc6044cf8714832aae59856a6863229e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
