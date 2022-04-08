@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d83303d_c38f7b6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-08T16:23:31Z",
+      "side": 1,
+      "message": "lgtm % splitting out multithreaded tests to their own file.",
+      "revId": "dbcd34a2765ece69199d653dc99ab07c7dbce68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff100a5_6f337466",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-08T16:23:31Z",
+      "side": 1,
+      "message": "Please split the multithreaded tests out to their own separate file, so that future failures are easier to debug.",
+      "revId": "dbcd34a2765ece69199d653dc99ab07c7dbce68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
