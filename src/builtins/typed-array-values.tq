@@ -17,7 +17,7 @@ TypedArrayPrototypeValues(js-implicit context: NativeContext, receiver: JSAny)(
         otherwise NotTypedArray;
 
     EnsureAttached(array) otherwise IsDetached;
-    return CreateArrayIterator(array, IterationKind::kValues);
+    return CreateArrayIterator(context, array, IterationKind::kValues);
   } label NotTypedArray deferred {
     ThrowTypeError(MessageTemplate::kNotTypedArray, kBuiltinNameValues);
   } label IsDetached deferred {

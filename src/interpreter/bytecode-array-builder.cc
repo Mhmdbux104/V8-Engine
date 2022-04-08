@@ -854,9 +854,11 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadIteratorProperty(
   return *this;
 }
 
-BytecodeArrayBuilder& BytecodeArrayBuilder::GetIterator(
-    Register object, int load_feedback_slot, int call_feedback_slot) {
-  OutputGetIterator(object, load_feedback_slot, call_feedback_slot);
+BytecodeArrayBuilder& BytecodeArrayBuilder::GetIterator(Register object,
+                                                        int load_feedback_slot,
+                                                        int call_feedback_slot,
+                                                        int slot) {
+  OutputGetIterator(object, load_feedback_slot, call_feedback_slot, slot);
   return *this;
 }
 

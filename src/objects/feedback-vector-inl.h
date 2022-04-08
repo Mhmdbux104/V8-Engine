@@ -66,6 +66,7 @@ int FeedbackMetadata::length() const {
 int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
   switch (kind) {
     case FeedbackSlotKind::kForIn:
+    case FeedbackSlotKind::kGetIterator:
     case FeedbackSlotKind::kInstanceOf:
     case FeedbackSlotKind::kCompareOp:
     case FeedbackSlotKind::kBinaryOp:
@@ -319,6 +320,21 @@ ForInHint ForInHintFromFeedback(ForInFeedback type_feedback) {
       return ForInHint::kEnumCacheKeysAndIndices;
     default:
       return ForInHint::kAny;
+  }
+  UNREACHABLE();
+}
+
+GetIteratorHint GetIteratorHintFromFeedback(GetIteratorFeedback type_feedback) {
+  switch (type_feedback) {
+    case GetIteratorFeedback::kAny: {
+      return GetIteratorHint::kAny;
+    }
+    case GetIteratorFeedback::kArray: {
+      return GetIteratorHint::kArray;
+    }
+    case GetIteratorFeedback::kNone: {
+      return GetIteratorHint::kNone;
+    }
   }
   UNREACHABLE();
 }
