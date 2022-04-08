@@ -34,6 +34,24 @@
       "parentUuid": "d148f87a_54ed9746",
       "revId": "ad2fc15ea147e595661adec4063f623cd35b43f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04d981d_02faa963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-08T11:52:03Z",
+      "side": 1,
+      "message": "Re (1): Thanks for running the experiments. You can disregard Sunspider, it\u0027s useless, in particular for this type of change. Looking at the overall scores of Kraken/Octane, and considering that each additional register is expected to be at most as useful as the earlier ones (clearly, going from 4 to 5 available registers would help much more than going from 100 to 101), that means we\u0027re expecting an upper bound of 0.2-0.5% average improvement. That\u0027s not nothing, but not a lot either.\n\nRe (3): I\u0027d be fine with landing incremental patches if they provided incremental benefits, but this first step on its own isn\u0027t expected to do that, right? IIUC, you\u0027ll only see benefits once the (then-former) scratch register is completely freed up and can be given to the register allocator. I would assume that this reasoning also applies to effort justification :-)\nIf it helps, you can certainly keep a series of patches (chained local git branches work well for that, or just commits that you split into branches later), so we can *land* them incrementally (or selectively, if need be), but only *start* doing that once you\u0027re far enough along to demonstrate actual benefits.",
+      "parentUuid": "2eec9021_b452ed61",
+      "revId": "ad2fc15ea147e595661adec4063f623cd35b43f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
