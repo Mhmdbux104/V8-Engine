@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1237c637_c0b66717",
+        "filename": "tools/js/web-api-helper.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-08T19:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d8e1db_db71929a",
+      "range": {
+        "startLine": 101,
+        "startChar": 44,
+        "endLine": 101,
+        "endChar": 58
+      },
+      "revId": "ffbf60b729b02fe9b8667200ea0b06fe4a8da4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7541af85_11a167cb",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b217381_541843fd",
+        "filename": "tools/js/web-api-helper.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-08T19:24:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7541af85_11a167cb",
+      "range": {
+        "startLine": 168,
+        "startChar": 29,
+        "endLine": 168,
+        "endChar": 33
+      },
+      "revId": "ffbf60b729b02fe9b8667200ea0b06fe4a8da4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cea5928_37a52446",
@@ -94,6 +142,24 @@
       "writtenOn": "2022-04-08T14:11:09Z",
       "side": 1,
       "message": "Q: When would this be the case?",
+      "revId": "ffbf60b729b02fe9b8667200ea0b06fe4a8da4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c71c5088_3e226294",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-08T19:24:06Z",
+      "side": 1,
+      "message": "I literally copy-pasted with from the existing tool... so I think this is just defensive programming for when the log file is semi-corrupted.",
+      "parentUuid": "5cea5928_37a52446",
       "revId": "ffbf60b729b02fe9b8667200ea0b06fe4a8da4bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
