@@ -98,6 +98,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   void ProcessWeakness();
 
+  bool JoinConcurrentMarkingIfNeeded();
+
   inline void WriteBarrierForInConstructionObject(HeapObjectHeader&);
 
   template <WriteBarrierType type>
@@ -132,7 +134,6 @@ class V8_EXPORT_PRIVATE MarkerBase {
   };
 
   void SetMainThreadMarkingDisabledForTesting(bool);
-
   void WaitForConcurrentMarkingForTesting();
 
   bool IsMarking() const { return is_marking_; }
@@ -162,8 +163,6 @@ class V8_EXPORT_PRIVATE MarkerBase {
   bool IncrementalMarkingStep(MarkingConfig::StackState);
 
   void AdvanceMarkingOnAllocation();
-
-  bool CancelConcurrentMarkingIfNeeded();
 
   void HandleNotFullyConstructedObjects();
 
