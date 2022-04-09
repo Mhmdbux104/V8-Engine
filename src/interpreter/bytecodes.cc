@@ -225,6 +225,7 @@ bool Bytecodes::MakesCallAlongCriticalPath(Bytecode bytecode) {
     case Bytecode::kCreateCatchContext:
     case Bytecode::kCreateRegExpLiteral:
     case Bytecode::kGetIterator:
+    case Bytecode::kIteratorNext:
       return true;
     default:
       return false;
