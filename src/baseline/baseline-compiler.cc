@@ -2270,6 +2270,13 @@ void BaselineCompiler::VisitGetIterator() {
                                              IndexAsTagged(2));   // call_slot
 }
 
+void BaselineCompiler::VisitIteratorNext() {
+  CallBuiltin<Builtin::kIteratorNextWithFeedbackBaseline>(
+      RegisterOperand(0),  // next method
+      RegisterOperand(1),  // iterator
+      Index(2));           // call_slot
+}
+
 void BaselineCompiler::VisitDebugger() {
   SaveAccumulatorScope accumulator_scope(&basm_);
   CallRuntime(Runtime::kHandleDebuggerStatement);

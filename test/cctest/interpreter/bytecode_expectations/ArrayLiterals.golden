@@ -152,7 +152,7 @@ bytecodes: [
                 B(Star4),
                 B(GetNamedProperty), R(4), U8(2), U8(6),
                 B(Star3),
-                B(CallProperty0), R(3), R(4), U8(15),
+                B(IteratorNext), R(3), R(4), U8(15),
                 B(Star5),
                 B(JumpIfJSReceiver), U8(7),
                 B(CallRuntime), U16(Runtime::kThrowIteratorResultNotAnObject), R(5), U8(1),
