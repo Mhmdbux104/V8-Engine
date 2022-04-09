@@ -3633,6 +3633,30 @@ void BytecodeGraphBuilder::VisitForInStep() {
   environment()->BindAccumulator(index, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitIteratorNext() {
+  // We already collect call feedback for next method.
+  // And we could directly reduce IteratorNext to Call
+  // here.
+  // TODO(v8:9489): we will extend iterator next to
+  // throw type error when the call result is not
+  // JSReceiver. And we should add new javascript
+  // bytecode IteratorNext, emit IteratorNext here
+  // and reduce after.
+  Node* callee =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* receiver =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
+
+  int const slot_id = bytecode_iterator().GetIndexOperand(2);
+  Node** call_args = local_zone()->NewArray<Node*>(static_cast<size_t>(2));
+
+  call_args[0] = callee;    // next method.
+  call_args[1] = receiver;  // iterator.
+  call_args[2] = feedback_vector_node();
+  BuildCall(ConvertReceiverMode::kNotNullOrUndefined, call_args,
+            JSCallNode::ArityForArgc(0), slot_id);
+}
+
 void BytecodeGraphBuilder::VisitGetIterator() {
   PrepareEagerCheckpoint();
   Node* receiver =

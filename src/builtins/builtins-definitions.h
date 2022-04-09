@@ -594,6 +594,7 @@ namespace internal {
                                                                                \
   /* Iterator Protocol */                                                      \
   TFC(GetIteratorWithFeedbackLazyDeoptContinuation, GetIteratorStackParameter) \
+  TFC(IteratorNextWithFeedbackBaseline, IteratorNextWithFeedbackBaseline)      \
                                                                                \
   /* Global object */                                                          \
   CPP(GlobalDecodeURI)                                                         \
