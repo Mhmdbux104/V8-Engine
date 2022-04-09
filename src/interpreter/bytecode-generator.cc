@@ -6375,7 +6375,7 @@ BytecodeGenerator::IteratorRecord BytecodeGenerator::BuildGetIteratorRecord(
 void BytecodeGenerator::BuildIteratorNext(const IteratorRecord& iterator,
                                           Register next_result) {
   DCHECK(next_result.is_valid());
-  builder()->CallProperty(iterator.next(), RegisterList(iterator.object()),
+  builder()->IteratorNext(iterator.next(), iterator.object(),
                           feedback_index(feedback_spec()->AddCallICSlot()));
 
   if (iterator.type() == IteratorType::kAsync) {
