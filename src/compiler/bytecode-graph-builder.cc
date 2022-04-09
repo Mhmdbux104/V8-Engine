@@ -3633,6 +3633,22 @@ void BytecodeGraphBuilder::VisitForInStep() {
   environment()->BindAccumulator(index, Environment::kAttachFrameState);
 }
 
+void BytecodeGraphBuilder::VisitIteratorNext() {
+  // We could directly emit CallProperty here.
+  Node* callee =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
+  Node* receiver =
+      environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
+
+  int const slot_id = bytecode_iterator().GetIndexOperand(2);
+  Node** call_args = local_zone()->NewArray<Node*>(static_cast<size_t>(2));
+  call_args[0] = callee;
+  call_args[1] = receiver;
+  call_args[2] = feedback_vector_node();
+  BuildCall(ConvertReceiverMode::kNotNullOrUndefined, call_args,
+            JSCallNode::ArityForArgc(0), slot_id);
+}
+
 void BytecodeGraphBuilder::VisitGetIterator() {
   PrepareEagerCheckpoint();
   Node* receiver =

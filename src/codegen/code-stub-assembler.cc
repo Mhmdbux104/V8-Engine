@@ -13520,6 +13520,137 @@ TNode<Oddball> CodeStubAssembler::HasProperty(TNode<Context> context,
   return result.value();
 }
 
+TNode<Object> CodeStubAssembler::IteratorNextWithFeedback(
+    TNode<Context> context, TNode<JSReceiver> maybe_iterator,
+    TNode<Object> next_method, TNode<HeapObject> maybe_feedback_vector,
+    TNode<UintPtrT> call_slot) {
+  TVARIABLE(Object, result_var);
+  CollectCallFeedback(
+      next_method, [=] { return maybe_iterator; }, context,
+      maybe_feedback_vector, call_slot);
+  Label if_slow(this);
+  Label set_done(this);
+  Label allocate_result(this);
+  Label allocate_entry_or_result(this);
+  Label return_result(this);
+  GotoIfNot(
+      TaggedEqual(next_method,
+                  LoadContextElement(
+                      LoadNativeContext(context),
+                      Context::INITIAL_ARRAY_ITERATOR_PROTOTYPE_NEXT_INDEX)),
+      &if_slow);
+
+  {
+    ThrowIfNotInstanceType(context, maybe_iterator, JS_ARRAY_ITERATOR_TYPE,
+                           "Array Iterator.prototype.next");
+    TNode<JSArrayIterator> iterator = CAST(maybe_iterator);
+
+    TNode<JSReceiver> receiver = LoadJSArrayIteratorIteratedObject(iterator);
+    // Check if array is fast JSArray.
+    GotoIfNot(IsFastJSArray(receiver, context), &if_slow);
+
+    TNode<JSArray> array = CAST(receiver);
+
+    TVARIABLE(Oddball, var_done, TrueConstant());
+    TVARIABLE(Object, var_value, UndefinedConstant());
+
+    TNode<Number> index = LoadJSArrayIteratorNextIndex(iterator);
+    TNode<Uint32T> index32 = ChangeNumberToUint32(index);
+
+    TNode<Uint32T> length = Unsigned(SmiToInt32(LoadFastJSArrayLength(array)));
+
+    GotoIfNot(Uint32LessThan(index32, length), &set_done);
+    StoreJSArrayIteratorNextIndex(
+        iterator, ChangeUint32ToTagged(Uint32Add(index32, Uint32Constant(1))));
+
+    var_done = FalseConstant();
+    var_value = index;
+
+    GotoIf(Word32Equal(LoadAndUntagToWord32ObjectField(
+                           iterator, JSArrayIterator::kKindOffset),
+                       Int32Constant(static_cast<int>(IterationKind::kKeys))),
+           &allocate_result);
+
+    Label if_hole(this, Label::kDeferred);
+    TNode<FixedArrayBase> elements = LoadElements(array);
+
+    Label fast_elements(this);
+    TNode<Int32T> elements_kind = LoadElementsKind(array);
+    GotoIf(Int32LessThanOrEqual(elements_kind,
+                                Int32Constant(TERMINAL_FAST_ELEMENTS_KIND)),
+           &fast_elements);
+
+    {
+      TNode<FixedDoubleArray> elements_known_double_array =
+          ReinterpretCast<FixedDoubleArray>(elements);
+      TNode<Float64T> value = LoadFixedDoubleArrayElement(
+          elements_known_double_array, Signed(ChangeUint32ToWord(index32)),
+          &if_hole);
+      var_value = AllocateHeapNumberWithValue(value);
+      Goto(&allocate_entry_or_result);
+    }
+
+    BIND(&fast_elements);
+    {
+      TNode<FixedArray> elements_known_fixed_array = CAST(elements);
+      TNode<Object> value = LoadFixedArrayElement(
+          elements_known_fixed_array, Signed(ChangeUint32ToWord(index32)));
+      GotoIf(TaggedEqual(value, TheHoleConstant()), &if_hole);
+      var_value = value;
+      Goto(&allocate_entry_or_result);
+    }
+
+    BIND(&if_hole);
+    {
+      Label if_get(this, Label::kDeferred);
+      GotoIf(IsNoElementsProtectorCellInvalid(), &if_get);
+      var_value = UndefinedConstant();
+
+      Goto(&allocate_entry_or_result);
+      Bind(&if_get);
+      var_value = GetProperty(context, array, index);
+      Goto(&allocate_entry_or_result);
+    }
+
+    {
+      Bind(&set_done);
+      StoreJSArrayIteratorNextIndex(iterator, NumberConstant(kMaxUInt32));
+      Goto(&allocate_result);
+    }
+
+    BIND(&allocate_entry_or_result);
+    {
+      GotoIf(
+          Word32Equal(LoadAndUntagToWord32ObjectField(
+                          iterator, JSArrayIterator::kKindOffset),
+                      Int32Constant(static_cast<int>(IterationKind::kValues))),
+          &allocate_result);
+
+      TNode<JSObject> result =
+          AllocateJSIteratorResultForEntry(context, index, var_value.value());
+      result_var = result;
+      Goto(&return_result);
+    }
+
+    BIND(&allocate_result);
+    {
+      TNode<JSObject> result = AllocateJSIteratorResult(
+          context, var_value.value(), var_done.value());
+      result_var = result;
+      Goto(&return_result);
+    }
+  }
+
+  {
+    Bind(&if_slow);
+    result_var = Call(context, next_method, maybe_iterator);
+    Goto(&return_result);
+  }
+
+  Bind(&return_result);
+  return result_var.value();
+}
+
 void CodeStubAssembler::ForInPrepare(TNode<HeapObject> enumerator,
                                      TNode<UintPtrT> slot,
                                      TNode<HeapObject> maybe_feedback_vector,

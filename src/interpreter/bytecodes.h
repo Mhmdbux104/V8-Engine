@@ -427,6 +427,8 @@ namespace interpreter {
   /* Iterator protocol operations */                                           \
   V(GetIterator, ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,    \
     OperandType::kIdx, OperandType::kIdx)                                      \
+  V(IteratorNext, ImplicitRegisterUse::kWriteAccumulator, OperandType::kReg,   \
+    OperandType::kReg, OperandType::kIdx)                                      \
                                                                                \
   /* Debugger */                                                               \
   V(Debugger, ImplicitRegisterUse::kNone)                                      \
@@ -902,8 +904,10 @@ class V8_EXPORT_PRIVATE Bytecodes final : public AllStatic {
   // Returns the receiver mode of the given call bytecode.
   static ConvertReceiverMode GetReceiverMode(Bytecode bytecode) {
     DCHECK(IsCallOrConstruct(bytecode) ||
-           bytecode == Bytecode::kInvokeIntrinsic);
+           bytecode == Bytecode::kInvokeIntrinsic ||
+           bytecode == Bytecode::kIteratorNext);
     switch (bytecode) {
+      case Bytecode::kIteratorNext:
       case Bytecode::kCallProperty:
       case Bytecode::kCallProperty0:
       case Bytecode::kCallProperty1:
