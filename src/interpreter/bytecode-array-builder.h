@@ -150,6 +150,10 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
   BytecodeArrayBuilder& GetIterator(Register object, int load_feedback_slot,
                                     int call_feedback_slot);
 
+  // Call next method with the iterator receiver.
+  BytecodeArrayBuilder& IteratorNext(Register next, Register iterator,
+                                     int call_feedback_slot);
+
   // Named load property of the @@asyncIterator symbol.
   BytecodeArrayBuilder& LoadAsyncIteratorProperty(Register object,
                                                   int feedback_slot);
