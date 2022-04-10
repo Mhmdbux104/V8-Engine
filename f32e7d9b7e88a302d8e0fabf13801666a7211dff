@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dddcc1_c1365e38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-10T07:28:41Z",
+      "side": 1,
+      "message": "I tested locally that there is ~22% improvement on a small benchmark in the interpreter and baseline case.\nHere is the benchmark code.\n```\nvar a \u003d []\nfor (let i \u003d 0; i \u003c 1e8; i++){\n  a.push(i)\n}\nconst start \u003d performance.now()\nfor (let i of a) {\n\n}\nconst end \u003d performance.now();\nprint(end - start)\n\n```\n\nThe benchmark result in the interpreter:\nBenchmark command\n```\n./out/x64.release/d8 test.js --no-opt --no-sparkplug\n```\nBenchmark result\n```\nBefore After\n3726   2890\n3714   2882\n3753   2901\n```\n\nThe benchmark result in the baseline:\nBenchmark command\n```\n./out/x64.release/d8 test.js --no-opt --sparkplug --always-sparkplug\n```\nBenchmark result\n```\nBefore After\n2844   2169\n2716   2130\n2731   2116   \n```\n\n\n\n",
+      "revId": "f32e7d9b7e88a302d8e0fabf13801666a7211dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
