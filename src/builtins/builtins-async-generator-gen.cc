@@ -130,6 +130,10 @@ class AsyncGeneratorBuiltinsAssembler : public AsyncBuiltinsAssembler {
   // for AsyncGenerators.
   template <typename Descriptor>
   void AsyncGeneratorAwait(bool is_catchable);
+  void AsyncGeneratorAwaitResume(
+      TNode<Context> context,
+      TNode<JSAsyncGeneratorObject> async_generator_object, TNode<Object> value,
+      JSAsyncGeneratorObject::ResumeMode resume_mode);
   void AsyncGeneratorAwaitResumeClosure(
       TNode<Context> context, TNode<Object> value,
       JSAsyncGeneratorObject::ResumeMode resume_mode);
@@ -208,12 +212,10 @@ AsyncGeneratorBuiltinsAssembler::AllocateAsyncGeneratorRequest(
   return CAST(request);
 }
 
-void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorAwaitResumeClosure(
-    TNode<Context> context, TNode<Object> value,
+void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorAwaitResume(
+    TNode<Context> context,
+    TNode<JSAsyncGeneratorObject> async_generator_object, TNode<Object> value,
     JSAsyncGeneratorObject::ResumeMode resume_mode) {
-  const TNode<JSAsyncGeneratorObject> async_generator_object =
-      CAST(LoadContextElement(context, Context::EXTENSION_INDEX));
-
   SetGeneratorNotAwaiting(async_generator_object);
 
   CSA_SLOW_DCHECK(this, IsGeneratorSuspended(async_generator_object));
@@ -245,6 +247,16 @@ void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorAwaitResumeClosure(
 
   TailCallBuiltin(Builtin::kAsyncGeneratorResumeNext, context,
                   async_generator_object);
+}
+
+void AsyncGeneratorBuiltinsAssembler::AsyncGeneratorAwaitResumeClosure(
+    TNode<Context> context, TNode<Object> value,
+    JSAsyncGeneratorObject::ResumeMode resume_mode) {
+  const TNode<JSAsyncGeneratorObject> async_generator_object =
+      CAST(LoadContextElement(context, Context::EXTENSION_INDEX));
+
+  AsyncGeneratorAwaitResume(context, async_generator_object, value,
+                            resume_mode);
 }
 
 template <typename Descriptor>
@@ -624,7 +636,8 @@ TF_BUILTIN(AsyncGeneratorReturn, AsyncGeneratorBuiltinsAssembler) {
   // (per proposal-async-iteration/#sec-asyncgeneratorresumenext step 10.b.i)
   //
   // In all cases, the final step is to jump back to AsyncGeneratorResumeNext.
-  const auto generator = Parameter<JSGeneratorObject>(Descriptor::kGenerator);
+  const auto generator =
+      Parameter<JSAsyncGeneratorObject>(Descriptor::kGenerator);
   const auto value = Parameter<Object>(Descriptor::kValue);
   const auto is_caught = Parameter<Oddball>(Descriptor::kIsCaught);
   const TNode<AsyncGeneratorRequest> req =
@@ -650,9 +663,36 @@ TF_BUILTIN(AsyncGeneratorReturn, AsyncGeneratorBuiltinsAssembler) {
   auto context = Parameter<Context>(Descriptor::kContext);
   const TNode<JSPromise> outer_promise =
       LoadPromiseFromAsyncGeneratorRequest(req);
-  Await(context, generator, value, outer_promise, var_on_resolve.value(),
-        var_on_reject.value(), is_caught);
 
+  Label done(this), await_exception(this, Label::kDeferred),
+      closed_await_exception(this, Label::kDeferred);
+  TVARIABLE(Object, var_exception);
+  {
+    compiler::ScopedExceptionHandler handler(this, &await_exception,
+                                             &var_exception);
+
+    Await(context, generator, value, outer_promise, var_on_resolve.value(),
+          var_on_reject.value(), is_caught);
+  }
+  Goto(&done);
+
+  BIND(&await_exception);
+  {
+    GotoIf(IsGeneratorStateClosed(state), &closed_await_exception);
+    // tail call
+    AsyncGeneratorAwaitResume(context, generator, var_exception.value(),
+                              JSGeneratorObject::kThrow);
+  }
+
+  BIND(&closed_await_exception);
+  {
+    SetGeneratorNotAwaiting(generator);
+    CallBuiltin(Builtin::kAsyncGeneratorReject, context, generator,
+                var_exception.value());
+    TailCallBuiltin(Builtin::kAsyncGeneratorResumeNext, context, generator);
+  }
+
+  BIND(&done);
   Return(UndefinedConstant());
 }
 
