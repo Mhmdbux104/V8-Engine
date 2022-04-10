@@ -305,6 +305,10 @@ DebugBreakType BreakIterator::GetDebugBreakType() {
     return DEBUG_BREAK_SLOT_AT_CALL;
   } else if (source_position_iterator_.is_statement()) {
     return DEBUG_BREAK_SLOT;
+  } else if (bytecode == interpreter::Bytecode::kIteratorNext) {
+    // When debug is active, iterator next will always call next method
+    // with the iterator, so here we need to return DEBUG_BREAK_SLOT_AT_CALL.
+    return DEBUG_BREAK_SLOT_AT_CALL;
   } else {
     return NOT_DEBUG_BREAK;
   }
