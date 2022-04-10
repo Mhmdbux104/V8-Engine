@@ -449,5 +449,19 @@ TF_BUILTIN(IterableToFixedArrayWithSymbolLookupSlow,
                   iterator_fn);
 }
 
+TF_BUILTIN(IteratorNextWithFeedbackBaseline, IteratorBuiltinsAssembler) {
+  TNode<Context> context = LoadContextFromBaseline();
+  TNode<JSReceiver> maybe_iterator =
+      Parameter<JSReceiver>(Descriptor::kIterator);
+  TNode<Object> next_method = Parameter<Object>(Descriptor::kNextMethod);
+  TNode<UintPtrT> call_slot =
+      UncheckedParameter<UintPtrT>(Descriptor::kCallSlot);
+
+  TNode<FeedbackVector> feedback = LoadFeedbackVectorFromBaseline();
+
+  Return(IteratorNextWithFeedback(context, maybe_iterator, next_method,
+                                  feedback, call_slot));
+}
+
 }  // namespace internal
 }  // namespace v8

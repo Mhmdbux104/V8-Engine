@@ -1845,8 +1845,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, array_iterator_prototype,
                        factory->ArrayIterator_string());
 
-    InstallFunctionWithBuiltinId(isolate_, array_iterator_prototype, "next",
-                                 Builtin::kArrayIteratorPrototypeNext, 0, true);
+    Handle<JSFunction> next = InstallFunctionWithBuiltinId(
+        isolate_, array_iterator_prototype, "next",
+        Builtin::kArrayIteratorPrototypeNext, 0, true);
+    native_context()->set_initial_array_iterator_prototype_next(*next);
 
     Handle<JSFunction> array_iterator_function =
         CreateFunction(isolate_, factory->ArrayIterator_string(),

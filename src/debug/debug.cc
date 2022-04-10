@@ -294,7 +294,6 @@ DebugBreakType BreakIterator::GetDebugBreakType() {
     bytecode =
         interpreter::Bytecodes::FromByte(bytecode_array.get(code_offset() + 1));
   }
-
   if (bytecode == interpreter::Bytecode::kDebugger) {
     return DEBUGGER_STATEMENT;
   } else if (bytecode == interpreter::Bytecode::kReturn) {
@@ -302,6 +301,10 @@ DebugBreakType BreakIterator::GetDebugBreakType() {
   } else if (bytecode == interpreter::Bytecode::kSuspendGenerator) {
     return DEBUG_BREAK_SLOT_AT_SUSPEND;
   } else if (interpreter::Bytecodes::IsCallOrConstruct(bytecode)) {
+    return DEBUG_BREAK_SLOT_AT_CALL;
+  } else if (bytecode == interpreter::Bytecode::kIteratorNext) {
+    // When the debugger is active, iterator next will always call next method
+    // with the iterator, so here we need to return DEBUG_BREAK_SLOT_AT_CALL.
     return DEBUG_BREAK_SLOT_AT_CALL;
   } else if (source_position_iterator_.is_statement()) {
     return DEBUG_BREAK_SLOT;
