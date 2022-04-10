@@ -3660,6 +3660,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                     TNode<FixedArray>* cache_array_out,
                     TNode<Smi>* cache_length_out,
                     UpdateFeedbackMode update_feedback_mode);
+  TNode<Object> IteratorNextWithFeedback(
+      TNode<Context> context, TNode<JSReceiver> maybe_iterator,
+      TNode<Object> next_method, TNode<HeapObject> maybe_feedback_vector,
+      TNode<UintPtrT> call_slot);
 
   TNode<String> Typeof(TNode<Object> value);
 

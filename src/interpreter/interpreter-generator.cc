@@ -2947,6 +2947,19 @@ IGNITION_HANDLER(GetIterator, InterpreterAssembler) {
   Dispatch();
 }
 
+IGNITION_HANDLER(IteratorNext, InterpreterAssembler) {
+  TNode<Object> next_method = LoadRegisterAtOperandIndex(0);
+  TNode<JSReceiver> iterator = CAST(LoadRegisterAtOperandIndex(1));
+  TNode<UintPtrT> call_slot = BytecodeOperandIdx(2);
+  TNode<HeapObject> feedback_vector = LoadFeedbackVector();
+  TNode<Context> context = GetContext();
+
+  TNode<Object> result = IteratorNextWithFeedback(
+      context, iterator, next_method, feedback_vector, call_slot);
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // Wide
 //
 // Prefix bytecode indicating next bytecode has wide (16-bit) operands.

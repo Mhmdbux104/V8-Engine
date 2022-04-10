@@ -452,6 +452,7 @@ void BaselineCompiler::PreVisitSingleBytecode() {
       return UpdateMaxCallArgs(
           iterator().GetRegisterListOperand(1).register_count() + 1);
     case interpreter::Bytecode::kCallProperty0:
+    case interpreter::Bytecode::kIteratorNext:
     case interpreter::Bytecode::kCallUndefinedReceiver0:
       return UpdateMaxCallArgs(1);
     case interpreter::Bytecode::kCallProperty1:
@@ -2268,6 +2269,13 @@ void BaselineCompiler::VisitGetIterator() {
   CallBuiltin<Builtin::kGetIteratorBaseline>(RegisterOperand(0),  // receiver
                                              IndexAsTagged(1),    // load_slot
                                              IndexAsTagged(2));   // call_slot
+}
+
+void BaselineCompiler::VisitIteratorNext() {
+  CallBuiltin<Builtin::kIteratorNextWithFeedbackBaseline>(
+      RegisterOperand(0),  // next method
+      RegisterOperand(1),  // iterator
+      Index(2));           // call_slot
 }
 
 void BaselineCompiler::VisitDebugger() {
