@@ -72,6 +72,7 @@ namespace internal {
   V(FastNewObject)                                   \
   V(ForInPrepare)                                    \
   V(GetIteratorStackParameter)                       \
+  V(IteratorNextWithFeedbackBaseline)                \
   V(GetProperty)                                     \
   V(GrowArrayElements)                               \
   V(I32PairToBigInt)                                 \
@@ -1187,6 +1188,17 @@ class GetIteratorStackParameterDescriptor final
   DECLARE_DESCRIPTOR(GetIteratorStackParameterDescriptor)
 
   static constexpr auto registers();
+};
+
+class IteratorNextWithFeedbackBaselineDescriptor final
+    : public StaticCallInterfaceDescriptor<
+          IteratorNextWithFeedbackBaselineDescriptor> {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kNextMethod, kIterator, kCallSlot)
+  DEFINE_PARAMETER_TYPES(MachineType::AnyTagged(),  // next method
+                         MachineType::AnyTagged(),  // iterator
+                         MachineType::UintPtr())    // call slot
+  DECLARE_DESCRIPTOR(IteratorNextWithFeedbackBaselineDescriptor)
 };
 
 class GetPropertyDescriptor final
