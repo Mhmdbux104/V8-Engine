@@ -13,8 +13,10 @@ namespace v8 {
 namespace internal {
 namespace maglev {
 
+enum class ValueRepr;
 class MaglevCompilationInfo;
 class MaglevGraphLabeller;
+class Node;
 
 // Per-unit data, i.e. once per top-level function and once per inlined
 // function.
@@ -45,6 +47,14 @@ class MaglevCompilationUnit : public ZoneObject {
     return bytecode_analysis_;
   }
 
+  void RegisterNodeInGraphLabeller(const Node* node);
+
+  const ZoneVector<ValueRepr>& StackSlotsRepr() const {
+    return stack_value_repr_;
+  }
+
+  void PushStackSlotRepr(ValueRepr r) { stack_value_repr_.push_back(r); }
+
  private:
   MaglevCompilationInfo* const info_;
   const compiler::SharedFunctionInfoRef shared_function_info_;
@@ -53,6 +63,10 @@ class MaglevCompilationUnit : public ZoneObject {
   const compiler::BytecodeAnalysis bytecode_analysis_;
   const int register_count_;
   const int parameter_count_;
+
+  // TODO(victorgomes): Compress these values, if only tagged/untagged, we could
+  // use a binary vector? We might also want to deal with safepoints properly.
+  ZoneVector<ValueRepr> stack_value_repr_;
 };
 
 }  // namespace maglev
