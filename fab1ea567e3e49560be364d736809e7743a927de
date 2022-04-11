@@ -50,6 +50,24 @@
       "message": "nit: I\u0027d say the reason is that the bytecode array and all its contents were set (and are immutable) before the bg thread was spawned.",
       "revId": "fab1ea567e3e49560be364d736809e7743a927de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "632b9d4b_01d826c3",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T12:50:04Z",
+      "side": 1,
+      "message": "I just copied this comment from TF\u0027s bytecode-graph-builder...",
+      "parentUuid": "274c5243_64dd65b2",
+      "revId": "fab1ea567e3e49560be364d736809e7743a927de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
