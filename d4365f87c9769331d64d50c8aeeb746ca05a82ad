@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b96fb1d7_49d8c6c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T08:31:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d4365f87c9769331d64d50c8aeeb746ca05a82ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bf298882_b6ddb197",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
@@ -77,6 +94,30 @@
       "writtenOn": "2022-04-11T07:53:29Z",
       "side": 1,
       "message": "Should we DCHECK `liveness-\u003eRegisterIsLive(target.index())` ?\nI know new_nodes_ might actually imply that if used *correctly*, but we might not use it correctly. 😊",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 42
+      },
+      "revId": "d4365f87c9769331d64d50c8aeeb746ca05a82ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee1c229_e368d9ba",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T08:31:17Z",
+      "side": 1,
+      "message": "Not necessarily, we may actually have an operation with an output register where that output register is unused but the operation nevertheless has side effects and might lazy deopt. That\u0027s not the case for the bytecodes implemented so far, but it might be for future ones (I\u0027m looking e.g. at kResumeGenerator).",
+      "parentUuid": "3e809b67_a0c74ca9",
       "range": {
         "startLine": 230,
         "startChar": 4,
