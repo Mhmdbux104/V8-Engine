@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "106dc95d_cebfd2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-11T07:27:04Z",
+      "side": 1,
+      "message": "This broke the no-rcs bot [1], fix on the way: https://crrev.com/c/3578544\n\n[1] https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20disable%20runtime%20call%20stats%20-%20builder/1911/overview",
+      "revId": "1b8d4e3adb47d76967dc95c525a249f9f6a9ea37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
