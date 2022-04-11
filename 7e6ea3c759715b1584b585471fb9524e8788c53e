@@ -140,6 +140,24 @@
       "parentUuid": "a3a08404_42dd2359",
       "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8108b336_d784ba2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T14:33:12Z",
+      "side": 1,
+      "message": "I actually think that block counts are a more future-proof basis of optimizing compared to branch hints. Block counts can be compared between different blocks of the same function, while no such thing is possible with branch hints. This allows things like processing blocks in their order of importance, which is not possible with branch hints. We don\u0027t do such things in TurboFan so far, but I do think it makes sense to investigate this in the future. Even the deferred block mechanism is essentially saying that a certain block is improbable to be executed at all, and we probably shouldn\u0027t make a block deferred if any benchmark we care about visits it sufficiently frequently. Therefore, I\u0027d expect a weighted sum of block counts to both give better results in the current setting and be more useful for future optimizations based on profile information.",
+      "parentUuid": "710e0aea_f4dd04c5",
+      "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
