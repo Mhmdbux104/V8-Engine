@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d08bf29_36d2d85d",
+        "filename": "tools/chrome/linux-perf-renderer-cmd.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T15:09:20Z",
+      "side": 1,
+      "message": "nit: add a comment that you don\u0027t shift this because you still want to pass it through to the renderer.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 17
+      },
+      "revId": "6e5e8eb044a801645b5b83af62b1c073d94132f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebed2c8_9ff88b07",
+        "filename": "tools/chrome/linux_perf.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T15:09:20Z",
+      "side": 1,
+      "message": "maybe also worth adding --enable/disable-features?",
+      "range": {
+        "startLine": 49,
+        "startChar": 19,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "6e5e8eb044a801645b5b83af62b1c073d94132f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
