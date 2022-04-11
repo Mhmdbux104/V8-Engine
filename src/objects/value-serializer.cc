@@ -1178,6 +1178,7 @@ ValueDeserializer::ValueDeserializer(Isolate* isolate, const uint8_t* data,
           ReadOnlyRoots(isolate_).empty_fixed_array())) {}
 
 ValueDeserializer::~ValueDeserializer() {
+  printf("destroying ValueDeserializer, version was %u\n", version_);
   GlobalHandles::Destroy(id_map_.location());
 
   Handle<Object> transfer_map_handle;
@@ -1193,7 +1194,17 @@ Maybe<bool> ValueDeserializer::ReadHeader() {
     if (!ReadVarint<uint32_t>().To(&version_) || version_ > kLatestVersion) {
       isolate_->Throw(*isolate_->factory()->NewError(
           MessageTemplate::kDataCloneDeserializationVersionError));
+      printf("VDS error 1\n");
       return Nothing<bool>();
+    }
+    printf("Reading; version is now %u\n", version_);
+    if (version_ == 13) {
+      const uint8_t* p = position_;
+      printf("Data:");
+      while (p != end_) {
+        printf(" %d", *p);
+        ++p;
+      }
     }
   }
   return Just(true);
@@ -1203,7 +1214,10 @@ Maybe<SerializationTag> ValueDeserializer::PeekTag() const {
   const uint8_t* peek_position = position_;
   SerializationTag tag;
   do {
-    if (peek_position >= end_) return Nothing<SerializationTag>();
+    if (peek_position >= end_) {
+      printf("VDS error 2\n");
+      return Nothing<SerializationTag>();
+    }
     tag = static_cast<SerializationTag>(*peek_position);
     peek_position++;
   } while (tag == SerializationTag::kPadding);
@@ -1219,7 +1233,10 @@ void ValueDeserializer::ConsumeTag(SerializationTag peeked_tag) {
 Maybe<SerializationTag> ValueDeserializer::ReadTag() {
   SerializationTag tag;
   do {
-    if (position_ >= end_) return Nothing<SerializationTag>();
+    if (position_ >= end_) {
+            printf("VDS error 3\n");
+return Nothing<SerializationTag>();
+    }
     tag = static_cast<SerializationTag>(*position_);
     position_++;
   } while (tag == SerializationTag::kPadding);
@@ -1286,7 +1303,10 @@ Maybe<T> ValueDeserializer::ReadVarintLoop() {
   unsigned shift = 0;
   bool has_another_byte;
   do {
-    if (position_ >= end_) return Nothing<T>();
+    if (position_ >= end_) {
+            printf("VDS error 4\n");
+return Nothing<T>();
+    }
     uint8_t byte = *position_;
     has_another_byte = byte & 0x80;
     if (V8_LIKELY(shift < sizeof(T) * 8)) {
@@ -1309,7 +1329,10 @@ Maybe<T> ValueDeserializer::ReadZigZag() {
                 "Only signed integer types can be read as zigzag.");
   using UnsignedT = typename std::make_unsigned<T>::type;
   UnsignedT unsigned_value;
-  if (!ReadVarint<UnsignedT>().To(&unsigned_value)) return Nothing<T>();
+  if (!ReadVarint<UnsignedT>().To(&unsigned_value)) {
+      printf("VDS error 5\n");
+    return Nothing<T>();
+  }
   return Just(static_cast<T>((unsigned_value >> 1) ^
                              -static_cast<T>(unsigned_value & 1)));
 }
@@ -1320,6 +1343,7 @@ template EXPORT_TEMPLATE_DEFINE(
 Maybe<double> ValueDeserializer::ReadDouble() {
   // Warning: this uses host endianness.
   if (sizeof(double) > static_cast<unsigned>(end_ - position_)) {
+    printf("VDS error 6\n");
     return Nothing<double>();
   }
   double value;
@@ -1332,6 +1356,7 @@ Maybe<double> ValueDeserializer::ReadDouble() {
 Maybe<base::Vector<const uint8_t>> ValueDeserializer::ReadRawBytes(
     size_t size) {
   if (size > static_cast<size_t>(end_ - position_)) {
+    printf("VDS error 7 (might be benign), size %zu, pos %p, end %p\n", size, position_, end_);
     return Nothing<base::Vector<const uint8_t>>();
   }
   const uint8_t* start = position_;
@@ -1352,7 +1377,10 @@ bool ValueDeserializer::ReadDouble(double* value) {
 }
 
 bool ValueDeserializer::ReadRawBytes(size_t length, const void** data) {
-  if (length > static_cast<size_t>(end_ - position_)) return false;
+  if (length > static_cast<size_t>(end_ - position_)) {
+      printf("VDS error 8\n");
+    return false;
+  }
   *data = position_;
   position_ += length;
   return true;
@@ -1393,6 +1421,8 @@ MaybeHandle<Object> ValueDeserializer::ReadObject() {
   }
 
   if (result.is_null() && !isolate_->has_pending_exception()) {
+          printf("VDS error 9\n");
+
     isolate_->Throw(*isolate_->factory()->NewError(
         MessageTemplate::kDataCloneDeserializationError));
   }
@@ -1401,12 +1431,20 @@ MaybeHandle<Object> ValueDeserializer::ReadObject() {
 }
 
 MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
+  printf("ReadObjectInternal, pos %p, end %p\n", position_, end_);
   SerializationTag tag;
-  if (!ReadTag().To(&tag)) return MaybeHandle<Object>();
+  if (!ReadTag().To(&tag)) {
+          printf("VDS error 10\n");
+return MaybeHandle<Object>();
+  }
+  printf("Tag is %d %c\n", static_cast<int>(tag), static_cast<int>(tag));
   switch (tag) {
     case SerializationTag::kVerifyObjectCount:
       // Read the count and ignore it.
-      if (ReadVarint<uint32_t>().IsNothing()) return MaybeHandle<Object>();
+      if (ReadVarint<uint32_t>().IsNothing()) {
+              printf("VDS error 11\n");
+return MaybeHandle<Object>();
+      }
       return ReadObject();
     case SerializationTag::kUndefined:
       return isolate_->factory()->undefined_value();
@@ -1418,17 +1456,26 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return isolate_->factory()->false_value();
     case SerializationTag::kInt32: {
       Maybe<int32_t> number = ReadZigZag<int32_t>();
-      if (number.IsNothing()) return MaybeHandle<Object>();
+      if (number.IsNothing()) {
+              printf("VDS error 12\n");
+return MaybeHandle<Object>();
+      }
       return isolate_->factory()->NewNumberFromInt(number.FromJust());
     }
     case SerializationTag::kUint32: {
       Maybe<uint32_t> number = ReadVarint<uint32_t>();
-      if (number.IsNothing()) return MaybeHandle<Object>();
+      if (number.IsNothing()) {
+      printf("VDS error 13\n");
+        return MaybeHandle<Object>();
+      }
       return isolate_->factory()->NewNumberFromUint(number.FromJust());
     }
     case SerializationTag::kDouble: {
       Maybe<double> number = ReadDouble();
-      if (number.IsNothing()) return MaybeHandle<Object>();
+      if (number.IsNothing())  {
+              printf("VDS error 14\n");
+return MaybeHandle<Object>();
+      }
       return isolate_->factory()->NewNumber(number.FromJust());
     }
     case SerializationTag::kBigInt:
@@ -1441,7 +1488,10 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
       return ReadTwoByteString();
     case SerializationTag::kObjectReference: {
       uint32_t id;
-      if (!ReadVarint<uint32_t>().To(&id)) return MaybeHandle<Object>();
+      if (!ReadVarint<uint32_t>().To(&id)) {
+              printf("VDS error 15\n");
+return MaybeHandle<Object>();
+      }
       return GetObjectWithID(id);
     }
     case SerializationTag::kBeginJSObject:
@@ -1499,6 +1549,15 @@ MaybeHandle<Object> ValueDeserializer::ReadObjectInternal() {
         position_--;
         return ReadHostObject();
       }
+       printf("VDS error 16\n");
+       printf("tag is %d\n", static_cast<int>(tag));
+       CHECK(false);
+       /*const uint8_t* p = position_;
+       while (p != end_) {
+         printf("Data: %d\n", *p);
+         ++p;
+       }*/
+
       return MaybeHandle<Object>();
   }
 }
@@ -1507,6 +1566,8 @@ MaybeHandle<String> ValueDeserializer::ReadString() {
   if (version_ < 12) return ReadUtf8String();
   Handle<Object> object;
   if (!ReadObject().ToHandle(&object) || !object->IsString(isolate_)) {
+          printf("VDS error 17\n");
+
     return MaybeHandle<String>();
   }
   return Handle<String>::cast(object);
@@ -1514,10 +1575,15 @@ MaybeHandle<String> ValueDeserializer::ReadString() {
 
 MaybeHandle<BigInt> ValueDeserializer::ReadBigInt() {
   uint32_t bitfield;
-  if (!ReadVarint<uint32_t>().To(&bitfield)) return MaybeHandle<BigInt>();
+  if (!ReadVarint<uint32_t>().To(&bitfield)) {
+         printf("VDS error 18\n");
+return MaybeHandle<BigInt>();
+  }
   int bytelength = BigInt::DigitsByteLengthForBitfield(bitfield);
   base::Vector<const uint8_t> digits_storage;
   if (!ReadRawBytes(bytelength).To(&digits_storage)) {
+          printf("VDS error 19\n");
+
     return MaybeHandle<BigInt>();
   }
   return BigInt::FromSerializedDigits(isolate_, bitfield, digits_storage);
@@ -1526,32 +1592,53 @@ MaybeHandle<BigInt> ValueDeserializer::ReadBigInt() {
 MaybeHandle<String> ValueDeserializer::ReadUtf8String(
     AllocationType allocation) {
   uint32_t utf8_length;
-  if (!ReadVarint<uint32_t>().To(&utf8_length)) return {};
+  if (!ReadVarint<uint32_t>().To(&utf8_length)) {
+          printf("VDS error 20\n");
+return {};
+  }
   // utf8_length is checked in ReadRawBytes.
   base::Vector<const uint8_t> utf8_bytes;
-  if (!ReadRawBytes(utf8_length).To(&utf8_bytes)) return {};
+  if (!ReadRawBytes(utf8_length).To(&utf8_bytes)) {
+          printf("VDS error 21\n");
+return {};
+  }
   return isolate_->factory()->NewStringFromUtf8(
       base::Vector<const char>::cast(utf8_bytes), allocation);
 }
 
 MaybeHandle<String> ValueDeserializer::ReadOneByteString(
     AllocationType allocation) {
+  printf("ReadOneByteString\n");
   uint32_t byte_length;
   base::Vector<const uint8_t> bytes;
-  if (!ReadVarint<uint32_t>().To(&byte_length)) return {};
+  if (!ReadVarint<uint32_t>().To(&byte_length)) {
+          printf("VDS error 22\n");
+return {};
+  }
+  printf("Byte length %u\n", byte_length);
   // byte_length is checked in ReadRawBytes.
-  if (!ReadRawBytes(byte_length).To(&bytes)) return {};
-  return isolate_->factory()->NewStringFromOneByte(bytes, allocation);
+  if (!ReadRawBytes(byte_length).To(&bytes)) {
+          printf("VDS error 23\n");
+return {};
+  }
+  auto s = isolate_->factory()->NewStringFromOneByte(bytes, allocation);
+  //s->Print();
+  return s;
 }
 
 MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
     AllocationType allocation) {
   uint32_t byte_length;
   base::Vector<const uint8_t> bytes;
-  if (!ReadVarint<uint32_t>().To(&byte_length)) return {};
+  if (!ReadVarint<uint32_t>().To(&byte_length)) {
+          printf("VDS error 24\n");
+return {};
+  }
   // byte_length is checked in ReadRawBytes.
   if (byte_length % sizeof(base::uc16) != 0 ||
       !ReadRawBytes(byte_length).To(&bytes)) {
+              printf("VDS error 25\n");
+
     return MaybeHandle<String>();
   }
 
@@ -1562,6 +1649,7 @@ MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
   if (!isolate_->factory()
            ->NewRawTwoByteString(byte_length / sizeof(base::uc16), allocation)
            .ToHandle(&string)) {
+              printf("VDS error 26\n");
     return MaybeHandle<String>();
   }
 
@@ -1573,6 +1661,8 @@ MaybeHandle<String> ValueDeserializer::ReadTwoByteString(
 }
 
 bool ValueDeserializer::ReadExpectedString(Handle<String> expected) {
+  printf("ReadExpectedString %p %p\n", position_, end_);
+  expected->Print();
   DisallowGarbageCollection no_gc;
   // In the case of failure, the position in the stream is reset.
   const uint8_t* original_position = position_;
@@ -1581,12 +1671,15 @@ bool ValueDeserializer::ReadExpectedString(Handle<String> expected) {
   uint32_t byte_length;
   base::Vector<const uint8_t> bytes;
   if (!ReadTag().To(&tag) || !ReadVarint<uint32_t>().To(&byte_length)) {
+                  printf("VDS error 27\n");
+
     return {};
   }
   // Length is also checked in ReadRawBytes.
   DCHECK_LE(byte_length,
             static_cast<uint32_t>(std::numeric_limits<int32_t>::max()));
   if (!ReadRawBytes(byte_length).To(&bytes)) {
+    printf("Ignore the error above, it is benign\n");
     position_ = original_position;
     return false;
   }
@@ -1618,6 +1711,7 @@ bool ValueDeserializer::ReadExpectedString(Handle<String> expected) {
   }
 
   position_ = original_position;
+
   return false;
 }
 
@@ -1637,6 +1731,8 @@ MaybeHandle<JSObject> ValueDeserializer::ReadJSObject() {
            .To(&num_properties) ||
       !ReadVarint<uint32_t>().To(&expected_num_properties) ||
       num_properties != expected_num_properties) {
+                      printf("VDS error 30\n");
+
     return MaybeHandle<JSObject>();
   }
 
@@ -1645,11 +1741,15 @@ MaybeHandle<JSObject> ValueDeserializer::ReadJSObject() {
 }
 
 MaybeHandle<JSArray> ValueDeserializer::ReadSparseJSArray() {
+  printf("ReadSparseJSArray\n");
   // If we are at the end of the stack, abort. This function may recurse.
   STACK_CHECK(isolate_, MaybeHandle<JSArray>());
 
   uint32_t length;
-  if (!ReadVarint<uint32_t>().To(&length)) return MaybeHandle<JSArray>();
+  if (!ReadVarint<uint32_t>().To(&length)) {
+              printf("VDS error 31\n");
+    return MaybeHandle<JSArray>();
+  }
 
   uint32_t id = next_id_++;
   HandleScope scope(isolate_);
@@ -1666,6 +1766,7 @@ MaybeHandle<JSArray> ValueDeserializer::ReadSparseJSArray() {
       !ReadVarint<uint32_t>().To(&expected_num_properties) ||
       !ReadVarint<uint32_t>().To(&expected_length) ||
       num_properties != expected_num_properties || length != expected_length) {
+    printf("VDS error 32\n");
     return MaybeHandle<JSArray>();
   }
 
@@ -1684,6 +1785,7 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
   if (!ReadVarint<uint32_t>().To(&length) ||
       length > static_cast<uint32_t>(FixedArray::kMaxLength) ||
       length > static_cast<size_t>(end_ - position_)) {
+    printf("VDS error 33\n");
     return MaybeHandle<JSArray>();
   }
 
@@ -1703,7 +1805,10 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
     }
 
     Handle<Object> element;
-    if (!ReadObject().ToHandle(&element)) return MaybeHandle<JSArray>();
+    if (!ReadObject().ToHandle(&element)) {
+          printf("VDS error 34\n");
+return MaybeHandle<JSArray>();
+    }
 
     // Serialization versions less than 11 encode the hole the same as
     // undefined. For consistency with previous behavior, store these as the
@@ -1711,8 +1816,10 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
     if (version_ < 11 && element->IsUndefined(isolate_)) continue;
 
     // Safety check.
-    if (i >= elements_length) return MaybeHandle<JSArray>();
-
+    if (i >= elements_length) {
+    printf("VDS error 35\n");
+      return MaybeHandle<JSArray>();
+    }
     elements->set(i, *element);
   }
 
@@ -1724,6 +1831,8 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
       !ReadVarint<uint32_t>().To(&expected_num_properties) ||
       !ReadVarint<uint32_t>().To(&expected_length) ||
       num_properties != expected_num_properties || length != expected_length) {
+            printf("VDS error 36\n");
+
     return MaybeHandle<JSArray>();
   }
 
@@ -1733,11 +1842,16 @@ MaybeHandle<JSArray> ValueDeserializer::ReadDenseJSArray() {
 
 MaybeHandle<JSDate> ValueDeserializer::ReadJSDate() {
   double value;
-  if (!ReadDouble().To(&value)) return MaybeHandle<JSDate>();
+  if (!ReadDouble().To(&value)) {
+        printf("VDS error 37\n");
+return MaybeHandle<JSDate>();
+  }
   uint32_t id = next_id_++;
   Handle<JSDate> date;
   if (!JSDate::New(isolate_->date_function(), isolate_->date_function(), value)
            .ToHandle(&date)) {
+                 printf("VDS error 38\n");
+
     return MaybeHandle<JSDate>();
   }
   AddObjectWithID(id, date);
@@ -1761,7 +1875,10 @@ MaybeHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
       break;
     case SerializationTag::kNumberObject: {
       double number;
-      if (!ReadDouble().To(&number)) return MaybeHandle<JSPrimitiveWrapper>();
+      if (!ReadDouble().To(&number)) {
+    printf("VDS error 39\n");
+        return MaybeHandle<JSPrimitiveWrapper>();
+      }
       value = Handle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->number_function()));
       Handle<Object> number_object = isolate_->factory()->NewNumber(number);
@@ -1770,8 +1887,10 @@ MaybeHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
     }
     case SerializationTag::kBigIntObject: {
       Handle<BigInt> bigint;
-      if (!ReadBigInt().ToHandle(&bigint))
-        return MaybeHandle<JSPrimitiveWrapper>();
+      if (!ReadBigInt().ToHandle(&bigint)) {
+            printf("VDS error 40\n");
+return MaybeHandle<JSPrimitiveWrapper>();
+      }
       value = Handle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->bigint_function()));
       value->set_value(*bigint);
@@ -1779,8 +1898,10 @@ MaybeHandle<JSPrimitiveWrapper> ValueDeserializer::ReadJSPrimitiveWrapper(
     }
     case SerializationTag::kStringObject: {
       Handle<String> string;
-      if (!ReadString().ToHandle(&string))
+      if (!ReadString().ToHandle(&string)) {
+            printf("VDS error 41\n");
         return MaybeHandle<JSPrimitiveWrapper>();
+      }
       value = Handle<JSPrimitiveWrapper>::cast(
           isolate_->factory()->NewJSObject(isolate_->string_function()));
       value->set_value(*string);
@@ -1800,6 +1921,7 @@ MaybeHandle<JSRegExp> ValueDeserializer::ReadJSRegExp() {
   Handle<JSRegExp> regexp;
   if (!ReadString().ToHandle(&pattern) ||
       !ReadVarint<uint32_t>().To(&raw_flags)) {
+    printf("VDS error 41\n");
     return MaybeHandle<JSRegExp>();
   }
 
@@ -1812,6 +1934,7 @@ MaybeHandle<JSRegExp> ValueDeserializer::ReadJSRegExp() {
   if ((raw_flags & bad_flags_mask) ||
       !JSRegExp::New(isolate_, pattern, static_cast<JSRegExp::Flags>(raw_flags))
            .ToHandle(&regexp)) {
+    printf("VDS error 42\n");
     return MaybeHandle<JSRegExp>();
   }
 
@@ -1832,7 +1955,10 @@ MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
   uint32_t length = 0;
   while (true) {
     SerializationTag tag;
-    if (!PeekTag().To(&tag)) return MaybeHandle<JSMap>();
+    if (!PeekTag().To(&tag)) {
+           printf("VDS error 43\n");
+      return MaybeHandle<JSMap>();
+    }
     if (tag == SerializationTag::kEndJSMap) {
       ConsumeTag(SerializationTag::kEndJSMap);
       break;
@@ -1840,12 +1966,16 @@ MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
 
     Handle<Object> argv[2];
     if (!ReadObject().ToHandle(&argv[0]) || !ReadObject().ToHandle(&argv[1])) {
+                  printf("VDS error 44\n");
+
       return MaybeHandle<JSMap>();
     }
 
     AllowJavascriptExecution allow_js(isolate_);
     if (Execution::Call(isolate_, map_set, map, arraysize(argv), argv)
             .is_null()) {
+                          printf("VDS error 45\n");
+
       return MaybeHandle<JSMap>();
     }
     length += 2;
@@ -1854,6 +1984,8 @@ MaybeHandle<JSMap> ValueDeserializer::ReadJSMap() {
   uint32_t expected_length;
   if (!ReadVarint<uint32_t>().To(&expected_length) ||
       length != expected_length) {
+                    printf("VDS error 46\n");
+
     return MaybeHandle<JSMap>();
   }
   DCHECK(HasObjectWithID(id));
@@ -1872,18 +2004,25 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
   uint32_t length = 0;
   while (true) {
     SerializationTag tag;
-    if (!PeekTag().To(&tag)) return MaybeHandle<JSSet>();
+    if (!PeekTag().To(&tag)) {
+                  printf("VDS error 47\n");
+return MaybeHandle<JSSet>();
+    }
     if (tag == SerializationTag::kEndJSSet) {
       ConsumeTag(SerializationTag::kEndJSSet);
       break;
     }
 
     Handle<Object> argv[1];
-    if (!ReadObject().ToHandle(&argv[0])) return MaybeHandle<JSSet>();
+    if (!ReadObject().ToHandle(&argv[0])) {
+                  printf("VDS error 48\n");
+      return MaybeHandle<JSSet>();
+    }
 
     AllowJavascriptExecution allow_js(isolate_);
     if (Execution::Call(isolate_, set_add, set, arraysize(argv), argv)
             .is_null()) {
+      printf("VDS error 49\n");
       return MaybeHandle<JSSet>();
     }
     length++;
@@ -1892,6 +2031,7 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
   uint32_t expected_length;
   if (!ReadVarint<uint32_t>().To(&expected_length) ||
       length != expected_length) {
+      printf("VDS error 50\n");
     return MaybeHandle<JSSet>();
   }
   DCHECK(HasObjectWithID(id));
@@ -1900,6 +2040,7 @@ MaybeHandle<JSSet> ValueDeserializer::ReadJSSet() {
 
 MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
     bool is_shared) {
+  printf("ReadJSArrayBuffer %d\n", is_shared);
   uint32_t id = next_id_++;
   if (is_shared) {
     uint32_t clone_id;
@@ -1910,6 +2051,8 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
                  reinterpret_cast<v8::Isolate*>(isolate_), clone_id)
              .ToLocal(&sab_value)) {
       RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSArrayBuffer);
+            printf("VDS error 51\n");
+
       return MaybeHandle<JSArrayBuffer>();
     }
     Handle<JSArrayBuffer> array_buffer = Utils::OpenHandle(*sab_value);
@@ -1920,14 +2063,19 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadJSArrayBuffer(
   uint32_t byte_length;
   if (!ReadVarint<uint32_t>().To(&byte_length) ||
       byte_length > static_cast<size_t>(end_ - position_)) {
+                    printf("VDS error 52\n");
+
     return MaybeHandle<JSArrayBuffer>();
   }
+  printf("Byte length %u\n", byte_length);
   MaybeHandle<JSArrayBuffer> result =
       isolate_->factory()->NewJSArrayBufferAndBackingStore(
           byte_length, InitializedFlag::kUninitialized);
   Handle<JSArrayBuffer> array_buffer;
-  if (!result.ToHandle(&array_buffer)) return result;
-
+  if (!result.ToHandle(&array_buffer)) {
+            printf("VDS error 53\n");
+    return result;
+  }
   if (byte_length > 0) {
     memcpy(array_buffer->backing_store(), position_, byte_length);
   }
@@ -1942,10 +2090,12 @@ MaybeHandle<JSArrayBuffer> ValueDeserializer::ReadTransferredJSArrayBuffer() {
   Handle<SimpleNumberDictionary> transfer_map;
   if (!ReadVarint<uint32_t>().To(&transfer_id) ||
       !array_buffer_transfer_map_.ToHandle(&transfer_map)) {
+            printf("VDS error 54\n");
     return MaybeHandle<JSArrayBuffer>();
   }
   InternalIndex index = transfer_map->FindEntry(isolate_, transfer_id);
   if (index.is_not_found()) {
+            printf("VDS error 55\n");
     return MaybeHandle<JSArrayBuffer>();
   }
   Handle<JSArrayBuffer> array_buffer(
@@ -1966,9 +2116,11 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
       !ReadVarint<uint32_t>().To(&byte_length) ||
       byte_offset > buffer_byte_length ||
       byte_length > buffer_byte_length - byte_offset) {
+            printf("VDS error 56\n");
     return MaybeHandle<JSArrayBufferView>();
   }
   if (version_ >= 14 && !ReadVarint<uint32_t>().To(&flags)) {
+            printf("VDS error 57\n");
     return MaybeHandle<JSArrayBufferView>();
   }
   uint32_t id = next_id_++;
@@ -1993,6 +2145,7 @@ MaybeHandle<JSArrayBufferView> ValueDeserializer::ReadJSArrayBufferView(
   }
   if (element_size == 0 || byte_offset % element_size != 0 ||
       byte_length % element_size != 0) {
+            printf("VDS error 57\n");
     return MaybeHandle<JSArrayBufferView>();
   }
   Handle<JSTypedArray> typed_array = isolate_->factory()->NewJSTypedArray(
@@ -2015,6 +2168,8 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
   while (!done) {
     uint8_t tag;
     if (!ReadVarint<uint8_t>().To(&tag)) {
+                  printf("VDS error 58\n");
+
       return MaybeHandle<JSObject>();
     }
     switch (static_cast<ErrorTag>(tag)) {
@@ -2039,6 +2194,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
       case ErrorTag::kMessage: {
         Handle<String> message_string;
         if (!ReadString().ToHandle(&message_string)) {
+                  printf("VDS error 59\n");
           return MaybeHandle<JSObject>();
         }
         message = message_string;
@@ -2047,6 +2203,8 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
       case ErrorTag::kCause: {
         Handle<Object> cause;
         if (!ReadObject().ToHandle(&cause)) {
+                            printf("VDS error 60\n");
+
           return MaybeHandle<JSObject>();
         }
         options = isolate_->factory()->NewJSObject(isolate_->object_function());
@@ -2054,6 +2212,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
                 Handle<JSObject>::cast(options),
                 isolate_->factory()->cause_string(), cause, DONT_ENUM)
                 .is_null()) {
+                            printf("VDS error 61\n");
           return MaybeHandle<JSObject>();
         }
         break;
@@ -2061,6 +2220,7 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
       case ErrorTag::kStack: {
         Handle<String> stack_string;
         if (!ReadString().ToHandle(&stack_string)) {
+                            printf("VDS error 62\n");
           return MaybeHandle<JSObject>();
         }
         stack = stack_string;
@@ -2070,6 +2230,8 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
         done = true;
         break;
       default:
+                                  printf("VDS error 63\n");
+
         return MaybeHandle<JSObject>();
     }
   }
@@ -2079,7 +2241,8 @@ MaybeHandle<Object> ValueDeserializer::ReadJSError() {
                              options, SKIP_NONE, no_caller,
                              ErrorUtils::StackTraceCollection::kDisabled)
            .ToHandle(&error)) {
-    return MaybeHandle<Object>();
+                            printf("VDS error 64\n");
+                                return MaybeHandle<Object>();
   }
 
   ErrorUtils::SetFormattedStack(isolate_, error, stack);
@@ -2097,6 +2260,8 @@ MaybeHandle<JSObject> ValueDeserializer::ReadWasmModuleTransfer() {
                                  transfer_id)
            .ToLocal(&module_value)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSObject);
+                               printf("VDS error 65\n");
+
     return MaybeHandle<JSObject>();
   }
   uint32_t id = next_id_++;
@@ -2111,22 +2276,26 @@ MaybeHandle<WasmMemoryObject> ValueDeserializer::ReadWasmMemory() {
 
   auto enabled_features = wasm::WasmFeatures::FromIsolate(isolate_);
   if (!enabled_features.has_threads()) {
+                            printf("VDS error 66\n");
     return MaybeHandle<WasmMemoryObject>();
   }
 
   int32_t maximum_pages;
   if (!ReadZigZag<int32_t>().To(&maximum_pages)) {
+                           printf("VDS error 67\n");
     return MaybeHandle<WasmMemoryObject>();
   }
 
   SerializationTag tag;
   if (!ReadTag().To(&tag) || tag != SerializationTag::kSharedArrayBuffer) {
+                           printf("VDS error 68\n");
     return MaybeHandle<WasmMemoryObject>();
   }
 
   const bool is_shared = true;
   Handle<JSArrayBuffer> buffer;
   if (!ReadJSArrayBuffer(is_shared).ToHandle(&buffer)) {
+                           printf("VDS error 69\n");
     return MaybeHandle<WasmMemoryObject>();
   }
 
@@ -2150,6 +2319,7 @@ MaybeHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
   if (!ReadVarint<uint32_t>().To(&shared_value_id) ||
       !delegate_->GetSharedValueFromId(v8_isolate, shared_value_id)
            .ToLocal(&shared_value)) {
+    printf("VDS error 70\n");
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, HeapObject);
     return MaybeHandle<HeapObject>();
   }
@@ -2160,13 +2330,17 @@ MaybeHandle<HeapObject> ValueDeserializer::ReadSharedObject() {
 }
 
 MaybeHandle<JSObject> ValueDeserializer::ReadHostObject() {
-  if (!delegate_) return MaybeHandle<JSObject>();
+  if (!delegate_) {
+        printf("VDS error 71\n");
+return MaybeHandle<JSObject>();
+  }
   STACK_CHECK(isolate_, MaybeHandle<JSObject>());
   uint32_t id = next_id_++;
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   v8::Local<v8::Object> object;
   if (!delegate_->ReadHostObject(v8_isolate).ToLocal(&object)) {
     RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate_, JSObject);
+    printf("VDS error 72\n");
     return MaybeHandle<JSObject>();
   }
   Handle<JSObject> js_object =
@@ -2215,7 +2389,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
     while (transitioning) {
       // If there are no more properties, finish.
       SerializationTag tag;
-      if (!PeekTag().To(&tag)) return Nothing<uint32_t>();
+      if (!PeekTag().To(&tag)) {
+            printf("VDS error 73\n");
+return Nothing<uint32_t>();
+      }
       if (tag == end_tag) {
         ConsumeTag(end_tag);
         CommitProperties(object, map, properties);
@@ -2240,6 +2417,7 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
         key = expected_key;
       } else {
         if (!ReadObject().ToHandle(&key) || !IsValidObjectKey(*key, isolate_)) {
+    printf("VDS error 74\n");
           return Nothing<uint32_t>();
         }
         if (key->IsString(isolate_)) {
@@ -2256,7 +2434,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
 
       // Read the value that corresponds to it.
       Handle<Object> value;
-      if (!ReadObject().ToHandle(&value)) return Nothing<uint32_t>();
+      if (!ReadObject().ToHandle(&value)) {
+            printf("VDS error 75\n");
+return Nothing<uint32_t>();
+      }
 
       // If still transitioning and the value fits the field representation
       // (though generalization may be required), store the property value so
@@ -2301,6 +2482,8 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
       if (it.state() != LookupIterator::NOT_FOUND ||
           JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, NONE)
               .is_null()) {
+                            printf("VDS error 76\n");
+
         return Nothing<uint32_t>();
       }
       num_properties++;
@@ -2316,7 +2499,10 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
   // Slow path.
   for (;; num_properties++) {
     SerializationTag tag;
-    if (!PeekTag().To(&tag)) return Nothing<uint32_t>();
+    if (!PeekTag().To(&tag)) {
+                  printf("VDS error 77\n");
+return Nothing<uint32_t>();
+    }
     if (tag == end_tag) {
       ConsumeTag(end_tag);
       return Just(num_properties);
@@ -2324,10 +2510,14 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
 
     Handle<Object> key;
     if (!ReadObject().ToHandle(&key) || !IsValidObjectKey(*key, isolate_)) {
+                  printf("VDS error 78\n");
       return Nothing<uint32_t>();
     }
     Handle<Object> value;
-    if (!ReadObject().ToHandle(&value)) return Nothing<uint32_t>();
+    if (!ReadObject().ToHandle(&value)) {
+                  printf("VDS error 79\n");
+      return Nothing<uint32_t>();
+    }
 
     // We checked earlier that IsValidObjectKey(key).
     PropertyKey lookup_key(isolate_, key);
@@ -2335,6 +2525,8 @@ Maybe<uint32_t> ValueDeserializer::ReadJSObjectProperties(
     if (it.state() != LookupIterator::NOT_FOUND ||
         JSObject::DefineOwnPropertyIgnoreAttributes(&it, value, NONE)
             .is_null()) {
+                                printf("VDS error 80\n");
+
       return Nothing<uint32_t>();
     }
   }
@@ -2347,10 +2539,14 @@ bool ValueDeserializer::HasObjectWithID(uint32_t id) {
 
 MaybeHandle<JSReceiver> ValueDeserializer::GetObjectWithID(uint32_t id) {
   if (id >= static_cast<unsigned>(id_map_->length())) {
+                  printf("VDS error 81\n");
     return MaybeHandle<JSReceiver>();
   }
   Object value = id_map_->get(id);
-  if (value.IsTheHole(isolate_)) return MaybeHandle<JSReceiver>();
+  if (value.IsTheHole(isolate_)) {
+                  printf("VDS error 82\n");
+    return MaybeHandle<JSReceiver>();
+  }
   DCHECK(value.IsJSReceiver());
   return Handle<JSReceiver>(JSReceiver::cast(value), isolate_);
 }
@@ -2393,6 +2589,8 @@ namespace {
 // specific exception has already been thrown.
 void ThrowDeserializationExceptionIfNonePending(Isolate* isolate) {
   if (!isolate->has_pending_exception()) {
+    printf("VDS error 83\n");
+
     isolate->Throw(*isolate->factory()->NewError(
         MessageTemplate::kDataCloneDeserializationError));
   }
@@ -2422,6 +2620,8 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
             stack.size() / 2 < num_properties) {
           isolate_->Throw(*isolate_->factory()->NewError(
               MessageTemplate::kDataCloneDeserializationError));
+                                printf("VDS error 84\n");
+
           return MaybeHandle<Object>();
         }
 
@@ -2434,6 +2634,7 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
                  isolate_, js_object, &stack[begin_properties], num_properties)
                  .FromMaybe(false)) {
           ThrowDeserializationExceptionIfNonePending(isolate_);
+                                printf("VDS error 85\n");
           return MaybeHandle<Object>();
         }
 
@@ -2452,6 +2653,7 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
             stack.size() / 2 < num_properties) {
           isolate_->Throw(*isolate_->factory()->NewError(
               MessageTemplate::kDataCloneDeserializationError));
+                                printf("VDS error 86\n");
           return MaybeHandle<Object>();
         }
 
@@ -2465,6 +2667,7 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
                  isolate_, js_array, &stack[begin_properties], num_properties)
                  .FromMaybe(false)) {
           ThrowDeserializationExceptionIfNonePending(isolate_);
+                                printf("VDS error 87\n");
           return MaybeHandle<Object>();
         }
 
@@ -2476,10 +2679,14 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
         // This was already broken in Chromium, and apparently wasn't missed.
         isolate_->Throw(*isolate_->factory()->NewError(
             MessageTemplate::kDataCloneDeserializationError));
+                                printf("VDS error 88\n");
         return MaybeHandle<Object>();
       }
       default:
-        if (!ReadObject().ToHandle(&new_object)) return MaybeHandle<Object>();
+        if (!ReadObject().ToHandle(&new_object)) {
+                                printf("VDS error 89\n");
+          return MaybeHandle<Object>();
+        }
         break;
     }
     stack.push_back(new_object);
@@ -2496,6 +2703,7 @@ ValueDeserializer::ReadObjectUsingEntireBufferForLegacyFormat() {
   if (stack.size() != 1) {
     isolate_->Throw(*isolate_->factory()->NewError(
         MessageTemplate::kDataCloneDeserializationError));
+                                printf("VDS error 90\n");
     return MaybeHandle<Object>();
   }
   return scope.CloseAndEscape(stack[0]);
