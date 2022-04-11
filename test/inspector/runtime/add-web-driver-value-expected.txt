@@ -1,0 +1,287 @@
+RemoteObject.CustomPreview
+Dump webDriverValues...
+(undefined):
+{
+    type : undefined
+}
+(null):
+{
+    type : null
+}
+('foo'):
+{
+    type : string
+    value : foo
+}
+[true, false]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+[123, 0.56, -0, +Infinity, -Infinity, NaN]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+[123n, 1234567890n]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123n
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890n
+        }
+    ]
+}
+Symbol('foo'):
+{
+    type : symbol
+}
+[function qwe(){}, ()=>{}]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : function
+        }
+        [1] : {
+            type : function
+        }
+    ]
+}
+[1,2]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+    ]
+}
+(new Array(1,2)):
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+    ]
+}
+[new RegExp('ab+c'), new RegExp('ab+c', 'ig')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+    ]
+}
+[new Date('Thu Apr 07 2022 16:16:25 GMT+1100'), new Date('Thu Apr 07 2022 16:16:25 GMT-1100')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : date
+            value : Thu Apr 07 2022 05:16:25 GMT+0000 (Coordinated Universal Time)
+        }
+        [1] : {
+            type : date
+            value : Fri Apr 08 2022 03:16:25 GMT+0000 (Coordinated Universal Time)
+        }
+    ]
+}
+[new Error(), new Error('qwe')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : error
+        }
+        [1] : {
+            type : error
+        }
+    ]
+}
+(new Map([['keyString1', {valueObject1: 1}], [{keyObject2: 2}, 'valueString2'], ['keyString3', new Array()]])):
+{
+    type : map
+    value : [
+        [0] : [
+            [0] : keyString1
+            [1] : {
+                type : object
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : object
+            }
+            [1] : {
+                type : string
+                value : valueString2
+            }
+        ]
+        [2] : [
+            [0] : keyString3
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
+(new WeakMap([[{valueObject1: 1}, 'keyString1'],[{valueObject2: 2}, 'keyString2']])):
+{
+    type : weakmap
+}
+(new Set([{valueObject1: 1}, 'valueString2', new Array()])):
+{
+    type : set
+    value : [
+        [0] : {
+            type : object
+        }
+        [1] : {
+            type : string
+            value : valueString2
+        }
+        [2] : {
+            type : array
+        }
+    ]
+}
+(new WeakSet([{valueObject1: 1}, {valueObject2: 2}])):
+{
+    type : weakset
+}
+(new Proxy({}, ()=>{})):
+{
+    type : proxy
+}
+(new Promise(()=>{})):
+{
+    type : promise
+}
+(new Uint16Array()):
+{
+    type : typedarray
+}
+(new ArrayBuffer()):
+{
+    type : arraybuffer
+}
+({nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1]}):
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : nullKey
+            [1] : {
+                type : null
+            }
+        ]
+        [1] : [
+            [0] : stringKey
+            [1] : {
+                type : string
+                value : foo
+            }
+        ]
+        [2] : [
+            [0] : boolKey
+            [1] : {
+                type : boolean
+                value : true
+            }
+        ]
+        [3] : [
+            [0] : numberKey
+            [1] : {
+                type : number
+                value : 123
+            }
+        ]
+        [4] : [
+            [0] : bigintKey
+            [1] : {
+                type : bigint
+                value : 123n
+            }
+        ]
+        [5] : [
+            [0] : symbolKey
+            [1] : {
+                type : symbol
+            }
+        ]
+        [6] : [
+            [0] : functionKey
+            [1] : {
+                type : function
+            }
+        ]
+        [7] : [
+            [0] : arrayKey
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
