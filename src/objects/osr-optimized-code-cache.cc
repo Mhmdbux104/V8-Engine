@@ -52,6 +52,7 @@ void OSROptimizedCodeCache::Insert(Isolate* isolate,
       // TODO(mythria): We could use better mechanisms (like lru) to replace
       // existing entries. Though we don't expect this to be a common case, so
       // for now choosing to replace the first entry.
+      ClearEntry(0, isolate);
       entry = 0;
     }
   }
