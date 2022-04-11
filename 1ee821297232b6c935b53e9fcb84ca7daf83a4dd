@@ -39,6 +39,30 @@
       },
       "revId": "1ee821297232b6c935b53e9fcb84ca7daf83a4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afde7ba_fd3304a8",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-11T15:33:33Z",
+      "side": 1,
+      "message": "I verified that there is no regression, compared to the situation before this CL. I think there\u0027s a possible improvement by inlining `Scope::~Scope`. I will try this in a subsequent CL.",
+      "parentUuid": "679999d1_1a1f7122",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 32
+      },
+      "revId": "1ee821297232b6c935b53e9fcb84ca7daf83a4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

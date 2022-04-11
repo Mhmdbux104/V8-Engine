@@ -236,6 +236,30 @@
       },
       "revId": "0f2dc8dd7fedf826e0f5e3e88ca988dc6b8d852d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7901778c_1a842ca9",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-11T15:33:33Z",
+      "side": 1,
+      "message": "As discussed offline, I\u0027m leaving this without a mutex and expecting that the caller is responsible for avoiding races. E.g., `PrintNVP` will acquire the mutex for printing all the metrics from background scopes.",
+      "parentUuid": "161ae092_bfd28e44",
+      "range": {
+        "startLine": 484,
+        "startChar": 13,
+        "endLine": 484,
+        "endChar": 32
+      },
+      "revId": "0f2dc8dd7fedf826e0f5e3e88ca988dc6b8d852d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
