@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "718164d1_861079d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T15:57:23Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t love the copy-paste, but we can\u0027t guarantee that SetAccumulator is the correct operation.\n\nCome to think of it, this still isn\u0027t quite right in terms of liveness since we don\u0027t emulate any following register stores... something to fix.",
+      "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
