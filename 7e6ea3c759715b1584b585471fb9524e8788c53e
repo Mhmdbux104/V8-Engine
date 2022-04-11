@@ -158,6 +158,24 @@
       "parentUuid": "710e0aea_f4dd04c5",
       "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf981330_6ec567e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-04-11T15:30:38Z",
+      "side": 1,
+      "message": "Thank you for the thoughts Tobias. We can still use the block counts for any comparison, or ordering, or any such thing as we might have wanted to explore before, branch hints do not prevent this. We can also use any logic we would have otherwise used inside V8 in get_hints.py in the same way as you suggest, only that now with get_hints.py it is more configurable and can be adjusted depending on which benchmark we are looking at, and then also combined etc, I do not understand the drawback of this, or how we could replicate this configurability without get_hints.py. \n\nGiven your thoughts, I will look at the performance possibilities of a weighted sum of counts, as currently without the weightings, we certainly do lose out on performance.",
+      "parentUuid": "8108b336_d784ba2d",
+      "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
