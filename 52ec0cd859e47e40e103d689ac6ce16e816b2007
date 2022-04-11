@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d6d477f_c47020ca",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-11T15:02:21Z",
+      "side": 1,
+      "message": "Yes, and my aim was to migrate the existing parsing functions to this one. This one is more complete and flexible, and has unit tests.",
+      "parentUuid": "0e0d7237_e529af05",
+      "range": {
+        "startLine": 247,
+        "startChar": 43,
+        "endLine": 247,
+        "endChar": 60
+      },
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7df5da75_762f728e",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 10
@@ -71,6 +95,24 @@
       "writtenOn": "2022-04-11T14:41:35Z",
       "side": 1,
       "message": "Note, that access to both /proc and normal file systems is not available from the Chromium sandbox. Allow-listing these files doesn\u0027t seem to be an option too for the sandbox, so, we\u0027ll have to develop an alternative sandbox-friendly approach.",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96041064_4e2c5009",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-11T15:02:21Z",
+      "side": 1,
+      "message": "It is on Android. See the comment below:\n\n  // In Chromium on Android, the sandbox allows openat() but prohibits\n  // open(). However, the libc uses openat() in its open() wrapper, and the\n  // SELinux restrictions allow us to read from the path we want to look at,\n  // so we are in the clear.\n  //\n  \nSo this fails on Linux and CrOS, but works on Android. The reason is that... our sandbox doesn\u0027t restrict file access at all on Android, and is unlikely to do it anytime soon, because the Android framework itself open()s a bunch of files.\n\n\nIn fact, reading /proc/self/* is the main way to get a bunch of per-process metrics on Android.",
+      "parentUuid": "7df5da75_762f728e",
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
