@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3e0f25_6557eadb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Thanks for the feedback!",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "423c50e1_de9a3f18",
@@ -37,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38c072a1_26297816",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Yes, the problem was that the Reversed(T\u0026 t) from above wouldn\u0027t bind to a temporary. But for `iterator_range`, having a temporary is unproblematic since it\u0027s not really a container anyway. So that\u0027s why I (only) added this overload.",
+      "parentUuid": "423c50e1_de9a3f18",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9aa37d_9d689f8a",
         "filename": "src/base/small-vector.h",
         "patchSetId": 19
@@ -48,6 +83,30 @@
       "writtenOn": "2022-04-11T12:49:43Z",
       "side": 1,
       "message": "Isn\u0027t this a lint warning we should fix instead?",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8668d8e2_56ed45c1",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Hmm, it\u0027s a matter of taste I guess. I found it nice to have an implicit conversion from `base::Vector` to `base::SmallVector`.",
+      "parentUuid": "6e9aa37d_9d689f8a",
       "range": {
         "startLine": 55,
         "startChar": 49,
@@ -117,6 +176,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02440184_daf1341f",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Unsigned integers are potentially slightly more efficient, since the main thing we do with them is use them as array indices or for 64-bit sized address calculations and this saves sign extensions (usually 1 additional byte in the instruction encoding on x64). Overflow errors are unlikely, since they behave like addresses, so any valid computation will always be within range, as long as we limit the size of the OperationBuffer to 4 gigabytes (which is already implemented).\nThat being said, I should probably try to see if I can even measure a difference.",
+      "parentUuid": "149dbfd0_8cab137a",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbaecf3e_0ed196a4",
         "filename": "src/compiler/turboshaft/graph.h",
         "patchSetId": 19
@@ -134,6 +211,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eec0bc6b_83601344",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Yeah, the `add_const_if` is not very nice. Thanks for the suggestion!",
+      "parentUuid": "fbaecf3e_0ed196a4",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f90b379_bce9562a",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 19
@@ -145,6 +240,24 @@
       "writtenOn": "2022-04-11T12:49:43Z",
       "side": 1,
       "message": "I think {base::hash_value(op.id())} would be a better hash value, but a little more expensive to compute.",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fe4661a_ac306842",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Ack. On the other hand, I\u0027d expect dense indices to work fairly well as hashes in simple hash-tables, since they have a lot of variance in the lower bits. Also, this will never be used plainly, but rather with some hash_combine to form an `Operation` hash. And then, your suggested change would only add unnecessary overhead.",
+      "parentUuid": "6f90b379_bce9562a",
       "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +304,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f51768ad_79439917",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "This is not a constant, it\u0027s a const field. And as such, I don\u0027t think it should be formatted as a constant.",
+      "parentUuid": "b859067c_ebce866c",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ad69d37_5c8b4d88",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 19
@@ -214,6 +351,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50b7a79b_cb9a6c8f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "True! I\u0027ll give it a try.",
+      "parentUuid": "7ad69d37_5c8b4d88",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 5
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0127fe6_c69cb813",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 19
@@ -225,6 +386,24 @@
       "writtenOn": "2022-04-11T12:49:43Z",
       "side": 1,
       "message": "Should we also provide an {input(idx)} method, for slightly increased readability at call sites?",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a77fff_638b7781",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T13:50:44Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "e0127fe6_c69cb813",
       "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
