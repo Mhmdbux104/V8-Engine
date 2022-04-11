@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55451d3_91d93607",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T11:34:58Z",
+      "side": 1,
+      "message": "PTAL. This is not particularly nice, but I don\u0027t know a better way, except from just reverting the whole CL.",
+      "revId": "f32c7713f44f2f4711192af186ac02a6bd582369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
