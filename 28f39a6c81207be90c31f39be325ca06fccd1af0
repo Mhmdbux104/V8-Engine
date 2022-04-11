@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f36a84_fe6e160d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1962,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-04-11T13:10:53Z",
+      "side": 1,
+      "message": "Removed the JS execution and callback depth scopes (I assume we still want the GC tracer and vm state ones, so I kept those - let me know if those need to be removed as well).",
+      "parentUuid": "7713bad7_43d3a581",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ca55542_ccc422c5",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Is this resolved with not using a `GCCallbackScope` as suggested above?",
       "parentUuid": "8ca55542_ccc422c5",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4099c0d_849c4a0a",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-04-11T13:10:53Z",
+      "side": 1,
+      "message": "I did some tests and it seems removing the GCCallbacksScope is enough for Node.js\u0027s use cases (https://ci.nodejs.org/job/node-test-commit/52817/) - I wonder if we keep allowing nested near heap limit callbacks, should document in the header that the user can raise the limit in the second invocation if the callback is performing a GC-triggering operation synchronously?",
+      "parentUuid": "956019c6_c88d36db",
       "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
