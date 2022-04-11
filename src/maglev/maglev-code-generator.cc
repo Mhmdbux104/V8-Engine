@@ -82,9 +82,7 @@ class MaglevCodeGeneratingNodeProcessor {
     // TODO(jgruber): Real safepoint handling.
     SafepointTableBuilder::Safepoint safepoint =
         safepoint_table_builder()->DefineSafepoint(masm());
-    for (int i = 0; i < code_gen_state_->vreg_slots(); i++) {
-      safepoint.DefineTaggedStackSlot(GetSafepointIndexForStackSlot(i));
-    }
+    code_gen_state_->DefineSafepointStackSlots(safepoint);
   }
 
   void PostProcessGraph(MaglevCompilationUnit*, Graph*) {}
