@@ -68,6 +68,24 @@
       "parentUuid": "274c5243_64dd65b2",
       "revId": "fab1ea567e3e49560be364d736809e7743a927de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1725930_c84b89ea",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-11T12:56:03Z",
+      "side": 1,
+      "message": "Though, I guess very strictly speaking \u0027set (and are immutable) before the bg thread was spawned\u0027 doesn\u0027t have to be true, since we\u0027re using the Jobs API and we could in theory go through a full \"compile bytecode, tier up, post maglev compile task\" while the job queue is being concurrently processed.",
+      "parentUuid": "632b9d4b_01d826c3",
+      "revId": "fab1ea567e3e49560be364d736809e7743a927de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
