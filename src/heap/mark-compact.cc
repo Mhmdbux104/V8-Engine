@@ -1020,6 +1020,10 @@ void MarkCompactCollector::FinishConcurrentMarking() {
     heap()->concurrent_marking()->FlushMemoryChunkData(
         non_atomic_marking_state());
     heap()->concurrent_marking()->FlushNativeContexts(&native_context_stats_);
+    auto* cpp_heap = CppHeap::From(heap_->cpp_heap());
+    if (cpp_heap) {
+      cpp_heap->FinishConcurrentMarkingIfNeeded();
+    }
   }
   if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap())) {
     cpp_heap->FinishConcurrentMarkingIfNeeded();
