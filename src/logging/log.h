@@ -429,6 +429,8 @@ class V8_EXPORT_PRIVATE CodeEventLogger : public CodeEventListener {
                                  const char* reason) override {}
   void WeakCodeClearEvent() override {}
 
+  bool is_listening_to_code_events() override { return true; }
+
  protected:
   Isolate* isolate_;
 
