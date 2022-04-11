@@ -139,6 +139,24 @@
       "parentUuid": "956019c6_c88d36db",
       "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc778eb_9f28611b",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-11T15:00:56Z",
+      "side": 1,
+      "message": "Thanks for providing the test case! I now see why a `GCCallbackScope` makes sense when thinking about the snapshot use case.\n\nI think you can return the `GCCallbackScope` (but not add any JS-related scope) and we should be good to go.",
+      "parentUuid": "c4099c0d_849c4a0a",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
