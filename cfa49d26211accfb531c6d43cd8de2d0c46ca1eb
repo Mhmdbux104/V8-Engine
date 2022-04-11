@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653e3360_cbdf85c9",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-11T15:17:20Z",
+      "side": 0,
+      "message": "Please keep cpu checks too, because we didn\u0027t test ECS on other platforms yet.",
+      "range": {
+        "startLine": 428,
+        "startChar": 7,
+        "endLine": 428,
+        "endChar": 33
+      },
+      "revId": "cfa49d26211accfb531c6d43cd8de2d0c46ca1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d4d028_0be02b82",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-11T15:17:20Z",
+      "side": 0,
+      "message": "You accidentally enabled it on fuchsia as well.",
+      "range": {
+        "startLine": 429,
+        "startChar": 34,
+        "endLine": 429,
+        "endChar": 59
+      },
+      "revId": "cfa49d26211accfb531c6d43cd8de2d0c46ca1eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
