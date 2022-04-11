@@ -16,6 +16,23 @@
       "message": "Alright, ptal - fixes are applied on top of PS1. Clemens ptal at base/",
       "revId": "43bd3bd5efffefd47832b12c0a9621cf2333dd4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fd7338_5af07f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T10:09:12Z",
+      "side": 1,
+      "message": "base LGTM.",
+      "revId": "43bd3bd5efffefd47832b12c0a9621cf2333dd4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
