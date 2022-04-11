@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d28c7ea6_a5cb21d5",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 13
+      },
+      "lineNbr": 1408,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "I don\u0027t quite like \"add\" here. How about \"include\"? Let\u0027s also document that this is mutually exclusive with `returnByValue`, but resulting `objectId` is still provided.",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d647d7c_9d9b38c8",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "s/BiDi/WebDriver/, since this is how you call it elsewhere?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0e01b6_0ec6b766",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "That\u0027s a bit sketchy, who owns the memory for the actual string once the embedder returns this? Should this be StringBuffer, perhaps? That\u0027s how we return elsewhere.",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31ca51e_03739cc3",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "s/web/Web/?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66d83928_97f96e48",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "is that a thing in the spec?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d4664c1_00944508",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "Can we DCHECK() on this?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295e8b65_4926901a",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1246,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "`max_depth` is unused",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a4629b_6e52f803",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1253,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145d03e8_ac24db58",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "result_list-\u003ereserve(length)?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ecffc3d_7b953da5",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "{}",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8575a7c3_d689e571",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "Should we rather include it as `{type: \"undefined\"}`?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5015bd3_58042310",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "Does it ever happen with successful response? Can we DCHECK() on that?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1556b793_5cab1a9b",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "`name_value_list`?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8aa33bc_834c61ca",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d040c09_185c045f",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1326,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "inspectorArray-\u003ereserve(length)?",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56cf8b0a_a94c84f6",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "please don\u0027t mix snake and CamelCase in a single identifier. `element_web_driver_value` is fine.",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4758cd20_ca1693dd",
+        "filename": "test/inspector/runtime/add-web-driver-value.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2022-04-11T18:11:32Z",
+      "side": 1,
+      "message": "2022",
+      "revId": "d3b6f78ea62adc30f46849d93f39eb4e21537172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
