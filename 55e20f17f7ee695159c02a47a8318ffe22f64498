@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14e11b75_4e0f75a4",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T16:26:03Z",
+      "side": 1,
+      "message": "I see. A more general solution would be to provide a `Reversed(const T\u0026)` function. Or a single `Reversed(T\u0026\u0026)`.",
+      "parentUuid": "38c072a1_26297816",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9aa37d_9d689f8a",
         "filename": "src/base/small-vector.h",
         "patchSetId": 19
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "Hmm, it\u0027s a matter of taste I guess. I found it nice to have an implicit conversion from `base::Vector` to `base::SmallVector`.",
       "parentUuid": "6e9aa37d_9d689f8a",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f7ff74_744862c7",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T16:26:03Z",
+      "side": 1,
+      "message": "I think that implicit conversion is very dangerous, since `base::Vector` is a \"view\" to existing memory, whereas `base::SmallVector` holds a copy of the data. So if you accidentally trigger this conversion, you lose performance and correctness.\nAlso, the style guide is very explicit (ha!) about this: https://google.github.io/styleguide/cppguide.html#Implicit_Conversions",
+      "parentUuid": "8668d8e2_56ed45c1",
       "range": {
         "startLine": 55,
         "startChar": 49,
@@ -262,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31379dc6_87f830c2",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T16:26:03Z",
+      "side": 1,
+      "message": "Looking at this a bit more, I think all our usage of base::hash_combine is pretty screwed. I\u0027ll write something up for a cleanup project. For now, this code is fine as it\u0027s consistent what we do in other places.",
+      "parentUuid": "6fe4661a_ac306842",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f926e394_46ece9ea",
@@ -316,6 +376,30 @@
       "side": 1,
       "message": "This is not a constant, it\u0027s a const field. And as such, I don\u0027t think it should be formatted as a constant.",
       "parentUuid": "b859067c_ebce866c",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e990a9a_7dc51d8c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T16:26:03Z",
+      "side": 1,
+      "message": "Oh, I see. So this comes back to \"should we really use structs for this?\". Do you have a sense for how bad the code would become if we make operations classes, with fields and getters and setters?",
+      "parentUuid": "f51768ad_79439917",
       "range": {
         "startLine": 227,
         "startChar": 0,
