@@ -6,6 +6,7 @@
 
 #include "src/compiler/js-heap-broker.h"
 #include "src/maglev/maglev-compilation-info.h"
+#include "src/maglev/maglev-graph-labeller.h"
 #include "src/objects/js-function-inl.h"
 
 namespace v8 {
@@ -38,6 +39,12 @@ bool MaglevCompilationUnit::has_graph_labeller() const {
 MaglevGraphLabeller* MaglevCompilationUnit::graph_labeller() const {
   DCHECK(has_graph_labeller());
   return info_->graph_labeller();
+}
+
+void MaglevCompilationUnit::RegisterNodeInGraphLabeller(const Node* node) {
+  if (has_graph_labeller()) {
+    graph_labeller()->RegisterNode(node);
+  }
 }
 
 }  // namespace maglev
