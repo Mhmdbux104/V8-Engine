@@ -1,0 +1,572 @@
+RemoteObject.CustomPreview
+Dump webDriverValues...
+Runtime.evaluate (undefined):
+{
+    type : undefined
+}
+Runtime.callFunctionOn (undefined):
+{
+    type : undefined
+}
+Runtime.evaluate (null):
+{
+    type : null
+}
+Runtime.callFunctionOn (null):
+{
+    type : null
+}
+Runtime.evaluate ('foo'):
+{
+    type : string
+    value : foo
+}
+Runtime.callFunctionOn ('foo'):
+{
+    type : string
+    value : foo
+}
+Runtime.evaluate [true, false]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+Runtime.callFunctionOn [true, false]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : boolean
+            value : true
+        }
+        [1] : {
+            type : boolean
+            value : false
+        }
+    ]
+}
+Runtime.evaluate [123, 0.56, -0, +Infinity, -Infinity, NaN]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+Runtime.callFunctionOn [123, 0.56, -0, +Infinity, -Infinity, NaN]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 123
+        }
+        [1] : {
+            type : number
+            value : 0.56
+        }
+        [2] : {
+            type : number
+            value : -0
+        }
+        [3] : {
+            type : number
+            value : Infinity
+        }
+        [4] : {
+            type : number
+            value : -Infinity
+        }
+        [5] : {
+            type : number
+            value : NaN
+        }
+    ]
+}
+Runtime.evaluate [123n, 1234567890n]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123n
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890n
+        }
+    ]
+}
+Runtime.callFunctionOn [123n, 1234567890n]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : bigint
+            value : 123n
+        }
+        [1] : {
+            type : bigint
+            value : 1234567890n
+        }
+    ]
+}
+Runtime.evaluate Symbol('foo'):
+{
+    type : symbol
+}
+Runtime.callFunctionOn Symbol('foo'):
+{
+    type : symbol
+}
+Runtime.evaluate [function qwe(){}, ()=>{}]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : function
+        }
+        [1] : {
+            type : function
+        }
+    ]
+}
+Runtime.callFunctionOn [function qwe(){}, ()=>{}]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : function
+        }
+        [1] : {
+            type : function
+        }
+    ]
+}
+Runtime.evaluate [1,2]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+    ]
+}
+Runtime.callFunctionOn [1,2]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+    ]
+}
+Runtime.evaluate (new Array(1,2)):
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+    ]
+}
+Runtime.callFunctionOn (new Array(1,2)):
+{
+    type : array
+    value : [
+        [0] : {
+            type : number
+            value : 1
+        }
+        [1] : {
+            type : number
+            value : 2
+        }
+    ]
+}
+Runtime.evaluate [new RegExp('ab+c'), new RegExp('ab+c', 'ig')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+    ]
+}
+Runtime.callFunctionOn [new RegExp('ab+c'), new RegExp('ab+c', 'ig')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : regexp
+            value : {
+                pattern : ab+c
+            }
+        }
+        [1] : {
+            type : regexp
+            value : {
+                flags : gi
+                pattern : ab+c
+            }
+        }
+    ]
+}
+Runtime.evaluate [new Date('Thu Apr 07 2022 16:16:25 GMT+1100'), new Date('Thu Apr 07 2022 16:16:25 GMT-1100')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : date
+            value : Thu Apr 07 2022 05:16:25 GMT+0000 (Coordinated Universal Time)
+        }
+        [1] : {
+            type : date
+            value : Fri Apr 08 2022 03:16:25 GMT+0000 (Coordinated Universal Time)
+        }
+    ]
+}
+Runtime.callFunctionOn [new Date('Thu Apr 07 2022 16:16:25 GMT+1100'), new Date('Thu Apr 07 2022 16:16:25 GMT-1100')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : date
+            value : Thu Apr 07 2022 05:16:25 GMT+0000 (Coordinated Universal Time)
+        }
+        [1] : {
+            type : date
+            value : Fri Apr 08 2022 03:16:25 GMT+0000 (Coordinated Universal Time)
+        }
+    ]
+}
+Runtime.evaluate [new Error(), new Error('qwe')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : error
+        }
+        [1] : {
+            type : error
+        }
+    ]
+}
+Runtime.callFunctionOn [new Error(), new Error('qwe')]:
+{
+    type : array
+    value : [
+        [0] : {
+            type : error
+        }
+        [1] : {
+            type : error
+        }
+    ]
+}
+Runtime.evaluate (new Map([['keyString1', {valueObject1: 1}], [{keyObject2: 2}, 'valueString2'], ['keyString3', new Array()]])):
+{
+    type : map
+    value : [
+        [0] : [
+            [0] : keyString1
+            [1] : {
+                type : object
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : object
+            }
+            [1] : {
+                type : string
+                value : valueString2
+            }
+        ]
+        [2] : [
+            [0] : keyString3
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn (new Map([['keyString1', {valueObject1: 1}], [{keyObject2: 2}, 'valueString2'], ['keyString3', new Array()]])):
+{
+    type : map
+    value : [
+        [0] : [
+            [0] : keyString1
+            [1] : {
+                type : object
+            }
+        ]
+        [1] : [
+            [0] : {
+                type : object
+            }
+            [1] : {
+                type : string
+                value : valueString2
+            }
+        ]
+        [2] : [
+            [0] : keyString3
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
+Runtime.evaluate (new WeakMap([[{valueObject1: 1}, 'keyString1'],[{valueObject2: 2}, 'keyString2']])):
+{
+    type : weakmap
+}
+Runtime.callFunctionOn (new WeakMap([[{valueObject1: 1}, 'keyString1'],[{valueObject2: 2}, 'keyString2']])):
+{
+    type : weakmap
+}
+Runtime.evaluate (new Set([{valueObject1: 1}, 'valueString2', new Array()])):
+{
+    type : set
+    value : [
+        [0] : {
+            type : object
+        }
+        [1] : {
+            type : string
+            value : valueString2
+        }
+        [2] : {
+            type : array
+        }
+    ]
+}
+Runtime.callFunctionOn (new Set([{valueObject1: 1}, 'valueString2', new Array()])):
+{
+    type : set
+    value : [
+        [0] : {
+            type : object
+        }
+        [1] : {
+            type : string
+            value : valueString2
+        }
+        [2] : {
+            type : array
+        }
+    ]
+}
+Runtime.evaluate (new WeakSet([{valueObject1: 1}, {valueObject2: 2}])):
+{
+    type : weakset
+}
+Runtime.callFunctionOn (new WeakSet([{valueObject1: 1}, {valueObject2: 2}])):
+{
+    type : weakset
+}
+Runtime.evaluate (new Proxy({}, ()=>{})):
+{
+    type : proxy
+}
+Runtime.callFunctionOn (new Proxy({}, ()=>{})):
+{
+    type : proxy
+}
+Runtime.evaluate (new Promise(()=>{})):
+{
+    type : promise
+}
+Runtime.callFunctionOn (new Promise(()=>{})):
+{
+    type : promise
+}
+Runtime.evaluate (new Uint16Array()):
+{
+    type : typedarray
+}
+Runtime.callFunctionOn (new Uint16Array()):
+{
+    type : typedarray
+}
+Runtime.evaluate (new ArrayBuffer()):
+{
+    type : arraybuffer
+}
+Runtime.callFunctionOn (new ArrayBuffer()):
+{
+    type : arraybuffer
+}
+Runtime.evaluate ({nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1]}):
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : nullKey
+            [1] : {
+                type : null
+            }
+        ]
+        [1] : [
+            [0] : stringKey
+            [1] : {
+                type : string
+                value : foo
+            }
+        ]
+        [2] : [
+            [0] : boolKey
+            [1] : {
+                type : boolean
+                value : true
+            }
+        ]
+        [3] : [
+            [0] : numberKey
+            [1] : {
+                type : number
+                value : 123
+            }
+        ]
+        [4] : [
+            [0] : bigintKey
+            [1] : {
+                type : bigint
+                value : 123n
+            }
+        ]
+        [5] : [
+            [0] : symbolKey
+            [1] : {
+                type : symbol
+            }
+        ]
+        [6] : [
+            [0] : functionKey
+            [1] : {
+                type : function
+            }
+        ]
+        [7] : [
+            [0] : arrayKey
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
+Runtime.callFunctionOn ({nullKey: null, stringKey: 'foo',boolKey: true,numberKey: 123,bigintKey: 123n,symbolKey: Symbol('foo'),functionKey: () => {},arrayKey:[1]}):
+{
+    type : object
+    value : [
+        [0] : [
+            [0] : nullKey
+            [1] : {
+                type : null
+            }
+        ]
+        [1] : [
+            [0] : stringKey
+            [1] : {
+                type : string
+                value : foo
+            }
+        ]
+        [2] : [
+            [0] : boolKey
+            [1] : {
+                type : boolean
+                value : true
+            }
+        ]
+        [3] : [
+            [0] : numberKey
+            [1] : {
+                type : number
+                value : 123
+            }
+        ]
+        [4] : [
+            [0] : bigintKey
+            [1] : {
+                type : bigint
+                value : 123n
+            }
+        ]
+        [5] : [
+            [0] : symbolKey
+            [1] : {
+                type : symbol
+            }
+        ]
+        [6] : [
+            [0] : functionKey
+            [1] : {
+                type : function
+            }
+        ]
+        [7] : [
+            [0] : arrayKey
+            [1] : {
+                type : array
+            }
+        ]
+    ]
+}
