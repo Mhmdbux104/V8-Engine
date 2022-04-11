@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "480a670f_e7d562ca",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-11T06:15:48Z",
+      "side": 1,
+      "message": "According to the comment, UNREACHABLE() or FATAL(...) sounds more appropriate",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1d608671_6be47d92",
@@ -61,6 +78,40 @@
         "endLine": 80,
         "endChar": 28
       },
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac29942_339b8ea0",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-11T06:15:48Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7d61106_a654441c",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-11T06:15:48Z",
+      "side": 1,
+      "message": "Not your CL, but imo the name is pretty misleading (it\u0027s neither related to each builtin\u0027s code, nor to \u0027code alignment\u0027, and it doesn\u0027t match the \u0027AlignToFoo\u0027 scheme).\n\nCould you please rename to AlignToPageSize or so?",
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
