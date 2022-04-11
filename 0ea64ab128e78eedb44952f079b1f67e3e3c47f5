@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7a7c53_82acd977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-11T08:10:45Z",
+      "side": 1,
+      "message": "Thank you for your patience! Two more nits.",
+      "revId": "0ea64ab128e78eedb44952f079b1f67e3e3c47f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7479585d_dc341c6a",
+        "filename": "src/execution/mips64/simulator-mips64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 7637,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-11T08:10:45Z",
+      "side": 1,
+      "message": "Suggested by Toon: please use `stack_args.data()`.",
+      "range": {
+        "startLine": 7637,
+        "startChar": 42,
+        "endLine": 7637,
+        "endChar": 51
+      },
+      "revId": "0ea64ab128e78eedb44952f079b1f67e3e3c47f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ec428e_b24d66b6",
+        "filename": "src/execution/mips64/simulator-mips64.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 7638,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-11T08:10:45Z",
+      "side": 1,
+      "message": "nit: you could also use sizeof(int64_t) and remove the iterator.",
+      "range": {
+        "startLine": 7638,
+        "startChar": 29,
+        "endLine": 7638,
+        "endChar": 43
+      },
+      "revId": "0ea64ab128e78eedb44952f079b1f67e3e3c47f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
