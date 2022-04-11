@@ -33,6 +33,24 @@
       "message": "Thanks for separating this. I\u0027d personally prefer a single exported function in this case instead of a class with a single public static method. But no strong opinion.",
       "revId": "9feed2f18b93f231bccc10070825fc8a697fe963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99d07cfa_a1871c5a",
+        "filename": "src/inspector/v8-webdriver-serializer.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1440373
+      },
+      "writtenOn": "2022-04-11T13:04:44Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "97e1d630_981ce811",
+      "revId": "9feed2f18b93f231bccc10070825fc8a697fe963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
