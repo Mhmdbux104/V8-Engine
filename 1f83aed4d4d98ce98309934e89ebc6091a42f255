@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d1afc9_75f47b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-11T22:04:28Z",
+      "side": 1,
+      "message": "lgtm from my end. Please wait for:\n\n1. If verwaest@ is okay with CSA here instead of Torque.\n2. If d8 module map stuff looks good to cbruni@",
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808a02e9_bef0efb1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 727,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-11T22:04:28Z",
+      "side": 1,
+      "message": "Unless there\u0027s a good reason, I feel like this should be `shared_ptr\u003cModuleEmbedderData\u003e` since that\u0027s what `Managed` is under the hood.",
+      "range": {
+        "startLine": 727,
+        "startChar": 0,
+        "endLine": 727,
+        "endChar": 19
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a20fd3_5d0b9b77",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-11T22:04:28Z",
+      "side": 1,
+      "message": "Similar to above: unless there\u0027s a good reason, favor using `get()` and passing around `shared_ptr` over raw pointers. Delay raw pointer conversion to actual use that requires a raw pointer.",
+      "range": {
+        "startLine": 735,
+        "startChar": 30,
+        "endLine": 735,
+        "endChar": 33
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14befc2_af891316",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-11T22:04:28Z",
+      "side": 1,
+      "message": "Ditto on `get()`.",
+      "range": {
+        "startLine": 744,
+        "startChar": 30,
+        "endLine": 744,
+        "endChar": 33
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
