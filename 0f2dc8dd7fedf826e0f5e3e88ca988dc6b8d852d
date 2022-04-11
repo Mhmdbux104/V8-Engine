@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7237af0e_a3d2cbea",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T08:26:45Z",
+      "side": 1,
+      "message": "I suggested we should copy all scopes at the end of the cycle, instead of copying some at the end of the atomic pause and the rest at the end of the cycle, because all scopes reside in the same array (that uses enum values for indices) and I think it would make deciding which scopes to copy when rather complicated.",
+      "parentUuid": "ff00287c_1595db9d",
+      "range": {
+        "startLine": 476,
+        "startChar": 23,
+        "endLine": 476,
+        "endChar": 79
+      },
+      "revId": "0f2dc8dd7fedf826e0f5e3e88ca988dc6b8d852d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "605c0e61_35e5ba6e",

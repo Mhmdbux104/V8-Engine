@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f7f10a_7739e4de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T08:26:45Z",
+      "side": 1,
+      "message": "lgtm % comment and missing mutex",
+      "revId": "16bfc247afff2a0450c3bfe69521ab19ce378ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa6a1f1_afb6e27d",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T08:26:45Z",
+      "side": 1,
+      "message": "Here and below: Why do you sometimes use `current_scope` and sometimes `incremental_scope` for the same scope (`Scope::MC_INCREMENTAL` in this case)?\nI assume these should all be `current_scope`?",
+      "range": {
+        "startLine": 753,
+        "startChar": 8,
+        "endLine": 753,
+        "endChar": 21
+      },
+      "revId": "16bfc247afff2a0450c3bfe69521ab19ce378ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
