@@ -314,6 +314,8 @@ void MaglevGraphBuilder::BuildPropertyCellAccess(
   if (property_cell_value.IsTheHole()) {
     // The property cell is no longer valid.
     AddNewNode<EagerDeopt>({});
+    SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kOptimizedOut));
+    SkipRemainderOfBlock();
     return;
   }
 
@@ -364,6 +366,8 @@ void MaglevGraphBuilder::VisitLdaGlobal() {
 
   if (access_feedback.IsInsufficient()) {
     AddNewNode<EagerDeopt>({});
+    SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kOptimizedOut));
+    SkipRemainderOfBlock();
     return;
   }
 
@@ -404,6 +408,8 @@ void MaglevGraphBuilder::VisitGetNamedProperty() {
   switch (processed_feedback.kind()) {
     case compiler::ProcessedFeedback::kInsufficient:
       AddNewNode<EagerDeopt>({});
+      SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kOptimizedOut));
+      SkipRemainderOfBlock();
       return;
 
     case compiler::ProcessedFeedback::kNamedAccess: {
@@ -458,6 +464,8 @@ void MaglevGraphBuilder::VisitSetNamedProperty() {
   switch (processed_feedback.kind()) {
     case compiler::ProcessedFeedback::kInsufficient:
       AddNewNode<EagerDeopt>({});
+      SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kOptimizedOut));
+      SkipRemainderOfBlock();
       return;
 
     case compiler::ProcessedFeedback::kNamedAccess: {

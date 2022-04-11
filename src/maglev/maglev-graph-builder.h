@@ -97,6 +97,13 @@ class MaglevGraphBuilder {
     }
   }
 
+  // Called when a block is killed, e.g. by an unconditional eager deopt.
+  void SkipRemainderOfBlock() {
+    while (merge_states_[iterator_.next_offset()] != nullptr) {
+      iterator_.Advance();
+    }
+  }
+
   void VisitSingleBytecode() {
     int offset = iterator_.current_offset();
     if (V8_UNLIKELY(merge_states_[offset] != nullptr)) {
