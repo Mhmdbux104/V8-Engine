@@ -39,6 +39,30 @@
       },
       "revId": "16bfc247afff2a0450c3bfe69521ab19ce378ad0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1992ba68_d8c18747",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-11T10:06:15Z",
+      "side": 1,
+      "message": "Because `current_scope` returns just the `.duration`, whereas `incremental_scope` returns the complete `` object, with `.steps` and `.longest_step`.",
+      "parentUuid": "afa6a1f1_afb6e27d",
+      "range": {
+        "startLine": 753,
+        "startChar": 8,
+        "endLine": 753,
+        "endChar": 21
+      },
+      "revId": "16bfc247afff2a0450c3bfe69521ab19ce378ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
