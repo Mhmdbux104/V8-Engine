@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02c749b4_c300c601",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-11T09:29:09Z",
+      "side": 1,
+      "message": "@Tobias: looking at https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/bounds.h;l\u003d16;drc\u003d499f169be3e99fc597e11836f0203d1ff7a6717b, this might work if we perform the equivalent of std::make_unsigned, but I\u0027m not sure how to do that in TF.",
+      "range": {
+        "startLine": 1086,
+        "startChar": 10,
+        "endLine": 1086,
+        "endChar": 23
+      },
+      "revId": "e8506a727c534d2f65b2d091e1c166513eb5a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
