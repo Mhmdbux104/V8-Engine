@@ -15,6 +15,7 @@ namespace maglev {
 
 class MaglevCompilationInfo;
 class MaglevGraphLabeller;
+class Node;
 
 // Per-unit data, i.e. once per top-level function and once per inlined
 // function.
@@ -43,6 +44,8 @@ class MaglevCompilationUnit : public ZoneObject {
   const compiler::BytecodeAnalysis& bytecode_analysis() const {
     return bytecode_analysis_;
   }
+
+  void RegisterNodeInGraphLabeller(const Node* node);
 
  private:
   MaglevCompilationInfo* const info_;
