@@ -265,10 +265,15 @@ void JsonParser<Char>::ReportUnexpectedToken(JsonToken token) {
       message = MessageTemplate::kJsonParseUnexpectedTokenString;
       break;
     default:
-      message = MessageTemplate::kJsonParseUnexpectedToken;
       arg2 = arg1;
-      arg1 = factory->LookupSingleCharacterStringFromCode(*cursor_);
-      break;
+      if (pos <= 1 &&
+          original_source_->length() <= kMaxUnexpectedShortStringLength) {
+        message = MessageTemplate::kJsonParseUnexpectedTokenShortString;
+        arg1 = original_source_;
+      } else {
+        message = MessageTemplate::kJsonParseUnexpectedToken;
+        arg1 = factory->LookupSingleCharacterStringFromCode(*cursor_);
+      }
   }
 
   Handle<Script> script(factory->NewScript(original_source_));
