@@ -650,12 +650,22 @@ class Node : public NodeBase {
 
   inline ValueLocation& result();
 
+  // This might break ThreadedList invariants.
+  // Run ThreadedList::Revalidate afterwards.
+  void AddNodeAfter(Node* node) {
+    node->next_ = next_;
+    next_ = node;
+  }
+
+  Node* NextNode() const { return next_; }
+
  protected:
   using NodeBase::NodeBase;
 
  private:
   Node** next() { return &next_; }
   Node* next_ = nullptr;
+
   friend List;
   friend base::ThreadedListTraits<Node>;
 };
@@ -746,6 +756,10 @@ class ValueNode : public Node {
     }
     DCHECK(is_spilled());
     return compiler::AllocatedOperand::cast(spill_or_hint_);
+  }
+
+  bool IsUntaggedValue() const {
+    return Is<CheckedSmiUntag>() || Is<Int32AddWithOverflow>();
   }
 
  protected:

@@ -33,6 +33,11 @@ class MaglevGraphBuilder {
       // TODO(v8:7700): Clean up after all bytecodes are supported.
       if (found_unsupported_bytecode()) break;
     }
+
+    // Revalidate all basic blocks.
+    for (BasicBlock* block : *graph_) {
+      block->nodes().Revalidate();
+    }
   }
 
   Graph* graph() const { return graph_; }
@@ -213,7 +218,32 @@ class MaglevGraphBuilder {
     StoreRegister(interpreter::Register::virtual_accumulator(), node);
   }
 
-  ValueNode* GetAccumulator() const {
+  ValueNode* GetTaggedValue(interpreter::Register reg) {
+    ValueNode* value = current_interpreter_frame_.get(reg);
+    if (value->Is<CheckedSmiUntag>()) {
+      return value->input(0).node();
+    }
+    if (value->Is<Int32AddWithOverflow>()) {
+      ValueNode* tagged = AddNewNode<CheckedSmiTag>({value});
+      current_interpreter_frame_.set(reg, tagged);
+      return tagged;
+    }
+    // All other values should be tagged.
+    return value;
+  }
+
+  ValueNode* GetSmiUntaggedValue(interpreter::Register reg) {
+    ValueNode* value = current_interpreter_frame_.get(reg);
+    if (value->Is<CheckedSmiUntag>()) return value;
+    if (value->Is<CheckedSmiTag>()) return value->input(0).node();
+    if (value->Is<Int32AddWithOverflow>()) return value;
+    // Untag any other value.
+    ValueNode* untagged = AddNewNode<CheckedSmiUntag>({value});
+    current_interpreter_frame_.set(reg, untagged);
+    return untagged;
+  }
+
+  ValueNode* GetAccumulator() {
     return current_interpreter_frame_.accumulator();
   }
 

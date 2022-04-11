@@ -192,7 +192,7 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
       BinaryOperationHint hint = nexus.GetBinaryOperationFeedback();
 
       if (hint == BinaryOperationHint::kSignedSmall) {
-        ValueNode* left = AddNewNode<CheckedSmiUntag>({GetAccumulator()});
+        ValueNode* left = GetAccumulatorSmiUntaggedValue();
         Smi constant = Smi::FromInt(iterator_.GetImmediateOperand(0));
 
         if (kOperation == Operation::kAdd) {
@@ -202,8 +202,7 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
             return;
           }
           ValueNode* right = AddNewNode<SmiConstant>({}, constant);
-          ValueNode* result = AddNewNode<Int32AddWithOverflow>({left, right});
-          SetAccumulator(AddNewNode<CheckedSmiTag>({result}));
+          SetAccumulator(AddNewNode<Int32AddWithOverflow>({left, right}));
           return;
         }
       }
