@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc4bfc26_3c2fe445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T15:51:52Z",
+      "side": 1,
+      "message": "ptal.\nI\u0027m trying to reduce code duplication and create a single base class that handles allocations from the linear allocation area.\nThere are a few things in this CL that I think are non-trivial and possibly worth discussing. I\u0027ve marked these with comments.",
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02f7d30_c156cbd8",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T15:51:52Z",
+      "side": 1,
+      "message": "This method became virtual so that it could be called from our shared allocation paths. It is supposed to be called from the fast path so it is actually the fast path slower on debug builds. If we\u0027re ok with not having the CHECKs in lines 700-705 in the allocation fast path, we can devirtualize the method.",
+      "range": {
+        "startLine": 695,
+        "startChar": 15,
+        "endLine": 695,
+        "endChar": 24
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "481d36b5_6bd0192b",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T15:51:52Z",
+      "side": 1,
+      "message": "Similarly to `VerifyTop`, this virtual call is only for maintaining the current DCHECKs (only on debug builds).\nIf we\u0027re ok with not having these DCHECKs in allocation fast paths, we can drop this call.",
+      "range": {
+        "startLine": 708,
+        "startChar": 15,
+        "endLine": 708,
+        "endChar": 35
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79b2b768_d9ca1b0b",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T15:51:52Z",
+      "side": 1,
+      "message": "PagedSpace slow path can trigger an incremental GC. This method maintains it. Since it is already meant to be part of the slow path, I think having a virtual method here is ok.\nAlternatively, we can keep `AllocateRawSlow` in NewSpace and PagedSpace. The code will be mostly duplicate but we could hardcode inline this method (and perhaps the compiler could better inline `EnsureAllocation` below as well).",
+      "range": {
+        "startLine": 552,
+        "startChar": 15,
+        "endLine": 552,
+        "endChar": 38
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5993f3c0_312a56b2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T15:51:52Z",
+      "side": 1,
+      "message": "It turns out this was the real difference between the slow paths of NewSpace and PagedSpace. The rest is pretty much identical. The refactoring in this CL essentially makes this method the barrier for the slow path as everything else can be inlined.",
+      "range": {
+        "startLine": 557,
+        "startChar": 15,
+        "endLine": 557,
+        "endChar": 31
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
