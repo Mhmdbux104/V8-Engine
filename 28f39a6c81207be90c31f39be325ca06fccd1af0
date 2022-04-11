@@ -157,6 +157,24 @@
       "parentUuid": "c4099c0d_849c4a0a",
       "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f3b6e86_f3147869",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2022-04-11T17:29:46Z",
+      "side": 1,
+      "message": "It seems using JS to test the behavior of near heap limit callback is not deterministic enough (I cannot reproduce the failures locally), so I switched back to internal APIs to test this.\n\nAs adding GCCallbackScope is a breaking change for Node.js, we have two options:\n\n1. Use GCCallbackScope, which disables nesting and therefore requires Node.js to use an interrupt to take the snapshot to avoid the OOM, so https://github.com/nodejs/node/pull/42636 needs to land first on Node.js master and gets updated in the node-ci DEPS before the CI in this CL can pass.\n2. Do not use GCCallbackScope here and still allow nesting in this patch (i.e. the old behavior), so the CI of this CL passes without waiting for the roundtrip of the Node.js patch. We could add GCCallbackScope in a follow-up CL when the Node.js patch lands and gets updated in node-ci.\n\nOption 2 stays on the safe side and unblocks the V8 update in Node.js (https://github.com/nodejs/node/pull/42657) a bit faster, while option 1 gets the issue fixed in one go. I am not sure which one is preferred, though, WDYT? (This is also a question for @targos cc\u0027ed in this CL, is this V8 update time-senstive for the next major release?)",
+      "parentUuid": "9fc778eb_9f28611b",
+      "revId": "28f39a6c81207be90c31f39be325ca06fccd1af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
