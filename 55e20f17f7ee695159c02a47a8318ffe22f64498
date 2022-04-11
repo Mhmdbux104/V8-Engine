@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31fe0f46_32ebd72b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "Phew, a lot of stuff. Not through yet, but leaving some first comments.\nAll the new structs are borderline problematic with respect to the style guide, but I see that making them classes would regress readability quite a bit, so I am leaning towards accepting them.",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423c50e1_de9a3f18",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "Is this specialization still needed, after adding the {rbegin} and {rend} methods above?",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9aa37d_9d689f8a",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "Isn\u0027t this a lint warning we should fix instead?",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5695e92d_221d3878",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "nit: You could also call {SmallVector(init.size(), allocator)} here, and save the {resize_no_init} line below.\nSame above, in existing code.",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f7eee7_d9cf9cf4",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "nit: \"to the end\" / \"at the end\".",
+      "range": {
+        "startLine": 28,
+        "startChar": 65,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149dbfd0_8cab137a",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "Turboshaft uses a lot of {uint32_t} for counts and IDs. That\u0027s generally against the style guide, so I wonder if it\u0027s acceptable to change them all to {int}? That would in particular give UBSan a better chance at catching overflows.",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbaecf3e_0ed196a4",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "This boolean value makes the code a little opaque at use sites. What about having a\n  template\u003ctypename OpT \u003d Operation, typename GrT \u003d Graph\u003e\n  class OperationIterator\n\nand a\n  class ConstOperationIterator : public OperationIterator\u003cconst Operation, const Graph\u003e\n\nMight require a few more lines, but overall increases readability I think.",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f90b379_bce9562a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "I think {base::hash_value(op.id())} would be a better hash value, but a little more expensive to compute.",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f926e394_46ece9ea",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "Same here: {base::hash_value(b.id())}?",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b859067c_ebce866c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "I was a bit confused finding methods that just use \"input_count\". Can we use proper formatting for constants generally, i.e. \"kOpcode\" and \"kInputCount\"?",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad69d37_5c8b4d88",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "nit: This could be expressed in terms of std::equal.",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 5
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0127fe6_c69cb813",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-11T12:49:43Z",
+      "side": 1,
+      "message": "Should we also provide an {input(idx)} method, for slightly increased readability at call sites?",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
