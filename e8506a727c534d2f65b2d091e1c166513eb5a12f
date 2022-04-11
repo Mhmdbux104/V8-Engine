@@ -22,6 +22,30 @@
       },
       "revId": "e8506a727c534d2f65b2d091e1c166513eb5a12f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec4b8822_8b773a52",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-11T12:54:20Z",
+      "side": 1,
+      "message": "The problem is that JS doesn\u0027t have an unsigned comparison function, and we are too early in the pipeline to use machine-level operators like Uint32LessThan(). One way to solve this would be to have a new check node-type that gets lowered later.",
+      "parentUuid": "02c749b4_c300c601",
+      "range": {
+        "startLine": 1086,
+        "startChar": 10,
+        "endLine": 1086,
+        "endChar": 23
+      },
+      "revId": "e8506a727c534d2f65b2d091e1c166513eb5a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
