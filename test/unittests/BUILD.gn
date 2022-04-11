@@ -185,7 +185,10 @@ v8_executable("unittests") {
     deps += [ ":cppgc_unittests_sources" ]
   }
 
-  data_deps = [ "../../tools:v8_testrunner" ]
+  data_deps = [
+    "../../tools:v8_testrunner",
+    ":v8_unittests_fuchsia",
+  ]
 
   data = [
     "testcfg.py",
