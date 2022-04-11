@@ -260,6 +260,30 @@
       },
       "revId": "0f2dc8dd7fedf826e0f5e3e88ca988dc6b8d852d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2a7f3d_8b6dad9a",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-11T15:53:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7901778c_1a842ca9",
+      "range": {
+        "startLine": 484,
+        "startChar": 13,
+        "endLine": 484,
+        "endChar": 32
+      },
+      "revId": "0f2dc8dd7fedf826e0f5e3e88ca988dc6b8d852d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
