@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0434844e_2b5b3d45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-11T07:53:29Z",
+      "side": 1,
+      "message": "LGTM % suggestions.",
+      "revId": "d4365f87c9769331d64d50c8aeeb746ca05a82ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf298882_b6ddb197",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-11T07:53:29Z",
+      "side": 1,
+      "message": "Nice! 😊",
+      "range": {
+        "startLine": 202,
+        "startChar": 12,
+        "endLine": 202,
+        "endChar": 19
+      },
+      "revId": "d4365f87c9769331d64d50c8aeeb746ca05a82ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583bfb8a_484b12ce",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-11T07:53:29Z",
+      "side": 1,
+      "message": "Nice... I\u0027ve actually had implemented something similar for SmiUntag values in IFS (without the new_nodes checks).",
+      "range": {
+        "startLine": 200,
+        "startChar": 7,
+        "endLine": 200,
+        "endChar": 31
+      },
+      "revId": "d4365f87c9769331d64d50c8aeeb746ca05a82ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e809b67_a0c74ca9",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-11T07:53:29Z",
+      "side": 1,
+      "message": "Should we DCHECK `liveness-\u003eRegisterIsLive(target.index())` ?\nI know new_nodes_ might actually imply that if used *correctly*, but we might not use it correctly. 😊",
+      "range": {
+        "startLine": 230,
+        "startChar": 4,
+        "endLine": 230,
+        "endChar": 42
+      },
+      "revId": "d4365f87c9769331d64d50c8aeeb746ca05a82ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
