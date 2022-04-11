@@ -498,6 +498,11 @@ if (build_with_chromium && v8_enable_pointer_compression_shared_cage &&
   v8_enable_sandbox = true
 }
 
+# Enable sandboxed pointers on desktop when the sandbox is enabled.
+if (v8_enable_sandbox && !is_android) {
+  v8_enable_sandboxed_pointers = true
+}
+
 # Enable all available sandbox features if sandbox future is enabled.
 if (v8_enable_sandbox_future) {
   v8_enable_sandboxed_pointers = true
