@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2245d16_6e561fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T11:48:14Z",
+      "side": 1,
+      "message": "Thanks for your patience. I think we can simplify this a bit:\n\na) either simply remove this synchronous-compile-after-osr logic (since we have the osr cache)\nb) or immediately spawn a compile job when requesting (any) concurrent TF compile.\n\nI\u0027d suggest trying a) first since it\u0027s less intrusive.",
+      "revId": "df781d76534518cfcc56946773399f0d4669370a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dcd8139_9948997c",
         "filename": "src/runtime/runtime-compiler.cc",
         "patchSetId": 9
