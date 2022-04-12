@@ -690,9 +690,9 @@ class WorkerThreadRuntimeCallStats final {
 class V8_NODISCARD WorkerThreadRuntimeCallStatsScope final {
  public:
   WorkerThreadRuntimeCallStatsScope() = default;
-  explicit WorkerThreadRuntimeCallStatsScope(
+  explicit V8_EXPORT_PRIVATE WorkerThreadRuntimeCallStatsScope(
       WorkerThreadRuntimeCallStats* off_thread_stats);
-  ~WorkerThreadRuntimeCallStatsScope();
+  V8_EXPORT_PRIVATE ~WorkerThreadRuntimeCallStatsScope();
 
   WorkerThreadRuntimeCallStatsScope(WorkerThreadRuntimeCallStatsScope&&) =
       delete;

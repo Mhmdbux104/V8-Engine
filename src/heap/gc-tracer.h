@@ -13,6 +13,7 @@
 #include "src/base/platform/time.h"
 #include "src/base/ring-buffer.h"
 #include "src/common/globals.h"
+#include "src/execution/isolate.h"
 #include "src/heap/heap.h"
 #include "src/init/heap-symbols.h"
 #include "src/logging/counters.h"
@@ -107,8 +108,56 @@ class V8_EXPORT_PRIVATE GCTracer {
       LAST_BACKGROUND_SCOPE = LAST_MINOR_GC_BACKGROUND_SCOPE
     };
 
-    Scope(GCTracer* tracer, ScopeId scope, ThreadKind thread_kind);
-    ~Scope();
+    V8_INLINE Scope(GCTracer* tracer, ScopeId scope, ThreadKind thread_kind)
+        : tracer_(tracer),
+          scope_(scope),
+          thread_kind_(thread_kind),
+          start_time_(tracer_->MonotonicallyIncreasingTimeInMs()) {
+#ifdef V8_RUNTIME_CALL_STATS
+      if (V8_LIKELY(!TracingFlags::is_runtime_stats_enabled())) return;
+      if (thread_kind_ == ThreadKind::kMain) {
+#if DEBUG
+        AssertMainThread();
+#endif  // DEBUG
+        runtime_stats_ =
+            tracer_->heap_->isolate_->counters()->runtime_call_stats();
+        runtime_stats_->Enter(&timer_, GCTracer::RCSCounterFromScope(scope));
+      } else {
+        runtime_call_stats_scope_.emplace(
+            tracer->worker_thread_runtime_call_stats());
+        runtime_stats_ = runtime_call_stats_scope_->Get();
+        runtime_stats_->Enter(&timer_, GCTracer::RCSCounterFromScope(scope));
+      }
+#endif  // defined(V8_RUNTIME_CALL_STATS)
+    }
+
+    V8_INLINE ~Scope() {
+      double duration_ms =
+          tracer_->MonotonicallyIncreasingTimeInMs() - start_time_;
+      tracer_->AddScopeSample(scope_, duration_ms);
+
+      if (thread_kind_ == ThreadKind::kMain) {
+#if DEBUG
+        AssertMainThread();
+#endif  // DEBUG
+
+        if (scope_ == ScopeId::MC_INCREMENTAL ||
+            scope_ == ScopeId::MC_INCREMENTAL_START ||
+            scope_ == ScopeId::MC_INCREMENTAL_FINALIZE) {
+          auto* long_task_stats =
+              tracer_->heap_->isolate_->GetCurrentLongTaskStats();
+          long_task_stats->gc_full_incremental_wall_clock_duration_us +=
+              static_cast<int64_t>(duration_ms *
+                                   base::Time::kMicrosecondsPerMillisecond);
+        }
+      }
+
+#ifdef V8_RUNTIME_CALL_STATS
+      if (V8_LIKELY(runtime_stats_ == nullptr)) return;
+      runtime_stats_->Leave(&timer_);
+#endif  // defined(V8_RUNTIME_CALL_STATS)
+    }
+
     Scope(const Scope&) = delete;
     Scope& operator=(const Scope&) = delete;
     static const char* Name(ScopeId id);
@@ -125,10 +174,10 @@ class V8_EXPORT_PRIVATE GCTracer {
     void AssertMainThread();
 #endif  // DEBUG
 
-    GCTracer* tracer_;
-    ScopeId scope_;
-    ThreadKind thread_kind_;
-    double start_time_;
+    GCTracer* const tracer_;
+    const ScopeId scope_;
+    const ThreadKind thread_kind_;
+    const double start_time_;
 #ifdef V8_RUNTIME_CALL_STATS
     RuntimeCallTimer timer_;
     RuntimeCallStats* runtime_stats_ = nullptr;
