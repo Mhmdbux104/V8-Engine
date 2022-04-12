@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd39247_a57dcbe6",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-12T15:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d36eea7_43aa862f",
+      "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "164c1dfd_7c61cd61",
@@ -66,6 +84,24 @@
       "writtenOn": "2022-04-12T05:32:06Z",
       "side": 1,
       "message": "Wdyt about a comment or well-named predicate for this condition? What does it mean for merge_states_ to be non-nullptr?",
+      "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7befefa1_192224ca",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-12T15:12:31Z",
+      "side": 1,
+      "message": "oops, this condition was completely wrong. Fixed to \u003d\u003d nullptr (the comment above should explain what it is).",
+      "parentUuid": "164c1dfd_7c61cd61",
       "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
