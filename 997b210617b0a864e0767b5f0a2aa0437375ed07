@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58ad945c_ffce3831",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T13:09:52Z",
+      "side": 1,
+      "message": "this is still some leftover from merging it seems",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 83
+      },
+      "revId": "997b210617b0a864e0767b5f0a2aa0437375ed07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b7a72e4_97a96f18",
         "filename": "src/logging/log.cc",
         "patchSetId": 8
