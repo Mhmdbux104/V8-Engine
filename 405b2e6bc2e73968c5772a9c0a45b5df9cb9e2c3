@@ -16,6 +16,52 @@
       "message": "It is not clear to me what the total effect of enabling FLAG_log is.",
       "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36d02f6_e717632d",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:02:33Z",
+      "side": 1,
+      "message": "let\u0027s drop this and make it always return true for all subclasses for CodeEventLogger.\n\nI think the Logger is the only one that conditionally returns true for `is_listening_to_code_events()` and thus (more or less accidentally) drives the rest.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af41a7e9_f6dd1d0a",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:02:33Z",
+      "side": 1,
+      "message": "let\u0027s make the etw handler completely independent of the rest, so you don\u0027t have to remove any existing jit lgoger.\n\nIf CodeEventHandler::is_listening_to_code_events always returns true, you no longer need to make Logger::is_listening_to_code_events depend on whether jit_logger_ is set or not.",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2020,
+        "endChar": 7
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
