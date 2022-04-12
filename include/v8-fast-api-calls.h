@@ -731,7 +731,7 @@ struct TypeInfoHelper<FastApiCallbackOptions&> {
 }  // namespace internal
 
 template <typename T, CTypeInfo::Flags... Flags>
-class V8_EXPORT CTypeInfoBuilder {
+class CTypeInfoBuilder {
  public:
   using BaseType = T;
 

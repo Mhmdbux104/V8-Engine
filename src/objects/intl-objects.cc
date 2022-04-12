@@ -958,9 +958,11 @@ Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
 }
 
 // Instantiations.
-template Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
+template
+V8_EXPORT_PRIVATE Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
     Isolate*, Handle<Object>, Handle<Object>);
-template Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
+template
+V8_EXPORT_PRIVATE Intl::CompareStringsOptions Intl::CompareStringsOptionsFor(
     LocalIsolate*, Handle<Object>, Handle<Object>);
 
 base::Optional<int> Intl::StringLocaleCompare(
