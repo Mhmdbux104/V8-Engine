@@ -479,10 +479,45 @@ test(function() {
   JSON.parse("{")
 }, "Unexpected end of JSON input", SyntaxError);
 
-// kJsonParseUnexpectedTokenAt
+// kJsonParseUnexpectedToken
+test(function () {
+  JSON.parse('This string is longgg')
+}, "Unexpected token T in JSON at position 0", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse(NaN)
+}, "\"NaN\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
 test(function() {
   JSON.parse("/")
-}, "Unexpected token / in JSON at position 0", SyntaxError);
+}, "\"/\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse(undefined)
+}, "\"undefined\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse(Infinity)
+}, "\"Infinity\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse('Bad string')
+}, "\"Bad string\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse('This string is longg')
+}, "\"This string is longg\" is not valid JSON", SyntaxError);
+
+// kJsonParseUnexpectedTokenShortString
+test(function () {
+  JSON.parse({})
+}, "\"[object Object]\" is not valid JSON", SyntaxError);
 
 // kJsonParseUnexpectedTokenNumberAt
 test(function() {
