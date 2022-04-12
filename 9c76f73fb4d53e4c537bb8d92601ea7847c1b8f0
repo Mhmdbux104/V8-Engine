@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeaa7d2a_f952ac2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T09:20:38Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "9c76f73fb4d53e4c537bb8d92601ea7847c1b8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053b3853_62ae54de",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T09:20:38Z",
+      "side": 1,
+      "message": "I realize this is brittle. I guess we could move this to global-handles-inl.h to have it closer to global handles internals?\n\nThoughts?",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "9c76f73fb4d53e4c537bb8d92601ea7847c1b8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
