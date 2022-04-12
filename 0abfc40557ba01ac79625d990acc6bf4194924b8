@@ -16,6 +16,23 @@
       "message": "Thanks Jakob for your review comments! Could you please further review?",
       "revId": "0abfc40557ba01ac79625d990acc6bf4194924b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3760c5_b1c70920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T11:13:16Z",
+      "side": 1,
+      "message": "Hi Tao, I filed crbug.com/v8/12790 to track this issue. I think the solution needs a bit more thought and should probably be done by someone on our side. Specifically, we have to ensure we preserve ConcurrentLookupIterator semantics, while ideally still sharing code paths.",
+      "revId": "0abfc40557ba01ac79625d990acc6bf4194924b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
