@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d4285ef_d63dd724",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:46:28Z",
+      "side": 1,
+      "message": "For me you could drop the rest of the comment here as the previous two sentences are summarising the problem/solution well enough.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "310d8bed_9473a094",
         "filename": "WATCHLISTS",
         "patchSetId": 2
