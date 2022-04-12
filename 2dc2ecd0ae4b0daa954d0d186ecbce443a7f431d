@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2274a5b3_10f9c191",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T10:25:39Z",
+      "side": 1,
+      "message": "The left \u003d\u003d right optimisation is unfortunately important, otherwise we might create two SmiTags when that happen.\n\nI changed to (for the time being) a IsRegisterEqualToAccumulator. Wdyt?\n\nWe can massage this later if there are more uses of this.",
+      "parentUuid": "c7382dbc_07bfb523",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 184,
+        "endChar": 49
+      },
+      "revId": "2dc2ecd0ae4b0daa954d0d186ecbce443a7f431d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "226ef9d6_84d468d6",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 16
@@ -71,6 +95,30 @@
       "writtenOn": "2022-04-12T09:53:55Z",
       "side": 1,
       "message": "DCHECK that this is null",
+      "range": {
+        "startLine": 662,
+        "startChar": 4,
+        "endLine": 662,
+        "endChar": 15
+      },
+      "revId": "2dc2ecd0ae4b0daa954d0d186ecbce443a7f431d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b0c69f_8a32f999",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T10:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "226ef9d6_84d468d6",
       "range": {
         "startLine": 662,
         "startChar": 4,

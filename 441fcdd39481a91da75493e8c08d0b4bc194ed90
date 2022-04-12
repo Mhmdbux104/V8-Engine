@@ -270,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6dad99b_b0431c45",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T10:25:39Z",
+      "side": 1,
+      "message": "Removed the UnsafeValue ones.",
+      "parentUuid": "d6d35b26_cac17630",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "441fcdd39481a91da75493e8c08d0b4bc194ed90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24d98c33_a70dde58",
@@ -354,6 +378,30 @@
       "side": 1,
       "message": "I was thinking more of using Ranges. Similar to what we do with bytecode properties in Ignition. Wdyt?",
       "parentUuid": "31f4bce6_926e5d3b",
+      "range": {
+        "startLine": 767,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 3
+      },
+      "revId": "441fcdd39481a91da75493e8c08d0b4bc194ed90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fb33ad_b1bbcef5",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T10:25:39Z",
+      "side": 1,
+      "message": "Note: We decided (offline) to add this a node property in a follow up CL.",
+      "parentUuid": "794a2a0c_ce0a5635",
       "range": {
         "startLine": 767,
         "startChar": 0,
