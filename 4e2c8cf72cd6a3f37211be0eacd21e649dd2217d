@@ -16,6 +16,116 @@
       "message": "Victor, WDYT about this? Reminds me a bit of our discussion about using hashmaps for tagged\u003c-\u003euntagged, with the exception that these are bounded to NumRoots and expected to stay small.",
       "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267568ee_5e810a9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T09:39:33Z",
+      "side": 1,
+      "message": "LGTM!\n\nYeah, that\u0027s more or less what I wanted to do for untagged values, but I think the current CL is a better fit.",
+      "parentUuid": "c9238eb6_3ef23b8a",
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8eda477_9eb78e78",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T09:39:33Z",
+      "side": 1,
+      "message": "nit: \"so we add\"?",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 20
+      },
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea74a894_2265facc",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T09:39:33Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use a ZoneMap here?",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c16abf_158fb902",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T09:39:33Z",
+      "side": 1,
+      "message": "My next interview question! 😄",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 431,
+        "endChar": 30
+      },
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2c45526_dc09e2d7",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T09:39:33Z",
+      "side": 1,
+      "message": "In the SmiTag/Untag CL, I wanted to avoid a map for every MergePoint. How big do you think this map will be? Should we care about that?",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 43
+      },
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
