@@ -18,7 +18,7 @@ class VariantsGenerator(testsuite.VariantsGenerator):
 class TestLoader(testsuite.TestLoader):
   def _list_test_filenames(self):
     shell = os.path.abspath(
-      os.path.join(self.test_config.shell_dir, "unittests"))
+      os.path.join(self.test_config.shell_dir, "bin", "run_v8_unittests"))
     if utils.IsWindows():
       shell += ".exe"
 
@@ -27,7 +27,7 @@ class TestLoader(testsuite.TestLoader):
       cmd = command.Command(
         cmd_prefix=self.test_config.command_prefix,
         shell=shell,
-        args=['--gtest_list_tests'] + self.test_config.extra_flags)
+        args=['--child-arg=--gtest_list_tests'])
       output = cmd.execute()
       if output.exit_code == 0:
         break
@@ -68,15 +68,15 @@ class TestSuite(testsuite.TestSuite):
 
 
 class TestCase(testcase.TestCase):
-  def _get_suite_flags(self):
+  def _get_cmd_params(self):
     return (
-        ["--gtest_filter=" + self.path] +
-        ["--gtest_random_seed=%s" % self.random_seed] +
-        ["--gtest_print_time=0"]
+        ["--child-arg=--gtest_filter=%s" % self.path] +
+        ["--child-arg=--gtest_random_seed=%s" % self.random_seed] +
+        ["--child-arg=--gtest_print_time=0"]
     )
 
   def get_shell(self):
-    return self.suite.name
+    return  os.path.join("bin", "run_v8_unittests")
 
 
 def GetSuite(*args, **kwargs):
