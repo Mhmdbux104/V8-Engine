@@ -16,6 +16,40 @@
       "message": "PTAL. I don\u0027t love the copy-paste, but we can\u0027t guarantee that SetAccumulator is the correct operation.\n\nCome to think of it, this still isn\u0027t quite right in terms of liveness since we don\u0027t emulate any following register stores... something to fix.",
       "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dfc14c_c8e5944c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T05:32:06Z",
+      "side": 1,
+      "message": "Why this accumulator set? And since the sequence is always the same, wdyt about a helper function EmitEagerDeoptAndSkipToNextBlock or so?",
+      "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164c1dfd_7c61cd61",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T05:32:06Z",
+      "side": 1,
+      "message": "Wdyt about a comment or well-named predicate for this condition? What does it mean for merge_states_ to be non-nullptr?",
+      "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
