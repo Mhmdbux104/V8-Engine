@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb4ca57_f5ce8581",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T12:37:04Z",
+      "side": 1,
+      "message": "nit: let\u0027s move this variable inside the if(...) blocks",
+      "range": {
+        "startLine": 2010,
+        "startChar": 0,
+        "endLine": 2010,
+        "endChar": 51
+      },
+      "revId": "36ce6642ed33679ac2dcbd0837aeb990803446b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
