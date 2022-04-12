@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d53c653_c2a1b0a1",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T07:56:25Z",
+      "side": 1,
+      "message": "Since it\u0027s only used for `PagedSpace` in the slow path to start incremental marking, we can inline that logic in `EnsureAllocation`?\n\nWe only need to start incremental marking before the allocation, so `EnsureAllocation()` should also work.",
+      "parentUuid": "79b2b768_d9ca1b0b",
+      "range": {
+        "startLine": 552,
+        "startChar": 15,
+        "endLine": 552,
+        "endChar": 38
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5993f3c0_312a56b2",
         "filename": "src/heap/spaces.h",
         "patchSetId": 1

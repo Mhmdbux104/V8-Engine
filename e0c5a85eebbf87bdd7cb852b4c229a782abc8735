@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "217051b9_6eef2d58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T07:56:25Z",
+      "side": 1,
+      "message": "I think the approach looks good.\n\nTo sync everyone: The idea for the end state is to factor out allocation from a space completely. This CL here is a nice step towards this by removing duplicate code as much as possible.",
+      "revId": "e0c5a85eebbf87bdd7cb852b4c229a782abc8735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
