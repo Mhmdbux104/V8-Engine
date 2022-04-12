@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_STATE_INL_H_
 #define V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_STATE_INL_H_
 
+#include <atomic>
+
 #include "include/v8-traced-handle.h"
 #include "src/base/logging.h"
 #include "src/handles/global-handles.h"
@@ -18,9 +20,17 @@ namespace internal {
 
 class BasicTracedReferenceExtractor {
  public:
-  static Address* ObjectReference(const TracedReferenceBase& ref) {
-    return const_cast<Address*>(
+  static Object GetObjectForMarking(const TracedReferenceBase& ref) {
+    Address* global_handle_location = const_cast<Address*>(
         reinterpret_cast<const Address*>(ref.GetSlotThreadSafe()));
+    DCHECK_NOT_NULL(global_handle_location);
+    // The load synchronizes internal bitfields that are never used
+    // atomically but set up during initialization.
+    Object object(
+        reinterpret_cast<std::atomic<Address>*>(global_handle_location)
+            ->load(std::memory_order_acquire));
+    GlobalHandles::MarkTraced(global_handle_location);
+    return object;
   }
 };
 
@@ -28,14 +38,7 @@ void UnifiedHeapMarkingState::MarkAndPush(
     const TracedReferenceBase& reference) {
   // The following code will crash with null pointer derefs when finding a
   // non-empty `TracedReferenceBase` when `CppHeap` is in detached mode.
-
-  Address* global_handle_location =
-      BasicTracedReferenceExtractor::ObjectReference(reference);
-  DCHECK_NOT_NULL(global_handle_location);
-
-  GlobalHandles::MarkTraced(global_handle_location);
-  Object object(reinterpret_cast<std::atomic<Address>*>(global_handle_location)
-                    ->load(std::memory_order_relaxed));
+  Object object = BasicTracedReferenceExtractor::GetObjectForMarking(reference);
   if (!object.IsHeapObject()) {
     // The embedder is not aware of whether numbers are materialized as heap
     // objects are just passed around as Smis.
