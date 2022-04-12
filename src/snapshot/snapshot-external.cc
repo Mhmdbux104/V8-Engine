@@ -4,11 +4,12 @@
 
 // Used for building with external snapshots.
 
-#include "src/snapshot/snapshot.h"
+#include <atomic>
 
 #include "src/base/platform/mutex.h"
 #include "src/init/v8.h"  // for V8::Initialize
 #include "src/snapshot/snapshot-source-sink.h"
+#include "src/snapshot/snapshot.h"
 
 #ifndef V8_USE_EXTERNAL_STARTUP_DATA
 #error snapshot-external.cc is used only for the external snapshot build.
@@ -20,6 +21,9 @@ namespace internal {
 
 static base::LazyMutex external_startup_data_mutex = LAZY_MUTEX_INITIALIZER;
 static v8::StartupData external_startup_blob = {nullptr, 0};
+#ifdef V8_TARGET_OS_ANDROID
+static bool external_startup_checksum_verified = false;
+#endif
 
 void SetSnapshotFromFile(StartupData* snapshot_blob) {
   base::MutexGuard lock_guard(external_startup_data_mutex.Pointer());
@@ -29,8 +33,23 @@ void SetSnapshotFromFile(StartupData* snapshot_blob) {
   DCHECK(!external_startup_blob.data);
   DCHECK(Snapshot::SnapshotIsValid(snapshot_blob));
   external_startup_blob = *snapshot_blob;
+#ifdef V8_TARGET_OS_ANDROID
+  external_startup_checksum_verified = false;
+#endif
 }
 
+bool Snapshot::ShouldForceVerifyChecksum() {
+#ifdef V8_TARGET_OS_ANDROID
+  base::MutexGuard lock_guard(external_startup_data_mutex.Pointer());
+  // Verify the external snapshot maximally once per process due to the
+  // additional overhead.
+  if (external_startup_checksum_verified) return false;
+  external_startup_checksum_verified = true;
+  return true;
+#else
+  return false;
+#endif
+}
 
 const v8::StartupData* Snapshot::DefaultSnapshotBlob() {
   base::MutexGuard lock_guard(external_startup_data_mutex.Pointer());
