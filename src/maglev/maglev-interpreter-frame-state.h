@@ -30,12 +30,13 @@ class InterpreterFrameState {
 
   InterpreterFrameState(const MaglevCompilationUnit& info,
                         const InterpreterFrameState& state)
-      : frame_(info) {
+      : frame_(info), roots_(state.roots_) {
     frame_.CopyFrom(info, state.frame_, nullptr);
   }
 
   void CopyFrom(const MaglevCompilationUnit& info,
                 const InterpreterFrameState& state) {
+    roots_ = state.roots_;
     frame_.CopyFrom(info, state.frame_, nullptr);
   }
 
@@ -66,10 +67,22 @@ class InterpreterFrameState {
     return frame_[reg];
   }
 
+  RootConstant* root(RootIndex root) const {
+    auto it = roots_.find(root);
+    if (it == roots_.end()) return nullptr;
+    return it->second;
+  }
+  void set_root(RootIndex root, RootConstant* node) {
+    DCHECK_EQ(roots_.find(root), roots_.end());
+    roots_.emplace(root, node);
+  }
+
   const RegisterFrameArray<ValueNode*>& frame() const { return frame_; }
+  const std::map<RootIndex, RootConstant*>& roots() const { return roots_; }
 
  private:
   RegisterFrameArray<ValueNode*> frame_;
+  std::map<RootIndex, RootConstant*> roots_;
 };
 
 class CompactInterpreterFrameState {
@@ -249,8 +262,10 @@ class MergePointInterpreterFrameState {
       : predecessor_count_(predecessor_count),
         predecessors_so_far_(1),
         predecessors_(info.zone()->NewArray<BasicBlock*>(predecessor_count)),
-        frame_state_(info, liveness, state) {
+        frame_state_(info, liveness, state),
+        roots_(info.zone()) {
     predecessors_[0] = predecessor;
+    roots_.insert(state.roots().begin(), state.roots().end());
   }
 
   MergePointInterpreterFrameState(
@@ -260,7 +275,8 @@ class MergePointInterpreterFrameState {
       : predecessor_count_(predecessor_count),
         predecessors_so_far_(1),
         predecessors_(info.zone()->NewArray<BasicBlock*>(predecessor_count)),
-        frame_state_(info, liveness) {
+        frame_state_(info, liveness),
+        roots_(info.zone()) {
     auto& assignments = loop_info->assignments();
     frame_state_.ForEachParameter(
         info, [&](ValueNode*& entry, interpreter::Register reg) {
@@ -291,6 +307,14 @@ class MergePointInterpreterFrameState {
     DCHECK_GT(predecessor_count_, 1);
     DCHECK_LT(predecessors_so_far_, predecessor_count_);
     predecessors_[predecessors_so_far_] = predecessor;
+
+    if (predecessors_[0] == nullptr && predecessors_so_far_ == 1) {
+      // If this is the first merge into a loop, copy over roots.
+      DCHECK(roots_.empty());
+      roots_.insert(unmerged.roots().begin(), unmerged.roots().end());
+    } else {
+      RemoveMismatchingRoots(unmerged.roots());
+    }
 
     frame_state_.ForEachValue(
         compilation_unit, [&](ValueNode*& value, interpreter::Register reg) {
@@ -403,6 +427,62 @@ class MergePointInterpreterFrameState {
     result->set_input(0, unmerged);
   }
 
+  // Remove any roots that aren't in the unmerged set.
+  void RemoveMismatchingRoots(
+      const std::map<RootIndex, RootConstant*>& unmerged_roots) {
+    // Root maps are sorted by the key, so we can walk both merged and
+    // unmerged in lockstep.
+    auto merged_root_it = roots_.begin();
+    auto unmerged_root_it = unmerged_roots.begin();
+    while (true) {
+      // If we're at the end of the merged roots, ignore everything else.
+      if (merged_root_it == roots_.end()) return;
+
+      // Skip keys present in unmerged but not in merged
+      while (unmerged_root_it != unmerged_roots.end() &&
+             merged_root_it->first > unmerged_root_it->first) {
+        ++unmerged_root_it;
+      }
+      // If we're at the end of the unmerged roots, remove the remaining keys
+      // in the merged roots and finish.
+      if (unmerged_root_it == unmerged_roots.end()) {
+        roots_.erase(merged_root_it, roots_.end());
+        return;
+      }
+
+      // At this point we're guaranteed to have merged ≤ unmerged.
+      DCHECK_LE(merged_root_it->first, unmerged_root_it->first);
+
+      // Remove keys present in merged but not in unmerged
+      if (merged_root_it->first < unmerged_root_it->first) {
+        auto first_not_in_unmerged = merged_root_it;
+        while (merged_root_it != roots_.end() &&
+               merged_root_it->first < unmerged_root_it->first) {
+          ++merged_root_it;
+        }
+        roots_.erase(first_not_in_unmerged, merged_root_it);
+
+        // If we're at the end of the merged roots, ignore everything else.
+        if (merged_root_it == roots_.end()) return;
+      }
+
+      // Now we've incremented merged enough to have merged ≥ unmerged. If we
+      // don't have equality, we can return to the start where we increment
+      // unmerged.
+      if (merged_root_it->first != unmerged_root_it->first) continue;
+
+      // If we have equality in key, check for equality in value.
+      if (merged_root_it->second == unmerged_root_it->second) {
+        // Match in key and value, continue.
+        ++merged_root_it;
+      } else {
+        // Match in key but mismatch in value, remove.
+        merged_root_it = roots_.erase(merged_root_it);
+      }
+      ++unmerged_root_it;
+    }
+  }
+
   ValueNode* NewLoopPhi(Zone* zone, interpreter::Register reg,
                         int merge_offset) {
     DCHECK_EQ(predecessors_so_far_, 1);
@@ -422,6 +502,7 @@ class MergePointInterpreterFrameState {
 
   CompactInterpreterFrameState frame_state_;
   MergePointRegisterState register_state_;
+  ZoneMap<RootIndex, RootConstant*> roots_;
 };
 
 void InterpreterFrameState::CopyFrom(
@@ -431,6 +512,8 @@ void InterpreterFrameState::CopyFrom(
       info, [&](ValueNode* value, interpreter::Register reg) {
         frame_[reg] = value;
       });
+  roots_.clear();
+  roots_.insert(state.roots_.begin(), state.roots_.end());
 }
 
 }  // namespace maglev

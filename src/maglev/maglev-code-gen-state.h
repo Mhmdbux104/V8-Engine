@@ -19,8 +19,6 @@ namespace v8 {
 namespace internal {
 namespace maglev {
 
-class InterpreterFrameState;
-
 class DeferredCodeInfo {
  public:
   virtual void Generate(MaglevCodeGenState* code_gen_state,

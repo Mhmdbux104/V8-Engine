@@ -86,16 +86,18 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
 
   interpreter::Register new_target_or_generator_register =
       bytecode().incoming_new_target_or_generator_register();
+  auto* liveness = bytecode_analysis().GetInLivenessFor(0);
 
   int register_index = 0;
-  // TODO(leszeks): Don't emit if not needed.
-  ValueNode* undefined_value =
-      AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue);
-  if (new_target_or_generator_register.is_valid()) {
+  if (new_target_or_generator_register.is_valid() &&
+      liveness->RegisterIsLive(new_target_or_generator_register.index())) {
     int new_target_index = new_target_or_generator_register.index();
     for (; register_index < new_target_index; register_index++) {
-      StoreRegister(interpreter::Register(register_index), undefined_value);
+      if (!liveness->RegisterIsLive(register_index)) continue;
+      StoreRegister(interpreter::Register(register_index),
+                    GetRoot(RootIndex::kUndefinedValue));
     }
+
     StoreRegister(
         new_target_or_generator_register,
         // TODO(leszeks): Expose in Graph.
@@ -103,7 +105,9 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
     register_index++;
   }
   for (; register_index < register_count(); register_index++) {
-    StoreRegister(interpreter::Register(register_index), undefined_value);
+    if (!liveness->RegisterIsLive(register_index)) continue;
+    StoreRegister(interpreter::Register(register_index),
+                  GetRoot(RootIndex::kUndefinedValue));
   }
 
   BasicBlock* first_block = CreateBlock<Jump>({}, &jump_targets_[0]);
@@ -243,19 +247,19 @@ void MaglevGraphBuilder::VisitLdaSmi() {
   SetAccumulator(AddNewNode<SmiConstant>({}, constant));
 }
 void MaglevGraphBuilder::VisitLdaUndefined() {
-  SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue));
+  SetAccumulatorToRoot(RootIndex::kUndefinedValue);
 }
 void MaglevGraphBuilder::VisitLdaNull() {
-  SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kNullValue));
+  SetAccumulatorToRoot(RootIndex::kNullValue);
 }
 void MaglevGraphBuilder::VisitLdaTheHole() {
-  SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kTheHoleValue));
+  SetAccumulatorToRoot(RootIndex::kTheHoleValue);
 }
 void MaglevGraphBuilder::VisitLdaTrue() {
-  SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kTrueValue));
+  SetAccumulatorToRoot(RootIndex::kTrueValue);
 }
 void MaglevGraphBuilder::VisitLdaFalse() {
-  SetAccumulator(AddNewNode<RootConstant>({}, RootIndex::kFalseValue));
+  SetAccumulatorToRoot(RootIndex::kFalseValue);
 }
 void MaglevGraphBuilder::VisitLdaConstant() {
   SetAccumulator(GetConstant(GetRefOperand<HeapObject>(0)));
@@ -602,8 +606,7 @@ void MaglevGraphBuilder::BuildCallFromRegisterList(
   RootConstant* undefined_constant;
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
     // The undefined constant node has to be created before the call node.
-    undefined_constant =
-        AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue);
+    undefined_constant = GetRoot(RootIndex::kUndefinedValue);
     input_count++;
   }
 
@@ -631,8 +634,7 @@ void MaglevGraphBuilder::BuildCallFromRegisters(
   // The undefined constant node has to be created before the call node.
   RootConstant* undefined_constant;
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
-    undefined_constant =
-        AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue);
+    undefined_constant = GetRoot(RootIndex::kUndefinedValue);
   }
 
   Call* call = AddNewNode<Call>(input_count, receiver_mode, function, context);

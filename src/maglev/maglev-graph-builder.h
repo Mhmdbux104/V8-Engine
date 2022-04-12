@@ -171,6 +171,15 @@ class MaglevGraphBuilder {
     }
   }
 
+  RootConstant* GetRoot(RootIndex root) {
+    RootConstant* node = current_interpreter_frame_.root(root);
+    if (node == nullptr) {
+      node = AddNewNode<RootConstant>({}, root);
+      current_interpreter_frame_.set_root(root, node);
+    }
+    return node;
+  }
+
   ValueNode* GetContext() const {
     return current_interpreter_frame_.get(
         interpreter::Register::current_context());
@@ -215,6 +224,14 @@ class MaglevGraphBuilder {
     // Accumulator stores are equivalent to stores to the virtual accumulator
     // register.
     StoreRegister(interpreter::Register::virtual_accumulator(), node);
+  }
+
+  void SetAccumulatorToRoot(RootIndex root_index) {
+    // Roots are generated lazily and on demand, so they can break the "only set
+    // new nodes" invariant. This is ok though because RootConstants can't lazy
+    // deopt, so add a special case for this.
+    static_assert(!RootConstant::kProperties.can_lazy_deopt());
+    current_interpreter_frame_.set_accumulator(GetRoot(root_index));
   }
 
   ValueNode* GetAccumulator() const {
