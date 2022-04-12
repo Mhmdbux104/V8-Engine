@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c632d7_234878d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-12T08:14:08Z",
+      "side": 1,
+      "message": "Tobias, PTAL overall\nFrank, PTAL temporal",
+      "revId": "f9697a3eed14c7b8672eb8e53aa3b263be3d2b23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
