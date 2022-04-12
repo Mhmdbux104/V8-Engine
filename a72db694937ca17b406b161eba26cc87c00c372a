@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdddb3c5_e93662b6",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "nit: `add_const_if_t` would be more consistent.",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 18
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "567dcee4_96fb7fda",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of this check? This seems to be true for all kinds. If you are planning to add more kinds for which this might not be true, add a comment to Block::Kind mentioning that the order of entries is relevant.\n\nnit: DCHECK_LE",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 56
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140a0cbb_c84b63f2",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "nit: kLoopHeader",
+      "range": {
+        "startLine": 126,
+        "startChar": 28,
+        "endLine": 126,
+        "endChar": 33
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12a284b2_0067c200",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "Looks like a debugging thing that could be removed.",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85efdeac_164e6940",
+        "filename": "test/mjsunit/turboshaft/simple.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "Do we want to mark tests explicitly for turboshaft by using this flag? I think it would be better to write the tests independent (this test could also just run without turboshaft) and make running with turboshaft a variant or use some other way. I guess long term we want to run all (or most) of the existing tests to run with turboshaft as well and we wouldn\u0027t want to set flags there, do we?\n\nI agree that this might be a quick solution for now, though.",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -298,6 +298,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77b060c9_2e8d6770",
+        "filename": "src/compiler/turboshaft/deopt-data.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "Is inlined_ \u003d true the sign that inputs_[0] has the frame state? Why not push_back a Instr::kFrameState to instructions_ here instead?",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fbf94e_66d4e29f",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "Is this correct? Does call_descriptor-\u003eInputCount() include input 0 or is it input 0 (callee) + call_descriptor-\u003eInputCount() inputs?",
+      "range": {
+        "startLine": 616,
+        "startChar": 24,
+        "endLine": 616,
+        "endChar": 25
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0adf3a_3e4d8ac3",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "This requires the node to stay live as long as we use the turboshaft graph. Is this an assumption we have and do we make sure this holds? Looks like a good candidate to introduce a dangling pointer at some point.",
+      "range": {
+        "startLine": 645,
+        "startChar": 36,
+        "endLine": 645,
+        "endChar": 59
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67369a15_55183635",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "nit: CHECK_EQ",
+      "range": {
+        "startLine": 668,
+        "startChar": 8,
+        "endLine": 668,
+        "endChar": 13
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5f7eee7_d9cf9cf4",
         "filename": "src/compiler/turboshaft/graph.h",
         "patchSetId": 19
@@ -338,6 +430,29 @@
         "startChar": 65,
         "endLine": 28,
         "endChar": 75
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac2ff56_5ecd541d",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "Should the operation_sizes_ not already contain those values for the previous operation?",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 53
       },
       "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -633,6 +748,29 @@
         "startChar": 0,
         "endLine": 228,
         "endChar": 29
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2bb4d4c_06c2f912",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-12T13:39:50Z",
+      "side": 1,
+      "message": "nit: I think a comment would be useful here.",
+      "range": {
+        "startLine": 313,
+        "startChar": 7,
+        "endLine": 313,
+        "endChar": 74
       },
       "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
