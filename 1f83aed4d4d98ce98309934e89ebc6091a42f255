@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "507635a8_d1e0cc89",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-12T09:38:53Z",
+      "side": 1,
+      "message": "This bound function is not user-visible.\n\nI was following the pattern of https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/source-text-module.cc;l\u003d932?q\u003dsource-text-module.cc. Do you suggest that we should store the additional parameters in dedicated context slots? Like https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/promise-all.tq;l\u003d19?q\u003dCreatePromiseAllResolveElementContext%20language:torque",
+      "parentUuid": "cf92a003_e5e3bf1d",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 62
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68e421a0_76876553",
         "filename": "src/d8/d8.cc",
         "patchSetId": 16
