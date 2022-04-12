@@ -56,6 +56,53 @@
       },
       "revId": "17ae100693b77b16f5d315aa29a6ceb9b02256bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0debdd66_f7c56c91",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-12T14:20:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "818fb1f2_56988b75",
+      "range": {
+        "startLine": 19,
+        "startChar": 6,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "17ae100693b77b16f5d315aa29a6ceb9b02256bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602acacf_79264528",
+        "filename": "src/heap/cppgc-js/unified-heap-marking-state-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-12T14:20:01Z",
+      "side": 1,
+      "message": "not-null",
+      "range": {
+        "startLine": 24,
+        "startChar": 46,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "17ae100693b77b16f5d315aa29a6ceb9b02256bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
