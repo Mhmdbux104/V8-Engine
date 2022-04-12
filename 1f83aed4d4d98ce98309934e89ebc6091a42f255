@@ -228,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72c0927e_fe04576d",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-12T18:03:46Z",
+      "side": 1,
+      "message": "Thanks for the extra context. I\u0027m convinced it\u0027s a good idea going forward to use the context approach instead of bound functions when we need builtin \"closures\" like this.",
+      "parentUuid": "6e7b63ca_bbad76e2",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 62
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68e421a0_76876553",
         "filename": "src/d8/d8.cc",
         "patchSetId": 16
