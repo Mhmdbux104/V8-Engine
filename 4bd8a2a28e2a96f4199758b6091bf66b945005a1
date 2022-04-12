@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f174b11c_551a608d",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T08:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29473ba6_793084f9",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51c53eca_7d7438fd",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-12T05:44:05Z",
       "side": 1,
       "message": "nit: the underlying name is `stack_value_repr_`, why not keep it for accessors? `stack_value_repr()` / `push_stack_value_repr(r)`",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced0ea4c_67c22dc2",
+        "filename": "src/maglev/maglev-compilation-unit.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T08:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c53eca_7d7438fd",
       "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc94a111_146379f1",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T08:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cf3510_3e3db130",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "830b7391_48ae3f2d",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-04-12T05:44:05Z",
       "side": 1,
       "message": "nit: Spell this out as ValueRepresentation?",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3570d570_1c121019",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-12T08:16:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "830b7391_48ae3f2d",
       "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
