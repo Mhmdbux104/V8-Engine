@@ -265,6 +265,7 @@ void JsonParser<Char>::ReportUnexpectedToken(JsonToken token) {
       message = MessageTemplate::kJsonParseUnexpectedTokenString;
       break;
     default:
+      arg2 = arg1;
       message = MessageTemplate::kJsonParseUnexpectedToken;
       arg2 = arg1;
       arg1 = factory->LookupSingleCharacterStringFromCode(*cursor_);
