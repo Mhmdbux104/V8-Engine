@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d36eea7_43aa862f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-12T06:26:25Z",
+      "side": 1,
+      "message": "It\u0027s set because otherwise the merge later of this dead block into its successor was failing (since we pre-size merges even if the blocks are dead). We need some way of marking dead states or clearing dead predecessors...",
+      "parentUuid": "c9dfc14c_c8e5944c",
+      "revId": "740f9b190b952004696ecbefe1d38b77c415b22b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "164c1dfd_7c61cd61",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 1
