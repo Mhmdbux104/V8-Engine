@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67342810_c52eeeec",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T14:24:34Z",
+      "side": 1,
+      "message": "nit: debug code, here and below",
+      "range": {
+        "startLine": 77,
+        "startChar": 25,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "4472b98b5c0dcdaa48f386be83abdf74b295c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46e86b4_6193aa8d",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2014,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T14:24:34Z",
+      "side": 1,
+      "message": "nit: lets\u0027 use gdb_jit_logger_ and etw_jit_logger_ member vars",
+      "range": {
+        "startLine": 2014,
+        "startChar": 6,
+        "endLine": 2014,
+        "endChar": 17
+      },
+      "revId": "4472b98b5c0dcdaa48f386be83abdf74b295c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d4fb08_ff5338cc",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T14:24:34Z",
+      "side": 1,
+      "message": "nit: not sure we need the bool return value.",
+      "range": {
+        "startLine": 2050,
+        "startChar": 0,
+        "endLine": 2050,
+        "endChar": 4
+      },
+      "revId": "4472b98b5c0dcdaa48f386be83abdf74b295c3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
