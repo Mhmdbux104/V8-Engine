@@ -33,6 +33,23 @@
       "message": "First set of comments. Might overlap with what others already mentioned.",
       "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bdc3331_54ec1a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T14:49:05Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
