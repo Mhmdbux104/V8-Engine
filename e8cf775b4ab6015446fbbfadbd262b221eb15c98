@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d43544_b07cdc0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T21:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "revId": "e8cf775b4ab6015446fbbfadbd262b221eb15c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e44a90d_1ac04f32",
@@ -48,6 +65,24 @@
       "writtenOn": "2022-04-12T20:24:54Z",
       "side": 1,
       "message": "nit: maybe let\u0027s ifdef ENABLE_GDB_JIT_INTERFACE this include as well",
+      "revId": "e8cf775b4ab6015446fbbfadbd262b221eb15c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72f5289_086535d5",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T21:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e44a90d_1ac04f32",
       "revId": "e8cf775b4ab6015446fbbfadbd262b221eb15c98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b11af90_1380958b",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2013,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T21:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23aa8374_4d2f7aa7",
+      "range": {
+        "startLine": 2013,
+        "startChar": 0,
+        "endLine": 2013,
+        "endChar": 29
+      },
+      "revId": "e8cf775b4ab6015446fbbfadbd262b221eb15c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c84ba2_184d6935",
@@ -88,6 +147,30 @@
       "writtenOn": "2022-04-12T20:24:54Z",
       "side": 1,
       "message": "come to think, maybe `LateSetUp` is slightly less confusing?",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "e8cf775b4ab6015446fbbfadbd262b221eb15c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20983add_c561216b",
+        "filename": "src/logging/log.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T21:21:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80c84ba2_184d6935",
       "range": {
         "startLine": 127,
         "startChar": 7,
