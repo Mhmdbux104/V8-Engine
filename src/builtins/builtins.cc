@@ -21,6 +21,10 @@
 #include "src/snapshot/embedded/embedded-data-inl.h"
 #include "src/utils/ostreams.h"
 
+#if V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-engine.h"
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 namespace v8 {
 namespace internal {
 
@@ -360,6 +364,9 @@ void Builtins::EmitCodeCreateEvents(Isolate* isolate) {
                 CodeEventListener::BYTECODE_HANDLER_TAG, code,
                 interpreter::Bytecodes::ToString(bytecode, scale).c_str()));
   }
+#if V8_ENABLE_WEBASSEMBLY
+  wasm::GetWasmEngine()->EnableCodeLogging(isolate);
+#endif
 }
 
 namespace {
