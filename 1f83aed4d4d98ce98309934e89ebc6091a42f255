@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af96a2bd_216defe0",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T15:59:39Z",
+      "side": 1,
+      "message": "Invoking a JSBoundFunction is slightly slower than a normal JSFunction (since we don\u0027t have to first jump to the target_function). \nAnd bound functions (in my mind) make mostly sense if you need a bound_this, which is not needed since we have full control over the builtin.\n\nI just realised that creating JSFunction instead of JSBoundFunction might come at a slight memory penalty (5 vs 3 fields), so probably depends on what you favour here probably.\n\nIdeally we would create another BuiltinFunction that doesn\u0027t have a feedback_cell nor prototype_or_initial_map.... maybe it\u0027s easier as is? \n\nIn summary:\n- one indirection faster\n- two fields slower",
+      "parentUuid": "6e114628_e0b51dff",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 62
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68e421a0_76876553",
         "filename": "src/d8/d8.cc",
         "patchSetId": 16
