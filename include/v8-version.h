@@ -17,4 +17,4 @@
 // (Boolean macro values are not supported by all preprocessors.)
 #define V8_IS_CANDIDATE_VERSION 1
 
-#endif  // V8_INCLUDE_VERSION_H_
+#endif  // V8_INCLUDE_VERSION_H
