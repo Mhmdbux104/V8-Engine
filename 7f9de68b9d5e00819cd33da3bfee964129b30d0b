@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c55000a0_bc499a22",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-12T08:46:09Z",
+      "side": 1,
+      "message": "Unsure about this one. I added the VerifyTop() invocation there and that was IIRC just to get confidence in the implementation that those invariants really hold up.\n\nIMHO the checks in SpaceWithLinearArea::VerifyTop() are not important enough to call them on the fast path. For them I would definitely argue that we could invoke that method on the slow path only. OTOH the checks for original_top_/original_limit_ are generally more important I think. Since every time we reset allocation_info_/original_top_ we are in the slow path, we could have that check there as well (e.g. before resetting the LAB to make sure the invariants hold on the current state) and I suspect we should still pretty much have the same test coverage with that setup. Just maybe fail a bit later with the DCHECK. Wdyt?\n\n(There is already a bit of a hole anyways in the DCHECKs because we don\u0027t have those in Turbofan allocations)",
+      "parentUuid": "c02f7d30_c156cbd8",
+      "range": {
+        "startLine": 695,
+        "startChar": 15,
+        "endLine": 695,
+        "endChar": 24
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "481d36b5_6bd0192b",
         "filename": "src/heap/new-spaces.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-11T15:51:52Z",
       "side": 1,
       "message": "Similarly to `VerifyTop`, this virtual call is only for maintaining the current DCHECKs (only on debug builds).\nIf we\u0027re ok with not having these DCHECKs in allocation fast paths, we can drop this call.",
+      "range": {
+        "startLine": 708,
+        "startChar": 15,
+        "endLine": 708,
+        "endChar": 35
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969c95f9_cd1e1ce5",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-12T08:46:09Z",
+      "side": 1,
+      "message": "IMHO we could just have this DCHECK in the slow path. That should be good enough.",
+      "parentUuid": "481d36b5_6bd0192b",
       "range": {
         "startLine": 708,
         "startChar": 15,
