@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1996b4_2ba01c66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-12T15:11:13Z",
+      "side": 1,
+      "message": "PTAL again, changed to be a control node and the dead block merging we discussed.\n\nAlternative design: Keep EagerDeopt nodes to avoid adding eager deopts to control nodes, and introduce a more general Abort/Unreachable control node.",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
