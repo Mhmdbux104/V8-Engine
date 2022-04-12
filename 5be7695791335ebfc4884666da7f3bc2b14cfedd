@@ -16,6 +16,57 @@
       "message": "lgtm",
       "revId": "5be7695791335ebfc4884666da7f3bc2b14cfedd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a86aa0_52edad63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T16:44:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5be7695791335ebfc4884666da7f3bc2b14cfedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68fa68b8_b54c9c39",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T16:44:46Z",
+      "side": 1,
+      "message": "This is getting large, can we move it to `gc-tracer-inl.h`? The style in common V8 code is to have `-inl.h` files for larger inlined implementations.",
+      "revId": "5be7695791335ebfc4884666da7f3bc2b14cfedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a9d0e25_6e0a2d0d",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-12T16:44:46Z",
+      "side": 1,
+      "message": "Putting the `V8_EXPORT_PRIVATE` macro in the class decl is often cleaner than applying it to all methods that are covered in unittests by accident.",
+      "revId": "5be7695791335ebfc4884666da7f3bc2b14cfedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
