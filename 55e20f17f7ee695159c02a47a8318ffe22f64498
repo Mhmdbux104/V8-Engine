@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff75afaa_2867b902",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "As discussed offline, I added some comments. PTAL.",
+      "parentUuid": "95b10fa9_c4b87086",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9aa37d_9d689f8a",
         "filename": "src/base/small-vector.h",
         "patchSetId": 19
@@ -201,6 +219,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27500cd6_3559db25",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6781e848_2cb7547e",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5695e92d_221d3878",
@@ -218,6 +260,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae13cfc7_7f9b1826",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5695e92d_221d3878",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f7eee7_d9cf9cf4",
@@ -231,6 +291,30 @@
       "writtenOn": "2022-04-11T12:49:43Z",
       "side": 1,
       "message": "nit: \"to the end\" / \"at the end\".",
+      "range": {
+        "startLine": 28,
+        "startChar": 65,
+        "endLine": 28,
+        "endChar": 75
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cdc34e_c210568c",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f7eee7_d9cf9cf4",
       "range": {
         "startLine": 28,
         "startChar": 65,
@@ -311,6 +395,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d44871_ba6b1f81",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec0bc6b_83601344",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f90b379_bce9562a",
@@ -377,6 +479,24 @@
       "writtenOn": "2022-04-11T12:49:43Z",
       "side": 1,
       "message": "Same here: {base::hash_value(b.id())}?",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d27c211_50561345",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f926e394_46ece9ea",
       "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -523,6 +643,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb459d37_8584bbb0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50b7a79b_cb9a6c8f",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 410,
+        "endChar": 5
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0127fe6_c69cb813",
@@ -554,6 +698,24 @@
       "side": 1,
       "message": "Good idea!",
       "parentUuid": "e0127fe6_c69cb813",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d60fb09_48618d3d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T11:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a77fff_638b7781",
       "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
