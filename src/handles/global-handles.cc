@@ -185,7 +185,7 @@ class GlobalHandles::NodeSpace final {
       : global_handles_(global_handles) {}
   ~NodeSpace();
 
-  V8_INLINE NodeType* Acquire(Object object);
+  V8_INLINE NodeType* Allocate();
 
   iterator begin() { return iterator(first_used_block_); }
   iterator end() { return iterator(nullptr); }
@@ -216,7 +216,7 @@ GlobalHandles::NodeSpace<NodeType>::~NodeSpace() {
 }
 
 template <class NodeType>
-NodeType* GlobalHandles::NodeSpace<NodeType>::Acquire(Object object) {
+NodeType* GlobalHandles::NodeSpace<NodeType>::Allocate() {
   if (first_free_ == nullptr) {
     first_block_ = new BlockType(global_handles_, this, first_block_);
     blocks_++;
@@ -225,14 +225,13 @@ NodeType* GlobalHandles::NodeSpace<NodeType>::Acquire(Object object) {
   DCHECK_NOT_NULL(first_free_);
   NodeType* node = first_free_;
   first_free_ = first_free_->next_free();
-  node->Acquire(object);
   BlockType* block = BlockType::From(node);
   if (block->IncreaseUsage()) {
     block->ListAdd(&first_used_block_);
   }
   global_handles_->isolate()->counters()->global_handles()->Increment();
   handles_count_++;
-  DCHECK(node->IsInUse());
+  node->CheckNodeIsFreeNode();
   return node;
 }
 
@@ -297,13 +296,14 @@ class NodeBase {
     data_.next_free = free_list;
   }
 
-  void Acquire(Object object) {
+  Handle<Object> Publish(Object object) {
     DCHECK(!AsChild()->IsInUse());
-    CheckFieldsAreCleared();
-    object_ = object.ptr();
-    AsChild()->MarkAsUsed();
     data_.parameter = nullptr;
+    AsChild()->MarkAsUsed();
+    reinterpret_cast<std::atomic<Address>*>(&object_)->store(
+        object.ptr(), std::memory_order_release);
     DCHECK(AsChild()->IsInUse());
+    return handle();
   }
 
   void Release(Child* free_list) {
@@ -339,6 +339,12 @@ class NodeBase {
     return data_.parameter;
   }
 
+  void CheckNodeIsFreeNode() const {
+    DCHECK_EQ(kGlobalHandleZapValue, object_);
+    DCHECK_EQ(v8::HeapProfiler::kPersistentHandleNoClassId, class_id_);
+    AsChild()->CheckNodeIsFreeNodeImpl();
+  }
+
  protected:
   Child* AsChild() { return reinterpret_cast<Child*>(this); }
   const Child* AsChild() const { return reinterpret_cast<const Child*>(this); }
@@ -348,12 +354,6 @@ class NodeBase {
     object_ = kGlobalHandleZapValue;
     class_id_ = v8::HeapProfiler::kPersistentHandleNoClassId;
     AsChild()->ClearImplFields();
-  }
-
-  void CheckFieldsAreCleared() {
-    DCHECK_EQ(kGlobalHandleZapValue, object_);
-    DCHECK_EQ(v8::HeapProfiler::kPersistentHandleNoClassId, class_id_);
-    AsChild()->CheckImplFieldsAreCleared();
   }
 
   // Storage for object pointer.
@@ -420,12 +420,6 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
 
   Node(const Node&) = delete;
   Node& operator=(const Node&) = delete;
-
-  void Zap() {
-    DCHECK(IsInUse());
-    // Zap the values for eager trapping.
-    object_ = kGlobalHandleZapValue;
-  }
 
   const char* label() const {
     return state() == NORMAL ? reinterpret_cast<char*>(data_.parameter)
@@ -616,11 +610,17 @@ class GlobalHandles::Node final : public NodeBase<GlobalHandles::Node> {
   // Fields that are not used for managing node memory.
   void ClearImplFields() { weak_callback_ = nullptr; }
 
-  void CheckImplFieldsAreCleared() { DCHECK_EQ(nullptr, weak_callback_); }
+  void CheckNodeIsFreeNodeImpl() const {
+    DCHECK_EQ(nullptr, weak_callback_);
+    DCHECK(!IsInUse());
+  }
 
   // This stores three flags (independent, partially_dependent and
   // in_young_list) and a State.
   using NodeState = base::BitField8<State, 0, 3>;
+  // Tracks whether the node is contained in the set of young nodes. This bit
+  // persists across allocating and freeing a node as it's only cleaned up
+  // when young nodes are proccessed.
   using IsInYoungList = NodeState::Next<bool, 1>;
   using NodeWeaknessType = IsInYoungList::Next<WeaknessType, 2>;
 
@@ -676,7 +676,10 @@ class GlobalHandles::TracedNode final
   bool is_on_stack() const { return IsOnStack::decode(flags_); }
   void set_is_on_stack(bool v) { flags_ = IsOnStack::update(flags_, v); }
 
-  void clear_object() { object_ = kNullAddress; }
+  void clear_object() {
+    reinterpret_cast<std::atomic<Address>*>(&object_)->store(
+        kNullAddress, std::memory_order_relaxed);
+  }
 
   void CopyObjectReference(const TracedNode& other) { object_ = other.object_; }
 
@@ -710,9 +713,10 @@ class GlobalHandles::TracedNode final
     set_is_on_stack(false);
   }
 
-  void CheckImplFieldsAreCleared() const {
+  void CheckNodeIsFreeNodeImpl() const {
     DCHECK(is_root());
     DCHECK(markbit());
+    DCHECK(!IsInUse());
   }
 
   friend class NodeBase<GlobalHandles::TracedNode>;
@@ -742,7 +746,7 @@ class GlobalHandles::OnStackTracedNodeSpace final {
   V8_INLINE bool IsOnStack(uintptr_t slot) const;
 
   void Iterate(RootVisitor* v);
-  TracedNode* Acquire(Object value, uintptr_t address);
+  TracedNode* Allocate(uintptr_t address);
   void CleanupBelowCurrentStackPosition();
   void NotifyEmptyEmbedderStack();
 
@@ -813,8 +817,8 @@ void GlobalHandles::OnStackTracedNodeSpace::Iterate(RootVisitor* v) {
 #endif  // !V8_USE_ADDRESS_SANITIZER
 }
 
-GlobalHandles::TracedNode* GlobalHandles::OnStackTracedNodeSpace::Acquire(
-    Object value, uintptr_t slot) {
+GlobalHandles::TracedNode* GlobalHandles::OnStackTracedNodeSpace::Allocate(
+    uintptr_t slot) {
   constexpr size_t kAcquireCleanupThresholdLog2 = 8;
   constexpr size_t kAcquireCleanupThresholdMask =
       (size_t{1} << kAcquireCleanupThresholdLog2) - 1;
@@ -842,8 +846,7 @@ GlobalHandles::TracedNode* GlobalHandles::OnStackTracedNodeSpace::Acquire(
   }
   TracedNode* result = &(pair.first->second.node);
 #endif  // !V8_USE_ADDRESS_SANITIZER
-  result->Acquire(value);
-  result->set_is_on_stack(true);
+  result->CheckNodeIsFreeNode();
   return result;
 }
 
@@ -928,13 +931,22 @@ GlobalHandles::GlobalHandles(Isolate* isolate)
 
 GlobalHandles::~GlobalHandles() { regular_nodes_.reset(nullptr); }
 
+namespace {
+
+template <typename NodeType>
+bool NeedsTrackingInYoungNodes(Object value, NodeType* node) {
+  return ObjectInYoungGeneration(value) && !node->is_in_young_list();
+}
+
+}  // namespace
+
 Handle<Object> GlobalHandles::Create(Object value) {
-  GlobalHandles::Node* result = regular_nodes_->Acquire(value);
-  if (ObjectInYoungGeneration(value) && !result->is_in_young_list()) {
-    young_nodes_.push_back(result);
-    result->set_in_young_list(true);
+  GlobalHandles::Node* node = regular_nodes_->Allocate();
+  if (NeedsTrackingInYoungNodes(value, node)) {
+    young_nodes_.push_back(node);
+    node->set_in_young_list(true);
   }
-  return result->handle();
+  return node->Publish(value);
 }
 
 Handle<Object> GlobalHandles::Create(Address value) {
@@ -951,21 +963,23 @@ Handle<Object> GlobalHandles::CreateTraced(Object value, Address* slot,
 Handle<Object> GlobalHandles::CreateTraced(Object value, Address* slot,
                                            GlobalHandleStoreMode store_mode,
                                            bool is_on_stack) {
-  GlobalHandles::TracedNode* result;
+  GlobalHandles::TracedNode* node;
   if (is_on_stack) {
-    result = on_stack_nodes_->Acquire(value, reinterpret_cast<uintptr_t>(slot));
+    node = on_stack_nodes_->Allocate(reinterpret_cast<uintptr_t>(slot));
+    node->set_is_on_stack(true);
+    // No write barrier needed as on-stack nodes are treated as roots.
   } else {
-    result = traced_nodes_->Acquire(value);
-    if (ObjectInYoungGeneration(value) && !result->is_in_young_list()) {
-      traced_young_nodes_.push_back(result);
-      result->set_in_young_list(true);
+    node = traced_nodes_->Allocate();
+    DCHECK(node->IsInUse());
+    if (NeedsTrackingInYoungNodes(value, node)) {
+      traced_young_nodes_.push_back(node);
+      node->set_in_young_list(true);
     }
     if (store_mode != GlobalHandleStoreMode::kInitializingStore) {
       WriteBarrier::MarkingFromGlobalHandle(value);
     }
   }
-  result->set_parameter(nullptr);
-  return result->handle();
+  return node->Publish(value);
 }
 
 Handle<Object> GlobalHandles::CreateTraced(Address value, Address* slot,

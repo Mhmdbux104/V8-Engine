@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_STATE_INL_H_
 #define V8_HEAP_CPPGC_JS_UNIFIED_HEAP_MARKING_STATE_INL_H_
 
+#include <atomic>
+
 #include "include/v8-traced-handle.h"
 #include "src/base/logging.h"
 #include "src/handles/global-handles.h"
@@ -33,9 +35,10 @@ void UnifiedHeapMarkingState::MarkAndPush(
       BasicTracedReferenceExtractor::ObjectReference(reference);
   DCHECK_NOT_NULL(global_handle_location);
 
-  GlobalHandles::MarkTraced(global_handle_location);
   Object object(reinterpret_cast<std::atomic<Address>*>(global_handle_location)
-                    ->load(std::memory_order_relaxed));
+                    ->load(std::memory_order_acquire));
+  // The load above synchronizes the internal bits of the global handles.
+  GlobalHandles::MarkTraced(global_handle_location);
   if (!object.IsHeapObject()) {
     // The embedder is not aware of whether numbers are materialized as heap
     // objects are just passed around as Smis.
