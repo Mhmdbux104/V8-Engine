@@ -85,6 +85,7 @@ void AdvanceStartupState(V8StartupState expected_next_state) {
 
 #ifdef V8_USE_EXTERNAL_STARTUP_DATA
 V8_DECLARE_ONCE(init_snapshot_once);
+V8_DECLARE_ONCE(checksum_snapshot_once);
 #endif
 
 void V8::InitializePlatform(v8::Platform* platform) {
