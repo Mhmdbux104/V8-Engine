@@ -50,6 +50,161 @@
       "message": "Thanks for the review!",
       "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389cfd9b_c8dae87a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "Nice work! I like the architecture of Operations! 😊",
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e8cc0c_114d5241",
+        "filename": "src/compiler/turboshaft/deopt-data.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "nit: DCHECK_EQ? (same thing for the next 3 DCHECK)",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb406fe_5ccc8cff",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "Quite a few operations (BinopOp, OverflowCheckedBinopOp, ShiftOp, EqualOp, ComparisonOp) share multiple things: `OpProperties::Pure()`, `left()` and `right()`. I\u0027m wondering if it wouldn\u0027t be nicer to have then inherit from a common struct that would defined those methods. \nI think that this could also factorize some processing on those types of nodes in some passes, but I\u0027m not convinced (since there are no such passes yet...). So maybe it makes sense to ignore this remark until such passes are written (if ever)...",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 49
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cba4f09_33f8b9af",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this DCHECK being here: MakeNode doesn\u0027t really required that current_block is not null. In particular, when it\u0027s called from `ScheduleBuilder::ProcessOperation(const BranchOp\u0026 op)` to create the iftrue/iffalse nodes, those nodes aren\u0027t added to current_block, but to some other blocks.\nI would prefer instead to have this DCHECK in AddNode. Still, this would maybe be somewhat not perfect, because quite a few places of the code call MakeNode and then schedule-\u003eAddXXX, and by removing this DCHECK, we\u0027d be less protected against segfaults there... Maybe we should add some DCHECK_NOT_NULL(block) to all Schedule::AddXXX functions? (although you did put a DCHECK_NOT_NULL(current_block) before calling ProcessOperation in the main loop of Run(), so maybe that\u0027s enough)",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b885fcd_c7738389",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "Is this int32_t correct?",
+      "range": {
+        "startLine": 568,
+        "startChar": 54,
+        "endLine": 568,
+        "endChar": 61
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f40d89_d62e109c",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "This constant is only used in BuildStateValues if I\u0027m not mistaken. Maybe move its definition there?",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 47
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ac6b1c8_5511d052",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2022-04-12T18:05:35Z",
+      "side": 1,
+      "message": "Does this function work if size \u003e 32? It looks like this would be an issue because of the left-shifts. If it does indeed require that size \u003c\u003d 32, then maybe you could add a DCHECK? (this might be obvious from how this function is called, but I don\u0027t know what are the constraints on parameter_count/local_count/stack_count in TurboFan)",
+      "range": {
+        "startLine": 752,
+        "startChar": 40,
+        "endLine": 752,
+        "endChar": 52
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
