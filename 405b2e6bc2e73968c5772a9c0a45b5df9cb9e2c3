@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "310d8bed_9473a094",
+        "filename": "WATCHLISTS",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:08:11Z",
+      "side": 1,
+      "message": "please revert changes in this file",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742063cf_b83947f9",
+        "filename": "include/v8-version.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:08:11Z",
+      "side": 1,
+      "message": "please revert the changes in this file",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c617448_bf1bf886",
         "filename": "src/init/v8.cc",
         "patchSetId": 2
@@ -20,6 +66,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "439c7fd5_6304f752",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:08:11Z",
+      "side": 1,
+      "message": "let\u0027s keep this for now as well. The perfect solution would be to clean this up and in a separate way,\n\n\u003d\u003e Could you also add `|| FLAG_gdbjit` in the line above, so we\u0027re more ore less consistent?",
+      "parentUuid": "2c617448_bf1bf886",
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a36d02f6_e717632d",
         "filename": "src/logging/log.cc",
         "patchSetId": 2
@@ -31,6 +95,30 @@
       "writtenOn": "2022-04-12T08:02:33Z",
       "side": 1,
       "message": "let\u0027s drop this and make it always return true for all subclasses for CodeEventLogger.\n\nI think the Logger is the only one that conditionally returns true for `is_listening_to_code_events()` and thus (more or less accidentally) drives the rest.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b77c6d86_446eb29e",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T08:08:11Z",
+      "side": 1,
+      "message": "Sorry, missed reading the class first \u003d\u003e let\u0027s turn them into DCHECKs",
+      "parentUuid": "a36d02f6_e717632d",
       "range": {
         "startLine": 212,
         "startChar": 0,
