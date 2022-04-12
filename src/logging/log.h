@@ -123,6 +123,9 @@ class Logger : public CodeEventListener {
   // Acquires resources for logging if the right flags are set.
   bool SetUp(Isolate* isolate);
 
+  // Additional steps taken after the logger has been set up.
+  bool PostSetup(Isolate* isolate);
+
   // Frees resources acquired in SetUp.
   // When a temporary file is used for the log, returns its stream descriptor,
   // leaving the file open.
@@ -261,9 +264,7 @@ class Logger : public CodeEventListener {
 
   V8_EXPORT_PRIVATE bool is_logging();
 
-  bool is_listening_to_code_events() override {
-    return is_logging() || jit_logger_ != nullptr;
-  }
+  bool is_listening_to_code_events() override { return is_logging(); }
 
   void LogExistingFunction(Handle<SharedFunctionInfo> shared,
                            Handle<AbstractCode> code);
@@ -428,6 +429,8 @@ class V8_EXPORT_PRIVATE CodeEventLogger : public CodeEventListener {
                                  Handle<SharedFunctionInfo> sfi,
                                  const char* reason) override {}
   void WeakCodeClearEvent() override {}
+
+  bool is_listening_to_code_events() override { return true; }
 
  protected:
   Isolate* isolate_;
