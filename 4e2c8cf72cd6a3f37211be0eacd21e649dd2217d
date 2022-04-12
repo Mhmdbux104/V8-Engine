@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9238eb6_3ef23b8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-12T09:13:58Z",
+      "side": 1,
+      "message": "Victor, WDYT about this? Reminds me a bit of our discussion about using hashmaps for tagged\u003c-\u003euntagged, with the exception that these are bounded to NumRoots and expected to stay small.",
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
