@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95b10fa9_c4b87086",
+        "filename": "src/base/iterator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T07:56:24Z",
+      "side": 1,
+      "message": "Sure, `Reversed(T\u0026\u0026)` would work. But it wouldn\u0027t be safe when we\u0027re dealing with an actual temporary container. Say we have\n\n  std::vector\u003cint\u003e foo()\n  \nand then we do\n\n  for (int x: Reversed(foo()) { ... }\n  \nSince the result of `foo()` is a nested temporary, the range-based for loop won\u0027t keep it alive and we would access invalid iterators. On the other hand, `for (int x: foo()) { ... }` works and is safe. That\u0027s why I only added the overload in the case of iterator_range, where it is safe because iterator_range doesn\u0027t manage memory itself.",
+      "parentUuid": "14e11b75_4e0f75a4",
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e9aa37d_9d689f8a",
         "filename": "src/base/small-vector.h",
         "patchSetId": 19
@@ -149,6 +167,30 @@
       "side": 1,
       "message": "I think that implicit conversion is very dangerous, since `base::Vector` is a \"view\" to existing memory, whereas `base::SmallVector` holds a copy of the data. So if you accidentally trigger this conversion, you lose performance and correctness.\nAlso, the style guide is very explicit (ha!) about this: https://google.github.io/styleguide/cppguide.html#Implicit_Conversions",
       "parentUuid": "8668d8e2_56ed45c1",
+      "range": {
+        "startLine": 55,
+        "startChar": 49,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6781e848_2cb7547e",
+        "filename": "src/base/small-vector.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T07:56:24Z",
+      "side": 1,
+      "message": "True, I was only thinking copy initialization\n\n  base::SmallVector a \u003d some_base_vector;\n\nToo bad C++ can\u0027t distinguish this from implicit conversion in function arguments. Anyhow, I agree with you and I\u0027ll change it.",
+      "parentUuid": "37f7ff74_744862c7",
       "range": {
         "startLine": 55,
         "startChar": 49,
@@ -400,6 +442,30 @@
       "side": 1,
       "message": "Oh, I see. So this comes back to \"should we really use structs for this?\". Do you have a sense for how bad the code would become if we make operations classes, with fields and getters and setters?",
       "parentUuid": "f51768ad_79439917",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 29
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5aca337_5ea8cca8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-12T07:56:24Z",
+      "side": 1,
+      "message": "Everything gets way more verbose and I don\u0027t see an actual benefit of adding getters and setters. I think operations are really structs in spirit, they don\u0027t have much logic and are just a collection of inputs and options.",
+      "parentUuid": "6e990a9a_7dc51d8c",
       "range": {
         "startLine": 227,
         "startChar": 0,
