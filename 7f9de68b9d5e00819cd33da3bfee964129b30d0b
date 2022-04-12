@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50581c68_fe35477a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-12T14:43:19Z",
+      "side": 1,
+      "message": "Sgtm.\nI added a call to `VerifyTop` to the top of `NewSpace::EnsureAllocation` to verify the previous LAB. There are already calls to it after setting a new LAB.\n`VerifyTop` is not called for `PagedSpace` but that is also the case now.\nThis also allowed me to devirtualize this method.",
+      "parentUuid": "c55000a0_bc499a22",
+      "range": {
+        "startLine": 695,
+        "startChar": 15,
+        "endLine": 695,
+        "endChar": 24
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "481d36b5_6bd0192b",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "IMHO we could just have this DCHECK in the slow path. That should be good enough.",
       "parentUuid": "481d36b5_6bd0192b",
+      "range": {
+        "startLine": 708,
+        "startChar": 15,
+        "endLine": 708,
+        "endChar": 35
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab030b39_021ef1f9",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-12T14:43:19Z",
+      "side": 1,
+      "message": "Sg. I moved this DCHECK to `EnsureAllocation` both before and after allocating a new LAB.",
+      "parentUuid": "969c95f9_cd1e1ce5",
       "range": {
         "startLine": 708,
         "startChar": 15,
@@ -159,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e5ce68_ff16f0a8",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-12T14:43:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d53c653_c2a1b0a1",
+      "range": {
+        "startLine": 552,
+        "startChar": 15,
+        "endLine": 552,
+        "endChar": 38
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5993f3c0_312a56b2",
@@ -172,6 +244,30 @@
       "writtenOn": "2022-04-11T15:51:52Z",
       "side": 1,
       "message": "It turns out this was the real difference between the slow paths of NewSpace and PagedSpace. The rest is pretty much identical. The refactoring in this CL essentially makes this method the barrier for the slow path as everything else can be inlined.",
+      "range": {
+        "startLine": 557,
+        "startChar": 15,
+        "endLine": 557,
+        "endChar": 31
+      },
+      "revId": "7f9de68b9d5e00819cd33da3bfee964129b30d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816dfc78_6f3ef0c2",
+        "filename": "src/heap/spaces.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-12T14:43:19Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "5993f3c0_312a56b2",
       "range": {
         "startLine": 557,
         "startChar": 15,
