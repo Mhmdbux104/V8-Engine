@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfeabfc_a3818fed",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T14:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b7a72e4_97a96f18",
+      "range": {
+        "startLine": 2046,
+        "startChar": 0,
+        "endLine": 2046,
+        "endChar": 32
+      },
+      "revId": "997b210617b0a864e0767b5f0a2aa0437375ed07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3491c4_734b03a5",
@@ -84,6 +108,24 @@
       "writtenOn": "2022-04-12T13:09:21Z",
       "side": 1,
       "message": "let\u0027s move the wasm part also into PostSetup method, seems cleaner to me",
+      "revId": "997b210617b0a864e0767b5f0a2aa0437375ed07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d72b0eb1_85681296",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T14:20:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3491c4_734b03a5",
       "revId": "997b210617b0a864e0767b5f0a2aa0437375ed07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
