@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d546e8_f40ffb17",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4285ef_d63dd724",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "310d8bed_9473a094",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad429cdf_a984a536",
+        "filename": "WATCHLISTS",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310d8bed_9473a094",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 35
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "742063cf_b83947f9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-12T08:08:11Z",
       "side": 1,
       "message": "please revert the changes in this file",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 27
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2156042d_f8a0df81",
+        "filename": "include/v8-version.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "742063cf_b83947f9",
       "range": {
         "startLine": 13,
         "startChar": 0,
@@ -101,6 +173,24 @@
       "side": 1,
       "message": "let\u0027s keep this for now as well. The perfect solution would be to clean this up and in a separate way,\n\n\u003d\u003e Could you also add `|| FLAG_gdbjit` in the line above, so we\u0027re more ore less consistent?",
       "parentUuid": "2c617448_bf1bf886",
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db4a9a4_7014b27c",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439c7fd5_6304f752",
       "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +242,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de071f6d_d5b555cb",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T11:30:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36d02f6_e717632d",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af41a7e9_f6dd1d0a",
@@ -165,6 +279,30 @@
       "writtenOn": "2022-04-12T08:02:33Z",
       "side": 1,
       "message": "let\u0027s make the etw handler completely independent of the rest, so you don\u0027t have to remove any existing jit lgoger.\n\nIf CodeEventHandler::is_listening_to_code_events always returns true, you no longer need to make Logger::is_listening_to_code_events depend on whether jit_logger_ is set or not.",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2020,
+        "endChar": 7
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d6dcba2_cbfdf3bd",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1232049
+      },
+      "writtenOn": "2022-04-12T11:30:09Z",
+      "side": 1,
+      "message": "So we are OK with not calling RemoveCodeEventListener at all?",
+      "parentUuid": "af41a7e9_f6dd1d0a",
       "range": {
         "startLine": 2017,
         "startChar": 0,
