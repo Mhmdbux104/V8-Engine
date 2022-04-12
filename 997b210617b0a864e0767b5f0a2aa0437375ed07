@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7a72e4_97a96f18",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T13:09:21Z",
+      "side": 1,
+      "message": "This is a change from the previous behavior, probably this should be guarded behind `isolate-\u003ecode_event_dispatcher()-\u003eIsListeningToCodeEvents()`",
+      "range": {
+        "startLine": 2046,
+        "startChar": 0,
+        "endLine": 2046,
+        "endChar": 32
+      },
+      "revId": "997b210617b0a864e0767b5f0a2aa0437375ed07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3491c4_734b03a5",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2047,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T13:09:21Z",
+      "side": 1,
+      "message": "let\u0027s move the wasm part also into PostSetup method, seems cleaner to me",
+      "revId": "997b210617b0a864e0767b5f0a2aa0437375ed07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

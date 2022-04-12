@@ -311,6 +311,30 @@
       },
       "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ffde53d_b8ab5bbf",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T13:09:21Z",
+      "side": 1,
+      "message": "This would only be relevant at the CodeEventDispatcher level, not or CodeEventLogger, whenever you end up in a CodeEventLogger method, you know you\u0027ll have to emit code events anyway.",
+      "parentUuid": "9d6dcba2_cbfdf3bd",
+      "range": {
+        "startLine": 2017,
+        "startChar": 0,
+        "endLine": 2020,
+        "endChar": 7
+      },
+      "revId": "405b2e6bc2e73968c5772a9c0a45b5df9cb9e2c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
