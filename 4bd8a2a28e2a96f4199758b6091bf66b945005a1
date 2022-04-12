@@ -16,6 +16,74 @@
       "message": "Thanks, Leszek!",
       "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29473ba6_793084f9",
+        "filename": "src/maglev/maglev-code-generator.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T05:44:05Z",
+      "side": 1,
+      "message": "Might be time to update this TODO",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c53eca_7d7438fd",
+        "filename": "src/maglev/maglev-compilation-unit.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T05:44:05Z",
+      "side": 1,
+      "message": "nit: the underlying name is `stack_value_repr_`, why not keep it for accessors? `stack_value_repr()` / `push_stack_value_repr(r)`",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cf3510_3e3db130",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T05:44:05Z",
+      "side": 1,
+      "message": "nit: This comment just repeats the following code. More helpful would be 1) why? 2) what\u0027s \u0027revalidate tail\u0027 (can we find a better name for the new method?).",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830b7391_48ae3f2d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-12T05:44:05Z",
+      "side": 1,
+      "message": "nit: Spell this out as ValueRepresentation?",
+      "revId": "4bd8a2a28e2a96f4199758b6091bf66b945005a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
