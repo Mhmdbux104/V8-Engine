@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf92a003_e5e3bf1d",
+        "filename": "src/builtins/builtins-shadowrealm-gen.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T09:19:44Z",
+      "side": 1,
+      "message": "I don\u0027t think we should create a bound function here, steps always points to a builtin, so we just have to do an additional indirection to go there.\n\nIs this ever user visible? If so it would have the \u0027bound \u0027prefix for the function name.\n\nThere are other examples of CreateBuiltinFunction our code (namely Promises), might be worth starting from that code.",
+      "range": {
+        "startLine": 330,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 62
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e421a0_76876553",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T09:19:44Z",
+      "side": 1,
+      "message": "unrelated nit: just realized we technically don\u0027t have to create two hasher functions here, instead we could reuse the first one by calling `module_to_specifier_map.hash_function()`",
+      "range": {
+        "startLine": 681,
+        "startChar": 43,
+        "endLine": 681,
+        "endChar": 67
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "808a02e9_bef0efb1",
         "filename": "src/d8/d8.cc",
         "patchSetId": 16
@@ -99,6 +145,52 @@
         "startChar": 30,
         "endLine": 744,
         "endChar": 33
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c943f0_5ed23c63",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T09:19:44Z",
+      "side": 1,
+      "message": "nit: sorry, while we\u0027re at it let\u0027s rename `d` \u003d\u003e `data` which is not massively better, but at least gives minimal context :P",
+      "range": {
+        "startLine": 1329,
+        "startChar": 22,
+        "endLine": 1329,
+        "endChar": 23
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889ec2a1_87e78dc6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4525,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-12T09:19:44Z",
+      "side": 1,
+      "message": "as written above, I don\u0027t think this one is necessary since you basically just call the builtin but you never use it directly (only via wrapping bound function)\n\n(The shadow_realm_import_value_rejected function is fine though 👍)",
+      "range": {
+        "startLine": 4525,
+        "startChar": 22,
+        "endLine": 4525,
+        "endChar": 61
       },
       "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
