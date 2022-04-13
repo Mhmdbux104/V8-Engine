@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c23a636_d9936bac",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-13T08:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72a21fea_815a7c1f",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 56
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140a0cbb_c84b63f2",
@@ -189,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3ebc5d_a46a530a",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-13T08:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3827d3b8_c5bf240d",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 32
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85efdeac_164e6940",
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "I agree, but that\u0027s only an option as soon as TurboShaft is complete enough to handle the test suite. Until then, I don\u0027t really see an alternative to doing it like this.",
       "parentUuid": "85efdeac_164e6940",
+      "range": {
+        "startLine": 5,
+        "startChar": 10,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "a72db694937ca17b406b161eba26cc87c00c372a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b0fb33_ddc69c18",
+        "filename": "test/mjsunit/turboshaft/simple.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-13T08:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f21b9e09_85fef7d1",
       "range": {
         "startLine": 5,
         "startChar": 10,

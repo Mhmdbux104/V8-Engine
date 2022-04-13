@@ -343,6 +343,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "875225d6_e611ca34",
+        "filename": "src/compiler/turboshaft/deopt-data.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-13T08:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63fb1ef9_1920be44",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8fbf94e_66d4e29f",
@@ -403,6 +427,30 @@
       "side": 1,
       "message": "Operators are allocated in the graph zone, which I keep using for TurboShaft. If we re-visit this to save peak memory, this would indeed need to be copied.",
       "parentUuid": "5a0adf3a_3e4d8ac3",
+      "range": {
+        "startLine": 645,
+        "startChar": 36,
+        "endLine": 645,
+        "endChar": 59
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef2b98b_6474811b",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-13T08:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "75899798_6c3a57c6",
       "range": {
         "startLine": 645,
         "startChar": 36,
@@ -520,6 +568,30 @@
       "side": 1,
       "message": "It has been overwritten by adding the new operation, so this restores it.",
       "parentUuid": "dac2ff56_5ecd541d",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b118db50_8664ec78",
+        "filename": "src/compiler/turboshaft/graph.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-13T08:00:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2812a96b_7c862ce8",
       "range": {
         "startLine": 50,
         "startChar": 6,
