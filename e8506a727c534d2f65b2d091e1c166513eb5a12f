@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df35fba2_32d24e03",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-13T11:44:46Z",
+      "side": 1,
+      "message": "I think Sathya had a plan to support super loads too (if a user class inherits from a valid JS_API_OBJECT and doesn\u0027t override the accessor, I think it should be fine).\n\nStill, I\u0027ll check with Marja if we want to have the TF inlining anyway, as we recently had an issue with another code in TF inlining super property access. I\u0027ll check for it and leave a TODO, since we don\u0027t have specific tests with it and megadom for now.",
+      "parentUuid": "4c3fc74f_2ba2b646",
+      "range": {
+        "startLine": 1045,
+        "startChar": 37,
+        "endLine": 1045,
+        "endChar": 58
+      },
+      "revId": "e8506a727c534d2f65b2d091e1c166513eb5a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02c749b4_c300c601",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 32
@@ -84,6 +108,30 @@
       "writtenOn": "2022-04-11T15:32:36Z",
       "side": 1,
       "message": "As far as I can see, these should be valid instance types in the range [FIRST_JS_API_OBJECT_TYPE, LAST_JS_API_OBJECT_TYPE]. We should check that or change the API to only specify offsets from FIRST_JS_API_OBJECT_TYPE.",
+      "range": {
+        "startLine": 2941,
+        "startChar": 72,
+        "endLine": 2941,
+        "endChar": 76
+      },
+      "revId": "e8506a727c534d2f65b2d091e1c166513eb5a12f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e27b6b8_fca2b8fb",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 32
+      },
+      "lineNbr": 2941,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-13T11:44:46Z",
+      "side": 1,
+      "message": "Good point, added validation in the API.",
+      "parentUuid": "dc406d4c_6cbb8bc3",
       "range": {
         "startLine": 2941,
         "startChar": 72,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c276edd_37fa140f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-13T11:44:46Z",
+      "side": 1,
+      "message": "@Tobias - added a non-copy-pasted version of the builtin that performs the signature check. Looks like the embedder IDs are not triggering megadom atm, still to understand why, so I haven\u0027t added the InstanceTypeCheck operator. WDYT if I do it as a follow-up CL, as the embedder types are off by default anyway?",
+      "revId": "593b4a6f030a4b60d40df285bd7f3373c8291740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
