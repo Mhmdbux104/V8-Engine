@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c05fc703_06dda38c",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "days is in both DateDurationRecord and TimeDurationRecord . If I do that we will have two days field in DurationRecord.\n\nOr do you think I should change it to\n```\nstruct DurationRecord {\n  double years;\n  double months;\n  double weeks;\n  TimeDurationRecord time_duration;\n}\n```\n?",
+      "parentUuid": "257c2aa4_4f2b23b8",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 21
+      },
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e6a1bc9_7fef4deb",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 9
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-12T00:39:14Z",
       "side": 1,
       "message": "What is this field used for? Didn\u0027t see any uses in this CL.",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 21
+      },
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef76a640_d7cf608a",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "It is returned by NanosecondsToDays() AO see step 4a, and step 18 of\n\nhttps://tc39.es/proposal-temporal/#sec-temporal-nanosecondstodays\n\nIt is then later used by RoundDuration step 6e after it got it from NanosecondsToDays() in step 6d. I have not put my implementation of RoundDuration() in any CL but I will add that when I need to implement RoundDuration later, probably in the CL which implement any of the \nTemporal.Duration.prototype.(round|total|toString)\nor  Temporal.(PlainDate|PlainTime|PlainDateTime|PlainYearMonth|ZonedDateTime).prototype.(since|until) methods or\n\n\nSee https://tc39.es/proposal-temporal/#sec-temporal-nanosecondstodays",
+      "parentUuid": "5e6a1bc9_7fef4deb",
       "range": {
         "startLine": 228,
         "startChar": 2,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e573e70_76a37352",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e293bd0_30d3975d",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ccaddc6_0bdc67ee",
@@ -94,6 +160,24 @@
       "writtenOn": "2022-04-12T00:39:14Z",
       "side": 1,
       "message": "I find this method confusing since it validates an implementation `TimeDurationRecord`, while its name is copied from the spec, where it actually returns a new Record.\n\nPlease rename this `ValidateTimeDurationRecord`, or fold the `IsValidDuration` check into a static factory method on `TimeDurationRecord`, e.g. `static Maybe\u003cTimeDurationRecord\u003e Create(double days, double hours, ...)`.",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb51584_34714b67",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccaddc6_0bdc67ee",
       "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9c6b43_038a33db",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "214505b7_84bfb3fb",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc7710bf_6c26c770",
@@ -128,6 +230,24 @@
       "writtenOn": "2022-04-12T00:39:14Z",
       "side": 1,
       "message": "Nit: I\u0027d find the default `operator\u003d` easier to read than the default copy constructor.",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e622abb_01976c45",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc7710bf_6c26c770",
       "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +277,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3afe3c4e_d25dab98",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "In temporal, Date/Time, to denote a particular instance of a time moment, are using int32_t with singular filed names. Duration (DateDuration,TimeDuration or Duration) are using 64-float (double) to denote a length of a time period are using double with plural field names. BalanceISODateTime is taking a date_time, not a duration as input. Therefore, the fields of it\u0027s input only hold int32_t.",
+      "parentUuid": "e611a0dd_c29a4354",
+      "range": {
+        "startLine": 1125,
+        "startChar": 26,
+        "endLine": 1125,
+        "endChar": 40
+      },
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbd0a282_662bd75f",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 9
@@ -168,6 +312,24 @@
       "writtenOn": "2022-04-12T00:39:14Z",
       "side": 1,
       "message": "So I see that `floor_divide` changed its signature to take two `int32`s. The coercion here for the double `duration.nanoseconds` should be checked to be in bounds. Isn\u0027t it very likely for it to be out of bounds, actually?",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac056f0_66093c47",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3663,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "you right right, let me change this.",
+      "parentUuid": "cbd0a282_662bd75f",
       "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caefbb97_aa3a2802",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3665,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0a609e_f03f51a0",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "173eb68f_377b2337",
@@ -202,6 +382,24 @@
       "writtenOn": "2022-04-12T00:39:14Z",
       "side": 1,
       "message": "To check my understanding, the `static_cast\u003cdouble\u003e` is okay because the intention is to truncate everything to `double`s, is that right?\n\nWhy does `nanoseconds-\u003eAsInt64() * sign` not have a `static_cast\u003cdouble\u003e`?",
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9171c53_7f61a1bc",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3914,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T22:36:09Z",
+      "side": 1,
+      "message": "Yes because that is for days and\nhttps://tc39.es/proposal-temporal/#sec-temporal-duration-records\na float64-representable integer\nwe should also cast, I missed that. Thanks for catching that.",
+      "parentUuid": "173eb68f_377b2337",
       "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
