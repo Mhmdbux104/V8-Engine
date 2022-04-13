@@ -1919,6 +1919,42 @@ Object Isolate::UnwindAndFindHandler() {
 
     StackFrame* frame = iter.frame();
 
+    if (frame->id() != StackFrameId::NO_ID &&
+        debug()->thread_local_.restart_frame_id_ == frame->id()) {
+      CHECK(!catchable_by_js);
+      CHECK(frame->is_java_script());
+
+      // printf("[isolate] Found the frame we need to restart!\n");
+      if (frame->is_optimized()) {
+        // printf("[isolate] Frame is optimized and marked for deopt, do the
+        // lazy throw thing!\n");
+        CHECK(frame->LookupCode().marked_for_deoptimization());
+        set_deoptimizer_lazy_throw(true);
+
+        // OptimizedFrame* js_frame = static_cast<OptimizedFrame*>(frame);
+        Code code = frame->LookupCode();
+        SafepointTable safepoints(this, frame->pc(), code);
+        int offset = safepoints.find_return_pc(
+            code.GetOffsetFromInstructionStart(this, frame->pc()));
+        // int offset = js_frame->LookupExceptionHandlerInTable(nullptr,
+        // nullptr); CHECK_GE(offset, 0); Compute the stack pointer from the
+        // frame pointer. This ensures that argument slots on the stack are
+        // dropped as returning would.
+        Address return_sp = frame->fp() +
+                            StandardFrameConstants::kFixedFrameSizeAboveFp -
+                            code.stack_slots() * kSystemPointerSize;
+        return FoundHandler(Context(), code.InstructionStart(this, frame->pc()),
+                            offset, code.constant_pool(), return_sp,
+                            frame->fp(), visited_frames);
+      }
+
+      debug()->thread_local_.restart_frame_id_ = StackFrameId::NO_ID;
+      Code code = FromCodeT(builtins()->code(Builtin::kFrameDropperTrampoline));
+      return FoundHandler(Context(), code.InstructionStart(), 0,
+                          code.constant_pool(), kNullAddress, frame->fp(),
+                          visited_frames);
+    }
+
     switch (frame->type()) {
       case StackFrame::ENTRY:
       case StackFrame::CONSTRUCT_ENTRY: {
