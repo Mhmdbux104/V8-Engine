@@ -340,6 +340,21 @@ Response V8Debugger::continueToLocation(
   }
 }
 
+bool V8Debugger::restartFrame(int targetContextGroupId, int callFrameOrdinal) {
+  DCHECK(isPaused());
+  DCHECK(targetContextGroupId);
+  m_targetContextGroupId = targetContextGroupId;
+
+  auto it = v8::debug::StackTraceIterator::Create(m_isolate, callFrameOrdinal);
+  if (it->Done()) return false;
+
+  const bool success = it->PrepareForRestart();
+  if (!success) return false;
+
+  continueProgram(targetContextGroupId);
+  return true;
+}
+
 bool V8Debugger::shouldContinueToCurrentLocation() {
   if (m_continueToLocationTargetCallFrames ==
       protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {
