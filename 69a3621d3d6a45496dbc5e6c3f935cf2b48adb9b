@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07326471_304abd04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2022-04-13T09:55:46Z",
+      "side": 1,
+      "message": "LGTM\n\nShould/Can we add a DCHECK to Constant::ToCode() and/or Constant::ToHeapObject() to check whether the LocalHeap is in the running state? That should turn that race into a DCHECK failure. Or do you think it\u0027s not worth it?",
+      "revId": "69a3621d3d6a45496dbc5e6c3f935cf2b48adb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
