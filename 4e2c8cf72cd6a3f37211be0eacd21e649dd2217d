@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85a1571a_db25ffac",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-13T07:37:03Z",
+      "side": 1,
+      "message": "I\u0027m intentionally using std::map because InterpreterFrameState is owned by the non-Zone maglev graph builder and it gets cleared / reset on ever basic block.",
+      "parentUuid": "ea74a894_2265facc",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 10
+      },
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5c16abf_158fb902",
         "filename": "src/maglev/maglev-interpreter-frame-state.h",
         "patchSetId": 1
@@ -118,6 +142,30 @@
       "writtenOn": "2022-04-12T09:39:33Z",
       "side": 1,
       "message": "In the SmiTag/Untag CL, I wanted to avoid a map for every MergePoint. How big do you think this map will be? Should we care about that?",
+      "range": {
+        "startLine": 505,
+        "startChar": 2,
+        "endLine": 505,
+        "endChar": 43
+      },
+      "revId": "4e2c8cf72cd6a3f37211be0eacd21e649dd2217d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8dcdde_0988c331",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-13T07:37:03Z",
+      "side": 1,
+      "message": "My assumption was \"small\" but we could compress it further by making it an ordered list of pairs or similar (since this map doesn\u0027t need fast lookup, just iterate + erase)",
+      "parentUuid": "e2c45526_dc09e2d7",
       "range": {
         "startLine": 505,
         "startChar": 2,
