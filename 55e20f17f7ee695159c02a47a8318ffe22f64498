@@ -392,6 +392,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eb6f33a_c5d0999c",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2022-04-13T17:42:17Z",
+      "side": 1,
+      "message": "I thought the call_descriptor doesn\u0027t include the callee, but 1 stands for the implicit receiver. Looks like I might be wrong, but in any case a named constant or comment for the `1` would demystify it. 😊",
+      "parentUuid": "c8fbf94e_66d4e29f",
+      "range": {
+        "startLine": 616,
+        "startChar": 24,
+        "endLine": 616,
+        "endChar": 25
+      },
+      "revId": "55e20f17f7ee695159c02a47a8318ffe22f64498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a0adf3a_3e4d8ac3",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 19
