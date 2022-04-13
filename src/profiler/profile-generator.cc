@@ -925,7 +925,7 @@ CpuProfilingResult CpuProfilesCollection::StartProfiling(
 
   for (const std::unique_ptr<CpuProfile>& profile : current_profiles_) {
     if ((profile->title() != nullptr && title != nullptr &&
-          strcmp(profile->title(), title) == 0) ||
+         strcmp(profile->title(), title) == 0) ||
         profile->id() == id) {
       // Ignore attempts to start profile with the same title or id
       current_profiles_semaphore_.Signal();
