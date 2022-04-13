@@ -212,7 +212,7 @@ class ValueDeserializer {
   /*
    * Deserializes a V8 object from the buffer.
    */
-  MaybeHandle<Object> ReadObject() V8_WARN_UNUSED_RESULT;
+  MaybeHandle<Object> ReadObjectWrapper() V8_WARN_UNUSED_RESULT;
 
   /*
    * Reads an object, consuming the entire buffer.
@@ -255,6 +255,8 @@ class ValueDeserializer {
   Maybe<T> ReadZigZag() V8_WARN_UNUSED_RESULT;
   Maybe<double> ReadDouble() V8_WARN_UNUSED_RESULT;
   Maybe<base::Vector<const uint8_t>> ReadRawBytes(size_t size)
+      V8_WARN_UNUSED_RESULT;
+  MaybeHandle<Object> ReadObject(bool throw_exception_if_failed = true)
       V8_WARN_UNUSED_RESULT;
 
   // Reads a string if it matches the one provided.
@@ -322,6 +324,7 @@ class ValueDeserializer {
   const bool supports_shared_values_;
   uint32_t version_ = 0;
   uint32_t next_id_ = 0;
+  bool version_13_broken_data_mode_ = false;
 
   // Always global handles.
   Handle<FixedArray> id_map_;
