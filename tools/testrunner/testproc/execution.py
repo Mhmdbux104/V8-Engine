@@ -5,8 +5,12 @@
 import collections
 import traceback
 
+from contextlib import contextmanager
+
 from . import base
 from ..local import pool
+from ..local import fuchsia_adapter
+from ..objects import output
 
 
 # Global function for multiprocessing, because pickling a static method doesn't
@@ -15,12 +19,15 @@ def run_job(job, process_context):
   return job.run(process_context)
 
 
+@contextmanager
 def create_process_context(result_reduction):
-  return ProcessContext(result_reduction)
+  with fuchsia_adapter.create_target() as (target, kernel_logger):
+    yield ProcessContext(result_reduction, target, kernel_logger)
 
 
 JobResult = collections.namedtuple('JobResult', ['id', 'result'])
-ProcessContext = collections.namedtuple('ProcessContext', ['result_reduction'])
+ProcessContext = collections.namedtuple(
+    'ProcessContext', ['result_reduction', 'target', 'kernel_logger'])
 
 
 class Job(object):
@@ -31,9 +38,20 @@ class Job(object):
     self.keep_output = keep_output
 
   def run(self, process_ctx):
-    output = self.cmd.execute()
+    # output = self.cmd.execute()
+    name = self.cmd.execute()
+    fuchsia_adapter.call_unittest(process_ctx.target, name, process_ctx.kernel_logger)
+    # Fake output. Need to get it from call above.
+    out = output.Output(
+      0,
+      False,
+      'Fake',
+      '',
+      0,
+      1.0
+    )
     reduction = process_ctx.result_reduction if not self.keep_output else None
-    result = self.outproc.process(output, reduction)
+    result = self.outproc.process(out, reduction)
     return JobResult(self.test_id, result)
 
 
