@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af043403_950a5654",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-13T11:38:00Z",
+      "side": 1,
+      "message": "We could, but I\u0027d prefer to do that separately (and for a bunch more strings).",
+      "parentUuid": "4d3f73e4_0ea8da06",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ef5eb0d_052efc95",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-04-13T08:34:37Z",
       "side": 1,
       "message": "What about preallocating the `Tag_string()`?",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdb4e90_2a9399b0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-13T11:38:00Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "5ef5eb0d_052efc95",
       "revId": "725be3faf984189255ba8139bde78e1184c5de55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8921147c_50739670",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-13T11:38:00Z",
+      "side": 1,
+      "message": "It is indeed needed for ambiguity reasons. Good point about the cast.\nTurns out for the case at hand I can construct a LookupIterator without separate PropertyKey.",
+      "parentUuid": "864cf246_33576569",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1243aa8_f9811d7d",
@@ -121,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5f2525_538c2416",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-13T11:38:00Z",
+      "side": 1,
+      "message": "Done. (I think that behavior is fine, but I\u0027m convinced by the argument that HasOwnProperty is preferable as a higher-level public API.)",
+      "parentUuid": "c1243aa8_f9811d7d",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "863c7e7d_550e9bdc",
@@ -134,6 +206,24 @@
       "writtenOn": "2022-04-13T08:34:37Z",
       "side": 1,
       "message": "What about DefineOwnPropertyIgnoreAttributes instead?\nYou probably want `defineProperty` semantics as opposed to `[[set]]`. AddDataProperty is something internal that\u0027s only supposed to be used by higher-level functions like DefineOwnPropertyIgnoreAttributes.",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df810c6c_141d16ee",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-13T11:38:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "863c7e7d_550e9bdc",
       "revId": "725be3faf984189255ba8139bde78e1184c5de55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -169,6 +259,24 @@
       "side": 1,
       "message": "At this point the object could be non-extensible.",
       "parentUuid": "8cd52c95_d065eb42",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8e2205_2a787c42",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-13T11:38:00Z",
+      "side": 1,
+      "message": "Causing a CHECK-triggered crash here would not give us actionable crash reports, and `if (result.is_null()) { return; } else { return; }` is obviously useless. Updated the comment to clarify.",
+      "parentUuid": "b6a209c6_c8f6deb4",
       "revId": "725be3faf984189255ba8139bde78e1184c5de55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
