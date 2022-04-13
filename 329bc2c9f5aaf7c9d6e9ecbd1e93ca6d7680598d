@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165aaf28_0de33ec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-13T08:06:11Z",
+      "side": 1,
+      "message": "PTAL (merge to 10.0)",
+      "revId": "329bc2c9f5aaf7c9d6e9ecbd1e93ca6d7680598d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
