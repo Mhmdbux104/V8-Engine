@@ -37,6 +37,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d3f73e4_0ea8da06",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2993,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-13T08:34:37Z",
+      "side": 1,
+      "message": "What about preallocating the `WebAssembly` string and using that in a GetProperty call with Handle\u003cString\u003e?",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef5eb0d_052efc95",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3003,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-13T08:34:37Z",
+      "side": 1,
+      "message": "What about preallocating the `Tag_string()`?",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e069a9f_b9eb644b",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
@@ -54,6 +88,58 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "864cf246_33576569",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-13T08:34:37Z",
+      "side": 1,
+      "message": "This seems unnecessary indeed.",
+      "parentUuid": "1e069a9f_b9eb644b",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1243aa8_f9811d7d",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-13T08:34:37Z",
+      "side": 1,
+      "message": "This will return true for INTERCEPTORs and ACCESS_CHECK as well even if the property doesn\u0027t actually exist in userland. Not sure what you\u0027re expecting to happen in that case.\n\nI think HasOwnProperty is probably what you actually want.",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "863c7e7d_550e9bdc",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3031,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-13T08:34:37Z",
+      "side": 1,
+      "message": "What about DefineOwnPropertyIgnoreAttributes instead?\nYou probably want `defineProperty` semantics as opposed to `[[set]]`. AddDataProperty is something internal that\u0027s only supposed to be used by higher-level functions like DefineOwnPropertyIgnoreAttributes.",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cd52c95_d065eb42",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
@@ -65,6 +151,24 @@
       "writtenOn": "2022-04-13T08:04:18Z",
       "side": 1,
       "message": "How can this fail? Should we CHECK instead of quietly returning?",
+      "revId": "725be3faf984189255ba8139bde78e1184c5de55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a209c6_c8f6deb4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3034,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-13T08:34:37Z",
+      "side": 1,
+      "message": "At this point the object could be non-extensible.",
+      "parentUuid": "8cd52c95_d065eb42",
       "revId": "725be3faf984189255ba8139bde78e1184c5de55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
