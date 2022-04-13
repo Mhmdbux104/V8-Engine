@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1016492b_3a8f9160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-13T08:11:55Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51e8cc0c_114d5241",
@@ -117,6 +134,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a6b8062_f6b91578",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-13T08:11:55Z",
+      "side": 1,
+      "message": "It\u0027s a possibility. I didn\u0027t do it (yet) to keep things simple, and I\u0027m not quite convinced it will make things better. What I did instead was merge sufficiently similar operations like all the arithmetic binops into a single struct/opcode. The motivation for this is exactly to access things uniformly, simplifying some optimization passes.",
+      "parentUuid": "9eb406fe_5ccc8cff",
+      "range": {
+        "startLine": 446,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 49
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cba4f09_33f8b9af",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -128,6 +169,30 @@
       "writtenOn": "2022-04-12T18:05:35Z",
       "side": 1,
       "message": "I\u0027m not a fan of this DCHECK being here: MakeNode doesn\u0027t really required that current_block is not null. In particular, when it\u0027s called from `ScheduleBuilder::ProcessOperation(const BranchOp\u0026 op)` to create the iftrue/iffalse nodes, those nodes aren\u0027t added to current_block, but to some other blocks.\nI would prefer instead to have this DCHECK in AddNode. Still, this would maybe be somewhat not perfect, because quite a few places of the code call MakeNode and then schedule-\u003eAddXXX, and by removing this DCHECK, we\u0027d be less protected against segfaults there... Maybe we should add some DCHECK_NOT_NULL(block) to all Schedule::AddXXX functions? (although you did put a DCHECK_NOT_NULL(current_block) before calling ProcessOperation in the main loop of Run(), so maybe that\u0027s enough)",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a064f9_9dd6e964",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-13T08:11:55Z",
+      "side": 1,
+      "message": "I agree, this DCHECK doesn\u0027t make too much sense. I\u0027ll move the DCHECK to AddNode I think. Nullptr accesses crash quite reliably, so I don\u0027t think it\u0027s a big issue, adding the DCHECK is more about documentation in my opinion.",
+      "parentUuid": "3cba4f09_33f8b9af",
       "range": {
         "startLine": 89,
         "startChar": 2,
@@ -163,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1b30177_c6e71190",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-13T08:11:55Z",
+      "side": 1,
+      "message": "Oops, this could explain the bug I observed without pointer compression...\nGood catch, thanks!",
+      "parentUuid": "6b885fcd_c7738389",
+      "range": {
+        "startLine": 568,
+        "startChar": 54,
+        "endLine": 568,
+        "endChar": 61
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43f40d89_d62e109c",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -186,6 +275,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7bfcc81_4c3d9a88",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-13T08:11:55Z",
+      "side": 1,
+      "message": "good idea!",
+      "parentUuid": "43f40d89_d62e109c",
+      "range": {
+        "startLine": 711,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 47
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ac6b1c8_5511d052",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -197,6 +310,30 @@
       "writtenOn": "2022-04-12T18:05:35Z",
       "side": 1,
       "message": "Does this function work if size \u003e 32? It looks like this would be an issue because of the left-shifts. If it does indeed require that size \u003c\u003d 32, then maybe you could add a DCHECK? (this might be obvious from how this function is called, but I don\u0027t know what are the constraints on parameter_count/local_count/stack_count in TurboFan)",
+      "range": {
+        "startLine": 752,
+        "startChar": 40,
+        "endLine": 752,
+        "endChar": 52
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fe895d_6df08f4c",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-13T08:11:55Z",
+      "side": 1,
+      "message": "Apologies, this function really is a bit confusing. It allows arguments bigger than 32, but the `i` below will never exceed `kMaxStateValueInputCount`, because `size` is mutated as we process inputs...",
+      "parentUuid": "3ac6b1c8_5511d052",
       "range": {
         "startLine": 752,
         "startChar": 40,
