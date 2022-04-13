@@ -105,6 +105,24 @@
       "parentUuid": "084236aa_f857efec",
       "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c73861_da1039b5",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-13T16:07:58Z",
+      "side": 1,
+      "message": "The problem is currently in the spec the conversion conditions are NOT all the same but the conversion is also observable. It is not simple as a performance issue but spec violation if we perform extra conversion or miss a conversion.",
+      "parentUuid": "1e06db71_8b9872e2",
+      "revId": "2feb0485d9202c1776e7ef78ef990a81693f4094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
