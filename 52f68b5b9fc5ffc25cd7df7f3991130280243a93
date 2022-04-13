@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87371d6_d0b71a09",
+        "filename": "src/snapshot/snapshot-external.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:05:04Z",
+      "side": 1,
+      "message": "Leftover?",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5014cfc_f3d748b4",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:05:04Z",
+      "side": 1,
+      "message": "Suggestion: Move all these conditions into `ShouldVerifyChecksum(blob)`",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19175e7_f0b43770",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:05:04Z",
+      "side": 1,
+      "message": "q: Why the `\u003d\u003d Default` condition?",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f254091a_3d56c85a",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2722,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:05:04Z",
+      "side": 1,
+      "message": "Why the FlagScope? Other tests simply change the flag value, my understanding is that tests are one-per-process anyways.",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
