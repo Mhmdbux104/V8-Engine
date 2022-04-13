@@ -720,7 +720,9 @@ class JitLogger : public CodeEventLogger {
 };
 
 JitLogger::JitLogger(Isolate* isolate, JitCodeEventHandler code_event_handler)
-    : CodeEventLogger(isolate), code_event_handler_(code_event_handler) {}
+    : CodeEventLogger(isolate), code_event_handler_(code_event_handler) {
+  DCHECK_NOT_NULL(code_event_handler);
+}
 
 void JitLogger::LogRecordedBuffer(Handle<AbstractCode> code,
                                   MaybeHandle<SharedFunctionInfo> maybe_shared,
@@ -2012,9 +2014,8 @@ bool Logger::SetUp(Isolate* isolate) {
 
 #ifdef ENABLE_GDB_JIT_INTERFACE
   if (i::FLAG_gdbjit) {
-    auto code_event_handler = i::GDBJITInterface::EventHandler;
-    DCHECK_NOT_NULL(code_event_handler);
-    gdb_jit_logger_ = std::make_unique<JitLogger>(isolate, code_event_handler);
+    gdb_jit_logger_ =
+        std::make_unique<JitLogger>(isolate, i::GDBJITInterface::EventHandler);
     AddCodeEventListener(gdb_jit_logger_.get());
     CHECK(isolate->code_event_dispatcher()->IsListeningToCodeEvents());
   }
@@ -2022,9 +2023,8 @@ bool Logger::SetUp(Isolate* isolate) {
 
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
   if (i::FLAG_enable_system_instrumentation) {
-    auto code_event_handler = i::ETWJITInterface::EventHandler;
-    DCHECK_NOT_NULL(code_event_handler);
-    etw_jit_logger_ = std::make_unique<JitLogger>(isolate, code_event_handler);
+    etw_jit_logger_ =
+        std::make_unique<JitLogger>(isolate, i::ETWJITInterface::EventHandler);
     AddCodeEventListener(etw_jit_logger_.get());
     CHECK(isolate->code_event_dispatcher()->IsListeningToCodeEvents());
   }
