@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6883aa7d_d3c50d29",
+        "filename": "src/snapshot/snapshot-external.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-13T19:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d87371d6_d0b71a09",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5014cfc_f3d748b4",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-04-13T06:05:04Z",
       "side": 1,
       "message": "Suggestion: Move all these conditions into `ShouldVerifyChecksum(blob)`",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ee6ea7_8d6473b9",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-13T19:35:12Z",
+      "side": 1,
+      "message": "indeed, actually much cleaner that way.",
+      "parentUuid": "d5014cfc_f3d748b4",
       "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d30c484e_fb3cf046",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-13T19:35:12Z",
+      "side": 1,
+      "message": "You can pass in a separate snapshot [1] than the default one, which case I cannot easily identify whether it\u0027s been checked or not.\n\nI might add a atomic bool on the SnapshotData itself in a next step, which would have this a bit more configurable (chrome could do this once per instance or so)\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api.cc;l\u003d8598?q\u003dset_snapshot_blob\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "d19175e7_f0b43770",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f254091a_3d56c85a",
         "filename": "test/cctest/test-serialize.cc",
         "patchSetId": 7
@@ -65,6 +119,24 @@
       "writtenOn": "2022-04-13T06:05:04Z",
       "side": 1,
       "message": "Why the FlagScope? Other tests simply change the flag value, my understanding is that tests are one-per-process anyways.",
+      "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dde79865_1f39d3f6",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2722,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-13T19:35:12Z",
+      "side": 1,
+      "message": "actually true",
+      "parentUuid": "f254091a_3d56c85a",
       "revId": "52f68b5b9fc5ffc25cd7df7f3991130280243a93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
