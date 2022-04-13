@@ -16,6 +16,108 @@
       "message": "PTAL again, changed to be a control node and the dead block merging we discussed.\n\nAlternative design: Keep EagerDeopt nodes to avoid adding eager deopts to control nodes, and introduce a more general Abort/Unreachable control node.",
       "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57a5887_565c0b11",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:23:38Z",
+      "side": 1,
+      "message": "\u0027Resolve pointers\u0027 doesn\u0027t mean much to me and the impl also doesn\u0027t help at first glance - please add a more verbose comment next to the method.\n\nAlso, this comment doesn\u0027t seem so useful, same below ;)",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadd52a0_33907719",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:23:38Z",
+      "side": 1,
+      "message": "Suggestion: a named predicate to clarify what we\u0027re actually asking. (Ah I just saw my previous comment on this, was wondering whether I\u0027d sent it - I still think a named predicate would help understand what the condition means.)",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32c8ddc_ec2c0342",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:23:38Z",
+      "side": 1,
+      "message": "Should we `else { check(!iscontrol); }` here? Just to guard against possible future control node additions",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e9ecb67_448614bb",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:23:38Z",
+      "side": 1,
+      "message": "suggestion: a named constant for this nullptr so we can easily find related uses.",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3938bc86_d8c93d75",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:23:38Z",
+      "side": 1,
+      "message": "Base is unused (and stale)",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89943d3_ae8a2f8b",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-13T06:23:38Z",
+      "side": 1,
+      "message": "Did you keep the same print syntax as Return on purpose?",
+      "revId": "dbd3d88a23921d3e7bac65af12448a37dcc1ff38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
