@@ -1936,7 +1936,7 @@ void BaselineCompiler::VisitJumpLoop() {
     __ LoadWord16FieldZeroExtend(
         osr_urgency_and_install_target, osr_urgency_and_install_target,
         BytecodeArray::kOsrUrgencyAndInstallTargetOffset);
-    int loop_depth = iterator().GetImmediateOperand(1);
+    int loop_depth = iterator().GetJumpLoopNestingLevel();
     __ JumpIfImmediate(Condition::kUnsignedLessThanEqual,
                        osr_urgency_and_install_target, loop_depth,
                        &osr_not_armed, Label::kNear);
