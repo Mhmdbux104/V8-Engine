@@ -16,6 +16,23 @@
       "message": "Camillo, PTAL",
       "revId": "b709d13789f8d001680e8ffac4bc3acb8dc2942d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe3aea1_fa27682a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-14T09:53:39Z",
+      "side": 1,
+      "message": "I\u0027ve just had a look at our styleguide and technically we don\u0027t allow static variables with complex members [1].\n\nYou could use the same approach as the PerfJitLogger and just rely on the static variables being per process. Your perf_output_handle_process_map will likely only contain one entry.\n\n[1] https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables",
+      "revId": "b709d13789f8d001680e8ffac4bc3acb8dc2942d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
