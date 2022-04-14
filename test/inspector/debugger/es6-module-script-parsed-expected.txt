@@ -15,7 +15,8 @@ Running test: testLoadedModulesOnDebuggerEnable
         length : 39
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL : 
+        sha256Hash : 2d91bcfe883a9f0a8da29373a3160d8ddc04ba4bc50f048a2cd1d80b9057ac03
+        sourceMapURL :
         startColumn : 0
         startLine : 0
         url : module1.js
@@ -37,7 +38,8 @@ Running test: testScriptEventsWhenDebuggerIsEnabled
         length : 39
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL : 
+        sha256Hash : 2d91bcfe883a9f0a8da29373a3160d8ddc04ba4bc50f048a2cd1d80b9057ac03
+        sourceMapURL :
         startColumn : 0
         startLine : 0
         url : module2.js
@@ -56,7 +58,7 @@ Running test: testScriptEventsWhenDebuggerIsEnabled
         length : 1
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL : 
+        sourceMapURL :
         startColumn : 0
         startLine : 0
         url : module-with-syntax-error-2.js

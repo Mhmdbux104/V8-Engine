@@ -1615,6 +1615,7 @@ void V8DebuggerAgentImpl::didParseSource(
   String16 scriptURL = script->sourceURL();
   String16 embedderName = script->embedderName();
   String16 scriptLanguage = getScriptLanguage(*script);
+
   Maybe<int> codeOffset;
   std::unique_ptr<protocol::Debugger::DebugSymbols> debugSymbols;
 #if V8_ENABLE_WEBASSEMBLY

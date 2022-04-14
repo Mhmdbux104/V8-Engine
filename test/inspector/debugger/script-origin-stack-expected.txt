@@ -2,7 +2,7 @@ Debugger.scriptParsed.stackTrace should contain only one frame
 {
     method : Debugger.scriptParsed
     params : {
-        embedderName : 
+        embedderName :
         endColumn : 0
         endLine : 0
         executionContextId : <executionContextId>
@@ -13,15 +13,16 @@ Debugger.scriptParsed.stackTrace should contain only one frame
         length : 0
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL : 
+        sha256Hash : e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+        sourceMapURL :
         stackTrace : {
             callFrames : [
                 [0] : {
                     columnNumber : 17
-                    functionName : 
+                    functionName :
                     lineNumber : 0
                     scriptId : <scriptId>
-                    url : 
+                    url :
                 }
             ]
             parentId : {
@@ -30,6 +31,6 @@ Debugger.scriptParsed.stackTrace should contain only one frame
         }
         startColumn : 0
         startLine : 0
-        url : 
+        url :
     }
 }

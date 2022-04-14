@@ -4,7 +4,7 @@ scriptParsed
     scriptSource : function foo1(){}//# sourceURL=oneline.js<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 1
     executionContextId : <executionContextId>
@@ -15,7 +15,8 @@ scriptParsed
     length : 42
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 66f58105002935b534ddfbc8632e2df04b29285844ee9183e2ed2be6f7b27143
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : oneline.js
@@ -25,7 +26,7 @@ scriptParsed
     scriptSource : function foo2(){}//# sourceURL=oneline-without-nl.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 52
     endLine : 0
     executionContextId : <executionContextId>
@@ -36,7 +37,8 @@ scriptParsed
     length : 52
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 1f33d8ced60471b32d415285613429a55b17a657676e0d4ff149f205db07cbdc
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : oneline-without-nl.js
@@ -46,7 +48,7 @@ scriptParsed
     scriptSource : function foo3(){}<nl>//# sourceURL=twoline.js<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 2
     executionContextId : <executionContextId>
@@ -57,7 +59,8 @@ scriptParsed
     length : 43
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : e0b7d233605df0c24c3861f4c3640a5fed162429ddec7ab558f9ec8ba2b2c0ee
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : twoline.js
@@ -67,7 +70,7 @@ scriptParsed
     scriptSource : function foo4(){}<nl><nl>//# sourceURL=threeline.js<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 3
     executionContextId : <executionContextId>
@@ -78,7 +81,8 @@ scriptParsed
     length : 46
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 2965ae06f8e42e67c6963d7b49dd815bf9882d256a8082af9d49597a42bdfb07
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : threeline.js
@@ -88,7 +92,7 @@ scriptParsed
     scriptSource : function foo5(){}//# sourceMappingURL=oneline-map<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 1
     executionContextId : <executionContextId>
@@ -99,17 +103,18 @@ scriptParsed
     length : 50
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 56ab0de9f0c2d6fee787224481a1e5f267d8b7e5aabd36d8cc310dc2a1e257c7
     sourceMapURL : oneline-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo6(){}//# sourceMappingURL=oneline-without-nl-map
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 60
     endLine : 0
     executionContextId : <executionContextId>
@@ -120,17 +125,18 @@ scriptParsed
     length : 60
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 34d15ef441582d89c0d2b8ea298cf64b37edf40517074b25ff162400f3a94df2
     sourceMapURL : oneline-without-nl-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo7(){}<nl>//# sourceMappingURL=twoline-map<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 2
     executionContextId : <executionContextId>
@@ -141,17 +147,18 @@ scriptParsed
     length : 51
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 22d905833d8055541017ca2da954b8546415ee6b03673d8c9790d1be44cd6f08
     sourceMapURL : twoline-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo8(){}<nl><nl>//# sourceMappingURL=threeline-map<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 3
     executionContextId : <executionContextId>
@@ -162,17 +169,18 @@ scriptParsed
     length : 54
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 6208ed9da4f0bdfa59ca96b80d9d66dd4d20bafdd7ba1d7584c18cfbffad6adc
     sourceMapURL : threeline-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo9(){}//# sourceMappingURL=source-mapping-url-map<nl>//# sourceURL=source-url.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 27
     endLine : 1
     executionContextId : <executionContextId>
@@ -183,6 +191,7 @@ scriptParsed
     length : 88
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : ed2afada14f58739bcf96b6351ab177d6339e833c9d38775a1c8e79cc509bac4
     sourceMapURL : source-mapping-url-map
     startColumn : 0
     startLine : 0
@@ -193,7 +202,7 @@ scriptParsed
     scriptSource : function foo10(){}//# sourceURL=source-url.js<nl>//# sourceMappingURL=source-mapping-url-map
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 43
     endLine : 1
     executionContextId : <executionContextId>
@@ -204,6 +213,7 @@ scriptParsed
     length : 89
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : b426be395a00daeefa276382cad3205123b8e27d6705fbce2da954738f00f37a
     sourceMapURL : source-mapping-url-map
     startColumn : 0
     startLine : 0
@@ -214,7 +224,7 @@ scriptParsed
     scriptSource : function foo11(){}<nl>//# sourceURL=end1.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 21
     endLine : 1
     executionContextId : <executionContextId>
@@ -225,17 +235,18 @@ scriptParsed
     length : 40
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : ceda7fce6a1690b393f680ecee7eef909a17b31a2f4f89610232a6b472f14ab6
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : end1.js
 }
 scriptParsed
 {
-    scriptSource : function foo12(){}<nl>//# sourceURL=end2.js 
+    scriptSource : function foo12(){}<nl>//# sourceURL=end2.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 22
     endLine : 1
     executionContextId : <executionContextId>
@@ -246,7 +257,8 @@ scriptParsed
     length : 41
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 83439508c8bd1258f4cc1e116bc0ae4b402fb44b5a46b47326ce2645d31c990c
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : end2.js
@@ -256,7 +268,7 @@ scriptParsed
     scriptSource : function foo13(){}
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 18
     endLine : 0
     executionContextId : <executionContextId>
@@ -267,17 +279,18 @@ scriptParsed
     length : 18
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : b3de078634b27f3dfa5a14464e9bd81fa877768ca37bd8ad986d0c465798abf1
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo15(){}; eval("function foo14(){}//# sourceURL=eval.js")//# sourceURL=eval-wrapper.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 96
     endLine : 0
     executionContextId : <executionContextId>
@@ -288,7 +301,8 @@ scriptParsed
     length : 96
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : a651f6bf09b8de967919a011710d379fb8af8ab141d4d7d0176e6229a3635484
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : eval-wrapper.js
@@ -298,7 +312,7 @@ scriptParsed
     scriptSource : function foo14(){}//# sourceURL=eval.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 39
     endLine : 0
     executionContextId : <executionContextId>
@@ -309,7 +323,8 @@ scriptParsed
     length : 39
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 0dc076b4b3f54f30b981df5252a1902fb80e38dd1faf7dd623bd6973e8951a4f
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : eval.js
@@ -319,7 +334,7 @@ scriptParsed
     scriptSource : function foo16(){}<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 1
     executionContextId : <executionContextId>
@@ -330,17 +345,18 @@ scriptParsed
     length : 19
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : ade161c2f459762efcc41fcd62a397b8141241405daca9338e094645cb5da706
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo17(){}<nl><nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 2
     executionContextId : <executionContextId>
@@ -351,17 +367,18 @@ scriptParsed
     length : 20
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : e92077efc1de00232dc7bb43481e0a610c903723aa250c9a23197f46e03a616d
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo18(){}<nl><nl><nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 3
     executionContextId : <executionContextId>
@@ -372,17 +389,18 @@ scriptParsed
     length : 21
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 9dfe0b9f655835dce36f0d506eb31ef7e3e00d4a693d5c33bd3704ff065b1ee2
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo19(){}<nl><nl><nl><nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 4
     executionContextId : <executionContextId>
@@ -393,17 +411,18 @@ scriptParsed
     length : 22
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 22fa1aad7d91c994b74ce1cbc6462588346f42fef61dd5bcb1989b236dc92b08
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo1(){}//# sourceURL=oneline.js<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 1
     executionContextId : <executionContextId>
@@ -414,7 +433,8 @@ scriptParsed
     length : 42
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 66f58105002935b534ddfbc8632e2df04b29285844ee9183e2ed2be6f7b27143
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : oneline.js
@@ -424,7 +444,7 @@ scriptParsed
     scriptSource : function foo2(){}//# sourceURL=oneline-without-nl.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 52
     endLine : 0
     executionContextId : <executionContextId>
@@ -435,7 +455,8 @@ scriptParsed
     length : 52
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 1f33d8ced60471b32d415285613429a55b17a657676e0d4ff149f205db07cbdc
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : oneline-without-nl.js
@@ -445,7 +466,7 @@ scriptParsed
     scriptSource : function foo3(){}<nl>//# sourceURL=twoline.js<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 2
     executionContextId : <executionContextId>
@@ -456,7 +477,8 @@ scriptParsed
     length : 43
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : e0b7d233605df0c24c3861f4c3640a5fed162429ddec7ab558f9ec8ba2b2c0ee
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : twoline.js
@@ -466,7 +488,7 @@ scriptParsed
     scriptSource : function foo4(){}<nl><nl>//# sourceURL=threeline.js<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 3
     executionContextId : <executionContextId>
@@ -477,7 +499,8 @@ scriptParsed
     length : 46
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 2965ae06f8e42e67c6963d7b49dd815bf9882d256a8082af9d49597a42bdfb07
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : threeline.js
@@ -487,7 +510,7 @@ scriptParsed
     scriptSource : function foo5(){}//# sourceMappingURL=oneline-map<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 1
     executionContextId : <executionContextId>
@@ -498,17 +521,18 @@ scriptParsed
     length : 50
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 56ab0de9f0c2d6fee787224481a1e5f267d8b7e5aabd36d8cc310dc2a1e257c7
     sourceMapURL : oneline-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo6(){}//# sourceMappingURL=oneline-without-nl-map
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 60
     endLine : 0
     executionContextId : <executionContextId>
@@ -519,17 +543,18 @@ scriptParsed
     length : 60
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 34d15ef441582d89c0d2b8ea298cf64b37edf40517074b25ff162400f3a94df2
     sourceMapURL : oneline-without-nl-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo7(){}<nl>//# sourceMappingURL=twoline-map<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 2
     executionContextId : <executionContextId>
@@ -540,17 +565,18 @@ scriptParsed
     length : 51
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 22d905833d8055541017ca2da954b8546415ee6b03673d8c9790d1be44cd6f08
     sourceMapURL : twoline-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo8(){}<nl><nl>//# sourceMappingURL=threeline-map<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 3
     executionContextId : <executionContextId>
@@ -561,17 +587,18 @@ scriptParsed
     length : 54
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : 6208ed9da4f0bdfa59ca96b80d9d66dd4d20bafdd7ba1d7584c18cfbffad6adc
     sourceMapURL : threeline-map
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo9(){}//# sourceMappingURL=source-mapping-url-map<nl>//# sourceURL=source-url.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 27
     endLine : 1
     executionContextId : <executionContextId>
@@ -582,6 +609,7 @@ scriptParsed
     length : 88
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : ed2afada14f58739bcf96b6351ab177d6339e833c9d38775a1c8e79cc509bac4
     sourceMapURL : source-mapping-url-map
     startColumn : 0
     startLine : 0
@@ -592,7 +620,7 @@ scriptParsed
     scriptSource : function foo10(){}//# sourceURL=source-url.js<nl>//# sourceMappingURL=source-mapping-url-map
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 43
     endLine : 1
     executionContextId : <executionContextId>
@@ -603,6 +631,7 @@ scriptParsed
     length : 89
     scriptId : <scriptId>
     scriptLanguage : JavaScript
+    sha256Hash : b426be395a00daeefa276382cad3205123b8e27d6705fbce2da954738f00f37a
     sourceMapURL : source-mapping-url-map
     startColumn : 0
     startLine : 0
@@ -613,7 +642,7 @@ scriptParsed
     scriptSource : function foo11(){}<nl>//# sourceURL=end1.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 21
     endLine : 1
     executionContextId : <executionContextId>
@@ -624,17 +653,18 @@ scriptParsed
     length : 40
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : ceda7fce6a1690b393f680ecee7eef909a17b31a2f4f89610232a6b472f14ab6
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : end1.js
 }
 scriptParsed
 {
-    scriptSource : function foo12(){}<nl>//# sourceURL=end2.js 
+    scriptSource : function foo12(){}<nl>//# sourceURL=end2.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 22
     endLine : 1
     executionContextId : <executionContextId>
@@ -645,7 +675,8 @@ scriptParsed
     length : 41
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 83439508c8bd1258f4cc1e116bc0ae4b402fb44b5a46b47326ce2645d31c990c
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : end2.js
@@ -655,7 +686,7 @@ scriptParsed
     scriptSource : function foo13(){}
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 18
     endLine : 0
     executionContextId : <executionContextId>
@@ -666,17 +697,18 @@ scriptParsed
     length : 18
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : b3de078634b27f3dfa5a14464e9bd81fa877768ca37bd8ad986d0c465798abf1
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo15(){}; eval("function foo14(){}//# sourceURL=eval.js")//# sourceURL=eval-wrapper.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 96
     endLine : 0
     executionContextId : <executionContextId>
@@ -687,7 +719,8 @@ scriptParsed
     length : 96
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : a651f6bf09b8de967919a011710d379fb8af8ab141d4d7d0176e6229a3635484
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : eval-wrapper.js
@@ -697,7 +730,7 @@ scriptParsed
     scriptSource : function foo14(){}//# sourceURL=eval.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 39
     endLine : 0
     executionContextId : <executionContextId>
@@ -708,12 +741,13 @@ scriptParsed
     length : 39
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 0dc076b4b3f54f30b981df5252a1902fb80e38dd1faf7dd623bd6973e8951a4f
+    sourceMapURL :
     stackTrace : {
         callFrames : [
             [0] : {
                 columnNumber : 20
-                functionName : 
+                functionName :
                 lineNumber : 0
                 scriptId : <scriptId>
                 url : eval-wrapper.js
@@ -729,7 +763,7 @@ scriptFailedToParse
     scriptSource : {a:2:<nl>//# sourceURL=http://a.js
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 25
     endLine : 1
     executionContextId : <executionContextId>
@@ -739,7 +773,7 @@ scriptFailedToParse
     length : 31
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sourceMapURL :
     startColumn : 0
     startLine : 0
     url : http://a.js
@@ -749,7 +783,7 @@ scriptFailedToParse
     scriptSource : }//# sourceURL=failed.js<nl>//# sourceMappingURL=failed-map
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 31
     endLine : 1
     executionContextId : <executionContextId>
@@ -769,7 +803,7 @@ scriptParsed
     scriptSource : function foo16(){}<nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 1
     executionContextId : <executionContextId>
@@ -780,17 +814,18 @@ scriptParsed
     length : 19
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : ade161c2f459762efcc41fcd62a397b8141241405daca9338e094645cb5da706
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo17(){}<nl><nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 2
     executionContextId : <executionContextId>
@@ -801,17 +836,18 @@ scriptParsed
     length : 20
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : e92077efc1de00232dc7bb43481e0a610c903723aa250c9a23197f46e03a616d
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo18(){}<nl><nl><nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 3
     executionContextId : <executionContextId>
@@ -822,17 +858,18 @@ scriptParsed
     length : 21
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 9dfe0b9f655835dce36f0d506eb31ef7e3e00d4a693d5c33bd3704ff065b1ee2
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 scriptParsed
 {
     scriptSource : function foo19(){}<nl><nl><nl><nl>
 }
 {
-    embedderName : 
+    embedderName :
     endColumn : 0
     endLine : 4
     executionContextId : <executionContextId>
@@ -843,9 +880,10 @@ scriptParsed
     length : 22
     scriptId : <scriptId>
     scriptLanguage : JavaScript
-    sourceMapURL : 
+    sha256Hash : 22fa1aad7d91c994b74ce1cbc6462588346f42fef61dd5bcb1989b236dc92b08
+    sourceMapURL :
     startColumn : 0
     startLine : 0
-    url : 
+    url :
 }
 Remove script references and re-enable debugger.
