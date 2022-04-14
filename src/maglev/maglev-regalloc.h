@@ -25,14 +25,25 @@ class StraightForwardRegisterAllocator {
                                    Graph* graph);
   ~StraightForwardRegisterAllocator();
 
-  int stack_slots() const { return top_of_stack_; }
-
  private:
   std::vector<int> future_register_uses_[Register::kNumRegisters];
   ValueNode* register_values_[Register::kNumRegisters];
 
-  int top_of_stack_ = 0;
   RegList free_registers_ = kAllocatableGeneralRegisters;
+
+  struct SpillSlotInfo {
+    SpillSlotInfo(uint32_t offset, NodeIdT freed_at_position)
+        : offset(offset), freed_at_position(freed_at_position) {}
+    uint32_t offset;
+    NodeIdT freed_at_position;
+  };
+  struct SpillSlots {
+    int top = 0;
+    std::queue<SpillSlotInfo> free_slots;
+  };
+
+  SpillSlots untagged_;
+  SpillSlots tagged_;
 
   RegList used_registers() const {
     // Only allocatable registers should be free.
