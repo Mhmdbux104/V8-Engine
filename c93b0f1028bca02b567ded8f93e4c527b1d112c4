@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13eb1c1_54b0edb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T10:24:25Z",
+      "side": 1,
+      "message": "PTAL both -- this is definitely not fully functional yet, and there\u0027s no heuristics beyond \"has feedback\", hence the extra flag.",
+      "revId": "c93b0f1028bca02b567ded8f93e4c527b1d112c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
