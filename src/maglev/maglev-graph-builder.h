@@ -27,14 +27,19 @@ class MaglevGraphBuilder {
  public:
   explicit MaglevGraphBuilder(LocalIsolate* local_isolate,
                               MaglevCompilationUnit* compilation_unit,
-                              Graph* graph);
+                              Graph* graph, bool is_inline = false);
 
   void Build() {
-    for (iterator_.Reset(); !iterator_.done(); iterator_.Advance()) {
-      VisitSingleBytecode();
-      // TODO(v8:7700): Clean up after all bytecodes are supported.
-      if (found_unsupported_bytecode()) break;
+    DCHECK(!is_inline_);
+
+    StartPrologue();
+    for (int i = 0; i < parameter_count(); i++) {
+      SetArgument(i, AddNewNode<InitialValue>(
+                         {}, interpreter::Register::FromParameterIndex(i)));
     }
+    BuildRegisterFrameInitialisation();
+    EndPrologue();
+    BuildBody();
 
     // During InterpreterFrameState merge points, we might emit CheckedSmiTags
     // and add them unsafely to the basic blocks. This addition might break a
@@ -42,6 +47,19 @@ class MaglevGraphBuilder {
     // We revalidate this invariant here in all basic blocks.
     for (BasicBlock* block : *graph_) {
       block->nodes().RevalidateTail();
+    }
+  }
+
+  void StartPrologue();
+  void SetArgument(int i, ValueNode* value);
+  void BuildRegisterFrameInitialisation();
+  BasicBlock* EndPrologue();
+
+  void BuildBody() {
+    for (iterator_.Reset(); !iterator_.done(); iterator_.Advance()) {
+      VisitSingleBytecode();
+      // TODO(v8:7700): Clean up after all bytecodes are supported.
+      if (found_unsupported_bytecode()) break;
     }
   }
 
@@ -463,6 +481,7 @@ class MaglevGraphBuilder {
   void VisitBinarySmiOperation();
 
   void MergeIntoFrameState(BasicBlock* block, int target);
+  void MergeIntoInlinedReturnFrameState(BasicBlock* block);
   void BuildBranchIfTrue(ValueNode* node, int true_target, int false_target);
   void BuildBranchIfToBooleanTrue(ValueNode* node, int true_target,
                                   int false_target);
@@ -489,11 +508,17 @@ class MaglevGraphBuilder {
       } else if (interpreter::Bytecodes::Returns(bytecode) ||
                  interpreter::Bytecodes::UnconditionallyThrows(bytecode)) {
         predecessors_[iterator.next_offset()]--;
+        // Collect inline return jumps in the slot after the last bytecode.
+        if (is_inline_ && interpreter::Bytecodes::Returns(bytecode)) {
+          predecessors_[array_length - 1]++;
+        }
       }
       // TODO(leszeks): Also consider handler entries (the bytecode analysis)
       // will do this automatically I guess if we merge this into that.
     }
-    DCHECK_EQ(0, predecessors_[bytecode().length()]);
+    if (!is_inline_) {
+      DCHECK_EQ(0, predecessors_[bytecode().length()]);
+    }
   }
 
   int NumPredecessors(int offset) { return predecessors_[offset]; }
@@ -543,6 +568,8 @@ class MaglevGraphBuilder {
   MergePointInterpreterFrameState** merge_states_;
 
   InterpreterFrameState current_interpreter_frame_;
+
+  bool is_inline_;
 
   // Allow marking some bytecodes as unsupported during graph building, so that
   // we can test maglev incrementally.

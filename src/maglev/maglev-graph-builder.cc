@@ -4,12 +4,15 @@
 
 #include "src/maglev/maglev-graph-builder.h"
 
+#include "src/common/globals.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/heap-refs.h"
 #include "src/compiler/processed-feedback.h"
 #include "src/handles/maybe-handles-inl.h"
 #include "src/ic/handler-configuration-inl.h"
+#include "src/maglev/maglev-compilation-unit.h"
+#include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/name-inl.h"
@@ -35,23 +38,28 @@ int LoadSimpleFieldHandler(FieldIndex field_index) {
 
 MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
                                        MaglevCompilationUnit* compilation_unit,
-                                       Graph* graph)
+                                       Graph* graph, bool is_inline)
     : local_isolate_(local_isolate),
       compilation_unit_(compilation_unit),
       graph_(graph),
       iterator_(bytecode().object()),
-      jump_targets_(zone()->NewArray<BasicBlockRef>(bytecode().length())),
+      jump_targets_(zone()->NewArray<BasicBlockRef>(bytecode().length() +
+                                                    (is_inline ? 1 : 0))),
       // Overallocate merge_states_ by one to allow always looking up the
       // next offset.
       merge_states_(zone()->NewArray<MergePointInterpreterFrameState*>(
           bytecode().length() + 1)),
-      current_interpreter_frame_(*compilation_unit_) {
+      current_interpreter_frame_(*compilation_unit_),
+      is_inline_(is_inline) {
   memset(merge_states_, 0,
          bytecode().length() * sizeof(InterpreterFrameState*));
   // Default construct basic block refs.
   // TODO(leszeks): This could be a memset of nullptr to ..._jump_targets_.
   for (int i = 0; i < bytecode().length(); ++i) {
     new (&jump_targets_[i]) BasicBlockRef();
+  }
+  if (is_inline) {
+    new (&jump_targets_[bytecode().length()]) BasicBlockRef();
   }
 
   CalculatePredecessorCounts();
@@ -67,15 +75,25 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
         *compilation_unit_, offset, NumPredecessors(offset), liveness,
         &loop_info);
   }
+}
 
+void MaglevGraphBuilder::StartPrologue() {
   current_block_ = zone()->New<BasicBlock>(nullptr);
   block_offset_ = -1;
+}
 
-  for (int i = 0; i < parameter_count(); i++) {
-    interpreter::Register reg = interpreter::Register::FromParameterIndex(i);
-    current_interpreter_frame_.set(reg, AddNewNode<InitialValue>({}, reg));
-  }
+BasicBlock* MaglevGraphBuilder::EndPrologue() {
+  BasicBlock* first_block = CreateBlock<Jump>({}, &jump_targets_[0]);
+  MergeIntoFrameState(first_block, 0);
+  return first_block;
+}
 
+void MaglevGraphBuilder::SetArgument(int i, ValueNode* value) {
+  interpreter::Register reg = interpreter::Register::FromParameterIndex(i);
+  current_interpreter_frame_.set(reg, value);
+}
+
+void MaglevGraphBuilder::BuildRegisterFrameInitialisation() {
   // TODO(leszeks): Extract out a separate "incoming context/closure" nodes,
   // to be able to read in the machine register but also use the frame-spilled
   // slot.
@@ -106,9 +124,6 @@ MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
   for (; register_index < register_count(); register_index++) {
     StoreRegister(interpreter::Register(register_index), undefined_value);
   }
-
-  BasicBlock* first_block = CreateBlock<Jump>({}, &jump_targets_[0]);
-  MergeIntoFrameState(first_block, 0);
 }
 
 // TODO(v8:7700): Clean up after all bytecodes are supported.
@@ -625,9 +640,18 @@ void MaglevGraphBuilder::BuildCallFromRegisterList(
 
 void MaglevGraphBuilder::BuildCallFromRegisters(
     int argc_count, ConvertReceiverMode receiver_mode) {
+  // Indices and counts of operands on the bytecode.
+  const int kFirstArgumentOperandIndex = 1;
+  const int kReceiverOperandCount =
+      (receiver_mode == ConvertReceiverMode::kNullOrUndefined) ? 0 : 1;
+  const int kReceiverAndArgOperandCount = kReceiverOperandCount + argc_count;
+  const int kSlotOperandIndex =
+      kFirstArgumentOperandIndex + kReceiverAndArgOperandCount;
+
   DCHECK_LE(argc_count, 2);
   ValueNode* function = LoadRegisterTaggedValue(0);
   ValueNode* context = GetContext();
+  FeedbackSlot slot = GetSlotOperand(kSlotOperandIndex);
 
   int argc_count_with_recv = argc_count + 1;
   size_t input_count = argc_count_with_recv + Call::kFixedInputCount;
@@ -638,6 +662,115 @@ void MaglevGraphBuilder::BuildCallFromRegisters(
     undefined_constant =
         AddNewNode<RootConstant>({}, RootIndex::kUndefinedValue);
   }
+
+  const compiler::ProcessedFeedback& processed_feedback =
+      broker()->GetFeedbackForCall(compiler::FeedbackSource(feedback(), slot));
+  switch (processed_feedback.kind()) {
+    case compiler::ProcessedFeedback::kInsufficient:
+      EmitUnconditionalDeopt();
+      return;
+
+    case compiler::ProcessedFeedback::kCall: {
+      if (!FLAG_maglev_inlining) break;
+
+      const compiler::CallFeedback& call_feedback = processed_feedback.AsCall();
+      CallFeedbackContent content = call_feedback.call_feedback_content();
+      if (content != CallFeedbackContent::kTarget) break;
+
+      base::Optional<compiler::HeapObjectRef> maybe_target =
+          call_feedback.target();
+      if (!maybe_target.has_value()) break;
+
+      const compiler::HeapObjectRef& target = maybe_target.value();
+      if (!target.IsJSFunction()) break;
+
+      const compiler::JSFunctionRef& function = target.AsJSFunction();
+      // TODO(leszeks): Add dependencies on function feedback vector.
+      if (!function.object()->has_feedback_vector()) break;
+
+      // Finish the current block with a jump to the inlined function.
+      BasicBlockRef start_ref, end_ref;
+      BasicBlock* block = CreateBlock<JumpToInlined>({}, &start_ref);
+      ResolveJumpsToBlockAtOffset(block, block_offset_);
+
+      // Create a new compilation unite and graph builder for the inlined
+      // function.
+      MaglevCompilationUnit inner_unit(compilation_unit_->info(),
+                                       function.object());
+      MaglevGraphBuilder inner_graph_builder(local_isolate_, &inner_unit,
+                                             graph_, true);
+
+      // Manually create the prologue of the inner function graph, so that we
+      // can manually set up the arguments.
+      inner_graph_builder.StartPrologue();
+
+      int arg_index = 0;
+      int reg_count = argc_count_with_recv;
+      if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+        reg_count = argc_count;
+        inner_graph_builder.SetArgument(arg_index++, undefined_constant);
+      }
+      for (int i = 0; i < reg_count && i < inner_unit.parameter_count(); i++) {
+        inner_graph_builder.SetArgument(arg_index++,
+                                        LoadRegisterTaggedValue(i + 1));
+      }
+      for (; arg_index < inner_unit.parameter_count(); arg_index++) {
+        inner_graph_builder.SetArgument(arg_index, undefined_constant);
+      }
+      // TODO(leszeks): Also correctly set up the closure and context slots,
+      // instead of using InitialValue.
+      inner_graph_builder.BuildRegisterFrameInitialisation();
+      BasicBlock* inlined_prologue = inner_graph_builder.EndPrologue();
+
+      // Set the entry JumpToInlined to jump to the prologue block.
+      // TODO(leszeks): Passing start_ref to JumpToInlined creates a two-element
+      // linked list of refs. Consider adding a helper to explicitly
+      // set the target instead.
+      start_ref.SetToBlockAndReturnNext(inlined_prologue)
+          ->SetToBlockAndReturnNext(inlined_prologue);
+
+      // Build the inlined function body.
+      inner_graph_builder.BuildBody();
+
+      // All returns in the inlined body jump to a merge point one past the
+      // bytecode length (i.e. at offset bytecode.length()). Create a block at
+      // this fake offset and have it jump out of the inlined function, into a
+      // new block that we create which resumes execution of the outer function.
+      // TODO(leszeks): Wrap this up in a helper.
+      DCHECK_NULL(inner_graph_builder.current_block_);
+      inner_graph_builder.ProcessMergePoint(inner_unit.bytecode().length());
+      inner_graph_builder.StartNewBlock(inner_unit.bytecode().length());
+      BasicBlock* end_block =
+          inner_graph_builder.CreateBlock<JumpFromInlined>({}, &end_ref);
+      inner_graph_builder.ResolveJumpsToBlockAtOffset(
+          end_block, inner_unit.bytecode().length());
+
+      // Pull the returned accumulator value out of the inlined function's final
+      // merged return state.
+      current_interpreter_frame_.set_accumulator(
+          inner_graph_builder.current_interpreter_frame_.accumulator());
+
+      // Create a new block at our current offset, and resume execution. Do this
+      // manually to avoid trying to resolve any merges to this offset, which
+      // will have already been processed on entry to this visitor.
+      current_block_ =
+          zone()->New<BasicBlock>(zone()->New<MergePointInterpreterFrameState>(
+              *compilation_unit_, current_interpreter_frame_,
+              iterator_.current_offset(), 1, block, GetInLiveness()));
+      block_offset_ = iterator_.current_offset();
+      // Set the exit JumpFromInlined to jump to this resume block.
+      // TODO(leszeks): Passing start_ref to JumpFromInlined creates a
+      // two-element linked list of refs. Consider adding a helper to explicitly
+      // set the target instead.
+      end_ref.SetToBlockAndReturnNext(current_block_)
+          ->SetToBlockAndReturnNext(current_block_);
+      return;
+    }
+
+    default:
+      break;
+  }
+  // On fallthrough, create a generic call.
 
   Call* call = AddNewNode<Call>(input_count, receiver_mode, function, context);
   int arg_index = 0;
@@ -792,6 +925,28 @@ void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
   }
 }
 
+void MaglevGraphBuilder::MergeIntoInlinedReturnFrameState(
+    BasicBlock* predecessor) {
+  int target = bytecode().length();
+  if (merge_states_[target] == nullptr) {
+    DCHECK(!bytecode_analysis().IsLoopHeader(target));
+    const compiler::BytecodeLivenessState* liveness =
+        bytecode_analysis().GetInLivenessFor(iterator_.current_offset());
+
+    DCHECK(liveness->AccumulatorIsLive());
+    DCHECK_EQ(liveness->live_value_count(), 1);
+
+    // If there's no target frame state, allocate a new one.
+    merge_states_[target] = zone()->New<MergePointInterpreterFrameState>(
+        *compilation_unit_, current_interpreter_frame_, target,
+        NumPredecessors(target), predecessor, liveness);
+  } else {
+    // If there already is a frame state, merge.
+    merge_states_[target]->Merge(*compilation_unit_, current_interpreter_frame_,
+                                 predecessor, target);
+  }
+}
+
 void MaglevGraphBuilder::BuildBranchIfTrue(ValueNode* node, int true_target,
                                            int false_target) {
   BasicBlock* block = FinishBlock<BranchIfTrue>(next_offset(), {node},
@@ -839,7 +994,19 @@ MAGLEV_UNIMPLEMENTED_BYTECODE(SetPendingMessage)
 MAGLEV_UNIMPLEMENTED_BYTECODE(Throw)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ReThrow)
 void MaglevGraphBuilder::VisitReturn() {
-  FinishBlock<Return>(next_offset(), {GetAccumulatorTaggedValue()});
+  if (!is_inline_) {
+    FinishBlock<Return>(next_offset(), {GetAccumulatorTaggedValue()});
+    return;
+  }
+
+  // All inlined function returns instead jump to one past the end of the
+  // bytecode, where we'll later create a final basic block which resumes
+  // execution of the caller.
+  // TODO(leszeks): Consider shortcutting this Jump for cases where there is
+  // only one return and no need to merge return states.
+  BasicBlock* block =
+      FinishBlock<Jump>(next_offset(), {}, &jump_targets_[bytecode().length()]);
+  MergeIntoInlinedReturnFrameState(block);
 }
 MAGLEV_UNIMPLEMENTED_BYTECODE(ThrowReferenceErrorIfHole)
 MAGLEV_UNIMPLEMENTED_BYTECODE(ThrowSuperNotCalledIfHole)
