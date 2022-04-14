@@ -209,6 +209,7 @@ class V8_EXPORT_PRIVATE GCTracer {
     enum class Mode { None, Scavenger, Finalize };
 
     Mode mode;
+    const char* trace_event_name;
 
     // The timer used for a given GC type:
     // - GCScavenger: young generation GC

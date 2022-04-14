@@ -132,6 +132,7 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
   if (Heap::IsYoungGenerationCollector(collector)) {
     mode = Mode::Scavenger;
     type_timer = type_priority_timer = nullptr;
+    trace_event_name = "V8.GCScavenger";
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
     if (heap->incremental_marking()->IsStopped()) {
@@ -139,12 +140,16 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
       type_timer = counters->gc_compactor();
       type_priority_timer = in_background ? counters->gc_compactor_background()
                                           : counters->gc_compactor_foreground();
+      trace_event_name = type_timer->name();
+      DCHECK_EQ("V8.GCCompactor", std::string(trace_event_name));
     } else if (heap->ShouldReduceMemory()) {
       mode = Mode::None;
       type_timer = counters->gc_finalize_reduce_memory();
       type_priority_timer =
           in_background ? counters->gc_finalize_reduce_memory_background()
                         : counters->gc_finalize_reduce_memory_foreground();
+      trace_event_name = type_timer->name();
+      DCHECK_EQ("V8.GCFinalizeMCReduceMemory", std::string(trace_event_name));
     } else {
       if (heap->incremental_marking()->IsMarking() &&
           heap->incremental_marking()
@@ -152,9 +157,14 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
               ->IsPerContextMode()) {
         mode = Mode::None;
         type_timer = counters->gc_finalize_measure_memory();
+        trace_event_name = type_timer->name();
+        DCHECK_EQ("V8.GCFinalizeMCMeasureMemory",
+                  std::string(trace_event_name));
       } else {
         mode = Mode::Finalize;
         type_timer = counters->gc_finalize();
+        trace_event_name = type_timer->name();
+        DCHECK_EQ("V8.GCFinalizeMC", std::string(trace_event_name));
       }
       type_priority_timer = in_background ? counters->gc_finalize_background()
                                           : counters->gc_finalize_foreground();
