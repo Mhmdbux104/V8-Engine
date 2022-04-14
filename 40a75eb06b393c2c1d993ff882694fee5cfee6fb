@@ -39,6 +39,30 @@
       },
       "revId": "40a75eb06b393c2c1d993ff882694fee5cfee6fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a417914a_4e67e882",
+        "filename": "tools/profiling/linux-perf-d8.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-14T13:00:14Z",
+      "side": 1,
+      "message": "SG,\nI think we could simply just drop run-perf.sh, any fine-grained tweaking can be done directly here .\n\nI\u0027ll add forwarding arguments for --call-graph and --freq, and the ones provided in run-perf.sh",
+      "parentUuid": "5934586a_fda0dbf3",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "40a75eb06b393c2c1d993ff882694fee5cfee6fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
