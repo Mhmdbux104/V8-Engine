@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "df20aaacc4181171a62758827d1ca14c3da92c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44749ee_61d6aa75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-14T12:19:34Z",
+      "side": 1,
+      "message": "Landing this to check the shard variance over time afterwards. It\u0027s not ideal yet.",
+      "revId": "df20aaacc4181171a62758827d1ca14c3da92c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
