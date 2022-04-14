@@ -19,6 +19,7 @@
 #include "src/interpreter/interpreter.h"
 #include "src/objects/code.h"
 #include "src/tracing/trace-event.h"
+#include "src/utils/trace-osr.h"
 
 namespace v8 {
 namespace internal {
@@ -214,6 +215,9 @@ bool SmallEnoughForOSR(Isolate* isolate, JSFunction function) {
 void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
   SharedFunctionInfo shared = function.shared();
 
+  // Never lower urgency here.
+  DCHECK_GE(osr_urgency, shared.GetBytecodeArray(isolate).osr_urgency());
+
   if (V8_UNLIKELY(!FLAG_use_osr)) return;
   if (V8_UNLIKELY(!shared.IsUserJavaScript())) return;
   if (V8_UNLIKELY(shared.optimization_disabled())) return;
@@ -221,15 +225,7 @@ void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
   // We've passed all checks - bump the OSR urgency.
 
   BytecodeArray bytecode = shared.GetBytecodeArray(isolate);
-  if (V8_UNLIKELY(FLAG_trace_osr)) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(),
-           "[OSR - setting osr urgency. function: %s, old urgency: %d, new "
-           "urgency: %d]\n",
-           function.DebugNameCStr().get(), bytecode.osr_urgency(), osr_urgency);
-  }
-
-  DCHECK_GE(osr_urgency, bytecode.osr_urgency());  // Never lower urgency here.
+  TraceOsr::SetUrgency(isolate, function, bytecode, osr_urgency);
   bytecode.set_osr_urgency(osr_urgency);
 }
 
@@ -253,11 +249,7 @@ void TrySetOsrInstallTarget(Isolate* isolate, JSFunction function,
   if (V8_UNLIKELY(shared.optimization_disabled())) return;
 
   BytecodeArray bytecode = shared.GetBytecodeArray(isolate);
-  if (V8_UNLIKELY(FLAG_trace_osr)) {
-    PrintF(CodeTracer::Scope{isolate->GetCodeTracer()}.file(),
-           "[OSR - requesting install. function: %s, osr offset: %d]\n",
-           function.DebugNameCStr().get(), osr_offset.ToInt());
-  }
+  TraceOsr::RequestInstallation(isolate, function, osr_offset);
 
   bytecode.set_osr_install_target(osr_offset);
 }

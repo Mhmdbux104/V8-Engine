@@ -2121,6 +2121,8 @@ filegroup(
         "src/utils/ostreams.cc",
         "src/utils/ostreams.h",
         "src/utils/scoped-list.h",
+        "src/utils/trace-osr.cc",
+        "src/utils/trace-osr.h",
         "src/utils/utils-inl.h",
         "src/utils/utils.cc",
         "src/utils/utils.h",

@@ -61,6 +61,7 @@
 #include "src/parsing/scanner-character-streams.h"
 #include "src/snapshot/code-serializer.h"
 #include "src/utils/ostreams.h"
+#include "src/utils/trace-osr.h"
 #include "src/web-snapshot/web-snapshot.h"
 #include "src/zone/zone-list-inl.h"  // crbug.com/v8/8816
 
@@ -118,28 +119,6 @@ class CompilerTracer : public AllStatic {
     PrintTracePrefix(scope, "compiling method", shared, CodeKind::BASELINE);
     PrintF(scope.file(), " using Sparkplug");
     PrintTraceSuffix(scope);
-  }
-
-  static void TraceOptimizeOSR(Isolate* isolate, Handle<JSFunction> function,
-                               BytecodeOffset osr_offset,
-                               ConcurrencyMode mode) {
-    if (!FLAG_trace_osr) return;
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(),
-           "[OSR - started. function: %s, osr offset: %d, mode: %s]\n",
-           function->DebugNameCStr().get(), osr_offset.ToInt(), ToString(mode));
-  }
-
-  static void TraceOptimizeOSRUnavailable(Isolate* isolate,
-                                          Handle<JSFunction> function,
-                                          BytecodeOffset osr_offset,
-                                          ConcurrencyMode mode) {
-    if (!FLAG_trace_osr) return;
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(),
-           "[OSR - unavailable (failed or in progress). function: %s, osr "
-           "offset: %d, mode: %s]\n",
-           function->DebugNameCStr().get(), osr_offset.ToInt(), ToString(mode));
   }
 
   static void TraceCompilationStats(Isolate* isolate,
@@ -3408,13 +3387,12 @@ MaybeHandle<CodeT> Compiler::CompileOptimizedOSR(Isolate* isolate,
   Handle<BytecodeArray> bytecode(frame->GetBytecodeArray(), isolate);
   bytecode->reset_osr_urgency_and_install_target();
 
-  CompilerTracer::TraceOptimizeOSR(isolate, function, osr_offset, mode);
+  TraceOsr::AttemptOptimization(isolate, *function, osr_offset, mode);
   MaybeHandle<CodeT> result = GetOrCompileOptimized(
       isolate, function, mode, CodeKind::TURBOFAN, osr_offset, frame);
 
   if (result.is_null()) {
-    CompilerTracer::TraceOptimizeOSRUnavailable(isolate, function, osr_offset,
-                                                mode);
+    TraceOsr::CodeUnavailable(isolate, *function, osr_offset, mode);
   }
 
   return result;
@@ -3470,11 +3448,7 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
         OptimizedCodeCache::Insert(compilation_info);
         CompilerTracer::TraceCompletedJob(isolate, compilation_info);
         if (IsOSR(osr_offset)) {
-          if (FLAG_trace_osr) {
-            PrintF(CodeTracer::Scope{isolate->GetCodeTracer()}.file(),
-                   "[OSR - requesting install. function: %s, osr offset: %d]\n",
-                   function->DebugNameCStr().get(), osr_offset.ToInt());
-          }
+          TraceOsr::RequestInstallation(isolate, *function, osr_offset);
           shared->GetBytecodeArray(isolate).set_osr_install_target(osr_offset);
         } else {
           function->set_code(*compilation_info->code(), kReleaseStore);
