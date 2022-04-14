@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4cc0ca_5097caac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-14T07:29:58Z",
+      "side": 1,
+      "message": "Hey Jaro, Kim\n\nhere are two CLs that already add various tests for restart frame. The current prototype passes all 9. Some of them overlap a bit as I wrote them during development (and cleaned them up now).\n\nLet me know if there are any edge cases/scenarios you would also like tested. If you prefer we can also land these after the feature is actually implemented :)",
+      "revId": "d53686e7845ae643956803531e1377ee97bcf0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
