@@ -283,6 +283,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53cd9fdd_2cfae5c4",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:48:44Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s not the best term. The `kSignExtend` is supposed to indicate that we interpret the word64 as a signed number.",
+      "parentUuid": "09f733e1_31819b5b",
+      "range": {
+        "startLine": 480,
+        "startChar": 49,
+        "endLine": 480,
+        "endChar": 60
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1016defd_5b36e637",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 20
@@ -904,6 +928,30 @@
       "side": 1,
       "message": "From my understanding, Phi nodes are typically control-connected to the Loop or Merge node they belong to. That\u0027s why I\u0027m a bit confused why we can just connect this to start here.\n\nIf this really doesn\u0027t make a difference and we just need to connect it to anything, what do you think about adding a `dummy_control()` that nodes can attach to if they just need a dummy (the function could just return start).",
       "parentUuid": "9e781cfc_7b135207",
+      "range": {
+        "startLine": 698,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 39
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551dab00_c3a599d9",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:48:44Z",
+      "side": 1,
+      "message": "Since we are generating a schedule here directly, the control dependencies don\u0027t matter and are generally omitted. I copied the addition of the dummy control node from `RawMachineAssembler`, where it is necessary, because there, we use `NodeProperties::ChangeOp()`, which triggers `Verifier::VerifyNode()`. But here we actually don\u0027t, so we could also omit the control completely.",
+      "parentUuid": "a1552dd5_5d3fb61e",
       "range": {
         "startLine": 698,
         "startChar": 4,
