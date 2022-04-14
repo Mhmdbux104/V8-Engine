@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2e00ac_a8175fc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-14T14:37:25Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "370c611add0c33f7c3da80b27ff15b3071efb20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9f5eb23_9d928108",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-14T14:37:25Z",
+      "side": 1,
+      "message": "No need to repeat the headers here (also line 4170).",
+      "range": {
+        "startLine": 4168,
+        "startChar": 4,
+        "endLine": 4168,
+        "endChar": 42
+      },
+      "revId": "370c611add0c33f7c3da80b27ff15b3071efb20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8baa22a0_073da06c",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-14T14:37:25Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 56,
+        "startChar": 43,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "370c611add0c33f7c3da80b27ff15b3071efb20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
