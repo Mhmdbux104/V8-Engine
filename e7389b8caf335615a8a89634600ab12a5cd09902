@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b56574a_83919aec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-04-14T12:06:43Z",
+      "side": 1,
+      "message": "LGTM % nits. I\u0027m fine with landing the disabled tests ahead of time. Maybe we can also add a test case that alters fields of a more complex object? Otherwise, no edge cases that I see right now that should be added (given your 2/2 CL).",
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d4ed9e_ee8cba26",
+        "filename": "test/inspector/debugger/restart-frame/restart-top-frame-debugger-stmt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-04-14T12:06:43Z",
+      "side": 1,
+      "message": "nit: Can we completely resume the script execution in the end before completing the test? IIUC resume, wait until paused, resume (similar to the example below).",
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb0a2eb9_a7c67d6c",
+        "filename": "test/inspector/debugger/restart-frame/restart-top-frame-with-breakpoint.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-04-14T12:06:43Z",
+      "side": 1,
+      "message": "nit: Can we completely resume the script execution in the end before completing the test? IIUC resume, wait until paused, resume (similar to the example above).",
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
