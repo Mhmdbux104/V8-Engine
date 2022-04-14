@@ -494,6 +494,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2af095c6_d70f3c91",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T13:30:04Z",
+      "side": 1,
+      "message": "I\u0027m fine with that.",
+      "parentUuid": "2ddf69a7_ebb87069",
+      "range": {
+        "startLine": 962,
+        "startChar": 10,
+        "endLine": 962,
+        "endChar": 23
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e02ee48_01d39787",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -680,6 +704,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "792b9010_5319783f",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T13:30:04Z",
+      "side": 1,
+      "message": "Can you figure it out and add a comment or remove it?",
+      "parentUuid": "c99ecd85_2f739e17",
+      "range": {
+        "startLine": 112,
+        "startChar": 67,
+        "endLine": 112,
+        "endChar": 70
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b885fcd_c7738389",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -832,6 +880,30 @@
       "side": 1,
       "message": "It needs to have a control input, start just serves as a dummy. That\u0027s the same we do in `RawMachineAssembler`.",
       "parentUuid": "0013cd82_524d1875",
+      "range": {
+        "startLine": 698,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 39
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1552dd5_5d3fb61e",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T13:30:04Z",
+      "side": 1,
+      "message": "From my understanding, Phi nodes are typically control-connected to the Loop or Merge node they belong to. That\u0027s why I\u0027m a bit confused why we can just connect this to start here.\n\nIf this really doesn\u0027t make a difference and we just need to connect it to anything, what do you think about adding a `dummy_control()` that nodes can attach to if they just need a dummy (the function could just return start).",
+      "parentUuid": "9e781cfc_7b135207",
       "range": {
         "startLine": 698,
         "startChar": 4,
@@ -1043,6 +1115,30 @@
       "side": 1,
       "message": "Branch hints are only consumed by the `Scheduler` to produce deferred block annotations. There won\u0027t be another scheduler, so the branch hints would go unused. We do preserve deferred annotations though.",
       "parentUuid": "b2b8a3a7_cbd22591",
+      "range": {
+        "startLine": 838,
+        "startChar": 29,
+        "endLine": 838,
+        "endChar": 46
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd9ccc5_9c2fc16a",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T13:30:04Z",
+      "side": 1,
+      "message": "Got it. Thanks!",
+      "parentUuid": "20802712_1bfe08e6",
       "range": {
         "startLine": 838,
         "startChar": 29,
