@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "3ccc0c770cb4d01c254ebf4a9bcabc59559361a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbaa677c_f3994e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-14T00:29:14Z",
+      "side": 1,
+      "message": "I think this mostly looks good. Would like to do another once over after current questions.",
+      "revId": "3ccc0c770cb4d01c254ebf4a9bcabc59559361a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34f45f5c_d3478e61",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-14T00:29:14Z",
+      "side": 1,
+      "message": "Alas this doesn\u0027t do what you think it does. Even in C++ `0.0 \u003d\u003d -0.0` because of IEEE semantics. You can use `IsMinusZero` from conversions.h\n\nPlease also name this `NormalizeMinusZero`, `R_F` is very cryptic, even if it comes from the spec.",
+      "revId": "3ccc0c770cb4d01c254ebf4a9bcabc59559361a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc9ec34_4f1dd1f1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-14T00:29:14Z",
+      "side": 1,
+      "message": "Hm, are all these `R_F` calls needed? The spec does this as a type assert AFAICT. Here these are all already `double`s, so no need to do anything.\n\nUnlike the `R_F` calls below in `CreateTemporalDuration`, which may observably normalize -0 when these values escape out to script.",
+      "revId": "3ccc0c770cb4d01c254ebf4a9bcabc59559361a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

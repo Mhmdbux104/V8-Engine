@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17c273e3_dd530614",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-14T00:29:14Z",
+      "side": 1,
+      "message": "Oh I see, I missed that `days` is duplicated. Well that\u0027s annoying. I guess I prefer having a `TimeDurationRecord` but the `years`, `months`, and `weeks` fields manually. Please also add a comment saying it\u0027s awkward to reuse `DateDurationRecord` due to duplicate `days`.",
+      "parentUuid": "c05fc703_06dda38c",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 21
+      },
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e6a1bc9_7fef4deb",
         "filename": "src/objects/js-temporal-objects.cc",
         "patchSetId": 9
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "It is returned by NanosecondsToDays() AO see step 4a, and step 18 of\n\nhttps://tc39.es/proposal-temporal/#sec-temporal-nanosecondstodays\n\nIt is then later used by RoundDuration step 6e after it got it from NanosecondsToDays() in step 6d. I have not put my implementation of RoundDuration() in any CL but I will add that when I need to implement RoundDuration later, probably in the CL which implement any of the \nTemporal.Duration.prototype.(round|total|toString)\nor  Temporal.(PlainDate|PlainTime|PlainDateTime|PlainYearMonth|ZonedDateTime).prototype.(since|until) methods or\n\n\nSee https://tc39.es/proposal-temporal/#sec-temporal-nanosecondstodays",
       "parentUuid": "5e6a1bc9_7fef4deb",
+      "range": {
+        "startLine": 228,
+        "startChar": 2,
+        "endLine": 228,
+        "endChar": 21
+      },
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a443dc76_8ceb7544",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-14T00:29:14Z",
+      "side": 1,
+      "message": "Okay, the fact that the number of ns in a day is not constant is... surprising. But I should learn to stop being surprised at time arithmetic.",
+      "parentUuid": "ef76a640_d7cf608a",
       "range": {
         "startLine": 228,
         "startChar": 2,
@@ -289,6 +337,30 @@
       "side": 1,
       "message": "In temporal, Date/Time, to denote a particular instance of a time moment, are using int32_t with singular filed names. Duration (DateDuration,TimeDuration or Duration) are using 64-float (double) to denote a length of a time period are using double with plural field names. BalanceISODateTime is taking a date_time, not a duration as input. Therefore, the fields of it\u0027s input only hold int32_t.",
       "parentUuid": "e611a0dd_c29a4354",
+      "range": {
+        "startLine": 1125,
+        "startChar": 26,
+        "endLine": 1125,
+        "endChar": 40
+      },
+      "revId": "91e96d037fbc9d8432192a328256dbebbfa5fb7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4925b0_0c74b9c1",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-14T00:29:14Z",
+      "side": 1,
+      "message": "Ah, these aren\u0027t durations. These names are easy to get confused at a glance. :(",
+      "parentUuid": "3afe3c4e_d25dab98",
       "range": {
         "startLine": 1125,
         "startChar": 26,
