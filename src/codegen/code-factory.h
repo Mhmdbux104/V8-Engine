@@ -42,6 +42,8 @@ class V8_EXPORT_PRIVATE CodeFactory final {
 
   static Callable ResumeGenerator(Isolate* isolate);
 
+  static Callable RestartFrameTrampoline(Isolate* isolate);
+
   static Callable ApiGetter(Isolate* isolate);
   static Callable CallApiCallback(Isolate* isolate);
 
