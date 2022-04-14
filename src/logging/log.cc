@@ -322,6 +322,8 @@ class PerfBasicLogger : public CodeEventLogger {
   static const int kFilenameBufferPadding;
 
   FILE* perf_output_handle_;
+
+  static std::map<int, FILE*> perf_output_handle_process_map;
 };
 
 const char PerfBasicLogger::kFilenameFormatString[] = "/tmp/perf-%d.map";
@@ -330,20 +332,31 @@ const int PerfBasicLogger::kFilenameBufferPadding = 16;
 
 PerfBasicLogger::PerfBasicLogger(Isolate* isolate)
     : CodeEventLogger(isolate), perf_output_handle_(nullptr) {
-  // Open the perf JIT dump file.
-  int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
-  base::ScopedVector<char> perf_dump_name(bufferSize);
-  int size = SNPrintF(perf_dump_name, kFilenameFormatString,
-                      base::OS::GetCurrentProcessId());
-  CHECK_NE(size, -1);
-  perf_output_handle_ =
-      base::OS::FOpen(perf_dump_name.begin(), base::OS::LogFileOpenMode);
-  CHECK_NOT_NULL(perf_output_handle_);
-  setvbuf(perf_output_handle_, nullptr, _IOLBF, 0);
+  int process_id = base::OS::GetCurrentProcessId();
+  if (perf_output_handle_process_map.find(process_id) !=
+      perf_output_handle_process_map.end()) {
+    perf_output_handle_ = perf_output_handle_process_map[proces_id];
+  } else {
+    // Open the perf JIT dump file.
+    int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
+    base::ScopedVector<char> perf_dump_name(bufferSize);
+    int size = SNPrintF(perf_dump_name, kFilenameFormatString, process_id);
+    CHECK_NE(size, -1);
+    perf_output_handle_ =
+        base::OS::FOpen(perf_dump_name.begin(), base::OS::LogFileOpenMode);
+    CHECK_NOT_NULL(perf_output_handle_);
+    setvbuf(perf_output_handle_, nullptr, _IOLBF, 0);
+    perf_output_handle_process_map[proces_id] = perf_output_handle_;
+  }
 }
 
 PerfBasicLogger::~PerfBasicLogger() {
-  base::Fclose(perf_output_handle_);
+  int process_id = base::OS::GetCurrentProcessId();
+  if (perf_output_handle_process_map.find(process_id) !=
+      perf_output_handle_process_map.end()) {
+    base::Fclose(perf_output_handle_);
+    perf_output_handle_process_map.erase(process_id);
+  }
   perf_output_handle_ = nullptr;
 }
 
