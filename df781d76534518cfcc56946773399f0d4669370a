@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffb9f66_2b1cac80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2022-04-14T16:50:13Z",
+      "side": 1,
+      "message": "Thanks for your review comments! It\u0027s great you are trying a).\n\nPlease be noted crrev.com/c/3521361 is dependence of a). E.g. a JS function is newly osr compiled in the second invocation, without crrev.com/c/3521361 the osr cache will be removed after stepping out of loop, then in the third invocation, we need to pay much more profiler ticks slow bytecode execution before meeting osr trigger condition (early osr logic depends on osr cache) and a redundant osr compilation.\nThe dependence chain: a) depends on early osr logic depends on crrev.com/c/3521361.\n\nOtherwise, I think both a) and b) will expose the issue of crbug.com/v8/12790 (performance of JetStream2 case gbemu will be obviously degraded), so I suggest  ignore regression of JetStream2 case gbemu when checking performance impact currently or check performance impact of a) after crbug.com/v8/12790.\n\nJFYI, I also tried a) (based on with crrev.com/c/3521361) locally before submitting this patch, this patch was overall better than a).",
+      "parentUuid": "960060ce_d0d44e50",
+      "revId": "df781d76534518cfcc56946773399f0d4669370a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcd8139_9948997c",
