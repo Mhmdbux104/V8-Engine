@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cdea82e_4be1a762",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T12:56:19Z",
+      "side": 1,
+      "message": "Yes, makes sense, there\u0027s no \"slotting in\" because the node we would want to \"slot in\" is necessarily still live.",
+      "parentUuid": "c8fc8b79_781baa86",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 69
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "920cd4d3_3c81619d",
         "filename": "src/maglev/maglev-regalloc.cc",
         "patchSetId": 1
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "The queue _is_ dependent on freed_at_position. We always emplace (push at the back) when we free the next value. Values are freed in the order of \"freed_at_position\" since we linearly walk positions.",
       "parentUuid": "920cd4d3_3c81619d",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 12
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93be718b_132a1a1e",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T12:56:19Z",
+      "side": 1,
+      "message": "Ah, I see, because this is for slots freed in UpdateUse at the moment where their nodes become dead. Maybe it\u0027d be clearer if we were more explicit that at that point, `node-\u003elive_range().end \u003d\u003d current_node.id()`? Or if we added a DCHECK that the queue stays ordered by freed_at_position when inserting into it?\n\nMaybe this is also a good opportunity to pick a more optimal slot, by walking the queue from the back, and picking the first slot which is valid? Then, the slots that were freed longer ago stay free, in case we want to spill an older node.",
+      "parentUuid": "038ceb65_1db374a4",
       "range": {
         "startLine": 676,
         "startChar": 4,
