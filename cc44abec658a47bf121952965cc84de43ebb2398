@@ -56,6 +56,30 @@
       },
       "revId": "cc44abec658a47bf121952965cc84de43ebb2398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43dbdf98_a4a34d5c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-14T14:55:12Z",
+      "side": 1,
+      "message": "We need the list (braced) initialization, there is no implicit conversion from bool to DynamicTiering. This is actually the whole point of having this enum instead of just using bool.\nNote that this kind of initialization is only possible since C++17, see https://en.cppreference.com/w/cpp/language/list_initialization (the section about enumeration type).",
+      "parentUuid": "99eae17a_1c8ae64b",
+      "range": {
+        "startLine": 2006,
+        "startChar": 23,
+        "endLine": 2006,
+        "endChar": 37
+      },
+      "revId": "cc44abec658a47bf121952965cc84de43ebb2398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
