@@ -176,6 +176,24 @@
       "parentUuid": "8108b336_d784ba2d",
       "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30074f5d_b5800ecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-04-14T11:46:58Z",
+      "side": 1,
+      "message": "Measuring performance of the scheme proposed in this patch vs a weighted count scheme for Speedometer2, applying weights in a way that mirrors which hints should be chosen for both schemes, I see an average loss in performance gained of 17%, or 0.43% of the Speedometer2 score across a selection of combinations. The maximum gain seen from the weighted count scheme is 2.32%, against the maximum gain seen for this scheme of 2.72%. This also shows that the proposed scheme improves performance over the Speedometer2 profile alone, that gives 2.48%, while the weighted count scheme\u0027s performance never exceeds that achieved by the Speedometer2, JetStream2, or Web Tooling profiles alone. \n\nAll combinations of the five benchmarks also perform worse for the weighted count scheme than the combinations of two, suggesting that adding more benchmarks with this method would simply cause interference and lead to decreased performance, rather than consolidating and reinforcing the decisions made as occurs in the proposed scheme.\n\nMeasurements are currently being made for the other benchmarks used for profiling.",
+      "parentUuid": "bf981330_6ec567e2",
+      "revId": "7e6ea3c759715b1584b585471fb9524e8788c53e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

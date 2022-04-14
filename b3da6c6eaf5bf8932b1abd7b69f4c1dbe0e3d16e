@@ -33,6 +33,23 @@
       "message": "I\u0027m sorry that it took me so long to respond. I\u0027ll review the CL within the next few days.",
       "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45edfa7a_39d48feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2022-04-14T11:46:58Z",
+      "side": 1,
+      "message": "I have taken performance measurements for Speedometer2 with the weighted count scheme which I think show that the scheme proposed here provides improved performance.\n\nIt is also worth noting that selecting the individual benchmark\u0027s profile based on it\u0027s own performance, rather than Speedometer2\u0027s gives us better performance, with the combination of two being improved by 0.2% points and the combination of five being improved by 0.1% points. Measurements are currently being taken, but this should also provide better performance for those other benchmarks in the final combination of hints.",
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
