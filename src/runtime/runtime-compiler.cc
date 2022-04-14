@@ -23,6 +23,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/runtime/runtime-utils.h"
+#include "src/utils/trace-osr.h"
 
 namespace v8 {
 namespace internal {
@@ -262,15 +263,8 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSR) {
             function->shared());
     if (cached_osr_offset.has_value() &&
         cached_osr_offset.value() != osr_offset) {
-      if (V8_UNLIKELY(FLAG_trace_osr)) {
-        CodeTracer::Scope scope(isolate->GetCodeTracer());
-        PrintF(
-            scope.file(),
-            "[OSR - falling back to synchronous compilation due to mismatched "
-            "cached entry. function: %s, requested: %d, cached: %d]\n",
-            function->DebugNameCStr().get(), osr_offset.ToInt(),
-            cached_osr_offset.value().ToInt());
-      }
+      TraceOsr::SynchronousFallbackOnCacheMiss(isolate, *function, osr_offset,
+                                               cached_osr_offset.value());
       mode = ConcurrencyMode::kSynchronous;
     }
   }
@@ -298,13 +292,8 @@ RUNTIME_FUNCTION(Runtime_CompileOptimizedOSR) {
   DCHECK_EQ(BytecodeOffset(data.OsrBytecodeOffset().value()), osr_offset);
   DCHECK_GE(data.OsrPcOffset().value(), 0);
 
-  if (FLAG_trace_osr) {
-    CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(),
-           "[OSR - entry. function: %s, osr offset: %d, pc offset: %d]\n",
-           function->DebugNameCStr().get(), osr_offset.ToInt(),
-           data.OsrPcOffset().value());
-  }
+  TraceOsr::EnterCode(isolate, *function, osr_offset,
+                      Smi::ToInt(data.OsrPcOffset()));
 
   if (function->feedback_vector().invocation_count() <= 1 &&
       !IsNone(function->tiering_state()) &&
