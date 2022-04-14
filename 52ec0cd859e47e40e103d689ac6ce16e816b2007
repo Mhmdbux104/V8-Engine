@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0bac436_271b300e",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-14T16:44:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d6d477f_c47020ca",
+      "range": {
+        "startLine": 247,
+        "startChar": 43,
+        "endLine": 247,
+        "endChar": 60
+      },
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df5da75_762f728e",
@@ -131,6 +155,24 @@
       "side": 1,
       "message": "(for more details, see the comment when I sent the patch for review:\n\nHi ishell@,\n\nThis is the Android version. Checked locally that it works (on Pixel 6), since the sandbox is quite permissive. On Linux it will fail in most processes early, because of the sandbox, in which case the fallback path is taken. Still left it for Linux, as this way it gets exercised in more tests.\n\nAlso, I didn\u0027t modify the existing /proc/self/maps parsing, and rather made another one, inspired heavily by the one in Chromium\u0027s base. Once this lands, I plan to convert the other parsers in the same file to the new one, to avoid code duplication, and have unit tested code.\n\nPTAL, thanks!)",
       "parentUuid": "96041064_4e2c5009",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "796d07b2_cdf9148f",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-14T16:44:58Z",
+      "side": 1,
+      "message": "Ah, sorry, I missed the main text ))",
+      "parentUuid": "0867d934_6e5e945a",
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
