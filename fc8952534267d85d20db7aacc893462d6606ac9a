@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5747d6d_e758d029",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T12:59:20Z",
+      "side": 1,
+      "message": "I\u0027m actually considering changing this to an \"inlining depth\" for terminating inlining after a certain depth, WDYT?",
+      "parentUuid": "30367f14_1ba7d8c3",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "314bef6e_e9ffa066",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 2
@@ -82,6 +100,24 @@
       "writtenOn": "2022-04-14T12:39:36Z",
       "side": 1,
       "message": "nit: merge these 3 into one?",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54bdb58_e1dcef18",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T12:59:20Z",
+      "side": 1,
+      "message": "These will have params in the future, I could make them extend a \"jump base\" or put this jump logic in the UnconditionalControlNode::GenerateCode?",
+      "parentUuid": "58e5d6d8_f5305a4d",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
