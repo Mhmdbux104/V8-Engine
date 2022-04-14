@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee51cf4_7d4ec996",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T11:39:17Z",
+      "side": 1,
+      "message": "we\u0027re pessimistically assuming that stack slot lifetimes all start at the start of the function, and therefore can\u0027t \"slot in\" a node into a stack slot\u0027s liveness gap?",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 69
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920cd4d3_3c81619d",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T11:39:17Z",
+      "side": 1,
+      "message": "so the assumption here is that this is an optimistic attempt at reusing the least recently spilled stack slot? The queue order isn\u0027t dependent on the freed_at_position, so in principle there could be a different entry that passes this predicate.",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 12
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d007983_5b07bf18",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-14T11:39:17Z",
+      "side": 1,
+      "message": "nit: maybe something like \"index\" or \"slot_index\" to not be confused with bytecode offset.",
+      "range": {
+        "startLine": 35,
+        "startChar": 27,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
