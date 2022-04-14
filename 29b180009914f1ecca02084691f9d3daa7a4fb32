@@ -50,6 +50,92 @@
       "message": "jkummerow@ PTAL scr/wasm/*",
       "revId": "29b180009914f1ecca02084691f9d3daa7a4fb32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7e01536_a8e0c096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-14T07:56:26Z",
+      "side": 1,
+      "message": "LGTM % couple of questions",
+      "revId": "29b180009914f1ecca02084691f9d3daa7a4fb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353e2073_579bdc6b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2224,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-14T07:56:26Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of raw pointer here? Is this just for consistency with other fields?",
+      "range": {
+        "startLine": 2224,
+        "startChar": 2,
+        "endLine": 2224,
+        "endChar": 54
+      },
+      "revId": "29b180009914f1ecca02084691f9d3daa7a4fb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f20423_71f13d38",
+        "filename": "src/logging/code-events.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-14T07:56:26Z",
+      "side": 1,
+      "message": "Is this still used? Can it be remove?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 3
+      },
+      "revId": "29b180009914f1ecca02084691f9d3daa7a4fb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098fa280_6c22f099",
+        "filename": "src/logging/code-events.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-14T07:56:26Z",
+      "side": 1,
+      "message": "Does this really create better code? Isn\u0027t DispatchEventToListeners inlined here? If it is, the previous code should be more flexible, right?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "29b180009914f1ecca02084691f9d3daa7a4fb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
