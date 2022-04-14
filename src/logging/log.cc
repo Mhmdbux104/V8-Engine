@@ -306,6 +306,18 @@ class PerfBasicLogger : public CodeEventLogger {
   static const int kFilenameBufferPadding;
 
   FILE* perf_output_handle_;
+
+  std::map<int, FILE*>* GetPerfOutputHandleProcessMap() {
+    static base::LazyInstance<std::map<int, FILE*>>::type
+        perf_output_handle_process_map = LAZY_INSTANCE_INITIALIZER;
+    return perf_output_handle_process_map.Pointer();
+  }
+
+  base::Mutex* GetPerfOutputHandleProcessMapMutex() {
+    static base::LazyMutex perf_output_handle_process_map_mutex =
+        LAZY_MUTEX_INITIALIZER;
+    return perf_output_handle_process_map_mutex.Pointer();
+  }
 };
 
 const char PerfBasicLogger::kFilenameFormatString[] = "/tmp/perf-%d.map";
@@ -314,20 +326,36 @@ const int PerfBasicLogger::kFilenameBufferPadding = 16;
 
 PerfBasicLogger::PerfBasicLogger(Isolate* isolate)
     : CodeEventLogger(isolate), perf_output_handle_(nullptr) {
-  // Open the perf JIT dump file.
-  int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
-  base::ScopedVector<char> perf_dump_name(bufferSize);
-  int size = SNPrintF(perf_dump_name, kFilenameFormatString,
-                      base::OS::GetCurrentProcessId());
-  CHECK_NE(size, -1);
-  perf_output_handle_ =
-      base::OS::FOpen(perf_dump_name.begin(), base::OS::LogFileOpenMode);
-  CHECK_NOT_NULL(perf_output_handle_);
-  setvbuf(perf_output_handle_, nullptr, _IOLBF, 0);
+  int process_id = base::OS::GetCurrentProcessId();
+  auto perf_output_handle_process_map = GetPerfOutputHandleProcessMap();
+  base::MutexGuard lock_guard(GetPerfOutputHandleProcessMapMutex());
+  if (perf_output_handle_process_map->find(process_id) !=
+      perf_output_handle_process_map->end()) {
+    perf_output_handle_ = perf_output_handle_process_map->at(process_id);
+  } else {
+    // Open the perf JIT dump file.
+    int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
+    base::ScopedVector<char> perf_dump_name(bufferSize);
+    int size = SNPrintF(perf_dump_name, kFilenameFormatString, process_id);
+    CHECK_NE(size, -1);
+    perf_output_handle_ =
+        base::OS::FOpen(perf_dump_name.begin(), base::OS::LogFileOpenMode);
+    CHECK_NOT_NULL(perf_output_handle_);
+    setvbuf(perf_output_handle_, nullptr, _IOLBF, 0);
+    perf_output_handle_process_map->insert(
+        std::make_pair(process_id, perf_output_handle_));
+  }
 }
 
 PerfBasicLogger::~PerfBasicLogger() {
-  base::Fclose(perf_output_handle_);
+  int process_id = base::OS::GetCurrentProcessId();
+  auto perf_output_handle_process_map = GetPerfOutputHandleProcessMap();
+  base::MutexGuard lock_guard(GetPerfOutputHandleProcessMapMutex());
+  if (perf_output_handle_process_map->find(process_id) !=
+      perf_output_handle_process_map->end()) {
+    base::Fclose(perf_output_handle_);
+    perf_output_handle_process_map->erase(process_id);
+  }
   perf_output_handle_ = nullptr;
 }
 
