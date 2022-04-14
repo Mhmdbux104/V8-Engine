@@ -327,6 +327,22 @@ void Sweeper::ClearMarkBitsAndHandleLivenessStatistics(
   }
 }
 
+#if DEBUG
+namespace {
+// static
+void VerifyIsMap(Map map, Sweeper::SweepingMode sweeping_mode) {
+  MapWord map_word = map.map_word(kRelaxedLoad);
+
+  if (map_word.IsForwardingAddress()) {
+    // No synchronization during GC, access of forwarded map isn't allowed.
+    DCHECK_EQ(sweeping_mode, Sweeper::SweepingMode::kEagerDuringGC);
+  } else {
+    DCHECK(map_word.ToMap().IsMap());
+  }
+}
+}  // namespace
+#endif  // DEBUG
+
 int Sweeper::RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
                       FreeSpaceTreatmentMode free_space_mode,
                       SweepingMode sweeping_mode,
@@ -404,8 +420,9 @@ int Sweeper::RawSweep(Page* p, FreeListRebuildingMode free_list_mode,
           sweeping_mode, &old_to_new_cleanup);
     }
     Map map = object.map(cage_base, kAcquireLoad);
-    // Map might be forwarded during GC.
-    DCHECK(MarkCompactCollector::IsMapOrForwardedMap(map));
+#if DEBUG
+    VerifyIsMap(map, sweeping_mode);
+#endif
     int size = object.SizeFromMap(map);
     live_bytes += size;
     free_start = free_end + size;
