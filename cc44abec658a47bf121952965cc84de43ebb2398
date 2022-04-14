@@ -16,6 +16,46 @@
       "message": "PTAL. Just a little simplification I saw when reading the code.",
       "revId": "cc44abec658a47bf121952965cc84de43ebb2398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95a1619_9ddcdd77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-14T14:46:16Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "cc44abec658a47bf121952965cc84de43ebb2398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99eae17a_1c8ae64b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2022-04-14T14:46:16Z",
+      "side": 1,
+      "message": "Why is this necessary? Couldn\u0027t you simply write the following:\n\n  dynamic_tiering_{isolate_-\u003eIsWasmDynamicTieringEnabled()},",
+      "range": {
+        "startLine": 2006,
+        "startChar": 23,
+        "endLine": 2006,
+        "endChar": 37
+      },
+      "revId": "cc44abec658a47bf121952965cc84de43ebb2398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
