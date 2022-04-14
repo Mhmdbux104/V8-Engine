@@ -106,6 +106,11 @@ class WithIsolateScopeMixin : public TMixin {
         v8::String::NewFromUtf8(this->v8_isolate(), source).ToLocalChecked());
   }
 
+  Local<Value> RunJSNoChecked(const char* source) {
+    return RunJSNoChecked(
+        v8::String::NewFromUtf8(this->v8_isolate(), source).ToLocalChecked());
+  }
+
   Local<Value> RunJS(v8::String::ExternalOneByteStringResource* source) {
     return RunJS(v8::String::NewExternalOneByte(this->v8_isolate(), source)
                      .ToLocalChecked());
@@ -141,6 +146,17 @@ class WithIsolateScopeMixin : public TMixin {
     Local<Script> script =
         v8::Script::Compile(context, source).ToLocalChecked();
     return script->Run(context).ToLocalChecked();
+  }
+
+  Local<Value> RunJSNoChecked(Local<String> source) {
+    auto context = this->v8_isolate()->GetCurrentContext();
+    v8::Local<v8::Value> result;
+    Local<Script> script =
+        v8::Script::Compile(context, source).ToLocalChecked();
+    if (script->Run(context).ToLocal(&result)) {
+      return result;
+    }
+    return v8::Local<v8::Value>();
   }
 
   v8::Isolate::Scope isolate_scope_;
