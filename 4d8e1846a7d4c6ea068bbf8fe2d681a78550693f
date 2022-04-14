@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b7d273_4b487585",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-14T15:23:48Z",
+      "side": 1,
+      "message": "Ah. I accidentally submitted the CL before addressing the comments. I\u0027ll address them in a follow-up CLs.",
+      "revId": "4d8e1846a7d4c6ea068bbf8fe2d681a78550693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
