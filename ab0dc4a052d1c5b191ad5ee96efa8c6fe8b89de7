@@ -329,6 +329,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "339e91cd_f69b628a",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "Soft and eager deopts have been unified. Eager and lazy deopts are very different conceptually, no way they can be unified.",
+      "parentUuid": "b5609371_b266420a",
+      "range": {
+        "startLine": 625,
+        "startChar": 16,
+        "endLine": 625,
+        "endChar": 30
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbe0d72_6c36ec60",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "Soft and eager deopts were unified. Lazy deopts are conceptually very different from eager ones, no way they can ever get unified.",
+      "parentUuid": "b5609371_b266420a",
+      "range": {
+        "startLine": 625,
+        "startChar": 16,
+        "endLine": 625,
+        "endChar": 30
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1099f5a4_1fea80b1",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 20
@@ -410,6 +458,30 @@
       "writtenOn": "2022-04-14T12:41:27Z",
       "side": 1,
       "message": "I feel that it might not be the worst idea to rename that in a way that makes it more obvious that this is actually the log of the elements scale. Wdyt?",
+      "range": {
+        "startLine": 962,
+        "startChar": 10,
+        "endLine": 962,
+        "endChar": 23
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddf69a7_ebb87069",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "Good idea! How about `element_size_log2`?",
+      "parentUuid": "c91ed192_a4e93b68",
       "range": {
         "startLine": 962,
         "startChar": 10,
@@ -584,6 +656,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c99ecd85_2f739e17",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "I copied it from `RawMachineAssembler`, I guess it doesn\u0027t matter much since `InstructionSelector` ignores it anyway.",
+      "parentUuid": "5fb49cc5_2a7b90c3",
+      "range": {
+        "startLine": 112,
+        "startChar": 67,
+        "endLine": 112,
+        "endChar": 70
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b885fcd_c7738389",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -654,6 +750,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b865f6cb_f4e029c5",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "bca9b4e2_b66cc71a",
+      "range": {
+        "startLine": 591,
+        "startChar": 4,
+        "endLine": 591,
+        "endChar": 28
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17e5f784_109203bf",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -688,6 +808,30 @@
       "writtenOn": "2022-04-14T12:41:27Z",
       "side": 1,
       "message": "Why do we connect this to start?",
+      "range": {
+        "startLine": 698,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 39
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e781cfc_7b135207",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "It needs to have a control input, start just serves as a dummy. That\u0027s the same we do in `RawMachineAssembler`.",
+      "parentUuid": "0013cd82_524d1875",
       "range": {
         "startLine": 698,
         "startChar": 4,
@@ -875,6 +1019,30 @@
       "writtenOn": "2022-04-14T12:41:27Z",
       "side": 1,
       "message": "What\u0027s the reason we don\u0027t have a branch hint in BranchOp?",
+      "range": {
+        "startLine": 838,
+        "startChar": 29,
+        "endLine": 838,
+        "endChar": 46
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20802712_1bfe08e6",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-14T13:18:04Z",
+      "side": 1,
+      "message": "Branch hints are only consumed by the `Scheduler` to produce deferred block annotations. There won\u0027t be another scheduler, so the branch hints would go unused. We do preserve deferred annotations though.",
+      "parentUuid": "b2b8a3a7_cbd22591",
       "range": {
         "startLine": 838,
         "startChar": 29,
