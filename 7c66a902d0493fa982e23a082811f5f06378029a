@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdfe8f1_17667ec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2022-04-14T11:36:42Z",
+      "side": 1,
+      "message": "ptal\n\n(Tests omitted since I don\u0027t want to encode the exact bytes in the test, to not make maintenance more complicated.)",
+      "revId": "7c66a902d0493fa982e23a082811f5f06378029a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
