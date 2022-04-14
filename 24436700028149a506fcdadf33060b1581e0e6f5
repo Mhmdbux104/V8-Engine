@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9817421e_a5f23814",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-14T17:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a5679a0_39530003",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "24436700028149a506fcdadf33060b1581e0e6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bde96e47_4b31889c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2022-04-14T14:00:22Z",
       "side": 1,
       "message": "Did you check locally that this restores the old metrics?",
+      "revId": "24436700028149a506fcdadf33060b1581e0e6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78be025a_32f4a4d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-14T17:56:05Z",
+      "side": 1,
+      "message": "Yes, locally using `chrome://tracing` and with `tools/perf/run_benchmark`. There are now non-zero values for e.g. `V8.GCScavenger`, a.k.a. `v8-gc-scavenger`, and for `V8.GCFinalizeMC`, a.k.a. `v8-gc-latency-mark-compactor`. Before, the former did not exist and the latter had near-zero a value.",
+      "parentUuid": "bde96e47_4b31889c",
       "revId": "24436700028149a506fcdadf33060b1581e0e6f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "673e3e94_0a326b8b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-14T17:56:05Z",
+      "side": 1,
+      "message": "I\u0027m doing the former. You\u0027re right, it will be better this way.",
+      "parentUuid": "2ff7e2d8_49d04382",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 65
+      },
+      "revId": "24436700028149a506fcdadf33060b1581e0e6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1050b357_d1d0dc48",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-04-14T14:00:22Z",
       "side": 1,
       "message": "nit: Why aren\u0027t we using the \u0027_\u0027 suffix for the fields of this class?\n(reading the ctor, it all looked like local variables to me)",
+      "range": {
+        "startLine": 212,
+        "startChar": 16,
+        "endLine": 212,
+        "endChar": 32
+      },
+      "revId": "24436700028149a506fcdadf33060b1581e0e6f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56070258_1dc26d1a",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-14T17:56:05Z",
+      "side": 1,
+      "message": "In fact, as it was written, this should have been a `struct`, not a `class`, as all fields were public, hence the naming. I\u0027m changing it to a proper class.",
+      "parentUuid": "1050b357_d1d0dc48",
       "range": {
         "startLine": 212,
         "startChar": 16,
