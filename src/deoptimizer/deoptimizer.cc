@@ -832,7 +832,10 @@ void Deoptimizer::DoComputeOutputFrames() {
   size_t count = translated_state_.frames().size();
   // If we are supposed to go to the catch handler, find the catching frame
   // for the catch and make sure we only deoptimize up to that frame.
-  if (deoptimizing_throw_) {
+  if (deoptimizing_throw_ &&
+      isolate_->debug()->thread_local_.restart_inline_frame_index_ >= 0) {
+    count = isolate_->debug()->thread_local_.restart_inline_frame_index_ + 1;
+  } else if (deoptimizing_throw_) {
     size_t catch_handler_frame_index = count;
     for (size_t i = count; i-- > 0;) {
       catch_handler_pc_offset_ = LookupCatchHandler(
@@ -923,7 +926,11 @@ void Deoptimizer::DoComputeOutputFrames() {
 namespace {
 
 // Get the dispatch builtin for unoptimized frames.
-Builtin DispatchBuiltinFor(bool is_baseline, bool advance_bc) {
+Builtin DispatchBuiltinFor(bool is_baseline, bool advance_bc,
+                           bool is_restart_frame) {
+  if (is_restart_frame) {
+    return Builtin::kRestartFrameTrampoline;
+  }
   if (is_baseline) {
     return advance_bc ? Builtin::kBaselineOrInterpreterEnterAtNextBytecode
                       : Builtin::kBaselineOrInterpreterEnterAtBytecode;
@@ -944,6 +951,14 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   const bool is_topmost = (output_count_ - 1 == frame_index);
 
   const int real_bytecode_offset = translated_frame->bytecode_offset().ToInt();
+  const bool is_restart_frame =
+      goto_catch_handler &&
+      isolate_->debug()->thread_local_.restart_frame_id_ != StackFrameId::NO_ID;
+  // printf("[deoptimizer] computing unoptimized frame (frame_index = %d),
+  // (is_restart_frame = %d)\n", frame_index, is_restart_frame);
+  if (is_restart_frame) {
+    isolate_->debug()->thread_local_.restart_frame_id_ = StackFrameId::NO_ID;
+  }
   const int bytecode_offset =
       goto_catch_handler ? catch_handler_pc_offset_ : real_bytecode_offset;
 
@@ -991,8 +1006,8 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
       (!is_topmost || (deopt_kind_ == DeoptimizeKind::kLazy)) &&
       !goto_catch_handler;
   const bool is_baseline = shared.HasBaselineCode();
-  Code dispatch_builtin =
-      FromCodeT(builtins->code(DispatchBuiltinFor(is_baseline, advance_bc)));
+  Code dispatch_builtin = FromCodeT(builtins->code(
+      DispatchBuiltinFor(is_baseline, advance_bc, is_restart_frame)));
 
   if (verbose_tracing_enabled()) {
     PrintF(trace_scope()->file(), "  translating %s frame ",

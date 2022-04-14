@@ -274,6 +274,7 @@ class V8_EXPORT_PRIVATE Debug {
   void PrepareStepInSuspendedGenerator();
   void PrepareStepOnThrow();
   void ClearStepping();
+  void PrepareRestartFrame(JavaScriptFrame* frame, int inlined_frame_index);
 
   void SetBreakOnNextFunctionCall();
   void ClearBreakOnNextFunctionCall();
@@ -391,6 +392,10 @@ class V8_EXPORT_PRIVATE Debug {
   StepAction last_step_action() { return thread_local_.last_step_action_; }
   bool break_on_next_function_call() const {
     return thread_local_.break_on_next_function_call_;
+  }
+
+  StackFrameId restart_frame_id() const {
+    return thread_local_.restart_frame_id_;
   }
 
   inline bool break_disabled() const { return break_disabled_; }
@@ -571,6 +576,11 @@ class V8_EXPORT_PRIVATE Debug {
     // Throwing an exception may cause a Promise rejection.  For this purpose
     // we keep track of a stack of nested promises.
     Object promise_stack_;
+
+    // Frame ID for the frame that needs to be restarted. StackFrameId::NO_ID
+    // otherwise.
+    StackFrameId restart_frame_id_;
+    int restart_inline_frame_index_;
   };
 
   static void Iterate(RootVisitor* v, ThreadLocal* thread_local_data);
@@ -591,6 +601,7 @@ class V8_EXPORT_PRIVATE Debug {
   friend class DisableTemporaryObjectTracking;
   friend class LiveEdit;
   friend class SuppressDebug;
+  friend class Deoptimizer;
 
   friend Handle<FixedArray> GetDebuggedFunctions();  // In test-debug.cc
   friend void CheckDebuggerUnloaded();               // In test-debug.cc

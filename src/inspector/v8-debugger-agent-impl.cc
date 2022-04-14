@@ -1060,11 +1060,30 @@ Response V8DebuggerAgentImpl::setScriptSource(
 }
 
 Response V8DebuggerAgentImpl::restartFrame(
-    const String16& callFrameId,
+    const String16& callFrameId, Maybe<String16> mode,
     std::unique_ptr<Array<CallFrame>>* newCallFrames,
     Maybe<protocol::Runtime::StackTrace>* asyncStackTrace,
     Maybe<protocol::Runtime::StackTraceId>* asyncStackTraceId) {
-  return Response::ServerError("Frame restarting not supported");
+  if (!isPaused()) return Response::ServerError(kDebuggerNotPaused);
+  if (!mode.isJust()) {
+    return Response::ServerError(
+        "Restarting frame without 'mode' not supported");
+  }
+  CHECK_EQ(mode.fromJust(),
+           protocol::Debugger::RestartFrame::ModeEnum::StepInto);
+
+  InjectedScript::CallFrameScope scope(m_session, callFrameId);
+  Response response = scope.initialize();
+  if (!response.IsSuccess()) return response;
+  int callFrameOrdinal = static_cast<int>(scope.frameOrdinal());
+
+  m_session->releaseObjectGroup(kBacktraceObjectGroup);
+  if (!m_debugger->restartFrame(m_session->contextGroupId(),
+                                callFrameOrdinal)) {
+    return Response::ServerError("Restarting frame failed");
+  }
+  *newCallFrames = std::make_unique<Array<CallFrame>>();
+  return Response::Success();
 }
 
 Response V8DebuggerAgentImpl::getScriptSource(
@@ -1491,6 +1510,7 @@ Response V8DebuggerAgentImpl::currentCallFrames(
                      .setUrl(String16())
                      .setScopeChain(std::move(scopes))
                      .setThis(std::move(protocolReceiver))
+                     .setCanBeRestarted(iterator->CanBeRestarted())
                      .build();
 
     v8::Local<v8::Function> func = iterator->GetFunction();

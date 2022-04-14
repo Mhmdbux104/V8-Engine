@@ -136,6 +136,11 @@ Callable CodeFactory::ResumeGenerator(Isolate* isolate) {
 }
 
 // static
+Callable CodeFactory::RestartFrameTrampoline(Isolate* isolate) {
+  return Builtins::CallableFor(isolate, Builtin::kRestartFrameTrampoline);
+}
+
+// static
 Callable CodeFactory::FastNewFunctionContext(Isolate* isolate,
                                              ScopeType scope_type) {
   switch (scope_type) {
