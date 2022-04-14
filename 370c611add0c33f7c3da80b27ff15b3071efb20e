@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66cba85d_ba318a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-14T15:17:55Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "370c611add0c33f7c3da80b27ff15b3071efb20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9f5eb23_9d928108",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6dc4cd_c3d89e7f",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4168,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-14T15:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f5eb23_9d928108",
+      "range": {
+        "startLine": 4168,
+        "startChar": 4,
+        "endLine": 4168,
+        "endChar": 42
+      },
+      "revId": "370c611add0c33f7c3da80b27ff15b3071efb20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8baa22a0_073da06c",
@@ -54,6 +95,30 @@
       "writtenOn": "2022-04-14T14:37:25Z",
       "side": 1,
       "message": "nit: leftover?",
+      "range": {
+        "startLine": 56,
+        "startChar": 43,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "370c611add0c33f7c3da80b27ff15b3071efb20e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf5403b_4814192a",
+        "filename": "src/common/code-memory-access.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2022-04-14T15:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8baa22a0_073da06c",
       "range": {
         "startLine": 56,
         "startChar": 43,
