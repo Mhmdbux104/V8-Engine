@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9610a269_19992977",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-14T06:36:39Z",
+      "side": 1,
+      "message": "PTAL, just a small cleanup. There\u0027s more to be done here in the future, low prio though.",
+      "revId": "858fa2643a51b21d9d1ed9f2d49a6cb1a16cd2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
