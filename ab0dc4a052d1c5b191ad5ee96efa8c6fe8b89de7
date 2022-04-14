@@ -103,6 +103,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df25514d_24b43383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "Just a few more minor comments, otherwise LGTM",
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "466799a9_8b0c2ae4",
@@ -382,6 +399,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c91ed192_a4e93b68",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "I feel that it might not be the worst idea to rename that in a way that makes it more obvious that this is actually the log of the elements scale. Wdyt?",
+      "range": {
+        "startLine": 962,
+        "startChar": 10,
+        "endLine": 962,
+        "endChar": 23
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e02ee48_01d39787",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "nit: What about renaming this to `graph`, `ts_graph` or `input_graph`?",
+      "range": {
+        "startLine": 29,
+        "startChar": 15,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05693999_2b4776e9",
         "filename": "src/compiler/turboshaft/recreate-schedule.cc",
         "patchSetId": 20
@@ -393,6 +456,29 @@
       "writtenOn": "2022-04-13T17:42:17Z",
       "side": 1,
       "message": "nit: you might add a named constant for this.",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e84ab296_5caed743",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "nit: Add a comment.",
       "range": {
         "startLine": 34,
         "startChar": 32,
@@ -445,6 +531,52 @@
         "startChar": 2,
         "endLine": 89,
         "endChar": 33
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b80fd9f_3121f14a",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "nit: Add a comment for this + 1.",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 103,
+        "endChar": 40
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb49cc5_2a7b90c3",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "nit: Is this for the `target_parameter`? What if this is not a JSFunctionCall or is this for something else. Please add a comment.",
+      "range": {
+        "startLine": 112,
+        "startChar": 67,
+        "endLine": 112,
+        "endChar": 70
       },
       "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -538,6 +670,29 @@
         "startChar": 4,
         "endLine": 599,
         "endChar": 9
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0013cd82_524d1875",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "Why do we connect this to start?",
+      "range": {
+        "startLine": 698,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 39
       },
       "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -702,6 +857,52 @@
         "startChar": 2,
         "endLine": 821,
         "endChar": 17
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b8a3a7_cbd22591",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "What\u0027s the reason we don\u0027t have a branch hint in BranchOp?",
+      "range": {
+        "startLine": 838,
+        "startChar": 29,
+        "endLine": 838,
+        "endChar": 46
+      },
+      "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adb45fe_d81446ae",
+        "filename": "src/compiler/turboshaft/recreate-schedule.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2022-04-14T12:41:27Z",
+      "side": 1,
+      "message": "nit: 1 line of spacing",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 2
       },
       "revId": "ab0dc4a052d1c5b191ad5ee96efa8c6fe8b89de7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
