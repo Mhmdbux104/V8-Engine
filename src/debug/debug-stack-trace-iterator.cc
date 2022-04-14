@@ -5,12 +5,14 @@
 #include "src/debug/debug-stack-trace-iterator.h"
 
 #include "src/api/api-inl.h"
+#include "src/api/api-macros.h"
 #include "src/debug/debug-evaluate.h"
 #include "src/debug/debug-scope-iterator.h"
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate.h"
+#include "src/execution/vm-state-inl.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -30,11 +32,13 @@ namespace internal {
 DebugStackTraceIterator::DebugStackTraceIterator(Isolate* isolate, int index)
     : isolate_(isolate),
       iterator_(isolate, isolate->debug()->break_frame_id()),
-      is_top_frame_(true) {
+      is_top_frame_(true),
+      resumable_fn_on_stack_(false) {
   if (iterator_.done()) return;
   std::vector<FrameSummary> frames;
   iterator_.frame()->Summarize(&frames);
   inlined_frame_index_ = static_cast<int>(frames.size());
+  UpdateResumableFnOnStack();
   Advance();
   for (; !Done() && index > 0; --index) Advance();
 }
@@ -66,6 +70,7 @@ void DebugStackTraceIterator::Advance() {
     std::vector<FrameSummary> frames;
     iterator_.frame()->Summarize(&frames);
     inlined_frame_index_ = static_cast<int>(frames.size());
+    UpdateResumableFnOnStack();
   }
 }
 
@@ -168,6 +173,46 @@ DebugStackTraceIterator::GetScopeIterator() const {
   return std::make_unique<DebugScopeIterator>(isolate_, frame_inspector_.get());
 }
 
+bool DebugStackTraceIterator::CanBeRestarted() const {
+  DCHECK(!Done());
+
+  if (resumable_fn_on_stack_) return false;
+
+  StackFrame* frame = iterator_.frame();
+  // We do not support restarting WASM frames.
+#if V8_ENABLE_WEBASSEMBLY
+  if (frame->is_wasm()) return false;
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+  // Check that no embedder API calls are between the top-most frame, and the
+  // current frame. While we *could* determine whether embedder.
+  // frames are safe to terminate (via the CallDepthScope chain), we don't know
+  // if embedder frames would cancel the termination effectively breaking
+  // restart frame.
+  if (isolate_->thread_local_top()->last_api_entry_ < frame->fp()) {
+    return false;
+  }
+
+  return true;
+}
+
+void DebugStackTraceIterator::UpdateResumableFnOnStack() {
+  CHECK(!iterator_.done());
+  if (resumable_fn_on_stack_) return;
+
+  StackFrame* frame = iterator_.frame();
+  if (!frame->is_java_script()) return;
+
+  std::vector<Handle<SharedFunctionInfo>> shareds;
+  JavaScriptFrame::cast(frame)->GetFunctions(&shareds);
+  for (auto& shared : shareds) {
+    if (IsResumableFunction(shared->kind())) {
+      resumable_fn_on_stack_ = true;
+      return;
+    }
+  }
+}
+
 v8::MaybeLocal<v8::Value> DebugStackTraceIterator::Evaluate(
     v8::Local<v8::String> source, bool throw_on_side_effect) {
   DCHECK(!Done());
@@ -182,6 +227,21 @@ v8::MaybeLocal<v8::Value> DebugStackTraceIterator::Evaluate(
     return v8::MaybeLocal<v8::Value>();
   }
   return Utils::ToLocal(value);
+}
+
+bool DebugStackTraceIterator::PrepareForRestart() {
+  DCHECK(!Done());
+  if (!CanBeRestarted()) return false;
+
+  ENTER_V8_DO_NOT_USE(isolate_);
+  CHECK(isolate_->debug()->CheckExecutionState());
+
+  // Clear all current stepping setup.
+  isolate_->debug()->ClearStepping();
+  isolate_->debug()->PrepareRestartFrame(iterator_.javascript_frame(),
+                                         inlined_frame_index_);
+  isolate_->debug()->PrepareStep(i::StepInto);
+  return true;
 }
 
 }  // namespace internal
