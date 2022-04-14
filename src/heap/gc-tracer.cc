@@ -127,39 +127,48 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
 
 GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
                                                  GarbageCollector collector) {
-  Counters* counters = heap->isolate()->counters();
-  const bool in_background = heap->isolate()->IsIsolateInBackground();
   if (Heap::IsYoungGenerationCollector(collector)) {
-    mode = Mode::Scavenger;
-    type_timer = type_priority_timer = nullptr;
+    mode_ = Mode::Scavenger;
+    type_timer_ = nullptr;
+    type_priority_timer_ = nullptr;
+    trace_event_name_ = "V8.GCScavenger";
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
+    Counters* counters = heap->isolate()->counters();
+    const bool in_background = heap->isolate()->IsIsolateInBackground();
     if (heap->incremental_marking()->IsStopped()) {
-      mode = Mode::None;
-      type_timer = counters->gc_compactor();
-      type_priority_timer = in_background ? counters->gc_compactor_background()
-                                          : counters->gc_compactor_foreground();
+      mode_ = Mode::None;
+      type_timer_ = counters->gc_compactor();
+      type_priority_timer_ = in_background
+                                 ? counters->gc_compactor_background()
+                                 : counters->gc_compactor_foreground();
+      trace_event_name_ = "V8.GCCompactor";
     } else if (heap->ShouldReduceMemory()) {
-      mode = Mode::None;
-      type_timer = counters->gc_finalize_reduce_memory();
-      type_priority_timer =
+      mode_ = Mode::None;
+      type_timer_ = counters->gc_finalize_reduce_memory();
+      type_priority_timer_ =
           in_background ? counters->gc_finalize_reduce_memory_background()
                         : counters->gc_finalize_reduce_memory_foreground();
+      trace_event_name_ = "V8.GCFinalizeMCReduceMemory";
     } else {
       if (heap->incremental_marking()->IsMarking() &&
           heap->incremental_marking()
               ->local_marking_worklists()
               ->IsPerContextMode()) {
-        mode = Mode::None;
-        type_timer = counters->gc_finalize_measure_memory();
+        mode_ = Mode::None;
+        type_timer_ = counters->gc_finalize_measure_memory();
+        trace_event_name_ = "V8.GCFinalizeMCMeasureMemory";
       } else {
-        mode = Mode::Finalize;
-        type_timer = counters->gc_finalize();
+        mode_ = Mode::Finalize;
+        type_timer_ = counters->gc_finalize();
+        trace_event_name_ = "V8.GCFinalizeMC";
       }
-      type_priority_timer = in_background ? counters->gc_finalize_background()
-                                          : counters->gc_finalize_foreground();
+      type_priority_timer_ = in_background ? counters->gc_finalize_background()
+                                           : counters->gc_finalize_foreground();
     }
   }
+  DCHECK_IMPLIES(type_timer_ != nullptr,
+                 strcmp(type_timer_->name(), trace_event_name_) == 0);
 }
 
 GCTracer::GCTracer(Heap* heap)
