@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8fc8b79_781baa86",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-14T12:40:43Z",
+      "side": 1,
+      "message": "v1 of currently freed slot [v1_start, v1_end]\nv2 of future value that needs a slot [v2_start, v2_end]\n\nfreed slot \u003d [slot_index, v1_end]\n\nWe\u0027re walking forward, so we know for sure that when we want to spill v2, that v2_end \u003e v1_end. The only thing that matters is that v2_start \u003e v1_end to be able to allocate. v2_end cannot be \u003c v1_start.\n\nWe could make things more precise with liveness holes but I think we shouldn\u0027t go there for stack slots, that\u0027s a complete mess :)",
+      "parentUuid": "6ee51cf4_7d4ec996",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 69
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "920cd4d3_3c81619d",
         "filename": "src/maglev/maglev-regalloc.cc",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2022-04-14T11:39:17Z",
       "side": 1,
       "message": "so the assumption here is that this is an optimistic attempt at reusing the least recently spilled stack slot? The queue order isn\u0027t dependent on the freed_at_position, so in principle there could be a different entry that passes this predicate.",
+      "range": {
+        "startLine": 676,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 12
+      },
+      "revId": "0224b8e99825369f6d68346baed79c854ac97f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "038ceb65_1db374a4",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2022-04-14T12:40:43Z",
+      "side": 1,
+      "message": "The queue _is_ dependent on freed_at_position. We always emplace (push at the back) when we free the next value. Values are freed in the order of \"freed_at_position\" since we linearly walk positions.",
+      "parentUuid": "920cd4d3_3c81619d",
       "range": {
         "startLine": 676,
         "startChar": 4,
