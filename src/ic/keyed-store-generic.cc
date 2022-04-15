@@ -575,12 +575,19 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
   TNode<Int32T> elements_kind = LoadMapElementsKind(receiver_map);
   Branch(IsFastElementsKind(elements_kind), &if_fast, &if_nonfast);
   BIND(&if_fast);
-
+  Label is_shared_array(this);
+  GotoIf(IsJSSharedArrayInstanceType(instance_type), &is_shared_array);
   Label if_array(this);
   GotoIf(IsJSArrayInstanceType(instance_type), &if_array);
   {
     TNode<IntPtrT> capacity = SmiUntag(LoadFixedArrayBaseLength(elements));
     Branch(UintPtrLessThan(index, capacity), &if_in_bounds, &if_grow);
+  }
+
+  BIND(&is_shared_array);
+  {
+    // CSA_DCHECK(this, IsJSSharedStructInstanceType(instance_type));
+    Goto(slow);
   }
   BIND(&if_array);
   {
