@@ -33,6 +33,24 @@
       "message": "I\u0027m wondering if we should be doing more to ensure that this test is running Liftoff code? The reason this ends up working now for all the tests in the file is because we bail out to turbofan. I can think of a couple of options, have a separate test macro with an assert for execution tier, or flag passed in from the test, and we can make the assert conditional on the flag.",
       "revId": "0ccc04f921a37691e7c1a4b256a22378573e3150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab7c23e6_396f4e33",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-15T11:12:22Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. WDYT about this solution? (see PS4). Liftoff crashes instead of bailing out to TurboFan when the liftoff-only flag is enabled, so the test would fail for unimplemented opcodes.",
+      "parentUuid": "0c26a6e1_b34a9c87",
+      "revId": "0ccc04f921a37691e7c1a4b256a22378573e3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
