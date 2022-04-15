@@ -280,6 +280,13 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
                                          TNode<Object> value, Label* slow,
                                          bool do_transitioning_store);
 
+  void StoreJSSharedArrayField(TNode<Context> context,
+                               TNode<HeapObject> shared_struct,
+                               TNode<Map> shared_struct_map,
+                               TNode<DescriptorArray> descriptors,
+                               TNode<IntPtrT> descriptor_name_index,
+                               TNode<Uint32T> details, TNode<Object> value);
+
   void StoreJSSharedStructField(TNode<Context> context,
                                 TNode<HeapObject> shared_struct,
                                 TNode<Map> shared_struct_map,
