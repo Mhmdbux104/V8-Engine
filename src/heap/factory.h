@@ -513,6 +513,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       AllocationType allocation = AllocationType::kYoung);
   // JSObject without a prototype.
   Handle<JSObject> NewJSObjectWithNullProto();
+  // JSObject without a prototype.
+  Handle<JSObject> NewJSObjectWithNullProto(AllocationType allocation);
   // JSObject without a prototype, in dictionary mode.
   Handle<JSObject> NewSlowJSObjectWithNullProto();
 
