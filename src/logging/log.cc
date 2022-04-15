@@ -305,30 +305,53 @@ class PerfBasicLogger : public CodeEventLogger {
   static const char kFilenameFormatString[];
   static const int kFilenameBufferPadding;
 
-  FILE* perf_output_handle_;
+  // Per-process singleton file. We assume that there is one main isolate
+  // to determine when it goes away, we keep the reference count.
+  static base::LazyRecursiveMutex file_mutex_;
+  static FILE* perf_output_handle_;
+  static uint64_t reference_count_;
+  static int process_id_;
 };
+
+base::LazyRecursiveMutex PerfBasicLogger::file_mutex_;
+// The following static variables are protected by PerfBasicLogger::file_mutex_.
+int PerfBasicLogger::process_id_ = 0;
+uint64_t PerfBasicLogger::reference_count_ = 0;
+FILE* PerfBasicLogger::perf_output_handle_ = nullptr;
 
 const char PerfBasicLogger::kFilenameFormatString[] = "/tmp/perf-%d.map";
 // Extra space for the PID in the filename
 const int PerfBasicLogger::kFilenameBufferPadding = 16;
 
-PerfBasicLogger::PerfBasicLogger(Isolate* isolate)
-    : CodeEventLogger(isolate), perf_output_handle_(nullptr) {
-  // Open the perf JIT dump file.
-  int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
-  base::ScopedVector<char> perf_dump_name(bufferSize);
-  int size = SNPrintF(perf_dump_name, kFilenameFormatString,
-                      base::OS::GetCurrentProcessId());
-  CHECK_NE(size, -1);
-  perf_output_handle_ =
-      base::OS::FOpen(perf_dump_name.begin(), base::OS::LogFileOpenMode);
-  CHECK_NOT_NULL(perf_output_handle_);
-  setvbuf(perf_output_handle_, nullptr, _IOLBF, 0);
+PerfBasicLogger::PerfBasicLogger(Isolate* isolate) : CodeEventLogger(isolate) {
+  base::LockGuard<base::RecursiveMutex> guard_file(file_mutex_.Pointer());
+  process_id_ = base::OS::GetCurrentProcessId();
+  reference_count_++;
+  // If this is the first logger, open the file.
+  if (reference_count_ == 1) {
+    CHECK_NULL(perf_output_handle_);
+    // Open the perf JIT dump file.
+    int bufferSize = sizeof(kFilenameFormatString) + kFilenameBufferPadding;
+    base::ScopedVector<char> perf_dump_name(bufferSize);
+    int size = SNPrintF(perf_dump_name, kFilenameFormatString, process_id_);
+    CHECK_NE(size, -1);
+    perf_output_handle_ =
+        base::OS::FOpen(perf_dump_name.begin(), base::OS::LogFileOpenMode);
+    CHECK_NOT_NULL(perf_output_handle_);
+    setvbuf(perf_output_handle_, nullptr, _IOLBF, 0);
+  }
 }
 
 PerfBasicLogger::~PerfBasicLogger() {
-  base::Fclose(perf_output_handle_);
-  perf_output_handle_ = nullptr;
+  base::LockGuard<base::RecursiveMutex> guard_file(file_mutex_.Pointer());
+  reference_count_--;
+
+  // If this was the last logger, close the file.
+  if (reference_count_ == 0) {
+    CHECK_NOT_NULL(perf_output_handle_);
+    base::Fclose(perf_output_handle_);
+    perf_output_handle_ = nullptr;
+  }
 }
 
 void PerfBasicLogger::WriteLogRecordedBuffer(uintptr_t address, int size,
