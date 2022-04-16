@@ -282,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4109f1b2_c5297215",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2777,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-16T00:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96afec69_be8441f6",
+      "range": {
+        "startLine": 2777,
+        "startChar": 53,
+        "endLine": 2777,
+        "endChar": 54
+      },
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "612a10f5_a602157c",
@@ -383,6 +407,24 @@
       "side": 1,
       "message": "sorry, the spec has some dramatic changed between the time I wrote it and now. I update the code to sync with the spec now.",
       "parentUuid": "eb6aca11_3dbcfd33",
+      "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd180c93_03652490",
+        "filename": "src/objects/js-temporal-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2820,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-16T00:15:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc06fc8a_97580926",
       "revId": "b47650210ba7af63c57266c8e8e1deb4d1be5275",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
