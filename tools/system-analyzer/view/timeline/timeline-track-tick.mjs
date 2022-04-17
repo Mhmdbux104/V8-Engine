@@ -8,7 +8,7 @@ import {delay, DOM, SVG} from '../helper.mjs';
 
 import {TimelineTrackStackedBase} from './timeline-track-stacked-base.mjs'
 
-class Flame {
+export class Flame {
   constructor(time, logEntry, depth) {
     this._time = time;
     this._logEntry = logEntry;
@@ -58,6 +58,73 @@ class Flame {
   get type() {
     return TickLogEntry.extractCodeEntryType(this._logEntry?.entry);
   }
+
+  get name() {
+    return this._logEntry.name;
+  }
+}
+
+export class FlameBuilder {
+  static forTime(ticks) {
+    return new this(ticks, true);
+  }
+
+  static forTicks(ticks) {
+    return new this(ticks, false);
+  }
+
+  constructor(ticks, useTime) {
+    this.maxDepth = 0;
+    let tempFlames = this.flames = [];
+
+    if (ticks.length == 0) return;
+
+    if (!(ticks[0] instanceof TickLogEntry) && !Array.isArray(ticks[0])) {
+      throw new Error(
+          'Expected ticks array: `[TickLogEntry, ..]`, or raw stacks: `[[CodeEntry, ...], [...]]`');
+    }
+    // flameStack = [bottom, ..., top];
+    const flameStack = [];
+    let maxDepth = 0;
+    const ticksLength = ticks.length;
+    for (let tickIndex = 0; tickIndex < ticksLength; tickIndex++) {
+      const tick = ticks[tickIndex];
+      // tick is either a Tick log entry, or an Array
+      const tickStack = tick.stack ?? tick;
+      const tickStackLength = tickStack.length;
+      const timeValue = useTime ? tick.time : tickIndex;
+      maxDepth = Math.max(maxDepth, tickStackLength);
+      // tick.stack = [top, .... , bottom];
+      for (let stackIndex = tickStackLength - 1; stackIndex >= 0;
+           stackIndex--) {
+        const codeEntry = tickStack[stackIndex];
+        // codeEntry is either a CodeEntry or a raw pc.
+        const logEntry = codeEntry?.logEntry ?? codeEntry;
+        const flameStackIndex = tickStackLength - stackIndex - 1;
+        if (flameStackIndex < flameStack.length) {
+          if (flameStack[flameStackIndex].logEntry === logEntry) continue;
+          for (let k = flameStackIndex; k < flameStack.length; k++) {
+            flameStack[k].stop(timeValue);
+          }
+          flameStack.length = flameStackIndex;
+        }
+        Flame.add(timeValue, logEntry, flameStack, tempFlames);
+      }
+      // Stop all Flames that are deeper nested than the current stack.
+      if (tickStackLength < flameStack.length) {
+        for (let k = tickStackLength; k < flameStack.length; k++) {
+          flameStack[k].stop(timeValue);
+        }
+        flameStack.length = tickStackLength;
+      }
+    }
+    this.maxDepth = maxDepth;
+
+    const lastTime = useTime ? ticks[ticksLength - 1].time : ticksLength - 1;
+    for (let k = 0; k < flameStack.length; k++) {
+      flameStack[k].stop(lastTime);
+    }
+  }
 }
 
 DOM.defineCustomElement(
@@ -69,45 +136,10 @@ DOM.defineCustomElement(
       }
 
       _prepareDrawableItems() {
-        const tmpFlames = [];
-        // flameStack = [bottom, ..., top];
-        const flameStack = [];
-        const ticks = this._timeline.values;
-        let maxDepth = 0;
-        for (let tickIndex = 0; tickIndex < ticks.length; tickIndex++) {
-          const tick = ticks[tickIndex];
-          const tickStack = tick.stack;
-          maxDepth = Math.max(maxDepth, tickStack.length);
-          // tick.stack = [top, .... , bottom];
-          for (let stackIndex = tickStack.length - 1; stackIndex >= 0;
-               stackIndex--) {
-            const codeEntry = tickStack[stackIndex];
-            // codeEntry is either a CodeEntry or a raw pc.
-            const logEntry = codeEntry?.logEntry;
-            const flameStackIndex = tickStack.length - stackIndex - 1;
-            if (flameStackIndex < flameStack.length) {
-              if (flameStack[flameStackIndex].logEntry === logEntry) continue;
-              for (let k = flameStackIndex; k < flameStack.length; k++) {
-                flameStack[k].stop(tick.time);
-              }
-              flameStack.length = flameStackIndex;
-            }
-            Flame.add(tick.time, logEntry, flameStack, tmpFlames);
-          }
-          if (tickStack.length < flameStack.length) {
-            for (let k = tickStack.length; k < flameStack.length; k++) {
-              flameStack[k].stop(tick.time);
-            }
-            flameStack.length = tickStack.length;
-          }
-        }
-        const lastTime = ticks[ticks.length - 1].time;
-        for (let k = 0; k < flameStack.length; k++) {
-          flameStack[k].stop(lastTime);
-        }
-        this._drawableItems = new Timeline(Flame, tmpFlames);
+        const flameBuilder = FlameBuilder.forTime(this._timeline.values);
+        this._drawableItems = new Timeline(Flame, flameBuilder.flames);
         this._annotations.flames = this._drawableItems;
-        this._adjustStackDepth(maxDepth);
+        this._adjustStackDepth(flameBuilder.maxDepth);
       }
 
       _drawAnnotations(logEntry, time) {

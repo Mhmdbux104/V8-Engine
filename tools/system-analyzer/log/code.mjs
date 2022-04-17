@@ -113,6 +113,10 @@ export class CodeLogEntry extends CodeLikeLogEntry {
     return this._entry.functionName ?? this._entry.getRawName();
   }
 
+  get name() {
+    return this.functionName;
+  }
+
   get size() {
     return this._entry.size;
   }
