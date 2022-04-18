@@ -11,6 +11,14 @@ namespace internal {
 
 thread_local int RwxMemoryWriteScope::code_space_write_nesting_level_ = 0;
 
+RwxMemoryWriteScopeForTesting::RwxMemoryWriteScopeForTesting() {
+  RwxMemoryWriteScope::SetWritable();
+}
+
+RwxMemoryWriteScopeForTesting::~RwxMemoryWriteScopeForTesting() {
+  RwxMemoryWriteScope::SetExecutable();
+}
+
 #endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT
 
 }  // namespace internal

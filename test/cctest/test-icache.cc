@@ -193,13 +193,13 @@ TEST(TestFlushICacheOfWritableAndExecutable) {
     buffer->MakeWritableAndExecutable();
 
     {
-      RwxMemoryWriteScope rw_scope;
+      RwxMemoryWriteScopeForTesting rw_scope;
       FloodWithInc(isolate, buffer.get());
       FlushInstructionCache(buffer->start(), buffer->size());
     }
     CHECK_EQ(23 + kNumInstr, f.Call(23));  // Call into generated code.
     {
-      RwxMemoryWriteScope rw_scope;
+      RwxMemoryWriteScopeForTesting rw_scope;
       FloodWithNop(isolate, buffer.get());
       FlushInstructionCache(buffer->start(), buffer->size());
     }

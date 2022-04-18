@@ -13,6 +13,7 @@ namespace internal {
 class CodePageCollectionMemoryModificationScope;
 class CodePageMemoryModificationScope;
 class CodeSpaceMemoryModificationScope;
+class RwxMemoryWriteScopeForTesting;
 namespace wasm {
 class CodeSpaceWriteScope;
 }
@@ -30,8 +31,8 @@ class CodeSpaceWriteScope;
 // The scope is reentrant and thread safe.
 class V8_NODISCARD RwxMemoryWriteScope final {
  public:
-  V8_INLINE explicit RwxMemoryWriteScope();
-  V8_INLINE virtual ~RwxMemoryWriteScope();
+  V8_INLINE RwxMemoryWriteScope();
+  V8_INLINE ~RwxMemoryWriteScope();
 
   // Disable copy constructor and copy-assignment operator, since this manages
   // a resource and implicit copying of the scope can yield surprising errors.
@@ -42,6 +43,7 @@ class V8_NODISCARD RwxMemoryWriteScope final {
   friend class CodePageCollectionMemoryModificationScope;
   friend class CodePageMemoryModificationScope;
   friend class CodeSpaceMemoryModificationScope;
+  friend class RwxMemoryWriteScopeForTesting;
   friend class wasm::CodeSpaceWriteScope;
 
   // {SetWritable} and {SetExecutable} implicitly enters/exits the scope.
@@ -53,7 +55,28 @@ class V8_NODISCARD RwxMemoryWriteScope final {
 #if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
   // This counter is used for supporting scope reentrance.
   static thread_local int code_space_write_nesting_level_;
-#endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT || defined(DEBUG)
+#endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT
+};
+
+// Same as the RwxMemoryWriteScope but without inlining the code.
+// This is a workaround for component build issue where the thread_local value
+// can't be properly exported.
+class V8_NODISCARD RwxMemoryWriteScopeForTesting final {
+ public:
+#if V8_HAS_PTHREAD_JIT_WRITE_PROTECT
+  RwxMemoryWriteScopeForTesting();
+  ~RwxMemoryWriteScopeForTesting();
+#else
+  V8_INLINE RwxMemoryWriteScopeForTesting() {
+    // Define a constructor to avoid unused variable warnings.
+  }
+#endif  // V8_HAS_PTHREAD_JIT_WRITE_PROTECT
+
+  // Disable copy constructor and copy-assignment operator, since this manages
+  // a resource and implicit copying of the scope can yield surprising errors.
+  RwxMemoryWriteScopeForTesting(const RwxMemoryWriteScopeForTesting&) = delete;
+  RwxMemoryWriteScopeForTesting& operator=(
+      const RwxMemoryWriteScopeForTesting&) = delete;
 };
 
 }  // namespace internal

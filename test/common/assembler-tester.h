@@ -94,7 +94,7 @@ class V8_NODISCARD AssemblerBufferWriteScope final {
       delete;
 
  private:
-  RwxMemoryWriteScope rwx_write_scope_;
+  RwxMemoryWriteScopeForTesting rwx_write_scope_;
   TestingAssemblerBuffer& buffer_;
 };
 
