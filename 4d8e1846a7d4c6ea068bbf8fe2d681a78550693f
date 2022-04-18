@@ -33,6 +33,23 @@
       "message": "Chrome sheriff here. I had to revert the V8 roll due to this CL. Please see crbug.com/1316800.",
       "revId": "4d8e1846a7d4c6ea068bbf8fe2d681a78550693f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ce05e9_930f14d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2022-04-18T23:19:11Z",
+      "side": 1,
+      "message": "V8 just rolled into Chromium with this change:\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/3591253\n\nThis has broken Chromium:\n\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/mac-arm64-archive-dbg/8687/blamelist\n\nI don\u0027t understand the v8 rolls well enough to know how this could happen, days later.\n",
+      "revId": "4d8e1846a7d4c6ea068bbf8fe2d681a78550693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
