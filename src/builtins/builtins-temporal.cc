@@ -118,8 +118,6 @@ TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeEquals)
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToString)
 /* Temporal #sec-temporal.plainddatetimeprototype.tojson */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToJSON)
-/* Temporal #sec-temporal.plaindatetime.prototype.tozoneddatetime */
-TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToZonedDateTime)
 /* Temporal #sec-temporal.plaindatetime.prototype.toplaindate */
 TO_BE_IMPLEMENTED(TemporalPlainDateTimePrototypeToPlainDate)
 /* Temporal #sec-temporal.plaindatetime.prototype.toplainyearmonth */
@@ -403,8 +401,8 @@ TO_BE_IMPLEMENTED(TemporalZonedDateTimePrototypeToLocaleString)
 #define TEMPORAL_PROTOTYPE_METHOD2(T, METHOD, name)                          \
   BUILTIN(Temporal##T##Prototype##METHOD) {                                  \
     HandleScope scope(isolate);                                              \
-    const char* method = "Temporal." #T ".prototype." #name;                 \
-    CHECK_RECEIVER(JSTemporal##T, obj, method);                              \
+    const char* method_name = "Temporal." #T ".prototype." #name;            \
+    CHECK_RECEIVER(JSTemporal##T, obj, method_name);                         \
     RETURN_RESULT_OR_FAILURE(                                                \
         isolate,                                                             \
         JSTemporal##T ::METHOD(isolate, obj, args.atOrUndefined(isolate, 1), \
@@ -627,6 +625,7 @@ TEMPORAL_GET_SMI(PlainDateTime, Second, iso_second)
 TEMPORAL_GET_SMI(PlainDateTime, Millisecond, iso_millisecond)
 TEMPORAL_GET_SMI(PlainDateTime, Microsecond, iso_microsecond)
 TEMPORAL_GET_SMI(PlainDateTime, Nanosecond, iso_nanosecond)
+TEMPORAL_PROTOTYPE_METHOD2(PlainDateTime, ToZonedDateTime, toZonedDateTime)
 TEMPORAL_PROTOTYPE_METHOD0(PlainDateTime, GetISOFields, getISOFields)
 TEMPORAL_VALUE_OF(PlainDateTime)
 
