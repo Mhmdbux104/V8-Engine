@@ -18,20 +18,36 @@ namespace {
 bool IsBranch(Node* node) { return node->opcode() == IrOpcode::kBranch; }
 
 bool CanDuplicate(Node* node) {
-  if (node->op()->EffectOutputCount() > 0) {
-    return false;
-  }
-  if (node->op()->ControlOutputCount() > 0) {
-    return false;
-  }
+  // We only allow duplication of comparisons and "cheap" binary operations
+  // (cheap = not multiplication or division). The idea is that those
+  // instructions set the ZF flag, and thus do not require a "== 0" to be added
+  // before the branch. Duplicating other nodes, on the other hand, makes little
+  // sense, because a "== 0" would need to be inserted in branches anyways.
   switch (node->opcode()) {
-    case IrOpcode::kProjection:
-    case IrOpcode::kParameter:
-    case IrOpcode::kOsrValue:
-      return false;
-    default:
+#define BRANCH_CASE(op) \
+  case IrOpcode::k##op: \
+    break;
+    MACHINE_COMPARE_BINOP_LIST(BRANCH_CASE)
+    case IrOpcode::kInt32Add:
+    case IrOpcode::kInt32Sub:
+    case IrOpcode::kWord32And:
+    case IrOpcode::kWord32Or:
+    case IrOpcode::kInt64Add:
+    case IrOpcode::kInt64Sub:
+    case IrOpcode::kWord64And:
+    case IrOpcode::kWord64Or:
+    case IrOpcode::kWord32Shl:
+    case IrOpcode::kWord32Shr:
+    case IrOpcode::kWord64Shl:
+    case IrOpcode::kWord64Shr:
       break;
+    default:
+      return false;
   }
+
+  // We do not duplicate nodes if all their inputs are used a single time,
+  // because this would keep those inputs alive, thus increasing register
+  // pressure.
   int all_inputs_have_only_a_single_use = true;
   for (Node* input : node->inputs()) {
     if (input->UseCount() > 1) {
@@ -39,10 +55,9 @@ bool CanDuplicate(Node* node) {
     }
   }
   if (all_inputs_have_only_a_single_use) {
-    // Duplicating this node would increase the lifespan of its inputs, which
-    // could increase register pressure.
     return false;
   }
+
   return true;
 }
 

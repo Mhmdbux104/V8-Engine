@@ -59,9 +59,8 @@ class OptimizationDecision {
  public:
   static constexpr OptimizationDecision Maglev() {
     // TODO(v8:7700): Consider using another reason here.
-    // TODO(v8:7700): Support concurrency.
     return {OptimizationReason::kHotAndStable, CodeKind::MAGLEV,
-            ConcurrencyMode::kNotConcurrent};
+            ConcurrencyMode::kConcurrent};
   }
   static constexpr OptimizationDecision TurbofanHotAndStable() {
     return {OptimizationReason::kHotAndStable, CodeKind::TURBOFAN,
@@ -101,19 +100,17 @@ namespace {
 
 void TraceInOptimizationQueue(JSFunction function) {
   if (FLAG_trace_opt_verbose) {
-    PrintF("[not marking function ");
-    function.PrintName();
-    PrintF(" for optimization: already queued]\n");
+    PrintF("[not marking function %s for optimization: already queued]\n",
+           function.DebugNameCStr().get());
   }
 }
 
 void TraceHeuristicOptimizationDisallowed(JSFunction function) {
   if (FLAG_trace_opt_verbose) {
-    PrintF("[not marking function ");
-    function.PrintName();
     PrintF(
-        " for optimization: marked with "
-        "%%PrepareFunctionForOptimization for manual optimization]\n");
+        "[not marking function %s for optimization: marked with "
+        "%%PrepareFunctionForOptimization for manual optimization]\n",
+        function.DebugNameCStr().get());
   }
 }
 
@@ -142,8 +139,7 @@ void TraceManualRecompile(JSFunction function, CodeKind code_kind,
   }
 }
 
-void TieringManager::Optimize(JSFunction function, CodeKind code_kind,
-                              OptimizationDecision d) {
+void TieringManager::Optimize(JSFunction function, OptimizationDecision d) {
   DCHECK(d.should_optimize());
   TraceRecompile(isolate_, function, d);
   function.MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
@@ -152,24 +148,19 @@ void TieringManager::Optimize(JSFunction function, CodeKind code_kind,
 namespace {
 
 bool HaveCachedOSRCodeForCurrentBytecodeOffset(UnoptimizedFrame* frame,
-                                               int* osr_urgency_out) {
+                                               BytecodeOffset* osr_offset_out) {
   JSFunction function = frame->function();
-  BytecodeArray bytecode = frame->GetBytecodeArray();
-  const int bytecode_offset = frame->GetBytecodeOffset();
-  if (V8_UNLIKELY(function.shared().osr_code_cache_state() != kNotCached)) {
-    OSROptimizedCodeCache cache =
-        function.context().native_context().GetOSROptimizedCodeCache();
-    interpreter::BytecodeArrayIterator iterator(
-        handle(bytecode, frame->isolate()));
-    for (int jump_offset : cache.GetBytecodeOffsetsFromSFI(function.shared())) {
-      iterator.SetOffset(jump_offset);
-      if (base::IsInRange(bytecode_offset, iterator.GetJumpTargetOffset(),
-                          jump_offset)) {
-        int loop_depth = iterator.GetImmediateOperand(1);
-        // `+ 1` because osr_urgency is an exclusive upper limit on the depth.
-        *osr_urgency_out = loop_depth + 1;
-        return true;
-      }
+  const int current_offset = frame->GetBytecodeOffset();
+  OSROptimizedCodeCache cache = function.native_context().osr_code_cache();
+  interpreter::BytecodeArrayIterator iterator(
+      handle(frame->GetBytecodeArray(), frame->isolate()));
+  for (BytecodeOffset osr_offset : cache.OsrOffsetsFor(function.shared())) {
+    DCHECK(!osr_offset.IsNone());
+    iterator.SetOffset(osr_offset.ToInt());
+    if (base::IsInRange(current_offset, iterator.GetJumpTargetOffset(),
+                        osr_offset.ToInt())) {
+      *osr_offset_out = osr_offset;
+      return true;
     }
   }
   return false;
@@ -229,14 +220,15 @@ void TrySetOsrUrgency(Isolate* isolate, JSFunction function, int osr_urgency) {
 
   // We've passed all checks - bump the OSR urgency.
 
+  BytecodeArray bytecode = shared.GetBytecodeArray(isolate);
   if (V8_UNLIKELY(FLAG_trace_osr)) {
     CodeTracer::Scope scope(isolate->GetCodeTracer());
-    PrintF(scope.file(), "[OSR - arming back edges in ");
-    function.PrintName(scope.file());
-    PrintF(scope.file(), "]\n");
+    PrintF(scope.file(),
+           "[OSR - setting osr urgency. function: %s, old urgency: %d, new "
+           "urgency: %d]\n",
+           function.DebugNameCStr().get(), bytecode.osr_urgency(), osr_urgency);
   }
 
-  BytecodeArray bytecode = shared.GetBytecodeArray(isolate);
   DCHECK_GE(osr_urgency, bytecode.osr_urgency());  // Never lower urgency here.
   bytecode.set_osr_urgency(osr_urgency);
 }
@@ -251,13 +243,23 @@ void TryRequestOsrAtNextOpportunity(Isolate* isolate, JSFunction function) {
   TrySetOsrUrgency(isolate, function, BytecodeArray::kMaxOsrUrgency);
 }
 
-void TryRequestOsrForCachedOsrCode(Isolate* isolate, JSFunction function,
-                                   int osr_urgency_for_cached_osr_code) {
-  DCHECK_LE(osr_urgency_for_cached_osr_code, BytecodeArray::kMaxOsrUrgency);
-  int old_urgency = function.shared().GetBytecodeArray(isolate).osr_urgency();
-  // Make sure not to decrease the existing urgency.
-  int new_urgency = std::max(old_urgency, osr_urgency_for_cached_osr_code);
-  TrySetOsrUrgency(isolate, function, new_urgency);
+void TrySetOsrInstallTarget(Isolate* isolate, JSFunction function,
+                            BytecodeOffset osr_offset) {
+  DCHECK(!osr_offset.IsNone());
+  SharedFunctionInfo shared = function.shared();
+
+  if (V8_UNLIKELY(!FLAG_use_osr)) return;
+  if (V8_UNLIKELY(!shared.IsUserJavaScript())) return;
+  if (V8_UNLIKELY(shared.optimization_disabled())) return;
+
+  BytecodeArray bytecode = shared.GetBytecodeArray(isolate);
+  if (V8_UNLIKELY(FLAG_trace_osr)) {
+    PrintF(CodeTracer::Scope{isolate->GetCodeTracer()}.file(),
+           "[OSR - requesting install. function: %s, osr offset: %d]\n",
+           function.DebugNameCStr().get(), osr_offset.ToInt());
+  }
+
+  bytecode.set_osr_install_target(osr_offset);
 }
 
 bool ShouldOptimizeAsSmallFunction(int bytecode_size, bool any_ic_changed) {
@@ -275,9 +277,11 @@ void TieringManager::RequestOsrAtNextOpportunity(JSFunction function) {
 void TieringManager::MaybeOptimizeFrame(JSFunction function,
                                         UnoptimizedFrame* frame,
                                         CodeKind code_kind) {
-  const OptimizationMarker opt_marker =
-      function.feedback_vector().optimization_marker();
-  if (V8_UNLIKELY(opt_marker == OptimizationMarker::kInOptimizationQueue)) {
+  const TieringState tiering_state = function.feedback_vector().tiering_state();
+  const TieringState osr_tiering_state =
+      function.feedback_vector().osr_tiering_state();
+  if (V8_UNLIKELY(IsInProgress(tiering_state)) ||
+      V8_UNLIKELY(IsInProgress(osr_tiering_state))) {
     // Note: This effectively disables OSR for the function while it is being
     // compiled.
     TraceInOptimizationQueue(function);
@@ -300,15 +304,14 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
   }
 
   // If we have matching cached OSR'd code, request OSR at the next opportunity.
-  int osr_urgency_for_cached_osr_code;
+  BytecodeOffset osr_offset_for_cached_osr_code = BytecodeOffset::None();
   if (HaveCachedOSRCodeForCurrentBytecodeOffset(
-          frame, &osr_urgency_for_cached_osr_code)) {
-    TryRequestOsrForCachedOsrCode(isolate_, function,
-                                  osr_urgency_for_cached_osr_code);
+          frame, &osr_offset_for_cached_osr_code)) {
+    TrySetOsrInstallTarget(isolate_, function, osr_offset_for_cached_osr_code);
   }
 
   const bool is_marked_for_any_optimization =
-      (static_cast<uint32_t>(opt_marker) & kNoneOrInOptimizationQueueMask) != 0;
+      (static_cast<uint32_t>(tiering_state) & kNoneOrInProgressMask) != 0;
   if (is_marked_for_any_optimization || function.HasAvailableOptimizedCode()) {
     // OSR kicks in only once we've previously decided to tier up, but we are
     // still in the unoptimized frame (this implies a long-running loop).
@@ -324,7 +327,7 @@ void TieringManager::MaybeOptimizeFrame(JSFunction function,
   DCHECK(!is_marked_for_any_optimization &&
          !function.HasAvailableOptimizedCode());
   OptimizationDecision d = ShouldOptimize(function, code_kind, frame);
-  if (d.should_optimize()) Optimize(function, code_kind, d);
+  if (d.should_optimize()) Optimize(function, d);
 }
 
 OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
@@ -332,7 +335,8 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
                                                     JavaScriptFrame* frame) {
   DCHECK_EQ(code_kind, function.GetActiveTier().value());
 
-  if (TiersUpToMaglev(code_kind)) {
+  if (TiersUpToMaglev(code_kind) &&
+      !function.shared(isolate_).maglev_compilation_failed()) {
     return OptimizationDecision::Maglev();
   } else if (code_kind == CodeKind::TURBOFAN) {
     // Already in the top tier.
@@ -352,9 +356,8 @@ OptimizationDecision TieringManager::ShouldOptimize(JSFunction function,
     // small, optimistically optimize it now.
     return OptimizationDecision::TurbofanSmallFunction();
   } else if (FLAG_trace_opt_verbose) {
-    PrintF("[not yet optimizing ");
-    function.PrintName();
-    PrintF(", not enough ticks: %d/%d and ", ticks, ticks_for_optimization);
+    PrintF("[not yet optimizing %s, not enough ticks: %d/%d and ",
+           function.DebugNameCStr().get(), ticks, ticks_for_optimization);
     if (any_ic_changed_) {
       PrintF("ICs changed]\n");
     } else {
@@ -406,7 +409,7 @@ void TieringManager::OnInterruptTick(Handle<JSFunction> function) {
   DCHECK(function->shared().HasBytecodeArray());
 
   // TODO(jgruber): Consider integrating this into a linear tiering system
-  // controlled by OptimizationMarker in which the order is always
+  // controlled by TieringState in which the order is always
   // Ignition-Sparkplug-Turbofan, and only a single tierup is requested at
   // once.
   // It's unclear whether this is possible and/or makes sense - for example,
