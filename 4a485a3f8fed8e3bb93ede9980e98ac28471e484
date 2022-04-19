@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb2fd36e_6e91926f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-19T12:14:42Z",
+      "side": 1,
+      "message": "ups, sorry – this just conflicted with my CL 😊 ",
+      "revId": "4a485a3f8fed8e3bb93ede9980e98ac28471e484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
