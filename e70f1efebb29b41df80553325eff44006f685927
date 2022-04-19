@@ -16,6 +16,29 @@
       "message": "Addressing Michael\u0027s comment, I introduced an array of names for the trace events. You may want to take one more look at the latest diff. Thanks.",
       "revId": "e70f1efebb29b41df80553325eff44006f685927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79a5ebd_3bc937ad",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-19T10:57:19Z",
+      "side": 1,
+      "message": "Why not simply inline strings here?",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "e70f1efebb29b41df80553325eff44006f685927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
