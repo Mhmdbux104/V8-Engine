@@ -67,6 +67,138 @@
       "message": "I\u0027m sorry, I still didn\u0027t finish the review because of some P0 issue that came up.",
       "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbe769a_2901095a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-19T15:50:13Z",
+      "side": 1,
+      "message": "I reviewed everything except for the Python scripts.",
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1bcd696_3f6e1634",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-19T15:50:13Z",
+      "side": 1,
+      "message": "Could we have a `CHECK` or an `UNREACHABLE` here to make sure the file is formatted correctly? Ignoring data silently is likely to end up in a broken pipeline eventually.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c6981e_8f4f333a",
+        "filename": "src/builtins/profile-data-reader.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-19T15:50:13Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `std::pair\u003csize_t, size_t\u003e`?",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e30c798_93b545ef",
+        "filename": "src/compiler/basic-block-instrumentor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-19T15:50:13Z",
+      "side": 1,
+      "message": "I think this should be `block-\u003esuccessors()[0]-\u003erpo_number() !\u003d schedule-\u003eRpoBlockCount() - 1`",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 61
+      },
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72024e83_f1c6a828",
+        "filename": "src/diagnostics/basic-block-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-19T15:50:13Z",
+      "side": 1,
+      "message": "You could use `PodArray\u003cstd::pair\u003cint32_t, int32_t\u003e\u003e` instead. Might be easier to use, but `ByteArray` is also fine.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 11
+      },
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50451d7a_683d92f2",
+        "filename": "src/objects/shared-function-info.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1180419
+      },
+      "writtenOn": "2022-04-19T15:50:13Z",
+      "side": 1,
+      "message": "typo: `Stored`",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "b3da6c6eaf5bf8932b1abd7b69f4c1dbe0e3d16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
