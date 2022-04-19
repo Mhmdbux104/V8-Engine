@@ -524,9 +524,10 @@ class V8_EXPORT_PRIVATE NewSpace final : public NewSpaceBase {
   SemiSpace from_space_;
   VirtualMemory reservation_;
 
-  bool EnsureAllocation(int size_in_bytes, AllocationAlignment alignment,
-                        AllocationOrigin origin,
-                        int* out_max_aligned_size) final;
+  V8_INLINE bool EnsureAllocation(int size_in_bytes,
+                                  AllocationAlignment alignment,
+                                  AllocationOrigin origin,
+                                  int* out_max_aligned_size) final;
 
   friend class SemiSpaceObjectIterator;
 };
