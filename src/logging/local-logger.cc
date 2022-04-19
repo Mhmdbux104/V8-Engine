@@ -20,7 +20,7 @@ LocalLogger::LocalLogger(Isolate* isolate)
 void LocalLogger::ScriptDetails(Script script) {
   logger_->ScriptDetails(script);
 }
-void LocalLogger::ScriptEvent(Logger::ScriptEventType type, int script_id) {
+void LocalLogger::ScriptEvent(V8Log::ScriptEventType type, int script_id) {
   logger_->ScriptEvent(type, script_id);
 }
 void LocalLogger::CodeLinePosInfoRecordEvent(Address code_start,

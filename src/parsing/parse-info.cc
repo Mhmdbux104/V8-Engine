@@ -103,7 +103,7 @@ UnoptimizedCompileFlags UnoptimizedCompileFlags::ForToplevelCompile(
                                    type, lazy);
 
   LOG(isolate,
-      ScriptEvent(Logger::ScriptEventType::kReserveId, flags.script_id()));
+      ScriptEvent(V8Log::ScriptEventType::kReserveId, flags.script_id()));
   return flags;
 }
 
