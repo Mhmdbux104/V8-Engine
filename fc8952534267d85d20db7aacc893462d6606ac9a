@@ -37,6 +37,159 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d000106_998bcd49",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "I see related logic is just below, but still a oneliner comment could be useful for the extra slot and how it\u0027s used. Maybe:\n\n kFooSlotCount \u003d 1;\n int foo_slot_index() { return bytecode().length(); }",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8467c69_98edaded",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Could these initializations move into the ctor?",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b57afd1_74f9c88e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "A general point: I\u0027d suggest we standardize on either US or GB-style spelling in V8. Currently the vast majority is US-style, so let\u0027s stick to it?",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204007a4_eaf716b7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Will this happen soon? Otherwise this sounds like it could cause long debugging sessions in the future if the implicit dependency is invalidated.",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c55e476_4fe33054",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "unit",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438a4bf3_8d2e1b8f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "nit: Wdyt about extracting the remainder of this block? So much wall-of-text makes it hard to understand the current function imo. Optional.",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e57111e_dad3e77b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "What\u0027s the +1?",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5577df48_b0a60425",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Also here (the helper)",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6d36b6_916181da",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Just a reminder that the helper suggested above could also be used here.",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30367f14_1ba7d8c3",
         "filename": "src/maglev/maglev-graph-builder.h",
         "patchSetId": 2
@@ -66,6 +219,41 @@
       "side": 1,
       "message": "I\u0027m actually considering changing this to an \"inlining depth\" for terminating inlining after a certain depth, WDYT?",
       "parentUuid": "30367f14_1ba7d8c3",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907738cf_8eb6be88",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Sounds good",
+      "parentUuid": "a5747d6d_e758d029",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092ac130_39f8e714",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Please either clarify by method name or comment.",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +306,41 @@
       "side": 1,
       "message": "These will have params in the future, I could make them extend a \"jump base\" or put this jump logic in the UnconditionalControlNode::GenerateCode?",
       "parentUuid": "58e5d6d8_f5305a4d",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf50e351_7c8da0f9",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "I meant to merge just the \n\n   // Avoid emitting a jump to the next block.\n  if (target() !\u003d state.next_block()) {\n    __ jmp(target()-\u003elabel());\n  }\n  \ninto a helper, but if those will diverge in the future keeping them separate sgtm.",
+      "parentUuid": "a54bdb58_e1dcef18",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492d9d24_8d5feaa9",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T07:08:00Z",
+      "side": 1,
+      "message": "Like what? :p",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
