@@ -16,6 +16,24 @@
       "message": "PTAL - this CL range is a bit messy since we rolled into chromium only occasionally and there are multiple perf-affecting CLs in the large range. There are many (1000+) regression reports for Jetstream2, and I\u0027d like to understand which CL produces which perf impact (my concurrent OSR work is also in the same range).\n\nI\u0027d suggest to revert, analyse perf impact locally. For the reland, let\u0027s make sure to not have this and COSR in the same roll.",
       "revId": "a9993f7c1567a85eb62354ba4723d8de9283520f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd24bd8_84063e65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-19T06:17:44Z",
+      "side": 1,
+      "message": "ACK. Thanks!",
+      "parentUuid": "cdb4cfd0_7c00aaf1",
+      "revId": "a9993f7c1567a85eb62354ba4723d8de9283520f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
