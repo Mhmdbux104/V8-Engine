@@ -273,6 +273,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8b9ee7_9f416329",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 681,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-19T16:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e421a0_76876553",
+      "range": {
+        "startLine": 681,
+        "startChar": 43,
+        "endLine": 681,
+        "endChar": 67
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "808a02e9_bef0efb1",
@@ -474,6 +498,30 @@
       "writtenOn": "2022-04-12T09:19:44Z",
       "side": 1,
       "message": "as written above, I don\u0027t think this one is necessary since you basically just call the builtin but you never use it directly (only via wrapping bound function)\n\n(The shadow_realm_import_value_rejected function is fine though 👍)",
+      "range": {
+        "startLine": 4525,
+        "startChar": 22,
+        "endLine": 4525,
+        "endChar": 61
+      },
+      "revId": "1f83aed4d4d98ce98309934e89ebc6091a42f255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05de13e_8ae703ee",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 4525,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2022-04-19T16:42:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "889ec2a1_87e78dc6",
       "range": {
         "startLine": 4525,
         "startChar": 22,
