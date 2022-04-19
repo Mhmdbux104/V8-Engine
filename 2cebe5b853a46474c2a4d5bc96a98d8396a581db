@@ -16,6 +16,63 @@
       "message": "Hi Shu, this CL is ready for review. Would you mind taking a look at this? Thank you!",
       "revId": "2cebe5b853a46474c2a4d5bc96a98d8396a581db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a998cee_93c921dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-19T22:24:39Z",
+      "side": 1,
+      "message": "lgtm % comments. Thank you for the fix!",
+      "revId": "2cebe5b853a46474c2a4d5bc96a98d8396a581db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fa7f1e_141ab429",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-19T22:24:39Z",
+      "side": 1,
+      "message": "Nit: capitalize Tail call at start of sentence",
+      "revId": "2cebe5b853a46474c2a4d5bc96a98d8396a581db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df14822_00873825",
+        "filename": "src/builtins/builtins-async-generator-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2022-04-19T22:24:39Z",
+      "side": 1,
+      "message": "Probably worth doing the same refactor for `AsyncGeneratorReturnClosedRejectClosure` like you did for `AsyncGeneratorAwaitResume`.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 693,
+        "endChar": 3
+      },
+      "revId": "2cebe5b853a46474c2a4d5bc96a98d8396a581db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
