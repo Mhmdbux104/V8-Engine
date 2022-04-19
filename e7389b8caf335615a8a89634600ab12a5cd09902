@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1f13e4_6acf84af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-19T07:55:04Z",
+      "side": 1,
+      "message": "Could you clarify what you mean with \"alters fields of a more complex object\"? Do you mean a test that checks that we observe side-effects correctly (e.g. for a passed in object)? Or a test similar to local variables where we have a local object where we modify properties?",
+      "parentUuid": "9b56574a_83919aec",
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9447eea6_4ae26a42",
         "filename": "test/inspector/debugger/restart-frame/restart-frame-test.js",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2022-04-14T14:37:37Z",
       "side": 1,
       "message": "Nit: its \u003d\u003e it\u0027s",
+      "range": {
+        "startLine": 15,
+        "startChar": 28,
+        "endLine": 15,
+        "endChar": 31
+      },
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d362d57c_646c9ac6",
+        "filename": "test/inspector/debugger/restart-frame/restart-frame-test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-19T07:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9447eea6_4ae26a42",
       "range": {
         "startLine": 15,
         "startChar": 28,
@@ -71,6 +113,24 @@
       "writtenOn": "2022-04-14T12:06:43Z",
       "side": 1,
       "message": "nit: Can we completely resume the script execution in the end before completing the test? IIUC resume, wait until paused, resume (similar to the example below).",
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f3e9b9_502492e5",
+        "filename": "test/inspector/debugger/restart-frame/restart-top-frame-debugger-stmt.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-19T07:55:04Z",
+      "side": 1,
+      "message": "Done, also for the \"top frame breakpoint\" test.",
+      "parentUuid": "c1d4ed9e_ee8cba26",
       "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
