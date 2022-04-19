@@ -327,6 +327,24 @@
       "parentUuid": "d7d61106_a654441c",
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b3ef888_38782062",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-19T11:51:00Z",
+      "side": 1,
+      "message": "That was my point, with \u0027PaddingAfterCode\u0027 it\u0027s unclear if the padding is after each code object (\u003d each builtin) or once after all code objects. \u0027AlignToPageSize\u0027 describes what it does.",
+      "parentUuid": "2744d6c1_6982cf7f",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
