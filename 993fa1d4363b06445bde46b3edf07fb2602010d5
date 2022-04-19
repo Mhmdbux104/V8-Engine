@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fd1e48_13bb8848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-19T17:22:33Z",
+      "side": 1,
+      "message": "LGTM with semi related nit.",
+      "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e482112_bcd9bf96",
+        "filename": "test/inspector/debugger/restart-frame/fails-for-non-existant-index.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-19T17:22:33Z",
+      "side": 1,
+      "message": "I\u0027m not a huge fan of these additional helper files. I also realize that they were already landed. But how about - as follow up - moving the functionality to protocol-test.js? It\u0027s only a little bit of code.",
+      "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
