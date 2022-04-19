@@ -195,17 +195,24 @@ void StraightForwardRegisterAllocator::ComputePostDominatingHoles(
   }
 }
 
-void StraightForwardRegisterAllocator::PrintLiveRegs() const {
-  bool first = true;
-  for (Register reg : used_registers()) {
-    ValueNode* node = GetRegisterValue(reg);
+template <typename RegisterT>
+void RegisterListState<RegisterT>::PrintUsed(bool& first,
+                                             std::ostream& os) const {
+  for (RegisterT reg : used()) {
+    ValueNode* node = GetValue(reg);
     if (first) {
       first = false;
     } else {
-      printing_visitor_->os() << ", ";
+      os << ", ";
     }
-    printing_visitor_->os() << reg << "=v" << node->id();
+    os << reg << "=v" << node->id();
   }
+}
+
+void StraightForwardRegisterAllocator::PrintLiveRegs() const {
+  bool first = true;
+  registers_.PrintUsed(first, printing_visitor_->os());
+  double_registers_.PrintUsed(first, printing_visitor_->os());
 }
 
 void StraightForwardRegisterAllocator::AllocateRegisters(Graph* graph) {
@@ -266,7 +273,8 @@ void StraightForwardRegisterAllocator::AllocateRegisters(Graph* graph) {
       // Secondly try to assign the phi to a free register.
       for (Phi* phi : *block->phis()) {
         if (phi->result().operand().IsAllocated()) continue;
-        compiler::InstructionOperand allocation = TryAllocateRegister(phi);
+        compiler::InstructionOperand allocation =
+            registers_.TryAllocateRegister(phi);
         if (allocation.IsAllocated()) {
           phi->result().SetAllocated(
               compiler::AllocatedOperand::cast(allocation));
@@ -317,7 +325,11 @@ void StraightForwardRegisterAllocator::UpdateUse(
   if (!node->is_dead()) return;
 
   // If a value is dead, make sure it's cleared.
-  FreeRegisters(node);
+  if (node->use_double_register()) {
+    double_registers_.Free(node);
+  } else {
+    registers_.Free(node);
+  }
 }
 
 void StraightForwardRegisterAllocator::UpdateUse(
@@ -433,11 +445,13 @@ void StraightForwardRegisterAllocator::AllocateNodeResult(ValueNode* node) {
   }
 }
 
-void StraightForwardRegisterAllocator::DropRegisterValue(Register reg) {
+template <typename RegisterT>
+void StraightForwardRegisterAllocator::DropRegisterValue(
+    RegisterListState<RegisterT>& registers, RegisterT reg) {
   // The register should not already be free.
-  DCHECK(!free_registers_.has(reg));
+  DCHECK(!registers.IsFree(reg));
 
-  ValueNode* node = GetRegisterValue(reg);
+  ValueNode* node = registers.GetValue(reg);
 
   // Remove the register from the node's list.
   node->RemoveRegister(reg);
@@ -446,9 +460,9 @@ void StraightForwardRegisterAllocator::DropRegisterValue(Register reg) {
   if (node->has_register() || node->is_spilled()) return;
 
   // Try to move the value to another register.
-  if (free_registers_ != kEmptyRegList) {
-    Register target_reg = free_registers_.PopFirst();
-    SetRegister(target_reg, node);
+  if (registers.HasFreeRegister()) {
+    RegisterT target_reg = registers.PopFirstFree();
+    registers.SetValue(target_reg, node);
     // Emit a gapmove.
     compiler::AllocatedOperand source(compiler::LocationOperand::REGISTER,
                                       MachineRepresentation::kTagged,
@@ -468,6 +482,14 @@ void StraightForwardRegisterAllocator::DropRegisterValue(Register reg) {
 
   // If all else fails, spill the value.
   Spill(node);
+}
+
+void StraightForwardRegisterAllocator::DropRegisterValue(Register reg) {
+  DropRegisterValue(registers_, reg);
+}
+
+void StraightForwardRegisterAllocator::DropRegisterValue(DoubleRegister reg) {
+  DropRegisterValue(double_registers_, reg);
 }
 
 void StraightForwardRegisterAllocator::InitializeConditionalBranchRegisters(
@@ -659,11 +681,12 @@ void StraightForwardRegisterAllocator::AllocateSpillSlot(ValueNode* node) {
                                          free_slot));
 }
 
-void StraightForwardRegisterAllocator::FreeSomeRegister() {
+template <typename RegisterT>
+RegisterT RegisterListState<RegisterT>::FreeSome() {
   int furthest_use = 0;
-  Register best = Register::no_reg();
-  for (Register reg : used_registers()) {
-    ValueNode* value = GetRegisterValue(reg);
+  RegisterT best = RegisterT::no_reg();
+  for (RegisterT reg : used()) {
+    ValueNode* value = GetValue(reg);
     // The cheapest register to clear is a register containing a value that's
     // contained in another register as well.
     if (value->num_registers() > 1) {
@@ -677,13 +700,23 @@ void StraightForwardRegisterAllocator::FreeSomeRegister() {
     }
   }
   DCHECK(best.is_valid());
-  DropRegisterValue(best);
-  FreeRegister(best);
+  Free(best);
+  return best;
+}
+
+void StraightForwardRegisterAllocator::FreeSomeRegister(
+    bool use_double_register) {
+  if (use_double_register) {
+    DropRegisterValue(double_registers_.FreeSome());
+  } else {
+    DropRegisterValue(registers_.FreeSome());
+  }
 }
 
 compiler::AllocatedOperand StraightForwardRegisterAllocator::AllocateRegister(
     ValueNode* node) {
-  if (free_registers_ == kEmptyRegList) FreeSomeRegister();
+  if (free_registers_ == kEmptyRegList)
+    FreeSomeRegister(node->use_double_register());
   compiler::InstructionOperand allocation = TryAllocateRegister(node);
   DCHECK(allocation.IsAllocated());
   return compiler::AllocatedOperand::cast(allocation);
@@ -716,16 +749,25 @@ void StraightForwardRegisterAllocator::SetRegister(Register reg,
   node->AddRegister(reg);
 }
 
-compiler::InstructionOperand
-StraightForwardRegisterAllocator::TryAllocateRegister(ValueNode* node) {
-  if (free_registers_ == kEmptyRegList) return compiler::InstructionOperand();
-  Register reg = free_registers_.PopFirst();
+template <typename RegisterT>
+compiler::InstructionOperand RegisterListState<RegisterT>::TryAllocateRegister(
+    ValueNode* node) {
+  if (free_ == kEmptyRegList) return compiler::InstructionOperand();
+  RegisterT reg = free_.PopFirst();
 
   // Allocation succeeded. This might have found an existing allocation.
   // Simply update the state anyway.
-  SetRegister(reg, node);
+  SetValue(reg, node);
   return compiler::AllocatedOperand(compiler::LocationOperand::REGISTER,
                                     MachineRepresentation::kTagged, reg.code());
+}
+
+compiler::InstructionOperand
+StraightForwardRegisterAllocator::TryAllocateRegister(ValueNode* node) {
+  if (node->use_double_register()) {
+    return double_registers_.TryAllocateRegister(node);
+  }
+  return registers_.TryAllocateRegister(node);
 }
 
 void StraightForwardRegisterAllocator::AssignTemporaries(NodeBase* node) {
@@ -734,7 +776,7 @@ void StraightForwardRegisterAllocator::AssignTemporaries(NodeBase* node) {
 
   // Free extra registers if necessary.
   for (int i = num_free_registers; i < num_temporaries_needed; ++i) {
-    FreeSomeRegister();
+    FreeSomeRegister(true);  // TODO(victorgomes): TO CHECK!
   }
 
   DCHECK_GE(free_registers_.Count(), num_temporaries_needed);
@@ -743,25 +785,19 @@ void StraightForwardRegisterAllocator::AssignTemporaries(NodeBase* node) {
 
 void StraightForwardRegisterAllocator::InitializeRegisterValues(
     MergePointRegisterState& target_state) {
-  // First clear the register state.
-  while (used_registers() != kEmptyRegList) {
-    Register reg = used_registers().first();
-    ValueNode* node = GetRegisterValue(reg);
-    FreeRegisters(node);
-    DCHECK(!used_registers().has(reg));
-  }
-
-  // All registers should be free by now.
-  DCHECK_EQ(free_registers_, kAllocatableGeneralRegisters);
+  // First clear the register states.
+  registers_.ClearState();
+  double_registers_.ClearState();
 
   // Then fill it in with target information.
   for (auto entry : target_state) {
-    Register reg = entry.reg;
-
     ValueNode* node;
     RegisterMerge* merge;
     LoadMergeState(entry.state, &node, &merge);
     if (node != nullptr) {
+      // TODO(victorgomes): This currently only supports General Registers.
+      // Change MergePointRegisterState to support doubles.
+      Register reg = entry.reg;
       free_registers_.clear(reg);
       SetRegister(reg, node);
     } else {
