@@ -127,22 +127,24 @@ const char* GCTracer::Event::TypeName(bool short_name) const {
 
 GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
                                                  GarbageCollector collector) {
-  Counters* counters = heap->isolate()->counters();
-  const bool in_background = heap->isolate()->IsIsolateInBackground();
   if (Heap::IsYoungGenerationCollector(collector)) {
-    mode = Mode::Scavenger;
-    type_timer = type_priority_timer = nullptr;
+    mode_ = Mode::Scavenger;
+    type_timer_ = nullptr;
+    type_priority_timer_ = nullptr;
   } else {
     DCHECK_EQ(GarbageCollector::MARK_COMPACTOR, collector);
+    Counters* counters = heap->isolate()->counters();
+    const bool in_background = heap->isolate()->IsIsolateInBackground();
     if (heap->incremental_marking()->IsStopped()) {
-      mode = Mode::None;
-      type_timer = counters->gc_compactor();
-      type_priority_timer = in_background ? counters->gc_compactor_background()
-                                          : counters->gc_compactor_foreground();
+      mode_ = Mode::Compactor;
+      type_timer_ = counters->gc_compactor();
+      type_priority_timer_ = in_background
+                                 ? counters->gc_compactor_background()
+                                 : counters->gc_compactor_foreground();
     } else if (heap->ShouldReduceMemory()) {
-      mode = Mode::None;
-      type_timer = counters->gc_finalize_reduce_memory();
-      type_priority_timer =
+      mode_ = Mode::FinalizeReduceMemory;
+      type_timer_ = counters->gc_finalize_reduce_memory();
+      type_priority_timer_ =
           in_background ? counters->gc_finalize_reduce_memory_background()
                         : counters->gc_finalize_reduce_memory_foreground();
     } else {
@@ -150,17 +152,21 @@ GCTracer::RecordGCPhasesInfo::RecordGCPhasesInfo(Heap* heap,
           heap->incremental_marking()
               ->local_marking_worklists()
               ->IsPerContextMode()) {
-        mode = Mode::None;
-        type_timer = counters->gc_finalize_measure_memory();
+        mode_ = Mode::FinalizeMeasureMemory;
+        type_timer_ = counters->gc_finalize_measure_memory();
       } else {
-        mode = Mode::Finalize;
-        type_timer = counters->gc_finalize();
+        mode_ = Mode::Finalize;
+        type_timer_ = counters->gc_finalize();
       }
-      type_priority_timer = in_background ? counters->gc_finalize_background()
-                                          : counters->gc_finalize_foreground();
+      type_priority_timer_ = in_background ? counters->gc_finalize_background()
+                                           : counters->gc_finalize_foreground();
     }
   }
 }
+
+const char* const GCTracer::RecordGCPhasesInfo::trace_event_names_[] = {
+    "V8.GCScavenger", "V8.GCCompactor", "V8.GCFinalizeMCReduceMemory",
+    "V8.GCFinalizeMCMeasureMemory", "V8.GCFinalizeMC"};
 
 GCTracer::GCTracer(Heap* heap)
     : heap_(heap),
@@ -195,6 +201,24 @@ GCTracer::GCTracer(Heap* heap)
   for (int i = 0; i < Scope::NUMBER_OF_SCOPES; i++) {
     background_counter_[i].total_duration_ms = 0;
   }
+  // Check that the trace event names used in metrics code coincide with the
+  // names of the respective counters, when applicable.
+  DCHECK_EQ(0, strcmp(heap->isolate()->counters()->gc_compactor()->name(),
+                      RecordGCPhasesInfo::trace_event_name(
+                          RecordGCPhasesInfo::Mode::Compactor)));
+  DCHECK_EQ(
+      0,
+      strcmp(heap->isolate()->counters()->gc_finalize_reduce_memory()->name(),
+             RecordGCPhasesInfo::trace_event_name(
+                 RecordGCPhasesInfo::Mode::FinalizeReduceMemory)));
+  DCHECK_EQ(
+      0,
+      strcmp(heap->isolate()->counters()->gc_finalize_measure_memory()->name(),
+             RecordGCPhasesInfo::trace_event_name(
+                 RecordGCPhasesInfo::Mode::FinalizeMeasureMemory)));
+  DCHECK_EQ(0, strcmp(heap->isolate()->counters()->gc_finalize()->name(),
+                      RecordGCPhasesInfo::trace_event_name(
+                          RecordGCPhasesInfo::Mode::Finalize)));
 }
 
 void GCTracer::ResetForTesting() {
