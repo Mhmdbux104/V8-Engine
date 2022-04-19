@@ -16,6 +16,24 @@
       "message": "\u003e Patch Set 5:\n\u003e \n\u003e 📍 Job complete.\n\u003e \n\u003e See results at: https://pinpoint-dot-chromeperf.appspot.com/job/10d3e2df4a0000\n\nNote it looks like we\u0027ve got different V8 base commits again?\n\n  \"got_v8_revision\": \"716782ec28433871bd1bf0796af1b64f64d1432c\",\n  \nvs \n\n  \"got_v8_revision\": \"ad0677129b701285208f586656fb6fbb027db65a\",\n  \n",
       "revId": "7074f50ed9b1ad58b1f69c68dff28f6dddc1c052",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9458a1be_9b4a66c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-19T10:53:50Z",
+      "side": 1,
+      "message": "Argh, this bug again. Do we have a workaround?",
+      "parentUuid": "4b7c4258_7b8f7dc2",
+      "revId": "7074f50ed9b1ad58b1f69c68dff28f6dddc1c052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
