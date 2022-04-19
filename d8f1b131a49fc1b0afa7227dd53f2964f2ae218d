@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "afb29db5_3d543d81",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-19T16:17:55Z",
+      "side": 1,
+      "message": "I did this in the context of that issue, in order to pass down the AssemblerBufferCache to the LiftoffCompiler, but now I will probably not need this (and instead allocate the buffer and pass it to the LiftoffCompiler).\n\nSince there is no better issue to link here, I\u0027ll just leave it.",
+      "parentUuid": "7bc992e6_bfbce6b1",
+      "revId": "d8f1b131a49fc1b0afa7227dd53f2964f2ae218d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "83d0d7a7_f386919b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
