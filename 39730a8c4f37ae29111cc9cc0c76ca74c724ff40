@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44749921_adfd34c3",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-19T09:33:02Z",
+      "side": 1,
+      "message": "nit: add a comment that these are ordered by freed_at_position (I know we DCHECK it later but a comment doesn\u0027t hurt)",
+      "range": {
+        "startLine": 42,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "39730a8c4f37ae29111cc9cc0c76ca74c724ff40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
