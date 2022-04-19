@@ -345,6 +345,24 @@
       "parentUuid": "2744d6c1_6982cf7f",
       "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff421d7e_153e599c",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-generic.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-19T13:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b3ef888_38782062",
+      "revId": "52ec0cd859e47e40e103d689ac6ce16e816b2007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
