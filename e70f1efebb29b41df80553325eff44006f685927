@@ -39,6 +39,30 @@
       },
       "revId": "e70f1efebb29b41df80553325eff44006f685927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b3118c_b2105114",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-19T11:45:16Z",
+      "side": 1,
+      "message": "Because the same strings would be in two places, somewhere in `RecordGCPhasesInfo` and here. How about inlining them in `trace_event_name()` and get rid of the array?",
+      "parentUuid": "d79a5ebd_3bc937ad",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "e70f1efebb29b41df80553325eff44006f685927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
