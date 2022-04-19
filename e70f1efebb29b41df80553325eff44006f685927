@@ -111,6 +111,30 @@
       },
       "revId": "e70f1efebb29b41df80553325eff44006f685927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ddd96d_43ad893f",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-19T11:58:20Z",
+      "side": 1,
+      "message": "Well, all of this is just used for the name retrieval which is just used for the name check\n\n```\n// Metrics code expects certain counter names.\nDCHECK_EQ(\n    0, \n    strcmp(... gc_finalize_reudce_memory()-\u003ename(), \"V8.GCFinalizeMCReduceMemory\")\n);\n// ...\n```\n\nAnd then remove all the unnecessary getters.",
+      "parentUuid": "3567b1a3_7d8cddf6",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "e70f1efebb29b41df80553325eff44006f685927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
