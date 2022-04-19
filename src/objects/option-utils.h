@@ -152,14 +152,14 @@ V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Maybe<bool> GetBoolOption(
     Isolate* isolate, Handle<JSReceiver> options, const char* property,
     const char* method_name, bool* result);
 
-V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Maybe<int> GetNumberOption(
+V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Maybe<int64_t> GetNumberOption(
     Isolate* isolate, Handle<JSReceiver> options, Handle<String> property,
-    int min, int max, int fallback);
+    int64_t min, int64_t max, int64_t fallback);
 
 // ecma402/#sec-defaultnumberoption
-V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Maybe<int> DefaultNumberOption(
-    Isolate* isolate, Handle<Object> value, int min, int max, int fallback,
-    Handle<String> property);
+V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT Maybe<int64_t> DefaultNumberOption(
+    Isolate* isolate, Handle<Object> value, int64_t min, int64_t max,
+    int64_t fallback, Handle<String> property);
 
 }  // namespace internal
 }  // namespace v8

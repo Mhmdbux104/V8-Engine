@@ -124,8 +124,9 @@ V8_WARN_UNUSED_RESULT Maybe<bool> GetBoolOption(Isolate* isolate,
 }
 
 // ecma402/#sec-defaultnumberoption
-Maybe<int> DefaultNumberOption(Isolate* isolate, Handle<Object> value, int min,
-                               int max, int fallback, Handle<String> property) {
+Maybe<int64_t> DefaultNumberOption(Isolate* isolate, Handle<Object> value,
+                                   int64_t min, int64_t max, int64_t fallback,
+                                   Handle<String> property) {
   // 2. Else, return fallback.
   if (value->IsUndefined()) return Just(fallback);
 
@@ -133,7 +134,7 @@ Maybe<int> DefaultNumberOption(Isolate* isolate, Handle<Object> value, int min,
   // a. Let value be ? ToNumber(value).
   Handle<Object> value_num;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-      isolate, value_num, Object::ToNumber(isolate, value), Nothing<int>());
+      isolate, value_num, Object::ToNumber(isolate, value), Nothing<int64_t>());
   DCHECK(value_num->IsNumber());
 
   // b. If value is NaN or less than minimum or greater than maximum, throw a
@@ -143,7 +144,7 @@ Maybe<int> DefaultNumberOption(Isolate* isolate, Handle<Object> value, int min,
     THROW_NEW_ERROR_RETURN_VALUE(
         isolate,
         NewRangeError(MessageTemplate::kPropertyValueOutOfRange, property),
-        Nothing<int>());
+        Nothing<int64_t>());
   }
 
   // The max and min arguments are integers and the above check makes
@@ -151,18 +152,18 @@ Maybe<int> DefaultNumberOption(Isolate* isolate, Handle<Object> value, int min,
   // int conversion safe.
   //
   // c. Return floor(value).
-  return Just(FastD2I(floor(value_num->Number())));
+  return Just(static_cast<int64_t>(floor(value_num->Number())));
 }
 
 // ecma402/#sec-getnumberoption
-Maybe<int> GetNumberOption(Isolate* isolate, Handle<JSReceiver> options,
-                           Handle<String> property, int min, int max,
-                           int fallback) {
+Maybe<int64_t> GetNumberOption(Isolate* isolate, Handle<JSReceiver> options,
+                               Handle<String> property, int64_t min,
+                               int64_t max, int64_t fallback) {
   // 1. Let value be ? Get(options, property).
   Handle<Object> value;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate, value, JSReceiver::GetProperty(isolate, options, property),
-      Nothing<int>());
+      Nothing<int64_t>());
 
   // Return ? DefaultNumberOption(value, minimum, maximum, fallback).
   return DefaultNumberOption(isolate, value, min, max, fallback, property);
