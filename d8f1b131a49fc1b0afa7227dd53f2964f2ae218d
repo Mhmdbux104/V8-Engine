@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7bc992e6_bfbce6b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-19T15:56:24Z",
+      "side": 1,
+      "message": "Is this the intended bug ID? This looks unrelated.",
+      "revId": "d8f1b131a49fc1b0afa7227dd53f2964f2ae218d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "83d0d7a7_f386919b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -14,6 +31,23 @@
       "writtenOn": "2022-04-19T14:32:43Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d8f1b131a49fc1b0afa7227dd53f2964f2ae218d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e10e733_8163446c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2022-04-19T15:56:24Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "d8f1b131a49fc1b0afa7227dd53f2964f2ae218d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
