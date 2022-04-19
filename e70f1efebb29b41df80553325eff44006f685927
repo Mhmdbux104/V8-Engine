@@ -87,6 +87,30 @@
       },
       "revId": "e70f1efebb29b41df80553325eff44006f685927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3567b1a3_7d8cddf6",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2022-04-19T11:51:38Z",
+      "side": 1,
+      "message": "It\u0027s used in the non-static version `trace_event_name()` which accesses the array at index `mode_`.",
+      "parentUuid": "c00fab25_793c64be",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 207,
+        "endChar": 58
+      },
+      "revId": "e70f1efebb29b41df80553325eff44006f685927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
