@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5e9529_d73b2fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2022-04-19T15:16:15Z",
+      "side": 1,
+      "message": "This CL broke Fuchsia, which currently blocks the roll:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Fuchsia%20-%20builder\n\nPlease fix ASAP or revert to unblock the roll.",
+      "revId": "b1dd828707da08f83cafd0b829f3f5b47cc98237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
