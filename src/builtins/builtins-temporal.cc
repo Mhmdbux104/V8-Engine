@@ -304,8 +304,6 @@ TO_BE_IMPLEMENTED(TemporalTimeZonePrototypeToJSON)
 /* Temporal.Calendar */
 /* Temporal #sec-temporal.calendar.prototype.yearmonthfromfields */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeYearMonthFromFields)
-/* Temporal #sec-temporal.calendar.prototype.monthdayfromfields */
-TO_BE_IMPLEMENTED(TemporalCalendarPrototypeMonthDayFromFields)
 /* Temporal #sec-temporal.calendar.prototype.dateadd */
 TO_BE_IMPLEMENTED(TemporalCalendarPrototypeDateAdd)
 /* Temporal #sec-temporal.calendar.prototype.dateuntil */
@@ -801,6 +799,7 @@ TEMPORAL_PROTOTYPE_METHOD1(Calendar, DayOfWeek, dayOfWeek)
 TEMPORAL_PROTOTYPE_METHOD1(Calendar, DayOfYear, dayOfYear)
 TEMPORAL_PROTOTYPE_METHOD1(Calendar, InLeapYear, inLeapYear)
 TEMPORAL_PROTOTYPE_METHOD2(Calendar, MergeFields, mergeFields)
+TEMPORAL_PROTOTYPE_METHOD2(Calendar, MonthDayFromFields, monthDayFromFields)
 TEMPORAL_PROTOTYPE_METHOD1(Calendar, MonthsInYear, monthsInYear)
 TEMPORAL_PROTOTYPE_METHOD1(Calendar, Year, year)
 TEMPORAL_TO_STRING(Calendar)
