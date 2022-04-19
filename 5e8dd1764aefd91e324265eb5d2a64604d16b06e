@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8a3386_cf54938b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-19T11:46:08Z",
+      "side": 1,
+      "message": "Thanks!\n\njgruber@, PTAL at snapshot/ (at least :)), thanks.",
+      "revId": "5e8dd1764aefd91e324265eb5d2a64604d16b06e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
