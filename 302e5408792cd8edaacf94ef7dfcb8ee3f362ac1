@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d59fc528_f38cc3e3",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-19T11:12:19Z",
+      "side": 0,
+      "message": "Maybe that will break downstream; not sure how many custom patches Cobalt folks have floating around.\n\nIn any case, I beliebe that if that doesn\u0027t work for them, they can fix it downstream as well.",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "302e5408792cd8edaacf94ef7dfcb8ee3f362ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
