@@ -16,6 +16,46 @@
       "message": "lgtm",
       "revId": "979bd12a87738a7e4eaad3d4c310aef88b8c6996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8edfefd_83a0e441",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-19T08:20:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "979bd12a87738a7e4eaad3d4c310aef88b8c6996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b793b42c_0b978964",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-19T08:20:28Z",
+      "side": 1,
+      "message": "I\u0027d move the `DCHECK()` for the trace event name into the GCTracer ctor with a comment that these names are expected in metrics code.",
+      "range": {
+        "startLine": 171,
+        "startChar": 45,
+        "endLine": 171,
+        "endChar": 62
+      },
+      "revId": "979bd12a87738a7e4eaad3d4c310aef88b8c6996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
