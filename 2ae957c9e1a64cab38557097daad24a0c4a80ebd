@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed04c9b_a69bdce8",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2022-04-19T14:49:28Z",
+      "side": 1,
+      "message": "Why is this needed?\n\n`heap-\u003eisolate()-\u003ecounters()-\u003egc_finalize_measure_memory()` does not use `trace_event_name`. \n\nYou can just remove the `trace_event_name()` stuff from `RecordGCPhasesInfo`.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 21
+      },
+      "revId": "2ae957c9e1a64cab38557097daad24a0c4a80ebd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
