@@ -4,7 +4,11 @@
 
 #include "src/wasm/assembler-buffer-cache.h"
 
+#include <algorithm>
+
+#include "src/base/bits.h"
 #include "src/codegen/assembler.h"
+#include "src/wasm/wasm-engine.h"
 
 namespace v8::internal::wasm {
 
@@ -30,14 +34,34 @@ class CachedAssemblerBuffer final : public AssemblerBuffer {
   const base::AddressRegion region_;
 };
 
+AssemblerBufferCache::~AssemblerBufferCache() {
+  for (base::AddressRegion region : available_memory_.regions()) {
+    GetWasmCodeManager()->FreeAssemblerBufferSpace(region);
+  }
+}
+
 std::unique_ptr<AssemblerBuffer> AssemblerBufferCache::GetAssemblerBuffer(
     int size) {
-  // TODO(12809): Return PKU-protected buffers, and cache them.
-  return NewAssemblerBuffer(size);
+  DCHECK_LT(0, size);
+  base::AddressRegion region = available_memory_.Allocate(size);
+  if (region.is_empty()) {
+    static constexpr int kMinimumReservation = 64 * KB;
+    int minimum_allocation =
+        std::max(kMinimumReservation, std::max(total_allocated_ / 4, size));
+    base::AddressRegion new_space =
+        GetWasmCodeManager()->AllocateAssemblerBufferSpace(minimum_allocation);
+    available_memory_.Merge(new_space);
+    CHECK_GE(kMaxInt - total_allocated_, new_space.size());
+    total_allocated_ += new_space.size();
+
+    region = available_memory_.Allocate(size);
+    DCHECK(!region.is_empty());
+  }
+  return std::make_unique<CachedAssemblerBuffer>(this, region);
 }
 
 void AssemblerBufferCache::Return(base::AddressRegion region) {
-  // TODO(12809): Actually cache the assembler buffers.
+  available_memory_.Merge(region);
 }
 
 }  // namespace v8::internal::wasm
