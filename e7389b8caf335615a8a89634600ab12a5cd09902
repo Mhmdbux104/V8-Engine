@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf4a1d11_b15f5f9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396836
+      },
+      "writtenOn": "2022-04-19T08:33:59Z",
+      "side": 1,
+      "message": "I mean the latter, something similar to local variables, but having an object where we modify properties.",
+      "parentUuid": "8e1f13e4_6acf84af",
+      "revId": "e7389b8caf335615a8a89634600ab12a5cd09902",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9447eea6_4ae26a42",
         "filename": "test/inspector/debugger/restart-frame/restart-frame-test.js",
         "patchSetId": 3
