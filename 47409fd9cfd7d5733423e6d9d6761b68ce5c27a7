@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0e481d_d034fdb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535087
+      },
+      "writtenOn": "2022-04-19T09:09:21Z",
+      "side": 1,
+      "message": "Very sorry, I don\u0027t have the pinpoint permission. Could you please try the pinpoint job to see if the regression problems have been fixed in this CL? Thanks very much! I tested locally that the benchmarks impacted by the previous reverted CL have recovered.",
+      "revId": "47409fd9cfd7d5733423e6d9d6761b68ce5c27a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
