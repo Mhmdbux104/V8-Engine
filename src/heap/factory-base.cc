@@ -301,7 +301,7 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
     impl()->AddToScriptList(script);
   }
 
-  LOG(isolate(), ScriptEvent(Logger::ScriptEventType::kCreate, script_id));
+  LOG(isolate(), ScriptEvent(V8Log::ScriptEventType::kCreate, script_id));
   return script;
 }
 
