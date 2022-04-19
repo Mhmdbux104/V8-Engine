@@ -92,6 +92,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7b367b56_b482e133",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-19T11:19:36Z",
+      "side": 1,
+      "message": "Ah no, V8FileLogger is good, I misremembered that we also print to stdout, but that\u0027s just a custom destination file :P",
+      "parentUuid": "aa1637c0_cc7b3e19",
+      "revId": "7c65a5c7fa9fd5ab427dcbfd73ea61696e46ff74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "796e4c81_988343db",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
