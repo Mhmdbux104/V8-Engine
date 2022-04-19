@@ -82,7 +82,7 @@ void TimedHistogram::RecordAbandon(base::ElapsedTimer* timer,
     AddSample(static_cast<int>(sample));
   }
   if (isolate != nullptr) {
-    Logger::CallEventLogger(isolate, name(), v8::LogEventStatus::kEnd, true);
+    V8Log::CallEventLogger(isolate, name(), v8::LogEventStatus::kEnd, true);
   }
 }
 
