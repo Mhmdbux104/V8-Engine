@@ -24,6 +24,12 @@ The suite json format is expected to be:
   "retry_count": <how many times to retry failures (in addition to first try)",
   "retry_count_XXX": <how many times to retry failures for arch XXX>
   "resources": [<js file to be moved to android device>, ...]
+  "variants": [
+    {
+      "name": <name of the variant>,
+      "flags": [<flag to the test file>, ...],
+    }, ...
+  ]
   "main": <main js perf runner file>,
   "results_regexp": <optional regexp>,
   "results_processor": <optional python results processor script>,
@@ -57,6 +63,10 @@ The results_regexp will be applied to the processed output.
 
 A suite without "tests" is considered a performance test itself.
 
+Variants can be used to run different configurations at the current level. This
+essentially copies the sub suites at the current level and can be used to avoid
+duplicating a lot of nested "tests" were for instance only the "flags" change.
+
 Full example (suite with one runner):
 {
   "path": ["."],
@@ -81,10 +91,15 @@ Full example (suite with several runners):
 {
   "path": ["."],
   "owners": ["username@chromium.org", "otherowner@google.com"],
-  "flags": ["--expose-gc"],
   "archs": ["ia32", "x64"],
   "run_count": 5,
   "units": "score",
+  "variants:" {
+    {"name": "default",
+     "flags": ["--expose-gc"]},
+    {"name": "noopt",
+     "flags": ["--expose-gc", "--noopt"]},
+  }
   "tests": [
     {"name": "Richards",
      "path": ["richards"],
@@ -552,8 +567,17 @@ def BuildGraphConfigs(suite, arch, parent):
     return None
 
   graph = MakeGraphConfig(suite, arch, parent)
-  for subsuite in suite.get('tests', []):
-    BuildGraphConfigs(subsuite, arch, graph)
+
+  variants = suite.get('variants', [])
+  if len(variants) == 0:
+    for subsuite in suite.get('tests', []):
+      BuildGraphConfigs(subsuite, arch, graph)
+  else:
+    for variant in variants:
+      variant_graph = GraphConfig(variant, graph, arch)
+      graph.AppendChild(variant_graph)
+      for subsuite in suite.get('tests', []):
+        BuildGraphConfigs(subsuite, arch, variant_graph)
   parent.AppendChild(graph)
   return graph
 
