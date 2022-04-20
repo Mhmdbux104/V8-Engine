@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6dfb3ad_a09a77af",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T08:52:04Z",
+      "side": 1,
+      "message": "revert the capitalisation here so that we don\u0027t think this is a macro.\n\nIn fact, consider rewriting these as gtests matcher, so that you can write `EXPECT_THAT(RunJS(source), IsInt32(\u003cvalue\u003e))`. See `MATCHER_P(BitEq,...)` in `testing/gmock-support.h`",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "140a6d3ff974902d379ec4d115e55e26303be2fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
