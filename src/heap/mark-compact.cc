@@ -4,6 +4,7 @@
 
 #include "src/heap/mark-compact.h"
 
+#include <memory>
 #include <unordered_map>
 #include <unordered_set>
 
@@ -2495,21 +2496,91 @@ void MarkCompactCollector::MarkLiveObjects() {
   epoch_++;
 }
 
+namespace {
+
+class ParallelClearingJob final : public v8::JobTask {
+ public:
+  class ClearingItem {
+   public:
+    virtual ~ClearingItem() = default;
+    virtual void Run(JobDelegate* delegate) = 0;
+  };
+
+  ParallelClearingJob() = default;
+  ~ParallelClearingJob() override = default;
+  ParallelClearingJob(const ParallelClearingJob&) = delete;
+  ParallelClearingJob& operator=(const ParallelClearingJob&) = delete;
+
+  // v8::JobTask overrides.
+  void Run(JobDelegate* delegate) override {
+    std::unique_ptr<ClearingItem> item;
+    {
+      base::MutexGuard guard(&items_mutex_);
+      item = std::move(items_.back());
+      items_.pop_back();
+    }
+    item->Run(delegate);
+  }
+
+  size_t GetMaxConcurrency(size_t worker_count) const override {
+    base::MutexGuard guard(&items_mutex_);
+    return items_.size();
+  }
+
+  void Add(std::unique_ptr<ClearingItem> item) {
+    items_.push_back(std::move(item));
+  }
+
+ private:
+  mutable base::Mutex items_mutex_;
+  std::vector<std::unique_ptr<ClearingItem>> items_;
+};
+
+class ClearStringTableJobItem final : public ParallelClearingJob::ClearingItem {
+ public:
+  explicit ClearStringTableJobItem(Isolate* isolate) : isolate_(isolate) {}
+
+  void Run(JobDelegate* delegate) final {
+    if (isolate_->OwnsStringTable()) {
+      TRACE_GC1(isolate_->heap()->tracer(),
+                GCTracer::Scope::MC_CLEAR_STRING_TABLE,
+                delegate->IsJoiningThread() ? ThreadKind::kMain
+                                            : ThreadKind::kBackground);
+      // Prune the string table removing all strings only pointed to by the
+      // string table.  Cannot use string_table() here because the string
+      // table is marked.
+      StringTable* string_table = isolate_->string_table();
+      InternalizedStringTableCleaner internalized_visitor(isolate_->heap());
+      string_table->DropOldData();
+      string_table->IterateElements(&internalized_visitor);
+      string_table->NotifyElementsRemoved(
+          internalized_visitor.PointersRemoved());
+    }
+  }
+
+ private:
+  Isolate* const isolate_;
+};
+
+}  // namespace
+
 void MarkCompactCollector::ClearNonLiveReferences() {
   TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR);
 
-  if (isolate()->OwnsStringTable()) {
-    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_STRING_TABLE);
-
-    // Prune the string table removing all strings only pointed to by the
-    // string table.  Cannot use string_table() here because the string
-    // table is marked.
-    StringTable* string_table = isolate()->string_table();
-    InternalizedStringTableCleaner internalized_visitor(heap());
-    string_table->DropOldData();
-    string_table->IterateElements(&internalized_visitor);
-    string_table->NotifyElementsRemoved(internalized_visitor.PointersRemoved());
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_FLUSHABLE_BYTECODE);
+    // Even though we are clearing here `ProcessOldcodeCandidates()` sets
+    // markbits of leaf objects. Avoid splitting the phase for performance
+    // reasons.
+    ProcessOldCodeCandidates();
   }
+
+  // The following job assumes that markbits do not change anymore and may be
+  // accessed non-atomically.
+  auto clearing_job = std::make_unique<ParallelClearingJob>();
+  clearing_job->Add(std::make_unique<ClearStringTableJobItem>(isolate()));
+  auto clearing_job_handle = V8::GetCurrentPlatform()->PostJob(
+      TaskPriority::kUserBlocking, std::move(clearing_job));
 
   ExternalStringTableCleaner external_visitor(heap());
   heap()->external_string_table_.IterateAll(&external_visitor);
@@ -2517,10 +2588,9 @@ void MarkCompactCollector::ClearNonLiveReferences() {
 
   {
     TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_FLUSHABLE_BYTECODE);
-    // ProcessFlusheBaselineCandidates should be called after clearing bytecode
-    // so that we flush any bytecode if needed so we could correctly set the
-    // code object on the JSFunction.
-    ProcessOldCodeCandidates();
+    // `ProcessFlusheBaselineCandidates()` must be called after
+    // `ProcessOldCodeCandidates()` so that we correctly set the code object on
+    // the JSFunction after flushing.
     ProcessFlushedBaselineCandidates();
   }
 
@@ -2561,6 +2631,11 @@ void MarkCompactCollector::ClearNonLiveReferences() {
     isolate()->external_pointer_table().Sweep(isolate());
   }
 #endif  // V8_SANDBOXED_EXTERNAL_POINTERS
+
+  {
+    TRACE_GC(heap()->tracer(), GCTracer::Scope::MC_CLEAR_JOIN_JOB);
+    clearing_job_handle->Join();
+  }
 
   DCHECK(weak_objects_.transition_arrays.IsEmpty());
   DCHECK(weak_objects_.weak_references.IsEmpty());
