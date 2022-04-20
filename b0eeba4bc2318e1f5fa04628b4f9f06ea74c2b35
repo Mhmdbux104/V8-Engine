@@ -56,6 +56,30 @@
       },
       "revId": "b0eeba4bc2318e1f5fa04628b4f9f06ea74c2b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1aa409_4216418a",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2022-04-20T14:27:49Z",
+      "side": 1,
+      "message": "Shuffled this a bit to make it cleaner:\n\nNone \u003d\u003e process is still running, \n!\u003d 0: process exited with an error",
+      "parentUuid": "4f4e406a_1c835df2",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 46
+      },
+      "revId": "b0eeba4bc2318e1f5fa04628b4f9f06ea74c2b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
