@@ -8,6 +8,7 @@
 #include "src/base/macros.h"
 #include "src/baseline/baseline-assembler.h"
 #include "src/codegen/x64/register-x64.h"
+#include "src/objects/feedback-vector.h"
 
 namespace v8 {
 namespace internal {
@@ -222,6 +223,16 @@ void BaselineAssembler::JumpIfByte(Condition cc, Register value, int32_t byte,
   __ j(AsMasmCondition(cc), target, distance);
 }
 
+void BaselineAssembler::JumpIfOsrUrgencyLessThanEqualLoopDepth(
+    Register osr_state_clobbered, int loop_depth, Label* target,
+    Label::Distance distance) {
+  static_assert(FeedbackVector::OsrUrgencyBits::kShift == 0);
+  __ andb(osr_state_clobbered,
+          Immediate(FeedbackVector::OsrUrgencyBits::kMask));
+  JumpIfByte(Condition::kUnsignedLessThanEqual, osr_state_clobbered, loop_depth,
+             target, distance);
+}
+
 void BaselineAssembler::Move(interpreter::Register output, Register source) {
   return __ movq(RegisterFrameOperand(output), source);
 }
@@ -371,6 +382,21 @@ void BaselineAssembler::StoreTaggedFieldNoWriteBarrier(Register target,
                                                        int offset,
                                                        Register value) {
   __ StoreTaggedField(FieldOperand(target, offset), value);
+}
+
+void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
+                                                Register feedback_vector,
+                                                FeedbackSlot slot,
+                                                Label* on_result,
+                                                Label::Distance distance) {
+  Label fallthrough;
+  LoadTaggedPointerField(scratch_and_result, feedback_vector,
+                         FeedbackVector::OffsetOfElementAt(slot.ToInt()));
+  __ LoadWeakValue(scratch_and_result, &fallthrough);
+  Jump(on_result, distance);
+
+  __ bind(&fallthrough);
+  __ Move(scratch_and_result, 0);
 }
 
 void BaselineAssembler::AddToInterruptBudgetAndJumpIfNotExceeded(
