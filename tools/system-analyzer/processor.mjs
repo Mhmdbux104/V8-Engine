@@ -6,7 +6,7 @@ import {LogReader, parseString, parseVarArgs} from '../logreader.mjs';
 import {Profile} from '../profile.mjs';
 import {RemoteLinuxCppEntriesProvider, RemoteMacOSCppEntriesProvider} from '../tickprocessor.mjs'
 
-import {CodeLogEntry, DeoptLogEntry, FeedbackVectorEntry, SharedLibLogEntry} from './log/code.mjs';
+import {CodeLogEntry, CPPCodeLogEntry, DeoptLogEntry, FeedbackVectorEntry, SharedLibLogEntry} from './log/code.mjs';
 import {IcLogEntry} from './log/ic.mjs';
 import {Edge, MapLogEntry} from './log/map.mjs';
 import {TickLogEntry} from './log/tick.mjs';
@@ -58,6 +58,8 @@ export class Processor extends LogReader {
   _lastTimestamp = 0;
   _lastCodeLogEntry;
   _lastTickLogEntry;
+
+  _cppEntriesProvider;
 
   _chunkRemainder = '';
   _lineNumber = 1;
@@ -197,8 +199,6 @@ export class Processor extends LogReader {
         processor: this.processApiEvent
       },
     });
-    // TODO(cbruni): Choose correct cpp entries provider
-    this._cppEntriesProvider = new RemoteLinuxCppEntriesProvider();
   }
 
   printError(str) {
@@ -310,10 +310,33 @@ export class Processor extends LogReader {
     // Many events rely on having a script around, creating fake entries for
     // shared libraries.
     this._profile.addScriptSource(-1, name, '');
+
+    if (this._cppEntriesProvider == undefined) {
+      await this._setupCppEntriesProvider()
+    }
+
     await this._cppEntriesProvider.parseVmSymbols(
         name, startAddr, endAddr, aslrSlide, (fName, fStart, fEnd) => {
-          this._profile.addStaticCode(fName, fStart, fEnd);
+          const entry = this._profile.addStaticCode(fName, fStart, fEnd);
+          entry.logEntry = new CPPCodeLogEntry(entry);
         });
+  }
+
+  async _setupCppEntriesProvider() {
+    // Probe the local symbol server for the platform:
+    const url = new URL('http://localhost:8000/v8/info/platform')
+    let platform = 'linux'
+    try {
+      const response = await fetch(url);
+      platform = await response.text();
+    } catch (e) {
+      console.warn(e);
+    }
+    if (platform === 'darwin') {
+      this._cppEntriesProvider = new RemoteMacOSCppEntriesProvider();
+    } else {
+      this._cppEntriesProvider = new RemoteLinuxCppEntriesProvider();
+    }
   }
 
   processCodeCreation(type, kind, timestamp, start, size, name, maybe_func) {

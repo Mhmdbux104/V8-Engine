@@ -2,6 +2,11 @@
   "name": "v8-tools",
   "version": "1.0.0",
   "dependencies": {
-    "local-web-server": "^4.2.1"
+    "local-web-server": "^4.2.1",
+    "lws": "^4.1.1"
+  },
+  "devDependencies": {
+    "lws-index": "^3.1.0",
+    "lws-static": "^3.1.0"
   }
 }
