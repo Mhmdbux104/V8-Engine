@@ -197,10 +197,7 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
     // Since HasOrigin can allocate, we need to protect the SharedFunctionInfo
     // with handles during the call.
     DCHECK(HasOrigin(isolate(), function_info, script_details));
-    isolate()->counters()->compilation_cache_hits()->Increment();
     LOG(isolate(), CompilationCacheEvent("hit", "script", *function_info));
-  } else {
-    isolate()->counters()->compilation_cache_misses()->Increment();
   }
   return result;
 }
@@ -227,14 +224,8 @@ InfoCellPair CompilationCacheEval::Lookup(Handle<String> source,
   const int generation = 0;
   DCHECK_EQ(generations(), 1);
   Handle<CompilationCacheTable> table = GetTable(generation);
-  result = CompilationCacheTable::LookupEval(
+  return CompilationCacheTable::LookupEval(
       table, source, outer_info, native_context, language_mode, position);
-  if (result.has_shared()) {
-    isolate()->counters()->compilation_cache_hits()->Increment();
-  } else {
-    isolate()->counters()->compilation_cache_misses()->Increment();
-  }
-  return result;
 }
 
 void CompilationCacheEval::Put(Handle<String> source,
@@ -269,10 +260,8 @@ MaybeHandle<FixedArray> CompilationCacheRegExp::Lookup(Handle<String> source,
     if (generation != 0) {
       Put(source, flags, data);
     }
-    isolate()->counters()->compilation_cache_hits()->Increment();
     return scope.CloseAndEscape(data);
   } else {
-    isolate()->counters()->compilation_cache_misses()->Increment();
     return MaybeHandle<FixedArray>();
   }
 }
