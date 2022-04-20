@@ -9,6 +9,7 @@
 
 #include "src/base/enum-set.h"
 #include "src/codegen/register-configuration.h"
+#include "src/compiler/backend/instruction.h"
 
 namespace v8 {
 namespace internal {
@@ -150,6 +151,52 @@ void GapResolver::Resolve(ParallelMove* moves) {
   }
 }
 
+namespace {
+
+// Returns the number of bits in |op|, based on its MachineRepresentation type.
+int InstructionOperandSizeLog2Of(InstructionOperand op) {
+  LocationOperand allocated = LocationOperand::cast(op);
+  return ElementSizeLog2Of(allocated.representation());
+}
+
+// Returns true if |op1| is smaller than |op2|, in the sense that |op1| is on
+// less bits than |op2|.
+bool IsSmaller(InstructionOperand op1, InstructionOperand op2) {
+  return InstructionOperandSizeLog2Of(op1) < InstructionOperandSizeLog2Of(op2);
+}
+
+// Changes the MachineRepresentation of |op| to the MachineRepresentation of
+// |target|, where the MachineRepresentation of |target| is assumed to contain
+// more bits than that of |op|.
+void ExpandMachineRepresentation(InstructionOperand* op,
+                                 InstructionOperand target) {
+  DCHECK_LT(InstructionOperandSizeLog2Of(*op),
+            InstructionOperandSizeLog2Of(target));
+  LocationOperand allocated = LocationOperand::cast(*op);
+  if (op->IsAnyStackSlot()) {
+    // Checking that we won't read/write past the current stack slot.
+#ifdef V8_TARGET_ARCH_64_BIT
+    CHECK_LE(InstructionOperandSizeLog2Of(target), 4);
+#else
+    CHECK_LE(InstructionOperandSizeLog2Of(target), 2);
+#endif
+    LocationOperand new_op = LocationOperand(
+        allocated.kind(), allocated.location_kind(),
+        LocationOperand::cast(target).representation(), allocated.index());
+    InstructionOperand::ReplaceWith(op, &new_op);
+  } else if (op->IsAnyRegister()) {
+    LocationOperand new_op =
+        LocationOperand(allocated.kind(), allocated.location_kind(),
+                        LocationOperand::cast(target).representation(),
+                        allocated.register_code());
+    InstructionOperand::ReplaceWith(op, &new_op);
+  } else {
+    UNREACHABLE();
+  }
+}
+
+}  // namespace
+
 void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   // Each call to this function performs a move and deletes it from the move
   // graph.  We first recursively perform any move blocking this one.  We mark a
@@ -231,6 +278,21 @@ void GapResolver::PerformMove(ParallelMove* moves, MoveOperands* move) {
   // Ensure source is a register or both are stack slots, to limit swap cases.
   if (source.IsStackSlot() || source.IsFPStackSlot()) {
     std::swap(source, destination);
+  }
+
+  // Making sure that this swap will not lose some bits that would be useful for
+  // the blocker.
+  // TODO(thibaudm): If the source or the destination of this move is a stack
+  // slot, then it's not possible to convert it to a larger type (since this
+  // would either read unrelated bits on the stack, or overwrite other stack
+  // slots). For now, a CHECK in ExpandMachineRepresentation ensures that we'll
+  // crash in those cases (to avoid potential security issues). However, it
+  // would be nice to handle that case.
+  if (IsSmaller(source, (*blocker)->source())) {
+    ExpandMachineRepresentation(&source, (*blocker)->source());
+  }
+  if (IsSmaller(destination, (*blocker)->source())) {
+    ExpandMachineRepresentation(&destination, (*blocker)->source());
   }
   assembler_->AssembleSwap(&source, &destination);
   move->Eliminate();
