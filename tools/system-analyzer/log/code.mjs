@@ -113,6 +113,10 @@ export class CodeLogEntry extends CodeLikeLogEntry {
     return this._entry.functionName ?? this._entry.getRawName();
   }
 
+  get name() {
+    return this.functionName;
+  }
+
   get size() {
     return this._entry.size;
   }
@@ -215,9 +219,9 @@ export class FeedbackVectorEntry extends LogEntry {
   }
 }
 
-export class SharedLibLogEntry extends CodeLikeLogEntry {
-  constructor(profilerEntry) {
-    super('SHARED_LIB', 0, profilerEntry);
+export class BaseCPPLogEntry extends CodeLikeLogEntry {
+  constructor(prefix, profilerEntry) {
+    super(prefix, 0, profilerEntry);
   }
 
   get name() {
@@ -230,5 +234,17 @@ export class SharedLibLogEntry extends CodeLikeLogEntry {
 
   static get propertyNames() {
     return ['name'];
+  }
+}
+
+export class CPPCodeLogEntry extends BaseCPPLogEntry {
+  constructor(profilerEntry) {
+    super('CPP', profilerEntry);
+  }
+}
+
+export class SharedLibLogEntry extends BaseCPPLogEntry {
+  constructor(profilerEntry) {
+    super('SHARED_LIB', profilerEntry);
   }
 }
