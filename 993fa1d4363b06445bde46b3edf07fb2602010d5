@@ -50,6 +50,24 @@
       "message": "I\u0027m not a huge fan of these additional helper files. I also realize that they were already landed. But how about - as follow up - moving the functionality to protocol-test.js? It\u0027s only a little bit of code.",
       "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2167ab1_54c62f89",
+        "filename": "test/inspector/debugger/restart-frame/fails-for-non-existant-index.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-20T05:26:07Z",
+      "side": 1,
+      "message": "I disagree. Test code should also be kept clean, that means using shared helpers we know work well to improve readability and correctness and reduce duplication.\n\nWe have presedence for that in all our tests: legacy web tests use the various \"*TestRunners\", unit/e2e test have tons of utilities imported via ES modules. \n\nInstead of avoiding sharing code or moving it into our central test runner, I argue we should instead invest in some refactorings to make it easier to share code between inspector tests.\n\nWhat is your exact concern of helper files for inspector tests?",
+      "parentUuid": "9e482112_bcd9bf96",
+      "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
