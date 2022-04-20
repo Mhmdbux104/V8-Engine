@@ -16,6 +16,92 @@
       "message": "PTAL! Register allocator still does not support doubles, but hopefully in next followup CL!",
       "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9892ec12_d26204ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-20T15:44:33Z",
+      "side": 1,
+      "message": "PTAL! Step towards regalloc with doubles.",
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37fd489_7ad8d023",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-20T15:44:33Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure how to name this class. Suggestions are welcome! 😊",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 23
+      },
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeaa433d_92cc28e0",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-20T15:44:33Z",
+      "side": 1,
+      "message": "Lambdas were the only way I could do to decouple register/values operations and more allocator operation (adding GapMoves and spill). Better suggestions are also welcome.",
+      "range": {
+        "startLine": 79,
+        "startChar": 43,
+        "endLine": 79,
+        "endChar": 71
+      },
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff2757c_a853bfed",
+        "filename": "src/maglev/maglev-regalloc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2022-04-20T15:44:33Z",
+      "side": 1,
+      "message": "This is used in a couple of function as an example, but we do not support double registers yet.",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 54
+      },
+      "revId": "b1c1cc0c169720ec6caa194ca46a2f748c359d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
