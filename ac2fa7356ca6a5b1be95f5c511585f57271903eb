@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580b8cf3_04f171c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132034
+      },
+      "writtenOn": "2022-04-20T12:05:02Z",
+      "side": 1,
+      "message": "+verwaest for the reland. The only changes are between PS1 and 2, just making sure that Fuchsia (which is not POSIX but includes platform-posix.h) still builds.\n\nChecked it locally.",
+      "revId": "ac2fa7356ca6a5b1be95f5c511585f57271903eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
