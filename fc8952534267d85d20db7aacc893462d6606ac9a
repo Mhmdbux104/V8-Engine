@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a6d4d5_79893b53",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4a3c57_872996bf",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d000106_998bcd49",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-04-19T07:08:00Z",
       "side": 1,
       "message": "I see related logic is just below, but still a oneliner comment could be useful for the extra slot and how it\u0027s used. Maybe:\n\n kFooSlotCount \u003d 1;\n int foo_slot_index() { return bytecode().length(); }",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7a65cd_7078d214",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "added a comment for the extra slot -- it\u0027s tricky to extract it out to a constant since it\u0027s dependent on is_inline() and in the initialiser list rather than the constructor body.",
+      "parentUuid": "7d000106_998bcd49",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cfb0a16_acaa8ac4",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "they could, I put them here so there\u0027d be symmetry with StartPrologue and EndPrologue.",
+      "parentUuid": "a8467c69_98edaded",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b57afd1_74f9c88e",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 2
@@ -82,6 +136,24 @@
       "writtenOn": "2022-04-19T07:08:00Z",
       "side": 1,
       "message": "A general point: I\u0027d suggest we standardize on either US or GB-style spelling in V8. Currently the vast majority is US-style, so let\u0027s stick to it?",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a744f2fa_2039f950",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Oops, I know it\u0027s hard to believe but this one was unintentional :D",
+      "parentUuid": "5b57afd1_74f9c88e",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9654ccc7_ca63060b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "yeah ok",
+      "parentUuid": "204007a4_eaf716b7",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c55e476_4fe33054",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-04-19T07:08:00Z",
       "side": 1,
       "message": "unit",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e36d50_ccd5ff02",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c55e476_4fe33054",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +262,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedafe26_3cfccef3",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "LoadRegisterTaggedValue(0) is the function itself",
+      "parentUuid": "4e57111e_dad3e77b",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5577df48_b0a60425",
@@ -171,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69ce2eb_d74fa69c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5577df48_b0a60425",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b6d36b6_916181da",
@@ -184,6 +328,24 @@
       "writtenOn": "2022-04-19T07:08:00Z",
       "side": 1,
       "message": "Just a reminder that the helper suggested above could also be used here.",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09249e5a_febdbf06",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b6d36b6_916181da",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe55e4f_bde97cd5",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Passing the parent graph builder instead now, and compilation_unit has a depth.",
+      "parentUuid": "907738cf_8eb6be88",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "092ac130_39f8e714",
@@ -258,6 +438,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e67bd8_51701acb",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092ac130_39f8e714",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "314bef6e_e9ffa066",
@@ -271,6 +469,24 @@
       "writtenOn": "2022-04-14T12:39:36Z",
       "side": 1,
       "message": "const",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca48ac8_036a731d",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314bef6e_e9ffa066",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -328,6 +544,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5153153_84f9f2b6",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 907,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "Hm, it\u0027s simple enough code that I think it\u0027s ok to keep separate, especially since they might diverge (e.g. JumpToInlined can, I think, always be elided).",
+      "parentUuid": "cf50e351_7c8da0f9",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492d9d24_8d5feaa9",
@@ -341,6 +575,24 @@
       "writtenOn": "2022-04-19T07:08:00Z",
       "side": 1,
       "message": "Like what? :p",
+      "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5208157c_31aaf4e7",
+        "filename": "src/maglev/maglev-regalloc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2022-04-20T14:27:37Z",
+      "side": 1,
+      "message": "not sure yet -- probably nothing, since we don\u0027t need to merge anything? maybe I\u0027ll want to DCHECK some things?",
+      "parentUuid": "492d9d24_8d5feaa9",
       "revId": "fc8952534267d85d20db7aacc893462d6606ac9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
