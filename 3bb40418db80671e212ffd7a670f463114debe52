@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "845069b2_9372b106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-20T07:36:40Z",
+      "side": 1,
+      "message": "blocked by https://chromium-review.googlesource.com/c/v8/node-ci/+/3595602",
+      "revId": "3bb40418db80671e212ffd7a670f463114debe52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
