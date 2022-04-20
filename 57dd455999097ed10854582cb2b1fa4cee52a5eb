@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d82cae_29e0d9fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2022-04-20T17:06:20Z",
+      "side": 1,
+      "message": "blocked by the landing of https://chromium-review.googlesource.com/c/v8/node-ci/+/3595602",
+      "revId": "57dd455999097ed10854582cb2b1fa4cee52a5eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
