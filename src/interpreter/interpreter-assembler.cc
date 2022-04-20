@@ -683,9 +683,12 @@ InterpreterAssembler::LoadAndUntagConstantPoolEntryAtOperandIndex(
   return SmiUntag(CAST(LoadConstantPoolEntryAtOperandIndex(operand_index)));
 }
 
+TNode<JSFunction> InterpreterAssembler::LoadFunctionClosure() {
+  return CAST(LoadRegister(Register::function_closure()));
+}
+
 TNode<HeapObject> InterpreterAssembler::LoadFeedbackVector() {
-  TNode<JSFunction> function = CAST(LoadRegister(Register::function_closure()));
-  return CodeStubAssembler::LoadFeedbackVector(function);
+  return CodeStubAssembler::LoadFeedbackVector(LoadFunctionClosure());
 }
 
 void InterpreterAssembler::CallPrologue() {
@@ -1313,12 +1316,12 @@ void InterpreterAssembler::UpdateInterruptBudgetOnReturn() {
   UpdateInterruptBudget(profiling_weight, true);
 }
 
-TNode<Int16T> InterpreterAssembler::LoadOsrUrgencyAndInstallTarget() {
-  // We're loading a 16-bit field, mask it.
-  return UncheckedCast<Int16T>(Word32And(
-      LoadObjectField<Int16T>(BytecodeArrayTaggedPointer(),
-                              BytecodeArray::kOsrUrgencyAndInstallTargetOffset),
-      0xFFFF));
+TNode<Int8T> InterpreterAssembler::LoadOsrState(
+    TNode<FeedbackVector> feedback_vector) {
+  // We're loading an 8-bit field, mask it.
+  return UncheckedCast<Int8T>(Word32And(
+      LoadObjectField<Int8T>(feedback_vector, FeedbackVector::kOsrStateOffset),
+      0xFF));
 }
 
 void InterpreterAssembler::Abort(AbortReason abort_reason) {
@@ -1340,42 +1343,63 @@ void InterpreterAssembler::AbortIfWordNotEqual(TNode<WordT> lhs,
 }
 
 void InterpreterAssembler::OnStackReplacement(
-    TNode<Context> context, TNode<IntPtrT> relative_jump,
-    TNode<Int32T> loop_depth, TNode<Int16T> osr_urgency_and_install_target) {
-  Label interpreter(this), baseline(this);
+    TNode<Context> context, TNode<FeedbackVector> feedback_vector,
+    TNode<IntPtrT> relative_jump, TNode<Int32T> loop_depth,
+    TNode<IntPtrT> feedback_slot, TNode<Int8T> osr_state) {
+  // Three cases may cause us to attempt OSR, in the following order:
+  //
+  // 1) Presence of cached OSR Turbofan code.
+  // 2) Presence of cached OSR Sparkplug code.
+  // 3) The OSR urgency exceeds the current loop depth - in that case, trigger
+  //    an OSR compilation.
+  Label osr_to_turbofan(this), osr_to_sparkplug(this);
+
+  // Case 1).
   {
-    TNode<JSFunction> function =
-        CAST(LoadRegister(Register::function_closure()));
-    TNode<HeapObject> shared_info = LoadJSFunctionSharedFunctionInfo(function);
-    TNode<Object> sfi_data =
-        LoadObjectField(shared_info, SharedFunctionInfo::kFunctionDataOffset);
-    TNode<Uint16T> data_type = LoadInstanceType(CAST(sfi_data));
-    Branch(InstanceTypeEqual(data_type, CODET_TYPE), &baseline, &interpreter);
+    Label next(this);
+    TNode<MaybeObject> maybe_cached_osr_code =
+        LoadFeedbackVectorSlot(feedback_vector, feedback_slot);
+    // TODO(jgruber): Invert this condition for presumably better codegen.
+    GetHeapObjectIfStrong(maybe_cached_osr_code, &next);
+    // TODO(jgruber): Call a specialized builtin that uses the target code
+    // object that we already have here (instead of fetching it expensively
+    // through runtime).
+    Goto(&osr_to_turbofan);
+    BIND(&next);
   }
 
-  BIND(&interpreter);
+  // Case 2).
   {
-    // Encode the current bytecode offset as
-    //
-    //  BytecodeArray::OsrInstallTargetFor(
-    //      BytecodeOffset{iterator().current_offset()})
-    //  << BytecodeArray::OsrInstallTargetBits::kShift
-    static constexpr int kShift = BytecodeArray::OsrInstallTargetBits::kShift;
-    static constexpr int kMask = BytecodeArray::OsrInstallTargetBits::kMask;
-    TNode<Word32T> encoded_bytecode_offset = Word32Or(
-        Int32Sub(TruncateIntPtrToInt32(BytecodeOffset()), kFirstBytecodeOffset),
-        Int32Constant(1));
-    encoded_bytecode_offset = Word32And(
-        Word32Shl(UncheckedCast<Int32T>(encoded_bytecode_offset), kShift),
-        kMask);
+    Label next(this);
+    TNode<HeapObject> shared_info =
+        LoadJSFunctionSharedFunctionInfo(LoadFunctionClosure());
+    TNode<HeapObject> sfi_data = CAST(
+        LoadObjectField(shared_info, SharedFunctionInfo::kFunctionDataOffset));
+    Branch(InstanceTypeEqual(LoadInstanceType(sfi_data), CODET_TYPE),
+           &osr_to_sparkplug, &next);
+    BIND(&next);
+  }
 
-    Callable callable = CodeFactory::InterpreterOnStackReplacement(isolate());
-    CallStub(callable, context, loop_depth, encoded_bytecode_offset,
-             osr_urgency_and_install_target);
+  // Case 3).
+  {
+    static_assert(FeedbackVector::OsrUrgencyBits::kShift == 0);
+    TNode<Int32T> osr_urgency = Word32And(
+        osr_state, Int32Constant(FeedbackVector::OsrUrgencyBits::kMask));
+    GotoIf(Uint32LessThan(loop_depth, osr_urgency), &osr_to_turbofan);
     JumpBackward(relative_jump);
   }
 
-  BIND(&baseline);
+  BIND(&osr_to_turbofan);
+  {
+    // TODO(jgruber): Remove the install target mechanism again.
+    TNode<Word32T> encoded_bytecode_offset = Int32Constant(0);
+
+    Callable callable = CodeFactory::InterpreterOnStackReplacement(isolate());
+    CallStub(callable, context, loop_depth, encoded_bytecode_offset, osr_state);
+    JumpBackward(relative_jump);
+  }
+
+  BIND(&osr_to_sparkplug);
   {
     Callable callable =
         CodeFactory::InterpreterOnStackReplacement_ToBaseline(isolate());

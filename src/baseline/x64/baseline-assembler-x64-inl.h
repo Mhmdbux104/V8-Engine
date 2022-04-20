@@ -8,6 +8,7 @@
 #include "src/base/macros.h"
 #include "src/baseline/baseline-assembler.h"
 #include "src/codegen/x64/register-x64.h"
+#include "src/objects/feedback-vector.h"
 
 namespace v8 {
 namespace internal {
@@ -220,6 +221,33 @@ void BaselineAssembler::JumpIfByte(Condition cc, Register value, int32_t byte,
                                    Label* target, Label::Distance distance) {
   __ cmpb(value, Immediate(byte));
   __ j(AsMasmCondition(cc), target, distance);
+}
+
+void BaselineAssembler::JumpIfHasOptimizedOsrCode(
+    FeedbackSlot slot, Register feedback_vector_clobbered, Label* target,
+    Label::Distance distance) {
+  const Register scratch = feedback_vector_clobbered;
+  Label fallthrough;
+  __ movq(scratch,
+          FieldOperand(feedback_vector_clobbered,
+                       FeedbackVector::OffsetOfElementAt(slot.ToInt())));
+  __ LoadWeakValue(scratch, &fallthrough);
+
+  // Note: the Code object could be marked_for_deoptimization; if so, runtime
+  // will clear the cache slot.
+
+  Jump(target, distance);
+  __ bind(&fallthrough);
+}
+
+void BaselineAssembler::JumpIfOsrUrgencyLessThanEqualLoopDepth(
+    Register osr_state, int loop_depth, Label* target,
+    Label::Distance distance) {
+  static_assert(FeedbackVector::OsrUrgencyBits::kShift == 0);
+  __ movq(kScratchRegister, osr_state);
+  __ andb(kScratchRegister, Immediate(FeedbackVector::OsrUrgencyBits::kMask));
+  JumpIfByte(Condition::kUnsignedLessThanEqual, kScratchRegister, loop_depth,
+             target, distance);
 }
 
 void BaselineAssembler::Move(interpreter::Register output, Register source) {

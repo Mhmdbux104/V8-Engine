@@ -898,24 +898,25 @@ class OptimizedCodeCache : public AllStatic {
       Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset,
       CodeKind code_kind) {
     if (!CodeKindIsStoredInOptimizedCodeCache(code_kind)) return {};
+    if (!function->has_feedback_vector()) return {};
 
     DisallowGarbageCollection no_gc;
     SharedFunctionInfo shared = function->shared();
     RCS_SCOPE(isolate, RuntimeCallCounterId::kCompileGetFromOptimizedCodeMap);
 
     CodeT code;
+    FeedbackVector feedback_vector = function->feedback_vector();
     if (IsOSR(osr_offset)) {
-      // For OSR, check the OSR optimized code cache.
-      code = function->native_context().osr_code_cache().TryGet(
-          shared, osr_offset, isolate);
+      Handle<BytecodeArray> bytecode(shared.GetBytecodeArray(isolate), isolate);
+      interpreter::BytecodeArrayIterator it(bytecode, osr_offset.ToInt());
+      DCHECK_EQ(it.current_bytecode(), interpreter::Bytecode::kJumpLoop);
+      base::Optional<CodeT> maybe_code =
+          feedback_vector.GetOptimizedOsrCode(isolate, it.GetSlotOperand(2));
+      if (maybe_code.has_value()) code = maybe_code.value();
     } else {
-      // Non-OSR code may be cached on the feedback vector.
-      if (function->has_feedback_vector()) {
-        FeedbackVector feedback_vector = function->feedback_vector();
-        feedback_vector.EvictOptimizedCodeMarkedForDeoptimization(
-            shared, "OptimizedCodeCache::Get");
-        code = feedback_vector.optimized_code();
-      }
+      feedback_vector.EvictOptimizedCodeMarkedForDeoptimization(
+          shared, "OptimizedCodeCache::Get");
+      code = feedback_vector.optimized_code();
     }
 
     DCHECK_IMPLIES(!code.is_null(), code.kind() <= code_kind);
@@ -940,14 +941,16 @@ class OptimizedCodeCache : public AllStatic {
     Handle<JSFunction> function = compilation_info->closure();
     Handle<CodeT> code = ToCodeT(compilation_info->code(), isolate);
     const BytecodeOffset osr_offset = compilation_info->osr_offset();
+    FeedbackVector feedback_vector = function->feedback_vector();
 
     if (IsOSR(osr_offset)) {
       DCHECK(CodeKindCanOSR(kind));
       DCHECK(!compilation_info->function_context_specializing());
-      Handle<SharedFunctionInfo> shared(function->shared(), isolate);
-      Handle<NativeContext> native_context(function->native_context(), isolate);
-      OSROptimizedCodeCache::Insert(isolate, native_context, shared, code,
-                                    osr_offset);
+      SharedFunctionInfo shared = function->shared();
+      Handle<BytecodeArray> bytecode(shared.GetBytecodeArray(isolate), isolate);
+      interpreter::BytecodeArrayIterator it(bytecode, osr_offset.ToInt());
+      DCHECK_EQ(it.current_bytecode(), interpreter::Bytecode::kJumpLoop);
+      feedback_vector.SetOptimizedOsrCode(it.GetSlotOperand(2), *code);
       return;
     }
 
@@ -956,13 +959,13 @@ class OptimizedCodeCache : public AllStatic {
     if (compilation_info->function_context_specializing()) {
       // Function context specialization folds-in the function context, so no
       // sharing can occur. Make sure the optimized code cache is cleared.
-      if (function->feedback_vector().has_optimized_code()) {
-        function->feedback_vector().ClearOptimizedCode();
+      if (feedback_vector.has_optimized_code()) {
+        feedback_vector.ClearOptimizedCode();
       }
       return;
     }
 
-    function->feedback_vector().SetOptimizedCode(code);
+    feedback_vector.SetOptimizedCode(code);
   }
 };
 
@@ -2164,10 +2167,6 @@ bool Compiler::CompileSharedWithBaseline(Isolate* isolate,
       return false;
     }
     shared->set_baseline_code(ToCodeT(*code), kReleaseStore);
-
-    if (V8_LIKELY(FLAG_use_osr)) {
-      shared->GetBytecodeArray(isolate).RequestOsrAtNextOpportunity();
-    }
   }
   double time_taken_ms = time_taken.InMillisecondsF();
 
@@ -3461,14 +3460,7 @@ bool Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
         ResetTieringState(*function, osr_offset);
         OptimizedCodeCache::Insert(isolate, compilation_info);
         CompilerTracer::TraceCompletedJob(isolate, compilation_info);
-        if (IsOSR(osr_offset)) {
-          if (FLAG_trace_osr) {
-            PrintF(CodeTracer::Scope{isolate->GetCodeTracer()}.file(),
-                   "[OSR - requesting install. function: %s, osr offset: %d]\n",
-                   function->DebugNameCStr().get(), osr_offset.ToInt());
-          }
-          shared->GetBytecodeArray(isolate).set_osr_install_target(osr_offset);
-        } else {
+        if (!IsOSR(osr_offset)) {
           function->set_code(*compilation_info->code(), kReleaseStore);
         }
       }
