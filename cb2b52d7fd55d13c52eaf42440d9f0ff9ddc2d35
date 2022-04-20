@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9c0576_d8f52930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-20T13:45:41Z",
+      "side": 1,
+      "message": "Anton, for context, based on the way we use `EnsureAllocation`, we would actually always know the concrete type and so we can devirtualize the method, thus we should be able to also always inline it.",
+      "parentUuid": "d9407465_fd1bad5e",
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b29df9_37a3e942",

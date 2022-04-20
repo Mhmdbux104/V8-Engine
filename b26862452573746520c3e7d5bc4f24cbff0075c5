@@ -16,6 +16,23 @@
       "message": "I reverted to the version with the definition in `paged-spaces-inl.h` since that\u0027s the one we preferably want.",
       "revId": "b26862452573746520c3e7d5bc4f24cbff0075c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba3d849_02510a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-20T13:45:41Z",
+      "side": 1,
+      "message": "Fyi, I believe we would need to either move the definition of `PagedSpace::EnsureAllocation` to `paged-spaces.h`, or not inline that method.",
+      "revId": "b26862452573746520c3e7d5bc4f24cbff0075c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
