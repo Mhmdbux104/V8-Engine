@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ac46192_6ce0d62f",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2022-04-20T11:36:49Z",
+      "side": 1,
+      "message": "The definition is now in this same file but below.\n\nWhen the definition was in `paged-spaces-inl.h`, building d8 and other tests works fine.\nIt\u0027s only the \"header include checks\" (which try to include a single header) that fail (this test does not run on other bots afaict).\nSpecifically there\u0027s a test that tries to compile a cc file that just includes `paged-spaces.h` and nothing else, and that one fails.\n\n`OldSpace` is initialized from `heap.cc` but that one already includes `paged-spaces-inl.h`.",
+      "parentUuid": "60b29df9_37a3e942",
+      "range": {
+        "startLine": 376,
+        "startChar": 17,
+        "endLine": 376,
+        "endChar": 33
+      },
+      "revId": "cb2b52d7fd55d13c52eaf42440d9f0ff9ddc2d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b5f3def_1c9c8d98",
         "filename": "src/heap/paged-spaces.h",
         "patchSetId": 3
