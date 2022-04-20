@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd24fd26_a36a27dc",
+        "filename": "src/objects/allocation-site-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2022-04-20T12:44:49Z",
+      "side": 0,
+      "message": "Do we still need this one?",
+      "range": {
+        "startLine": 197,
+        "startChar": 24,
+        "endLine": 197,
+        "endChar": 31
+      },
+      "revId": "b127c3412e7a5d2263261ef033889f61d6eee78c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
