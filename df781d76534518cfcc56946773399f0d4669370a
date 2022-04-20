@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42320897_c8271d91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2022-04-20T13:47:16Z",
+      "side": 1,
+      "message": "Thanks! Good point about gbemu / crrev.com/c/3521361. I\u0027m getting close to landing crrev.com/c/3596167 and will keep that in mind. gbemu.Average is in fact the largest single regression I see on top of my change.",
+      "parentUuid": "9ffb9f66_2b1cac80",
+      "revId": "df781d76534518cfcc56946773399f0d4669370a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dcd8139_9948997c",
