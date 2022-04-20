@@ -25,6 +25,26 @@ static constexpr int kAllocatableDoubleRegisterCount =
     ALLOCATABLE_DOUBLE_REGISTERS(COUNT);
 #undef COUNT
 
+template <typename T>
+struct AllocatableRegisters {
+  static constexpr RegListBase<T> kRegisters;
+  static constexpr int kCount = 0;
+};
+
+template <>
+constexpr RegList AllocatableRegisters<Register>::kRegisters =
+    kAllocatableGeneralRegisters;
+template <>
+constexpr int AllocatableRegisters<Register>::kCount =
+    kAllocatableGeneralRegisterCount;
+
+template <>
+constexpr DoubleRegList AllocatableRegisters<DoubleRegister>::kRegisters =
+    kAllocatableDoubleRegisters;
+template <>
+constexpr int AllocatableRegisters<DoubleRegister>::kCount =
+    kAllocatableDoubleRegisterCount;
+
 struct RegisterStateFlags {
   // TODO(v8:7700): Use the good old Flags mechanism.
   static constexpr int kIsMergeShift = 0;
