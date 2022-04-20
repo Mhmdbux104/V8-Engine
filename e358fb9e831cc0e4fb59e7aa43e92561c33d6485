@@ -69,6 +69,24 @@
       "parentUuid": "cde0ef34_aafc709e",
       "revId": "e358fb9e831cc0e4fb59e7aa43e92561c33d6485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f775c53_9a59c5fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2022-04-20T02:03:03Z",
+      "side": 1,
+      "message": "Hi Deepti, I separate Simd256 operator into a new file in Patchset 5, PTAL. Thanks!",
+      "parentUuid": "b2dd902f_48585921",
+      "revId": "e358fb9e831cc0e4fb59e7aa43e92561c33d6485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
