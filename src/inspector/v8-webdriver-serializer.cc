@@ -15,45 +15,43 @@
 namespace v8_inspector {
 
 using protocol::Response;
-// private
 protocol::Response _serializeRecursively(
     v8::Local<v8::Value> value, v8::Local<v8::Context> context, int max_depth,
     std::unique_ptr<protocol::Value>* result) {
   std::unique_ptr<ValueMirror> mirror = ValueMirror::create(context, value);
-  std::unique_ptr<protocol::Runtime::WebDriverValue> webDriver_value;
+  std::unique_ptr<protocol::Runtime::WebDriverValue> web_driver_value;
   Response response =
-      mirror->buildWebDriverValue(context, max_depth - 1, &webDriver_value);
+      mirror->buildWebDriverValue(context, max_depth - 1, &web_driver_value);
   if (!response.IsSuccess()) return response;
-  if (!webDriver_value) return Response::InternalError();
+  DCHECK(web_driver_value);
 
   std::unique_ptr<protocol::DictionaryValue> result_dict =
       protocol::DictionaryValue::create();
 
   result_dict->setValue(
       protocol::String("type"),
-      protocol::StringValue::create(webDriver_value->getType()));
-  if (webDriver_value->hasValue())
+      protocol::StringValue::create(web_driver_value->getType()));
+  if (web_driver_value->hasValue()) {
     result_dict->setValue(protocol::String("value"),
-                          webDriver_value->getValue(nullptr)->clone());
-
+                          web_driver_value->getValue(nullptr)->clone());
+  }
   (*result) = std::move(result_dict);
   return Response::Success();
 }
 
-String16 descriptionForObject(v8::Isolate* isolate,
-                              v8::Local<v8::Object> object) {
-  return toProtocolString(isolate, object->GetConstructorName());
-}
-
-String16 descriptionForDate(v8::Local<v8::Context> context,
-                            v8::Local<v8::Date> date) {
+protocol::Response _descriptionForDate(
+    v8::Local<v8::Context> context, v8::Local<v8::Date> date,
+    std::unique_ptr<protocol::Value>* result) {
   v8::Isolate* isolate = context->GetIsolate();
   v8::TryCatch tryCatch(isolate);
   v8::Local<v8::String> description;
   if (!date->ToString(context).ToLocal(&description)) {
-    return descriptionForObject(isolate, date);
+    return Response::InternalError();
   }
-  return toProtocolString(isolate, description);
+
+  (*result) =
+      protocol::StringValue::create(toProtocolString(isolate, description));
+  return Response::Success();
 }
 
 String16 _descriptionForRegExpFlags(v8::Local<v8::RegExp> value) {
@@ -71,7 +69,7 @@ String16 _descriptionForRegExpFlags(v8::Local<v8::RegExp> value) {
 }
 
 protocol::Response _serializeRegexp(
-    v8::Local<v8::RegExp> value, v8::Local<v8::Context> context, int max_depth,
+    v8::Local<v8::RegExp> value, v8::Local<v8::Context> context,
     std::unique_ptr<protocol::Runtime::WebDriverValue>* result) {
   *result = protocol::Runtime::WebDriverValue::create()
                 .setType(protocol::Runtime::WebDriverValue::TypeEnum::Regexp)
@@ -85,23 +83,27 @@ protocol::Response _serializeRegexp(
                              context->GetIsolate(), value->GetSource())));
 
   String16 flags = _descriptionForRegExpFlags(value);
-  if (!flags.isEmpty())
+  if (!flags.isEmpty()) {
     result_value->setValue(protocol::String("flags"),
                            protocol::StringValue::create(flags));
-
+  }
   (*result)->setValue(std::move(result_value));
   return Response::Success();
 }
 
 protocol::Response _serializeDate(
-    v8::Local<v8::Date> value, v8::Local<v8::Context> context, int max_depth,
+    v8::Local<v8::Date> value, v8::Local<v8::Context> context,
     std::unique_ptr<protocol::Runtime::WebDriverValue>* result) {
   *result = protocol::Runtime::WebDriverValue::create()
                 .setType(protocol::Runtime::WebDriverValue::TypeEnum::Date)
                 .build();
 
-  (*result)->setValue(protocol::StringValue::create(
-      descriptionForDate(context, value.As<v8::Date>())));
+  std::unique_ptr<protocol::Value> date_description;
+  Response response =
+      _descriptionForDate(context, value.As<v8::Date>(), &date_description);
+  if (!response.IsSuccess()) return response;
+
+  (*result)->setValue(std::move(date_description));
   return Response::Success();
 }
 
@@ -111,11 +113,13 @@ protocol::Response _serializeArrayValue(
   std::unique_ptr<protocol::ListValue> result_value =
       protocol::ListValue::create();
   uint32_t length = value->Length();
+  result_value->reserve(length);
   for (uint32_t i = 0; i < length; i++) {
     v8::Local<v8::Value> element_value;
     std::unique_ptr<protocol::Value> element_protocol_value;
-    if (!value->Get(context, i).ToLocal(&element_value))
+    if (!value->Get(context, i).ToLocal(&element_value)) {
       return Response::InternalError();
+    }
 
     Response response = _serializeRecursively(element_value, context, max_depth,
                                               &element_protocol_value);
@@ -160,16 +164,18 @@ protocol::Response _serializeMap(
   v8::Local<v8::Array> properties_and_values = value->AsArray();
 
   uint32_t length = properties_and_values->Length();
+  result_value->reserve(length);
   for (uint32_t i = 0; i < length; i += 2) {
     v8::Local<v8::Value> key_value, property_value;
     std::unique_ptr<protocol::Value> key_protocol_value,
         property_protocol_value;
 
-    if (!properties_and_values->Get(context, i).ToLocal(&key_value))
+    if (!properties_and_values->Get(context, i).ToLocal(&key_value)) {
       return Response::InternalError();
-    if (!properties_and_values->Get(context, i + 1).ToLocal(&property_value))
+    }
+    if (!properties_and_values->Get(context, i + 1).ToLocal(&property_value)) {
       return Response::InternalError();
-    if (property_value->IsUndefined()) continue;
+    }
 
     if (key_value->IsString()) {
       key_protocol_value = protocol::StringValue::create(
@@ -184,14 +190,13 @@ protocol::Response _serializeMap(
         property_value, context, max_depth, &property_protocol_value);
     if (!response.IsSuccess()) return response;
 
-    std::unique_ptr<protocol::ListValue> value_list =
+    std::unique_ptr<protocol::ListValue> key_value_list =
         protocol::ListValue::create();
 
-    // command->pushValue(protocol::StringValue::create(method));
-    value_list->pushValue(std::move(key_protocol_value));
-    value_list->pushValue(std::move(property_protocol_value));
+    key_value_list->pushValue(std::move(key_protocol_value));
+    key_value_list->pushValue(std::move(property_protocol_value));
 
-    result_value->pushValue(std::move(value_list));
+    result_value->pushValue(std::move(key_value_list));
   }
 
   (*result)->setValue(std::move(result_value));
@@ -223,23 +228,28 @@ protocol::Response _serializeObjectValue(
       protocol::ListValue::create();
   // Iterate through object's properties.
   v8::Local<v8::Array> property_names;
-  if (!value->GetOwnPropertyNames(context).ToLocal(&property_names))
+  if (!value->GetOwnPropertyNames(context).ToLocal(&property_names)) {
     return Response::InternalError();
+  }
   uint32_t length = property_names->Length();
+  result_list->reserve(length);
   for (uint32_t i = 0; i < length; i++) {
     v8::Local<v8::Value> key_value, property_value;
     std::unique_ptr<protocol::Value> key_protocol_value,
         property_protocol_value;
 
-    if (!property_names->Get(context, i).ToLocal(&key_value))
+    if (!property_names->Get(context, i).ToLocal(&key_value)) {
       return Response::InternalError();
+    }
 
     if (key_value->IsString()) {
       v8::Maybe<bool> hasRealNamedProperty =
           value->HasRealNamedProperty(context, key_value.As<v8::String>());
       // Don't access properties with interceptors.
-      if (hasRealNamedProperty.IsNothing() || !hasRealNamedProperty.FromJust())
+      if (hasRealNamedProperty.IsNothing() ||
+          !hasRealNamedProperty.FromJust()) {
         continue;
+      }
       key_protocol_value = protocol::StringValue::create(
           toProtocolString(context->GetIsolate(), key_value.As<v8::String>()));
     } else {
@@ -248,21 +258,21 @@ protocol::Response _serializeObjectValue(
       if (!response.IsSuccess()) return response;
     }
 
-    if (!value->Get(context, key_value).ToLocal(&property_value))
+    if (!value->Get(context, key_value).ToLocal(&property_value)) {
       return Response::InternalError();
-    if (property_value->IsUndefined()) continue;
+    }
 
     Response response = _serializeRecursively(
         property_value, context, max_depth, &property_protocol_value);
     if (!response.IsSuccess()) return response;
 
-    std::unique_ptr<protocol::ListValue> value_list =
+    std::unique_ptr<protocol::ListValue> key_value_list =
         protocol::ListValue::create();
 
-    value_list->pushValue(std::move(key_protocol_value));
-    value_list->pushValue(std::move(property_protocol_value));
+    key_value_list->pushValue(std::move(key_protocol_value));
+    key_value_list->pushValue(std::move(property_protocol_value));
 
-    result_list->pushValue(std::move(value_list));
+    result_list->pushValue(std::move(key_value_list));
   }
   (*result) = std::move(result_list);
   return Response::Success();
@@ -296,12 +306,11 @@ protocol::Response V8WebDriverSerializer::serializeV8Value(
   }
   if (value->IsRegExp()) {
     Response response =
-        _serializeRegexp(value.As<v8::RegExp>(), context, max_depth, result);
+        _serializeRegexp(value.As<v8::RegExp>(), context, result);
     return response;
   }
   if (value->IsDate()) {
-    Response response =
-        _serializeDate(value.As<v8::Date>(), context, max_depth, result);
+    Response response = _serializeDate(value.As<v8::Date>(), context, result);
     return response;
   }
   if (value->IsMap()) {
