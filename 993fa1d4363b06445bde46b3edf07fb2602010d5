@@ -68,6 +68,24 @@
       "parentUuid": "9e482112_bcd9bf96",
       "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a182d24b_8acffda5",
+        "filename": "test/inspector/debugger/restart-frame/fails-for-non-existant-index.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2022-04-20T06:10:11Z",
+      "side": 1,
+      "message": "I\u0027m not disagreeing on the sharing code. What I found problematic in the past is having additional helper files that are loaded via utils.load(), I\u0027ve run into issues with those (in the context of Wasm Debugging) with the fuzzers, and it\u0027s additional mental overhead (right now for most tests it\u0027s clear that searching protocol-test.js and the test file itself will be enough to find the function you\u0027re looking for).\n\nWhich is why I\u0027d advocate to put helper functions into protocol-test.js",
+      "parentUuid": "e2167ab1_54c62f89",
+      "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
