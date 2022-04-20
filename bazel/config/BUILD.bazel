@@ -144,6 +144,11 @@ config_setting(
 )
 
 config_setting(
+    name = "is_ios",
+    constraint_values = ["@platforms//os:platform_ios"],
+)
+
+config_setting(
     name = "is_windows",
     constraint_values = ["@platforms//os:windows"],
 )
@@ -174,6 +179,7 @@ selects.config_setting_group(
         ":is_linux",
         ":is_android",
         ":is_macos",
+        ":is_ios",
     ],
 )
 
@@ -183,6 +189,7 @@ selects.config_setting_group(
         ":is_windows",
         ":is_linux",
         ":is_macos",
+        ":is_ios",
     ]
 )
 
@@ -191,6 +198,7 @@ selects.config_setting_group(
     match_any = [
         ":is_linux",
         ":is_macos",
+        ":is_ios",
     ],
 )
 

@@ -372,6 +372,10 @@ v8_config(
             "V8_HAVE_TARGET_OS",
             "V8_TARGET_OS_MACOS",
         ],
+        "@v8//bazel/config:is_ios": [
+            "V8_HAVE_TARGET_OS",
+            "V8_TARGET_OS_IOS",
+        ],
         "@v8//bazel/config:is_windows": [
             "V8_HAVE_TARGET_OS",
             "V8_TARGET_OS_WIN",
@@ -696,6 +700,10 @@ filegroup(
         "@v8//bazel/config:is_macos": [
             "src/base/debug/stack_trace_posix.cc",
             "src/base/platform/platform-darwin.cc",
+            "src/base/platform/platform-macos.cc",
+        ],
+        "@v8//bazel/config:is_ios": [
+            "src/base/debug/stack_trace_posix.cc",
             "src/base/platform/platform-macos.cc",
         ],
         "@v8//bazel/config:is_windows": [
@@ -2099,12 +2107,6 @@ filegroup(
         "src/tracing/traced-value.h",
         "src/tracing/tracing-category-observer.cc",
         "src/tracing/tracing-category-observer.h",
-        "src/trap-handler/handler-inside-posix.h",
-        "src/trap-handler/handler-inside.cc",
-        "src/trap-handler/handler-outside.cc",
-        "src/trap-handler/handler-shared.cc",
-        "src/trap-handler/trap-handler-internal.h",
-        "src/trap-handler/trap-handler.h",
         "src/utils/address-map.cc",
         "src/utils/address-map.h",
         "src/utils/allocation.cc",
@@ -2432,6 +2434,12 @@ filegroup(
             "src/debug/debug-wasm-objects-inl.h",
             "src/runtime/runtime-test-wasm.cc",
             "src/runtime/runtime-wasm.cc",
+            "src/trap-handler/handler-inside-posix.h",
+            "src/trap-handler/handler-inside.cc",
+            "src/trap-handler/handler-outside.cc",
+            "src/trap-handler/handler-shared.cc",
+            "src/trap-handler/trap-handler-internal.h",
+            "src/trap-handler/trap-handler.h",
             "src/wasm/baseline/liftoff-assembler.cc",
             "src/wasm/baseline/liftoff-assembler-defs.h",
             "src/wasm/baseline/liftoff-assembler.h",

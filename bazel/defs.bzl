@@ -160,6 +160,7 @@ def _default_args():
                 "Advapi32.lib",
             ],
             "@v8//bazel/config:is_macos": ["-pthread"],
+            "@v8//bazel/config:is_ios": ["-pthread"],
             "//conditions:default": ["-Wl,--no-as-needed -ldl -pthread"],
         }) + select({
             ":should_add_rdynamic": ["-rdynamic"],
@@ -391,6 +392,8 @@ def _v8_target_cpu_transition_impl(settings, attr):
         "arm": "arm64",
         "darwin_arm64": "arm64",
         "armeabi-v7a": "arm32",
+        "ios_x86_64": "x64",
+        "ios_arm64": "arm64",
         "s390x": "s390x",
         "riscv64": "riscv64",
         "ppc": "ppc64le",
