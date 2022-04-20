@@ -86,6 +86,24 @@
       "parentUuid": "e2167ab1_54c62f89",
       "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee46017f_d7cfab16",
+        "filename": "test/inspector/debugger/restart-frame/fails-for-non-existant-index.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2022-04-20T06:14:42Z",
+      "side": 1,
+      "message": "Thanks for the clarification! If utils.load() indeed causes problems, I\u0027ll move the helpers into protocol-test.js for now. Maybe mid- to long term we could look into making ES modules work with inspector tests? Then we could import the test runner + any additional things we might need.",
+      "parentUuid": "a182d24b_8acffda5",
+      "revId": "993fa1d4363b06445bde46b3edf07fb2602010d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
