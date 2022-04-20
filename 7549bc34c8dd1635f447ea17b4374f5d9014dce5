@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "7549bc34c8dd1635f447ea17b4374f5d9014dce5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45b054b6_45996874",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2022-04-20T08:20:18Z",
+      "side": 1,
+      "message": "+1 in principle, but note that here the bottleneck is going to be gcmole:\nhttps://chromium-swarm.appspot.com/task?id\u003d5a5e720ff312de10#\n\nThat\u0027s tracked here: https://crbug.com/v8/12660\n\nUnless we\u0027re making progress in that bug, I think we hit a roof here.",
+      "revId": "7549bc34c8dd1635f447ea17b4374f5d9014dce5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
