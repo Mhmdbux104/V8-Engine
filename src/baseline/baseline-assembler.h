@@ -90,6 +90,14 @@ class BaselineAssembler {
                            Label::Distance distance = Label::kFar);
   inline void JumpIfByte(Condition cc, Register value, int32_t byte,
                          Label* target, Label::Distance distance = Label::kFar);
+  inline void JumpIfHasOptimizedOsrCode(FeedbackSlot slot,
+                                        Register feedback_vector_clobbered,
+                                        Label* target,
+                                        Label::Distance distance);
+  inline void JumpIfOsrUrgencyLessThanEqualLoopDepth(Register osr_state,
+                                                     int loop_depth,
+                                                     Label* target,
+                                                     Label::Distance distance);
 
   inline void LoadMap(Register output, Register value);
   inline void LoadRoot(Register output, RootIndex index);

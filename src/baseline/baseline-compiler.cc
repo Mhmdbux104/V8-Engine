@@ -1929,24 +1929,26 @@ void BaselineCompiler::VisitJumpLoop() {
   {
     ASM_CODE_COMMENT_STRING(&masm_, "OSR Check Armed");
     using D = BaselineOnStackReplacementDescriptor;
-    Register osr_urgency_and_install_target =
-        D::OsrUrgencyAndInstallTargetRegister();
-    __ LoadRegister(osr_urgency_and_install_target,
-                    interpreter::Register::bytecode_array());
-    __ LoadWord16FieldZeroExtend(
-        osr_urgency_and_install_target, osr_urgency_and_install_target,
-        BytecodeArray::kOsrUrgencyAndInstallTargetOffset);
+    BaselineAssembler::ScratchRegisterScope temps(&basm_);
+    Register feedback_vector = temps.AcquireScratch();
+    Register osr_state = D::OsrUrgencyAndInstallTargetRegister();
+    LoadFeedbackVector(feedback_vector);
+    __ LoadWord8Field(osr_state, feedback_vector,
+                      FeedbackVector::kOsrStateOffset);
     const int loop_depth = iterator().GetImmediateOperand(1);
-    __ JumpIfImmediate(Condition::kUnsignedLessThanEqual,
-                       osr_urgency_and_install_target, loop_depth,
+    __ JumpIfImmediate(Condition::kUnsignedLessThanEqual, osr_state, loop_depth,
                        &osr_not_armed, Label::kNear);
 
-    const int encoded_current_offset =
-        BytecodeArray::OsrInstallTargetFor(
-            BytecodeOffset{iterator().current_offset()})
-        << BytecodeArray::OsrInstallTargetBits::kShift;
+    Label osr;
+    __ JumpIfHasOptimizedOsrCode(iterator().GetSlotOperand(2), feedback_vector,
+                                 &osr, Label::kNear);
+    __ JumpIfOsrUrgencyLessThanEqualLoopDepth(osr_state, loop_depth,
+                                              &osr_not_armed, Label::kNear);
+
+    __ Bind(&osr);
+    const int encoded_current_offset = 0;
     CallBuiltin<Builtin::kBaselineOnStackReplacement>(
-        loop_depth, encoded_current_offset, osr_urgency_and_install_target);
+        loop_depth, encoded_current_offset, osr_state);
   }
 
   __ Bind(&osr_not_armed);
