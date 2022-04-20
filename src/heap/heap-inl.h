@@ -369,14 +369,14 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
     }
   }
 
-  AllocationMemento memento_candidate = AllocationMemento::cast(candidate);
+  HeapObject memento_candidate = AllocationMemento::cast(candidate);
 
   // Depending on what the memento is used for, we might need to perform
   // additional checks.
   Address top;
   switch (mode) {
     case Heap::kForGC:
-      return memento_candidate;
+      return AllocationMemento::cast(memento_candidate);
     case Heap::kForRuntime:
       if (memento_candidate.is_null()) return AllocationMemento();
       // Either the object is the last object in the new space, or there is
@@ -386,8 +386,8 @@ AllocationMemento Heap::FindAllocationMemento(Map map, HeapObject object) {
       DCHECK(memento_address == top ||
              memento_address + HeapObject::kHeaderSize <= top ||
              !Page::OnSamePage(memento_address, top - 1));
-      if ((memento_address != top) && memento_candidate.IsValid()) {
-        return memento_candidate;
+      if ((memento_address != top) && memento_candidate.IsAllocationSite()) {
+        return AllocationMemento::cast(memento_candidate);
       }
       return AllocationMemento();
     default:
