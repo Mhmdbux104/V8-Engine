@@ -53,7 +53,8 @@ HEAP_TEST(InvalidatedSlotsNoInvalidatedRanges) {
   Heap* heap = CcTest::heap();
   std::vector<ByteArray> byte_arrays;
   Page* page = AllocateByteArraysOnPage(heap, &byte_arrays);
-  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(page);
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+      page, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
   for (ByteArray byte_array : byte_arrays) {
     Address start = byte_array.address() + ByteArray::kHeaderSize;
     Address end = byte_array.address() + byte_array.Size();
@@ -73,7 +74,8 @@ HEAP_TEST(InvalidatedSlotsSomeInvalidatedRanges) {
   for (size_t i = 0; i < byte_arrays.size(); i += 2) {
     page->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(byte_arrays[i]);
   }
-  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(page);
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+      page, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
   for (size_t i = 0; i < byte_arrays.size(); i++) {
     ByteArray byte_array = byte_arrays[i];
     Address start = byte_array.address() + ByteArray::kHeaderSize;
@@ -98,7 +100,8 @@ HEAP_TEST(InvalidatedSlotsAllInvalidatedRanges) {
   for (size_t i = 0; i < byte_arrays.size(); i++) {
     page->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(byte_arrays[i]);
   }
-  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(page);
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+      page, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
   for (size_t i = 0; i < byte_arrays.size(); i++) {
     ByteArray byte_array = byte_arrays[i];
     Address start = byte_array.address() + ByteArray::kHeaderSize;
@@ -121,7 +124,8 @@ HEAP_TEST(InvalidatedSlotsAfterTrimming) {
   }
   // Trim byte arrays and check that the slots outside the byte arrays are
   // considered invalid if the old space page was swept.
-  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(page);
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+      page, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
   for (size_t i = 0; i < byte_arrays.size(); i++) {
     ByteArray byte_array = byte_arrays[i];
     Address start = byte_array.address() + ByteArray::kHeaderSize;
@@ -147,7 +151,8 @@ HEAP_TEST(InvalidatedSlotsEvacuationCandidate) {
     page->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(byte_arrays[i]);
   }
   // All slots must still be valid.
-  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(page);
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+      page, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
   for (size_t i = 0; i < byte_arrays.size(); i++) {
     ByteArray byte_array = byte_arrays[i];
     Address start = byte_array.address() + ByteArray::kHeaderSize;
@@ -171,7 +176,8 @@ HEAP_TEST(InvalidatedSlotsResetObjectRegression) {
     page->RegisterObjectWithInvalidatedSlots<OLD_TO_OLD>(byte_arrays[i]);
   }
   // All slots must still be invalid.
-  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(page);
+  InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+      page, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
   for (size_t i = 0; i < byte_arrays.size(); i++) {
     ByteArray byte_array = byte_arrays[i];
     Address start = byte_array.address() + ByteArray::kHeaderSize;

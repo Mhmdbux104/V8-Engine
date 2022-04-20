@@ -7,6 +7,7 @@
 
 #include "src/heap/invalidated-slots.h"
 #include "src/heap/spaces.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/objects-inl.h"
 #include "src/utils/allocation.h"
 
@@ -53,12 +54,21 @@ void InvalidatedSlotsFilter::NextInvalidatedObject() {
   invalidated_start_ = next_invalidated_start_;
   invalidated_size_ = 0;
 
-  if (iterator_ == iterator_end_) {
-    next_invalidated_start_ = sentinel_;
-  } else {
-    next_invalidated_start_ = iterator_->address();
-    iterator_++;
-  }
+  do {
+    if (iterator_ == iterator_end_) {
+      next_invalidated_start_ = sentinel_;
+      return;
+    } else {
+      next_invalidated_start_ = iterator_->address();
+      DCHECK_IMPLIES(liveness_check_ == InvalidatedObjectLiveness::kAssertLive,
+                     marking_state_->IsBlackOrGrey(
+                         HeapObject::FromAddress(next_invalidated_start_)));
+      iterator_++;
+    }
+    // HeapObject object = ;
+  } while (liveness_check_ == InvalidatedObjectLiveness::kCheckLive &&
+           !marking_state_->IsBlackOrGrey(
+               HeapObject::FromAddress(next_invalidated_start_)));
 }
 
 void InvalidatedSlotsCleanup::Free(Address free_start, Address free_end) {

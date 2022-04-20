@@ -30,6 +30,7 @@
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/index-generator.h"
 #include "src/heap/invalidated-slots-inl.h"
+#include "src/heap/invalidated-slots.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/marking-barrier.h"
@@ -4386,7 +4387,11 @@ class RememberedSetUpdatingItem : public UpdatingItem {
 
   void UpdateUntypedPointers() {
     if (chunk_->slot_set<OLD_TO_NEW, AccessMode::NON_ATOMIC>() != nullptr) {
-      InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(chunk_);
+      InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(
+          chunk_,
+          updating_mode_ == RememberedSetUpdatingMode::ALL
+              ? InvalidatedSlotsFilter::InvalidatedObjectLiveness::kCheckLive
+              : InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
       int slots = RememberedSet<OLD_TO_NEW>::Iterate(
           chunk_,
           [this, &filter](MaybeObjectSlot slot) {
@@ -4410,7 +4415,9 @@ class RememberedSetUpdatingItem : public UpdatingItem {
 
     if ((updating_mode_ == RememberedSetUpdatingMode::ALL) &&
         (chunk_->slot_set<OLD_TO_OLD, AccessMode::NON_ATOMIC>() != nullptr)) {
-      InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(chunk_);
+      InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToOld(
+          chunk_,
+          InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAssertLive);
       PtrComprCageBase cage_base = heap_->isolate();
       RememberedSet<OLD_TO_OLD>::Iterate(
           chunk_,
@@ -4462,8 +4469,9 @@ class RememberedSetUpdatingItem : public UpdatingItem {
       if (chunk_->slot_set<OLD_TO_SHARED, AccessMode::NON_ATOMIC>()) {
         // Client GCs need to remove invalidated OLD_TO_SHARED slots.
         DCHECK(!heap_->IsShared());
-        InvalidatedSlotsFilter filter =
-            InvalidatedSlotsFilter::OldToShared(chunk_);
+        InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToShared(
+            chunk_,
+            InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
         RememberedSet<OLD_TO_SHARED>::Iterate(
             chunk_,
             [&filter](MaybeObjectSlot slot) {
@@ -4696,7 +4704,8 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
     MemoryChunk* chunk = chunk_iterator.Next();
     CodePageMemoryModificationScope unprotect_code_page(chunk);
 
-    InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToShared(chunk);
+    InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToShared(
+        chunk, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
     RememberedSet<OLD_TO_SHARED>::Iterate(
         chunk,
         [cage_base, &filter](MaybeObjectSlot slot) {
@@ -5637,7 +5646,8 @@ class PageMarkingItem : public ParallelWorkItem {
   inline Heap* heap() { return chunk_->heap(); }
 
   void MarkUntypedPointers(YoungGenerationMarkingTask* task) {
-    InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(chunk_);
+    InvalidatedSlotsFilter filter = InvalidatedSlotsFilter::OldToNew(
+        chunk_, InvalidatedSlotsFilter::InvalidatedObjectLiveness::kAlwaysLive);
     RememberedSet<OLD_TO_NEW>::Iterate(
         chunk_,
         [this, task, &filter](MaybeObjectSlot slot) {
