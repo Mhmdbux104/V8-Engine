@@ -5,8 +5,10 @@
 #ifndef V8_HEAP_INVALIDATED_SLOTS_INL_H_
 #define V8_HEAP_INVALIDATED_SLOTS_INL_H_
 
+#include "src/base/logging.h"
 #include "src/heap/invalidated-slots.h"
 #include "src/heap/spaces.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/objects-inl.h"
 #include "src/utils/allocation.h"
 
@@ -53,12 +55,21 @@ void InvalidatedSlotsFilter::NextInvalidatedObject() {
   invalidated_start_ = next_invalidated_start_;
   invalidated_size_ = 0;
 
-  if (iterator_ == iterator_end_) {
-    next_invalidated_start_ = sentinel_;
-  } else {
-    next_invalidated_start_ = iterator_->address();
-    iterator_++;
-  }
+  do {
+    if (iterator_ == iterator_end_) {
+      next_invalidated_start_ = sentinel_;
+      return;
+    } else {
+      next_invalidated_start_ = iterator_->address();
+      iterator_++;
+    }
+  } while (marking_state_ && !IsLive(next_invalidated_start_));
+}
+
+bool InvalidatedSlotsFilter::IsLive(Address object_address) {
+  DCHECK_NOT_NULL(marking_state_);
+  HeapObject object = HeapObject::FromAddress(object_address);
+  return marking_state_->IsBlackOrGrey(object);
 }
 
 void InvalidatedSlotsCleanup::Free(Address free_start, Address free_end) {

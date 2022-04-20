@@ -4,6 +4,7 @@
 
 #include "src/heap/invalidated-slots.h"
 
+#include "src/base/logging.h"
 #include "src/heap/invalidated-slots-inl.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/spaces.h"
@@ -12,30 +13,49 @@
 namespace v8 {
 namespace internal {
 
-InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToOld(MemoryChunk* chunk) {
+InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToOld(
+    MemoryChunk* chunk, InvalidatedObjectLiveness liveness_check) {
   return InvalidatedSlotsFilter(chunk, chunk->invalidated_slots<OLD_TO_OLD>(),
-                                OLD_TO_OLD);
+                                OLD_TO_OLD, liveness_check);
 }
 
-InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToNew(MemoryChunk* chunk) {
+InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToNew(
+    MemoryChunk* chunk, InvalidatedObjectLiveness liveness_check) {
   return InvalidatedSlotsFilter(chunk, chunk->invalidated_slots<OLD_TO_NEW>(),
-                                OLD_TO_NEW);
+                                OLD_TO_NEW, liveness_check);
 }
 
-InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToShared(MemoryChunk* chunk) {
-  return InvalidatedSlotsFilter(
-      chunk, chunk->invalidated_slots<OLD_TO_SHARED>(), OLD_TO_SHARED);
+InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToShared(
+    MemoryChunk* chunk, InvalidatedObjectLiveness liveness_check) {
+  return InvalidatedSlotsFilter(chunk,
+                                chunk->invalidated_slots<OLD_TO_SHARED>(),
+                                OLD_TO_SHARED, liveness_check);
 }
 
 InvalidatedSlotsFilter::InvalidatedSlotsFilter(
     MemoryChunk* chunk, InvalidatedSlots* invalidated_slots,
-    RememberedSetType remembered_set_type) {
+    RememberedSetType remembered_set_type,
+    InvalidatedObjectLiveness liveness_check) {
   USE(remembered_set_type);
   invalidated_slots = invalidated_slots ? invalidated_slots : &empty_;
 
   iterator_ = invalidated_slots->begin();
   iterator_end_ = invalidated_slots->end();
   sentinel_ = chunk->area_end();
+
+  switch (liveness_check) {
+    case InvalidatedObjectLiveness::kAssumeLive:
+      marking_state_ = nullptr;
+      break;
+
+    case InvalidatedObjectLiveness::kCheckLive:
+      marking_state_ =
+          chunk->heap()->mark_compact_collector()->non_atomic_marking_state();
+      break;
+
+    default:
+      UNREACHABLE();
+  }
 
   // Invoke NextInvalidatedObject twice, to initialize
   // invalidated_start_ to the first invalidated object and
