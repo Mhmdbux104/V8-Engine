@@ -51,6 +51,24 @@
       "parentUuid": "0c26a6e1_b34a9c87",
       "revId": "0ccc04f921a37691e7c1a4b256a22378573e3150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb937e5_523de39e",
+        "filename": "test/cctest/wasm/test-run-wasm-relaxed-simd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2022-04-20T05:52:23Z",
+      "side": 1,
+      "message": "Thanks, that lgtm.",
+      "parentUuid": "ab7c23e6_396f4e33",
+      "revId": "0ccc04f921a37691e7c1a4b256a22378573e3150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
